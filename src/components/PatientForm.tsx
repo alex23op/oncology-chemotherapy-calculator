@@ -35,6 +35,7 @@ interface PatientData {
   // Patient identification fields
   firstName: string;
   lastName: string;
+  fullName?: string;
   cnp: string;
   foNumber: string;
   // Treatment details fields
@@ -216,10 +217,15 @@ export const PatientForm = ({ onPatientDataChange }: PatientFormProps) => {
     }
     
     const newData = { ...localPatientData, [field]: sanitizedValue };
-    setLocalPatientData(newData);
     
-    // Save to persistent storage
-    savePatientData(newData);
+    // Calculate fullName whenever firstName or lastName changes
+    const fullName = getFullName(newData.firstName, newData.lastName);
+    const dataWithFullName = { ...newData, fullName };
+    
+    setLocalPatientData(dataWithFullName);
+    
+    // Save to persistent storage with fullName
+    savePatientData(dataWithFullName);
     
     // Immediately call parent callback for real-time updates
     const weight = parseFloat(newData.weight || "0");
@@ -242,11 +248,11 @@ export const PatientForm = ({ onPatientDataChange }: PatientFormProps) => {
     const effectiveBsa = newData.bsaCapEnabled ? Math.min(bsa, 2.0) : bsa;
     
     // Always call parent callback immediately
-    const weightNum = parseFloat(newData.weight || "0");
-    const normalizedWeightKg = newData.weight ? toKg(weightNum, newData.weightUnit as 'kg' | 'lbs') : 0;
+    const weightNum = parseFloat(dataWithFullName.weight || "0");
+    const normalizedWeightKg = dataWithFullName.weight ? toKg(weightNum, dataWithFullName.weightUnit as 'kg' | 'lbs') : 0;
     onPatientDataChange({ 
-      ...newData, 
-      weight: newData.weight ? String(normalizedWeightKg) : newData.weight, 
+      ...dataWithFullName, 
+      weight: dataWithFullName.weight ? String(normalizedWeightKg) : dataWithFullName.weight, 
       weightUnit: "kg", 
       bsa, 
       creatinineClearance,
@@ -254,7 +260,7 @@ export const PatientForm = ({ onPatientDataChange }: PatientFormProps) => {
     });
     
     // Trigger debounced validation
-    debouncedCalculation(newData);
+    debouncedCalculation(dataWithFullName);
   }, [localPatientData, debouncedCalculation, calculateBSA, calculateCreatinineClearance, onPatientDataChange, savePatientData]);
 
   // Show validation toast when validation changes
