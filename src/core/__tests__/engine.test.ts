@@ -26,7 +26,7 @@ describe("dose engine equals the oracle on every regimen × test patient × choi
       for (const c of g.cases) {
         const t = regimens.get(c.regimen)!;
         const cx = { bsa: p, weight: pt.weight, crcl: g.crcl, schedule: t.schedule };
-        const items = calculateRegimen(t, p, pt.weight, pt.age, g.crcl, c.choices, c.scenario.startsWith("c2") ? 2 : 1);
+        const items = calculateRegimen(t, { bsa: p, weight: pt.weight, age: pt.age, crcl: g.crcl }, c.choices, c.scenario.startsWith("c2") ? 2 : 1);
         const drugs = items.map((G) => {
           const r: any = pick(G);
           r.checks = finalDoseChecks(G, cx);

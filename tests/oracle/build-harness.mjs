@@ -37,6 +37,11 @@ const bsaFn = between("M9(\"PatientForm\");const u=E.useCallback(", ",[]),h=E.us
 const crclFn = between('action:"calculateBSA",error:v}),0}},[]),h=E.useCallback(', ",[]),g=j9(y=>{c(!0);try{const b=a9(y)", "crcl");
 const drugCb = between("ae=he.useRef(j),X=E.useMemo(()=>t?t.drugs.map(", "):[],[t,p,n,i,s,H,I]);", "drugs");
 
+// Dose-step closures (component Z$), copied verbatim; their free variables become parameters.
+const editFn = between("R=E.useCallback((G,O,S)=>{P(", ")},[m]),Q=E.useCallb", "dose edit");
+const plannedFn = between("_=E.useMemo(()=>", ",[ee,d==null?void 0:d.fullName,p,I,t==null?void 0:t.id])", "planned cumulative");
+const gateFn = between("T=E.useCallback(", ",[d,ee,i,n,r,p,s,a,t,h,x.supportiveData,X,m,K])", "generate gate");
+
 // Module-scope identifiers to expose (must exist at top level of the module).
 const names = [
   "W$", "R$", "H$", "U$", "B$", "V$", "$y", "Y$", "X$", "mh", "Yf", "ch", "px", "JA", "a9",
@@ -47,6 +52,9 @@ const expose =
   ";try{window.__oracle={" +
   `bsa:(${bsaFn}),crcl:(${crclFn}),` +
   `drugs:(t,p,n,i,s,H,I)=>t.drugs.map(${drugCb}),` +
+  `doseEdit:(C,G,O,S,yt,m)=>(${editFn})(C),` +
+  `plannedCumulative:(d,p,ee,I,t,F$)=>(()=>${plannedFn})(),` +
+  `generateSheet:(d,X,K,ee,p,n,s,t,x,i,r,a,h,m,yt,window)=>(${gateFn})(),` +
   names.map((n) => `${JSON.stringify(n)}:(typeof ${n}==="undefined"?void 0:${n})`).join(",") +
   "}}catch(e){window.__oracleError=String(e&&e.stack||e)}\n";
 

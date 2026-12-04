@@ -74,7 +74,8 @@ export function renalSuggestedDose(dose: number, crcl: number, d: Pick<Drug, "na
   if (!(crcl > 0)) return dose;
   if (crcl < lim.renalAdjustment.crclThreshold) {
     for (const b of RENAL_RULES.bands[d.name] || []) {
-      if ((b.min === undefined || crcl >= b.min) && crcl < b.max) return dose * b.factor;
+      // factor 0 = contraindicated: 0 exactly, as before (dose × 0 would be NaN for a non-finite dose)
+      if ((b.min === undefined || crcl >= b.min) && crcl < b.max) return b.factor === 0 ? 0 : dose * b.factor;
     }
   }
   return dose;
@@ -115,8 +116,17 @@ function inLimitUnit(name: string, dose: number, ctx: { bsa: number; weight: num
   return dose;
 }
 
+/** Patient values the dose depends on. `bsa` is the effective BSA (cap already applied). */
+export interface DosePatient {
+  bsa: number;
+  weight: number; // kg
+  age: number;
+  crcl: number; // mL/min, 0 when unknown
+}
+
 /** Calculates one drug's dose for a patient. Warnings go to `adjustments`; the dose is never reduced. */
-export function calculateDrugDose(d: Drug, bsa: number, weight: number, _age: number, crcl: number, schedule?: string): DoseResult {
+export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string): DoseResult {
+  const { bsa, weight, crcl } = pt;
   let dose = 0;
   const notes: string[] = [];
   if (isAucDose(d)) {
@@ -204,23 +214,15 @@ export const choiceKey = (regimenId: string, index: number): string => `${regime
  * The dose step for a regimen: one line per drug. Drugs whose dosage needs a choice stay at 0
  * (pendingChoice) until a valid choice is made. `bsa` is the effective BSA (cap applied by the caller).
  */
-export function calculateRegimen(
-  regimen: Regimen,
-  bsa: number,
-  weight: number,
-  age: number,
-  crcl: number,
-  choices: Record<string, number>,
-  cycle: number,
-): DrugCalculation[] {
+export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Record<string, number>, cycle: number | string): DrugCalculation[] {
   return regimen.drugs.map((G, i) => {
-    const spec = choiceSpecFor(G, cycle);
+    const spec = choiceSpecFor(G, cycle as number);
     const chosen = choices[choiceKey(regimen.id, i)];
     const ok = !!spec && chosen !== undefined && isValidChoice(spec, chosen);
     const drug: Drug = ok ? { ...G, dosage: String(chosen) } : G;
     const pending = !!spec && !ok;
     return {
-      ...calculateDrugDose(drug, bsa, weight, age, crcl, regimen.schedule),
+      ...calculateDrugDose(drug, pt, regimen.schedule),
       ...(pending ? { calculatedDose: 0, finalDose: 0 } : {}),
       drug,
       choiceSpec: spec,

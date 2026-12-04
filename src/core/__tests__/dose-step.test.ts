@@ -1,0 +1,85 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
+import { describe, expect, it } from "vitest";
+import { CANCER_TYPES } from "../data";
+import { calculateRegimen } from "../dose";
+import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "../doseStep";
+import { diff, plain, readGolden } from "./golden";
+
+const g = readGolden("engine/dose-step.json");
+const reg = (id: string) => CANCER_TYPES.flatMap((t) => t.regimens).find((r) => r.id === id)!;
+const lines = (rid: string, pt: any, choices = {}) => calculateRegimen(reg(rid), { bsa: pt.bsa, weight: pt.w, age: pt.a, crcl: pt.c }, choices, 1);
+const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
+// Same inputs as tests/oracle/gen-golden-dosestep.mjs
+const BASE_D = {
+  firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400012", foNumber: "F-9", cycleNumber: 2,
+  treatmentDate: "2026-12-04", nextCycleDate: "2026-12-25", weight: "80", height: "178", age: "60", sex: "male", creatinine: "1",
+  weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL", bsa: 1.98, creatinineClearance: 88.89, bsaCapEnabled: false,
+};
+const SUPP = {
+  selectedAntiemetics: [{ name: "Ondansetron", dosage: "8", unit: "mg" }],
+  selectedPremedications: [
+    { name: "Difenhidramină", category: "antihistamine" }, { name: "Famotidină", category: "h2_blocker" }, { name: "Protecție gastrică X", category: "other" },
+    { name: "Dexametazonă", category: "corticosteroid" }, { name: "Dexametazonă protect", category: "corticosteroid" }, { name: "Anti-ALLERGIC", category: "x" },
+    { name: "Gastroprotector", category: "x" }, { name: "Altceva", category: undefined },
+  ],
+  groupedPremedications: { groups: [{ id: "g1", medications: [{ name: "Ondansetron" }], solvent: "Ser fiziologic 0.9% 100ml" }], individual: [] },
+};
+
+describe("dose step equals the oracle", () => {
+  it("editing a dose line (final dose, reduction %, solvent, notes, duration)", () => {
+    const errors: string[] = [];
+    for (const e of g.edits) {
+      const r = applyDoseEdit(clone(lines(e.regimen, e.pt)), e.index, e.field, e.value);
+      diff(plain(r.lines[e.index]), e.line, `${e.regimen}#${e.index} ${e.field}=${e.value}`, errors);
+      const msgs = r.increaseWarning ? ["warning: " + r.increaseWarning] : [];
+      diff(msgs, e.messages, `${e.regimen}#${e.index} ${e.field}=${e.value} messages`, errors);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  it("planned cumulative projection (includes O14 as in the oracle)", () => {
+    const sched = readGolden("scheduler/scheduler-functions.json").inputs;
+    const ctx = () => clone({ appts: sched.appts, sheets: sched.sheets, limits: sched.limits, prior: sched.prior });
+    const errors: string[] = [];
+    for (const p of g.planned) {
+      let X = lines(p.regimen, p.pt ?? { bsa: 1.98, w: 80, a: 60, c: 88.89 });
+      if (p.pt) X = calculateRegimen(reg(p.regimen), { bsa: p.p, weight: p.pt.w, age: p.pt.a, crcl: p.pt.c }, {}, 1);
+      if (p.edited) X = X.map((L) => ({ ...L, finalDose: Math.round(L.finalDose * 0.8 * 10) / 10 }));
+      diff(plain(plannedCumulative(p.d, p.p, X, p.I, reg(p.regimen).id, ctx)), p.out ?? null, `${p.regimen} ${JSON.stringify(p.d)} I=${p.I} p=${p.p}`, errors);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  it("generate-sheet checks (in order) and sheet data", () => {
+    const errors: string[] = [];
+    for (const c of g.gen) {
+      const t = reg(c.input.t);
+      const X = c.X ?? calculateRegimen(t, { bsa: 1.98, weight: 80, age: 60, crcl: 88.89 }, c.input.choices || {}, 1);
+      const shown = c.input.ee === undefined ? X : c.eeLines;
+      const confirms: string[] = [];
+      const patient = c.input.d === undefined ? BASE_D : c.input.d;
+      const supportiveData = c.input.supp === undefined ? SUPP : c.input.supp;
+      const r = generateSheet({
+        patient, computed: X, shown, stale: !!c.input.K, regimen: t, bsa: c.input.p ?? 1.98, weight: c.input.n ?? 80, crcl: c.input.s ?? 88.89,
+        age: c.input.i ?? "60", height: c.input.r ?? "178", sex: c.input.a ?? "male", supportiveData,
+        confirm: (m) => (confirms.push(m), c.input.confirm !== false),
+      });
+      const messages = r.ok ? ["success: Fișa de tratament a fost generată cu succes"] : "error" in r ? ["error: " + r.error] : [];
+      diff(messages, c.messages, `${c.label} messages`, errors);
+      diff(confirms, c.confirms, `${c.label} confirms`, errors);
+      diff(plain(r.ok ? r.sheet : null), c.sheet, `${c.label} sheet`, errors);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  it("keys and effective BSA", () => {
+    expect(effectiveBsa(2.4, true)).toBe(2);
+    expect(effectiveBsa(1.8, true)).toBe(1.8);
+    expect(effectiveBsa(2.4, false)).toBe(2.4);
+    expect(doseWorkKey({ cnp: "196-0515-400012", fullName: "X", cycleNumber: 3 }, "r1")).toBe("1960515400012|r1|3");
+    expect(doseWorkKey({ fullName: " Ștefan  Ion ", cycleNumber: undefined }, undefined)).toBe("stefan ion||1");
+    expect(doseWorkKey(null, "r")).toBe("|r|1");
+    expect(doseInputsKey(1.9799, 80, 60, 88.89)).toBe("1980|80|60|88.89");
+    expect(doseInputsKey(2, "80", "60", undefined)).toBe("2000|80|60|");
+  });
+});

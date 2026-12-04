@@ -1,5 +1,6 @@
 // Saved treatment sheets (storage key onco_sheets_v1): building the record, saving with
 // de-duplication, matching a sheet to an appointment, pruning. Used by the calculator and the scheduler.
+import { patientIdentity } from "./patient";
 import { nameKey, nameKeySorted, toIsoDay } from "./text";
 import type { Appointment, SheetRecord } from "./types";
 
@@ -122,14 +123,17 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
 }
 
 /**
- * Saves a generated sheet. Regenerating the same sheet (same patient name, regimen, cycle and
- * appointment) in the same session keeps its id, so it replaces itself.
+ * Saves a generated sheet. Regenerating the same sheet (same patient, regimen, cycle and
+ * appointment) in the same session keeps its id, so it replaces itself. Create ONE saver per app.
+ *
+ * Intentional change (D1, with O6): the patient part of the key is the patient identity (CNP, or
+ * the name when there is no CNP), so a namesake's sheet is never overwritten through a reused id.
  */
 export function createSheetSaver() {
   let last: { key: string; id: string } | null = null;
   return function saveSheet(t: SheetSource, apptId: string | undefined, storage: Store = localStorage, now = Date.now()): SheetRecord {
     const rec = buildSheetRecord(t, apptId, now);
-    const key = nameKey(rec.fullName) + "|" + rec.regimenId + "|" + rec.cycle + "|" + (apptId || "");
+    const key = patientIdentity({ cnp: rec.cnp, fullName: rec.fullName }) + "|" + rec.regimenId + "|" + rec.cycle + "|" + (apptId || "");
     if (!last || last.key !== key) last = { key, id: rec.id };
     rec.id = last.id;
     const others = loadSheets(storage).filter((l) => l.id !== rec.id);

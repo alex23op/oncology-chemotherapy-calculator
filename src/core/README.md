@@ -9,6 +9,7 @@ argument. Both the calculator and the scheduler use these modules, so each rule 
 | `data.ts` | Typed access to the JSON files |
 | `patient.ts` | BSA (DuBois), CrCl (Cockcroft-Gault), input validation, CNP, name helpers, patient identity |
 | `dose.ts` | Per-drug dose, renal warnings, maximum-dose check, dose choices, regimen dose step, checks on the final dose, sheet note |
+| `doseStep.ts` | Dose-step logic without UI: effective BSA, saved-dose keys, editing a dose line, planned cumulative projection, generate-sheet checks (in order) and sheet data, premedication grouping |
 | `catalog.ts` | Cycle interval, treatment type, recommended analyses, protocol label (scheduler catalog) |
 | `sheets.ts` | Sheet record, save with de-duplication, sheet ↔ appointment matching, pruning |
 | `cumulative.ts` | Cumulative doses (done + prior + planned) against lifetime limits |
@@ -31,6 +32,14 @@ argument. Both the calculator and the scheduler use these modules, so each rule 
 
 ## Tests
 
-`npm run test:core` compares every function with the behaviour of the current `oncologie.html`
-(goldens in `tests/golden`, see `tests/golden/README.md`). Intended differences are listed in
-`docs/pas5/ETAPA-1.md` and asserted explicitly in the tests.
+- `npm run test:core` (seconds): every function against the goldens of the current `oncologie.html`
+  (`tests/golden`, see `tests/golden/README.md`), plus structure and consistency checks of the data files.
+- `npm run test:core:diff` (about a minute): src/core against the running oracle on random inputs
+  (tens of thousands of cases), including the scheduler's copies.
+- `node tests/oracle/mutants.mjs` (minutes): applies 73 small changes to src/core; each must be caught
+  by one of the two tests above, or be listed as equivalent with the reason.
+
+Intended differences are listed in `docs/pas5/ETAPA-1.md` and asserted explicitly in the tests.
+
+API: functions take the patient values as an object (`{ bsa, weight, age, crcl }`), so BSA and weight
+cannot be swapped by position. Create **one** sheet saver per app (`createSheetSaver()`).
