@@ -31,8 +31,12 @@ Data: 2026-12-04. Inventarul de pornire este în [INVENTAR.md](INVENTAR.md).
 4. **Verificatorul independent la finalul fiecărei etape.** Un agent nou, care nu a văzut lucrul, primește planul, inventarul, codul și oracolul. Rulează testele, compară cu oracolul și încearcă să strice aplicația. O etapă se închide doar fără probleme CRITICAL/HIGH deschise, iar raportul lui intră în pull request.
 5. **Fiecare etapă se încheie cu:**
    - testele automate trecute;
-   - un pull request cu descrierea modificărilor;
-   - o versiune de încercat, de la etapa 2 încolo.
+   - un pull request cu descrierea modificărilor.
+
+   Nu se livrează versiuni intermediare de folosit: aplicația veche rămâne în uz până la final, iar utilizatorul testează o singură dată, în etapa 6. Fișierele intermediare sunt doar pentru testele automate și poartă mențiunea „versiune de test”.
+6. **Revenirea la versiunea veche trebuie să fie posibilă.** Tot ce scrie versiunea nouă (pacienți, fișe, formular, programări, fișierul de date, exporturile) trebuie să poată fi citit de versiunea actuală. Un test verifică asta.
+7. **Referințele se iau înaintea codului.** Orice comportament fără referință din versiunea actuală primește una înainte să fie rescris.
+8. **Schimbările de comportament se fac în etapa care rescrie acel cod,** ca referințele să fie refăcute o singură dată.
 
 ## Etape
 
@@ -89,66 +93,105 @@ Etapa se face înainte de orice rescriere.
 
 ### Etapa 2 – Ecranele calculatorului
 
-- Cei 6 pași reconstruiți:
-  - date pacient, cu pacienții salvați și căutarea;
-  - selectarea regimului;
-  - îngrijiri suportive și grupele PEV;
-  - calculul dozelor, cu alegerea dozei, „Salvează dozele” și invalidarea la schimbarea datelor;
-  - detalii tratament, cu propunerea ciclului următor;
-  - revizuire, fișa tipărită și Word.
-- Fișele salvate, catalogul `window.__CAT__` și legătura cu programatorul (`#/?regimen=&appt=`).
-- HashRouter, fără server.
-- Doar limba română: se elimină i18n-ul în engleză și cheile nefolosite.
-- Se șterg fișierele nefolosite (INVENTAR §5) și dependențele lor.
-- **Testele:**
-  - teste de componente;
-  - teste end-to-end (Playwright) pe fluxurile principale;
-  - fișa și Word-ul comparate cu oracolul.
+Revizuită pe 04.12.2026, după recenzia independentă a planului: [RECENZIE-PLAN.md](RECENZIE-PLAN.md).
+
+**Surse.** Versiunea actuală e specificația pentru fiecare ecran. Sursa veche de pe GitHub servește doar pentru structura de bază (asistentul în pași, componentele de interfață). Textele se iau din dicționarul versiunii actuale (732 de chei).
+
+**2.0 – Referințele lipsă, din versiunea actuală (fără cod nou):**
+- legătura din programator (`#/?regimen=&appt=`);
+- retragerea propunerii de ciclu;
+- o fișă cu mai multe grupe PEV;
+- textul complet al fiecăruia dintre cei 6 pași (etichete, butoane, mesaje);
+- salvarea, căutarea, ștergerea și încărcarea pacienților;
+- „Recalculează” după schimbarea datelor;
+- butonul „Salvează” / „Salvat ✓ hh:mm”.
+
+**2a – Fișierul complet și primele ecrane:**
+- Build într-un singur fișier, care merge din `file://`:
+  - seiful actual, copiat neschimbat, ca script clasic înaintea aplicației;
+  - aplicația pornește după deblocare;
+  - HashRouter;
+  - programatorul actual, copiat neschimbat, în `srcdoc`, cu catalogul `__CAT__` din codul nou.
+- Ecranele „Date pacient” și „Selectare regim”, plus antetul, dialogul „Reia datele” și blocarea.
+- **M8:** greutatea reală, cu avertisment la IMC > 30; un pacient salvat cu valori vechi cere confirmare.
+- Se șterg fișierele nefolosite și traducerile în engleză.
+- **Gata când:**
+  - partea strictă din cele 33 de scenarii de compatibilitate trece pe fișierul nou;
+  - fișierul nou se deschide corect din `file://`.
+
+**2b – Îngrijiri suportive, Calcul doze, Detalii tratament:**
+- Grupele PEV, alegerea dozei, „Salvează dozele”, invalidarea la schimbarea datelor, propunerea ciclului următor.
+- **O15:** volumul se alege la „Calcul doze”. Implicit rămâne primul volum, ca acum; doar alegerea altui volum schimbă ceva.
+- **O17:** numărul ciclului se salvează ca număr.
+- **M2 și O1:** se elimină alarmele false (niraparib 300 mg, paclitaxel 200 mg/m², carboplatin, depășirea din rotunjire).
+- **O12:** textul `{drug}` netradus.
+- **Gata când:** fluxurile U01–U11 și referințele de la 2.0 trec, cu diferențele decise marcate explicit.
+
+**2c – Revizuire, fișa tipărită, Word, fișele salvate:**
+- **O16:** numele în română doar pe ecran și pe fișă. Lista o verifică medicul; până atunci și pentru medicamentele fără nume verificat rămâne numele în engleză. Un test verifică că datele salvate rămân identice cu cele de acum (numele în engleză ca cheie).
+- **Gata când:**
+  - fișa și Word-ul pentru toate cele 194 de regimuri sunt identice cu versiunea actuală, în afara diferențelor decise;
+  - versiunea actuală citește tot ce scrie cea nouă (regula 6);
+  - testele `test:core:diff` și `mutants.mjs` trec, adică ecranele nu fac calcule proprii.
+- Urmează verificatorul independent și pull request-ul.
 
 ### Etapa 3 – Programatorul
 
 **Constrângere:** se păstrează ID-urile din HTML-ul programatorului (`#sc .ev`, `#ls`, `#prt`, `#gd`, `#q`, `#qr`, `#al`, `#fl`, `#fopen`, `#ex` etc.). Testele de compatibilitate (`tests/oracle/probes.mjs`) le folosesc pentru a verifica ce afișează aplicația.
 
-- Programatorul devine module TypeScript (calendar, programări, alerte, „Toate ciclurile”, toxicitate, listă farmacie, istoric, „Revino”).
-- Modulele de calcul, limite, pacienți, fișe și doze cumulative sunt cele comune din etapa 1. Asta rezolvă H9: nu mai există logică duplicată.
-- Rămâne într-un iframe `srcdoc`, construit automat la build.
-- **Dozele anterioare se leagă de CNP.** Cele existente, legate de nume, se asociază la prima pornire. Dacă la un nume corespund mai mulți pacienți, aplicația cere confirmare.
+- **Întâi referințele lipsă:**
+  - combinarea la conflict (Combină / Folosește fișierul / datele din browser);
+  - ștergerile marcate după 400 de zile;
+  - avertismentul la fișier necriptat;
+  - sincronizarea între ferestre;
+  - copiile în folder;
+  - introducerea toxicității, seriile, blocarea zilelor, „Revino”.
+- **Codul:** programatorul se împarte în modulele lui originale (`logic`, `patients`, `sheets`, `cumulative`, `main`), care se păstrează în codul compilat. Copiile de calcul se înlocuiesc cu modulele comune din `src/core` (H9), apoi codul se curăță. Nu se rescrie de la zero.
+- **Modificări de comportament:**
+  - dozele anterioare se leagă de CNP; cele existente se asociază la prima pornire, cu confirmare la omonimi;
+  - **O2:** nu se iau doze dintr-o fișă cu alt nume;
+  - **O3:** „Toate ciclurile” nu mai propune date din trecut;
+  - **O8:** ID-urile programărilor primesc un sufix aleator.
 - **Testele:**
-  - găsirea locului liber;
-  - alertele;
-  - planificarea seriilor;
-  - combinarea fișierelor;
-  - scenariile auditului (pașii 1–2, C1–C3, H1–H4).
+  - găsirea locului liber, alertele, seriile, combinarea fișierelor;
+  - scenariile auditului (pașii 1–2, C1–C3, H1–H4);
+  - cele 33 de scenarii de compatibilitate.
 
 ### Etapa 4 – Seiful și fișierul de date
 
-- Seiful (`vault2.js`) devine modul TypeScript testat. Rămâne script clasic, care rulează înaintea aplicației și înlocuiește `localStorage`.
-- Fișierul de date, copiile, exportul și importul primesc teste de citire și scriere pe fișierele de test din etapa 0b.
-- **M7:** sincronizarea nu mai depinde de ceasul calculatorului. Folosește un număr de versiune pe intrare și verifică fișierul înainte de scriere.
-- **Testele:** atacurile auditorului (H5–H8), deblocarea, recuperarea, seif vechi, mai multe ferestre.
+- **Întâi referințele lipsă:** blocarea după inactivitate, blocarea în toate ferestrele, schimbarea parolei, „Am uitat parola”.
+- **Seiful rămâne JavaScript** (`vault2.js`, deja verificat în audit), cu verificare de tipuri și cu teste în jurul lui. Nu se rescrie codul de criptare.
+- **Modificări:**
+  - **M7:** sincronizarea nu mai depinde de ceasul calculatorului (număr de versiune pe intrare, verificarea fișierului înainte de scriere);
+  - **M1:** formularul se păstrează criptat la blocare;
+  - **M3:** un import greșit nu mai blochează aplicația.
+- **Testele:** atacurile auditorului (H5–H8), deblocarea, recuperarea, seif vechi, mai multe ferestre, fișierele de test din etapa 0b.
 
-### Etapa 5 – Punctele rămase din audit
+### Etapa 5 – Punctele minore rămase
 
-| Punct | Ce se rezolvă |
-| --- | --- |
-| M1 | Formularul se păstrează criptat la blocare |
-| M2 | Se elimină alarmele false |
-| M3 | Un import greșit nu mai blochează aplicația |
-| M8 | Greutate reală și avertisment la IMC > 30; un pacient salvat cu valori vechi cere confirmare |
-| M5 | Rămâne neschimbat, prin decizie |
-| L2, L4, L5, L6, L7, L9, L11 | Punctele LOW rămase |
+Punctele LOW rămase din audit (L2, L4, L5, L6, L7, L9, L11). M5 rămâne neschimbat, prin decizie. Restul punctelor din fosta etapă 5 sunt mutate în etapele 2–4.
 
-### Etapa 6 – Build final și verificare
+### Etapa 6 – Final
 
-- Build-ul produce un singur `oncologie.html`, care merge din `file://`. Seiful rămâne inline, înaintea aplicației, iar programatorul în `srcdoc`.
-- Rulez toate testele: unitare, oracolul, compatibilitatea datelor, end-to-end.
-- Testez lansatorul `.bat` și actualizez `CITESTE-MA.txt`.
-- Un verificator independent face auditul final pe tot codul.
-- Urmează testele dumneavoastră. Apoi pull request-ul final în `main`.
+- Fișierul final `oncologie.html`.
+- Toate testele: unitare, diferențiale, mutații, referințe UI, compatibilitate, revenirea la versiunea veche.
+- Lansatorul `.bat` și `CITESTE-MA.txt`.
+- Auditul independent final pe tot codul.
+- **Testele dumneavoastră, o singură dată, pe versiunea finală.** Apoi pull request-ul în `main`.
 
 ## Estimare
 
-10–13 sesiuni de lucru, plus verificarea (aproximativ +30%). În calendar, 3–4 săptămâni. Versiunea actuală rămâne în uz până la final.
+Rămase după etapa 1:
+
+| Etapă | Sesiuni |
+| --- | --- |
+| 2 (2.0 + 2a + 2b + 2c) | 3–4 |
+| 3 | 1,5–2,5 |
+| 4 | 1 |
+| 5 | 0,5 |
+| 6 | 1, plus timpul de testare al utilizatorului |
+
+Total: aproximativ 7–9 sesiuni, plus verificarea. Versiunea actuală rămâne în uz până la final.
 
 ## Recomandările verificatorului (etapa 0) și unde sunt tratate
 
