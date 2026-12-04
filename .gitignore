@@ -25,3 +25,7 @@ dist-ssr
 
 # oracle harness build output
 tests/oracle/.cache/
+
+# stage 2 build output
+.build/
+dist-single/
