@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import JSZip from "jszip";
-import { openApp, vault, writeJson } from "./runner.mjs";
+import { openApp, vault, writeJson, FIXED_NOW } from "./runner.mjs";
 import { addAppt } from "./sched-ui.mjs";
 import { toScheduler } from "./probes.mjs";
 
@@ -24,6 +24,14 @@ async function docxText(file) {
   return xml.split(/<\/w:p>/).map((p) => [...p.matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>/g)].map((m) => m[1]).join("")).filter((s) => s.trim() !== "");
 }
 const main = (pg) => pg.innerText("main").then((t) => t.trim());
+// Form controls in <main>: what innerText leaves out (placeholders, values, disabled state).
+const controls = (pg) =>
+  pg.evaluate(() =>
+    [...document.querySelectorAll("main input, main textarea, main select, main button[role=combobox], main button[role=checkbox], main button[role=switch]")]
+      .filter((e) => e.type !== "hidden" && e.getClientRects().length)
+      .map((e) => [e.id || e.getAttribute("aria-label") || e.getAttribute("name") || e.tagName.toLowerCase(), e.getAttribute("placeholder") || "", e.value !== undefined && e.tagName !== "BUTTON" ? e.value : (e.innerText || "").trim(), e.getAttribute("data-state") || "", e.disabled ? "disabled" : ""].join(" | ")),
+  );
+const screen = async (pg) => ({ text: await main(pg), controls: await controls(pg) });
 // Every toast shown since the flow started, in order of appearance (toasts expire, so a
 // snapshot of the visible ones depends on timing).
 const toasts = (pg) => pg.evaluate(() => (window.__toastLog || []).slice());
@@ -60,12 +68,15 @@ async function fillPatient(pg, p = P) {
   await pg.fill("#creatinine", p.creat);
   await pg.waitForTimeout(500);
 }
-async function chooseRegimen(pg, cancer, name) {
+async function chooseCancer(pg, cancer) {
   await step(pg, 1);
   const card = pg.locator(`xpath=//*[normalize-space(text())=${JSON.stringify(cancer)}]/ancestor::*[.//button[normalize-space()='Selectează' or normalize-space()='Selectat']][1]`);
   const sel = card.getByRole("button", { name: "Selectează", exact: true });
   if (await sel.count()) await sel.first().click();
   await pg.waitForTimeout(500);
+}
+async function chooseRegimen(pg, cancer, name) {
+  await chooseCancer(pg, cancer);
   await pg.locator(`xpath=//*[normalize-space(text())=${JSON.stringify(name)}]/ancestor::*[.//button[normalize-space()='Calculează dozele']][1]//button[normalize-space()='Calculează dozele']`).first().click();
   await pg.waitForTimeout(900);
 }
@@ -106,29 +117,43 @@ const flows = {
   // Every step's visible text: empty app, then filled step by step, up to the generated sheet.
   async F1_step_texts(pg) {
     const r = { empty: {}, filled: {} };
-    for (let i = 0; i < 6; i++) { await step(pg, i); r.empty[STEPS[i]] = await main(pg); }
+    for (let i = 0; i < 6; i++) { await step(pg, i); r.empty[STEPS[i]] = await screen(pg); }
+    // Validation messages: invalid values typed into step 1, then cleared.
     await step(pg, 0);
+    await fillPatient(pg, { ...P, cnp: "1960515400013", weight: "500", height: "20", age: "130", creat: "0" });
+    await pg.locator("#lastName").focus();
+    await pg.waitForTimeout(500);
+    r.invalidPatient = await screen(pg);
     await fillPatient(pg);
-    r.filled[STEPS[0]] = await main(pg);
+    r.filled[STEPS[0]] = await screen(pg);
+    await chooseCancer(pg, "Breast Cancer");
+    r.regimenList = await screen(pg);
     await chooseRegimen(pg, "Breast Cancer", "AC-T (Neoadjuvant)");
-    r.afterChooseRegimen = await main(pg);
+    r.afterChooseRegimen = await screen(pg);
     await step(pg, 1);
-    r.filled[STEPS[1]] = await main(pg);
+    r.filled[STEPS[1]] = await screen(pg);
     await step(pg, 2);
-    r.filled[STEPS[2]] = await main(pg);
+    r.filled[STEPS[2]] = await screen(pg);
     await step(pg, 3);
-    r.filled[STEPS[3]] = await main(pg);
+    r.filled[STEPS[3]] = await screen(pg);
     await pg.getByText("Salvează dozele").last().click();
     await pg.waitForTimeout(400);
-    r.doseAfterSave = await main(pg);
+    r.doseAfterSave = await screen(pg);
+    // O20: opening step 5 from the stepper fills the next-cycle date, and with "auto-jump" on
+    // (the default) that change moves the wizard on to step 6. Both are recorded.
     await step(pg, 4);
-    r.filled[STEPS[4]] = await main(pg);
+    r.step5ViaStepper = await screen(pg);
+    await pg.getByText("Detalii tratament", { exact: true }).first().click();
+    await pg.waitForTimeout(700);
+    r.filled[STEPS[4]] = await screen(pg);
     await step(pg, 5);
-    r.filled[STEPS[5]] = await main(pg);
+    r.filled[STEPS[5] + " (before generating)"] = await screen(pg);
     await step(pg, 3);
     await pg.getByText("Generează fișa tratament").last().click();
     await pg.waitForTimeout(1500);
-    r.afterGenerate = await main(pg);
+    r.afterGenerate = await screen(pg);
+    if (!(await pg.getByText("Exportă DOCX").isVisible().catch(() => false))) await step(pg, 5);
+    r.filled[STEPS[5]] = await screen(pg);
     r.toasts = await toasts(pg);
     r.storage = await store(pg);
     return r;
@@ -180,14 +205,16 @@ const flows = {
     await step(pg, 3);
     r.staleScreen = await main(pg);
     r.generateEnabledWhenStale = await pg.getByText("Generează fișa tratament").last().isEnabled();
-    await pg.getByText("Generează fișa tratament").last().click().catch(() => {});
-    await pg.waitForTimeout(600);
     r.toastsWhenStale = await toasts(pg);
     const rec = pg.getByText("Recalculează", { exact: true });
     r.recalcButtons = await rec.count();
     if (r.recalcButtons) { await rec.first().click(); await pg.waitForTimeout(600); }
     r.afterRecalc = await main(pg);
     r.doseWorkAfter = (await store(pg)).form.doseWork;
+    r.generateEnabledAfterRecalc = await pg.getByText("Generează fișa tratament").last().isEnabled();
+    await pg.getByText("Salvează dozele").last().click();
+    await pg.waitForTimeout(400);
+    r.generateEnabledAfterSave = await pg.getByText("Generează fișa tratament").last().isEnabled();
     return r;
   },
   // Per-step "Salvează" button and its "Salvat ✓ hh:mm".
@@ -204,8 +231,8 @@ const flows = {
     await step(pg, 2);
     await addPev(pg, "Ser fiziologic 0.9% 100ml", ["Ondansetron", "Dexametazonă"]);
     // The app keys PEV groups by Date.now(); with the frozen clock two groups would share
-    // one id (a test artifact, not app behaviour), so step the frozen clock by one minute.
-    await pg.clock.setFixedTime(1796367600000 + 60000);
+    // one id (a test artifact, not app behaviour), so step the frozen clock by 1 ms.
+    await pg.clock.setFixedTime(FIXED_NOW.getTime() + 1);
     await addPev(pg, "Glucoză 5% 250ml", ["Famotidină i.v."]);
     const sup = await main(pg);
     const save = pg.getByTestId("save-support");
@@ -216,27 +243,32 @@ const flows = {
   // Deep link from a scheduler appointment: #/?regimen=&appt=&cycle=
   async F6_deep_link(pg) {
     const f = await toScheduler(pg);
-    await addAppt(pg, f, { cod: "Popescu Ion", tip: "Cură", dur: 180, da: "2026-12-04", ti: "10:00", tr: "Chimioterapie", loc: 1, iv: 21, prot: "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)", cn: 2 });
+    await addAppt(pg, f, { cod: "Popescu Ion", tip: "Cură", dur: 180, da: "2026-12-04", ti: "10:00", tr: "Chimioterapie", loc: 1, iv: 21, prot: "AC-T (Neoadjuvant) [Breast Cancer]", cn: 2 });
     const appt = await f.evaluate(() => JSON.parse(localStorage.getItem("onco_programator_v1")).find((a) => a.cod === "Popescu Ion"));
     const r = { appt };
-    await pg.evaluate((id) => { location.hash = `#/?regimen=ac-t-neoadj&appt=${id}&cycle=2`; }, appt.id);
+    const openCard = async (g) => {
+      await g.fill("#gd", "2026-12-04");
+      await g.dispatchEvent("#gd", "change");
+      await pg.waitForTimeout(300);
+      await g.locator(`#sc .ev[data-i="${appt.id}"]`).click();
+      await pg.waitForTimeout(200);
+      return (await g.innerText("#ls")).trim();
+    };
+    r.cardBefore = await openCard(f);
+    await f.locator("#ls [data-a=calc]").first().click();
     await pg.waitForTimeout(1200);
+    r.hash = await pg.evaluate(() => location.hash);
     r.onArrival = await main(pg);
     await fillPatient(pg);
     await pg.waitForTimeout(800);
     r.afterPatient = await main(pg);
+    r.hashAfterPatient = await pg.evaluate(() => location.hash);
     await step(pg, 1);
     r.regimenStep = await main(pg);
     await generate(pg);
     r.toasts = await toasts(pg);
     r.storage = await store(pg);
-    const g = await toScheduler(pg);
-    await g.fill("#gd", "2026-12-04");
-    await g.dispatchEvent("#gd", "change");
-    await pg.waitForTimeout(300);
-    await g.locator(`#sc .ev[data-i="${appt.id}"]`).click();
-    await pg.waitForTimeout(200);
-    r.schedulerCard = (await g.innerText("#ls")).trim();
+    r.schedulerCard = await openCard(await toScheduler(pg));
     return r;
   },
   // Next-cycle proposal created on generate, then withdrawn by unticking the box.

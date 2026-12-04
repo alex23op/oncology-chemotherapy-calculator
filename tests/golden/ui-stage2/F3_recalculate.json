@@ -7,6 +7,8 @@
   "key": "1960515400012|ac-t-neoadj|1",
   "saved": null
  },
+ "generateEnabledAfterRecalc": true,
+ "generateEnabledAfterSave": true,
  "generateEnabledWhenStale": false,
  "recalcButtons": 1,
  "saved": {

@@ -123,8 +123,10 @@ Revizuită pe 04.12.2026, după recenzia independentă a planului: [RECENZIE-PLA
 - **M8:** greutatea reală, cu avertisment la IMC > 30; un pacient salvat cu valori vechi cere confirmare.
 - Se șterg fișierele nefolosite și traducerile în engleză.
 - **Gata când:**
-  - partea strictă din cele 33 de scenarii de compatibilitate trece pe fișierul nou;
-  - fișierul nou se deschide corect din `file://`.
+  - fișierul nou se deschide corect din `file://`;
+  - în cele 33 de scenarii de compatibilitate trec seiful, programatorul, securitatea și căutarea pacienților;
+  - ecranele „Date pacient” și „Selectare regim” au aceeași structură (elemente, clase, texte) ca acum.
+  - Restul părții stricte (datele scrise la pornire: formularul reluat, propunerea ciclului) depinde de logica de la 2b și trece la sfârșitul etapei 2b.
 
 **2b – Îngrijiri suportive, Calcul doze, Detalii tratament:**
 - Grupele PEV, alegerea dozei, „Salvează dozele”, invalidarea la schimbarea datelor, propunerea ciclului următor.

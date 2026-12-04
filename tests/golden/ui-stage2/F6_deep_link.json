@@ -17,12 +17,16 @@
    {
     "d": false,
     "n": "Na/K/Ca"
+   },
+   {
+    "d": false,
+    "n": "Ecocardiografie/FEVS"
    }
   ],
   "cln": "",
   "cn": 2,
   "cod": "Popescu Ion",
-  "cyn": 0,
+  "cyn": 8,
   "da": "2026-12-04",
   "dur": 180,
   "fin": false,
@@ -31,57 +35,23 @@
   "loc": 1,
   "mo": "",
   "nt": "",
-  "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+  "pid": "ac-t-neoadj",
+  "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
   "st": "programat",
   "ti": "10:00",
   "tip": "Cură",
   "trat": "Chimioterapie",
   "upd": 1796367600000
  },
+ "cardBefore": "10:00–13:00 · Popescu Ion · 180 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] · ciclul 2 din 8\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnalize 0/5 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEcocardiografie/FEVS\nEfectuat\nAnulat\nCalculator\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (1)",
  "dialogs": [],
+ "hash": "#/?regimen=ac-t-neoadj&appt=1796367600000&cycle=2",
+ "hashAfterPatient": "#/",
  "onArrival": "1\n1. Date pacient\n2\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nDate pacient expanded\nSalvează pacientul\nDate pacient\nDate de identificare pacient\nNume de familie *\nPrenume *\nCNP *\nNumăr F.O. *\nDate antropometrice și clinice\nGreutate\nkg\nÎnălțime\ncm\nVârstă\nSex\nSelectați sexul\nCreatinină serică\nmg/dL\nDetalii pacient și tratament\nAplică prag BSA 2.0 m²\nSalvează\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
  "regimenStep": "✓\n1. Date pacient\n2\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nSelectare regim expanded\nSelectare tip cancer și regim\nCăutare tipuri de cancer\nCăutați tipuri de cancer și categorii\nBreast Cancer\nSolid Tumor\nSelectează\nLung Cancer\nLung Cancer\nSelectează\nHead & Neck Cancer\nSolid Tumor\nSelectează\nGynaecological Cancers\nGynaecology\nSelectează\nGenitourinary Cancers\nGenitourinary\nSelectează\nGastrointestinal Cancers\nGastrointestinal\nSelectează\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
- "schedulerCard": "10:00–13:00 · Popescu Ion · 180 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2\nFișă salvată: AC-T (Neoadjuvant), ciclul 1 (04.12.2026, 09:00)\nDoză cumulată Doxorubicină: 60 planificat mg/m² (limita 550, 11%)\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (1)",
+ "schedulerCard": "10:00–13:00 · Popescu Ion · 180 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] · ciclul 2 din 8\nFișă salvată: AC-T (Neoadjuvant), ciclul 1 (04.12.2026, 09:00)\nDoză cumulată Doxorubicină: 60 planificat mg/m² (limita 550, 11%)\nAnalize 0/5 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEcocardiografie/FEVS\nEfectuat\nAnulat\nCalculator\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (1)",
  "storage": {
   "appts": [
-   {
-    "an": [
-     {
-      "d": false,
-      "n": "Hemoleucogramă"
-     },
-     {
-      "d": false,
-      "n": "Creatinină/uree"
-     },
-     {
-      "d": false,
-      "n": "ALT/AST/bilirubină"
-     },
-     {
-      "d": false,
-      "n": "Na/K/Ca"
-     }
-    ],
-    "cln": "",
-    "cn": 2,
-    "cod": "Popescu Ion",
-    "cyn": 0,
-    "da": "2026-12-04",
-    "dur": 180,
-    "fin": false,
-    "id": "1796367600000",
-    "iv": 21,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "programat",
-    "ti": "10:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie",
-    "upd": 1796367600000
-   },
    {
     "an": [
      {
@@ -105,22 +75,22 @@
       "n": "Ecocardiografie/FEVS"
      }
     ],
+    "cln": "",
     "cn": 2,
     "cod": "Popescu Ion",
     "cyn": 8,
-    "da": "2026-12-25",
-    "dur": 120,
+    "da": "2026-12-04",
+    "dur": 180,
     "fin": false,
-    "id": "cmx8mvz40q6cy",
+    "id": "1796367600000",
     "iv": 21,
     "loc": 1,
     "mo": "",
     "nt": "",
     "pid": "ac-t-neoadj",
-    "pr": true,
     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
     "st": "programat",
-    "ti": "08:00",
+    "ti": "10:00",
     "tip": "Cură",
     "trat": "Chimioterapie",
     "upd": 1796367600000
@@ -632,7 +602,6 @@
   "Schemă pregătită\nCompletați datele pacientului; schema AC-T (Neoadjuvant) va fi selectată automat.",
   "Regim selectat\nAC-T (Neoadjuvant) selectat. Dozele au fost calculate pe baza datelor pacientului.",
   "Dozele au fost salvate",
-  "Ciclul următor a fost propus în programator\nCiclul 2: 25.12.2026, ora 08:00, pat 1. Rămâne „de confirmat” până îl confirmi în programator.",
   "Fișa de tratament a fost generată cu succes"
  ]
 }

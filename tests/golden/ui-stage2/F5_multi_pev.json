@@ -95,7 +95,7 @@
   ],
   "suggestedFilename": "fisa-tratament-1960515400012-ac-t-neoadjuvant--ciclul1-2026-12-04.docx"
  },
- "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAC-T (Neoadjuvant)\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-77\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nADM.\tMEDICAMENT\tDOZĂ\tCALE\tMOMENT / OBSERVAȚII\nPEV 1 · NaCl 0,9% 100 mL\n☐\tOndansetron\t8 mg\tIV\tcu 30 min înainte de chimioterapie\n☐\tDexametazonă\t8 mg\tIV\tcu 30 min înainte de chimioterapie\nPEV 2 · Glucoză 5% 250 mL\n☐\tFamotidină i.v.\t20 mg\tIV\tcu 30–60 min înainte de chimioterapie\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDoxorubicin\nIV · Ziua 1\n\t60 mg/m²\t118.8 mg\tNaCl 0,9%\t5–10 min\t☐\t…… / ……\n2\tCyclophosphamide\nIV · Ziua 1\n\t600 mg/m²\t1188 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……\n3\tPaclitaxel\nIV · Ziua 1\n\t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:01:00 · AC-T (Neoadjuvant) · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAC-T (Neoadjuvant)\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-77\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nADM.\tMEDICAMENT\tDOZĂ\tCALE\tMOMENT / OBSERVAȚII\nPEV 1 · NaCl 0,9% 100 mL\n☐\tOndansetron\t8 mg\tIV\tcu 30 min înainte de chimioterapie\n☐\tDexametazonă\t8 mg\tIV\tcu 30 min înainte de chimioterapie\nPEV 2 · Glucoză 5% 250 mL\n☐\tFamotidină i.v.\t20 mg\tIV\tcu 30–60 min înainte de chimioterapie\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDoxorubicin\nIV · Ziua 1\n\t60 mg/m²\t118.8 mg\tNaCl 0,9%\t5–10 min\t☐\t…… / ……\n2\tCyclophosphamide\nIV · Ziua 1\n\t600 mg/m²\t1188 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……\n3\tPaclitaxel\nIV · Ziua 1\n\t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · AC-T (Neoadjuvant) · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
  "storage": {
   "appts": [
    {
@@ -127,7 +127,7 @@
     "da": "2026-12-25",
     "dur": 120,
     "fin": false,
-    "id": "cmx8mx9eoz3ad",
+    "id": "cmx8mvz41z3ad",
     "iv": 21,
     "loc": 1,
     "mo": "",
@@ -139,7 +139,7 @@
     "ti": "08:00",
     "tip": "Cură",
     "trat": "Chimioterapie",
-    "upd": 1796367660000
+    "upd": 1796367600001
    }
   ],
   "form": {
@@ -413,7 +413,7 @@
         "solvent": "Soluție NaCl 0.9% 100ml"
        },
        {
-        "id": "group-1796367660000",
+        "id": "group-1796367600001",
         "medications": [
          {
           "category": "Blocant al receptorilor H2",
@@ -700,7 +700,7 @@
        "solvent": "Soluție NaCl 0.9% 100ml"
       },
       {
-       "id": "group-1796367660000",
+       "id": "group-1796367600001",
        "medications": [
         {
          "category": "Blocant al receptorilor H2",
@@ -751,7 +751,7 @@
     "lastRegimenId": "ac-t-neoadj",
     "lastRegimenName": "AC-T (Neoadjuvant)",
     "lastTreatmentDate": "2026-12-04",
-    "savedAt": 1796367660000,
+    "savedAt": 1796367600001,
     "sex": "male",
     "weight": "80",
     "weightUnit": "kg"
@@ -796,11 +796,11 @@
      }
     ],
     "fullName": "Popescu Ion",
-    "id": "1796367660000-wde3z",
+    "id": "1796367600001-wde3z",
     "premeds": [],
     "regimenId": "ac-t-neoadj",
     "regimenName": "AC-T (Neoadjuvant)",
-    "savedAt": 1796367660000,
+    "savedAt": 1796367600001,
     "treatmentDate": "2026-12-04"
    }
   ]
