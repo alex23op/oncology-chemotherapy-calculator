@@ -20,6 +20,11 @@ Data: 2026-12-04. Inventarul de pornire este în [INVENTAR.md](INVENTAR.md).
 | Volumul de solvent (O15) | Se alege la „Calcul doze”; fișa și verificarea concentrației folosesc volumul ales (04.12.2026) |
 | Numele medicamentelor (O16) | Afișate în română pe ecran și pe fișă; numele în engleză rămân cheie internă; lista se verifică de medic (04.12.2026) |
 | Numărul ciclului (O17) | Se salvează ca număr (04.12.2026) |
+| Alarma din rotunjire (O1) | Alarmă doar când depășirea e mai mare decât pasul de rotunjire (0,05 mg); depășirile reale rămân semnalate (04.12.2026) |
+| „Toate ciclurile” (O3) | Primul ciclu propus e cel mai devreme azi, următoarele se calculează de la el, iar întârzierea se afișează (04.12.2026) |
+| Fișă cu alt nume (O2) | Dozele ei nu se adună la cumulative; se afișează avertisment (04.12.2026) |
+| Verificatorul independent | Verificare completă după fiecare parte a etapei (2a, 2b, 2c); la 2c verifică și etapa 2 în ansamblu (04.12.2026) |
+| Lista numelor în română (O16) | O verifică utilizatorul, în documentul de audit (04.12.2026) |
 | Lovable | Nu se mai folosește |
 | GitHub | Branch `pas5-rescriere`, cu pull request la fiecare etapă |
 
@@ -133,7 +138,7 @@ Revizuită pe 04.12.2026, după recenzia independentă a planului: [RECENZIE-PLA
   - fișa și Word-ul pentru toate cele 194 de regimuri sunt identice cu versiunea actuală, în afara diferențelor decise;
   - versiunea actuală citește tot ce scrie cea nouă (regula 6);
   - testele `test:core:diff` și `mutants.mjs` trec, adică ecranele nu fac calcule proprii.
-- Urmează verificatorul independent și pull request-ul.
+- Verificatorul independent rulează după 2a, după 2b și după 2c. La 2c verifică și etapa 2 în ansamblu. Urmează pull request-ul.
 
 ### Etapa 3 – Programatorul
 
