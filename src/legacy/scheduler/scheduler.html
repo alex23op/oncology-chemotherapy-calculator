@@ -1,0 +1,104 @@
+<h1>Programator oncologie <a href="calculator.html" target="calculator" style="font-size:13px;font-weight:400;margin-left:8px">Calculator</a></h1>
+<p class="note">Datele rămân doar pe acest calculator (în browser și în fișierul ales de tine) și nu sunt trimise nicăieri. Păstrează fișierul într-un loc protejat.</p>
+
+<div class="card bkn" id="bkn" hidden></div>
+
+<div class="card"><input id="q" type="search" placeholder="Caută pacient (cod sau nume)" autocomplete="off"><div id="qr"></div></div>
+
+<div class="card">
+<div class="nav"><button id="pv">‹</button><b id="mt"></b><button id="nx">›</button></div>
+<div class="grid" id="gr"></div>
+<div class="leg" id="lg"></div>
+<div class="bar"><button id="td">Azi</button></div>
+</div>
+
+<div class="card" id="al2" hidden></div>
+<div class="card" id="al" hidden></div>
+
+<div class="card">
+<div class="top"><b id="dt"></b><input type="date" id="gd" style="width:auto;flex:0 0 auto"></div>
+<div class="bar" style="margin:6px 0 0"><button class="p" id="add">+ Programare</button><button id="prtb">Tipărește ziua</button><button id="prf">Listă farmacie</button><button id="undo" hidden>↶ Revino</button><span class="vt"><button id="vd">Zi</button><button id="vw">Săptămână</button></span></div>
+<div id="bn"></div>
+<div class="card" id="sr" hidden style="margin:8px 0 0"></div>
+<div class="sc" id="sc"></div>
+<div id="ls" style="margin-top:8px"></div>
+<details id="blk" style="margin-top:10px"><summary style="cursor:pointer;color:var(--ac);font-size:13px">Blochează zi / interval (concediu, sărbătoare, pat defect)</summary>
+<div class="row"><div><label>De la</label><input type="date" id="ba"></div><div><label>Până la (opțional)</label><input type="date" id="bb"></div></div>
+<label>Motiv</label><input id="bm" placeholder="ex. sărbătoare legală">
+<div class="bar"><button class="p" id="bkb">Blochează</button></div></details>
+</div>
+
+<details class="card" id="fb">
+<summary id="ft">Programare nouă</summary>
+<div class="mu fnote" id="fnote"></div>
+<label>Pacient (cod sau nume)</label><input id="cod" placeholder="ex. P-014 sau Popescu I.">
+<div class="row">
+<div><label>Tip</label><select id="tip"></select></div>
+<div><label>Durată (minute)</label><input id="dur" type="number" min="5" step="5" value="120"></div>
+<div><label>Data</label><input id="da" type="date"></div>
+<div><label>Ora</label><input id="ti" type="time" value="08:00"></div>
+</div>
+<div class="bar" id="qd" style="margin-top:6px"><span class="mu" style="align-self:center">Data:</span><button data-d="7">+7 zile</button><button data-d="14">+14</button><button data-d="21">+21</button><button data-d="28">+28</button></div>
+<div class="bar" id="db" style="margin-top:6px"><button data-m="30">30</button><button data-m="60">60</button><button data-m="90">90</button><button data-m="120">120</button><button data-m="180">180</button><button data-m="240">240</button></div>
+<div id="cW">
+<div class="row">
+<div><label>Tip tratament</label><select id="tr"></select></div>
+<div><label>Pat</label><select id="lc"></select></div>
+</div>
+<div class="row">
+<div><label>Interval până la următoarea cură (zile)</label><input id="iv" type="number" min="1" value="21"></div>
+<div><label class="ck" style="margin-top:26px"><input type="checkbox" id="fin"> Ultima cură / tratament încheiat</label></div>
+</div>
+<div class="row">
+<div><label>Protocol terapeutic</label><input id="pr" list="pl" placeholder="ex. FOLFOX6" autocomplete="off"></div>
+<div><label>Ciclul nr.</label><input id="cn" type="number" min="1"></div>
+</div>
+<datalist id="pl"></datalist>
+<div class="mu" id="pi" style="margin-top:6px"></div>
+<label>Analize și markeri necesari (bifează ce trebuie verificat)</label>
+<div id="anBox" class="an"></div>
+</div>
+<div id="iW"><label>Reevaluare imagistică peste</label>
+<select id="rv"><option value="8">8 săptămâni</option><option value="10">10 săptămâni</option><option value="12" selected>12 săptămâni</option><option value="26">6 luni</option><option value="0">Nu mai e nevoie</option></select></div>
+<div class="row"><div><label>Statut</label><select id="st"></select></div><div><label>Motiv (amânare, reducere de doză etc.)</label><input id="mo"></div></div>
+<label>Schemă / note (ciclu etc.)</label><textarea id="nt" rows="2"></textarea>
+<div id="xW"><label>Toxicitate la această programare (grad 0–4, scara CTCAE; 0 = fără)</label>
+<div class="mu" id="toxprev"></div>
+<div id="toxg" class="toxg"></div></div>
+<label>Notițe clinice</label><textarea id="cln" rows="3" placeholder="ex. reducere de doză, decizii, observații"></textarea>
+<div class="mu" id="clnprev"></div>
+<div class="bar"><button class="p" id="sv">Salvează</button><button id="cx">Anulează</button></div>
+</details>
+
+<div class="card">
+<label style="margin-top:0">Număr de paturi pentru cure</label>
+<input id="cap" type="number" min="1" value="4" style="max-width:120px">
+<label>Salvare automată într-un fișier de pe calculator (Chrome/Edge)</label>
+<div class="bar" style="margin-top:0"><button id="fnew">Fișier nou</button><button id="fopen">Deschide fișier</button><button id="frec" hidden>Reconectează fișierul</button></div>
+<div class="mu" id="fst" style="margin-top:6px"></div>
+<div class="cuw"><label>Calculator: fișier sau adresă (implicit calculator.html, din același folder)</label>
+<input id="cu" placeholder="calculator.html" autocomplete="off"></div>
+<details style="margin-top:10px" id="cumd"><summary style="cursor:pointer;color:var(--ac);font-size:13px">Doze cumulative: antracicline, oxaliplatin, bleomicină, mitomicină (limite și doze anterioare)</summary>
+<div class="mu" style="margin-top:6px">Doza cumulativă se calculează din fișele curelor marcate „efectuat” (doza finală ÷ BSA). Fiecare medicament se adună separat, fără echivalări. Bleomicina se adună în unități (fără împărțire la BSA). Limita este cea din aplicația ta sau valoarea pe care o setezi aici; fără limită nu se face nicio comparație.</div>
+<div style="margin-top:8px"><b>Limite (mg/m²; bleomicină: unități)</b> – gol = valoarea din aplicație, 0 = fără limită</div>
+<div id="cuml" class="toxg"></div>
+<div style="margin-top:10px"><b>Doză anterioară din afara aplicației</b> (mg/m², se adaugă la total)</div>
+<div class="row"><div><label>Pacient (același nume ca în programări)</label><input id="cpn" list="cpl"><datalist id="cpl"></datalist></div><div><label>Medicament</label><select id="cpk"></select></div></div>
+<div class="row"><div><label>Doză anterioară (mg/m²; bleomicină: unități)</label><input id="cpv" type="number" min="0" step="1"></div><div class="bar" style="align-self:end"><button id="cpa">Salvează doza anterioară</button></div></div>
+<div id="cpr"></div>
+</details>
+<details style="margin-top:10px" id="bkd"><summary style="cursor:pointer;color:var(--ac);font-size:13px">Copii de siguranță</summary>
+<div class="bar"><button id="dnew">Folder pentru copii zilnice</button><button id="drec" hidden>Reconectează folderul</button></div>
+<div class="mu" id="bst" style="margin-top:6px"></div>
+<div class="mu" style="margin-top:8px"><b>Fișe de tratament salvate local</b> (pentru lista de farmacie; conțin date de pacient): <span id="shs"></span></div>
+<div class="bar"><button id="shp">Șterge fișele mai vechi de 30 de zile</button><button id="sha">Șterge toate fișele</button></div>
+<div class="mu" style="margin-top:8px">Copii automate păstrate în acest browser (ultimele 40):</div>
+<div id="bl"></div></details>
+<details style="margin-top:10px" id="hsd"><summary style="cursor:pointer;color:var(--ac);font-size:13px">Istoric modificări</summary><div id="hl"></div></details>
+<div class="bar"><button id="ex">Export</button><button id="im">Import</button><input type="file" id="fl" accept="application/json" hidden></div>
+</div>
+
+<div id="mg" class="mgb" hidden><div class="mgc" role="dialog" aria-modal="true"><b>Datele din fișier diferă de cele din acest browser</b>
+<div id="mgt" class="mu" style="margin:8px 0"></div>
+<div class="bar"><button class="p" id="mgm">Combină (recomandat)</button><button id="mgf">Folosește fișierul</button><button id="mgb">Folosește datele din browser</button></div></div></div>
+<div id="prt"></div>

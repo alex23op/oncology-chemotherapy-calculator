@@ -1,0 +1,912 @@
+{
+  "wizard": {
+    "steps": {
+      "patient": "Date pacient",
+      "regimen": "Selectare regim",
+      "support": "Îngrijiri suportive",
+      "doses": "Calcul doze",
+      "treatment": "Detalii tratament",
+      "review": "Revizuire & Print"
+    }
+  },
+  "header": {
+    "title": "Onco-Cal",
+    "subtitle": "Calculator de doze oncologice",
+    "language": "Limbă",
+    "english": "Engleză",
+    "romanian": "Română",
+    "alpha": "Versiune alpha",
+    "alphaHint": "Versiune alpha, în testare. Verificați independent toate dozele."
+  },
+  "index": {
+    "toasts": {
+      "patientDataRequired": {
+        "title": "Date pacient necesare",
+        "description": "Introduceți mai întâi informațiile pacientului pentru a calcula dozele."
+      },
+      "regimenSelected": {
+        "title": "Regim selectat",
+        "description": "{{name}} selectat. Dozele au fost calculate pe baza datelor pacientului."
+      },
+      "exportSuccess": {
+        "title": "Export reușit",
+        "description": "Calculul dozelor a fost pregătit pentru export."
+      },
+      "deepLinkPending": {
+        "title": "Schemă pregătită",
+        "description": "Completați datele pacientului; schema {{name}} va fi selectată automat."
+      },
+      "exportError": {
+        "title": "Eroare la export",
+        "description": "Datele tratamentului sunt incomplete sau exportul a eșuat."
+      },
+      "scheduled": {
+        "title": "Ciclul următor a fost propus în programator",
+        "description": "Ciclul {{n}}: {{date}}, ora {{time}}, pat {{bed}}. Rămâne „de confirmat” până îl confirmi în programator.{{shift}}"
+      },
+      "needNextDate": {
+        "title": "Alege data următorului ciclu",
+        "description": "Schema nu are un interval cunoscut. Alege data în pasul „Detalii tratament”, ca ciclul să fie propus în programator."
+      },
+      "noSlot": {
+        "title": "Nu s-a găsit loc în programator",
+        "description": "Niciun loc liber în 14 zile după {{date}}. Programează manual."
+      },
+      "withdrawn": "Propunerea din programator a fost retrasă"
+    },
+    "disclaimer": {
+      "title": "Versiune alpha – avertisment clinic",
+      "body": "Aplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei."
+    },
+    "seo": {
+      "title": "Onco-Cal – Calculator doze oncologice",
+      "description": "Calculați doze oncologice, premedicație și imprimați protocoale clinice de chimioterapie."
+    }
+  },
+  "patientForm": {
+    "title": "Date pacient",
+    "firstName": "Prenume",
+    "lastName": "Nume de familie",
+    "firstNamePlaceholder": "Introduceți prenumele",
+    "lastNamePlaceholder": "Introduceți numele de familie",
+    "weight": "Greutate",
+    "height": "Înălțime",
+    "age": "Vârstă",
+    "sex": "Sex",
+    "male": "Masculin",
+    "female": "Feminin",
+    "creatinine": "Creatinină serică",
+    "placeholders": {
+      "enterWeight": "Introduceți greutatea",
+      "enterHeight": "Introduceți înălțimea",
+      "enterAge": "Introduceți vârsta",
+      "enterCreatinine": "Introduceți creatinina",
+      "selectSex": "Selectați sexul"
+    },
+    "units": {
+      "kg": "kg",
+      "lbs": "lbs",
+      "cm": "cm",
+      "in": "in",
+      "mgdl": "mg/dL",
+      "umoll": "μmol/L"
+    },
+    "calculatedBSA": "ASC calculată",
+    "duBoisNote": "Conform formulei DuBois (validat)",
+    "creatinineClearance": "Clearance creatinină",
+    "cgNote": "Conform formulei Cockcroft-Gault (validat)"
+  },
+  "printableProtocol": {
+    "headerTitle": "Protocol de premedicație pentru chimioterapie",
+    "regimen": "Regim",
+    "emetogenicRisk": "Risc emetogen",
+    "patientWeight": "Greutatea pacientului",
+    "dosage": "Dozaj",
+    "route": "Cale",
+    "timing": "Moment",
+    "duration": "Durată",
+    "clinicalRationale": "Rațiune clinică",
+    "generated": "Generat",
+    "totalAgents": "Număr total agenți",
+    "noAgents": "Nu au fost selectați agenți pentru protocol",
+    "footerNote": "Acest protocol este generat automat și trebuie revizuit de un profesionist din domeniul sănătății înainte de utilizare.",
+    "otherCategory": "Altele",
+    "premedSupport": "Premedicație și profilaxie suportivă"
+  },
+  "clinicalSheet": {
+    "mainTitle": "PROTOCOL TRATAMENT CHIMIOTERAPIC",
+    "subtitle": "Ghid de pregătire și administrare clinică",
+    "patientId": "CNP",
+    "foNumber": "Nr. F.O.",
+    "patientName": "Nume pacient",
+    "treatmentDate": "Data tratamentului",
+    "regimen": "Regim",
+    "cycle": "Ciclu #",
+    "weight": "Greutate",
+    "bsa": "ASC",
+    "crcl": "ClCr",
+    "nextCycleDate": "Data următorului ciclu",
+    "schedule": "Program",
+    "regimenDetails": "Detalii regim chimioterapic",
+    "calculatedDose": "Doză calculată",
+    "finalDose": "Doză finală",
+    "dilution": "Diluație",
+    "preparation": "Preparare",
+    "doseAdjustment": "Ajustare doză",
+    "notes": "Note",
+    "emetogenicRiskSection": "Clasificare risc emetogen",
+    "riskBadge": "RISC EMETOGEN {{level}}",
+    "acutePhase": "Fază acută (0-24h)",
+    "delayedPhase": "Fază întârziată (24-120h)",
+    "premedTitle": "Premedicație și îngrijiri suportive",
+    "antiemeticTherapy": "Terapie antiemetică",
+    "infusionProphylaxis": "Profilaxia reacțiilor la perfuzie",
+    "giProtection": "Protecție gastrointestinală",
+    "organProtection": "Protecție de organ",
+    "additionalSupport": "Îngrijiri suportive suplimentare",
+    "dose": "Doză",
+    "indication": "Indicație",
+    "rationale": "Rațiune",
+    "clinicalNotesHeader": "Note clinice",
+    "pharmacyVerification": "Verificare farmacie",
+    "preparedBy": "Pregătit de:",
+    "dateTime": "Dată/Ora:",
+    "signature": "Semnătură:",
+    "nursingVerification": "Verificare asistență medicală",
+    "verifiedBy": "Verificat de:",
+    "generatedLabel": "Generat:",
+    "documentVersion": "Versiunea documentului:",
+    "disclaimer": "Document generat de o versiune alpha a aplicației. Verificați independent toate calculele."
+  },
+  "compactSheet": {
+    "noDrugsCalculated": "Nu s-au calculat medicamente",
+    "mainTitle": "FIȘA DE TRATAMENT CHIMIOTERAPIC",
+    "subtitle": "Protocol standardizat de administrare",
+    "patientData": "DATE PACIENT",
+    "chemotherapyRegimen": "REGIM CHIMIOTERAPIC",
+    "chemotherapyDrugs": "MEDICAMENTE CHIMIOTERAPICE",
+    "premedSupport": "PREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE",
+    "pevGroups": "Grupări PEV",
+    "individualPremedications": "Premedicații Individuale",
+    "clinicalVerification": "VERIFICĂRI CLINICE",
+    "clinicalNotes": "OBSERVAȚII CLINICE",
+    "fullName": "Nume și Prenume",
+    "cnp": "CNP",
+    "foNumber": "Nr. FO",
+    "cycleNumber": "Ciclu nr.",
+    "weight": "Greutate (kg)",
+    "bsa": "BSA (m²)",
+    "treatmentDate": "Data tratament",
+    "creatinineClearance": "ClCr (mL/min)",
+    "protocolName": "Denumire Protocol",
+    "schedule": "Program",
+    "emetogenicRisk": "Risc Emetogen",
+    "drug": "Medicament",
+    "calculatedDose": "Doză Calculată",
+    "finalDose": "Doză Finală",
+    "route": "Calea",
+    "day": "Zi",
+    "duration": "Durată",
+    "solvent": "Solvent",
+    "pevNumber": "Nr. PEV",
+    "medications": "Medicamente",
+    "administered": "Administrat",
+    "medication": "Medicament",
+    "dose": "Doză",
+    "timing": "Ora",
+    "category": "Categoria",
+    "function": "Funcție",
+    "nameAndSurname": "Nume și Prenume",
+    "dateTime": "Data / Ora",
+    "signature": "Semnătură",
+    "preparingPharmacist": "Preparare Farmacist",
+    "verifyingNurse": "Verificare Asistent",
+    "verifyingPhysician": "Verificare Medic",
+    "administeringNurse": "Administrare Asistent",
+    "generated": "Generat",
+    "page": "Pagina",
+    "completionNote": "Această fișă trebuie completată și semnată înainte de administrarea tratamentului",
+    "footer": "Protocol generat de calculator. Verificați toate calculele înainte de administrare. Versiunea documentului: {{date}}",
+    "additionalSupport": "Suport suplimentar",
+    "antiemeticTherapy": "Terapie antiemetică",
+    "clinicalNotesHeader": "Note clinice",
+    "crcl": "Clearance creatinină",
+    "cycle": "Ciclul",
+    "date": "Data",
+    "dilution": "Diluție",
+    "disclaimer": "Document generat de o versiune alpha a aplicației. Verificați independent toate calculele.",
+    "documentVersion": "Versiunea documentului",
+    "doseAdjustment": "Ajustarea dozei",
+    "generatedLabel": "Generat",
+    "giProtection": "Protecție gastrică",
+    "given": "Administrat",
+    "infusionProphylaxis": "Profilaxia reacțiilor la perfuzie",
+    "na": "N/A",
+    "notes": "Note",
+    "nursingVerification": "Verificare asistent medical",
+    "organProtection": "Protecția organelor",
+    "patientId": "CNP pacient",
+    "pharmacyVerification": "Verificare farmacie",
+    "premedTitle": "Premedicație și îngrijiri suportive",
+    "preparation": "Preparare",
+    "preparedBy": "Pregătit de",
+    "print": "Tipărește",
+    "rationale": "Justificare",
+    "regimen": "Schemă",
+    "regimenDetails": "Detalii schemă",
+    "verifiedBy": "Verificat de"
+  },
+  "docx": {
+    "headerTitle": "PROTOCOL TRATAMENT CHIMIOTERAPIC",
+    "premedHeaderTitle": "Protocol de premedicație pentru chimioterapie",
+    "patientName": "Nume pacient:",
+    "patientId": "CNP:",
+    "regimen": "Regim:",
+    "cycle": "Ciclu:",
+    "date": "Data:",
+    "nextCycleDate": "Data următorului ciclu:",
+    "foNumber": "Nr. F.O.:",
+    "generated": "Generat:",
+    "pageOf": "Pagina {{page}} din {{count}}",
+    "confidential": "DOCUMENT MEDICAL CONFIDENȚIAL"
+  },
+  "cancerSelector": {
+    "title": "Selectare tip cancer și regim",
+    "searchLabel": "Căutare tipuri de cancer",
+    "searchPlaceholder": "Căutați după tip de cancer sau categorie...",
+    "select": "Selectează",
+    "selected": "Selectat",
+    "subcategory": "Subcategorie Cancer",
+    "subcategoryPlaceholder": "Selectați o subcategorie",
+    "categories": {
+      "neoadjuvant": "Neoadjuvant",
+      "adjuvant": "Adjuvant",
+      "advanced": "Avansat",
+      "metastatic": "Metastatic",
+      "maintenance": "Întreținere",
+      "general": "General"
+    },
+    "subcategories": {
+      "all": "Toate Subcategoriile",
+      "Colorectal": "Colorectal",
+      "Gastric": "Gastric",
+      "Esophageal": "Esofagian",
+      "Pancreatic": "Pancreatic",
+      "NSCLC": "Cancer Pulmonar Non-Microcelular",
+      "SCLC": "Cancer Pulmonar Microcelular",
+      "Ovarian": "Ovarian",
+      "Endometrial": "Endometrial",
+      "Cervical": "Cervical",
+      "Prostate": "Prostată",
+      "Renal": "Renal",
+      "Urothelial": "Urotelial"
+    },
+    "contextualSearch": "Căutare în {subcategory}",
+    "contextualSearchPlaceholder": "Căutați după numele regimului sau medicament (ex. Oxaliplatin, mFOLFOX6)",
+    "contextualSearchAria": "Căutați regimuri după nume sau medicament în {subcategory}",
+    "contextualSearchHelp": "Căutați regimuri după nume sau medicament în subcategoria selectată",
+    "globalSearchHelp": "Căutați tipuri de cancer și categorii",
+    "noResults": "Niciun regim găsit pentru \"{term}\" în {subcategory}",
+    "noSearchResults": "Niciun regim găsit pentru \"{term}\" în {subcategory}",
+    "dataError": "Eroare la încărcarea datelor despre tipurile de cancer",
+    "loading": "Se încarcă tipurile de cancer...",
+    "retry": "Reîncercați",
+    "meta": {
+      "schedule": "Program",
+      "cycles": "Cicluri",
+      "calculateDoses": "Calculează dozele",
+      "drugs": "Medicamente",
+      "noRegimens": "Nu există regimuri disponibile pentru criteriile selectate.",
+      "noResults": "Nu s-au găsit tipuri de cancer care să corespundă căutării."
+    }
+  },
+  "treatmentDetails": {
+    "title": "Detalii Tratament",
+    "addToScheduler": "Propune ciclul următor în programator (de confirmat)",
+    "lastCycle": "Acesta este ultimul ciclu al schemei: nu se propune alt ciclu.",
+    "willPropose": "Ciclul {{n}} va fi propus în programator pe {{date}} sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.",
+    "needDate": "Schema nu are un interval cunoscut: alege data următorului ciclu de mai sus ca să fie propus în programator.",
+    "chooseDate": "Alege data"
+  },
+  "doseCalculator": {
+    "title": "Calcul Doze",
+    "patientDetailsTitle": "Detalii Pacient și Tratament",
+    "fullNameLabel": "Nume și prenume",
+    "fullNamePlaceholder": "Introduceți numele complet",
+    "cnpLabel": "CNP",
+    "cnpPlaceholder": "Introduceți CNP-ul de 13 cifre",
+    "invalidCNP": "Vă rugăm să introduceți un CNP valid de 13 cifre",
+    "foNumberLabel": "Număr F.O.",
+    "foNumberPlaceholder": "Introduceți numărul foii de observație",
+    "cycleLabel": "Număr ciclu",
+    "invalidCycle": "Număr ciclu invalid pentru regim",
+    "treatmentDateLabel": "Data administrării",
+    "nextCycleDateLabel": "Data următorului ciclu",
+    "suggestedNextCycle": "Sugerat automat",
+    "useCalculated": "Folosește",
+    "bsaThreshold": "Prag BSA (m²)",
+    "bsaThresholdHelp": "BSA calculată: {bsa} m² | Prag utilizat pentru calcule: {threshold} m²",
+    "patientSummary": "Rezumat Pacient",
+    "drugCalculations": "Calculele de doze",
+    "calculatedDose": "Doză calculată",
+    "percentageAdjustment": "Reducere (%)",
+    "percentageAdjustmentAria": "Introduceți procentul de reducere pentru {drug}",
+    "reductionPercentage": "Reducere (%)",
+    "reductionPlaceholder": "ex: 10, 25 (pentru reducere)",
+    "finalDose": "Doză finală",
+    "finalDoseAria": "Introduceți doza finală pentru {drug}",
+    "solvent": "Solvent",
+    "solventAria": "Selectați solventul pentru {drug}",
+    "solventGlucose100": "Soluție glucoză 5% 100ml",
+    "solventGlucose250": "Soluție glucoză 5% 250ml",
+    "solventGlucose500": "Soluție glucoză 5% 500ml",
+    "solventNaCl100": "Soluție NaCl 0.9% 100ml",
+    "solventNaCl250": "Soluție NaCl 0.9% 250ml",
+    "solventNaCl500": "Soluție NaCl 0.9% 500ml",
+    "administrationDuration": "Timp de administrare",
+    "administrationDurationAria": "Introduceți timpul de administrare pentru {{drug}}",
+    "administrationDurationPlaceholder": "ex: 30 minute, 1-2 ore",
+    "solventWater": "Apă pentru preparate injectabile",
+    "notesAria": "Adăugați note pentru {drug}",
+    "totalReduction": "Reducere totală",
+    "edit": "Editează",
+    "save": "Salvează",
+    "notes": "Note",
+    "addNotesPlaceholder": "Adăugați note pentru ajustarea dozei...",
+    "clinicalNotes": "Note clinice",
+    "clinicalNotesPlaceholder": "Introduceți observații clinice...",
+    "exportCalculations": "Exportă Calculele",
+    "finalizeAndContinue": "Finalizează și Continuă",
+    "noRegimenSelected": "Nu a fost selectat niciun regim",
+    "metrics": {
+      "cycles": "Total cicluri"
+    },
+    "generateSheet": "Generează fișa tratament",
+    "exportData": "Exportă date",
+    "exportDocx": "Exportă DOCX",
+    "print": "Printează",
+    "orientation": "Orientare",
+    "portrait": "Portret",
+    "landscape": "Peisaj",
+    "patientIdLabel": "ID pacient *",
+    "patientIdPlaceholder": "Introduceți ID-ul pacientului",
+    "autoNextCycle": "Calculează automat din regim",
+    "applyBsaCap": "Aplică limită ASC",
+    "maxBsa": "ASC maximă",
+    "safety": "Siguranță",
+    "calendar": "Calendar",
+    "chemoDrugs": "Medicamente chimioterapice",
+    "standardDose": "Doză standard",
+    "prepAndAdmin": "Pregătire și administrare",
+    "diluent": "Diluant",
+    "selectSolvent": "Selectați solventul",
+    "unifiedSelector.solvent": "Solvent",
+    "doseCalculator.selectSolvent": "Selectează solventul",
+    "solventGroups.title": "Grupare PEV",
+    "solventGroups.addGroup": "Adaugă PEV nou",
+    "solventGroups.pevNumber": "PEV {{number}}",
+    "solventGroups.individual": "Medicamente individuale",
+    "solventGroups.unassigned": "Medicamente neasignate",
+    "solventGroups.dropHere": "Trageți medicamentele aici pentru a le grupa",
+    "solventGroups.noIndividual": "Niciun medicament individual",
+    "solventGroups.unassignedHelp": "Aceste medicamente trebuie să fie asignate la un grup sau mutate la administrarea individuală.",
+    "solventGroups.selectMedications": "Selectează medicamentele pentru acest PEV",
+    "solventGroups.validation.title": "Vă rugăm să corectați următoarele probleme:",
+    "solventGroups.validation.noSolvent": "{{pev}} PEV: Niciun solvent selectat",
+    "solventGroups.validation.emptyPev": "{{pev}} PEV: Niciun medicament asignat",
+    "solvents": {
+      "normalSaline100": "Ser fiziologic 0.9% 100ml",
+      "normalSaline250": "Ser fiziologic 0.9% 250ml",
+      "normalSaline500": "Ser fiziologic 0.9% 500ml",
+      "dextrose5_100": "Glucoză 5% 100ml",
+      "dextrose5_250": "Glucoză 5% 250ml",
+      "dextrose5_500": "Glucoză 5% 500ml",
+      "ringer": "Soluție Ringer"
+    },
+    "protocolSuggest": "Sugestie din protocol",
+    "adminDuration": "Durata administrării",
+    "notesPlaceholder": "Adăugați note pentru ajustarea dozei...",
+    "treatmentSheetTitle": "Fișă de tratament clinic",
+    "reminders": {
+      "title": "Recomandări importante",
+      "items": [
+        "Verificați greutatea și înălțimea pacientului înainte de administrare",
+        "Verificați contraindicațiile sau interacțiunile medicamentoase",
+        "Luați în considerare modificări de doză pentru disfuncții de organ",
+        "Asigurați administrarea corectă a premedicațiilor",
+        "Generați și revizuiți fișa de tratament clinic înainte de a continua"
+      ]
+    },
+    "emptyState": "Selectați un tip de cancer și un regim pentru a calcula dozele.",
+    "toasts": {
+      "enterCnpBeforeExport": "Introduceți un CNP înainte de export",
+      "enterPatientIdBeforeExport": "Introduceți un ID pacient înainte de export",
+      "noCalcsToExport": "Nu există calcule disponibile pentru export",
+      "exportSuccess": "Protocolul de tratament a fost generat cu succes",
+      "exportFailed": "Eroare la exportul protocolului de tratament",
+      "enterCnpBeforePrint": "Introduceți un CNP înainte de tipărire",
+      "enterPatientIdBeforePrint": "Introduceți un ID pacient înainte de tipărire",
+      "generateSheetNeedCnp": "Introduceți un CNP pentru a genera fișa de tratament",
+      "generateSheetNeedCalcs": "Nu există calcule de doză. Asigurați-vă că regimul este selectat și datele pacientului sunt introduse.",
+      "sheetGenerated": "Fișa de tratament a fost generată cu succes",
+      "dataExported": "Date exportate cu succes"
+    },
+    "doseAlert": {
+      "highDose": "Atenție! Doza este cu {{percentage}}% mai mare decât doza calculată",
+      "continueHighDose": "Continuă cu doza dorită",
+      "reviewDose": "Revizuiește doza"
+    },
+    "cancel": "Anulează",
+    "adjustedDose": "Doză ajustată",
+    "adjustPercentAria": "Introduceți procentul de ajustare pentru {{drug}}",
+    "reductionPercentAria": "Introduceți procentul de reducere pentru {{drug}}",
+    "editsSaved": "Modificările au fost salvate cu succes",
+    "fillPatientData": "Vă rugăm să completați datele pacientului în secțiunea \"Date pacient\"",
+    "enterCnp": "Vă rugăm să introduceți CNP-ul pacientului",
+    "enterName": "Vă rugăm să introduceți numele pacientului",
+    "noCalculations": "Nu există calcule de doze disponibile",
+    "sheetGenerated": "Fișa de tratament a fost generată cu succes",
+    "doseIncreaseWarning": "Atenție! Doza pentru {{drug}} este cu {{percent}}% mai mare decât doza calculată. Verificați și confirmați dacă doza este corectă.",
+    "understood": "Am înțeles",
+    "choice": {
+      "alert": "Doza următoarelor medicamente are interval sau doză de încărcare: {{drugs}}. Alegeți doza pentru pacient; fișa nu se poate genera până atunci.",
+      "blocked": "Alegeți doza pentru: {{drugs}}, înainte de a genera fișa",
+      "rangeHint": "Doza are interval ({{min}}–{{max}} {{unit}}). Alegeți doza pentru acest pacient.",
+      "loadingHint": "Doză de încărcare și doză de întreținere. Alegeți doza pentru acest ciclu (ciclul {{cycle}}).",
+      "lower": "Limita inferioară",
+      "upper": "Limita superioară",
+      "loading": "Încărcare",
+      "maintenance": "Întreținere",
+      "recommended": "recomandat pentru ciclul {{cycle}}",
+      "custom": "Altă valoare",
+      "outOfRange": "Valoarea trebuie să fie între {{min}} și {{max}}",
+      "pending": "Doză nealeasă",
+      "chosen": "Doză aleasă: {{value}} {{unit}}"
+    },
+    "saveDoses": "Salvează dozele",
+    "dosesSaved": "Dozele au fost salvate",
+    "recalculate": "Recalculează",
+    "staleSaved": "Datele pacientului (greutate, înălțime, vârstă sau creatinină) s-au schimbat după salvarea dozelor. Dozele afișate sunt cele salvate și pot fi vechi."
+  },
+  "safetyAlerts": {
+    "allClear": "Toate verificările de siguranță au fost trecute",
+    "title": "Alerte de siguranță clinică",
+    "counts": {
+      "critical": "{{count}} critice",
+      "warning": "{{count}} avertismente",
+      "info": "{{count}} informări"
+    },
+    "recommendation": "Recomandare",
+    "references": "Referințe",
+    "actions": {
+      "acknowledge": "Confirmă",
+      "override": "Suprascrie"
+    },
+    "dialog": {
+      "overrideTitle": "Suprascriere alertă de siguranță",
+      "overrideDesc": "Urmează să suprascrieți o alertă de siguranță de severitate {{severity}}.{{requiresJustification}}",
+      "requiresJustification": " Este necesară o justificare clinică.",
+      "clinicalJustification": "Justificare clinică *",
+      "placeholder": "Introduceți justificarea clinică pentru a suprascrie această alertă...",
+      "cancel": "Anulează",
+      "overrideAlert": "Suprascrie alerta"
+    }
+  },
+  "emetogenicRiskClassifier": {
+    "title": "Clasificarea riscului emetogen",
+    "description": "Evaluarea riscului de greață și vărsături pe baza regimului de chimioterapie",
+    "overall": "Risc emetogen global:",
+    "acute": "Acut (0-24h):",
+    "delayed": "Întârziat (24-120h):",
+    "individual": "Evaluarea riscului pe medicamente",
+    "guidelinesTitle": "Ghiduri clinice:",
+    "guidelinesBody": "Clasificare bazată pe NCCN 2024, ASCO 2020 și MASCC/ESMO 2023 pentru utilizarea antiemeticelor în oncologie. Nivelurile de risc determină strategiile adecvate de profilaxie antiemetică."
+  },
+  "unifiedProtocolSelector": {
+    "customInstructions": "Instrucțiuni personalizate",
+    "customInstructionsPlaceholder": "Adăugați instrucțiuni speciale sau modificări la protocol...",
+    "protocolSummary": "Rezumat protocol:",
+    "premedicationsSelected": "premedicații selectate",
+    "includesRequired": "Include medicamente obligatorii.",
+    "categoryLabels": {
+      "antiemeticTherapy": "Terapie antiemetică",
+      "antihistamine": "Antihistaminic (H1)",
+      "muscarinicAntagonist": "Antagonist muscarinic"
+    },
+    "timingLabels": {
+      "30MinutesBefore": "30 minute înainte",
+      "1HourBefore": "1 oră înainte",
+      "2HoursBefore": "2 ore înainte"
+    }
+  },
+  "datePicker": {
+    "selectDate": "Selectați data"
+  },
+  "antiemeticSelector": {
+    "title": "Selecție protocol antiemetic",
+    "description": "Profilaxie antiemetică bazată pe dovezi pentru regimuri cu risc emetogen {{riskLevel}}",
+    "tabs": {
+      "recommended": "Recomandate",
+      "all": "Toate protocoalele",
+      "individual": "Agenți individuali"
+    },
+    "agentsLabel": "Agenți ({{count}})",
+    "viewDetails": "Vezi detalii clinice",
+    "acuteManagement": "MANAGEMENT ACUT",
+    "delayedManagement": "MANAGEMENT ÎNTÂRZIAT",
+    "rationale": "RAȚIUNE",
+    "guidelinesLabel": "Ghiduri:",
+    "alerts": {
+      "recommended": "Protocoale recomandate specific pentru regimul curent pe baza ghidurilor.",
+      "none": "Nu există protocoale specifice recomandate pentru această combinație. Revizuiți toate protocoalele sau selectați agenți individuali."
+    },
+    "individualHelper": "Selectați agenți antiemetici individuali pentru a crea un protocol personalizat. Niveluri de dovezi: IA (cel mai înalt), IB, IC, IIA, IIB, IIIA, IIIB (cel mai scăzut).",
+    "summaryTitle": "Sumar protocol antiemetic selectat",
+    "mechanismLabel": "Mecanism:",
+    "noteLabel": "Notă:"
+  },
+  "validation": {
+    "titles": {
+      "error": "Eroare de validare",
+      "warning": "Avertisment clinic"
+    },
+    "weightNaN": "Greutatea trebuie să fie un număr valid",
+    "weightMin": "Greutatea trebuie să fie cel puțin {{min}} kg",
+    "weightMax": "Greutatea nu poate depăși {{max}} kg",
+    "pediatricWeight": "Greutate pediatrică - verificați protocoalele de dozare",
+    "highWeight": "Greutate mare - luați în considerare limitarea dozei pentru ASC > {{bsaCap}} m²",
+    "heightNaN": "Înălțimea trebuie să fie un număr valid",
+    "heightMin": "Înălțimea trebuie să fie cel puțin {{min}} cm",
+    "heightMax": "Înălțimea nu poate depăși {{max}} cm",
+    "ageNaN": "Vârsta trebuie să fie un număr valid",
+    "ageMin": "Vârsta trebuie să fie cel puțin {{min}}",
+    "ageMax": "Vârsta nu poate depăși {{max}} ani",
+    "pediatricPatient": "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice",
+    "elderlyPatient": "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată",
+    "bsaLow": "ASC scăzută - verificați calculele și luați în considerare protocoalele pediatrice",
+    "bsaHigh": "ASC ridicată - luați în considerare limitarea dozei la 2.2 m² pentru unele medicamente",
+    "crclSevere": "Insuficiență renală severă - luați în considerare reducerea dozei sau evitarea nefrotoxice",
+    "crclModerateSevere": "Insuficiență renală moderat-severă - poate fi necesară ajustarea dozei",
+    "crclMildModerate": "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea",
+    "creatinineNaN": "Creatinina trebuie să fie un număr valid",
+    "creatinineLow": "Creatinină neobișnuit de mică - verificați valorile de laborator",
+    "creatinineHigh": "Creatinină sever crescută - luați în considerare consult nefrologie",
+    "missingDoseParams": "Parametri de calcul al dozei lipsă",
+    "calculatedDosePositive": "{{drug}}: Doza calculată trebuie să fie pozitivă",
+    "doseExtremelyLow": "{{drug}}: Doza calculată ({{dose}} {{unit}}) este extrem de mică (< 10% din standard)",
+    "doseLow": "{{drug}}: Doză mică detectată ({{dose}} {{unit}}) - verificați calculul",
+    "doseExceedsMax": "{{drug}}: Doza calculată ({{dose}} {{unit}}) depășește limita maximă sigură (200% din standard)",
+    "doseHigh": "{{drug}}: Doză mare detectată ({{dose}} {{unit}}) - luați în considerare limitarea dozei",
+    "doxorubicinCumulative": "{{drug}}: Luați în considerare monitorizarea dozei cumulative (curent: {{dose}} mg)",
+    "cisplatinHigh": "{{drug}}: Doză de cisplatină mare - asigurați hidratare și monitorizare adecvată",
+    "incompatibleSolvent": "Solvent incompatibil cu acest medicament",
+    "solventError": "Eroare solvent"
+  },
+  "i18nPrompt": {
+    "detectedRo": "Am detectat limba română în browser. Doriți să treceți la română?",
+    "yes": "Da",
+    "no": "Nu"
+  },
+  "premedSelector": {
+    "title": "Selector protocol premedicație",
+    "tabs": {
+      "protocols": "Protocoale",
+      "individual": "Individual",
+      "solvents": "Solvenți",
+      "selected": "Selectate ({{count}})"
+    },
+    "quickTip": "Selectare rapidă protocoale standard pe baza medicamentelor chimioterapice",
+    "clearAll": "Șterge tot",
+    "addProtocol": "Adaugă protocol",
+    "added": "Adăugat",
+    "selectByCategory": "Selectați premedicații individuale pe categorie",
+    "required": "Necesar",
+    "standard": "Standard",
+    "dilution": "Diluție",
+    "duration": "Durată",
+    "note": "Notă",
+    "selectSolvent": "Selectați solventul pentru",
+    "solvent": "Solvent",
+    "noneSelected": "Nu ați selectat premedicații. Folosiți alte tab-uri pentru a selecta protocoale sau medicamente individuale.",
+    "reviewSelected": "Revizuiți premedicațiile selectate",
+    "remove": "Elimină",
+    "categories": {
+      "antiemetic": "Antiemetic",
+      "corticosteroid": "Corticosteroid",
+      "antihistamine": "Antihistamin",
+      "h2_blocker": "Blocant H2",
+      "other": "Altele"
+    }
+  },
+  "unifiedSelector": {
+    "title": "Protocol de premedicație și îngrijiri suportive",
+    "tabs": {
+      "recommendations": "Recomandări",
+      "categories": "Toate Categoriile",
+      "solvents": "Solvenți",
+      "grouping": "Grupare",
+      "selected": "Protocol Selectat"
+    },
+    "recommendations": {
+      "title": "Protocoale Recomandate",
+      "description": "Recomandări bazate pe dovezi pentru {{drugs}} cu risc emetogen {{risk}}",
+      "noRecommendations": "Nu există recomandări specifice pentru acest regim",
+      "apply": "Aplică Toate Recomandările",
+      "clear": "Șterge Toate Selecțiile"
+    },
+    "riskBadge": "Risc {{level}}",
+    "selectedCount": "{{count}} Selectate",
+    "recommendationsDesc": "Recomandări bazate pe dovezi pentru {{drugs}} cu risc emetogen {{risk}}.",
+    "applyAll": "Aplică Toate Recomandările ({{count}})",
+    "emptySelected": "Nu sunt selectați agenți. Alegeți din recomandări sau răsfoiți categoriile pentru a construi protocolul.",
+    "selectedHeader": "Protocol selectat pentru {{drugs}} - {{count}} agenți",
+    "specificFor": "Specific pentru",
+    "noAgentsForSolvents": "Nu sunt selectați agenți pentru solvenți.",
+    "required": "Necesar",
+    "optional": "Opțional",
+    "categories": {
+      "cinv": {
+        "name": "Agenți antiemetici pentru CINV",
+        "description": "Antagoniști 5-HT3, antagoniști NK1, corticosteroizi, olanzapină pentru greață/vărsături induse de chimioterapie"
+      },
+      "cholinergic": {
+        "name": "Management sindrom colinergic",
+        "description": "Agenți pentru simptome colinergice produse de anumite chimioterapice"
+      },
+      "diarrhea": {
+        "name": "Agenți pentru controlul diareei",
+        "description": "Managementul diareei întârziate în anumite regimuri"
+      },
+      "infusion_reaction": {
+        "name": "Profilaxia reacțiilor la perfuzie",
+        "description": "Prevenirea reacțiilor de hipersensibilitate și la perfuzie"
+      },
+      "gastroprotection": {
+        "name": "Gastroprotecție",
+        "description": "Protecție gastrică în utilizarea steroizilor sau chimioterapii iritante gastric"
+      },
+      "organ_protection": {
+        "name": "Agenți protectori de organ",
+        "description": "Nefroprotecție, cardioprotecție și uroprotecție"
+      },
+      "tumor_lysis": {
+        "name": "Profilaxia sindromului de liza tumorală",
+        "description": "Prevenirea sindromului de liza tumorală la pacienți cu risc crescut"
+      },
+      "growth_factors": {
+        "name": "Factori de creștere hematologici",
+        "description": "Suport pentru funcția măduvei și recuperarea celulelor sanguine"
+      },
+      "nutrition": {
+        "name": "Suport nutrițional și vitamine",
+        "description": "Aminoacizi și vitamine adjuvante pentru îngrijire suportivă"
+      }
+    },
+    "solvent": "Solvent"
+  },
+  "solventGroups": {
+    "description": "Grupează medicamentele care pot fi administrate în aceeași pungă de solvent pentru o administrare mai eficientă.",
+    "pevTitle": "Perfuzii Endovenoase (PEV)",
+    "addNewPev": "Adaugă PEV nou",
+    "pevNumber": "PEV {{number}}",
+    "individual": "Medicamente individuale",
+    "unassigned": "Medicamente neasignate",
+    "dropHere": "Lasă medicamentele aici pentru a le grupa",
+    "noIndividual": "Nu există medicamente individuale",
+    "unassignedHelp": "Aceste medicamente trebuie asignate unui grup sau mutate pentru administrare individuală.",
+    "validation": {
+      "title": "Te rog corectează următoarele probleme:",
+      "noSolvent": "PEV {{pev}}: Nu este selectat solventul",
+      "emptyPev": "PEV {{pev}}: Nu sunt asignate medicamente"
+    },
+    "noSolvent": "Fără solvent",
+    "selectMedsFor": "Selectează medicamente pentru PEV",
+    "selectMedsPlaceholder": "Selectează medicamente pentru acest PEV...",
+    "searchMed": "Caută medicament...",
+    "noMedsFound": "Nu s-au găsit medicamente",
+    "moreCount": "+{{count}} mai multe",
+    "selectedCount": "{{count}} selectate",
+    "clearAll": "Șterge toate",
+    "selectedMeds": "Medicamente selectate",
+    "optional": "opțional",
+    "medications": "Medicamente în grup",
+    "addMedications": "Adaugă medicamente",
+    "notes": "Note",
+    "notesPlaceholder": "Adăugați informații suplimentare despre acest PEV...",
+    "toVerify": "de verificat"
+  },
+  "calendar": {
+    "title": "Calendar tratament",
+    "cycleLabel": "Ciclu {{number}}",
+    "overview": {
+      "infusions": "Infuzii",
+      "labs": "Analize de laborator",
+      "monitoring": "Monitorizare",
+      "urgent": "Urgent"
+    },
+    "next30Days": "Următoarele 30 de zile",
+    "badges": {
+      "today": "Astăzi",
+      "past": "Trecut",
+      "inDays": "în {{count}} zile"
+    },
+    "legendTitle": "Tipuri de evenimente",
+    "legend": {
+      "infusion": "Infuzie/Injecție",
+      "lab": "Laborator",
+      "imaging": "Investigații imagistice",
+      "monitoring": "Monitorizare",
+      "visit": "Vizită/Programare",
+      "gcsf": "G-CSF"
+    },
+    "events": {
+      "cycleDay": "Ciclu {{cycle}} Ziua {{day}}",
+      "chemoAdministration": "Administrare chimioterapie",
+      "pretreatmentLabs": "Analize înainte de tratament",
+      "labsDesc": "Hemogramă completă, biochimie, evaluare toxicitate",
+      "gcsfTitle": "Injecție G-CSF",
+      "gcsfDesc": "Suport cu factori de creștere",
+      "cardiacTitle": "Funcție cardiacă",
+      "cardiacDesc": "ECO sau MUGA - evaluare FEVS",
+      "audioTitle": "Audiometrie",
+      "audioDesc": "Evaluare auz – ototoxicitate la cisplatină",
+      "restagingTitle": "Investigații de restadializare",
+      "restagingDesc": "CT torace/abdomen/pelvis – evaluare răspuns",
+      "cycleStart": "Început ciclu {{cycle}}",
+      "cycleStartDesc": "Începe următorul ciclu de tratament"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "subtitle": "Ups! Pagina nu a fost găsită",
+    "backHome": "Înapoi la Acasă"
+  },
+  "errors": {
+    "criticalToastTitle": "Eroare clinică critică",
+    "criticalToastDesc": "A apărut o eroare critică în {{context}}. Reîncărcați și raportați această problemă.",
+    "criticalTitle": "Eroare clinică critică",
+    "componentErrorTitle": "Eroare componentă",
+    "inComponent": "în {{context}}",
+    "criticalCardBody": "A apărut o eroare critică ce poate afecta calculele clinice sau siguranța.",
+    "criticalCardReload": "Reîncărcați aplicația și raportați imediat această problemă.",
+    "componentErrorBody": "Această componentă a întâmpinat o eroare și nu a putut fi încărcată corect.",
+    "tryAgain": "Încearcă din nou",
+    "reloadApp": "Reîncarcă aplicația",
+    "devInfo": "Informații pentru dezvoltatori",
+    "genericComponentLoadFailed": "A apărut o problemă la încărcarea acestei componente.",
+    "labels": {
+      "error": "Eroare:",
+      "stack": "Stack:",
+      "componentStack": "Stack componentă:",
+      "errorDetails": "Detalii eroare"
+    },
+    "headerFailed": "Antetul nu s-a încărcat",
+    "patientFormFailed": "Formularul pacientului nu s-a încărcat",
+    "cancerSelectorFailed": "Selectorul de tip cancer nu s-a încărcat",
+    "doseCalculatorFailed": "Calculatorul de doze nu s-a încărcat",
+    "emetogenicRiskFailed": "Secțiunea de risc emetogen nu s-a putut încărca",
+    "reviewFailed": "Secțiunea de verificare și tipărire nu s-a putut încărca",
+    "treatmentDetailsFailed": "Formularul de detalii tratament nu s-a putut încărca"
+  },
+  "biomarker": {
+    "title": "Testare biomarkeri",
+    "panelTitle": "Panou de testare biomarkeri",
+    "noPanel": "Nu există panou de biomarkeri pentru acest tip de cancer și stadiu",
+    "turnaround": "Timp de răspuns",
+    "tissueReq": "Cerințe de țesut",
+    "requiredTitle": "Biomarkeri necesari",
+    "requiredDesc": "Acești biomarkeri sunt esențiali pentru alegerea tratamentului",
+    "recommendedTitle": "Biomarkeri recomandați",
+    "recommendedDesc": "Biomarkeri suplimentari care pot ghida deciziile terapeutice",
+    "status": {
+      "unknown": "Necunoscut",
+      "positive": "Pozitiv",
+      "negative": "Negativ",
+      "wildType": "Tip sălbatic",
+      "mutated": "Mutat",
+      "amplified": "Amplificat",
+      "high": "Ridicat",
+      "low": "Scăzut"
+    },
+    "allRequiredTested": "Toți biomarkerii necesari au fost testați",
+    "requiredTestedCount": "{{done}}/{{total}} biomarkeri necesari testați",
+    "completeProfile": "Finalizează profilul de biomarkeri",
+    "completeRequired": "Finalizează testările necesare"
+  },
+  "smartNav": {
+    "title": "Setări navigare inteligentă",
+    "autoCollapse": "Restrângere automată",
+    "autoCollapseDesc": "Restrânge automat secțiunile completate",
+    "autoJump": "Navigare automată",
+    "autoJumpDesc": "Navighează automat la următoarea secțiune",
+    "calendarFirst": "Calendar primul",
+    "calendarFirstDesc": "Afișează calendarul înaintea formularelor"
+  },
+  "units": {
+    "fiole": "fiole",
+    "comprimate": "comprimate",
+    "flacoane": "flacoane",
+    "mg": "mg",
+    "ml": "ml",
+    "unitCount": "Număr de unități",
+    "unitType": "Tip unitate",
+    "userNotes": "Note utilizator",
+    "userNotesPlaceholder": "Introduceți notele de administrare...",
+    "selectType": "Selectați tipul"
+  },
+  "search": {
+    "premedications": "Caută premedicații...",
+    "filterByCategory": "Filtrează după categorie",
+    "allCategories": "Toate categoriile"
+  },
+  "categories": {
+    "antiemetic": "Antiemetic",
+    "antihistamine": "Antihistaminic",
+    "corticosteroid": "Corticosteroid",
+    "anticholinergic": "Anticolinergic"
+  },
+  "timing": {
+    "minutesBefore": "{{minutes}} minute înainte",
+    "hourBefore": "1 oră înainte",
+    "hoursBefore": "{{hours}} ore înainte",
+    "minBefore": "{{minutes}} min înainte",
+    "beforeChemotherapy": "înainte de chimioterapie",
+    "beforeInfusion": "înainte de perfuzie",
+    "beforeDose": "înainte de doză",
+    "loadingDose": "Doză inițială",
+    "daily": "zilnic",
+    "onceDailyOnEmptyStomach": "o dată pe zi pe stomacul gol",
+    "hourBeforeOrAfterMeals": "cu 1 oră înainte sau după mese"
+  },
+  "solvents": {
+    "normalSaline": "Ser fiziologic 0.9%",
+    "dextrose5": "Glucoză 5%",
+    "ringer": "Soluție Ringer",
+    "waterForInjection": "Apă pentru preparate injectabile",
+    "normalSalineShort": "ser fiziologic",
+    "dextrose5Short": "glucoză 5%"
+  },
+  "pdf": {
+    "headerTitle": "PROTOCOL TRATAMENT CHIMIOTERAPIC",
+    "premedHeaderTitle": "Protocol de premedicație pentru chimioterapie",
+    "patientName": "Nume pacient:",
+    "nextCycleDate": "Data următorului ciclu:",
+    "foNumber": "Nr. F.O.:",
+    "patientId": "CNP:",
+    "regimen": "Regim:",
+    "cycle": "Ciclu:",
+    "date": "Data:",
+    "generated": "Generat:",
+    "pageOf": "Pagina {{page}} din {{count}}",
+    "confidential": "DOCUMENT MEDICAL CONFIDENȚIAL"
+  },
+  "reductionPercent": "Reducere %",
+  "adjustedDose": "Doză ajustată",
+  "protocolSelector": {
+    "title": "Protocol de premedicație",
+    "noRegimenSelected": "Selectați mai întâi un regim."
+  },
+  "common": {
+    "print": "Tipărește",
+    "save": "Salvează",
+    "saved": "Salvat",
+    "savedAt": "Salvat ✓ {{time}}"
+  },
+  "mobileActions": {
+    "generate": "Generează",
+    "export": "Exportă"
+  },
+  "patientSearch": {
+    "loaded": "Date încărcate pentru {{name}}. Verifică greutatea, înălțimea și creatinina înainte de calcul.",
+    "nothingToSave": "Completează mai întâi numele pacientului.",
+    "saved": "Pacient salvat: {{name}}",
+    "confirmRemove": "Ștergi pacientul {{name}} din lista salvată? Fișele deja generate nu se șterg.",
+    "placeholder": "Caută pacient salvat după nume sau CNP",
+    "saveCurrent": "Salvează pacientul",
+    "none": "Niciun pacient găsit.",
+    "empty": "Nu există pacienți salvați încă. Se salvează automat când generezi o fișă.",
+    "cycle": "ciclul",
+    "noRegimen": "fără schemă salvată",
+    "remove": "Șterge pacientul"
+  }
+}
