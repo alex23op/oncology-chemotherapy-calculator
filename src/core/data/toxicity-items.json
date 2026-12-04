@@ -1,0 +1,54 @@
+[
+  {
+    "key": "nausea",
+    "label": "Greață"
+  },
+  {
+    "key": "vomit",
+    "label": "Vărsături"
+  },
+  {
+    "key": "diarrhea",
+    "label": "Diaree"
+  },
+  {
+    "key": "mucositis",
+    "label": "Mucozită"
+  },
+  {
+    "key": "neuropathy",
+    "label": "Neuropatie periferică"
+  },
+  {
+    "key": "neutropenia",
+    "label": "Neutropenie"
+  },
+  {
+    "key": "thrombocytopenia",
+    "label": "Trombocitopenie"
+  },
+  {
+    "key": "anemia",
+    "label": "Anemie"
+  },
+  {
+    "key": "fever",
+    "label": "Febră / infecție"
+  },
+  {
+    "key": "fatigue",
+    "label": "Astenie"
+  },
+  {
+    "key": "hfs",
+    "label": "Sindrom mână-picior"
+  },
+  {
+    "key": "rash",
+    "label": "Erupție cutanată"
+  },
+  {
+    "key": "alopecia",
+    "label": "Alopecie"
+  }
+]

@@ -1,0 +1,4933 @@
+{
+ "checks": [
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600.01,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²",
+    "Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m² • Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600.01,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600.01,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²",
+    "Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m² • Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600.01,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²",
+    "Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m² • Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600.01,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²",
+    "Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 175 mg/m² • Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600.01,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 80 mg/m²",
+    "Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (300.0 mg/m²) depășește limita recomandată de 80 mg/m² • Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 600.01,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": null,
+   "finalAlert": null,
+   "notes": "⚠ Concentrație 1.20 mg/mL în 500 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 599.9,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 599.9,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 599.9,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 599.9,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 599.9,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 599.9,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 80 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (299.9 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 599.9,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 500
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 0
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 0
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 0
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 0
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 0
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 0
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "selectedVolume": 0
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "volume": 250
+   },
+   "checks": [
+    "Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "volume": 250
+   },
+   "checks": [
+    "Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "volume": 250
+   },
+   "checks": [
+    "Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null,
+   "notes": "⚠ Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "volume": 250
+   },
+   "checks": [
+    "Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "volume": 250
+   },
+   "checks": [
+    "Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "volume": 250
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²",
+    "Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m² • Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "volume": 250
+   },
+   "checks": [
+    "Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+   ],
+   "cx": null,
+   "finalAlert": null,
+   "notes": "⚠ Concentrație 1.40 mg/mL în 250 mL: depășește 1.2 mg/mL. Alege un volum de solvent mai mare."
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350.01,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350.01,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350.01,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350.01,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350.01,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350.01,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350.01,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 350,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 349.99,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 349.99,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 349.99,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 349.99,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 349.99,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 349.99,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 349.99,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.04,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.04,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.04,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.04,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.04,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.04,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.04,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.06,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.06,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.06,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.06,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.06,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 175 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.06,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [
+    "Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 80 mg/m²"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Premedication required. Monitor neuropathy, hypersensitivity reactions.",
+    "warning": "Doza calculată de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 80 mg/m²"
+   },
+   "notes": "⚠ Doza finală de Paclitaxel (175.5 mg/m²) depășește limita recomandată de 80 mg/m²"
+  },
+  {
+   "G": {
+    "calculatedDose": 351,
+    "doseAlert": {
+     "isExceeded": true
+    },
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 351.06,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 999,
+    "originalDosage": "175",
+    "pendingChoice": true
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 999,
+    "originalDosage": "175",
+    "pendingChoice": true
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 999,
+    "originalDosage": "175",
+    "pendingChoice": true
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 999,
+    "originalDosage": "175",
+    "pendingChoice": true
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 999,
+    "originalDosage": "175",
+    "pendingChoice": true
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 999,
+    "originalDosage": "175",
+    "pendingChoice": true
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 999,
+    "originalDosage": "175",
+    "pendingChoice": true
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 0,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 0,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 0,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 0,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 0,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 0,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 0,
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": "abc",
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": "abc",
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": "abc",
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": "abc",
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": "abc",
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": "abc",
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "calculatedDose": 350,
+    "drug": {
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": "abc",
+    "originalDosage": "175",
+    "pendingChoice": false
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.05,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.05,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.05,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.05,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.05,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.05,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.05,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": null,
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.05 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.06,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.06,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.06,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.06,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.06,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.06,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "PO",
+     "unit": "mg"
+    },
+    "finalDose": 300.06,
+    "originalDosage": "300"
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": null,
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (300.06 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "oral",
+     "unit": "mg"
+    },
+    "finalDose": 300.04,
+    "originalDosage": "300"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "oral",
+     "unit": "mg"
+    },
+    "finalDose": 300.04,
+    "originalDosage": "300"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "oral",
+     "unit": "mg"
+    },
+    "finalDose": 300.04,
+    "originalDosage": "300"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "oral",
+     "unit": "mg"
+    },
+    "finalDose": 300.04,
+    "originalDosage": "300"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "oral",
+     "unit": "mg"
+    },
+    "finalDose": 300.04,
+    "originalDosage": "300"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "oral",
+     "unit": "mg"
+    },
+    "finalDose": 300.04,
+    "originalDosage": "300"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "Olaparib",
+     "route": "oral",
+     "unit": "mg"
+    },
+    "finalDose": 300.04,
+    "originalDosage": "300"
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "p.o.",
+     "unit": "mg"
+    },
+    "finalDose": 250,
+    "originalDosage": "300,5"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "p.o.",
+     "unit": "mg"
+    },
+    "finalDose": 250,
+    "originalDosage": "300,5"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "p.o.",
+     "unit": "mg"
+    },
+    "finalDose": 250,
+    "originalDosage": "300,5"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "p.o.",
+     "unit": "mg"
+    },
+    "finalDose": 250,
+    "originalDosage": "300,5"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "p.o.",
+     "unit": "mg"
+    },
+    "finalDose": 250,
+    "originalDosage": "300,5"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "p.o.",
+     "unit": "mg"
+    },
+    "finalDose": 250,
+    "originalDosage": "300,5"
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "p.o.",
+     "unit": "mg"
+    },
+    "finalDose": 250,
+    "originalDosage": "300,5"
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "IV/PO",
+     "unit": "mg"
+    },
+    "finalDose": 250
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "IV/PO",
+     "unit": "mg"
+    },
+    "finalDose": 250
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "IV/PO",
+     "unit": "mg"
+    },
+    "finalDose": 250
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "IV/PO",
+     "unit": "mg"
+    },
+    "finalDose": 250
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "IV/PO",
+     "unit": "mg"
+    },
+    "finalDose": 250
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "IV/PO",
+     "unit": "mg"
+    },
+    "finalDose": 250
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "IV/PO",
+     "unit": "mg"
+    },
+    "finalDose": 250
+   },
+   "checks": [
+    "Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+   ],
+   "cx": null,
+   "finalAlert": null,
+   "notes": "⚠ Medicament oral cu doză fixă: doza de pe fișă (250 mg) diferă de doza din protocol (300 mg)."
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "PO",
+     "unit": "mg/m²"
+    },
+    "finalDose": 250
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "PO",
+     "unit": "mg/m²"
+    },
+    "finalDose": 250
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "PO",
+     "unit": "mg/m²"
+    },
+    "finalDose": 250
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "PO",
+     "unit": "mg/m²"
+    },
+    "finalDose": 250
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "PO",
+     "unit": "mg/m²"
+    },
+    "finalDose": 250
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "PO",
+     "unit": "mg/m²"
+    },
+    "finalDose": 250
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "300",
+     "name": "X",
+     "route": "PO",
+     "unit": "mg/m²"
+    },
+    "finalDose": 250
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "8",
+     "name": "Trastuzumab",
+     "unit": "mg/kg"
+    },
+    "finalDose": 648
+   },
+   "checks": [
+    "Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Monitor LVEF. HER2 testing required.",
+    "warning": "Doza calculată de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   },
+   "notes": "⚠ Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "8",
+     "name": "Trastuzumab",
+     "unit": "mg/kg"
+    },
+    "finalDose": 648
+   },
+   "checks": [
+    "Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   ],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Monitor LVEF. HER2 testing required.",
+    "warning": "Doza calculată de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   },
+   "notes": "⚠ Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "8",
+     "name": "Trastuzumab",
+     "unit": "mg/kg"
+    },
+    "finalDose": 648
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "8",
+     "name": "Trastuzumab",
+     "unit": "mg/kg"
+    },
+    "finalDose": 648
+   },
+   "checks": [
+    "Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Monitor LVEF. HER2 testing required.",
+    "warning": "Doza calculată de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   },
+   "notes": "⚠ Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "8",
+     "name": "Trastuzumab",
+     "unit": "mg/kg"
+    },
+    "finalDose": 648
+   },
+   "checks": [
+    "Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Monitor LVEF. HER2 testing required.",
+    "warning": "Doza calculată de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   },
+   "notes": "⚠ Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "8",
+     "name": "Trastuzumab",
+     "unit": "mg/kg"
+    },
+    "finalDose": 648
+   },
+   "checks": [
+    "Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Monitor LVEF. HER2 testing required.",
+    "warning": "Doza calculată de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+   },
+   "notes": "⚠ Doza finală de Trastuzumab (8.1 mg/kg) depășește limita recomandată de 8 mg/kg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "8",
+     "name": "Trastuzumab",
+     "unit": "mg/kg"
+    },
+    "finalDose": 648
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "AUC7",
+     "name": "Carboplatin",
+     "unit": "AUC"
+    },
+    "finalDose": 816.5
+   },
+   "checks": [
+    "Doza finală de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Use Calvert formula: dose = AUC × (GFR + 25). Cap GFR at 125 mL/min.",
+    "warning": "Doza calculată de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+   },
+   "notes": "⚠ Doza finală de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "AUC7",
+     "name": "Carboplatin",
+     "unit": "AUC"
+    },
+    "finalDose": 816.5
+   },
+   "checks": [
+    "Doza finală de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+   ],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Use Calvert formula: dose = AUC × (GFR + 25). Cap GFR at 125 mL/min.",
+    "warning": "Doza calculată de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+   },
+   "notes": "⚠ Doza finală de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "AUC7",
+     "name": "Carboplatin",
+     "unit": "AUC"
+    },
+    "finalDose": 816.5
+   },
+   "checks": [
+    "Doza finală de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Use Calvert formula: dose = AUC × (GFR + 25). Cap GFR at 125 mL/min.",
+    "warning": "Doza calculată de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+   },
+   "notes": "⚠ Doza finală de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "AUC7",
+     "name": "Carboplatin",
+     "unit": "AUC"
+    },
+    "finalDose": 816.5
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "AUC7",
+     "name": "Carboplatin",
+     "unit": "AUC"
+    },
+    "finalDose": 816.5
+   },
+   "checks": [],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "AUC7",
+     "name": "Carboplatin",
+     "unit": "AUC"
+    },
+    "finalDose": 816.5
+   },
+   "checks": [
+    "Doza finală de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Use Calvert formula: dose = AUC × (GFR + 25). Cap GFR at 125 mL/min.",
+    "warning": "Doza calculată de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+   },
+   "notes": "⚠ Doza finală de Carboplatin (7.1 AUC) depășește limita recomandată de 7 AUC"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "AUC7",
+     "name": "Carboplatin",
+     "unit": "AUC"
+    },
+    "finalDose": 816.5
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "1.4",
+     "name": "Vincristine",
+     "unit": "mg"
+    },
+    "finalDose": 2.01
+   },
+   "checks": [
+    "Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Dose cap at 2 mg regardless of BSA. Monitor for neuropathy.",
+    "warning": "Doza calculată de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   },
+   "notes": "⚠ Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "1.4",
+     "name": "Vincristine",
+     "unit": "mg"
+    },
+    "finalDose": 2.01
+   },
+   "checks": [
+    "Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   ],
+   "cx": {
+    "bsa": 0,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Dose cap at 2 mg regardless of BSA. Monitor for neuropathy.",
+    "warning": "Doza calculată de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   },
+   "notes": "⚠ Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "1.4",
+     "name": "Vincristine",
+     "unit": "mg"
+    },
+    "finalDose": 2.01
+   },
+   "checks": [
+    "Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "Every 3 weeks",
+    "weight": 0
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Dose cap at 2 mg regardless of BSA. Monitor for neuropathy.",
+    "warning": "Doza calculată de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   },
+   "notes": "⚠ Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "1.4",
+     "name": "Vincristine",
+     "unit": "mg"
+    },
+    "finalDose": 2.01
+   },
+   "checks": [
+    "Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 0,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Dose cap at 2 mg regardless of BSA. Monitor for neuropathy.",
+    "warning": "Doza calculată de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   },
+   "notes": "⚠ Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "1.4",
+     "name": "Vincristine",
+     "unit": "mg"
+    },
+    "finalDose": 2.01
+   },
+   "checks": [
+    "Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 200,
+    "schedule": "Every 3 weeks",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Dose cap at 2 mg regardless of BSA. Monitor for neuropathy.",
+    "warning": "Doza calculată de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   },
+   "notes": "⚠ Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "1.4",
+     "name": "Vincristine",
+     "unit": "mg"
+    },
+    "finalDose": 2.01
+   },
+   "checks": [
+    "Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   ],
+   "cx": {
+    "bsa": 2,
+    "crcl": 90,
+    "schedule": "weekly",
+    "weight": 80
+   },
+   "finalAlert": {
+    "isExceeded": true,
+    "suggestedAction": "Dose cap at 2 mg regardless of BSA. Monitor for neuropathy.",
+    "warning": "Doza calculată de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+   },
+   "notes": "⚠ Doza finală de Vincristine (2.0 mg) depășește limita recomandată de 2 mg"
+  },
+  {
+   "G": {
+    "drug": {
+     "dosage": "1.4",
+     "name": "Vincristine",
+     "unit": "mg"
+    },
+    "finalDose": 2.01
+   },
+   "checks": [],
+   "cx": null,
+   "finalAlert": null
+  }
+ ],
+ "choice": [
+  {
+   "cycle": 1,
+   "dosage": "75-75",
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": "75-75",
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": "75-75",
+   "out": null
+  },
+  {
+   "cycle": 1,
+   "dosage": "100-75",
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": "100-75",
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": "100-75",
+   "out": null
+  },
+  {
+   "cycle": 1,
+   "dosage": "100–75",
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": "100–75",
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": "100–75",
+   "out": null
+  },
+  {
+   "cycle": 1,
+   "dosage": "75-100",
+   "out": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "75-100",
+   "out": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "75-100",
+   "out": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": " 75 - 100 ",
+   "out": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": " 75 - 100 ",
+   "out": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": " 75 - 100 ",
+   "out": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "4,5-6",
+   "out": {
+    "kind": "range",
+    "max": 6,
+    "min": 4.5,
+    "options": [
+     {
+      "id": "lower",
+      "value": 4.5
+     },
+     {
+      "id": "upper",
+      "value": 6
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "4,5-6",
+   "out": {
+    "kind": "range",
+    "max": 6,
+    "min": 4.5,
+    "options": [
+     {
+      "id": "lower",
+      "value": 4.5
+     },
+     {
+      "id": "upper",
+      "value": 6
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "4,5-6",
+   "out": {
+    "kind": "range",
+    "max": 6,
+    "min": 4.5,
+    "options": [
+     {
+      "id": "lower",
+      "value": 4.5
+     },
+     {
+      "id": "upper",
+      "value": 6
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "4.5-6",
+   "out": {
+    "kind": "range",
+    "max": 6,
+    "min": 4.5,
+    "options": [
+     {
+      "id": "lower",
+      "value": 4.5
+     },
+     {
+      "id": "upper",
+      "value": 6
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "4.5-6",
+   "out": {
+    "kind": "range",
+    "max": 6,
+    "min": 4.5,
+    "options": [
+     {
+      "id": "lower",
+      "value": 4.5
+     },
+     {
+      "id": "upper",
+      "value": 6
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "4.5-6",
+   "out": {
+    "kind": "range",
+    "max": 6,
+    "min": 4.5,
+    "options": [
+     {
+      "id": "lower",
+      "value": 4.5
+     },
+     {
+      "id": "upper",
+      "value": 6
+     }
+    ]
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "8 loading, then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "8 loading, then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "maintenance"
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "8 loading, then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "8 mg/kg loading then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "8 mg/kg loading then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "maintenance"
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "8 mg/kg loading then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "8mg loading,then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "8mg loading,then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "maintenance"
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "8mg loading,then 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "8/6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "8/6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "maintenance"
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "8/6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "6/6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 6
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "6/6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 6
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "maintenance"
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "6/6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 6
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "8 / 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 2,
+   "dosage": "8 / 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "maintenance"
+   }
+  },
+  {
+   "cycle": 0,
+   "dosage": "8 / 6",
+   "out": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   }
+  },
+  {
+   "cycle": 1,
+   "dosage": "AUC5",
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": "AUC5",
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": "AUC5",
+   "out": null
+  },
+  {
+   "cycle": 1,
+   "dosage": "75",
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": "75",
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": "75",
+   "out": null
+  },
+  {
+   "cycle": 1,
+   "dosage": "",
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": "",
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": "",
+   "out": null
+  },
+  {
+   "cycle": 1,
+   "dosage": null,
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": null,
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": null,
+   "out": null
+  },
+  {
+   "cycle": 1,
+   "dosage": "1-2-3",
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": "1-2-3",
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": "1-2-3",
+   "out": null
+  },
+  {
+   "cycle": 1,
+   "dosage": "loading 8 then 6",
+   "out": null
+  },
+  {
+   "cycle": 2,
+   "dosage": "loading 8 then 6",
+   "out": null
+  },
+  {
+   "cycle": 0,
+   "dosage": "loading 8 then 6",
+   "out": null
+  }
+ ],
+ "valid": [
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 74.99
+  },
+  {
+   "out": true,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 75
+  },
+  {
+   "out": true,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 75.5
+  },
+  {
+   "out": true,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 100
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 100.01
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 8
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 6
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 7
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": 0
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": -1
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": "NaN"
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "v": "Infinity"
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 74.99
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 75
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 75.5
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 100
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 100.01
+  },
+  {
+   "out": true,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 8
+  },
+  {
+   "out": true,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 6
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 7
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": 0
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": -1
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": "NaN"
+  },
+  {
+   "out": false,
+   "spec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "loading"
+   },
+   "v": "Infinity"
+  }
+ ]
+}

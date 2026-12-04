@@ -1,0 +1,139 @@
+// Saved treatment sheets (storage key onco_sheets_v1): building the record, saving with
+// de-duplication, matching a sheet to an appointment, pruning. Used by the calculator and the scheduler.
+import { nameKey, nameKeySorted, toIsoDay } from "./text";
+import type { Appointment, SheetRecord } from "./types";
+
+export const SHEETS_KEY = "onco_sheets_v1";
+export const MAX_SHEETS = 500;
+
+type Store = Pick<Storage, "getItem" | "setItem">;
+
+export function loadSheets(storage: Store = localStorage): SheetRecord[] {
+  try {
+    const v = JSON.parse(storage.getItem(SHEETS_KEY) || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+
+/** True when two sheets may belong to the same patient: same name, and CNPs equal or one missing. */
+function samePatient(a: Pick<SheetRecord, "fullName" | "cnp">, b: Pick<SheetRecord, "fullName" | "cnp">): boolean {
+  if (nameKey(a.fullName) !== nameKey(b.fullName)) return false;
+  const ca = String(a.cnp || "");
+  const cb = String(b.cnp || "");
+  return !ca || !cb || ca === cb;
+}
+
+/**
+ * Adds a sheet, replacing an earlier version of the same sheet: same appointment and same patient,
+ * or same patient, regimen and cycle. Keeps the last `max` sheets.
+ *
+ * Intentional change (O6, docs/pas5/ETAPA-0B.md): the patient comparison also requires compatible
+ * CNPs, so saving a sheet no longer deletes the sheet of a namesake with another CNP.
+ */
+export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEETS): SheetRecord[] {
+  const replaces = (i: SheetRecord) =>
+    (!!s.apptId && i.apptId === s.apptId && samePatient(i, s)) ||
+    (samePatient(i, s) && i.regimenId === s.regimenId && i.cycle === s.cycle);
+  return list.filter((i) => !replaces(i)).concat(s).slice(-max);
+}
+
+/**
+ * The sheet of an appointment: the latest sheet bound to it (flagged `mismatch` when its patient
+ * name or CNP does not match the appointment), else, for a cure with a cycle number, the latest
+ * sheet with the same name, cycle and regimen (flagged `weak`).
+ */
+export function matchSheet(sheets: SheetRecord[], a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot">): (SheetRecord & { mismatch?: true; weak?: true }) | null {
+  const latest = (l: SheetRecord[]) => l.slice().sort((x, y) => y.savedAt - x.savedAt)[0] || null;
+  const byAppt = latest(sheets.filter((s) => s.apptId === a.id));
+  if (byAppt)
+    return nameKeySorted(byAppt.fullName) === nameKeySorted(a.cod) || String(a.cod || "").replace(/\D/g, "") === String(byAppt.cnp || "")
+      ? byAppt
+      : { ...byAppt, mismatch: true };
+  if (!a.cn) return null;
+  const s = latest(
+    sheets.filter(
+      (s) => nameKey(s.fullName) === nameKey(a.cod) && s.cycle === a.cn && (a.pid ? s.regimenId === a.pid : !!a.prot && nameKey(s.regimenName) === nameKey(a.prot)),
+    ),
+  );
+  return s ? { ...s, weak: true } : null;
+}
+
+/** Keeps sheets younger than `days` days (0 deletes all). Returns how many were kept. */
+export function pruneSheets(days: number, storage: Store = localStorage, now = Date.now()): number {
+  const keep = days > 0 ? loadSheets(storage).filter((s) => now - s.savedAt < days * 864e5) : [];
+  storage.setItem(SHEETS_KEY, JSON.stringify(keep));
+  return keep.length;
+}
+
+export interface SheetSource {
+  patient?: { fullName?: string; cnp?: string; cycleNumber?: number | string; bsa?: number | string; treatmentDate?: unknown };
+  regimen?: { id?: string; name?: string };
+  calculatedDrugs?: {
+    name: string;
+    dosage?: string;
+    unit?: string;
+    finalDose?: number;
+    calculatedDose?: number;
+    route?: string;
+    day?: string;
+    solvent?: string;
+    selectedVolume?: number;
+    volume?: number;
+    administrationDuration?: string;
+  }[];
+  premedications?: Record<string, unknown>;
+}
+
+const PREMED_GROUPS = ["antiemetics", "infusionReactionProphylaxis", "gastroprotection", "organProtection", "other"];
+
+/** Builds the stored sheet record from the generated sheet's data. */
+export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now = Date.now(), rand: () => number = Math.random): SheetRecord {
+  const p = t.patient || {};
+  const pm = (t.premedications || {}) as Record<string, unknown>;
+  const premeds = PREMED_GROUPS.flatMap((g) => (Array.isArray(pm[g]) ? (pm[g] as { name?: string; dosage?: string; unit?: string }[]) : [])).map((l) =>
+    [l.name, l.dosage && l.dosage + (l.unit ? " " + l.unit : "")].filter(Boolean).join(" "),
+  );
+  return {
+    id: String(now) + "-" + rand().toString(36).slice(2, 7),
+    apptId,
+    fullName: p.fullName || "",
+    cnp: p.cnp,
+    regimenId: t.regimen?.id || "",
+    regimenName: t.regimen?.name || "",
+    cycle: Number(p.cycleNumber) || 1,
+    bsa: Number(p.bsa) > 0 ? Number(p.bsa) : undefined,
+    treatmentDate: toIsoDay(p.treatmentDate),
+    savedAt: now,
+    drugs: (t.calculatedDrugs || []).map((l) => ({
+      name: l.name,
+      dose: Number(l.finalDose ?? l.calculatedDose) || 0,
+      unit: l.unit === "AUC" ? "mg" : String(l.unit).replace(/\/(m²|kg).*/, "") || "mg",
+      schemeDose: l.dosage + " " + l.unit,
+      route: l.route || "",
+      day: l.day || "",
+      solvent: l.solvent || "",
+      volume: l.selectedVolume ?? l.volume,
+      duration: l.administrationDuration || "",
+    })),
+    premeds,
+  };
+}
+
+/**
+ * Saves a generated sheet. Regenerating the same sheet (same patient name, regimen, cycle and
+ * appointment) in the same session keeps its id, so it replaces itself.
+ */
+export function createSheetSaver() {
+  let last: { key: string; id: string } | null = null;
+  return function saveSheet(t: SheetSource, apptId: string | undefined, storage: Store = localStorage, now = Date.now()): SheetRecord {
+    const rec = buildSheetRecord(t, apptId, now);
+    const key = nameKey(rec.fullName) + "|" + rec.regimenId + "|" + rec.cycle + "|" + (apptId || "");
+    if (!last || last.key !== key) last = { key, id: rec.id };
+    rec.id = last.id;
+    const others = loadSheets(storage).filter((l) => l.id !== rec.id);
+    storage.setItem(SHEETS_KEY, JSON.stringify(upsertSheet(others, rec)));
+    return rec;
+  };
+}

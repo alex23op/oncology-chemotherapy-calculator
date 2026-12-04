@@ -1,0 +1,34 @@
+[
+  {
+    "value": "no-solvent",
+    "key": "noSolvent"
+  },
+  {
+    "value": "Soluție NaCl 0.9% 100ml",
+    "key": "normalSaline100"
+  },
+  {
+    "value": "Soluție NaCl 0.9% 250ml",
+    "key": "normalSaline250"
+  },
+  {
+    "value": "Soluție NaCl 0.9% 500ml",
+    "key": "normalSaline500"
+  },
+  {
+    "value": "Soluție glucoză 5% 100ml",
+    "key": "dextrose5_100"
+  },
+  {
+    "value": "Soluție glucoză 5% 250ml",
+    "key": "dextrose5_250"
+  },
+  {
+    "value": "Soluție glucoză 5% 500ml",
+    "key": "dextrose5_500"
+  },
+  {
+    "value": "Soluție Ringer",
+    "key": "ringer"
+  }
+]

@@ -119,10 +119,10 @@ for (const pt of patients) {
 const misc = await page.evaluate(() => {
   const O = window.__oracle;
   const bsa = [];
-  for (const [w, h, wu, hu] of [[65, 165, "kg", "cm"], [143.3, 65, "lbs", "inches"], [0, 165, "kg", "cm"], [65, 0, "kg", "cm"], [5, 50, "kg", "cm"], [400, 250, "kg", "cm"], [1, 50, "kg", "cm"], [65, 165, "lbs", "cm"], [-3, 160, "kg", "cm"]])
+  for (const [w, h, wu, hu] of [[0.0001, 0.0001, "kg", "cm"], [1, 1, "kg", "cm"], [3, 40, "kg", "cm"], [300, 250, "kg", "cm"], [500, 250, "kg", "cm"], [60, 160.5, "kg", "cm"], [65.5, 165, "kg", "cm"], [65, 165, "kg", "cm"], [143.3, 65, "lbs", "inches"], [0, 165, "kg", "cm"], [65, 0, "kg", "cm"], [5, 50, "kg", "cm"], [400, 250, "kg", "cm"], [1, 50, "kg", "cm"], [65, 165, "lbs", "cm"], [-3, 160, "kg", "cm"]])
     bsa.push({ args: [w, h, wu, hu], out: O.bsa(w, h, wu, hu) });
   const crcl = [];
-  for (const a of [[55, 65, 0.8, "female", "kg", "mg/dL"], [60, 80, 1, "male", "kg", "mg/dL"], [60, 80, 88.4, "male", "kg", "μmol/L"], [60, 176.4, 1, "male", "lbs", "mg/dL"], [20, 150, 0.1, "male", "kg", "mg/dL"], [139, 80, 1, "male", "kg", "mg/dL"], [150, 80, 1, "male", "kg", "mg/dL"], [60, 80, 0, "male", "kg", "mg/dL"], [60, 80, 1, "", "kg", "mg/dL"]])
+  for (const a of [[140, 70, 1, "male", "kg", "mg/dL"], [141, 70, 1, "male", "kg", "mg/dL"], [20, 200, 0.2, "male", "kg", "mg/dL"], [55, 65, 0.8, "male", "kg", "mg/dL"], [55, 65, 0.8, "other", "kg", "mg/dL"], [55, 65, 70.72, "female", "kg", "μmol/L"], [-5, 65, 0.8, "female", "kg", "mg/dL"], [55, 65, 0.8, "female", "kg", "mg/dL"], [60, 80, 1, "male", "kg", "mg/dL"], [60, 80, 88.4, "male", "kg", "μmol/L"], [60, 176.4, 1, "male", "lbs", "mg/dL"], [20, 150, 0.1, "male", "kg", "mg/dL"], [139, 80, 1, "male", "kg", "mg/dL"], [150, 80, 1, "male", "kg", "mg/dL"], [60, 80, 0, "male", "kg", "mg/dL"], [60, 80, 1, "", "kg", "mg/dL"]])
     crcl.push({ args: a, out: O.crcl(...a) });
   const validation = [];
   const vcases = [
@@ -131,6 +131,17 @@ const misc = await page.evaluate(() => {
     { age: "-1" }, { age: "130" }, { age: "10" }, { age: "80" }, { age: "z" },
     { bsa: 0.4 }, { bsa: 3.6 }, { creatinineClearance: 4 }, { creatinineClearance: 25 }, { creatinineClearance: 45 }, { creatinineClearance: 90 },
     { creatinine: "0.05" }, { creatinine: "20" }, { creatinine: "1500", creatinineUnit: "μmol/L" }, { creatinine: "q" },
+    // boundaries (each side of every threshold)
+    ...["0.99", "1", "9.99", "10", "150", "150.01", "500", "500.01"].map((w) => ({ weight: w })),
+    ...["2.2", "2.21"].map((w) => ({ weight: w, weightUnit: "lbs" })),
+    ...["49.99", "50", "250", "250.01"].map((h) => ({ height: h })),
+    ...["19.68", "19.69", "98.42", "98.43"].map((h) => ({ height: h, heightUnit: "inches" })),
+    ...["-0.01", "0", "17.99", "18", "75", "75.01", "120", "120.01"].map((a) => ({ age: a })),
+    ...[0.49, 0.5, 3.5, 3.51].map((b) => ({ bsa: b })),
+    ...[4.99, 5, 29.99, 30, 59.99, 60].map((c) => ({ creatinineClearance: c })),
+    ...["0.09", "0.1", "15", "15.01"].map((c) => ({ creatinine: c })),
+    ...["8.8", "8.9", "1326", "1327"].map((c) => ({ creatinine: c, creatinineUnit: "μmol/L" })),
+    { weight: "70", height: "170", age: "80", creatinine: "1.2", bsa: 1.8, creatinineClearance: 45 },
   ];
   for (const c of vcases) validation.push({ input: c, out: O.a9(c), valid: O.__ocValid(c) });
   // CNP: generate valid numbers (checksum computed with the oracle's own rule) and corrupt them.
@@ -184,6 +195,37 @@ const limits = await page.evaluate(() => {
   return { limits: out, renal, schedules, catalog };
 });
 writeJson(path.join(OUT, "limits-renal-schedule-catalog.json"), limits);
+
+// 5. Synthetic boundary cases for choices and final-dose checks (values not present in the regimen data).
+const synth = await page.evaluate(() => {
+  const O = window.__oracle;
+  const dosages = ["75-75", "100-75", "100–75", "75-100", " 75 - 100 ", "4,5-6", "4.5-6", "8 loading, then 6", "8 mg/kg loading then 6", "8mg loading,then 6", "8/6", "6/6", "8 / 6", "AUC5", "75", "", null, "1-2-3", "loading 8 then 6"];
+  const choice = dosages.flatMap((d) => [1, 2, 0].map((cy) => ({ dosage: d, cycle: cy, out: O.Y$({ dosage: d }, cy) })));
+  const specs = [O.Y$({ dosage: "75-100" }, 1), O.Y$({ dosage: "8 loading, then 6" }, 1)];
+  const valid = specs.flatMap((sp) => [74.99, 75, 75.5, 100, 100.01, 8, 6, 7, 0, -1, NaN, Infinity].map((v) => ({ spec: sp, v: Number.isNaN(v) ? "NaN" : v === Infinity ? "Infinity" : v, out: O.mh(sp, v) })));
+  const cx = { bsa: 2, weight: 80, crcl: 90, schedule: "Every 3 weeks" };
+  const G = (o) => ({ pendingChoice: false, calculatedDose: 350, finalDose: 350, originalDosage: "175", drug: { name: "Paclitaxel", unit: "mg/m²", route: "IV", dosage: "175" }, ...o });
+  const checks = [
+    G({ finalDose: 600, selectedVolume: 500 }), G({ finalDose: 600.01, selectedVolume: 500 }), G({ finalDose: 599.9, selectedVolume: 500 }),
+    G({ finalDose: 350, selectedVolume: 0 }), G({ finalDose: 350, selectedVolume: undefined, volume: 250 }),
+    G({ finalDose: 350.01 }), G({ finalDose: 350 }), G({ finalDose: 349.99 }), G({ finalDose: 351, doseAlert: { isExceeded: true }, calculatedDose: 351 }),
+    G({ finalDose: 351.04, doseAlert: { isExceeded: true }, calculatedDose: 351 }), G({ finalDose: 351.06, doseAlert: { isExceeded: true }, calculatedDose: 351 }),
+    G({ pendingChoice: true, finalDose: 999 }), G({ finalDose: 0 }), G({ finalDose: "abc" }),
+    { finalDose: 300.05, originalDosage: "300", drug: { name: "Olaparib", unit: "mg", route: "PO", dosage: "300" } },
+    { finalDose: 300.06, originalDosage: "300", drug: { name: "Olaparib", unit: "mg", route: "PO", dosage: "300" } },
+    { finalDose: 300.04, originalDosage: "300", drug: { name: "Olaparib", unit: "mg", route: "oral", dosage: "300" } },
+    { finalDose: 250, originalDosage: "300,5", drug: { name: "X", unit: "mg", route: "p.o.", dosage: "300" } },
+    { finalDose: 250, drug: { name: "X", unit: "mg", route: "IV/PO", dosage: "300" } },
+    { finalDose: 250, drug: { name: "X", unit: "mg/m²", route: "PO", dosage: "300" } },
+    { finalDose: 8.1 * 80, drug: { name: "Trastuzumab", unit: "mg/kg", dosage: "8" } },
+    { finalDose: 7.1 * (90 + 25), drug: { name: "Carboplatin", unit: "AUC", dosage: "AUC7" } },
+    { finalDose: 2.01, drug: { name: "Vincristine", unit: "mg", dosage: "1.4" } },
+  ];
+  const ctxs = [cx, { ...cx, bsa: 0 }, { ...cx, weight: 0 }, { ...cx, crcl: 0 }, { ...cx, crcl: 200 }, { ...cx, schedule: "weekly" }, null];
+  const checkOut = checks.flatMap((g) => ctxs.map((c) => ({ G: g, cx: c, checks: O.__ocChecks(g, c), finalAlert: O.__ocFinalAlert(g, c), notes: O.__ocNotes(g, c) })));
+  return { choice, valid, checks: checkOut };
+});
+writeJson(path.join(OUT, "synthetic-boundaries.json"), synth);
 
 if (app.errors.length) throw new Error("page errors:\n" + app.errors.join("\n"));
 await app.close();

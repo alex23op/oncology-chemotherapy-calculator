@@ -1,0 +1,43 @@
+[
+  {
+    "key": "Doxorubicin",
+    "label": "Doxorubicină",
+    "match": "doxorubicin"
+  },
+  {
+    "key": "Epirubicin",
+    "label": "Epirubicină",
+    "match": "epirubicin"
+  },
+  {
+    "key": "Daunorubicin",
+    "label": "Daunorubicină",
+    "match": "daunorubicin"
+  },
+  {
+    "key": "Idarubicin",
+    "label": "Idarubicină",
+    "match": "idarubicin"
+  },
+  {
+    "key": "Mitoxantrone",
+    "label": "Mitoxantronă",
+    "match": "mitoxantron"
+  },
+  {
+    "key": "Oxaliplatin",
+    "label": "Oxaliplatină",
+    "match": "oxaliplatin"
+  },
+  {
+    "key": "Bleomycin",
+    "label": "Bleomicină",
+    "match": "bleomycin",
+    "abs": true
+  },
+  {
+    "key": "Mitomycin C",
+    "label": "Mitomicină C",
+    "match": "mitomycin"
+  }
+]

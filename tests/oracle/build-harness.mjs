@@ -41,7 +41,7 @@ const drugCb = between("ae=he.useRef(j),X=E.useMemo(()=>t?t.drugs.map(", "):[],[
 const names = [
   "W$", "R$", "H$", "U$", "B$", "V$", "$y", "Y$", "X$", "mh", "Yf", "ch", "px", "JA", "a9",
   "__ocChecks", "__ocNotes", "__ocFinalAlert", "__ocValid", "__ocRenal", "__ocRenalLow", "__ocWho", "__ocNoLimit",
-  "j$", "Ix", "C_", "L$", "M$", "F$", "Rx", "T$", "A$", "x_", "Tt", "tb", "AT", "Ln", "$0", "o9", "s9", "Wf", "nd", "It", "YU", "jx", "QU", "P$", "_$", "D$", "b_",
+  "j$", "Ix", "C_", "L$", "M$", "F$", "Rx", "T$", "A$", "x_", "Tt", "tb", "AT", "Ln", "$0", "o9", "s9", "Wf", "nd", "It", "YU", "jx", "QU", "P$", "_$", "D$", "b_", "_e", "Oa", "V0", "fh", "w7", "g7", "y7", "v7", "b7",
 ];
 const expose =
   ";try{window.__oracle={" +

@@ -1,0 +1,55 @@
+// Typed access to the clinical reference data (src/core/data/*.json). These files are the
+// editable source of truth; values may change only with the physician's confirmation.
+import regimensJson from "./data/regimens.json";
+import limitsJson from "./data/drug-limits.json";
+import cumulativeJson from "./data/cumulative-drugs.json";
+import renalJson from "./data/renal-rules.json";
+import validationLimitsJson from "./data/validation-limits.json";
+import validationMessagesJson from "./data/validation-messages.ro.json";
+import treatmentJson from "./data/treatment-catalog.json";
+import type { CancerType, LimitInfo } from "./types";
+
+export const CANCER_TYPES = regimensJson as unknown as CancerType[];
+export const DRUG_LIMITS = limitsJson as unknown as Record<string, LimitInfo>;
+
+export interface CumulativeDrug {
+  key: string; // English drug name (lookup key)
+  label: string; // Romanian label
+  match: string; // lower-case substring matched in drug names
+  abs?: boolean; // counted in absolute units (bleomycin), not per m²
+}
+export const CUMULATIVE_DRUGS = cumulativeJson as CumulativeDrug[];
+
+export interface RenalBand {
+  min?: number;
+  max: number;
+  factor: number;
+}
+export const RENAL_RULES = renalJson as unknown as {
+  bands: Record<string, RenalBand[]>;
+  belowRuleRange: Record<string, number>;
+  noRuleWarningBelow: number;
+  noRuleExemptNamePattern: string;
+};
+
+export const VALIDATION_LIMITS = validationLimitsJson as {
+  weight: { min: number; max: number };
+  height: { min: number; max: number };
+  age: { min: number; max: number };
+  bsa: { min: number; max: number };
+  creatinineClearance: { min: number };
+  creatinine: { min: number; max: number };
+};
+
+export const VALIDATION_MESSAGES = validationMessagesJson as Record<string, string | Record<string, string>>;
+
+export const TREATMENT_CATALOG = treatmentJson as {
+  baseAnalyses: string[];
+  immunoAnalyses: string[];
+  analysesByTreatment: Record<string, string[]>;
+  markersBySubtype: Record<string, string[]>;
+  immunotherapyPattern: string;
+  her2DrugPattern: string;
+  her2AntibodyPattern: string;
+  anthracyclinePattern: string;
+};

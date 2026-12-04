@@ -1,0 +1,15 @@
+{
+  "_comment": "Applied only when the drug has renalAdjustment in drug-limits.json and CrCl > 0 and CrCl < renalAdjustment.crclThreshold. First matching band wins: CrCl >= min (if set) and CrCl < max. factor 0 = contraindicated. The app never changes the dose by itself: it only warns.",
+  "bands": {
+    "Cisplatin": [
+      { "min": 30, "max": 60, "factor": 0.5 },
+      { "max": 30, "factor": 0 }
+    ],
+    "Capecitabine": [{ "min": 30, "max": 50, "factor": 0.75 }],
+    "Pemetrexed": [{ "max": 45, "factor": 0 }],
+    "Topotecan": [{ "min": 40, "max": 60, "factor": 0.75 }]
+  },
+  "belowRuleRange": { "Capecitabine": 30, "Topotecan": 40 },
+  "noRuleWarningBelow": 50,
+  "noRuleExemptNamePattern": "(mab|cept)$"
+}

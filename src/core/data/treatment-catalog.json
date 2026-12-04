@@ -1,0 +1,95 @@
+{
+  "baseAnalyses": [
+    "Hemoleucogramă",
+    "Creatinină/uree",
+    "ALT/AST/bilirubină",
+    "Na/K/Ca"
+  ],
+  "immunoAnalyses": [
+    "TSH",
+    "fT3",
+    "fT4",
+    "Cortizol",
+    "Glicemie"
+  ],
+  "analysesByTreatment": {
+    "Chimioterapie": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca"
+    ],
+    "Imunoterapie": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca",
+      "TSH",
+      "fT3",
+      "fT4",
+      "Cortizol",
+      "Glicemie"
+    ],
+    "Terapie țintită": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca"
+    ],
+    "Anti-HER2": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca",
+      "Ecocardiografie/FEVS"
+    ],
+    "Hormonoterapie": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca"
+    ],
+    "Alt tratament": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca"
+    ]
+  },
+  "markersBySubtype": {
+    "Colorectal": [
+      "CEA"
+    ],
+    "Ovarian Cancer": [
+      "CA 125"
+    ],
+    "Pancreatic": [
+      "CA 19-9"
+    ],
+    "Biliary": [
+      "CA 19-9"
+    ],
+    "Prostate Cancer": [
+      "PSA"
+    ],
+    "HCC": [
+      "AFP"
+    ],
+    "Germ Cell Tumours": [
+      "AFP",
+      "β-hCG",
+      "LDH"
+    ],
+    "GTN": [
+      "β-hCG"
+    ],
+    "Gastric": [
+      "CEA",
+      "CA 19-9"
+    ]
+  },
+  "immunotherapyPattern": "pembrolizumab|nivolumab|atezolizumab|durvalumab|ipilimumab|avelumab|cemiplimab|tislelizumab|toripalimab|dostarlimab|tremelimumab|retifanlimab|camrelizumab|sintilimab|serplulimab|cadonilimab",
+  "her2DrugPattern": "trastuzumab|pertuzumab|T-DM1|deruxtecan|margetuximab|zanidatamab|tucatinib|lapatinib|neratinib",
+  "her2AntibodyPattern": "trastuzumab|pertuzumab|T-DM1|deruxtecan|margetuximab|zanidatamab",
+  "anthracyclinePattern": "doxorubicin|epirubicin|daunorubicin|idarubicin|mitoxantrone"
+}

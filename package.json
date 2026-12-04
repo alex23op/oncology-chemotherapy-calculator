@@ -12,7 +12,8 @@
     "oracle:harness": "node tests/oracle/build-harness.mjs",
     "oracle:golden": "node tests/oracle/build-harness.mjs && node tests/oracle/gen-golden-engine.mjs && node tests/oracle/gen-golden-scheduler.mjs && node tests/oracle/gen-golden-ui.mjs",
     "oracle:fixtures": "node tests/oracle/gen-fixtures.mjs",
-    "test:compat": "node tests/oracle/run-compat.mjs"
+    "test:compat": "node tests/oracle/run-compat.mjs",
+    "test:core": "vitest run --config vitest.core.config.ts"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",

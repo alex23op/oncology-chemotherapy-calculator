@@ -2,6 +2,69 @@
  "bsa": [
   {
    "args": [
+    0.0001,
+    0.0001,
+    "kg",
+    "cm"
+   ],
+   "out": 0.3
+  },
+  {
+   "args": [
+    1,
+    1,
+    "kg",
+    "cm"
+   ],
+   "out": 0.3
+  },
+  {
+   "args": [
+    3,
+    40,
+    "kg",
+    "cm"
+   ],
+   "out": 0.3
+  },
+  {
+   "args": [
+    300,
+    250,
+    "kg",
+    "cm"
+   ],
+   "out": 3.5
+  },
+  {
+   "args": [
+    500,
+    250,
+    "kg",
+    "cm"
+   ],
+   "out": 3.5
+  },
+  {
+   "args": [
+    60,
+    160.5,
+    "kg",
+    "cm"
+   ],
+   "out": 1.63
+  },
+  {
+   "args": [
+    65.5,
+    165,
+    "kg",
+    "cm"
+   ],
+   "out": 1.72
+  },
+  {
+   "args": [
     65,
     165,
     "kg",
@@ -310,6 +373,83 @@
   }
  ],
  "crcl": [
+  {
+   "args": [
+    140,
+    70,
+    1,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 0
+  },
+  {
+   "args": [
+    141,
+    70,
+    1,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 0
+  },
+  {
+   "args": [
+    20,
+    200,
+    0.2,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 300
+  },
+  {
+   "args": [
+    55,
+    65,
+    0.8,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 95.92
+  },
+  {
+   "args": [
+    55,
+    65,
+    0.8,
+    "other",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 95.92
+  },
+  {
+   "args": [
+    55,
+    65,
+    70.72,
+    "female",
+    "kg",
+    "μmol/L"
+   ],
+   "out": 81.53
+  },
+  {
+   "args": [
+    -5,
+    65,
+    0.8,
+    "female",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 0
+  },
   {
    "args": [
     55,
@@ -989,6 +1129,838 @@
     ],
     "isValid": false,
     "warnings": []
+   }
+  },
+  {
+   "input": {
+    "weight": "0.99"
+   },
+   "out": {
+    "errors": [
+     "Greutatea trebuie să fie cel puțin 1 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Greutatea trebuie să fie cel puțin 1 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "1"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "9.99"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "10"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "weight": "150"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "weight": "150.01"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "500"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "500.01"
+   },
+   "out": {
+    "errors": [
+     "Greutatea nu poate depăși 500 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Greutatea nu poate depăși 500 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "2.2",
+    "weightUnit": "lbs"
+   },
+   "out": {
+    "errors": [
+     "Greutatea trebuie să fie cel puțin 1 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Greutatea trebuie să fie cel puțin 1 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "2.21",
+    "weightUnit": "lbs"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   }
+  },
+  {
+   "input": {
+    "height": "49.99"
+   },
+   "out": {
+    "errors": [
+     "Înălțimea trebuie să fie cel puțin 50 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Înălțimea trebuie să fie cel puțin 50 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "50"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "250"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "250.01"
+   },
+   "out": {
+    "errors": [
+     "Înălțimea nu poate depăși 250 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Înălțimea nu poate depăși 250 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "19.68",
+    "heightUnit": "inches"
+   },
+   "out": {
+    "errors": [
+     "Înălțimea trebuie să fie cel puțin 50 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Înălțimea trebuie să fie cel puțin 50 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "19.69",
+    "heightUnit": "inches"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "98.42",
+    "heightUnit": "inches"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "98.43",
+    "heightUnit": "inches"
+   },
+   "out": {
+    "errors": [
+     "Înălțimea nu poate depăși 250 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Înălțimea nu poate depăși 250 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "age": "-0.01"
+   },
+   "out": {
+    "errors": [
+     "Vârsta trebuie să fie cel puțin 0"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Vârsta trebuie să fie cel puțin 0"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "0"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "17.99"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "18"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "age": "75"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "age": "75.01"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "120"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "120.01"
+   },
+   "out": {
+    "errors": [
+     "Vârsta nu poate depăși 120 ani"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Vârsta nu poate depăși 120 ani"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   }
+  },
+  {
+   "input": {
+    "bsa": 0.49
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "ASC scăzută - verificați calculele și luați în considerare protocoalele pediatrice"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "ASC scăzută - verificați calculele și luați în considerare protocoalele pediatrice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "bsa": 0.5
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "bsa": 3.5
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "bsa": 3.51
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "ASC ridicată - luați în considerare limitarea dozei la 2.2 m² pentru unele medicamente"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "ASC ridicată - luați în considerare limitarea dozei la 2.2 m² pentru unele medicamente"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 4.99
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală severă - luați în considerare reducerea dozei sau evitarea nefrotoxice"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală severă - luați în considerare reducerea dozei sau evitarea nefrotoxice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 5
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală moderat-severă - poate fi necesară ajustarea dozei"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală moderat-severă - poate fi necesară ajustarea dozei"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 29.99
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală moderat-severă - poate fi necesară ajustarea dozei"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală moderat-severă - poate fi necesară ajustarea dozei"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 30
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 59.99
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 60
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "creatinine": "0.09"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină neobișnuit de mică - verificați valorile de laborator"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină neobișnuit de mică - verificați valorile de laborator"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinine": "0.1"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "creatinine": "15"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "creatinine": "15.01"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină sever crescută - luați în considerare consult nefrologie"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină sever crescută - luați în considerare consult nefrologie"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinine": "8.8",
+    "creatinineUnit": "μmol/L"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină neobișnuit de mică - verificați valorile de laborator"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină neobișnuit de mică - verificați valorile de laborator"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinine": "8.9",
+    "creatinineUnit": "μmol/L"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "creatinine": "1326",
+    "creatinineUnit": "μmol/L"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "creatinine": "1327",
+    "creatinineUnit": "μmol/L"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină sever crescută - luați în considerare consult nefrologie"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină sever crescută - luați în considerare consult nefrologie"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "80",
+    "bsa": 1.8,
+    "creatinine": "1.2",
+    "creatinineClearance": 45,
+    "height": "170",
+    "weight": "70"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată",
+     "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată",
+     "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea"
+    ]
    }
   }
  ],

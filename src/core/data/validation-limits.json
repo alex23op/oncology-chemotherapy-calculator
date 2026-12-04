@@ -1,0 +1,25 @@
+{
+  "weight": {
+    "min": 1,
+    "max": 500
+  },
+  "height": {
+    "min": 50,
+    "max": 250
+  },
+  "age": {
+    "min": 0,
+    "max": 120
+  },
+  "bsa": {
+    "min": 0.5,
+    "max": 3.5
+  },
+  "creatinineClearance": {
+    "min": 5
+  },
+  "creatinine": {
+    "min": 0.1,
+    "max": 15
+  }
+}
