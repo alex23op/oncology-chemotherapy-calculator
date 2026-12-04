@@ -211,3 +211,23 @@ export function fullName(first = "", last = ""): string {
 export function patientIdentity(d: { cnp?: string; fullName?: string } | null | undefined): string {
   return d ? String(d.cnp || "").replace(/\D/g, "") || nameKey(String(d.fullName || "")) : "";
 }
+
+// ---- IMC (decizia M8) ---------------------------------------------------------------------
+
+/** IMC în kg/m², rotunjit la o zecimală; 0 când lipsesc datele. */
+export function bmi(weight: number, height: number, weightUnit?: string, heightUnit?: string): number {
+  if (!weight || !height || weight <= 0 || height <= 0) return 0;
+  const kg = weightUnit === "lbs" ? weight * LB_TO_KG : weight;
+  const m = (heightUnit === "inches" ? height * IN_TO_CM : height) / 100;
+  if (!(kg > 0) || !(m > 0)) return 0;
+  return Math.round((kg / (m * m)) * 10) / 10;
+}
+
+/**
+ * Avertismentul M8: la IMC peste 30, dozele se calculează în continuare cu greutatea reală
+ * (decizia din 2026); medicul este doar atenționat. Altfel, null.
+ */
+export function bmiWarning(weight: number, height: number, weightUnit?: string, heightUnit?: string): string | null {
+  const v = bmi(weight, height, weightUnit, heightUnit);
+  return v > 30 ? `IMC ${v.toFixed(1).replace(".", ",")} kg/m² (peste 30). Dozele se calculează cu greutatea reală.` : null;
+}

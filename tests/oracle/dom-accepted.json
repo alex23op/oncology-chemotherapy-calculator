@@ -1,0 +1,38 @@
+[
+ [
+  "header",
+  "\\n( +)div\\.min-w-\\[140px\\](\\n\\1  .*)*",
+  "",
+  "D5: selectorul de limbă scos (doar română)"
+ ],
+ [
+  "*",
+  "\"(.*) expanded\"",
+  "\"$1 deschis\"",
+  "D5: textul pentru cititorul de ecran, în română"
+ ],
+ [
+  "*",
+  "\"(.*) collapsed\"",
+  "\"$1 închis\"",
+  "D5: textul pentru cititorul de ecran, în română"
+ ],
+ [
+  "step1_invalid",
+  "\"(Greutate mare - [^\"]*)\"",
+  "\"$1; IMC 157,8 kg/m² (peste 30). Dozele se calculează cu greutatea reală.\"",
+  "M8: avertismentul de IMC peste 30"
+ ],
+ [
+  "*",
+  "\"Căutare în \\{subcategory\\}\"",
+  "\"Căutare în Cancer colorectal\"",
+  "O22: textul cu {subcategory} se completează"
+ ],
+ [
+  "*",
+  "în \\{subcategory\\}\"",
+  "în Cancer colorectal\"",
+  "O22: textul cu {subcategory} se completează (aria-label)"
+ ]
+]

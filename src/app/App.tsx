@@ -1,8 +1,10 @@
+// Structura aplicației, ca în versiunea actuală: preferințele de navigare, starea
+// formularului (cu dialogul „Reia datele”), notificările și cele trei pagini.
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { SmartNavProvider } from "./smartNav";
+import { PersistenceProvider } from "./state/persistence";
 import Calculator from "./pages/Calculator";
 import Scheduler from "./pages/Scheduler";
 import NotFound from "./pages/NotFound";
@@ -10,7 +12,7 @@ import NotFound from "./pages/NotFound";
 export default function App() {
   return (
     <SmartNavProvider>
-      <TooltipProvider>
+      <PersistenceProvider>
         <Toaster />
         <Sonner />
         <HashRouter>
@@ -20,7 +22,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </HashRouter>
-      </TooltipProvider>
+      </PersistenceProvider>
     </SmartNavProvider>
   );
 }

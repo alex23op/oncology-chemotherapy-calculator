@@ -1,0 +1,138 @@
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Search, UserPlus, X } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { loadPatients, patientName, patientRecord, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
+import { localIsoDay } from "../dates";
+import { usePersistence } from "../state/persistence";
+
+/** Căutarea pacienților salvați (după nume sau CNP), salvarea pacientului curent și ștergerea. */
+export default function PatientSearch({
+  onPicked,
+  currentRegimen,
+}: {
+  onPicked: (p: SavedPatient) => void;
+  currentRegimen: { id: string; name: string } | null;
+}) {
+  const { t } = useTranslation();
+  const { state, setPatientData } = usePersistence();
+  const [query, setQuery] = useState("");
+  const [version, setVersion] = useState(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const all = useMemo(() => loadPatients(), [version]);
+  const found = useMemo(() => searchPatients(all, query), [all, query]);
+
+  const pick = (p: SavedPatient) => {
+    setPatientData({
+      firstName: p.firstName,
+      lastName: p.lastName,
+      fullName: patientName(p),
+      cnp: p.cnp,
+      foNumber: p.foNumber,
+      sex: p.sex,
+      age: p.age,
+      weight: p.weight,
+      weightUnit: p.weightUnit,
+      height: p.height,
+      heightUnit: p.heightUnit,
+      creatinine: p.creatinine,
+      creatinineUnit: p.creatinineUnit,
+      bsaCapEnabled: p.bsaCapEnabled,
+      cycleNumber: (p.lastCycle || 0) + 1,
+      treatmentDate: localIsoDay(new Date()),
+      nextCycleDate: undefined,
+    });
+    setQuery("");
+    onPicked(p);
+    toast.info(
+      t("patientSearch.loaded", {
+        defaultValue: "Date încărcate pentru {{name}}. Verifică greutatea, înălțimea și creatinina înainte de calcul.",
+        name: patientName(p),
+      }),
+    );
+  };
+  const saveCurrent = () => {
+    const r = patientRecord(state.patientData ?? {}, currentRegimen ?? undefined);
+    if (!r) {
+      toast.error(t("patientSearch.nothingToSave", { defaultValue: "Completează mai întâi numele pacientului." }));
+      return;
+    }
+    savePatients(upsertPatient(loadPatients(), r));
+    setVersion((v) => v + 1);
+    toast.success(t("patientSearch.saved", { defaultValue: "Pacient salvat: {{name}}", name: patientName(r) }));
+  };
+  const remove = (p: SavedPatient) => {
+    if (
+      window.confirm(
+        t("patientSearch.confirmRemove", {
+          defaultValue: "Ștergi pacientul {{name}} din lista salvată? Fișele deja generate nu se șterg.",
+          name: patientName(p),
+        }),
+      )
+    ) {
+      savePatients(removePatient(loadPatients(), p.id));
+      setVersion((v) => v + 1);
+    }
+  };
+  const placeholder = t("patientSearch.placeholder", { defaultValue: "Caută pacient salvat după nume sau CNP" });
+
+  return (
+    <Card data-testid="patient-search">
+      <CardContent className="pt-4 space-y-2">
+        <div className="flex gap-2 items-center">
+          <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden={true} />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={placeholder}
+            aria-label={placeholder}
+            data-testid="patient-search-input"
+            autoComplete="off"
+          />
+          <Button type="button" variant="outline" size="sm" onClick={saveCurrent} data-testid="patient-save-current">
+            <UserPlus className="h-4 w-4 mr-1" aria-hidden={true} />
+            {t("patientSearch.saveCurrent", { defaultValue: "Salvează pacientul" })}
+          </Button>
+        </div>
+        {query.trim() && found.length === 0 && (
+          <p className="text-sm text-muted-foreground" data-testid="patient-search-empty">
+            {all.length
+              ? t("patientSearch.none", { defaultValue: "Niciun pacient găsit." })
+              : t("patientSearch.empty", { defaultValue: "Nu există pacienți salvați încă. Se salvează automat când generezi o fișă." })}
+          </p>
+        )}
+        {found.length > 0 && (
+          <ul className="divide-y rounded-md border" data-testid="patient-search-results">
+            {found.map((p) => (
+              <li key={p.id} className="flex items-center gap-2 p-2">
+                <button type="button" className="flex-1 text-left text-sm hover:underline" onClick={() => pick(p)} data-testid="patient-result">
+                  <span className="font-medium">{patientName(p)}</span>
+                  {p.cnp && <span className="text-muted-foreground"> · CNP {p.cnp}</span>}
+                  <span className="block text-xs text-muted-foreground">
+                    {p.lastRegimenName
+                      ? `${p.lastRegimenName}, ${t("patientSearch.cycle", { defaultValue: "ciclul" })} ${p.lastCycle ?? "?"}`
+                      : t("patientSearch.noRegimen", { defaultValue: "fără schemă salvată" })}
+                    {p.lastTreatmentDate ? ` · ${p.lastTreatmentDate}` : ""}
+                  </span>
+                </button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => remove(p)}
+                  aria-label={t("patientSearch.remove", { defaultValue: "Șterge pacientul" })}
+                  data-testid="patient-remove"
+                >
+                  <X className="h-4 w-4" aria-hidden={true} />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

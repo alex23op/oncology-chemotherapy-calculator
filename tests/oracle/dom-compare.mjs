@@ -1,0 +1,207 @@
+// Compară arborele de elemente (etichete, clase, atribute de accesibilitate, texte) al
+// ecranelor din versiunea actuală (oracol) cu cel din fișierul nou, în aceleași condiții
+// (ceas fix, aceleași date introduse). Folosire:
+//   node tests/oracle/dom-compare.mjs dist-single/oncologie.html [ecran...]
+// Diferențele intenționate sunt listate în ACCEPTED (cu motivul); orice altă diferență e eroare.
+import fs from "node:fs";
+import path from "node:path";
+import { openApp, vault } from "./runner.mjs";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const ORACLE = path.join(ROOT, "tests/oracle/.cache/harness.html");
+const NEW = path.resolve(process.argv[2] || "dist-single/oncologie.html");
+const ONLY = process.argv.slice(3);
+
+// Serializează un subarbore: o linie pe element / text, cu indentare.
+const SERIALIZE = (sel) => {
+  const keep = ["role", "type", "for", "aria-label", "aria-current", "aria-expanded", "aria-hidden", "aria-live", "data-state", "data-testid", "placeholder", "disabled", "required", "maxlength", "step", "tabindex", "value", "data-orientation"];
+  const out = [];
+  const idLike = /^(radix-|:r)/;
+  const walk = (n, d) => {
+    if (n.nodeType === 3) {
+      const t = n.textContent.replace(/\s+/g, " ").trim();
+      if (t) out.push("  ".repeat(d) + '"' + t + '"');
+      return;
+    }
+    if (n.nodeType !== 1) return;
+    const tag = n.tagName.toLowerCase();
+    if (tag === "svg") {
+      out.push("  ".repeat(d) + "svg." + [...n.classList].sort().join("."));
+      return;
+    }
+    const attrs = keep
+      .filter((a) => n.hasAttribute(a))
+      .map((a) => {
+        let v = n.getAttribute(a);
+        if (a === "for" && idLike.test(v)) v = "<id>";
+        return `${a}=${JSON.stringify(v)}`;
+      });
+    if (n.id && !idLike.test(n.id)) attrs.unshift(`id=${JSON.stringify(n.id)}`);
+    const cls = [...n.classList].sort().join(".");
+    out.push("  ".repeat(d) + tag + (cls ? "." + cls : "") + (attrs.length ? " [" + attrs.join(" ") + "]" : ""));
+    if (tag === "input" || tag === "textarea") return;
+    for (const c of n.childNodes) walk(c, d + 1);
+  };
+  const root = document.querySelector(sel);
+  if (root) walk(root, 0);
+  return out;
+};
+
+const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-2026/123", weight: "80", height: "178", age: "60", creatinine: "1" };
+async function fillPatient(pg) {
+  for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
+  await pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first().click();
+  await pg.getByRole("option", { name: "Masculin", exact: true }).click();
+  await pg.waitForTimeout(600);
+}
+const step = async (pg, label) => {
+  await pg.locator("nav[aria-label=progress] button").filter({ hasText: label }).click();
+  await pg.waitForTimeout(500);
+};
+async function openCancer(pg, cancerOriginal) {
+  // Cardul tipului de cancer se găsește după poziție (numele diferă: original vs tradus).
+  const idx = ["Breast Cancer", "Lung Cancer", "Head & Neck Cancer", "Gynaecological Cancers", "Genitourinary Cancers", "Gastrointestinal Cancers"].indexOf(cancerOriginal);
+  await pg.locator("main .border.rounded-lg.p-4").nth(idx).locator("button").first().click();
+  await pg.waitForTimeout(500);
+}
+
+const SCREENS = {
+  async step1_empty(pg) {
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step1_filled(pg) {
+    await fillPatient(pg);
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step1_invalid(pg) {
+    await fillPatient(pg);
+    await pg.fill("#cnp", "1960515400013");
+    await pg.fill("#weight", "500");
+    await pg.locator("#lastName").focus();
+    await pg.waitForTimeout(700);
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step2_list(pg) {
+    await fillPatient(pg);
+    await step(pg, "2.");
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step2_breast(pg) {
+    await fillPatient(pg);
+    await step(pg, "2.");
+    await openCancer(pg, "Breast Cancer");
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step2_gi_colorectal(pg) {
+    await fillPatient(pg);
+    await step(pg, "2.");
+    await openCancer(pg, "Gastrointestinal Cancers");
+    await pg.locator("main button[role=combobox]").last().click();
+    await pg.getByRole("option").nth(1).click();
+    await pg.waitForTimeout(500);
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async search_results(pg) {
+    await fillPatient(pg);
+    await pg.getByTestId("patient-save-current").click();
+    await pg.waitForTimeout(300);
+    await pg.getByTestId("patient-search-input").fill("Pop");
+    await pg.waitForTimeout(400);
+    return pg.evaluate(SERIALIZE, "[data-testid=patient-search]");
+  },
+  async header(pg) {
+    return pg.evaluate(SERIALIZE, "header");
+  },
+};
+
+// Ecrane care au nevoie de ceas în mișcare: validarea din versiunea actuală folosește o
+// întârziere măsurată cu Date.now(), care nu se declanșează niciodată cu ceasul înghețat.
+const MOVING_CLOCK = new Set(["step1_invalid"]);
+
+async function capture(file, name) {
+  const app = await openApp(file, { frozen: !MOVING_CLOCK.has(name) });
+  try {
+    await app.page.setViewportSize({ width: 1300, height: 1800 });
+    await vault(app.page);
+    await app.page.waitForTimeout(800);
+    const lines = await SCREENS[name](app.page);
+    if (app.errors.length) lines.push("PAGE ERRORS: " + app.errors.join(" | "));
+    return lines;
+  } finally {
+    await app.close();
+  }
+}
+
+// Diferențe intenționate: [ecran sau "*", text din oracol (regex), text nou, motiv].
+const ACCEPTED = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/oracle/dom-accepted.json"), "utf8"));
+// Traducerile verificate (O16 și textele clinice, partea 1), aplicate doar în locurile unde
+// aplicația nouă le afișează: insignele medicamentelor din cardurile schemelor, numele
+// tipurilor de cancer, subcategoriile. Descrierile schemelor rămân în engleză (partea 2).
+const DRUGS = JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/drug-display-names.ro.json"), "utf8"));
+const CLIN = JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/clinical-text.ro.json"), "utf8"));
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function translatedLine(line, ctx) {
+  const m = line.match(/^(\s*)"(.*)"$/);
+  if (m) {
+    const [, ind, txt] = m;
+    if (ctx.badge) {
+      // Insigna medicamentului: bucăți de text separate – nume, doză, unitate, „(zi)”.
+      if (DRUGS[txt]) return `${ind}"${DRUGS[txt]}"`;
+      const d = txt.match(/^\((.*)\)$/);
+      if (d) return `${ind}"(${CLIN.days[d[1]] ?? d[1]})"`;
+      if (txt === "more") return `${ind}"altele"`;
+    }
+    if (ctx.h3 && CLIN.cancerTypes[txt]) return `${ind}"${CLIN.cancerTypes[txt]}"`;
+    if (ctx.trigger && CLIN.subtypes[txt]) return `${ind}"${CLIN.subtypes[txt]}"`;
+    if (ctx.trigger && SUBCAT_DICT[txt]) return `${ind}"${CLIN.subtypes[SUBCAT_DICT[txt]]}"`;
+  }
+  return line
+    .replace(/aria-label="Select (.*) regimen"/, 'aria-label="Selectează schema $1"')
+    .replace(/aria-label="Calculate doses for (.*)"/, 'aria-label="Calculează dozele pentru $1"')
+    .replace(/aria-label="Add to favorites"/, 'aria-label="Adaugă la favorite"')
+    .replace(/aria-label="Remove from favorites"/, 'aria-label="Scoate de la favorite"')
+    .replace(/aria-label="(.*) regimens"/, (_, c) => `aria-label="Schemele pentru ${CLIN.cancerTypes[c] ?? c}"`);
+}
+// Subcategoriile traduse deja de dicționar (versiunea actuală) -> cheia din date.
+const RO = JSON.parse(fs.readFileSync(path.join(ROOT, "src/app/i18n/ro.json"), "utf8"));
+const SUBCAT_DICT = {};
+for (const [k, v] of Object.entries(RO.cancerSelector?.subcategories || {})) if (CLIN.subtypes[k]) SUBCAT_DICT[v] = k;
+
+function applyAccepted(name, lines) {
+  // Contextul fiecărei linii: în insignă (div rotunjit), în h3, în butonul de selecție.
+  const out = [];
+  const stack = [];
+  for (const line of lines) {
+    const ind = line.match(/^\s*/)[0].length;
+    while (stack.length && stack[stack.length - 1].ind >= ind) stack.pop();
+    const ctx = {
+      badge: stack.some((e) => /^div\..*rounded-full.*text-xs/.test(e.tag) && /border/.test(e.tag)),
+      h3: stack.some((e) => e.tag.startsWith("h3.font-semibold.text-foreground")),
+      trigger: stack.some((e) => /role="combobox"/.test(e.tag)),
+    };
+    out.push(translatedLine(line, ctx));
+    if (!/^\s*"/.test(line)) stack.push({ ind, tag: line.trim() });
+  }
+  let s = out.join("\n");
+  for (const [screen, from, to] of ACCEPTED) if (screen === "*" || screen === name) s = s.replace(new RegExp(from, "g"), to);
+  return s.split("\n");
+}
+
+let failed = 0;
+for (const name of ONLY.length ? ONLY : Object.keys(SCREENS)) {
+  const [a, b] = [applyAccepted(name, await capture(ORACLE, name)), await capture(NEW, name)];
+  const outDir = path.join(ROOT, ".build/dom");
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, name + ".oracle.txt"), a.join("\n"));
+  fs.writeFileSync(path.join(outDir, name + ".new.txt"), b.join("\n"));
+  if (a.join("\n") === b.join("\n")) console.log("identic   ", name, `(${a.length} linii)`);
+  else {
+    failed++;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    console.log("DIFERIT   ", name, `prima diferență la linia ${i + 1}:`);
+    for (let k = Math.max(0, i - 3); k < Math.min(Math.max(a.length, b.length), i + 6); k++)
+      console.log(`  ${a[k] === b[k] ? " " : "≠"} acum:  ${a[k] ?? "—"}\n  ${a[k] === b[k] ? " " : "≠"} nou:   ${b[k] ?? "—"}`);
+  }
+}
+process.exit(failed ? 1 : 0);

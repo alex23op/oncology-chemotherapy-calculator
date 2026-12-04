@@ -1,0 +1,220 @@
+// Starea formularului (pacient, schemă, tratament suportiv, doze) și păstrarea ei în
+// localStorage sub cheia „clinical-treatment-data”, ca în versiunea actuală:
+// - salvare automată la 500 ms după fiecare schimbare;
+// - la pornire: datele mai vechi de 24 de ore se șterg; un formular neterminat, nemodificat
+//   de cel puțin 5 minute, se oferă spre reluare („Reia datele”);
+// - o sesiune marcată ca terminată se șterge.
+import { createContext, useCallback, useContext, useEffect, useReducer, useRef, useState, type ReactNode } from "react";
+import { toast } from "sonner";
+import { fullName } from "@/core/patient";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export type FormState = {
+  patientData?: Record<string, any>;
+  regimenData?: Record<string, any>;
+  supportiveData?: Record<string, any>;
+  doseData?: any;
+  doseWork?: any;
+  lastUpdated?: string;
+  isSessionComplete?: boolean;
+};
+
+export const FORM_KEY = "clinical-treatment-data";
+const RECOVERY_AFTER_MIN = 5;
+const EXPIRE_AFTER_H = 24;
+const SAVE_ERROR = "Nu s-au putut salva datele local. Vă rugăm să nu închideți aplicația.";
+
+const hasContent = (s: FormState) =>
+  !!(s.patientData?.firstName || s.patientData?.lastName || s.patientData?.fullName || s.patientData?.cnp || s.patientData?.weight || s.patientData?.height) ||
+  !!s.regimenData?.selectedRegimen ||
+  !!(s.doseData?.calculations && s.doseData.calculations.length > 0);
+const minutesSince = (iso: string) => (Date.now() - new Date(iso).getTime()) / 60000;
+const worthSaving = (s: FormState) =>
+  !(!s || Object.keys(s).length === 0 || (Object.keys(s).length === 1 && s.lastUpdated) || s.isSessionComplete);
+const same = (a: unknown, b: unknown) => {
+  try {
+    return JSON.stringify(a) === JSON.stringify(b);
+  } catch {
+    return false;
+  }
+};
+
+type Action =
+  | { type: "SET_PATIENT_DATA" | "SET_REGIMEN_DATA" | "SET_SUPPORTIVE_DATA"; payload: Record<string, any> }
+  | { type: "SET_DOSE_DATA" | "SET_DOSE_WORK"; payload: any }
+  | { type: "MARK_SESSION_COMPLETE" | "RESET_ALL" }
+  | { type: "LOAD_FROM_STORAGE"; payload: FormState };
+
+const touched = () => ({ lastUpdated: new Date().toISOString(), isSessionComplete: false });
+
+function reducer(s: FormState, a: Action): FormState {
+  switch (a.type) {
+    case "SET_PATIENT_DATA":
+      return same({ ...s.patientData, ...a.payload }, s.patientData) ? s : { ...s, patientData: { ...s.patientData, ...a.payload }, ...touched() };
+    case "SET_REGIMEN_DATA":
+      return same({ ...s.regimenData, ...a.payload }, s.regimenData) ? s : { ...s, regimenData: { ...s.regimenData, ...a.payload }, ...touched() };
+    case "SET_SUPPORTIVE_DATA":
+      return same({ ...s.supportiveData, ...a.payload }, s.supportiveData)
+        ? s
+        : { ...s, supportiveData: { ...s.supportiveData, ...a.payload }, ...touched() };
+    case "SET_DOSE_DATA":
+      return same(a.payload, s.doseData) ? s : { ...s, doseData: a.payload, ...touched() };
+    case "SET_DOSE_WORK":
+      return same(a.payload, s.doseWork) ? s : { ...s, doseWork: a.payload, ...touched() };
+    case "MARK_SESSION_COMPLETE":
+      return { ...s, isSessionComplete: true, lastUpdated: new Date().toISOString() };
+    case "LOAD_FROM_STORAGE":
+      return a.payload;
+    case "RESET_ALL":
+      return {};
+    default:
+      return s;
+  }
+}
+
+/** Citește formularul salvat; formatul vechi (doar „fullName”) se împarte în nume și prenume. */
+function parseStored(raw: string): FormState {
+  const s = JSON.parse(raw);
+  const p = s.patientData;
+  if (p?.fullName && !p.firstName && !p.lastName) {
+    const parts = p.fullName.trim().split(" ");
+    if (parts.length === 1) {
+      p.firstName = parts[0];
+      p.lastName = "";
+    } else if (parts.length >= 2) {
+      p.lastName = parts[0];
+      p.firstName = parts.slice(1).join(" ");
+    }
+  }
+  return s;
+}
+
+interface Ctx {
+  state: FormState;
+  setPatientData: (p: Record<string, any>) => void;
+  setRegimenData: (p: Record<string, any>) => void;
+  setSupportiveData: (p: Record<string, any>) => void;
+  setDoseData: (p: any) => void;
+  setDoseWork: (p: any) => void;
+  /** Salvează imediat; întoarce ora salvării (hh:mm). */
+  saveNow: (extra?: Partial<FormState>) => string;
+  resetAllData: () => void;
+  markSessionComplete: () => void;
+  hasPersistedData: boolean;
+}
+const PersistenceContext = createContext<Ctx | undefined>(undefined);
+
+export function PersistenceProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(reducer, {});
+  const [hasPersistedData, setHasPersistedData] = useState(false);
+  const [showRecovery, setShowRecovery] = useState(false);
+  const [recovered, setRecovered] = useState<FormState | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(FORM_KEY);
+      if (!raw) return;
+      const s = parseStored(raw);
+      if (s.lastUpdated && minutesSince(s.lastUpdated) >= EXPIRE_AFTER_H * 60) {
+        localStorage.removeItem(FORM_KEY);
+        return;
+      }
+      if (s.lastUpdated && hasContent(s) && !s.isSessionComplete && minutesSince(s.lastUpdated) >= RECOVERY_AFTER_MIN) {
+        setRecovered(s);
+        setHasPersistedData(true);
+        setShowRecovery(true);
+      } else if (s.isSessionComplete) localStorage.removeItem(FORM_KEY);
+    } catch {
+      localStorage.removeItem(FORM_KEY);
+    }
+  }, []);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (!worthSaving(state)) return;
+      try {
+        localStorage.setItem(FORM_KEY, JSON.stringify(state));
+      } catch {
+        toast.error(SAVE_ERROR);
+      }
+    }, 500);
+    return () => clearTimeout(t);
+  }, [state]);
+
+  const setPatientData = useCallback((payload: Record<string, any>) => dispatch({ type: "SET_PATIENT_DATA", payload }), []);
+  const setRegimenData = useCallback((payload: Record<string, any>) => dispatch({ type: "SET_REGIMEN_DATA", payload }), []);
+  const setSupportiveData = useCallback((payload: Record<string, any>) => dispatch({ type: "SET_SUPPORTIVE_DATA", payload }), []);
+  const setDoseData = useCallback((payload: any) => dispatch({ type: "SET_DOSE_DATA", payload }), []);
+  const setDoseWork = useCallback((payload: any) => dispatch({ type: "SET_DOSE_WORK", payload }), []);
+  const current = useRef(state);
+  current.current = state;
+  const saveNow = useCallback((extra?: Partial<FormState>) => {
+    const now = new Date();
+    try {
+      if (worthSaving(current.current)) localStorage.setItem(FORM_KEY, JSON.stringify({ ...current.current, ...extra, lastUpdated: now.toISOString() }));
+    } catch {
+      toast.error(SAVE_ERROR);
+    }
+    return now.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+  }, []);
+  const resetAllData = () => {
+    dispatch({ type: "RESET_ALL" });
+    localStorage.removeItem(FORM_KEY);
+    setHasPersistedData(false);
+    toast.success("Toate datele au fost șterse. Puteți începe un nou caz.");
+  };
+  const markSessionComplete = () => {
+    dispatch({ type: "MARK_SESSION_COMPLETE" });
+    setTimeout(() => {
+      localStorage.removeItem(FORM_KEY);
+      setHasPersistedData(false);
+    }, 100);
+  };
+  const answerRecovery = (resume: boolean) => {
+    if (resume && recovered) {
+      dispatch({ type: "LOAD_FROM_STORAGE", payload: recovered });
+      toast.success("Datele anterioare au fost restaurate cu succes.");
+    } else {
+      localStorage.removeItem(FORM_KEY);
+      setHasPersistedData(false);
+    }
+    setShowRecovery(false);
+    setRecovered(null);
+  };
+
+  const p = recovered?.patientData;
+  return (
+    <PersistenceContext.Provider
+      value={{ state, setPatientData, setRegimenData, setSupportiveData, setDoseData, setDoseWork, saveNow, resetAllData, markSessionComplete, hasPersistedData }}
+    >
+      {children}
+      {showRecovery && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-background p-6 rounded-lg shadow-lg max-w-md w-full mx-4">
+            <h3 className="text-lg font-semibold mb-4">Date nesalvate detectate</h3>
+            <p className="text-sm text-muted-foreground mb-6">
+              S-au detectat date nesalvate dintr-o sesiune anterioară{" "}
+              {recovered?.lastUpdated && <>din {new Date(recovered.lastUpdated).toLocaleString("ro-RO")}</>}
+              {p && (p.firstName || p.lastName || p.fullName) && <> pentru pacientul "{fullName(p.firstName, p.lastName) || p.fullName}"</>}
+              . Doriți să continuați cu aceste date?
+            </p>
+            <div className="flex gap-3 justify-end">
+              <button onClick={() => answerRecovery(false)} className="px-4 py-2 text-sm border rounded hover:bg-muted">
+                Pornește cu formular gol
+              </button>
+              <button onClick={() => answerRecovery(true)} className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded hover:bg-primary/90">
+                Reia datele
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </PersistenceContext.Provider>
+  );
+}
+
+export function usePersistence(): Ctx {
+  const c = useContext(PersistenceContext);
+  if (!c) throw new Error("usePersistence trebuie folosit în PersistenceProvider");
+  return c;
+}

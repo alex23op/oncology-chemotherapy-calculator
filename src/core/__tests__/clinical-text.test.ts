@@ -8,11 +8,11 @@ const drugs = regimens.flatMap((r) => r.drugs);
 describe("Textele clinice în română (partea 1)", () => {
   it("acoperă exact textele din scheme", () => {
     const set = (xs: (string | undefined)[]) => new Set(xs.filter((x): x is string => !!x));
-    expect(new Set(Object.keys(CLINICAL_TEXT_RO.cancerTypes))).toEqual(set(CANCER_TYPES.map((c) => c.name)));
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.cancerTypes))).toEqual(set(CANCER_TYPES.map((c) => String(c.name))));
     expect(new Set(Object.keys(CLINICAL_TEXT_RO.subtypes))).toEqual(set(regimens.map((r) => (r as { subtype?: string }).subtype)));
     expect(new Set(Object.keys(CLINICAL_TEXT_RO.days))).toEqual(set(drugs.map((d) => d.day)));
     expect(new Set(Object.keys(CLINICAL_TEXT_RO.durations))).toEqual(set(drugs.map((d) => d.administrationDuration)));
-    expect(new Set(Object.keys(CLINICAL_TEXT_RO.dilutions))).toEqual(set(drugs.map((d) => d.dilution)));
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.dilutions))).toEqual(set(drugs.map((d) => d.dilution as string | undefined)));
   });
   it("păstrează corecturile utilizatorului", () => {
     expect(clinicalText("dilutions", "1000 mL NaCl")).toBe("NaCl 0,9% 1000 mL");

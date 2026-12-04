@@ -1,0 +1,111 @@
+// Lista pacienților salvați („onco_patients_v1” în localStorage), ca în versiunea actuală:
+// cheia pacientului e CNP-ul (13 cifre) sau, fără CNP, numele normalizat; se păstrează cel
+// mult 2000 de pacienți, cei mai noi. Căutarea: după CNP (cifre) sau după toate cuvintele
+// din nume, fără diacritice; cele mai recente primele, cel mult 8.
+import { nameKey } from "./text";
+
+export const PATIENTS_KEY = "onco_patients_v1";
+
+export interface SavedPatient {
+  id: string;
+  firstName: string;
+  lastName: string;
+  cnp: string;
+  foNumber: string;
+  sex: string;
+  age: string;
+  weight: string;
+  weightUnit: string;
+  height: string;
+  heightUnit: string;
+  creatinine: string;
+  creatinineUnit: string;
+  bsaCapEnabled: boolean;
+  lastRegimenId?: string;
+  lastRegimenName?: string;
+  lastCycle?: number;
+  lastTreatmentDate?: string;
+  savedAt: number;
+}
+
+const str = (v: unknown): string => (typeof v == "string" ? v : typeof v == "number" && isFinite(v) ? String(v) : "");
+/** Numele afișat: „Nume Prenume”. */
+export const patientName = (p: { lastName: string; firstName: string }): string => `${p.lastName} ${p.firstName}`.trim();
+
+function patientId(p: { cnp?: unknown; fullName?: string; lastName?: unknown; firstName?: unknown }): string {
+  const cnp = str(p.cnp).replace(/\D/g, "");
+  if (cnp.length === 13) return cnp;
+  return nameKey(p.fullName?.trim() || `${str(p.lastName)} ${str(p.firstName)}`);
+}
+
+/** Datele formularului -> înregistrarea de pacient salvat (null fără nume și fără CNP). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function patientRecord(d: Record<string, any>, regimen?: { id: string; name: string }, now = Date.now()): SavedPatient | null {
+  let firstName = str(d.firstName).trim();
+  let lastName = str(d.lastName).trim();
+  if (!firstName && !lastName && d.fullName) {
+    const parts = String(d.fullName).trim().split(/\s+/);
+    lastName = parts[0] || "";
+    firstName = parts.slice(1).join(" ");
+  }
+  const id = patientId({ ...d, firstName, lastName });
+  if (!id) return null;
+  const cycle = Number(d.cycleNumber);
+  return {
+    id,
+    firstName,
+    lastName,
+    cnp: str(d.cnp).replace(/\D/g, ""),
+    foNumber: str(d.foNumber),
+    sex: str(d.sex),
+    age: str(d.age),
+    weight: str(d.weight),
+    weightUnit: str(d.weightUnit) || "kg",
+    height: str(d.height),
+    heightUnit: str(d.heightUnit) || "cm",
+    creatinine: str(d.creatinine),
+    creatinineUnit: str(d.creatinineUnit) || "mg/dL",
+    bsaCapEnabled: !!d.bsaCapEnabled,
+    lastRegimenId: regimen?.id,
+    lastRegimenName: regimen?.name,
+    lastCycle: Number.isFinite(cycle) && cycle > 0 ? Math.floor(cycle) : undefined,
+    lastTreatmentDate: /^\d{4}-\d{2}-\d{2}$/.test(str(d.treatmentDate)) ? str(d.treatmentDate) : undefined,
+    savedAt: now,
+  };
+}
+
+export function loadPatients(store: Pick<Storage, "getItem"> = localStorage): SavedPatient[] {
+  try {
+    const v = JSON.parse(store.getItem(PATIENTS_KEY) || "[]");
+    return Array.isArray(v) ? v.filter((p) => !!p && typeof p == "object" && typeof p.id == "string" && !!p.id) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function savePatients(list: SavedPatient[], store: Pick<Storage, "setItem"> = localStorage, max = 2000): void {
+  store.setItem(PATIENTS_KEY, JSON.stringify(list.slice().sort((a, b) => a.savedAt - b.savedAt).slice(-max)));
+}
+
+/**
+ * Adaugă sau înlocuiește pacientul. Un pacient cu CNP înlocuiește și o înregistrare fără CNP
+ * cu același nume (aceeași persoană, salvată înainte să aibă CNP).
+ */
+export function upsertPatient(list: SavedPatient[], p: SavedPatient): SavedPatient[] {
+  const key = nameKey(patientName(p));
+  return list.filter((r) => r.id !== p.id && !(p.cnp && !r.cnp && nameKey(patientName(r)) === key)).concat(p);
+}
+
+export const removePatient = (list: SavedPatient[], id: string): SavedPatient[] => list.filter((p) => p.id !== id);
+
+export function searchPatients(list: SavedPatient[], query: string, max = 8): SavedPatient[] {
+  const q = query.trim();
+  if (!q) return [];
+  const digits = q.replace(/\D/g, "");
+  const byCnp = digits.length >= 3 && digits.length >= q.replace(/\s/g, "").length - 1;
+  const words = nameKey(q).split(" ").filter(Boolean);
+  return list
+    .filter((p) => (byCnp ? p.cnp.includes(digits) : words.every((w) => nameKey(`${p.lastName} ${p.firstName}`).includes(w))))
+    .sort((a, b) => b.savedAt - a.savedAt)
+    .slice(0, max);
+}

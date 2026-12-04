@@ -1,0 +1,379 @@
+// Pasul 1 – „Date pacient”: identificare, date antropometrice și clinice, pragul BSA 2,0 m²,
+// BSA (DuBois) și clearance-ul creatininei (Cockcroft-Gault), ca în versiunea actuală.
+// Nou (decizia M8): la IMC peste 30 apare un avertisment; dozele rămân pe greutatea reală.
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Calculator, Calendar, CircleCheckBig, TriangleAlert, User } from "lucide-react";
+import { toast } from "sonner";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { toast as radixToast } from "@/hooks/use-toast";
+import {
+  bmiWarning,
+  bsaDuBois,
+  cnpMessage,
+  crclCockcroftGault,
+  fullName,
+  sanitizeCnp,
+  sanitizeName,
+  sanitizeText,
+  validateCnp,
+  validatePatient,
+  weightKg,
+} from "@/core/patient";
+import { localIsoDay } from "../dates";
+import { usePersistence } from "../state/persistence";
+import i18n from "../i18n";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type Form = Record<string, any>;
+type Validation = { isValid: boolean; errors: string[]; warnings: string[] };
+
+/** Ce primește pagina la fiecare schimbare: greutatea în kg, BSA, BSA folosită, clearance. */
+export type PatientChange = Form & { bsa: number; creatinineClearance: number; effectiveBsa: number };
+
+function formFrom(p: Form | undefined): Form {
+  const today = localIsoDay(new Date());
+  if (!p)
+    return {
+      weight: "",
+      height: "",
+      age: "",
+      sex: "",
+      creatinine: "",
+      weightUnit: "kg",
+      heightUnit: "cm",
+      creatinineUnit: "mg/dL",
+      firstName: "",
+      lastName: "",
+      cnp: "",
+      foNumber: "",
+      cycleNumber: 1,
+      treatmentDate: today,
+      nextCycleDate: undefined,
+      bsaCapEnabled: false,
+    };
+  let firstName = p.firstName || "";
+  let lastName = p.lastName || "";
+  if (!firstName && !lastName && p.fullName) {
+    const parts = p.fullName.trim().split(" ");
+    if (parts.length === 1) firstName = parts[0];
+    else if (parts.length >= 2) {
+      lastName = parts[0];
+      firstName = parts.slice(1).join(" ");
+    }
+  }
+  return {
+    weight: p.weight || "",
+    height: p.height || "",
+    age: p.age || "",
+    sex: p.sex || "",
+    creatinine: p.creatinine || "",
+    weightUnit: p.weightUnit || "kg",
+    heightUnit: p.heightUnit || "cm",
+    creatinineUnit: p.creatinineUnit || "mg/dL",
+    firstName,
+    lastName,
+    cnp: p.cnp || "",
+    foNumber: p.foNumber || "",
+    cycleNumber: p.cycleNumber || 1,
+    treatmentDate: p.treatmentDate || today,
+    nextCycleDate: p.nextCycleDate,
+    bsaCapEnabled: p.bsaCapEnabled || false,
+  };
+}
+
+const bsaOf = (f: Form) => bsaDuBois(parseFloat(f.weight), parseFloat(f.height), f.weightUnit, f.heightUnit);
+const crclOf = (f: Form) =>
+  f.age && f.weight && f.creatinine && f.sex
+    ? crclCockcroftGault(parseFloat(f.age || "0"), parseFloat(f.weight || "0"), parseFloat(f.creatinine || "0"), f.sex, f.weightUnit, f.creatinineUnit)
+    : 0;
+
+/** Validarea de acum, plus avertismentul de IMC (M8). */
+function validate(f: Form): Validation {
+  const r = validatePatient(f as any);
+  const warnings = [...(r.warnings || [])];
+  const b = bmiWarning(parseFloat(f.weight), parseFloat(f.height), f.weightUnit, f.heightUnit);
+  if (b) warnings.push(b);
+  return { isValid: r.isValid, errors: r.errors, warnings };
+}
+
+function showValidation(v: Validation, context: string) {
+  if (!v.isValid && v.errors.length > 0)
+    radixToast({ variant: "destructive", title: `${i18n.t("validation.titles.error")}${context ? ` - ${context}` : ""}`, description: v.errors.join("; ") });
+  if (v.warnings.length > 0)
+    radixToast({
+      title: `${i18n.t("validation.titles.warning")}${context ? ` - ${context}` : ""}`,
+      description: v.warnings.join("; "),
+      className: "border-warning bg-warning/10",
+    });
+}
+
+export default function PatientForm({ onPatientDataChange }: { onPatientDataChange: (p: PatientChange) => void }) {
+  const { t } = useTranslation();
+  const { state, setPatientData } = usePersistence();
+  const [form, setForm] = useState<Form>(() => formFrom(state.patientData));
+  const [validation, setValidation] = useState<Validation>({ isValid: true, errors: [], warnings: [] });
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const toPage = useCallback(
+    (f: Form, bsa: number, crcl: number, effectiveBsa: number) =>
+      onPatientDataChange({
+        ...f,
+        weight: f.weight ? String(weightKg(parseFloat(f.weight || "0"), f.weightUnit)) : f.weight,
+        weightUnit: "kg",
+        bsa,
+        creatinineClearance: crcl,
+        effectiveBsa,
+      }),
+    [onPatientDataChange],
+  );
+
+  const change = useCallback(
+    (field: string, value: any) => {
+      let v = value;
+      if ((field === "firstName" || field === "lastName") && typeof value == "string") v = sanitizeName(value);
+      else if (typeof value == "string") v = sanitizeText(value);
+      const next = { ...form, [field]: v };
+      const withName = { ...next, fullName: fullName(next.firstName, next.lastName) };
+      setForm(withName);
+      const bsa = next.weight && next.height ? bsaOf(next) : 0;
+      const crcl = crclOf(next);
+      const effectiveBsa = next.bsaCapEnabled ? Math.min(bsa, 2) : bsa;
+      setPatientData({ ...withName, bsa, creatinineClearance: crcl, effectiveBsa });
+      toPage(withName, bsa, crcl, effectiveBsa);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => {
+        try {
+          setValidation(validate(withName));
+        } catch {
+          setValidation({ isValid: false, errors: ["Validation error occurred"], warnings: [] });
+        }
+      }, 300);
+    },
+    [form, setPatientData, toPage],
+  );
+
+  useEffect(() => {
+    if (validation.errors.length > 0 || validation.warnings.length > 0) showValidation(validation, t("patientForm.title"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [validation]);
+
+  // Datele din formularul salvat (reluare, pacient încărcat) ajung în câmpuri și în pagină.
+  useEffect(() => {
+    if (!state.patientData) return;
+    const f = formFrom(state.patientData);
+    setForm(f);
+    if (f.weight && f.height) {
+      const bsa = bsaOf(f);
+      const crcl = crclOf(f);
+      toPage({ ...f, weight: String(weightKg(parseFloat(f.weight), f.weightUnit)) }, bsa, crcl, f.bsaCapEnabled ? Math.min(bsa, 2) : bsa);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.patientData]);
+
+  const changeCnp = useCallback(
+    (raw: string) => {
+      const cnp = sanitizeCnp(raw);
+      change("cnp", cnp);
+      if (cnp.length === 13) {
+        const r = validateCnp(cnp);
+        if (r.isValid === false) toast.error(cnpMessage(r.reason));
+      }
+    },
+    [change],
+  );
+
+  const cnpCheck = form.cnp ? validateCnp(form.cnp) : null;
+  const bsa = form.weight && form.height ? bsaOf(form) : 0;
+  const ok = validation.isValid;
+  const tone = ok ? "text-success" : "text-warning";
+  const box = `p-4 rounded-lg border ${ok ? "bg-success/10 border-success/20" : "bg-warning/10 border-warning/20"}`;
+
+  return (
+    <Card className="w-full">
+      <CardHeader className="pb-4">
+        <CardTitle className="flex items-center gap-2 text-primary">
+          <User className="h-5 w-5" />
+          {t("patientForm.title")}
+        </CardTitle>
+        {!validation.isValid && validation.errors.length > 0 && (
+          <Alert className="mt-2 border-destructive bg-destructive/10">
+            <TriangleAlert className="h-4 w-4" />
+            <AlertDescription>{validation.errors.join("; ")}</AlertDescription>
+          </Alert>
+        )}
+        {validation.warnings.length > 0 && (
+          <Alert className="mt-2 border-warning bg-warning/10">
+            <TriangleAlert className="h-4 w-4" />
+            <AlertDescription>{validation.warnings.join("; ")}</AlertDescription>
+          </Alert>
+        )}
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <User className="h-4 w-4 text-primary" />
+            <h3 className="text-lg font-medium text-primary">Date de identificare pacient</h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="lastName">{t("patientForm.lastName")} *</Label>
+              <Input id="lastName" value={form.lastName} onChange={(e) => change("lastName", e.target.value)} placeholder={t("patientForm.lastNamePlaceholder")} required />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="firstName">{t("patientForm.firstName")} *</Label>
+              <Input id="firstName" value={form.firstName} onChange={(e) => change("firstName", e.target.value)} placeholder={t("patientForm.firstNamePlaceholder")} required />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="cnp">CNP *</Label>
+              <Input id="cnp" value={form.cnp} onChange={(e) => changeCnp(e.target.value)} placeholder="Introduceți CNP-ul de 13 cifre" maxLength={13} required />
+              {cnpCheck && cnpCheck.isValid === false && (
+                <p className="text-sm text-destructive" data-testid="cnp-error">
+                  {cnpMessage(cnpCheck.reason)}
+                </p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="foNumber">Număr F.O. *</Label>
+              <Input id="foNumber" value={form.foNumber} onChange={(e) => change("foNumber", e.target.value)} placeholder="Introduceți numărul foii de observație" required />
+            </div>
+          </div>
+        </div>
+        <Separator />
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Calculator className="h-4 w-4 text-primary" />
+            <h3 className="text-lg font-medium text-primary">Date antropometrice și clinice</h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="weight">{t("patientForm.weight")}</Label>
+              <div className="flex gap-2">
+                <Input id="weight" type="number" placeholder={t("patientForm.placeholders.enterWeight")} value={form.weight} onChange={(e) => change("weight", e.target.value)} className="flex-1" />
+                <Select value={form.weightUnit} onValueChange={(v) => change("weightUnit", v)}>
+                  <SelectTrigger className="w-20">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="kg">{t("patientForm.units.kg")}</SelectItem>
+                    <SelectItem value="lbs">{t("patientForm.units.lbs")}</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="height">{t("patientForm.height")}</Label>
+              <div className="flex gap-2">
+                <Input id="height" type="number" placeholder={t("patientForm.placeholders.enterHeight")} value={form.height} onChange={(e) => change("height", e.target.value)} className="flex-1" />
+                <Select value={form.heightUnit} onValueChange={(v) => change("heightUnit", v)}>
+                  <SelectTrigger className="w-20">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="cm">{t("patientForm.units.cm")}</SelectItem>
+                    <SelectItem value="inches">{t("patientForm.units.in")}</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="age">{t("patientForm.age")}</Label>
+              <Input id="age" type="number" placeholder={t("patientForm.placeholders.enterAge")} value={form.age} onChange={(e) => change("age", e.target.value)} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="sex">{t("patientForm.sex")}</Label>
+              <Select value={form.sex} onValueChange={(v) => change("sex", v)}>
+                <SelectTrigger>
+                  <SelectValue placeholder={t("patientForm.placeholders.selectSex")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="male">{t("patientForm.male")}</SelectItem>
+                  <SelectItem value="female">{t("patientForm.female")}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="creatinine">{t("patientForm.creatinine")}</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="creatinine"
+                  type="number"
+                  step="0.1"
+                  placeholder={t("patientForm.placeholders.enterCreatinine")}
+                  value={form.creatinine}
+                  onChange={(e) => change("creatinine", e.target.value)}
+                  className="flex-1"
+                />
+                <Select value={form.creatinineUnit} onValueChange={(v) => change("creatinineUnit", v)}>
+                  <SelectTrigger className="w-24">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="mg/dL">{t("patientForm.units.mgdl")}</SelectItem>
+                    <SelectItem value="μmol/L">{t("patientForm.units.umoll")}</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <Separator />
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Calendar className="h-4 w-4 text-primary" />
+            <h3 className="text-lg font-medium text-primary">Detalii pacient și tratament</h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <div className="flex items-center space-x-2 p-3 bg-muted/30 rounded-lg">
+                <Checkbox id="bsaCapEnabled" checked={form.bsaCapEnabled} onCheckedChange={(c) => change("bsaCapEnabled", c === true)} />
+                <Label htmlFor="bsaCapEnabled" className="text-sm font-medium">
+                  Aplică prag BSA 2.0 m²
+                </Label>
+              </div>
+              {form.weight && form.height && (
+                <div className="text-sm text-muted-foreground pl-3">
+                  BSA calculată: {bsa.toFixed(2)} m² | BSA folosită: {(form.bsaCapEnabled ? Math.min(bsa, 2) : bsa).toFixed(2)} m²
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        <Separator />
+        {form.weight && form.height && (
+          <div className="space-y-4">
+            <div className={box}>
+              <div className="flex items-center gap-2 mb-2">
+                <Calculator className={`h-4 w-4 ${tone}`} />
+                <span className={`font-medium ${tone}`}>{t("patientForm.calculatedBSA")}</span>
+                {ok && <CircleCheckBig className="h-4 w-4 text-success ml-auto" />}
+              </div>
+              <p className={`text-2xl font-bold ${tone}`}>{bsa} m²</p>
+              <p className="text-sm text-muted-foreground mt-1">{t("patientForm.duBoisNote")}</p>
+            </div>
+            {form.age && form.creatinine && form.sex && (
+              <div className={box}>
+                <div className="flex items-center gap-2 mb-2">
+                  <Calculator className={`h-4 w-4 ${tone}`} />
+                  <span className={`font-medium ${tone}`}>{t("patientForm.creatinineClearance")}</span>
+                  {ok && <CircleCheckBig className="h-4 w-4 text-success ml-auto" />}
+                </div>
+                <p className={`text-2xl font-bold ${tone}`}>{crclOf(form)} mL/min</p>
+                <p className="text-sm text-muted-foreground mt-1">{t("patientForm.cgNote")}</p>
+              </div>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
