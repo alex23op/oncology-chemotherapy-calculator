@@ -62,3 +62,15 @@ export const DRUG_DISPLAY_NAMES_RO = drugDisplayNamesJson as Record<string, stri
 export function drugDisplayName(key: string): string {
   return Object.prototype.hasOwnProperty.call(DRUG_DISPLAY_NAMES_RO, key) ? DRUG_DISPLAY_NAMES_RO[key] : key;
 }
+
+// Textele clinice din datele schemelor, traduse doar pentru afișare (partea 1, verificată de
+// utilizator pe 04.12.2026). Originalul rămâne în date și în fișele salvate; un text care nu
+// e în listă se afișează neschimbat.
+import clinicalTextJson from "./data/clinical-text.ro.json";
+export type ClinicalTextKind = "cancerTypes" | "subtypes" | "days" | "durations" | "dilutions";
+export const CLINICAL_TEXT_RO = clinicalTextJson as Record<ClinicalTextKind, Record<string, string>>;
+export function clinicalText(kind: ClinicalTextKind, original: string | undefined | null): string {
+  const v = String(original ?? "");
+  const m = CLINICAL_TEXT_RO[kind];
+  return Object.prototype.hasOwnProperty.call(m, v) ? m[v] : v;
+}

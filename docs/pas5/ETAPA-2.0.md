@@ -39,6 +39,12 @@ Pentru fiecare flux se păstrează: textul ecranelor, mesajele (toast) în ordin
 | O19 | **Ciclul din legătura programatorului este ignorat.** Programatorul trimite `&cycle=2`, dar calculatorul citește doar schema și programarea. Fișa se salvează cu ciclul 1 și se leagă de programarea pentru ciclul 2; cardul arată „ciclul 2 din 8” și „Fișă salvată: …, ciclul 1”. Ciclul 3 nu mai este propus: calculatorul caută ciclul 2 ca „următorul” și găsește chiar programarea curentă. | **Decis (04.12.2026):** la deschiderea din programator, ciclul se completează din programare și rămâne modificabil. Se face în etapa 2b. |
 | O20 | **Pasul 5 sare singur la pasul 6.** Cu „salt automat” activ (implicit, în setările din antet), orice schimbare din pasul 5 mută asistentul la „Revizuire & Print”: la prima deschidere (pasul completează singur data ciclului următor) și la fiecare modificare (de exemplu numărul ciclului). | **Decis (04.12.2026):** pasul 5 nu mai sare singur la pasul 6, nici la deschidere, nici la modificări. Se trece la pasul 6 prin clic pe el sau la generarea fișei. „Salt automat” rămâne la ceilalți pași. Se face în etapa 2b. |
 
+## Observație găsită la traducerea textelor clinice
+
+| Nr. | Ce se întâmplă | Propunere |
+|---|---|---|
+| O21 | Pentru 5-Fluorouracil, limita diferă la perfuzie continuă (2600 mg/m²) față de bolus (600 mg/m²). Aplicația alege după textele administrării. „24 hours CI” sau „96 hours” singure nu sunt recunoscute ca perfuzie continuă; în toate schemele actuale apar însă cu „Days 1-4”, care este recunoscut, deci nu are efect azi. | Durata tradusă în română („24 de ore, perfuzie continuă”) e recunoscută corect. Pentru toate combinațiile din scheme, rezultatul e identic cu cel de acum (test pe fiecare medicament). |
+
 ## Ce urmează
 
 - Lista numelor în română a fost verificată (04.12.2026) și salvată în `src/core/data/drug-display-names.ro.json`, cu test.

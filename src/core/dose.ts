@@ -25,7 +25,7 @@ export function checkMaxDose(name: string, value: number, schedule?: string, dru
       ? [drug.administrationDuration, drug.notes, drug.unit, drug.day].map((x) => String(x || "")).join(" ").toLowerCase()
       : "";
     if ("continuous" in mp) {
-      max = /continu|\/day|\b\d{2,}\s*h\b|days?\s*\d+\s*[-–]\s*\d+/.test(details) ? mp.continuous : mp.bolus;
+      max = isContinuousAdministration(details) ? mp.continuous : mp.bolus;
     } else if ("weekly" in mp) {
       const k = s.includes("weekly") ? "weekly" : s.includes("q3w") ? "q3w" : s.includes("q14d") ? "q14d" : "q3w";
       max = mp[k] ?? Math.max(...Object.values(mp));
@@ -38,6 +38,20 @@ export function checkMaxDose(name: string, value: number, schedule?: string, dru
         suggestedAction: r.warnings || "Verificați doza și considerați reducerea sau consultați ghidurile locale",
       }
     : { isExceeded: false };
+}
+
+/**
+ * Perfuzie continuă sau bolus, după textele administrării (durată, note, unitate, zi).
+ * Ziua vine mereu din datele originale (nu se poate modifica). Durata poate fi modificată de
+ * medic și poate ajunge în română, așa că se recunosc și formele românești ale duratei
+ * („46 de ore”, „22 de ore pe zi”, „perfuzie continuă”) – decizia din 04.12.2026.
+ */
+export function isContinuousAdministration(details: string): boolean {
+  const d = details.toLowerCase();
+  return (
+    /continu|\/day|\b\d{2,}\s*h\b|days?\s*\d+\s*[-–]\s*\d+/.test(d) ||
+    /pe zi|\b\d{2,}\s*(de\s+)?ore\b/.test(d)
+  );
 }
 
 /** True when there is no maximum-dose data for this drug. */
