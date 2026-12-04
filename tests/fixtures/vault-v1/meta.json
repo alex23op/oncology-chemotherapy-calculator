@@ -1,5 +1,5 @@
 {
- "appointments": 17,
+ "appointments": 22,
  "createdAt": "2026-12-04T09:00:00+02:00 (frozen clock)",
  "datafileEnvelope": "{\"onco_enc\":1,\"kdf\":",
  "exportEnvelope": "{\"onco_enc\":1,\"kdf\":",
@@ -27,7 +27,7 @@
   "pdfOrientation",
   "smartNavSettings"
  ],
- "recoveryCode": "56EC-D9EK-T2ZK-CRPE-VJFH-48KA",
+ "recoveryCode": "7TG6-4A7D-8A2Y-MZAG-7GFH-3A5U",
  "sourceHtml": "tests/fixtures/source-versions/oncologie-vault-v1.html",
  "sourceSha256": "5c44986169a94b43c94bd0064408e857ade5fddc0bfd2433b80f265c34ca01ed"
 }

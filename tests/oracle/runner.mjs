@@ -9,7 +9,7 @@ export const FIXED_NOW = new Date("2026-12-04T09:00:00+02:00"); // Friday
 export const TEST_PASSWORD = "parola-test-123";
 export const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
 
-export async function openApp(htmlPath, { now = FIXED_NOW, profileDir, hash = "", frozen = true, onDialog, fsMock = false } = {}) {
+export async function openApp(htmlPath, { now = FIXED_NOW, profileDir, hash = "", frozen = true, onDialog, fsMock = false, seed = 0x9e3779b9 } = {}) {
   const userDataDir = profileDir || fs.mkdtempSync(path.join(os.tmpdir(), "onco-test-profile-"));
   const ctx = await chromium.launchPersistentContext(userDataDir, {
     executablePath: CHROME,
@@ -50,13 +50,13 @@ export async function openApp(htmlPath, { now = FIXED_NOW, profileDir, hash = ""
   if (frozen) await page.clock.setFixedTime(now);
   else await page.clock.install({ time: now });
   // Deterministic Math.random in every frame (seeded PRNG), so generated ids are reproducible.
-  await ctx.addInitScript(() => {
-    let x = 0x9e3779b9;
+  await ctx.addInitScript((seed) => {
+    let x = seed >>> 0 || 1;
     Math.random = () => {
       x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
       return x / 4294967296;
     };
-  });
+  }, seed);
   await page.goto("file://" + path.resolve(htmlPath) + hash);
   return {
     ctx,

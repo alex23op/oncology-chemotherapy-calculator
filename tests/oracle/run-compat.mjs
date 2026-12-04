@@ -1,12 +1,16 @@
-// Data-compatibility scenarios: an app build must open the fixtures made by real older versions.
+// Data-compatibility scenarios: a build must open, show and write back the data made by real
+// older versions (fixtures in tests/fixtures).
 //   node tests/oracle/run-compat.mjs [path/to/app.html] [--write-golden]
-// With --write-golden (only meaningful for the oracle) the outcomes become tests/golden/compat/*.json.
-// Without it, outcomes are compared with those goldens; any difference fails.
+// --write-golden (oracle only): outcomes become tests/golden/compat/*.json (refused on exceptions).
+// Otherwise each outcome is compared with its golden:
+//   strict -> must be identical (data the app stores, what it shows, security flags);
+//   info   -> differences are reported but do not fail (dialog wording, incidental key names).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { openApp, vault, dumpRaw, readAppKeys, restoreRaw, stable, writeJson, TEST_PASSWORD } from "./runner.mjs";
+import { openApp as openAppRaw, vault, dumpRaw, readAppKeys, restoreRaw, stable, writeJson, FIXED_NOW, TEST_PASSWORD } from "./runner.mjs";
 import { APP_KEYS } from "./app-keys.mjs";
+import { toScheduler, schedulerProbe, calculatorProbe, formRestoreProbe, exportFile, decryptWithApp } from "./probes.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dir, "../..");
@@ -17,168 +21,282 @@ const args = process.argv.slice(2);
 const WRITE = args.includes("--write-golden");
 const HTML = path.resolve(args.find((a) => !a.startsWith("--")) || path.join(dir, "oncologie-oracle.html"));
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
+const ORACLE = path.join(dir, "oncologie-oracle.html");
+// What a build writes must stay readable by the CURRENT version (oracle): PCs not yet updated,
+// or a rollback. Opens `text` as the shared data file in a fresh oracle profile; returns its scheduler probe.
+async function oracleOpens(text) {
+  const o = await openApp(ORACLE, { fsMock: true });
+  try {
+    o.vfile.data = text;
+    await vault(o.page);
+    const g = await toScheduler(o.page);
+    await g.click("#fopen");
+    await o.page.waitForTimeout(4000);
+    const r = await outcome(o.page, o, { calc: false });
+    return { scheduler: r.strict.scheduler, appts: (r.strict.data.onco_programator_v1 || []).length, sheets: (r.strict.data.onco_sheets_v1 || []).length, pageErrors: o.errors.length };
+  } finally { await o.close(); }
+}
+async function oracleImports(file) {
+  const o = await openApp(ORACLE);
+  try {
+    await vault(o.page);
+    const g = await toScheduler(o.page);
+    await g.setInputFiles("#fl", file);
+    await o.page.waitForTimeout(3500);
+    const r = await outcome(o.page, o, { calc: false });
+    return { scheduler: r.strict.scheduler, appts: (r.strict.data.onco_programator_v1 || []).length, sheets: (r.strict.data.onco_sheets_v1 || []).length, pageErrors: o.errors.length, dialogs: o.dialogs.map((d) => d.type) };
+  } finally { await o.close(); }
+}
 const meta = (k) => JSON.parse(fs.readFileSync(path.join(FIX, k, "meta.json"), "utf8"));
+const rawOf = (k) => JSON.parse(fs.readFileSync(path.join(FIX, k, "profile-raw.json"), "utf8"));
 const OTHER_PASSWORD = "alta-parola-999";
+// Each scenario gets its own random seed, so ids it generates cannot collide with fixture ids.
+let SEED = 1;
+// Scenarios run 10 minutes after the fixtures were made (fixtures: 09:00, frozen). New ids are based on
+// Date.now(), so running at the very same frozen instant would collide with fixture ids.
+const SCENARIO_NOW = new Date(FIXED_NOW.getTime() + 10 * 60e3);
+const openApp = (html, o = {}) => openAppRaw(html, { seed: SEED, now: SCENARIO_NOW, ...o });
+const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+const at = (ms) => new Date(FIXED_NOW.getTime() + ms);
+const H = 3600e3;
 
-async function frame(page) {
-  for (let i = 0; i < 80; i++) {
-    for (const f of page.frames()) if (f !== page.mainFrame() && (await f.$("#ex").catch(() => null))) return f;
-    await page.waitForTimeout(250);
-  }
-  throw new Error("scheduler frame not found");
-}
-async function toScheduler(page) {
-  await page.evaluate(() => { location.hash = "#/programari"; });
-  const f = await frame(page);
-  await page.waitForTimeout(1500);
-  return f;
-}
-// Outcome = what the app shows/stores after the scenario (decrypted, as the app sees it).
-async function outcome(page, app, extra = {}) {
+async function outcome(page, app, { sched = true, calc = true, extra = {} } = {}) {
+  // The saved form is older than 5 minutes: the app offers to restore it (modal). Restore it.
+  await page.evaluate(() => { if (location.hash.startsWith("#/programari")) location.hash = "#/"; });
+  await page.waitForTimeout(600);
+  const resumeOffered = await page.getByText("Reia datele").isVisible().catch(() => false);
+  if (resumeOffered) { await page.getByText("Reia datele").click(); await page.waitForTimeout(600); }
+  extra = { resumeOffered, ...extra };
   const keys = await readAppKeys(page, APP_KEYS);
   if (keys["clinical-treatment-data"] && typeof keys["clinical-treatment-data"] === "object") delete keys["clinical-treatment-data"].lastUpdated;
+  const strict = { data: keys, ...extra };
+  if (sched) strict.scheduler = await schedulerProbe(page, await toScheduler(page));
+  if (calc) strict.calculator = await calculatorProbe(page);
   const raw = await dumpRaw(page);
-  const plaintextLeak = Object.keys(raw.ls).filter((k) => APP_KEYS.includes(k));
-  const quarantined = Object.keys(raw.ls).filter((k) => k.startsWith("ocbad:"));
-  const lockVisible = await page.locator("#oc-lock").isVisible().catch(() => false);
-  return {
-    keys, plaintextLeak, quarantined, lockVisible,
-    rawKeyNames: Object.keys(raw.ls).sort(),
-    idbSnapshots: raw.snaps.length,
-    snapshotsPlaintext: raw.snaps.filter((s) => typeof s.value === "string" && /"cod"\s*:/.test(s.value)).length,
-    dialogs: app.dialogs.map((d) => d.type + ": " + d.message.slice(0, 160)),
+  strict.security = {
+    plaintextAppKeys: Object.keys(raw.ls).filter((k) => APP_KEYS.includes(k)),
+    quarantined: Object.keys(raw.ls).filter((k) => k.startsWith("ocbad:")).length,
+    encryptedAppKeys: APP_KEYS.filter((k) => ("ocenc:" + k) in raw.ls),
+    lockVisible: await page.locator("#oc-lock").isVisible().catch(() => false),
     pageErrors: app.errors.length,
-    ...extra,
   };
+  strict.snapshots = { count: raw.snaps.length, plaintext: raw.snaps.filter((s) => typeof s.value === "string" && /"cod"\s*:/.test(s.value)).length };
+  const info = { dialogs: app.dialogs.map((d) => d.type + ": " + d.message.slice(0, 200)), rawKeyNames: Object.keys(raw.ls).sort() };
+  return { strict, info };
 }
 
-const scenarios = {
-  // 1. Profiles restored as they are on disk.
-  async "profile-vault-v2"() {
-    const a = await openApp(BLANK);
-    await restoreRaw(a.ctx, JSON.parse(fs.readFileSync(path.join(FIX, "vault-v2/profile-raw.json"), "utf8")), BLANK);
-    await a.page.goto("file://" + HTML);
-    await vault(a.page, TEST_PASSWORD);
-    await toScheduler(a.page);
-    return [a, await outcome(a.page, a)];
-  },
-  async "profile-vault-v2-wrong-password"() {
-    const a = await openApp(BLANK);
-    await restoreRaw(a.ctx, JSON.parse(fs.readFileSync(path.join(FIX, "vault-v2/profile-raw.json"), "utf8")), BLANK);
-    await a.page.goto("file://" + HTML);
-    await a.page.waitForSelector("#oc-lock #p");
-    await a.page.fill("#oc-lock #p", "parola-gresita-1");
-    await a.page.click("#oc-lock #go");
-    await a.page.waitForTimeout(4000);
-    const err = await a.page.locator("#oc-lock #er").innerText().catch(() => null);
-    const raw = await dumpRaw(a.page);
-    return [a, { error: err, stillLocked: await a.page.locator("#oc-lock").isVisible(), rawKeyNames: Object.keys(raw.ls).sort(), quarantined: Object.keys(raw.ls).filter((k) => k.startsWith("ocbad:")) }];
-  },
-  async "profile-vault-v1-activate"() {
-    const a = await openApp(BLANK);
-    await restoreRaw(a.ctx, JSON.parse(fs.readFileSync(path.join(FIX, "vault-v1/profile-raw.json"), "utf8")), BLANK);
-    await a.page.goto("file://" + HTML);
+async function restoredProfile(kind, { now, password = TEST_PASSWORD, mutate } = {}) {
+  const a = await openApp(BLANK, now ? { now } : {});
+  const raw = rawOf(kind);
+  if (mutate) mutate(raw);
+  await restoreRaw(a.ctx, raw, BLANK);
+  await a.page.goto("file://" + HTML);
+  return a;
+}
+async function freshImport(file, { password = TEST_PASSWORD, onDialog } = {}) {
+  const a = await openApp(HTML, { onDialog });
+  await vault(a.page, password);
+  const f = await toScheduler(a.page);
+  await f.setInputFiles("#fl", file);
+  await a.page.waitForTimeout(3500);
+  return a;
+}
+
+const scenarios = {};
+// 1. Profiles as they are on disk.
+scenarios["profile-vault-v2"] = async () => {
+  const a = await restoredProfile("vault-v2");
+  await vault(a.page);
+  return [a, await outcome(a.page, a)];
+};
+scenarios["profile-vault-v2-wrong-password"] = async () => {
+  const a = await restoredProfile("vault-v2");
+  await a.page.waitForSelector("#oc-lock #p");
+  await a.page.fill("#oc-lock #p", "parola-gresita-1");
+  await a.page.click("#oc-lock #go");
+  await a.page.waitForTimeout(4000);
+  const raw = await dumpRaw(a.page);
+  return [a, { strict: { error: await a.page.locator("#oc-lock #er").innerText().catch(() => null), stillLocked: await a.page.locator("#oc-lock").isVisible(), rawUnchanged: JSON.stringify(stable(raw.ls)) === JSON.stringify(stable(rawOf("vault-v2").ls)) }, info: {} }];
+};
+for (const [name, how] of [["profile-vault-v1-activate", "activate"], ["profile-vault-v1-later", "later"]]) {
+  scenarios[name] = async () => {
+    const a = await restoredProfile("vault-v1");
     await a.page.waitForSelector("#oc-lock #p");
     await a.page.fill("#oc-lock #p", TEST_PASSWORD);
     await a.page.click("#oc-lock #go");
     await a.page.waitForSelector("#oc-lock #c", { timeout: 30000 });
     const screen = (await a.page.locator("#oc-lock h1").innerText()).trim();
-    await a.page.fill("#oc-lock #c", meta("vault-v1").recoveryCode);
-    await a.page.click("#oc-lock #go");
+    if (how === "activate") {
+      await a.page.fill("#oc-lock #c", meta("vault-v1").recoveryCode);
+      await a.page.click("#oc-lock #go");
+    } else await a.page.click("#oc-lock #bk");
     await a.page.waitForSelector("#oc-lock", { state: "hidden", timeout: 30000 });
-    await toScheduler(a.page);
-    return [a, await outcome(a.page, a, { activationScreen: screen })];
-  },
-  async "profile-vault-v1-later"() {
-    const a = await openApp(BLANK);
-    await restoreRaw(a.ctx, JSON.parse(fs.readFileSync(path.join(FIX, "vault-v1/profile-raw.json"), "utf8")), BLANK);
-    await a.page.goto("file://" + HTML);
-    await a.page.waitForSelector("#oc-lock #p");
-    await a.page.fill("#oc-lock #p", TEST_PASSWORD);
-    await a.page.click("#oc-lock #go");
-    await a.page.waitForSelector("#oc-lock #bk", { timeout: 30000 });
-    await a.page.click("#oc-lock #bk");
-    await a.page.waitForSelector("#oc-lock", { state: "hidden", timeout: 30000 });
-    await toScheduler(a.page);
-    return [a, await outcome(a.page, a)];
-  },
-  async "profile-plain-migrate"() {
-    const a = await openApp(BLANK);
-    await restoreRaw(a.ctx, JSON.parse(fs.readFileSync(path.join(FIX, "plain/profile-raw.json"), "utf8")), BLANK);
-    await a.page.goto("file://" + HTML);
-    const code = await vault(a.page, TEST_PASSWORD);
-    await toScheduler(a.page);
-    return [a, await outcome(a.page, a, { gotRecoveryCode: !!code })];
-  },
-  // 2. Files imported into a fresh profile with the same password.
-  ...Object.fromEntries([
-    ["import-v2-export", "vault-v2/export-programari-oncologie.json"],
-    ["import-v1-export", "vault-v1/export-programari-oncologie.json"],
-    ["import-plain-export", "plain/export-programari-oncologie.json"],
-    ["import-legacy-bare-array", "legacy/bare-array.json"],
-    ["import-legacy-old-labels", "legacy/old-labels-no-pid.json"],
-  ].map(([name, file]) => [name, async () => {
-    const a = await openApp(HTML);
-    await vault(a.page, TEST_PASSWORD);
-    const f = await toScheduler(a.page);
-    await f.setInputFiles("#fl", path.join(FIX, file));
-    await a.page.waitForTimeout(3000);
-    return [a, await outcome(a.page, a)];
-  }])),
-  // 3. Files encrypted with another password: the app asks for the old password or the recovery code.
-  ...Object.fromEntries([
-    ["import-v2-export-otherpw-recovery", "vault-v2", "recovery"],
-    ["import-v2-export-otherpw-oldpassword", "vault-v2", "password"],
-    ["import-v1-export-otherpw-oldpassword", "vault-v1", "password"],
-    ["import-v1-export-otherpw-recovery", "vault-v1", "recovery"],
-  ].map(([name, kind, how]) => [name, async () => {
-    const m = meta(kind);
-    const a = await openApp(HTML, { onDialog: (d) => (d.type() === "prompt" ? (how === "recovery" ? m.recoveryCode : m.password) : true) });
-    await vault(a.page, OTHER_PASSWORD);
-    const f = await toScheduler(a.page);
-    await f.setInputFiles("#fl", path.join(FIX, kind, "export-programari-oncologie.json"));
-    await a.page.waitForTimeout(6000);
-    return [a, await outcome(a.page, a)];
-  }])),
-  // 4. Shared data file opened with "Deschide fișier" (File System Access mocked).
-  ...Object.fromEntries(["vault-v2", "vault-v1", "plain"].map((kind) => [`open-datafile-${kind}`, async () => {
+    return [a, await outcome(a.page, a, { extra: { activationScreen: screen } })];
+  };
+}
+for (const kind of ["plain", "original"]) {
+  scenarios[`profile-${kind}-migrate`] = async () => {
+    const a = await restoredProfile(kind);
+    const code = await vault(a.page);
+    return [a, await outcome(a.page, a, { extra: { askedNewPassword: !!code } })];
+  };
+}
+// 2. The saved form (patient, regimen, saved doses) as the user finds it later.
+for (const [name, kind, ms] of [["form-restore-3h-vault-v2", "vault-v2", 3 * H], ["form-restore-25h-vault-v2", "vault-v2", 25 * H], ["form-restore-2min-vault-v2", "vault-v2", 2 * 60e3], ["form-restore-3h-original", "original", 3 * H]]) {
+  scenarios[name] = async () => {
+    const a = await restoredProfile(kind, { now: at(ms) });
+    await vault(a.page);
+    await a.page.waitForTimeout(800);
+    const form = await formRestoreProbe(a.page);
+    return [a, await outcome(a.page, a, { sched: false, calc: false, extra: { form } })];
+  };
+}
+// 3. Vault robustness on a real profile.
+scenarios["profile-vault-v2-corrupt-entry"] = async () => {
+  const a = await restoredProfile("vault-v2", { mutate: (raw) => {
+    const k = "ocenc:onco_patients_v1";
+    const o = JSON.parse(raw.ls[k]);
+    const f = Object.keys(o).filter((x) => typeof o[x] === "string").sort((x, y) => o[y].length - o[x].length)[0];
+    const i = Math.floor(o[f].length / 2);
+    o[f] = o[f].slice(0, i) + (o[f][i] === "A" ? "B" : "A") + o[f].slice(i + 1);
+    raw.ls[k] = JSON.stringify(o);
+  } });
+  await vault(a.page);
+  return [a, await outcome(a.page, a)];
+};
+scenarios["profile-vault-v2-injected-plaintext"] = async () => {
+  const a = await restoredProfile("vault-v2", { mutate: (raw) => {
+    raw.ls.onco_programator_v1 = JSON.stringify([{ id: "inj", cod: "Pacient Injectat", tip: "Cură", dur: 60, da: "2026-12-04", ti: "07:00", st: "programat" }]);
+    raw.ls.onco_programator_v1_lim = JSON.stringify({ Doxorubicin: 99999 });
+  } });
+  await vault(a.page);
+  return [a, await outcome(a.page, a)];
+};
+scenarios["profile-vault-v2-snapshot-restore"] = async () => {
+  const a = await restoredProfile("vault-v2");
+  await vault(a.page);
+  let f = await toScheduler(a.page);
+  await a.page.evaluate(() => { localStorage.setItem("onco_programator_v1", "[]"); });
+  await a.page.reload();
+  await vault(a.page);
+  f = await toScheduler(a.page);
+  const before = await f.evaluate(() => JSON.parse(localStorage.getItem("onco_programator_v1") || "[]").length);
+  await f.evaluate(() => { document.getElementById("bkd").open = true; });
+  await a.page.waitForTimeout(1500);
+  const list = (await f.innerText("#bl")).trim();
+  const btn = f.locator("#bl button", { hasText: "Restaurează" }).last();
+  if (await btn.count()) await btn.click();
+  await a.page.waitForTimeout(2500);
+  return [a, await outcome(a.page, a, { extra: { apptsBeforeRestore: before, backupList: list } })];
+};
+// 4. Files imported into a fresh profile with the same password.
+for (const [name, file] of [
+  ["import-v2-export", "vault-v2/export-programari-oncologie.json"],
+  ["import-v1-export", "vault-v1/export-programari-oncologie.json"],
+  ["import-plain-export", "plain/export-programari-oncologie.json"],
+  ["import-original-export", "original/export-programari-oncologie.json"],
+  ["import-legacy-bare-array", "legacy/bare-array.json"],
+  ["import-legacy-old-labels", "legacy/old-labels-no-pid.json"],
+  ["import-evil-xss", "legacy/evil-xss.json"],
+  ["import-malformed-not-json", "legacy/malformed-not-json.json"],
+  ["import-invalid-dates", "legacy/invalid-dates.json"],
+  ["import-wrong-shape", "legacy/wrong-shape.json"],
+  ["import-all-invalid", "legacy/all-invalid.json"],
+]) scenarios[name] = async () => { const a = await freshImport(path.join(FIX, file)); return [a, await outcome(a.page, a)]; };
+// 5. Files encrypted with another password.
+for (const [name, kind, how] of [
+  ["import-v2-export-otherpw-recovery", "vault-v2", "recovery"], ["import-v2-export-otherpw-oldpassword", "vault-v2", "password"],
+  ["import-v1-export-otherpw-oldpassword", "vault-v1", "password"], ["import-v1-export-otherpw-recovery", "vault-v1", "recovery"],
+]) scenarios[name] = async () => {
+  const m = meta(kind);
+  const a = await freshImport(path.join(FIX, kind, "export-programari-oncologie.json"), { password: OTHER_PASSWORD, onDialog: (d) => (d.type() === "prompt" ? (how === "recovery" ? m.recoveryCode : m.password) : true) });
+  await a.page.waitForTimeout(3000);
+  return [a, await outcome(a.page, a)];
+};
+// 6. Shared data file: open, check what the app wrote back, reopen the written file elsewhere.
+for (const kind of ["vault-v2", "vault-v1", "plain", "original"]) {
+  scenarios[`open-datafile-${kind}`] = async () => {
     const a = await openApp(HTML, { fsMock: true });
     a.vfile.data = fs.readFileSync(path.join(FIX, kind, "datafile-programari-oncologie.json"), "utf8");
-    await vault(a.page, TEST_PASSWORD);
-    const f = await toScheduler(a.page);
+    await vault(a.page);
+    let f = await toScheduler(a.page);
     await f.click("#fopen");
     await a.page.waitForTimeout(4000);
-    const fst = await f.locator("#fst").innerText().catch(() => null);
-    return [a, await outcome(a.page, a, { fileStatus: fst, fileWrites: a.vfile.writes })];
-  }])),
+    // A user change, so the file is written back.
+    f = await toScheduler(a.page);
+    await f.fill("#gd", "2026-12-07");
+    await f.dispatchEvent("#gd", "change");
+    await f.click("#add");
+    await f.fill("#cod", "Pacient Nou Scris");
+    await f.fill("#ti", "16:00");
+    await f.fill("#dur", "30");
+    await f.click("#sv");
+    await a.page.waitForTimeout(2500);
+    const written = a.vfile.data;
+    const plain = await decryptWithApp(a.page, written);
+    const out = await outcome(a.page, a, { extra: { fileWrites: a.vfile.writes, writtenEncrypted: /^\{"onco_enc":2/.test(written), writtenPayload: JSON.parse(plain) } });
+    // The written file must open in a fresh profile (same password).
+    const b = await openApp(HTML, { fsMock: true });
+    b.vfile.data = written;
+    await vault(b.page);
+    const g = await toScheduler(b.page);
+    await g.click("#fopen");
+    await b.page.waitForTimeout(4000);
+    out.strict.reopenedElsewhere = (await outcome(b.page, b, { calc: false })).strict.scheduler;
+    await b.close();
+    out.strict.oracleReadsWritten = await oracleOpens(written);
+    return [a, out];
+  };
+}
+// 7. Export from a real profile, then import into a fresh profile.
+scenarios["export-roundtrip-vault-v2"] = async () => {
+  const a = await restoredProfile("vault-v2");
+  await vault(a.page);
+  const f = await toScheduler(a.page);
+  const text = await exportFile(a.page, f);
+  const payload = JSON.parse(await decryptWithApp(a.page, text));
+  await a.close();
+  const tmp = path.join(fs.mkdtempSync("/tmp/onco-rt-"), "export.json");
+  fs.writeFileSync(tmp, text);
+  const oracleRead = await oracleImports(tmp);
+  const b = await freshImport(tmp);
+  return [b, await outcome(b.page, b, { extra: { exportEncrypted: /^\{"onco_enc":2/.test(text), exportPayload: payload, oracleReadsExport: oracleRead } })];
 };
 
-const results = {};
 let failed = 0;
 for (const [name, fn] of Object.entries(scenarios)) {
   if (ONLY && !ONLY.includes(name)) continue;
   let app, out;
+  SEED = hash(name);
   try {
     [app, out] = await fn();
   } catch (e) {
     out = { exception: String(e && e.message ? e.message : e).split("\n")[0] };
+    if (process.env.DEBUG) console.error(e);
+  } finally {
+    if (app) await app.close().catch(() => {});
   }
-  if (app) await app.close();
-  results[name] = out;
   const gfile = path.join(GOLD, `${name}.json`);
   if (WRITE) {
+    if (out.exception) {
+      failed++;
+      console.log("REFUSED (exception)", name, out.exception);
+      continue;
+    }
     writeJson(gfile, out);
-    console.log("wrote", name, out.exception ? "EXCEPTION " + out.exception : "");
-  } else {
-    const want = fs.existsSync(gfile) ? JSON.stringify(stable(JSON.parse(fs.readFileSync(gfile, "utf8")))) : null;
-    const got = JSON.stringify(stable(JSON.parse(JSON.stringify(out))));
-    const ok = want === got;
-    if (!ok) failed++;
-    console.log(ok ? "ok  " : "FAIL", name);
-    if (!ok) fs.writeFileSync(path.join("/tmp", `compat-${name}.actual.json`), JSON.stringify(stable(out), null, 1));
+    console.log("wrote", name);
+    continue;
   }
+  if (!fs.existsSync(gfile)) { failed++; console.log("FAIL", name, "(no golden)"); continue; }
+  const want = JSON.parse(fs.readFileSync(gfile, "utf8"));
+  const norm = (x) => JSON.stringify(stable(JSON.parse(JSON.stringify(x ?? null))));
+  const okStrict = !out.exception && norm(want.strict) === norm(out.strict);
+  const okInfo = norm(want.info) === norm(out.info);
+  if (!okStrict) failed++;
+  console.log(okStrict ? (okInfo ? "ok  " : "ok* ") : "FAIL", name, okStrict && !okInfo ? "(info differs: dialogs/key names)" : out.exception ? out.exception : "");
+  if (!okStrict || !okInfo) fs.writeFileSync(path.join("/tmp", `compat-${name}.actual.json`), JSON.stringify(stable(out), null, 1));
 }
 if (failed) {
-  console.error(`${failed} scenario(s) differ from the golden outcomes (actual output in /tmp/compat-*.actual.json)`);
+  console.error(`${failed} scenario(s) failed (actual output in /tmp/compat-*.actual.json)`);
   process.exit(1);
 }

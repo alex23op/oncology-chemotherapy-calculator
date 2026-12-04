@@ -101,6 +101,8 @@ Etapa se face înainte de orice rescriere.
 
 ### Etapa 3 – Programatorul
 
+**Constrângere:** se păstrează ID-urile din HTML-ul programatorului (`#sc .ev`, `#ls`, `#prt`, `#gd`, `#q`, `#qr`, `#al`, `#fl`, `#fopen`, `#ex` etc.). Testele de compatibilitate (`tests/oracle/probes.mjs`) le folosesc pentru a verifica ce afișează aplicația.
+
 - Programatorul devine module TypeScript (calendar, programări, alerte, „Toate ciclurile”, toxicitate, listă farmacie, istoric, „Revino”).
 - Modulele de calcul, limite, pacienți, fișe și doze cumulative sunt cele comune din etapa 1. Asta rezolvă H9: nu mai există logică duplicată.
 - Rămâne într-un iframe `srcdoc`, construit automat la build.

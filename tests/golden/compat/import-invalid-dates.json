@@ -1,0 +1,150 @@
+{
+ "info": {
+  "dialogs": [
+   "confirm: Fișierul NU este criptat (de exemplu un export dintr-o versiune veche). Îl importați?",
+   "alert: Atenție: 2 programări din fișier au fost ignorate (dată sau oră invalide)."
+  ],
+  "rawKeyNames": [
+   "i18nextLng",
+   "oc_vault",
+   "ocenc:clinical-treatment-data",
+   "ocenc:ocmeta",
+   "ocenc:onco_programator_cap",
+   "ocenc:onco_programator_v1",
+   "ocenc:onco_programator_v1_view",
+   "pdfOrientation",
+   "smartNavSettings"
+  ]
+ },
+ "strict": {
+  "calculator": {
+   "patientSearch:1960515400012": "Salvează pacientul\n\nNu există pacienți salvați încă. Se salvează automat când generezi o fișă.",
+   "patientSearch:Marinescu": "Salvează pacientul\n\nNu există pacienți salvați încă. Se salvează automat când generezi o fișă.",
+   "patientSearch:Popescu": "Salvează pacientul\n\nNu există pacienți salvați încă. Se salvează automat când generezi o fișă.",
+   "resumePrompt": false,
+   "xss": 0
+  },
+  "data": {
+   "chemo-app-favorite-regimens": null,
+   "clinical-treatment-data": {
+    "isSessionComplete": false,
+    "supportiveData": {
+     "emetogenicRiskLevel": "minimal",
+     "groupedPremedications": {
+      "groups": [],
+      "individual": []
+     },
+     "selectedAntiemetics": [],
+     "selectedPremedications": []
+    }
+   },
+   "onco_patients_v1": null,
+   "onco_programator_cap": 4,
+   "onco_programator_v1": [
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Corect",
+     "cyn": 0,
+     "da": "2026-12-04",
+     "dur": 30,
+     "fin": false,
+     "id": "d3",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "st": "programat",
+     "ti": "09:00",
+     "tip": "Consultație",
+     "trat": ""
+    }
+   ],
+   "onco_programator_v1_b": null,
+   "onco_programator_v1_calc": null,
+   "onco_programator_v1_del": null,
+   "onco_programator_v1_hist": null,
+   "onco_programator_v1_lb": null,
+   "onco_programator_v1_lim": null,
+   "onco_programator_v1_p": null,
+   "onco_programator_v1_prior": null,
+   "onco_programator_v1_view": null,
+   "onco_sheets_v1": null
+  },
+  "resumeOffered": false,
+  "scheduler": {
+   "alerts": "",
+   "alerts2": "",
+   "backupStatus": "",
+   "beds": "4",
+   "calcUrl": "",
+   "cumulativeSettings": "Doxorubicină (aplicație: 550)\nEpirubicină (aplicație: 900)\nDaunorubicină (aplicație: 400)\nIdarubicină (fără limită în aplicație)\nMitoxantronă (fără limită în aplicație)\nOxaliplatină (aplicație: 850)\nBleomicină (aplicație: 400)\nMitomicină C (aplicație: 60)",
+   "days": {
+    "2026-11-06": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Vineri, 06.11.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Vineri, 6 noiembrie 2026"
+    },
+    "2026-11-13": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Vineri, 13.11.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Vineri, 13 noiembrie 2026"
+    },
+    "2026-12-04": {
+     "cards": [
+      "09:00–09:30 · Corect · 30 min\nConsultație\nprogramat\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Vineri, 04.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\n0.5 h\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n09:00 Corect",
+     "title": "Vineri, 4 decembrie 2026"
+    },
+    "2026-12-07": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Luni, 07.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Luni, 7 decembrie 2026"
+    },
+    "2026-12-10": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Joi, 10.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Joi, 10 decembrie 2026"
+    },
+    "2026-12-24": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Joi, 24.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Joi, 24 decembrie 2026"
+    }
+   },
+   "fileStatus": "",
+   "history": "",
+   "month": "Lu\nMa\nMi\nJo\nVi\nSâ\nDu\n30\n1\n2\n3\n4\n1\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+   "search:1960515400012": "Niciun pacient găsit.",
+   "search:marinescu": "Niciun pacient găsit.",
+   "search:popescu": "Niciun pacient găsit.",
+   "sheetsCount": "0 fișe",
+   "week": "Lu 07\n0 cure · 0%\nMa 08\n0 cure · 0%\nMi 09\n0 cure · 0%\nJo 10\n0 cure · 0%\nVi 11\n0 cure · 0%\nSâ 12\n0 cure · 0%\nDu 13\n0 cure · 0%\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+   "xss": 0
+  },
+  "security": {
+   "encryptedAppKeys": [
+    "onco_programator_v1",
+    "onco_programator_v1_view",
+    "onco_programator_cap",
+    "clinical-treatment-data"
+   ],
+   "lockVisible": false,
+   "pageErrors": 0,
+   "plaintextAppKeys": [],
+   "quarantined": 0
+  },
+  "snapshots": {
+   "count": 1,
+   "plaintext": 0
+  }
+ }
+}

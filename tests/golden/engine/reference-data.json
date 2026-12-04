@@ -260,6 +260,40 @@
    "warnings": "Monitor neuropathy. No premedication typically required."
   }
  },
+ "pevSolventOptions": [
+  {
+   "key": "noSolvent",
+   "value": "no-solvent"
+  },
+  {
+   "key": "normalSaline100",
+   "value": "Soluție NaCl 0.9% 100ml"
+  },
+  {
+   "key": "normalSaline250",
+   "value": "Soluție NaCl 0.9% 250ml"
+  },
+  {
+   "key": "normalSaline500",
+   "value": "Soluție NaCl 0.9% 500ml"
+  },
+  {
+   "key": "dextrose5_100",
+   "value": "Soluție glucoză 5% 100ml"
+  },
+  {
+   "key": "dextrose5_250",
+   "value": "Soluție glucoză 5% 250ml"
+  },
+  {
+   "key": "dextrose5_500",
+   "value": "Soluție glucoză 5% 500ml"
+  },
+  {
+   "key": "ringer",
+   "value": "Soluție Ringer"
+  }
+ ],
  "regimens": [
   {
    "category": "Solid Tumor",
@@ -9039,6 +9073,937 @@
   "Capecitabine": 30,
   "Topotecan": 40
  },
+ "supportiveCatalog": [
+  {
+   "agents": [
+    {
+     "category": "Antagonist al receptorilor 5-HT3",
+     "class": "Antagonist serotoninergic",
+     "dosage": "8",
+     "drugSpecific": [
+      "cisplatin",
+      "carboplatin",
+      "doxorubicin",
+      "cyclophosphamide"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Prevenția greței și vărsăturilor acute induse de chimioterapie",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Ondansetron",
+     "rationale": "Medicament de primă linie pentru prevenția emezei acute în schemele cu risc emetogen moderat sau înalt",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Antagonist al receptorilor 5-HT3",
+     "class": "Antagonist serotoninergic",
+     "dosage": "1",
+     "evidenceLevel": "IA",
+     "indication": "Prevenția greței și vărsăturilor acute induse de chimioterapie",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Granisetron",
+     "rationale": "Antagonist 5-HT3 alternativ, cu timp de înjumătățire mai lung",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Antagonist al receptorilor NK1",
+     "class": "Antagonist de neurokinină-1",
+     "dosage": "125",
+     "drugSpecific": [
+      "cisplatin",
+      "doxorubicin",
+      "cyclophosphamide"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Prevenția greței și vărsăturilor tardive induse de chimioterapie",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Aprepitant",
+     "rationale": "Esențial pentru prevenția emezei tardive în schemele cu risc emetogen înalt",
+     "route": "PO",
+     "solvent": null,
+     "timing": "cu 1 h înainte de chimioterapie (ziua 1), apoi 80 mg PO în zilele 2–3",
+     "unit": "mg"
+    },
+    {
+     "category": "Corticosteroid",
+     "class": "Antiinflamator",
+     "dosage": "8",
+     "drugSpecific": [
+      "paclitaxel",
+      "docetaxel",
+      "carboplatin",
+      "oxaliplatin",
+      "cisplatin",
+      "doxorubicin",
+      "cyclophosphamide"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Prevenția greței și vărsăturilor induse de chimioterapie; prevenția reacțiilor de hipersensibilitate",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Dexametazonă",
+     "rationale": "Efect antiemetic sinergic, reduce emeza tardivă și previne reacțiile severe de hipersensibilitate",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Antipsihotic atipic",
+     "class": "Antagonist dopaminergic/serotoninergic",
+     "dosage": "10",
+     "drugSpecific": [
+      "cisplatin"
+     ],
+     "evidenceLevel": "IIA",
+     "indication": "Greață/vărsături de breakthrough; scheme cu risc emetogen înalt",
+     "isRequired": false,
+     "isStandard": false,
+     "name": "Olanzapină",
+     "rationale": "Foarte eficace în greața și vărsăturile refractare, prin antagonism pe mai mulți receptori",
+     "route": "PO",
+     "solvent": null,
+     "timing": "cu 1 h înainte de chimioterapie, apoi zilnic timp de 4 zile",
+     "unit": "mg"
+    },
+    {
+     "category": "Antagonist al receptorilor 5-HT3",
+     "class": "Antagonist serotoninergic",
+     "dosage": "0.25",
+     "evidenceLevel": "IA",
+     "indication": "Prevenția greței și vărsăturilor acute și tardive induse de chimioterapie",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Palonosetron",
+     "needsVerification": true,
+     "rationale": "Antagonist 5-HT3 de generația a doua, cu timp de înjumătățire lung",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Antagonist al receptorilor NK1",
+     "class": "Antagonist de neurokinină-1",
+     "dosage": "150",
+     "evidenceLevel": "IA",
+     "indication": "Prevenția greței și vărsăturilor tardive induse de chimioterapie",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Fosaprepitant",
+     "needsVerification": true,
+     "rationale": "Formă intravenoasă a aprepitantului, pentru schemele cu risc emetogen înalt",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de chimioterapie (ziua 1)",
+     "unit": "mg"
+    },
+    {
+     "category": "Antagonist NK1 + antagonist 5-HT3 (combinație fixă)",
+     "class": "Combinație antiemetică",
+     "dosage": "300/0.5",
+     "evidenceLevel": "IA",
+     "indication": "Prevenția greței și vărsăturilor acute și tardive induse de chimioterapie",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Netupitant/Palonosetron",
+     "needsVerification": true,
+     "rationale": "Combinație fixă într-o singură priză, pentru schemele cu risc emetogen înalt sau moderat",
+     "route": "PO",
+     "solvent": null,
+     "timing": "cu 1 h înainte de chimioterapie (ziua 1)",
+     "unit": "mg"
+    },
+    {
+     "category": "Antiemetic prokinetic",
+     "class": "Antagonist dopaminergic D2",
+     "dosage": "10",
+     "evidenceLevel": "IIA",
+     "indication": "Greață/vărsături de breakthrough și tardive",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Metoclopramid",
+     "needsVerification": true,
+     "rationale": "Antiemetic de salvare, asociat profilaxiei standard",
+     "route": "IV",
+     "solvent": null,
+     "timing": "la nevoie, la intervale de 6–8 ore",
+     "unit": "mg"
+    },
+    {
+     "category": "Benzodiazepină",
+     "class": "Anxiolitic",
+     "dosage": "0.5-1",
+     "evidenceLevel": "IIB",
+     "indication": "Greață/vărsături anticipatorii; anxietate",
+     "isRequired": false,
+     "isStandard": false,
+     "name": "Lorazepam",
+     "needsVerification": true,
+     "rationale": "Adjuvant în greața anticipatorie și în cea refractară",
+     "route": "PO",
+     "solvent": null,
+     "timing": "seara dinaintea chimioterapiei și/sau dimineața, la nevoie",
+     "unit": "mg"
+    }
+   ],
+   "color": "bg-blue-50 border-blue-200 text-blue-800",
+   "description": "Antagoniști 5-HT3, antagoniști NK1, corticosteroizi și olanzapină pentru greața și vărsăturile induse de chimioterapie",
+   "icon": {
+    "displayName": "Pill"
+   },
+   "id": "cinv",
+   "name": "Antiemetice (greață și vărsături induse de chimioterapie)"
+  },
+  {
+   "agents": [
+    {
+     "category": "Anticolinergic",
+     "class": "Antagonist muscarinic",
+     "dosage": "0.25-1",
+     "drugSpecific": [
+      "irinotecan"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Prevenția sindromului colinergic",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Atropină",
+     "rationale": "Previne simptomele colinergice acute induse de irinotecan (diaree, crampe, transpirații)",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de irinotecan",
+     "unit": "mg"
+    }
+   ],
+   "color": "bg-orange-50 border-orange-200 text-orange-800",
+   "description": "Tratamentul simptomelor colinergice induse de unele citostatice",
+   "icon": {
+    "displayName": "TriangleAlert"
+   },
+   "id": "cholinergic",
+   "name": "Sindrom colinergic"
+  },
+  {
+   "agents": [
+    {
+     "category": "Antidiareic",
+     "class": "Agonist al receptorilor opioizi",
+     "dosage": "4",
+     "drugSpecific": [
+      "irinotecan",
+      "FOLFIRI"
+     ],
+     "evidenceLevel": "IIA",
+     "indication": "Tratamentul diareei tardive",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Loperamid",
+     "rationale": "Tratament standard al diareei tardive induse de irinotecan",
+     "route": "PO",
+     "solvent": null,
+     "timing": "la primul scaun moale, apoi 2 mg după fiecare scaun moale (maximum 16 mg/zi)",
+     "unit": "mg"
+    }
+   ],
+   "color": "bg-yellow-50 border-yellow-200 text-yellow-800",
+   "description": "Tratamentul diareei tardive induse de unele scheme de chimioterapie",
+   "icon": {
+    "displayName": "Droplet"
+   },
+   "id": "diarrhea",
+   "name": "Antidiareice"
+  },
+  {
+   "agents": [
+    {
+     "category": "Antihistaminic (H1)",
+     "class": "Antagonist histaminic",
+     "dosage": "25-50",
+     "drugSpecific": [
+      "paclitaxel",
+      "docetaxel",
+      "carboplatin",
+      "oxaliplatin"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Prevenția reacțiilor de hipersensibilitate",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Difenhidramină",
+     "rationale": "Previne reacțiile de hipersensibilitate de tip I la taxani și derivați de platină",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30–60 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Blocant al receptorilor H2",
+     "class": "Antagonist histaminic",
+     "dosage": "20",
+     "drugSpecific": [
+      "paclitaxel",
+      "docetaxel",
+      "carboplatin",
+      "oxaliplatin"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Prevenția reacțiilor de hipersensibilitate",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Famotidină i.v.",
+     "rationale": "Blocarea receptorilor H2 reduce severitatea reacțiilor de hipersensibilitate",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30–60 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Corticosteroid",
+     "class": "Antiinflamator",
+     "dosage": "100",
+     "evidenceLevel": "IIA",
+     "indication": "Prevenția reacțiilor de hipersensibilitate și a reacțiilor la perfuzie",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Hemisuccinat de hidrocortizon",
+     "needsVerification": true,
+     "rationale": "Corticosteroid cu acțiune rapidă, utilizat ca premedicație",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Corticosteroid",
+     "class": "Antiinflamator",
+     "dosage": "40",
+     "evidenceLevel": "IIA",
+     "indication": "Prevenția reacțiilor de hipersensibilitate și a reacțiilor la perfuzie",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Metilprednisolon",
+     "needsVerification": true,
+     "rationale": "Corticosteroid utilizat ca premedicație, alternativ la dexametazonă",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Antihistaminic (H1)",
+     "class": "Antagonist histaminic",
+     "dosage": "2",
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția reacțiilor de hipersensibilitate",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Clemastină",
+     "needsVerification": true,
+     "rationale": "Antihistaminic H1, alternativ la difenhidramină",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Antihistaminic (H1)",
+     "class": "Antagonist histaminic",
+     "dosage": "10",
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția reacțiilor de hipersensibilitate",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Cetirizină",
+     "needsVerification": true,
+     "rationale": "Antihistaminic H1 oral, cu sedare redusă",
+     "route": "PO",
+     "solvent": null,
+     "timing": "cu 1 h înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "category": "Analgezic și antipiretic",
+     "class": "Antipiretic",
+     "dosage": "1000",
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția febrei și a frisoanelor în reacțiile la perfuzie",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Paracetamol",
+     "needsVerification": true,
+     "rationale": "Premedicație uzuală pentru anticorpi monoclonali",
+     "route": "PO",
+     "solvent": null,
+     "timing": "cu 30 min înainte de perfuzie",
+     "unit": "mg"
+    }
+   ],
+   "color": "bg-red-50 border-red-200 text-red-800",
+   "description": "Prevenirea reacțiilor de hipersensibilitate și a reacțiilor la perfuzie",
+   "icon": {
+    "displayName": "Shield"
+   },
+   "id": "infusion_reaction",
+   "name": "Profilaxia reacțiilor la perfuzie"
+  },
+  {
+   "agents": [
+    {
+     "category": "Inhibitor al pompei de protoni",
+     "class": "Supresor al secreției acide gastrice",
+     "dosage": "20",
+     "evidenceLevel": "IIA",
+     "indication": "Prevenția ulcerului gastric",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Omeprazol",
+     "rationale": "Previne ulcerația gastrică indusă de corticosteroizi",
+     "route": "PO",
+     "solvent": null,
+     "timing": "zilnic, cât timp se primesc corticosteroizi",
+     "unit": "mg"
+    },
+    {
+     "category": "Blocant al receptorilor H2",
+     "class": "Antagonist histaminic",
+     "dosage": "20",
+     "evidenceLevel": "IIB",
+     "indication": "Reducerea acidității gastrice",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Famotidină p.o.",
+     "rationale": "Protecție gastrică alternativă pentru pacienții care nu tolerează inhibitorii pompei de protoni",
+     "route": "PO",
+     "solvent": null,
+     "timing": "de două ori pe zi",
+     "unit": "mg"
+    },
+    {
+     "category": "Inhibitor al pompei de protoni",
+     "class": "Supresor al secreției acide gastrice",
+     "dosage": "40",
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția ulcerului gastric",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Pantoprazol",
+     "needsVerification": true,
+     "rationale": "Inhibitor al pompei de protoni, disponibil și intravenos",
+     "route": "IV",
+     "solvent": null,
+     "timing": "zilnic, cât timp se primesc corticosteroizi",
+     "unit": "mg"
+    },
+    {
+     "category": "Inhibitor al pompei de protoni",
+     "class": "Supresor al secreției acide gastrice",
+     "dosage": "40",
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția ulcerului gastric",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Esomeprazol",
+     "needsVerification": true,
+     "rationale": "Inhibitor al pompei de protoni, disponibil și intravenos",
+     "route": "IV",
+     "solvent": null,
+     "timing": "zilnic, cât timp se primesc corticosteroizi",
+     "unit": "mg"
+    },
+    {
+     "category": "Inhibitor al pompei de protoni",
+     "class": "Supresor al secreției acide gastrice",
+     "dosage": "20",
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția ulcerului gastric",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Rabeprazol",
+     "needsVerification": true,
+     "rationale": "Inhibitor al pompei de protoni oral",
+     "route": "PO",
+     "solvent": null,
+     "timing": "zilnic, cât timp se primesc corticosteroizi",
+     "unit": "mg"
+    }
+   ],
+   "color": "bg-green-50 border-green-200 text-green-800",
+   "description": "Protecția gastrică la utilizarea corticosteroizilor sau a citostaticelor iritante gastric",
+   "icon": {
+    "displayName": "Heart"
+   },
+   "id": "gastroprotection",
+   "name": "Protecție gastrică"
+  },
+  {
+   "agents": [
+    {
+     "category": "Diuretic",
+     "class": "Diuretic de ansă",
+     "dosage": "20-40",
+     "drugSpecific": [
+      "cisplatin"
+     ],
+     "evidenceLevel": "IIA",
+     "indication": "Nefroprotecție",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Furosemid",
+     "rationale": "Stimulează diureza pentru a reduce nefrotoxicitatea cisplatinului",
+     "route": "IV",
+     "solvent": null,
+     "timing": "după perfuzia cu cisplatin",
+     "unit": "mg"
+    },
+    {
+     "category": "Diuretic osmotic",
+     "class": "Diuretic",
+     "dosage": "12.5",
+     "drugSpecific": [
+      "cisplatin"
+     ],
+     "evidenceLevel": "IIA",
+     "indication": "Nefroprotecție",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Manitol",
+     "rationale": "Diureza osmotică reduce concentrația de cisplatin în tubii renali",
+     "route": "IV",
+     "solvent": null,
+     "timing": "înainte și după cisplatin",
+     "unit": "g"
+    },
+    {
+     "category": "Uroprotector",
+     "class": "Compus tiolic",
+     "dosage": "400",
+     "drugSpecific": [
+      "cyclophosphamide",
+      "ifosfamide"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Prevenția cistitei hemoragice",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Mesna",
+     "rationale": "Neutralizează în vezică acroleina, metabolit al ciclofosfamidei",
+     "route": "IV",
+     "solvent": null,
+     "timing": "la 0, 4 și 8 ore după ciclofosfamidă",
+     "unit": "mg/m²"
+    },
+    {
+     "category": "Cardioprotector",
+     "class": "Chelator de fier",
+     "dosage": "300",
+     "drugSpecific": [
+      "doxorubicin"
+     ],
+     "evidenceLevel": "IIA",
+     "indication": "Prevenția cardiomiopatiei",
+     "isRequired": false,
+     "isStandard": false,
+     "name": "Dexrazoxan",
+     "notes": "De luat în considerare după o doză cumulativă ≥300 mg/m²",
+     "rationale": "Previne cardiomiopatia indusă de doxorubicină prin chelarea fierului",
+     "route": "IV",
+     "solvent": null,
+     "timing": "cu 30 min înainte de doxorubicină",
+     "unit": "mg/m²"
+    }
+   ],
+   "color": "bg-purple-50 border-purple-200 text-purple-800",
+   "description": "Nefroprotecție, cardioprotecție și uroprotecție",
+   "icon": {
+    "displayName": "Activity"
+   },
+   "id": "organ_protection",
+   "name": "Protecția organelor"
+  },
+  {
+   "agents": [
+    {
+     "category": "Supliment de electroliți",
+     "class": "Supliment mineral",
+     "dosage": "1-2",
+     "drugSpecific": [
+      "oxaliplatin"
+     ],
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția neuropatiei; hipomagneziemie",
+     "isRequired": false,
+     "isStandard": false,
+     "name": "Sulfat de magneziu",
+     "rationale": "Poate reduce severitatea neuropatiei periferice induse de oxaliplatin",
+     "route": "IV",
+     "solvent": null,
+     "timing": "înainte de oxaliplatin, pentru prevenirea neuropatiei",
+     "unit": "g"
+    },
+    {
+     "category": "Supliment de electroliți",
+     "class": "Supliment mineral",
+     "dosage": "1",
+     "drugSpecific": [
+      "oxaliplatin"
+     ],
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția neuropatiei",
+     "isRequired": false,
+     "isStandard": false,
+     "name": "Gluconat de calciu",
+     "rationale": "Beneficiu teoretic în prevenția neuropatiei induse de oxaliplatin",
+     "route": "IV",
+     "solvent": null,
+     "timing": "înainte de oxaliplatin",
+     "unit": "g"
+    },
+    {
+     "category": "Supliment vitaminic",
+     "class": "Vitamină hidrosolubilă",
+     "dosage": "1000",
+     "drugSpecific": [
+      "pemetrexed"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Suport al căii folatului",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Vitamina B12",
+     "rationale": "Suplimentare esențială pentru reducerea toxicității pemetrexedului",
+     "route": "IM",
+     "solvent": null,
+     "timing": "înainte și în timpul ciclului cu pemetrexed",
+     "unit": "μg"
+    },
+    {
+     "category": "Supliment vitaminic",
+     "class": "Vitamină hidrosolubilă",
+     "dosage": "5",
+     "drugSpecific": [
+      "pemetrexed"
+     ],
+     "evidenceLevel": "IA",
+     "indication": "Suport al căii folatului",
+     "isRequired": true,
+     "isStandard": true,
+     "name": "Acid folic",
+     "rationale": "Suplimentare obligatorie pentru prevenția toxicității severe a pemetrexedului",
+     "route": "PO",
+     "solvent": null,
+     "timing": "zilnic, începând cu 1 săptămână înainte de pemetrexed",
+     "unit": "mg"
+    },
+    {
+     "category": "Supliment de electroliți",
+     "class": "Supliment mineral",
+     "dosage": "20",
+     "evidenceLevel": "IIB",
+     "indication": "Prevenția și corectarea hipopotasemiei",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Clorură de potasiu",
+     "needsVerification": true,
+     "rationale": "Înlocuirea pierderilor de potasiu induse de cisplatin și de hidratarea intensă",
+     "route": "IV",
+     "solvent": null,
+     "timing": "în lichidul de hidratare, înainte sau după cisplatin",
+     "unit": "mEq"
+    },
+    {
+     "category": "Alcalinizant",
+     "class": "Supliment de electroliți",
+     "dosage": "50",
+     "evidenceLevel": "IIB",
+     "indication": "Alcalinizarea urinii; corectarea acidozei",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Bicarbonat de sodiu",
+     "needsVerification": true,
+     "rationale": "Folosit pentru alcalinizarea urinii (de exemplu, la metotrexat în doze mari)",
+     "route": "IV",
+     "solvent": null,
+     "timing": "înainte și în timpul administrării, conform protocolului",
+     "unit": "mEq"
+    }
+   ],
+   "color": "bg-indigo-50 border-indigo-200 text-indigo-800",
+   "description": "Vitamine, minerale și electroliți în timpul chimioterapiei",
+   "icon": {
+    "displayName": "Zap"
+   },
+   "id": "electrolyte",
+   "name": "Electroliți și suport nutrițional"
+  },
+  {
+   "agents": [
+    {
+     "category": "Inhibitor al xantin-oxidazei",
+     "class": "Hipouricemiant",
+     "dosage": "300",
+     "evidenceLevel": "IIA",
+     "indication": "Prevenția hiperuricemiei și a sindromului de liză tumorală",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Alopurinol",
+     "needsVerification": true,
+     "rationale": "Reduce producția de acid uric la pacienții cu risc de liză tumorală",
+     "route": "PO",
+     "solvent": null,
+     "timing": "zilnic, începând cu 1–2 zile înainte de chimioterapie",
+     "unit": "mg"
+    },
+    {
+     "administrationDuration": "30 minute",
+     "category": "Enzimă uricolitică",
+     "class": "Enzimă recombinantă",
+     "dosage": "0.2",
+     "evidenceLevel": "IA",
+     "indication": "Hiperuricemie / sindrom de liză tumorală",
+     "isRequired": false,
+     "isStandard": false,
+     "name": "Rasburicază",
+     "needsVerification": true,
+     "rationale": "Degradează rapid acidul uric; indicată la risc înalt sau hiperuricemie instalată",
+     "route": "IV",
+     "solvent": null,
+     "timing": "înainte de chimioterapie, în perfuzie de 30 min",
+     "unit": "mg/kg",
+     "weightBased": true
+    }
+   ],
+   "color": "bg-rose-50 border-rose-200 text-rose-800",
+   "description": "Prevenția și tratamentul hiperuricemiei și al sindromului de liză tumorală",
+   "icon": {
+    "displayName": "Activity"
+   },
+   "id": "tumor_lysis",
+   "name": "Profilaxia sindromului de liză tumorală"
+  },
+  {
+   "agents": [
+    {
+     "category": "Supliment vitaminic",
+     "class": "Vitamina hidrosolubilă",
+     "dosage": "100",
+     "evidenceLevel": "IIB",
+     "indication": "Suport metabolic, deficiență vitamina B1",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Vitamina B1 (fiolă)",
+     "rationale": "Esențială pentru metabolismul carbohidraților și funcția neurologică",
+     "route": "IV",
+     "solvent": null,
+     "timing": "Per protocol",
+     "unit": "mg"
+    },
+    {
+     "category": "Supliment vitaminic",
+     "class": "Vitamina hidrosolubilă",
+     "dosage": "50",
+     "evidenceLevel": "IIB",
+     "indication": "Suport metabolic, deficiență vitamina B6",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Vitamina B6 (fiolă)",
+     "rationale": "Important pentru metabolismul aminoacizilor și sinteza neurotransmițătorilor",
+     "route": "IV",
+     "solvent": null,
+     "timing": "Per protocol",
+     "unit": "mg"
+    },
+    {
+     "category": "Supliment vitaminic",
+     "class": "Vitamina hidrosolubilă",
+     "dosage": "500",
+     "evidenceLevel": "IIB",
+     "indication": "Suport antioxidant, vindecarea rănilor",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Vitamina C (fiolă)",
+     "rationale": "Antioxidant puternic, suportă sistemul imunitar și sinteza colagenului",
+     "route": "IV",
+     "solvent": null,
+     "timing": "Per protocol",
+     "unit": "mg"
+    },
+    {
+     "category": "Complex vitaminic",
+     "class": "Multivitamine",
+     "dosage": "1",
+     "evidenceLevel": "IIB",
+     "indication": "Suport vitaminic complex",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Solu-Vit (fiolă)",
+     "rationale": "Complex de vitamine pentru suportul general al organismului",
+     "route": "IV",
+     "solvent": null,
+     "timing": "Per protocol",
+     "unit": "fiolă"
+    },
+    {
+     "category": "Hepatoprotector",
+     "class": "Aminoacid",
+     "dosage": "Per protocol",
+     "evidenceLevel": "IIB",
+     "indication": "Protecția hepatică",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Aspatofort",
+     "rationale": "Suport pentru funcția hepatică în timpul chimioterapiei",
+     "route": "IV",
+     "solvent": null,
+     "timing": "Per protocol",
+     "unit": ""
+    },
+    {
+     "category": "Supliment aminoacizi",
+     "class": "Aminoacizi",
+     "dosage": "Per protocol",
+     "evidenceLevel": "IIB",
+     "indication": "Suport nutrițional hepatic",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Aminosteril N-Hepa",
+     "rationale": "Aminoacizi specializați pentru suportul funcției hepatice",
+     "route": "IV",
+     "solvent": null,
+     "timing": "Per protocol",
+     "unit": ""
+    },
+    {
+     "category": "Supliment aminoacizi",
+     "class": "Aminoacid + Sorbitol",
+     "dosage": "Per protocol",
+     "evidenceLevel": "IIB",
+     "indication": "Suport metabolic și cicatrizare",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Arginina Sorbitol",
+     "rationale": "Suportă sinteza proteinelor și procesele de vindeccare",
+     "route": "IV",
+     "solvent": null,
+     "timing": "Per protocol",
+     "unit": ""
+    },
+    {
+     "category": "Hepatoprotector",
+     "class": "L-ornitină L-aspartat",
+     "dosage": "Per protocol",
+     "evidenceLevel": "IIB",
+     "indication": "Protecția hepatică, detoxifiere",
+     "isRequired": false,
+     "isStandard": true,
+     "name": "Hepa-Merz",
+     "rationale": "Suportă detoxifierea hepatică și funcția metabolică",
+     "route": "IV",
+     "solvent": null,
+     "timing": "Per protocol",
+     "unit": ""
+    }
+   ],
+   "color": "bg-emerald-50 border-emerald-200 text-emerald-800",
+   "description": "Vitamine și suplimente pentru suportul nutrițional în timpul chimioterapiei",
+   "icon": {
+    "displayName": "Zap"
+   },
+   "id": "nutritional_supplements",
+   "name": "Suplimente nutritive"
+  }
+ ],
+ "supportiveNameMapRoEn": {
+  "Acid folic": "Folic acid",
+  "Alopurinol": "Allopurinol",
+  "Atropină": "Atropine",
+  "Bicarbonat de sodiu": "Sodium bicarbonate",
+  "Cetirizină": "Cetirizine",
+  "Clemastină": "Clemastine",
+  "Clorură de potasiu": "Potassium chloride",
+  "Dexametazonă": "Dexamethasone",
+  "Dexrazoxan": "Dexrazoxane",
+  "Difenhidramină": "Diphenhydramine",
+  "Esomeprazol": "Esomeprazole",
+  "Famotidină i.v.": "Famotidine",
+  "Famotidină p.o.": "Famotidine",
+  "Furosemid": "Furosemide",
+  "Gluconat de calciu": "Calcium gluconate",
+  "Hemisuccinat de hidrocortizon": "Hydrocortisone hemisuccinate",
+  "Loperamid": "Loperamide",
+  "Manitol": "Mannitol",
+  "Metilprednisolon": "Methylprednisolone",
+  "Metoclopramid": "Metoclopramide",
+  "Netupitant/Palonosetron": "Netupitant palonosetron",
+  "Olanzapină": "Olanzapine",
+  "Omeprazol": "Omeprazole",
+  "Pantoprazol": "Pantoprazole",
+  "Rabeprazol": "Rabeprazole",
+  "Rasburicază": "Rasburicase",
+  "Sulfat de magneziu": "Magnesium sulfate"
+ },
+ "toxicityItems": [
+  [
+   "nausea",
+   "Greață"
+  ],
+  [
+   "vomit",
+   "Vărsături"
+  ],
+  [
+   "diarrhea",
+   "Diaree"
+  ],
+  [
+   "mucositis",
+   "Mucozită"
+  ],
+  [
+   "neuropathy",
+   "Neuropatie periferică"
+  ],
+  [
+   "neutropenia",
+   "Neutropenie"
+  ],
+  [
+   "thrombocytopenia",
+   "Trombocitopenie"
+  ],
+  [
+   "anemia",
+   "Anemie"
+  ],
+  [
+   "fever",
+   "Febră / infecție"
+  ],
+  [
+   "fatigue",
+   "Astenie"
+  ],
+  [
+   "hfs",
+   "Sindrom mână-picior"
+  ],
+  [
+   "rash",
+   "Erupție cutanată"
+  ],
+  [
+   "alopecia",
+   "Alopecie"
+  ]
+ ],
  "validationLimits": {
   "age": {
    "max": 120,

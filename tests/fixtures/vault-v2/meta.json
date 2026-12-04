@@ -1,5 +1,5 @@
 {
- "appointments": 17,
+ "appointments": 22,
  "createdAt": "2026-12-04T09:00:00+02:00 (frozen clock)",
  "datafileEnvelope": "{\"onco_enc\":2,\"kdf\":",
  "exportEnvelope": "{\"onco_enc\":2,\"kdf\":",
@@ -28,7 +28,7 @@
   "pdfOrientation",
   "smartNavSettings"
  ],
- "recoveryCode": "73SM-R7MW-Z58Z-GKM6-AGPK-28YA",
+ "recoveryCode": "SE95-YF7X-K683-S9HE-N9H6-MYM9",
  "sourceHtml": "tests/oracle/oncologie-oracle.html",
  "sourceSha256": "27d1f625913e5c76d508557b58d8cd85510c6221d26e0f683e41c34d40762cd7"
 }

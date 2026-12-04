@@ -11,6 +11,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { openApp, vault, dumpRaw, readAppKeys, writeJson, TEST_PASSWORD } from "./runner.mjs";
 import { APP_KEYS } from "./app-keys.mjs";
+import { addAppt, UI_APPTS } from "./sched-ui.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dir, "../..");
@@ -23,6 +24,8 @@ const VERSIONS = [
   { kind: "vault-v2", html: path.join(dir, "oncologie-oracle.html"), encrypted: true },
   { kind: "vault-v1", html: path.join(FIX, "source-versions/oncologie-vault-v1.html"), encrypted: true },
   { kind: "plain", html: path.join(FIX, "source-versions/oncologie-plain.html"), encrypted: false },
+  // The original version as received (before the audit): the one most likely used with real data.
+  { kind: "original", html: path.join(FIX, "source-versions/oncologie-original.html"), encrypted: false },
 ];
 
 const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
@@ -71,11 +74,24 @@ async function generateSheet(page, { encrypted }) {
   if (await saveSupport.count()) await saveSupport.click();
   await page.getByText("Calcul doze").first().click();
   await page.waitForTimeout(1200);
+  // Edited doses, so a restored form can be told apart from a freshly recomputed one:
+  // doxorubicin reduced 20%, cyclophosphamide final dose typed by hand, paclitaxel time changed.
+  await page.getByText("Editează").first().click();
+  await page.waitForTimeout(400);
+  await page.getByLabel("Introduceți procentul de reducere pentru Doxorubicin").fill("20");
+  await page.getByLabel("Introduceți doza finală pentru {drug}").nth(1).fill("1100");
+  // (older versions have no editable administration time)
+  const tm = page.getByLabel("Introduceți timpul de administrare pentru Paclitaxel");
+  if ((await tm.count()) && (await tm.isEditable().catch(() => false))) await tm.fill("3 ore", { timeout: 3000 });
+  await page.waitForTimeout(300);
   await page.getByText("Salvează dozele").last().click();
   await page.waitForTimeout(500);
   await page.getByText("Generează fișa tratament").last().click();
   await page.waitForTimeout(2000);
   if (!(await page.getByText("Exportă DOCX").isVisible())) throw new Error("sheet not generated");
+  const saved = await page.evaluate(() => (JSON.parse(localStorage.getItem("clinical-treatment-data")).doseWork || {}).saved || []);
+  const fd = Object.fromEntries(saved.map((g) => [g.drug.name, g.finalDose]));
+  if (!(fd.Doxorubicin < 118.8) || fd.Cyclophosphamide !== 1100) throw new Error("dose edits not saved: " + JSON.stringify(fd));
 }
 
 for (const V of VERSIONS) {
@@ -89,9 +105,12 @@ for (const V of VERSIONS) {
   await generateSheet(page, V);
 
   // Scheduler data through the app's own storage API (encrypted by the vault where present).
-  await page.evaluate(({ appts, prior, limits }) => {
+  await page.evaluate(({ appts, sheets, prior, limits }) => {
     const cur = JSON.parse(localStorage.getItem("onco_programator_v1") || "[]");
     localStorage.setItem("onco_programator_v1", JSON.stringify(cur.concat(appts)));
+    // Sheets of the scheduler dataset (homonym with another CNP, name-order swap, mismatch, no BSA, liposomal).
+    const sh = JSON.parse(localStorage.getItem("onco_sheets_v1") || "[]");
+    localStorage.setItem("onco_sheets_v1", JSON.stringify(sh.concat(sheets)));
     localStorage.setItem("onco_programator_v1_b", JSON.stringify([{ id: "blk1", a: "2026-12-24", b: "2026-12-26", m: "Crăciun" }]));
     localStorage.setItem("onco_programator_v1_lim", JSON.stringify(limits));
     localStorage.setItem("onco_programator_v1_prior", JSON.stringify(prior));
@@ -100,7 +119,7 @@ for (const V of VERSIONS) {
     localStorage.setItem("onco_programator_v1_del", JSON.stringify([{ id: "zz-sters", t: Date.now() - 864e5 }]));
     localStorage.setItem("onco_programator_v1_view", "w");
     localStorage.setItem("onco_programator_cap", "3");
-  }, { appts: sched.appts, prior: sched.prior, limits: { Doxorubicin: 400 } });
+  }, { appts: sched.appts, sheets: sched.sheets, prior: sched.prior, limits: { Doxorubicin: 400 } });
   if (V.encrypted) await page.evaluate(() => window.__ocVault.flush());
 
   await page.evaluate(() => { location.hash = "#/programari"; });
@@ -108,8 +127,10 @@ for (const V of VERSIONS) {
   if (V.encrypted) await vault(page);
   const fr = await schedulerFrame(page);
   await page.waitForTimeout(1500);
+  // Appointments created through this version's own form.
+  for (const o of UI_APPTS) await addAppt(page, fr, o);
   const nAppts = await fr.evaluate(() => JSON.parse(localStorage.getItem("onco_programator_v1") || "[]").length);
-  if (nAppts < sched.appts.length) throw new Error(`${V.kind}: scheduler sees ${nAppts} appointments`);
+  if (nAppts !== sched.appts.length + UI_APPTS.length + 1) throw new Error(`${V.kind}: scheduler sees ${nAppts} appointments`);
 
   // Export file.
   const [dl] = await Promise.all([page.waitForEvent("download"), fr.click("#ex")]);
@@ -147,8 +168,8 @@ for (const V of VERSIONS) {
   await app.close();
 }
 
-// Legacy plain formats derived from the plain version's export: object {v:1,...} and a bare array.
-const plainExport = JSON.parse(fs.readFileSync(path.join(FIX, "plain/export-programari-oncologie.json"), "utf8"));
+// Legacy formats derived from the original version export: a bare array, and old labels without pid.
+const plainExport = JSON.parse(fs.readFileSync(path.join(FIX, "original/export-programari-oncologie.json"), "utf8"));
 fs.mkdirSync(path.join(FIX, "legacy"), { recursive: true });
 fs.writeFileSync(path.join(FIX, "legacy/bare-array.json"), JSON.stringify(plainExport.A, null, 1));
 // Appointments as written by older versions: no pid, old free-text protocol labels, no upd stamps.

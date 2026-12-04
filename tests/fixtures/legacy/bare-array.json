@@ -40,7 +40,6 @@
   "iv": 21,
   "fin": false,
   "pr": true,
-  "upd": 1796367600000,
   "cln": ""
  },
  {
@@ -374,5 +373,175 @@
   "ti": "12:00",
   "tip": "Cură",
   "trat": "Chimioterapie"
+ },
+ {
+  "id": "1796367600000",
+  "cod": "Marinescu Dana",
+  "tip": "Cură",
+  "dur": 180,
+  "da": "2026-11-13",
+  "ti": "08:30",
+  "nt": "",
+  "st": "efectuat",
+  "mo": "",
+  "loc": 1,
+  "trat": "Chimioterapie",
+  "prot": "FOLFOX6",
+  "cn": 1,
+  "an": [
+   {
+    "n": "Hemoleucogramă",
+    "d": false
+   },
+   {
+    "n": "Creatinină/uree",
+    "d": false
+   },
+   {
+    "n": "ALT/AST/bilirubină",
+    "d": false
+   },
+   {
+    "n": "Na/K/Ca",
+    "d": false
+   }
+  ],
+  "cln": "toleranță bună",
+  "tox": {
+   "nausea": 1,
+   "neuropathy": 2
+  },
+  "cyn": 0,
+  "iv": 21,
+  "fin": false
+ },
+ {
+  "id": "1796367600000",
+  "cod": "Marinescu Dana",
+  "tip": "Cură",
+  "dur": 180,
+  "da": "2026-12-04",
+  "ti": "08:30",
+  "nt": "verifică neuropatia",
+  "st": "programat",
+  "mo": "",
+  "loc": 2,
+  "trat": "Chimioterapie",
+  "prot": "FOLFOX6",
+  "cn": 2,
+  "an": [
+   {
+    "n": "Hemoleucogramă",
+    "d": false
+   },
+   {
+    "n": "Creatinină/uree",
+    "d": false
+   },
+   {
+    "n": "ALT/AST/bilirubină",
+    "d": false
+   },
+   {
+    "n": "Na/K/Ca",
+    "d": false
+   }
+  ],
+  "cln": "",
+  "cyn": 0,
+  "iv": 21,
+  "fin": false
+ },
+ {
+  "id": "1796367600000",
+  "cod": "Marinescu Dana",
+  "tip": "Imagistică",
+  "dur": 30,
+  "da": "2026-10-20",
+  "ti": "11:00",
+  "nt": "",
+  "st": "efectuat",
+  "mo": "",
+  "loc": 0,
+  "trat": "",
+  "prot": "",
+  "cn": 0,
+  "an": [],
+  "cln": "",
+  "rv": 8
+ },
+ {
+  "id": "1796367600000",
+  "cod": "Radu Cristian",
+  "tip": "Consultație",
+  "dur": 30,
+  "da": "2026-12-07",
+  "ti": "10:00",
+  "nt": "",
+  "st": "programat",
+  "mo": "",
+  "loc": 0,
+  "trat": "",
+  "prot": "",
+  "cn": 0,
+  "an": [],
+  "cln": ""
+ },
+ {
+  "id": "1796367600000",
+  "cod": "Radu Cristian",
+  "tip": "Cură",
+  "dur": 240,
+  "da": "2026-12-02",
+  "ti": "09:00",
+  "nt": "",
+  "st": "amanat",
+  "mo": "febră",
+  "loc": 1,
+  "trat": "Imunoterapie",
+  "prot": "Pembrolizumab",
+  "cn": 4,
+  "an": [
+   {
+    "n": "Hemoleucogramă",
+    "d": false
+   },
+   {
+    "n": "Creatinină/uree",
+    "d": false
+   },
+   {
+    "n": "ALT/AST/bilirubină",
+    "d": false
+   },
+   {
+    "n": "Na/K/Ca",
+    "d": false
+   },
+   {
+    "n": "TSH",
+    "d": false
+   },
+   {
+    "n": "fT3",
+    "d": false
+   },
+   {
+    "n": "fT4",
+    "d": false
+   },
+   {
+    "n": "Cortizol",
+    "d": false
+   },
+   {
+    "n": "Glicemie",
+    "d": false
+   }
+  ],
+  "cln": "",
+  "cyn": 0,
+  "iv": 21,
+  "fin": false
  }
 ]

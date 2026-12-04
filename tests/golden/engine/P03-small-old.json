@@ -2910,6 +2910,228 @@
   },
   {
    "choices": {
+    "breast-tcph-adj|2": 8,
+    "breast-tcph-adj|3": 420
+   },
+   "drugs": [
+    {
+     "adjustments": [
+      "Aplicația nu are regulă renală pentru Docetaxel; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul."
+     ],
+     "administrationDuration": "60 minutes",
+     "calculatedDose": 102.75000000000001,
+     "checks": [],
+     "choiceSpec": null,
+     "dosage": "75",
+     "edited": [
+      {
+       "checks": [],
+       "factor": 1.25,
+       "finalAlert": null,
+       "finalDose": 128.4,
+       "notes": "⚠ Aplicația nu are regulă renală pentru Docetaxel; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul."
+      },
+      {
+       "checks": [],
+       "factor": 0.8,
+       "finalAlert": null,
+       "finalDose": 82.2,
+       "notes": "⚠ Aplicația nu are regulă renală pentru Docetaxel; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul."
+      },
+      {
+       "checks": [],
+       "factor": 1.1,
+       "finalAlert": null,
+       "finalDose": 113,
+       "notes": "⚠ Aplicația nu are regulă renală pentru Docetaxel; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul."
+      }
+     ],
+     "finalAlert": null,
+     "finalDose": 102.8,
+     "name": "Docetaxel",
+     "notes": "⚠ Aplicația nu are regulă renală pentru Docetaxel; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul.",
+     "originalDosage": "75",
+     "pendingChoice": false,
+     "reductionPercentage": 0,
+     "route": "IV",
+     "selectedSolventType": "Normal Saline 0.9%",
+     "selectedVolume": 100,
+     "solvent": "Normal Saline 0.9%",
+     "unit": "mg/m²"
+    },
+    {
+     "administrationDuration": "30-60 minutes",
+     "calculatedDose": 445.98,
+     "checks": [],
+     "choiceSpec": null,
+     "dosage": "AUC6",
+     "edited": [
+      {
+       "checks": [
+        "Doza finală de Carboplatin (7.5 AUC) depășește limita recomandată de 7 AUC"
+       ],
+       "factor": 1.25,
+       "finalAlert": {
+        "isExceeded": true,
+        "suggestedAction": "Use Calvert formula: dose = AUC × (GFR + 25). Cap GFR at 125 mL/min.",
+        "warning": "Doza calculată de Carboplatin (7.5 AUC) depășește limita recomandată de 7 AUC"
+       },
+       "finalDose": 557.5,
+       "notes": "⚠ Doza finală de Carboplatin (7.5 AUC) depășește limita recomandată de 7 AUC"
+      },
+      {
+       "checks": [],
+       "factor": 0.8,
+       "finalAlert": null,
+       "finalDose": 356.8
+      },
+      {
+       "checks": [],
+       "factor": 1.1,
+       "finalAlert": null,
+       "finalDose": 490.6
+      }
+     ],
+     "finalAlert": null,
+     "finalDose": 446,
+     "name": "Carboplatin",
+     "originalDosage": "AUC6",
+     "pendingChoice": false,
+     "reductionPercentage": 0,
+     "route": "IV",
+     "selectedSolventType": "Normal Saline 0.9%",
+     "selectedVolume": 100,
+     "solvent": "Normal Saline 0.9%",
+     "unit": "AUC"
+    },
+    {
+     "administrationDuration": "90 minutes first dose, then 30 minutes",
+     "calculatedDose": 360,
+     "checks": [],
+     "choiceSpec": {
+      "kind": "loading",
+      "options": [
+       {
+        "id": "loading",
+        "value": 8
+       },
+       {
+        "id": "maintenance",
+        "value": 6
+       }
+      ],
+      "suggestedId": "loading"
+     },
+     "dosage": "8",
+     "edited": [
+      {
+       "checks": [
+        "Doza finală de Trastuzumab (10.0 mg/kg) depășește limita recomandată de 8 mg/kg"
+       ],
+       "factor": 1.25,
+       "finalAlert": {
+        "isExceeded": true,
+        "suggestedAction": "Monitor LVEF. HER2 testing required.",
+        "warning": "Doza calculată de Trastuzumab (10.0 mg/kg) depășește limita recomandată de 8 mg/kg"
+       },
+       "finalDose": 450,
+       "notes": "⚠ Doza finală de Trastuzumab (10.0 mg/kg) depășește limita recomandată de 8 mg/kg"
+      },
+      {
+       "checks": [],
+       "factor": 0.8,
+       "finalAlert": null,
+       "finalDose": 288
+      },
+      {
+       "checks": [
+        "Doza finală de Trastuzumab (8.8 mg/kg) depășește limita recomandată de 8 mg/kg"
+       ],
+       "factor": 1.1,
+       "finalAlert": {
+        "isExceeded": true,
+        "suggestedAction": "Monitor LVEF. HER2 testing required.",
+        "warning": "Doza calculată de Trastuzumab (8.8 mg/kg) depășește limita recomandată de 8 mg/kg"
+       },
+       "finalDose": 396,
+       "notes": "⚠ Doza finală de Trastuzumab (8.8 mg/kg) depășește limita recomandată de 8 mg/kg"
+      }
+     ],
+     "finalAlert": null,
+     "finalDose": 360,
+     "name": "Trastuzumab",
+     "originalDosage": "8 mg/kg loading, then 6 mg/kg",
+     "pendingChoice": false,
+     "reductionPercentage": 0,
+     "route": "IV",
+     "selectedSolventType": "Normal Saline 0.9%",
+     "selectedVolume": 100,
+     "solvent": "Normal Saline 0.9%",
+     "unit": "mg/kg"
+    },
+    {
+     "administrationDuration": "60 minutes first dose, then 30 minutes",
+     "calculatedDose": 420,
+     "checks": [],
+     "choiceSpec": {
+      "kind": "loading",
+      "options": [
+       {
+        "id": "loading",
+        "value": 840
+       },
+       {
+        "id": "maintenance",
+        "value": 420
+       }
+      ],
+      "suggestedId": "loading"
+     },
+     "dosage": "420",
+     "edited": [
+      {
+       "checks": [],
+       "factor": 1.25,
+       "finalAlert": null,
+       "finalDose": 525
+      },
+      {
+       "checks": [],
+       "factor": 0.8,
+       "finalAlert": null,
+       "finalDose": 336
+      },
+      {
+       "checks": [],
+       "factor": 1.1,
+       "finalAlert": null,
+       "finalDose": 462
+      }
+     ],
+     "finalAlert": null,
+     "finalDose": 420,
+     "name": "Pertuzumab",
+     "originalDosage": "840 mg loading, then 420 mg",
+     "pendingChoice": false,
+     "reductionPercentage": 0,
+     "route": "IV",
+     "selectedSolventType": "Normal Saline 0.9%",
+     "selectedVolume": 100,
+     "solvent": "Normal Saline 0.9%",
+     "unit": "mg"
+    }
+   ],
+   "gate": {
+    "missingDose": [],
+    "overLimit": [],
+    "pending": []
+   },
+   "group": "breast",
+   "regimen": "breast-tcph-adj",
+   "scenario": "c1-mixed"
+  },
+  {
+   "choices": {
     "breast-tcph-adj|2": 99999,
     "breast-tcph-adj|3": 99999
    },

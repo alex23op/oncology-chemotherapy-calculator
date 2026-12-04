@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "cap": "2<script>window.__xss=9</script>",
+ "A": [
+  {
+   "id": "x1",
+   "cod": "Test <img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "tip": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "dur": 30,
+   "da": "2026-12-04",
+   "ti": "09:00",
+   "st": "programat",
+   "prot": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "nt": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "mo": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "cln": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "an": [
+    {
+     "n": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "d": false
+    }
+   ]
+  },
+  {
+   "id": "x2\"><b>",
+   "cod": "Test2",
+   "tip": "Cură",
+   "dur": 60,
+   "da": "2026-12-04",
+   "ti": "10:00",
+   "st": "programat",
+   "cn": 1,
+   "prot": "FOLFOX6",
+   "loc": 1
+  }
+ ],
+ "L": {
+  "Doxorubicin": "\"><img src=x onerror=\"window.__xss2=1\">"
+ },
+ "R": {
+  "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">": {
+   "Doxorubicin": 5
+  }
+ },
+ "B": [
+  {
+   "id": "\"><img src=x onerror=\"window.__xss3=1\">",
+   "a": "2026-12-03",
+   "b": "2026-12-03",
+   "m": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+  }
+ ],
+ "P": [
+  "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+ ],
+ "U": "javascript:window.__xss4=1",
+ "S": [
+  {
+   "id": "sx",
+   "savedAt": 1,
+   "fullName": "Test2",
+   "cnp": "",
+   "cycle": 1,
+   "regimenId": "r",
+   "regimenName": "FOLFOX6",
+   "apptId": "x2\"><b>",
+   "bsa": 1.8,
+   "drugs": [
+    {
+     "name": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "dose": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "unit": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "schemeDose": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "solvent": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "duration": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "day": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+    }
+   ],
+   "premeds": [
+    "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "id": "q1",
+   "savedAt": 1,
+   "lastName": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "firstName": "A",
+   "cnp": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+  }
+ ],
+ "H": [
+  {
+   "t": 1,
+   "id": "x1",
+   "c": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+  }
+ ],
+ "X": [
+  {
+   "id": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "t": 1
+  }
+ ]
+}

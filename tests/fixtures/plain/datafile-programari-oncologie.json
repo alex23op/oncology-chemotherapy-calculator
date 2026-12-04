@@ -25,6 +25,36 @@
    "id": "cmx8mvz40z3ad",
    "cod": "Popescu Ion",
    "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)"
+  },
+  {
+   "t": 1796367600000,
+   "id": "1796367600000",
+   "cod": "Marinescu Dana",
+   "a": "programare creată (13.11.2026 08:30, ciclul 1)"
+  },
+  {
+   "t": 1796367600000,
+   "id": "1796367600000",
+   "cod": "Marinescu Dana",
+   "a": "programare creată (04.12.2026 08:30, ciclul 2)"
+  },
+  {
+   "t": 1796367600000,
+   "id": "1796367600000",
+   "cod": "Marinescu Dana",
+   "a": "programare creată (20.10.2026 11:00)"
+  },
+  {
+   "t": 1796367600000,
+   "id": "1796367600000",
+   "cod": "Radu Cristian",
+   "a": "programare creată (07.12.2026 10:00)"
+  },
+  {
+   "t": 1796367600000,
+   "id": "1796367600000",
+   "cod": "Radu Cristian",
+   "a": "programare creată (02.12.2026 09:00, ciclul 4)"
   }
  ],
  "L": {
@@ -40,6 +70,168 @@
  },
  "S": [
   {
+   "apptId": "a1",
+   "bsa": 1.8,
+   "cnp": "1960515400012",
+   "cycle": 1,
+   "drugs": [
+    {
+     "dose": 108,
+     "name": "Doxorubicin",
+     "unit": "mg"
+    },
+    {
+     "dose": 1080,
+     "name": "Cyclophosphamide",
+     "unit": "mg"
+    }
+   ],
+   "fullName": "Popescu Ion",
+   "id": "s1",
+   "premeds": [],
+   "regimenId": "ac-t-neoadj",
+   "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+   "savedAt": 1764000000000
+  },
+  {
+   "apptId": "a2",
+   "bsa": 1.8,
+   "cnp": "1960515400012",
+   "cycle": 2,
+   "drugs": [
+    {
+     "dose": 86.4,
+     "name": "Doxorubicin",
+     "unit": "mg"
+    },
+    {
+     "dose": 864,
+     "name": "Cyclophosphamide",
+     "unit": "mg"
+    }
+   ],
+   "fullName": "Ion Popescu",
+   "id": "s2",
+   "premeds": [],
+   "regimenId": "ac-t-neoadj",
+   "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+   "savedAt": 1764000000000
+  },
+  {
+   "bsa": 1.8,
+   "cnp": "",
+   "cycle": 2,
+   "drugs": [
+    {
+     "dose": 153,
+     "name": "Oxaliplatin",
+     "unit": "mg"
+    }
+   ],
+   "fullName": "Georgescu Ana",
+   "id": "s3",
+   "premeds": [],
+   "regimenId": "x",
+   "regimenName": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "savedAt": 1764000000000
+  },
+  {
+   "apptId": "zz",
+   "bsa": 1.8,
+   "cnp": "2851231123454",
+   "cycle": 1,
+   "drugs": [
+    {
+     "dose": 108,
+     "name": "Doxorubicin",
+     "unit": "mg"
+    },
+    {
+     "dose": 1080,
+     "name": "Cyclophosphamide",
+     "unit": "mg"
+    }
+   ],
+   "fullName": "Popescu Ion",
+   "id": "s4",
+   "premeds": [],
+   "regimenId": "ac-t-neoadj",
+   "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+   "savedAt": 1764000000000
+  },
+  {
+   "apptId": "d1",
+   "bsa": 0,
+   "cnp": "",
+   "cycle": 1,
+   "drugs": [
+    {
+     "dose": 180,
+     "name": "Epirubicin",
+     "unit": "mg"
+    },
+    {
+     "dose": 30,
+     "name": "Bleomycin",
+     "unit": "units"
+    }
+   ],
+   "fullName": "Dumitru Vasile",
+   "id": "s5",
+   "premeds": [],
+   "regimenId": "ac-t-neoadj",
+   "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+   "savedAt": 1764000000000
+  },
+  {
+   "apptId": "c2",
+   "bsa": 1.8,
+   "cnp": "",
+   "cycle": 3,
+   "drugs": [
+    {
+     "dose": 108,
+     "name": "Doxorubicin",
+     "unit": "mg"
+    },
+    {
+     "dose": 1080,
+     "name": "Cyclophosphamide",
+     "unit": "mg"
+    }
+   ],
+   "fullName": "Alt Nume",
+   "id": "s6",
+   "premeds": [],
+   "regimenId": "ac-t-neoadj",
+   "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+   "savedAt": 1764000000000
+  },
+  {
+   "apptId": "e1",
+   "bsa": 1.8,
+   "cnp": "",
+   "cycle": 1,
+   "drugs": [
+    {
+     "dose": 70,
+     "name": "Liposomal doxorubicin",
+     "unit": "mg"
+    },
+    {
+     "dose": 18,
+     "name": "Mitomycin C",
+     "unit": "mg"
+    }
+   ],
+   "fullName": "Stan Elena",
+   "id": "s7",
+   "premeds": [],
+   "regimenId": "ac-t-neoadj",
+   "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+   "savedAt": 1764000000000
+  },
+  {
    "id": "1796367600000-wde3z",
    "fullName": "Popescu Ion",
    "cnp": "1960515400012",
@@ -52,7 +244,7 @@
    "drugs": [
     {
      "name": "Doxorubicin",
-     "dose": 118.8,
+     "dose": 95,
      "unit": "mg",
      "schemeDose": "60 mg/m²",
      "route": "IV",
@@ -62,7 +254,7 @@
     },
     {
      "name": "Cyclophosphamide",
-     "dose": 1188,
+     "dose": 1100,
      "unit": "mg",
      "schemeDose": "600 mg/m²",
      "route": "IV",
@@ -490,6 +682,185 @@
    "ti": "12:00",
    "tip": "Cură",
    "trat": "Chimioterapie"
+  },
+  {
+   "id": "1796367600000",
+   "cod": "Marinescu Dana",
+   "tip": "Cură",
+   "dur": 180,
+   "da": "2026-11-13",
+   "ti": "08:30",
+   "nt": "",
+   "st": "efectuat",
+   "mo": "",
+   "loc": 1,
+   "trat": "Chimioterapie",
+   "prot": "FOLFOX6",
+   "cn": 1,
+   "an": [
+    {
+     "n": "Hemoleucogramă",
+     "d": false
+    },
+    {
+     "n": "Creatinină/uree",
+     "d": false
+    },
+    {
+     "n": "ALT/AST/bilirubină",
+     "d": false
+    },
+    {
+     "n": "Na/K/Ca",
+     "d": false
+    }
+   ],
+   "cln": "toleranță bună",
+   "tox": {
+    "nausea": 1,
+    "neuropathy": 2
+   },
+   "cyn": 0,
+   "iv": 21,
+   "fin": false,
+   "upd": 1796367600000
+  },
+  {
+   "id": "imx8mvz40beazk",
+   "cod": "Marinescu Dana",
+   "tip": "Cură",
+   "dur": 180,
+   "da": "2026-12-04",
+   "ti": "08:30",
+   "nt": "verifică neuropatia",
+   "st": "programat",
+   "mo": "",
+   "loc": 2,
+   "trat": "Chimioterapie",
+   "prot": "FOLFOX6",
+   "cn": 2,
+   "an": [
+    {
+     "n": "Hemoleucogramă",
+     "d": false
+    },
+    {
+     "n": "Creatinină/uree",
+     "d": false
+    },
+    {
+     "n": "ALT/AST/bilirubină",
+     "d": false
+    },
+    {
+     "n": "Na/K/Ca",
+     "d": false
+    }
+   ],
+   "cln": "",
+   "cyn": 0,
+   "iv": 21,
+   "fin": false,
+   "upd": 1796367600000
+  },
+  {
+   "id": "imx8mvz40viwzg",
+   "cod": "Marinescu Dana",
+   "tip": "Imagistică",
+   "dur": 30,
+   "da": "2026-10-20",
+   "ti": "11:00",
+   "nt": "",
+   "st": "efectuat",
+   "mo": "",
+   "loc": 0,
+   "trat": "",
+   "prot": "",
+   "cn": 0,
+   "an": [],
+   "cln": "",
+   "rv": 8,
+   "upd": 1796367600000,
+   "cyn": 0,
+   "fin": false
+  },
+  {
+   "id": "imx8mvz40hecuo",
+   "cod": "Radu Cristian",
+   "tip": "Consultație",
+   "dur": 30,
+   "da": "2026-12-07",
+   "ti": "10:00",
+   "nt": "",
+   "st": "programat",
+   "mo": "",
+   "loc": 0,
+   "trat": "",
+   "prot": "",
+   "cn": 0,
+   "an": [],
+   "cln": "",
+   "upd": 1796367600000,
+   "cyn": 0,
+   "fin": false
+  },
+  {
+   "id": "imx8mvz4007nz9",
+   "cod": "Radu Cristian",
+   "tip": "Cură",
+   "dur": 240,
+   "da": "2026-12-02",
+   "ti": "09:00",
+   "nt": "",
+   "st": "amanat",
+   "mo": "febră",
+   "loc": 1,
+   "trat": "Imunoterapie",
+   "prot": "Pembrolizumab",
+   "cn": 4,
+   "an": [
+    {
+     "n": "Hemoleucogramă",
+     "d": false
+    },
+    {
+     "n": "Creatinină/uree",
+     "d": false
+    },
+    {
+     "n": "ALT/AST/bilirubină",
+     "d": false
+    },
+    {
+     "n": "Na/K/Ca",
+     "d": false
+    },
+    {
+     "n": "TSH",
+     "d": false
+    },
+    {
+     "n": "fT3",
+     "d": false
+    },
+    {
+     "n": "fT4",
+     "d": false
+    },
+    {
+     "n": "Cortizol",
+     "d": false
+    },
+    {
+     "n": "Glicemie",
+     "d": false
+    }
+   ],
+   "cln": "",
+   "cyn": 0,
+   "iv": 21,
+   "fin": false,
+   "upd": 1796367600000
   }
  ]
 }

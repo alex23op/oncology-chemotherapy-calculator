@@ -41,7 +41,7 @@ const drugCb = between("ae=he.useRef(j),X=E.useMemo(()=>t?t.drugs.map(", "):[],[
 const names = [
   "W$", "R$", "H$", "U$", "B$", "V$", "$y", "Y$", "X$", "mh", "Yf", "ch", "px", "JA", "a9",
   "__ocChecks", "__ocNotes", "__ocFinalAlert", "__ocValid", "__ocRenal", "__ocRenalLow", "__ocWho", "__ocNoLimit",
-  "j$", "Ix", "C_", "L$", "M$", "F$", "Rx", "T$", "A$", "x_", "Tt", "tb", "AT", "Ln", "$0", "o9", "s9", "Wf", "nd", "It",
+  "j$", "Ix", "C_", "L$", "M$", "F$", "Rx", "T$", "A$", "x_", "Tt", "tb", "AT", "Ln", "$0", "o9", "s9", "Wf", "nd", "It", "YU", "jx", "QU", "P$", "_$", "D$", "b_",
 ];
 const expose =
   ";try{window.__oracle={" +
@@ -64,7 +64,7 @@ const schedNames = [
   "mergeAppts", "mergeHistory", "mergePatients", "matchSheet", "pruneSheets", "pharmacyRows", "mergeSheets",
   "anthraKey", "effectiveLimit", "sheetAmounts", "cumulativeFor", "describeRow", "cleanBlocks", "cleanLimits",
   "cleanPrior", "mergeExtras", "overlaps", "bedFree", "isWeekend", "weekDays", "pk", "nz", "TOX", "STATUSES",
-  "ANTHRA", "drugLimits", "isFinal", "today", "todayIso", "addD", "daysFrom",
+  "ANTHRA", "drugLimits", "isFinal", "today", "todayIso", "addD", "daysFrom", "TR", "ALL", "IMUN", "PRE", "LUNI", "ZILE", "FIELDS", "TOX_LABEL",
 ];
 const schedExpose =
   "  try{window.__oracleSched={" +

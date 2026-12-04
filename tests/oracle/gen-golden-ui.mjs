@@ -28,6 +28,8 @@ const CASES = [
   { id: "U08", patient: "P02-std-m", regimen: "breast-tcph-adj", cycle: 2, choose: 1, scenario: "c2-opt1" },
   { id: "U09", patient: "P09-crcl55", regimen: "breast-ribociclib-ai-adj" },
   { id: "U10", patient: "P03-small-old", regimen: "nccn-sclc-lim-001", choose: 1, scenario: "c1-opt1" },
+  // Over-limit final dose: the confirm dialog is declined -> no sheet.
+  { id: "U11", patient: "P04-obese", regimen: "ac-t-neoadj", declineConfirm: true, expectNoSheet: true },
 ];
 
 async function docxText(file) {
@@ -45,7 +47,7 @@ for (const c of CASES.filter((x) => !process.env.ONLY || process.env.ONLY.split(
   console.log("case", c.id);
   const pt = patients[c.patient];
   const engine = JSON.parse(fs.readFileSync(path.join(root, "tests/golden/engine", `${c.patient}.json`), "utf8"));
-  const app = await openApp(HARNESS);
+  const app = await openApp(HARNESS, { onDialog: (d) => (c.declineConfirm && d.type() === "confirm" ? false : true) });
   const pg = app.page;
   await pg.setViewportSize({ width: 1300, height: 1800 });
   await vault(pg);
@@ -152,7 +154,7 @@ for (const c of CASES.filter((x) => !process.env.ONLY || process.env.ONLY.split(
     return { sheets: j("onco_sheets_v1"), patients: j("onco_patients_v1"), appts: j("onco_programator_v1"), hist: j("onco_programator_v1_hist"), form: j("clinical-treatment-data") };
   });
   if (app.errors.length) throw new Error(`${c.id} page errors:\n` + app.errors.join("\n"));
-  writeJson(path.join(OUT, `${c.id}.json`), { case: c, seed, generateEnabled, doseScreen, savedDoses: saved, toasts, sheetText, docx, storage: store });
+  writeJson(path.join(OUT, `${c.id}.json`), { case: c, seed, generateEnabled, dialogs: app.dialogs, doseScreen, savedDoses: saved, toasts, sheetText, docx, storage: store });
   summary.push(`${c.id} ${c.regimen} ${c.patient}: ${saved.length} drugs match engine; generate=${generateEnabled}; sheet=${!!sheetText}; docx=${docx ? docx.paragraphs.length + " paragraphs" : "-"}`);
   await app.close();
 }

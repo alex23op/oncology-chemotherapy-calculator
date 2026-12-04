@@ -661,6 +661,821 @@
     }
    }
   ],
+  "calculator": {
+   "cleanTox": [
+    [
+     {
+      "nausea": 2.4,
+      "x": 3
+     },
+     {
+      "nausea": 2
+     }
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     {
+      "alopecia": 5
+     },
+     null
+    ]
+   ],
+   "cumulative": [
+    {
+     "cod": "Popescu Ion",
+     "o": {},
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 108,
+        "key": "Doxorubicin",
+        "label": "Doxorubicină",
+        "limit": 400,
+        "over": false,
+        "pct": 57,
+        "planned": 0,
+        "prior": 120,
+        "total": 228,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Doxorubicină: 108 efectuat + 120 anterior = 228 mg/m² (limita 400, 57%)"
+     ]
+    },
+    {
+     "cod": "Popescu Ion",
+     "o": {
+      "cnp": "1960515400012"
+     },
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 108,
+        "key": "Doxorubicin",
+        "label": "Doxorubicină",
+        "limit": 400,
+        "over": false,
+        "pct": 57,
+        "planned": 0,
+        "prior": 120,
+        "total": 228,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Doxorubicină: 108 efectuat + 120 anterior = 228 mg/m² (limita 400, 57%)"
+     ]
+    },
+    {
+     "cod": "Ion Popescu",
+     "o": {
+      "cnp": "1960515400012"
+     },
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 108,
+        "key": "Doxorubicin",
+        "label": "Doxorubicină",
+        "limit": 400,
+        "over": false,
+        "pct": 27,
+        "planned": 0,
+        "prior": 0,
+        "total": 108,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Doxorubicină: 108 efectuat mg/m² (limita 400, 27%)"
+     ]
+    },
+    {
+     "cod": "Popescu Ion",
+     "o": {
+      "cnp": "2851231123454"
+     },
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 0,
+        "key": "Doxorubicin",
+        "label": "Doxorubicină",
+        "limit": 400,
+        "over": false,
+        "pct": 30,
+        "planned": 0,
+        "prior": 120,
+        "total": 120,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Doxorubicină: 120 anterior mg/m² (limita 400, 30%)"
+     ]
+    },
+    {
+     "cod": "Popescu Ion",
+     "o": {
+      "cnp": "1960515400012",
+      "excludeCycle": 2,
+      "excludeRegimen": "ac-t-neoadj",
+      "planned": {
+       "Doxorubicin": 60
+      }
+     },
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 60,
+        "key": "Doxorubicin",
+        "label": "Doxorubicină",
+        "limit": 400,
+        "over": false,
+        "pct": 60,
+        "planned": 60,
+        "prior": 120,
+        "total": 240,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Doxorubicină: 60 efectuat + 120 anterior + 60 planificat = 240 mg/m² (limita 400, 60%)"
+     ]
+    },
+    {
+     "cod": "Popescu Ion",
+     "o": {
+      "forAppt": {
+       "an": [],
+       "cln": "reducere 20%",
+       "cn": 2,
+       "cod": "Popescu Ion",
+       "cyn": 6,
+       "da": "2026-11-06",
+       "dur": 180,
+       "fin": false,
+       "id": "a2",
+       "iv": 21,
+       "loc": 1,
+       "mo": "neutropenie",
+       "nt": "",
+       "pid": "ac-t-neoadj",
+       "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+       "st": "redus",
+       "ti": "08:00",
+       "tip": "Cură",
+       "trat": "Chimioterapie"
+      }
+     },
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 108,
+        "key": "Doxorubicin",
+        "label": "Doxorubicină",
+        "limit": 400,
+        "over": false,
+        "pct": 57,
+        "planned": 0,
+        "prior": 120,
+        "total": 228,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Doxorubicină: 108 efectuat + 120 anterior = 228 mg/m² (limita 400, 57%)"
+     ]
+    },
+    {
+     "cod": "Dumitru Vasile",
+     "o": {},
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 1,
+      "rows": [
+       {
+        "done": 30,
+        "key": "Bleomycin",
+        "label": "Bleomicină",
+        "over": false,
+        "planned": 0,
+        "prior": 0,
+        "total": 30,
+        "u": "unități"
+       }
+      ]
+     },
+     "text": [
+      "Bleomicină: 30 efectuat unități (fără limită setată)"
+     ]
+    },
+    {
+     "cod": "Stan Elena",
+     "o": {},
+     "out": {
+      "homonym": false,
+      "missingSheets": 1,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 10,
+        "key": "Mitomycin C",
+        "label": "Mitomicină C",
+        "limit": 60,
+        "over": false,
+        "pct": 33,
+        "planned": 0,
+        "prior": 10,
+        "total": 20,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Mitomicină C: 10 efectuat + 10 anterior = 20 mg/m² (limita 60, 33%)"
+     ]
+    },
+    {
+     "cod": "Georgescu Ana",
+     "o": {
+      "forAppt": {
+       "an": [],
+       "cln": "",
+       "cn": 3,
+       "cod": "Georgescu Ana",
+       "cyn": 0,
+       "da": "2026-12-10",
+       "dur": 180,
+       "fin": false,
+       "id": "c2",
+       "iv": 21,
+       "loc": 1,
+       "mo": "",
+       "nt": "",
+       "pr": true,
+       "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+       "st": "programat",
+       "ti": "08:00",
+       "tip": "Cură",
+       "trat": "Chimioterapie"
+      }
+     },
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 0,
+        "key": "Doxorubicin",
+        "label": "Doxorubicină",
+        "limit": 400,
+        "over": false,
+        "pct": 15,
+        "planned": 60,
+        "prior": 0,
+        "total": 60,
+        "u": "mg/m²"
+       },
+       {
+        "done": 85,
+        "key": "Oxaliplatin",
+        "label": "Oxaliplatină",
+        "limit": 850,
+        "over": false,
+        "pct": 10,
+        "planned": 0,
+        "prior": 0,
+        "total": 85,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+      "Oxaliplatină: 85 efectuat mg/m² (limita 850, 10%)"
+     ]
+    },
+    {
+     "cod": "Nimeni",
+     "o": {},
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": []
+     },
+     "text": []
+    },
+    {
+     "cod": "Popescu Ion",
+     "o": {
+      "excludeApptId": "a1"
+     },
+     "out": {
+      "homonym": false,
+      "missingSheets": 0,
+      "noBsa": 0,
+      "rows": [
+       {
+        "done": 48,
+        "key": "Doxorubicin",
+        "label": "Doxorubicină",
+        "limit": 400,
+        "over": false,
+        "pct": 42,
+        "planned": 0,
+        "prior": 120,
+        "total": 168,
+        "u": "mg/m²"
+       }
+      ]
+     },
+     "text": [
+      "Doxorubicină: 48 efectuat + 120 anterior = 168 mg/m² (limita 400, 42%)"
+     ]
+    }
+   ],
+   "dedupe": {
+    "cap": 500,
+    "otherCycle": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "s6",
+     "s7",
+     "new3"
+    ],
+    "sameAppt": [
+     "s2",
+     "s3",
+     "s5",
+     "s6",
+     "s7",
+     "new1"
+    ],
+    "sameApptOtherName": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "s6",
+     "s7",
+     "new4"
+    ],
+    "sameNameRegimenCycle": [
+     "s1",
+     "s2",
+     "s4",
+     "s5",
+     "s6",
+     "s7",
+     "new2"
+    ]
+   },
+   "helpers": {
+    "C_": [
+     [
+      "Doxorubicin",
+      "Doxorubicin"
+     ],
+     [
+      "Liposomal doxorubicin",
+      null
+     ],
+     [
+      "Epirubicin",
+      "Epirubicin"
+     ],
+     [
+      "Bleomycin",
+      "Bleomycin"
+     ],
+     [
+      "Mitomycin C",
+      "Mitomycin C"
+     ],
+     [
+      "Cisplatin",
+      null
+     ],
+     [
+      "",
+      null
+     ]
+    ],
+    "Ix": [
+     [
+      "s1",
+      {
+       "amounts": {
+        "Doxorubicin": 60
+       },
+       "noBsa": false
+      }
+     ],
+     [
+      "s2",
+      {
+       "amounts": {
+        "Doxorubicin": 48
+       },
+       "noBsa": false
+      }
+     ],
+     [
+      "s3",
+      {
+       "amounts": {
+        "Oxaliplatin": 85
+       },
+       "noBsa": false
+      }
+     ],
+     [
+      "s4",
+      {
+       "amounts": {
+        "Doxorubicin": 60
+       },
+       "noBsa": false
+      }
+     ],
+     [
+      "s5",
+      {
+       "amounts": {
+        "Bleomycin": 30
+       },
+       "noBsa": true
+      }
+     ],
+     [
+      "s6",
+      {
+       "amounts": {
+        "Doxorubicin": 60
+       },
+       "noBsa": false
+      }
+     ],
+     [
+      "s7",
+      {
+       "amounts": {
+        "Mitomycin C": 10
+       },
+       "noBsa": false
+      }
+     ]
+    ],
+    "L$": [
+     [
+      "Doxorubicin",
+      550,
+      400,
+      null
+     ],
+     [
+      "Bleomycin",
+      400,
+      null,
+      null
+     ],
+     [
+      "Oxaliplatin",
+      850,
+      850,
+      null
+     ],
+     [
+      "Idarubicin",
+      null,
+      null,
+      null
+     ]
+    ]
+   },
+   "matchSheet": [
+    {
+     "appt": "a1",
+     "out": {
+      "apptId": "a1",
+      "bsa": 1.8,
+      "cnp": "1960515400012",
+      "cycle": 1,
+      "drugs": [
+       {
+        "dose": 108,
+        "name": "Doxorubicin",
+        "unit": "mg"
+       },
+       {
+        "dose": 1080,
+        "name": "Cyclophosphamide",
+        "unit": "mg"
+       }
+      ],
+      "fullName": "Popescu Ion",
+      "id": "s1",
+      "premeds": [],
+      "regimenId": "ac-t-neoadj",
+      "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+      "savedAt": 1764000000000
+     }
+    },
+    {
+     "appt": "a2",
+     "out": {
+      "apptId": "a2",
+      "bsa": 1.8,
+      "cnp": "1960515400012",
+      "cycle": 2,
+      "drugs": [
+       {
+        "dose": 86.4,
+        "name": "Doxorubicin",
+        "unit": "mg"
+       },
+       {
+        "dose": 864,
+        "name": "Cyclophosphamide",
+        "unit": "mg"
+       }
+      ],
+      "fullName": "Ion Popescu",
+      "id": "s2",
+      "premeds": [],
+      "regimenId": "ac-t-neoadj",
+      "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+      "savedAt": 1764000000000
+     }
+    },
+    {
+     "appt": "a3",
+     "out": null
+    },
+    {
+     "appt": "b1",
+     "out": null
+    },
+    {
+     "appt": "b2",
+     "out": null
+    },
+    {
+     "appt": "c1",
+     "out": {
+      "bsa": 1.8,
+      "cnp": "",
+      "cycle": 2,
+      "drugs": [
+       {
+        "dose": 153,
+        "name": "Oxaliplatin",
+        "unit": "mg"
+       }
+      ],
+      "fullName": "Georgescu Ana",
+      "id": "s3",
+      "premeds": [],
+      "regimenId": "x",
+      "regimenName": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+      "savedAt": 1764000000000,
+      "weak": true
+     }
+    },
+    {
+     "appt": "c2",
+     "out": {
+      "apptId": "c2",
+      "bsa": 1.8,
+      "cnp": "",
+      "cycle": 3,
+      "drugs": [
+       {
+        "dose": 108,
+        "name": "Doxorubicin",
+        "unit": "mg"
+       },
+       {
+        "dose": 1080,
+        "name": "Cyclophosphamide",
+        "unit": "mg"
+       }
+      ],
+      "fullName": "Alt Nume",
+      "id": "s6",
+      "premeds": [],
+      "regimenId": "ac-t-neoadj",
+      "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+      "savedAt": 1764000000000
+     }
+    },
+    {
+     "appt": "d1",
+     "out": {
+      "apptId": "d1",
+      "bsa": 0,
+      "cnp": "",
+      "cycle": 1,
+      "drugs": [
+       {
+        "dose": 180,
+        "name": "Epirubicin",
+        "unit": "mg"
+       },
+       {
+        "dose": 30,
+        "name": "Bleomycin",
+        "unit": "units"
+       }
+      ],
+      "fullName": "Dumitru Vasile",
+      "id": "s5",
+      "premeds": [],
+      "regimenId": "ac-t-neoadj",
+      "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+      "savedAt": 1764000000000
+     }
+    },
+    {
+     "appt": "d2",
+     "out": null
+    },
+    {
+     "appt": "e1",
+     "out": {
+      "apptId": "e1",
+      "bsa": 1.8,
+      "cnp": "",
+      "cycle": 1,
+      "drugs": [
+       {
+        "dose": 70,
+        "name": "Liposomal doxorubicin",
+        "unit": "mg"
+       },
+       {
+        "dose": 18,
+        "name": "Mitomycin C",
+        "unit": "mg"
+       }
+      ],
+      "fullName": "Stan Elena",
+      "id": "s7",
+      "premeds": [],
+      "regimenId": "ac-t-neoadj",
+      "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+      "savedAt": 1764000000000
+     }
+    },
+    {
+     "appt": "e2",
+     "out": null
+    },
+    {
+     "appt": "f1",
+     "out": null
+    },
+    {
+     "appt": "g1",
+     "out": null
+    },
+    {
+     "appt": "g2",
+     "out": null
+    },
+    {
+     "appt": "g3",
+     "out": null
+    },
+    {
+     "appt": "g4",
+     "out": null
+    }
+   ],
+   "sheetRecord": {
+    "apptId": "appt-1",
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 3,
+    "drugs": [
+     {
+      "day": "Day 1",
+      "dose": 118.8,
+      "duration": "5-10 minutes",
+      "name": "Doxorubicin",
+      "route": "IV",
+      "schemeDose": "60 mg/m²",
+      "solvent": "NS",
+      "unit": "mg",
+      "volume": 100
+     },
+     {
+      "day": "Day 1",
+      "dose": 683.3,
+      "duration": "",
+      "name": "Carboplatin",
+      "route": "IV",
+      "schemeDose": "AUC6 AUC",
+      "solvent": "",
+      "unit": "mg",
+      "volume": 250
+     },
+     {
+      "day": "1",
+      "dose": 480,
+      "duration": "",
+      "name": "Trastuzumab",
+      "route": "IV",
+      "schemeDose": "6 mg/kg",
+      "solvent": "",
+      "unit": "mg"
+     },
+     {
+      "day": "",
+      "dose": 0,
+      "duration": "",
+      "name": "X",
+      "route": "",
+      "schemeDose": "5 mg/m²/day",
+      "solvent": "",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "id": "1796367600000-<random>",
+    "premeds": [
+     "Ondansetron 8 mg",
+     "Difenhidramină",
+     "Y 1"
+    ],
+    "regimenId": "ac-t-neoadj",
+    "regimenName": "AC-T (Neoadjuvant)",
+    "savedAt": 1796367600000,
+    "treatmentDate": "2026-12-04"
+   },
+   "treatmentDate": [
+    [
+     "2026-12-04",
+     "2026-12-04"
+    ],
+    [
+     "2026-12-04T10:00:00Z",
+     "2026-12-04"
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     null,
+     ""
+    ],
+    [
+     "04.12.2026",
+     "2026-04-12"
+    ],
+    [
+     1764835200000,
+     "2025-12-04"
+    ]
+   ]
+  },
   "clean": {
    "blocks": [
     {
@@ -2591,6 +3406,287 @@
       "2026-12-06"
      ]
     ]
+   ]
+  },
+  "more": {
+   "bedFree": [
+    [
+     1,
+     false
+    ],
+    [
+     2,
+     false
+    ],
+    [
+     3,
+     true
+    ]
+   ],
+   "catalogs": {
+    "ALL": [
+     "Hemoleucogramă",
+     "Creatinină/uree",
+     "ALT/AST/bilirubină",
+     "Na/K/Ca",
+     "TSH",
+     "fT3",
+     "fT4",
+     "Cortizol",
+     "Glicemie",
+     "Ecocardiografie/FEVS",
+     "Mg/K/PO4",
+     "INR/albumină",
+     "CEA",
+     "CA 125",
+     "CA 19-9",
+     "CA 15-3",
+     "PSA",
+     "AFP",
+     "β-hCG",
+     "LDH"
+    ],
+    "FIELDS": [
+     [
+      "cod",
+      "pacient"
+     ],
+     [
+      "tip",
+      "tip"
+     ],
+     [
+      "da",
+      "data"
+     ],
+     [
+      "ti",
+      "ora"
+     ],
+     [
+      "dur",
+      "durata"
+     ],
+     [
+      "st",
+      "status"
+     ],
+     [
+      "loc",
+      "patul"
+     ],
+     [
+      "prot",
+      "protocol"
+     ],
+     [
+      "cn",
+      "ciclul"
+     ],
+     [
+      "mo",
+      "motiv"
+     ]
+    ],
+    "IMUN": [
+     "TSH",
+     "fT3",
+     "fT4",
+     "Cortizol",
+     "Glicemie"
+    ],
+    "LUNI": [
+     "ianuarie",
+     "februarie",
+     "martie",
+     "aprilie",
+     "mai",
+     "iunie",
+     "iulie",
+     "august",
+     "septembrie",
+     "octombrie",
+     "noiembrie",
+     "decembrie"
+    ],
+    "PRE": {
+     "ABVD": "Chimioterapie",
+     "AC-T": "Chimioterapie",
+     "Atezolizumab": "Imunoterapie",
+     "CAPOX": "Chimioterapie",
+     "Carboplatin + Paclitaxel": "Chimioterapie",
+     "Cisplatin + Gemcitabină": "Chimioterapie",
+     "Durvalumab": "Imunoterapie",
+     "FLOT": "Chimioterapie",
+     "FOLFIRI": "Chimioterapie",
+     "FOLFIRINOX": "Chimioterapie",
+     "FOLFOX6": "Chimioterapie",
+     "Gemcitabină + nab-paclitaxel": "Chimioterapie",
+     "Nivolumab": "Imunoterapie",
+     "Pembrolizumab": "Imunoterapie",
+     "Pertuzumab + Trastuzumab": "Anti-HER2",
+     "R-CHOP": "Chimioterapie",
+     "TC": "Chimioterapie",
+     "Trastuzumab": "Anti-HER2",
+     "mFOLFOX6": "Chimioterapie"
+    },
+    "TOX_LABEL": {
+     "alopecia": "Alopecie",
+     "anemia": "Anemie",
+     "diarrhea": "Diaree",
+     "fatigue": "Astenie",
+     "fever": "Febră / infecție",
+     "hfs": "Sindrom mână-picior",
+     "mucositis": "Mucozită",
+     "nausea": "Greață",
+     "neuropathy": "Neuropatie periferică",
+     "neutropenia": "Neutropenie",
+     "rash": "Erupție cutanată",
+     "thrombocytopenia": "Trombocitopenie",
+     "vomit": "Vărsături"
+    },
+    "TR": {
+     "Alt tratament": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca"
+     ],
+     "Anti-HER2": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca",
+      "Ecocardiografie/FEVS"
+     ],
+     "Chimioterapie": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca"
+     ],
+     "Hormonoterapie": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca"
+     ],
+     "Imunoterapie": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca",
+      "TSH",
+      "fT3",
+      "fT4",
+      "Cortizol",
+      "Glicemie"
+     ],
+     "Terapie țintită": [
+      "Hemoleucogramă",
+      "Creatinină/uree",
+      "ALT/AST/bilirubină",
+      "Na/K/Ca"
+     ]
+    },
+    "ZILE": [
+     "Luni",
+     "Marți",
+     "Miercuri",
+     "Joi",
+     "Vineri",
+     "Sâmbătă",
+     "Duminică"
+    ]
+   },
+   "nextTarget": [
+    [
+     "a1",
+     "2026-11-06"
+    ],
+    [
+     "a2",
+     "2026-11-27"
+    ],
+    [
+     "a3",
+     "2026-10-22"
+    ],
+    [
+     "c1",
+     "2026-12-10"
+    ],
+    [
+     "d1",
+     "2026-11-30"
+    ],
+    [
+     "e1",
+     "2026-09-29"
+    ],
+    [
+     "e2",
+     "2026-10-27"
+    ],
+    [
+     "f1",
+     "2026-11-23"
+    ]
+   ],
+   "overlaps": [
+    [
+     "b2",
+     true
+    ],
+    [
+     "g1",
+     true
+    ],
+    [
+     "g2",
+     true
+    ],
+    [
+     "g3",
+     false
+    ],
+    [
+     "g4",
+     false
+    ]
+   ],
+   "pruneSheets": [
+    {
+     "days": 30,
+     "ids": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "kept": 3
+    },
+    {
+     "days": 0,
+     "ids": [],
+     "kept": 0
+    },
+    {
+     "days": 1,
+     "ids": [],
+     "kept": 0
+    },
+    {
+     "days": 365,
+     "ids": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ],
+     "kept": 6
+    }
    ]
   },
   "normalizeAppts": {

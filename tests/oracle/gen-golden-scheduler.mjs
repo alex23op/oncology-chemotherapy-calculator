@@ -168,6 +168,71 @@ const res = await frame.evaluate(({ appts, sheets, prior, limits, CNP_POP }) => 
   return out;
 }, { appts, sheets, prior, limits, CNP_POP });
 
+// Scheduler helpers not covered above + catalogs.
+res.more = await frame.evaluate(({ appts, sheets }) => {
+  const S = window.__oracleSched;
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const mem = (init) => { const m = new Map(Object.entries(init)); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), dump: () => Object.fromEntries(m) }; };
+  const now = Date.parse("2026-12-04T09:00:00+02:00"), day = 864e5;
+  const aged = sheets.map((x, i) => ({ ...x, savedAt: now - [1, 10, 29.9, 30, 31, 60, 400][i] * day }));
+  const prune = [30, 0, 1, 365].map((days) => { const st = mem({ onco_sheets_v1: JSON.stringify(aged) }); const n = S.pruneSheets(days, st, now); return { days, kept: n, ids: JSON.parse(st.dump().onco_sheets_v1).map((x) => x.id) }; });
+  const probe = { id: "p", da: "2026-12-07", ti: "09:00", dur: 60 };
+  return {
+    pruneSheets: prune,
+    nextTarget: appts.filter((a) => a.st === "efectuat" || a.st === "redus").map((a) => [a.id, S.nextTarget(a)]),
+    overlaps: appts.filter((a) => a.da === "2026-12-07").map((a) => [a.id, S.overlaps(probe, a)]),
+    bedFree: [1, 2, 3].map((b) => [b, S.bedFree(clone(appts), probe, b)]),
+    catalogs: { TR: S.TR, ALL: S.ALL, IMUN: S.IMUN, PRE: S.PRE, LUNI: S.LUNI, ZILE: S.ZILE, FIELDS: S.FIELDS, TOX_LABEL: S.TOX_LABEL },
+  };
+}, { appts, sheets });
+
+// Calculator-side copies (main window): cumulative doses (H4 fix, by CNP), sheet record builder,
+// sheet dedupe/upsert, sheet<->appointment matching. Stage 1 must merge these with the scheduler's.
+res.calculator = await app.page.evaluate(({ appts, sheets, prior, limits, CNP_POP }) => {
+  const O = window.__oracle;
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const ctx = { appts: clone(appts), sheets: clone(sheets), prior, limits };
+  const cq = [
+    ["Popescu Ion", {}], ["Popescu Ion", { cnp: CNP_POP }], ["Ion Popescu", { cnp: CNP_POP }], ["Popescu Ion", { cnp: "2851231123454" }],
+    ["Popescu Ion", { planned: { Doxorubicin: 60 }, excludeCycle: 2, excludeRegimen: "ac-t-neoadj", cnp: CNP_POP }],
+    ["Popescu Ion", { forAppt: appts[1] }], ["Dumitru Vasile", {}], ["Stan Elena", {}], ["Georgescu Ana", { forAppt: appts[6] }],
+    ["Nimeni", {}], ["Popescu Ion", { excludeApptId: "a1" }],
+  ];
+  const cumulative = cq.map(([cod, o]) => { const r = O.j$(clone(ctx), cod, clone(o)); return { cod, o, out: r, text: r.rows.map(O.M$) }; });
+  const matchEq = appts.map((a) => ({ appt: a.id, out: O.Rx(clone(sheets), a) }));
+  const helpers = {
+    C_: ["Doxorubicin", "Liposomal doxorubicin", "Epirubicin", "Bleomycin", "Mitomycin C", "Cisplatin", ""].map((x) => [x, O.C_(x)]),
+    L$: ["Doxorubicin", "Bleomycin", "Oxaliplatin", "Idarubicin"].map((k) => [k, O.L$(k, {}), O.L$(k, limits), O.L$(k, { [k]: 0 })]),
+    Ix: sheets.map((x) => [x.id, O.Ix(x)]),
+  };
+  const sheetData = {
+    patient: { fullName: "Popescu Ion", cnp: CNP_POP, cycleNumber: 3, bsa: 1.98, treatmentDate: "2026-12-04" },
+    regimen: { id: "ac-t-neoadj", name: "AC-T (Neoadjuvant)" },
+    calculatedDrugs: [
+      { name: "Doxorubicin", dosage: "60", unit: "mg/m²", route: "IV", day: "Day 1", finalDose: 118.8, calculatedDose: 118.8, solvent: "NS", selectedVolume: 100, administrationDuration: "5-10 minutes" },
+      { name: "Carboplatin", dosage: "AUC6", unit: "AUC", route: "IV", day: "Day 1", calculatedDose: 683.3, finalDose: undefined, volume: 250 },
+      { name: "Trastuzumab", dosage: "6", unit: "mg/kg", route: "IV", day: "1", finalDose: 480 },
+      { name: "X", dosage: "5", unit: "mg/m²/day", finalDose: 0 },
+    ],
+    premedications: { antiemetics: [{ name: "Ondansetron", dosage: "8", unit: "mg" }], infusionReactionProphylaxis: [{ name: "Difenhidramină" }], gastroprotection: "x", other: [{ name: "Y", dosage: "1" }] },
+  };
+  const now = Date.parse("2026-12-04T09:00:00+02:00");
+  const rec = O.T$(clone(sheetData), "appt-1", now);
+  rec.id = rec.id.replace(/-[a-z0-9]+$/, "-<random>");
+  const base = clone(sheets);
+  const up = (list, x) => O.A$(list, x).map((y) => y.id);
+  const dedupe = {
+    sameAppt: up(base, { ...base[0], id: "new1", savedAt: 2 }),
+    sameNameRegimenCycle: up(base, { ...base[2], id: "new2", apptId: undefined }),
+    otherCycle: up(base, { ...base[2], id: "new3", cycle: 9 }),
+    sameApptOtherName: up(base, { ...base[0], id: "new4", fullName: "Alt Pacient" }),
+    cap: O.A$(Array.from({ length: 505 }, (_, i) => ({ id: "s" + i, fullName: "P" + i, regimenId: "r", cycle: 1 })), { id: "last", fullName: "Z", regimenId: "r", cycle: 1 }).length,
+  };
+  const dates = ["2026-12-04", "2026-12-04T10:00:00Z", "", null, "04.12.2026", 1764835200000].map((x) => [x, O._$(x)]);
+  const tox = [{ nausea: 2.4, x: 3 }, null, { alopecia: 5 }].map((t) => [t, O.D$(t)]);
+  return { cumulative, matchSheet: matchEq, helpers, sheetRecord: rec, dedupe, treatmentDate: dates, cleanTox: tox };
+}, { appts, sheets, prior, limits, CNP_POP });
+
 writeJson(path.join(OUT, "scheduler-functions.json"), { inputs: { appts, sheets, prior, limits }, results: res });
 if (app.errors.length) throw new Error("page errors:\n" + app.errors.join("\n"));
 await app.close();

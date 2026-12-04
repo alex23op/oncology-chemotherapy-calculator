@@ -1,539 +1,2116 @@
 {
- "dialogs": [],
- "fileStatus": "Conectat la programari-oncologie.json – salvare automată",
- "fileWrites": 1,
- "idbSnapshots": 0,
- "keys": {
-  "chemo-app-favorite-regimens": null,
-  "clinical-treatment-data": {
-   "isSessionComplete": false,
-   "supportiveData": {
-    "emetogenicRiskLevel": "minimal",
-    "groupedPremedications": {
-     "groups": [],
-     "individual": []
-    },
-    "selectedAntiemetics": [],
-    "selectedPremedications": []
-   }
-  },
-  "onco_patients_v1": [
-   {
-    "age": "60",
-    "bsaCapEnabled": false,
-    "cnp": "1960515400012",
-    "creatinine": "",
-    "creatinineUnit": "mg/dL",
-    "firstName": "Ion",
-    "foNumber": "F-123",
-    "height": "178",
-    "heightUnit": "cm",
-    "id": "1960515400012",
-    "lastCycle": 3,
-    "lastName": "Popescu",
-    "lastRegimenId": "ac-t-neoadj",
-    "lastRegimenName": "AC-T (Neoadjuvant)",
-    "lastTreatmentDate": "2026-12-04",
-    "savedAt": 1796367600000,
-    "sex": "male",
-    "weight": "80",
-    "weightUnit": "kg"
-   }
-  ],
-  "onco_programator_cap": null,
-  "onco_programator_v1": [
-   {
-    "an": [
-     {
-      "d": false,
-      "n": "Hemoleucogramă"
-     },
-     {
-      "d": false,
-      "n": "Creatinină/uree"
-     },
-     {
-      "d": false,
-      "n": "ALT/AST/bilirubină"
-     },
-     {
-      "d": false,
-      "n": "Na/K/Ca"
-     },
-     {
-      "d": false,
-      "n": "Ecocardiografie/FEVS"
-     }
-    ],
-    "cln": "",
-    "cn": 4,
-    "cod": "Popescu Ion",
-    "cyn": 8,
-    "da": "2026-12-25",
-    "dur": 120,
-    "fin": false,
-    "id": "cmx8mvz40z3ad",
-    "iv": 21,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "pid": "ac-t-neoadj",
-    "pr": true,
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
-    "st": "programat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie",
-    "upd": 1796367600000
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 1,
-    "cod": "Popescu Ion",
-    "cyn": 6,
-    "da": "2026-10-16",
-    "dur": 180,
-    "fin": false,
-    "id": "a1",
-    "iv": 21,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "pid": "ac-t-neoadj",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "efectuat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "tox": {
-     "nausea": 2,
-     "neutropenia": 3
-    },
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "reducere 20%",
-    "cn": 2,
-    "cod": "Popescu Ion",
-    "cyn": 6,
-    "da": "2026-11-06",
-    "dur": 180,
-    "fin": false,
-    "id": "a2",
-    "iv": 21,
-    "loc": 1,
-    "mo": "neutropenie",
-    "nt": "",
-    "pid": "ac-t-neoadj",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "redus",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 0,
-    "cod": "Popescu Ion",
-    "cyn": 0,
-    "da": "2026-10-01",
-    "dur": 30,
-    "fin": false,
-    "id": "a3",
-    "loc": 0,
-    "mo": "",
-    "nt": "",
-    "prot": "",
-    "rv": 8,
-    "st": "efectuat",
-    "ti": "08:00",
-    "tip": "Imagistică",
-    "trat": ""
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 1,
-    "cod": "Ionescu Maria",
-    "cyn": 0,
-    "da": "2026-12-01",
-    "dur": 180,
-    "fin": false,
-    "id": "b1",
-    "iv": 14,
-    "loc": 2,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "programat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [
-     {
-      "d": false,
-      "n": "Hemogramă"
-     },
-     {
-      "d": true,
-      "n": "Creatinină"
-     }
-    ],
-    "cln": "",
-    "cn": 2,
-    "cod": "Ionescu Maria",
-    "cyn": 0,
-    "da": "2026-12-07",
-    "dur": 180,
-    "fin": false,
-    "id": "b2",
-    "iv": 14,
-    "loc": 2,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "programat",
-    "ti": "09:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 2,
-    "cod": "Georgescu Ana",
-    "cyn": 0,
-    "da": "2026-11-19",
-    "dur": 180,
-    "fin": false,
-    "id": "c1",
-    "iv": 21,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "efectuat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 3,
-    "cod": "Georgescu Ana",
-    "cyn": 0,
-    "da": "2026-12-10",
-    "dur": 180,
-    "fin": false,
-    "id": "c2",
-    "iv": 21,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "pr": true,
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "programat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 1,
-    "cod": "Dumitru Vasile",
-    "cyn": 0,
-    "da": "2026-11-09",
-    "dur": 180,
-    "fin": false,
-    "id": "d1",
-    "iv": 21,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "efectuat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 2,
-    "cod": "Dumitru Vasile",
-    "cyn": 0,
-    "da": "2026-11-30",
-    "dur": 180,
-    "fin": false,
-    "id": "d2",
-    "iv": 21,
-    "loc": 1,
-    "mo": "febră",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "amanat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 1,
-    "cod": "Stan Elena",
-    "cyn": 0,
-    "da": "2026-09-01",
-    "dur": 180,
-    "fin": false,
-    "id": "e1",
-    "iv": 28,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "efectuat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 2,
-    "cod": "Stan Elena",
-    "cyn": 0,
-    "da": "2026-09-29",
-    "dur": 180,
-    "fin": false,
-    "id": "e2",
-    "iv": 28,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "efectuat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 6,
-    "cod": "Vasilescu Radu",
-    "cyn": 6,
-    "da": "2026-11-02",
-    "dur": 180,
-    "fin": false,
-    "id": "f1",
-    "iv": 21,
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "efectuat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 0,
-    "cod": "Marin Paul",
-    "cyn": 0,
-    "da": "2026-12-07",
-    "dur": 240,
-    "fin": false,
-    "id": "g1",
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "programat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 0,
-    "cod": "Toma Irina",
-    "cyn": 0,
-    "da": "2026-12-07",
-    "dur": 300,
-    "fin": false,
-    "id": "g2",
-    "loc": 2,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "programat",
-    "ti": "08:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 0,
-    "cod": "Marin Paul",
-    "cyn": 0,
-    "da": "2026-12-07",
-    "dur": 30,
-    "fin": false,
-    "id": "g3",
-    "loc": 0,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "programat",
-    "ti": "13:00",
-    "tip": "Consultație",
-    "trat": "Chimioterapie"
-   },
-   {
-    "an": [],
-    "cln": "",
-    "cn": 0,
-    "cod": "Anulat Test",
-    "cyn": 0,
-    "da": "2026-12-07",
-    "dur": 120,
-    "fin": false,
-    "id": "g4",
-    "loc": 1,
-    "mo": "",
-    "nt": "",
-    "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
-    "st": "anulat",
-    "ti": "12:00",
-    "tip": "Cură",
-    "trat": "Chimioterapie"
-   }
-  ],
-  "onco_programator_v1_b": [
-   {
-    "a": "2026-12-24",
-    "b": "2026-12-26",
-    "id": "blk1",
-    "m": "Crăciun"
-   }
-  ],
-  "onco_programator_v1_calc": "oncologie.html",
-  "onco_programator_v1_del": [
-   {
-    "id": "zz-sters",
-    "t": 1796281200000
-   }
-  ],
-  "onco_programator_v1_hist": [
-   {
-    "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)",
-    "cod": "Popescu Ion",
-    "id": "cmx8mvz40z3ad",
-    "t": 1796367600000
-   },
-   {
-    "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)",
-    "cod": "Popescu Ion",
-    "id": "cmx8mvz40z3ad",
-    "t": 1796367600000
-   }
-  ],
-  "onco_programator_v1_lb": 1796367600000,
-  "onco_programator_v1_lim": {
-   "Doxorubicin": 400
-  },
-  "onco_programator_v1_p": [
-   "Protocol propriu X"
-  ],
-  "onco_programator_v1_prior": {
-   "popescu ion": {
-    "Doxorubicin": 120
-   },
-   "stan elena": {
-    "Mitomycin C": 10
-   }
-  },
-  "onco_programator_v1_view": null,
-  "onco_sheets_v1": [
-   {
-    "bsa": 1.98,
-    "cnp": "1960515400012",
-    "cycle": 3,
-    "drugs": [
-     {
-      "day": "Day 1",
-      "dose": 118.8,
-      "duration": "5-10 minutes",
-      "name": "Doxorubicin",
-      "route": "IV",
-      "schemeDose": "60 mg/m²",
-      "solvent": "NS",
-      "unit": "mg"
-     },
-     {
-      "day": "Day 1",
-      "dose": 1188,
-      "duration": "30-60 minutes",
-      "name": "Cyclophosphamide",
-      "route": "IV",
-      "schemeDose": "600 mg/m²",
-      "solvent": "Normal Saline 0.9%",
-      "unit": "mg"
-     },
-     {
-      "day": "Day 1",
-      "dose": 346.5,
-      "duration": "3 hours",
-      "name": "Paclitaxel",
-      "route": "IV",
-      "schemeDose": "175 mg/m²",
-      "solvent": "NS",
-      "unit": "mg",
-      "volume": 500
-     }
-    ],
-    "fullName": "Popescu Ion",
-    "id": "1796367600000-wde3z",
-    "premeds": [],
-    "regimenId": "ac-t-neoadj",
-    "regimenName": "AC-T (Neoadjuvant)",
-    "savedAt": 1796367600000,
-    "treatmentDate": "2026-12-04"
-   }
+ "info": {
+  "dialogs": [],
+  "rawKeyNames": [
+   "i18nextLng",
+   "oc_vault",
+   "ocenc:clinical-treatment-data",
+   "ocenc:ocmeta",
+   "ocenc:onco_patients_v1",
+   "ocenc:onco_programator_cap",
+   "ocenc:onco_programator_v1",
+   "ocenc:onco_programator_v1_b",
+   "ocenc:onco_programator_v1_calc",
+   "ocenc:onco_programator_v1_del",
+   "ocenc:onco_programator_v1_hist",
+   "ocenc:onco_programator_v1_lb",
+   "ocenc:onco_programator_v1_lim",
+   "ocenc:onco_programator_v1_p",
+   "ocenc:onco_programator_v1_prior",
+   "ocenc:onco_programator_v1_view",
+   "ocenc:onco_sheets_v1",
+   "pdfOrientation",
+   "smartNavSettings"
   ]
  },
- "lockVisible": false,
- "pageErrors": 0,
- "plaintextLeak": [],
- "quarantined": [],
- "rawKeyNames": [
-  "i18nextLng",
-  "oc_vault",
-  "ocenc:clinical-treatment-data",
-  "ocenc:ocmeta",
-  "ocenc:onco_patients_v1",
-  "ocenc:onco_programator_v1",
-  "ocenc:onco_programator_v1_b",
-  "ocenc:onco_programator_v1_calc",
-  "ocenc:onco_programator_v1_del",
-  "ocenc:onco_programator_v1_hist",
-  "ocenc:onco_programator_v1_lb",
-  "ocenc:onco_programator_v1_lim",
-  "ocenc:onco_programator_v1_p",
-  "ocenc:onco_programator_v1_prior",
-  "ocenc:onco_sheets_v1",
-  "pdfOrientation",
-  "smartNavSettings"
- ],
- "snapshotsPlaintext": 0
+ "strict": {
+  "calculator": {
+   "patientSearch:1960515400012": "Salvează pacientul\nPopescu Ion · CNP 1960515400012\nAC-T (Neoadjuvant), ciclul 3 · 2026-12-04",
+   "patientSearch:Marinescu": "Salvează pacientul\n\nNiciun pacient găsit.",
+   "patientSearch:Popescu": "Salvează pacientul\nPopescu Ion · CNP 1960515400012\nAC-T (Neoadjuvant), ciclul 3 · 2026-12-04",
+   "resumePrompt": false,
+   "xss": 0
+  },
+  "data": {
+   "chemo-app-favorite-regimens": null,
+   "clinical-treatment-data": {
+    "isSessionComplete": false,
+    "supportiveData": {
+     "emetogenicRiskLevel": "minimal",
+     "groupedPremedications": {
+      "groups": [],
+      "individual": []
+     },
+     "selectedAntiemetics": [],
+     "selectedPremedications": []
+    }
+   },
+   "onco_patients_v1": [
+    {
+     "age": "60",
+     "bsaCapEnabled": false,
+     "cnp": "1960515400012",
+     "creatinine": "",
+     "creatinineUnit": "mg/dL",
+     "firstName": "Ion",
+     "foNumber": "F-123",
+     "height": "178",
+     "heightUnit": "cm",
+     "id": "1960515400012",
+     "lastCycle": 3,
+     "lastName": "Popescu",
+     "lastRegimenId": "ac-t-neoadj",
+     "lastRegimenName": "AC-T (Neoadjuvant)",
+     "lastTreatmentDate": "2026-12-04",
+     "savedAt": 1796367600000,
+     "sex": "male",
+     "weight": "80",
+     "weightUnit": "kg"
+    }
+   ],
+   "onco_programator_cap": 3,
+   "onco_programator_v1": [
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 4,
+     "cod": "Popescu Ion",
+     "cyn": 8,
+     "da": "2026-12-25",
+     "dur": 120,
+     "fin": false,
+     "id": "cmx8mvz40z3ad",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "pr": true,
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Popescu Ion",
+     "cyn": 6,
+     "da": "2026-10-16",
+     "dur": 180,
+     "fin": false,
+     "id": "a1",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "tox": {
+      "nausea": 2,
+      "neutropenia": 3
+     },
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "reducere 20%",
+     "cn": 2,
+     "cod": "Popescu Ion",
+     "cyn": 6,
+     "da": "2026-11-06",
+     "dur": 180,
+     "fin": false,
+     "id": "a2",
+     "iv": 21,
+     "loc": 1,
+     "mo": "neutropenie",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "redus",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Popescu Ion",
+     "cyn": 0,
+     "da": "2026-10-01",
+     "dur": 30,
+     "fin": false,
+     "id": "a3",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "rv": 8,
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Imagistică",
+     "trat": ""
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Ionescu Maria",
+     "cyn": 0,
+     "da": "2026-12-01",
+     "dur": 180,
+     "fin": false,
+     "id": "b1",
+     "iv": 14,
+     "loc": 2,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemogramă"
+      },
+      {
+       "d": true,
+       "n": "Creatinină"
+      }
+     ],
+     "cln": "",
+     "cn": 2,
+     "cod": "Ionescu Maria",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 180,
+     "fin": false,
+     "id": "b2",
+     "iv": 14,
+     "loc": 2,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "09:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 2,
+     "cod": "Georgescu Ana",
+     "cyn": 0,
+     "da": "2026-11-19",
+     "dur": 180,
+     "fin": false,
+     "id": "c1",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 3,
+     "cod": "Georgescu Ana",
+     "cyn": 0,
+     "da": "2026-12-10",
+     "dur": 180,
+     "fin": false,
+     "id": "c2",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "pr": true,
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Dumitru Vasile",
+     "cyn": 0,
+     "da": "2026-11-09",
+     "dur": 180,
+     "fin": false,
+     "id": "d1",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 2,
+     "cod": "Dumitru Vasile",
+     "cyn": 0,
+     "da": "2026-11-30",
+     "dur": 180,
+     "fin": false,
+     "id": "d2",
+     "iv": 21,
+     "loc": 1,
+     "mo": "febră",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "amanat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Stan Elena",
+     "cyn": 0,
+     "da": "2026-09-01",
+     "dur": 180,
+     "fin": false,
+     "id": "e1",
+     "iv": 28,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 2,
+     "cod": "Stan Elena",
+     "cyn": 0,
+     "da": "2026-09-29",
+     "dur": 180,
+     "fin": false,
+     "id": "e2",
+     "iv": 28,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 6,
+     "cod": "Vasilescu Radu",
+     "cyn": 6,
+     "da": "2026-11-02",
+     "dur": 180,
+     "fin": false,
+     "id": "f1",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Marin Paul",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 240,
+     "fin": false,
+     "id": "g1",
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Toma Irina",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 300,
+     "fin": false,
+     "id": "g2",
+     "loc": 2,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Marin Paul",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 30,
+     "fin": false,
+     "id": "g3",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "13:00",
+     "tip": "Consultație",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Anulat Test",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 120,
+     "fin": false,
+     "id": "g4",
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "anulat",
+     "ti": "12:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      }
+     ],
+     "cln": "toleranță bună",
+     "cn": 1,
+     "cod": "Marinescu Dana",
+     "cyn": 0,
+     "da": "2026-11-13",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367600000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "FOLFOX6",
+     "st": "efectuat",
+     "ti": "08:30",
+     "tip": "Cură",
+     "tox": {
+      "nausea": 1,
+      "neuropathy": 2
+     },
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      }
+     ],
+     "cln": "",
+     "cn": 2,
+     "cod": "Marinescu Dana",
+     "cyn": 0,
+     "da": "2026-12-04",
+     "dur": 180,
+     "fin": false,
+     "id": "imx8mvz40beazk",
+     "iv": 21,
+     "loc": 2,
+     "mo": "",
+     "nt": "verifică neuropatia",
+     "prot": "FOLFOX6",
+     "st": "programat",
+     "ti": "08:30",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Marinescu Dana",
+     "cyn": 0,
+     "da": "2026-10-20",
+     "dur": 30,
+     "fin": false,
+     "id": "imx8mvz40viwzg",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "rv": 8,
+     "st": "efectuat",
+     "ti": "11:00",
+     "tip": "Imagistică",
+     "trat": "",
+     "upd": 1796367600000
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Radu Cristian",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 30,
+     "fin": false,
+     "id": "imx8mvz40hecuo",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "st": "programat",
+     "ti": "10:00",
+     "tip": "Consultație",
+     "trat": "",
+     "upd": 1796367600000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "TSH"
+      },
+      {
+       "d": false,
+       "n": "fT3"
+      },
+      {
+       "d": false,
+       "n": "fT4"
+      },
+      {
+       "d": false,
+       "n": "Cortizol"
+      },
+      {
+       "d": false,
+       "n": "Glicemie"
+      }
+     ],
+     "cln": "",
+     "cn": 4,
+     "cod": "Radu Cristian",
+     "cyn": 0,
+     "da": "2026-12-02",
+     "dur": 240,
+     "fin": false,
+     "id": "imx8mvz4007nz9",
+     "iv": 21,
+     "loc": 1,
+     "mo": "febră",
+     "nt": "",
+     "prot": "Pembrolizumab",
+     "st": "amanat",
+     "ti": "09:00",
+     "tip": "Cură",
+     "trat": "Imunoterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      }
+     ],
+     "cln": "",
+     "cn": 0,
+     "cod": "Pacient Nou Scris",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 30,
+     "fin": false,
+     "id": "1796368200000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "st": "programat",
+     "ti": "16:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796368200000
+    }
+   ],
+   "onco_programator_v1_b": [
+    {
+     "a": "2026-12-24",
+     "b": "2026-12-26",
+     "id": "blk1",
+     "m": "Crăciun"
+    }
+   ],
+   "onco_programator_v1_calc": "oncologie.html",
+   "onco_programator_v1_del": [
+    {
+     "id": "zz-sters",
+     "t": 1796281200000
+    }
+   ],
+   "onco_programator_v1_hist": [
+    {
+     "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)",
+     "cod": "Popescu Ion",
+     "id": "cmx8mvz40z3ad",
+     "t": 1796367600000
+    },
+    {
+     "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)",
+     "cod": "Popescu Ion",
+     "id": "cmx8mvz40z3ad",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (13.11.2026 08:30, ciclul 1)",
+     "cod": "Marinescu Dana",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (04.12.2026 08:30, ciclul 2)",
+     "cod": "Marinescu Dana",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (20.10.2026 11:00)",
+     "cod": "Marinescu Dana",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (07.12.2026 10:00)",
+     "cod": "Radu Cristian",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (02.12.2026 09:00, ciclul 4)",
+     "cod": "Radu Cristian",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (07.12.2026 16:00)",
+     "cod": "Pacient Nou Scris",
+     "id": "1796368200000",
+     "t": 1796368200000
+    }
+   ],
+   "onco_programator_v1_lb": 1796368200000,
+   "onco_programator_v1_lim": {
+    "Doxorubicin": 400
+   },
+   "onco_programator_v1_p": [
+    "Protocol propriu X"
+   ],
+   "onco_programator_v1_prior": {
+    "popescu ion": {
+     "Doxorubicin": 120
+    },
+    "stan elena": {
+     "Mitomycin C": 10
+    }
+   },
+   "onco_programator_v1_view": null,
+   "onco_sheets_v1": [
+    {
+     "apptId": "a1",
+     "bsa": 1.8,
+     "cnp": "1960515400012",
+     "cycle": 1,
+     "drugs": [
+      {
+       "dose": 108,
+       "name": "Doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 1080,
+       "name": "Cyclophosphamide",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Popescu Ion",
+     "id": "s1",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "a2",
+     "bsa": 1.8,
+     "cnp": "1960515400012",
+     "cycle": 2,
+     "drugs": [
+      {
+       "dose": 86.4,
+       "name": "Doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 864,
+       "name": "Cyclophosphamide",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Ion Popescu",
+     "id": "s2",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "bsa": 1.8,
+     "cnp": "",
+     "cycle": 2,
+     "drugs": [
+      {
+       "dose": 153,
+       "name": "Oxaliplatin",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Georgescu Ana",
+     "id": "s3",
+     "premeds": [],
+     "regimenId": "x",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "zz",
+     "bsa": 1.8,
+     "cnp": "2851231123454",
+     "cycle": 1,
+     "drugs": [
+      {
+       "dose": 108,
+       "name": "Doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 1080,
+       "name": "Cyclophosphamide",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Popescu Ion",
+     "id": "s4",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "d1",
+     "bsa": 0,
+     "cnp": "",
+     "cycle": 1,
+     "drugs": [
+      {
+       "dose": 180,
+       "name": "Epirubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 30,
+       "name": "Bleomycin",
+       "unit": "units"
+      }
+     ],
+     "fullName": "Dumitru Vasile",
+     "id": "s5",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "c2",
+     "bsa": 1.8,
+     "cnp": "",
+     "cycle": 3,
+     "drugs": [
+      {
+       "dose": 108,
+       "name": "Doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 1080,
+       "name": "Cyclophosphamide",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Alt Nume",
+     "id": "s6",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "e1",
+     "bsa": 1.8,
+     "cnp": "",
+     "cycle": 1,
+     "drugs": [
+      {
+       "dose": 70,
+       "name": "Liposomal doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 18,
+       "name": "Mitomycin C",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Stan Elena",
+     "id": "s7",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "bsa": 1.98,
+     "cnp": "1960515400012",
+     "cycle": 3,
+     "drugs": [
+      {
+       "day": "Day 1",
+       "dose": 95,
+       "duration": "5-10 minutes",
+       "name": "Doxorubicin",
+       "route": "IV",
+       "schemeDose": "60 mg/m²",
+       "solvent": "NS",
+       "unit": "mg"
+      },
+      {
+       "day": "Day 1",
+       "dose": 1100,
+       "duration": "30-60 minutes",
+       "name": "Cyclophosphamide",
+       "route": "IV",
+       "schemeDose": "600 mg/m²",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg"
+      },
+      {
+       "day": "Day 1",
+       "dose": 346.5,
+       "duration": "3 ore",
+       "name": "Paclitaxel",
+       "route": "IV",
+       "schemeDose": "175 mg/m²",
+       "solvent": "NS",
+       "unit": "mg",
+       "volume": 500
+      }
+     ],
+     "fullName": "Popescu Ion",
+     "id": "1796367600000-wde3z",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant)",
+     "savedAt": 1796367600000,
+     "treatmentDate": "2026-12-04"
+    }
+   ]
+  },
+  "fileWrites": 2,
+  "oracleReadsWritten": {
+   "appts": 23,
+   "pageErrors": 0,
+   "scheduler": {
+    "alerts": "Alerte analize\nMarinescu Dana · 04.12 · lipsesc: Hemoleucogramă, Creatinină/uree, ALT/AST/bilirubină, Na/K/Ca\nIonescu Maria · 07.12 · lipsesc: Hemogramă\nPacient Nou Scris · 07.12 · lipsesc: Hemoleucogramă, Creatinină/uree, ALT/AST/bilirubină, Na/K/Ca",
+    "alerts2": "De programat / de verificat\nStan Elena · următoarea cură de programat (scadentă 27.10.2026)\nStan Elena · nicio imagistică înregistrată (prima cură efectuată: 01.09.2026)\nPopescu Ion · reevaluare imagistică de programat (scadentă 26.11.2026)\nIonescu Maria · programare neconfirmată (Cură din 01.12.2026) – marchează efectuat, amânat sau anulat\nDumitru Vasile · cură amânată din 30.11.2026 – de reprogramat\nRadu Cristian · cură amânată din 02.12.2026 – de reprogramat\nGeorgescu Ana · ciclul 3 propus din calculator pentru 10.12.2026 – de confirmat\nMarinescu Dana · reevaluare imagistică de programat (scadentă 15.12.2026)\nPopescu Ion · ciclul 4 propus din calculator pentru 25.12.2026 – de confirmat",
+    "backupStatus": "",
+    "beds": "4",
+    "calcUrl": "oncologie.html",
+    "cumulativeSettings": "Doxorubicină (aplicație: 550)\nEpirubicină (aplicație: 900)\nDaunorubicină (aplicație: 400)\nIdarubicină (fără limită în aplicație)\nMitoxantronă (fără limită în aplicație)\nOxaliplatină (aplicație: 850)\nBleomicină (aplicație: 400)\nMitomicină C (aplicație: 60)",
+    "days": {
+     "2026-11-06": {
+      "cards": [
+       "08:00–11:00 · Popescu Ion · 180 min\nCură\nefectuat – doză redusă · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2 din 6 · neutropenie\nFișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 2 (24.11.2025, 18:00)\nDoză cumulată Doxorubicină: 108 efectuat + 120 anterior = 228 mg/m² (limita 400, 57%)\nNotă clinică: reducere 20%\nAnterior (16.10.2026, ciclul 1: Neutropenie gr. 3, Greață gr. 2)\nEfectuat\nAnulat\nCalculator\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+      ],
+      "pharmacy": "Listă pentru farmacie – Vineri, 06.11.202608:00 · Pat 1 · Popescu Ion · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · fișă: AC-T (Neoadjuvant) [Breast Cancer] · ciclul 2/6Notă clinică: reducere 20%MedicamentDozăDoză schemăSolventDuratăZiuaDoxorubicin86.4 mgCyclophosphamide864 mg",
+      "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Popescu Ion ✓↓\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C2/6 · 180 min",
+      "title": "Vineri, 6 noiembrie 2026"
+     },
+     "2026-11-13": {
+      "cards": [
+       "08:30–11:30 · Marinescu Dana · 180 min\nCură\nefectuat · Chimioterapie · FOLFOX6 · ciclul 1\nFișă nesalvată – deschide calculatorul pentru a o genera\nToxicitate Neuropatie periferică gr. 2, Greață gr. 1\nNotă clinică: toleranță bună\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (5)"
+      ],
+      "pharmacy": "Listă pentru farmacie – Vineri, 13.11.202608:30 · Pat 1 · Marinescu Dana · FOLFOX6 · ciclul 1Notă clinică: toleranță bună⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+      "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:30 Marinescu Dana ✓\nFOLFOX6 · C1 · 180 min",
+      "title": "Vineri, 13 noiembrie 2026"
+     },
+     "2026-12-04": {
+      "cards": [
+       "08:30–11:30 · Marinescu Dana · 180 min\nCură\nprogramat · Chimioterapie · FOLFOX6 · ciclul 2 · verifică neuropatia\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnterior (13.11.2026, ciclul 1: Neuropatie periferică gr. 2, Greață gr. 1) · notă: toleranță bună\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+      ],
+      "pharmacy": "Listă pentru farmacie – Vineri, 04.12.202608:30 · Pat 2 · Marinescu Dana · FOLFOX6 · ciclul 2⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+      "schedule": "Pat 1\nliber\nPat 2\n3 h\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:30 Marinescu Dana ⚠\nFOLFOX6 · C2 · 180 min",
+      "title": "Vineri, 4 decembrie 2026"
+     },
+     "2026-12-07": {
+      "cards": [
+       "08:00–12:00 · Marin Paul · 240 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+       "12:00–14:00 · Anulat Test · 120 min\nCură\nanulat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge",
+       "16:00–16:30 · Pacient Nou Scris · 30 min\nCură\nprogramat · Chimioterapie\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (1)",
+       "08:00–13:00 · Toma Irina · 300 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+       "09:00–12:00 · Ionescu Maria · 180 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnalize 1/2 \nHemogramă\nCreatinină\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+       "10:00–10:30 · Radu Cristian · 30 min\nConsultație\nprogramat\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge",
+       "13:00–13:30 · Marin Paul · 30 min\nConsultație\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge"
+      ],
+      "pharmacy": "Listă pentru farmacie – Luni, 07.12.202608:00 · Pat 1 · Marin Paul · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.08:00 · Pat 2 · Toma Irina · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.09:00 · Pat 2 · Ionescu Maria · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.16:00 · Pat 1 · Pacient Nou Scris · Chimioterapie⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+      "schedule": "Pat 1\n4.5 h\nPat 2\n8 h\nPat 3\nliber\nPat 4\nliber\nAlte\n1 h\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Marin Paul\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 240 min\n12:00 Anulat Test\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 120 min\n16:00 Pacient Nou Scris ⚠\n08:00 Toma Irina\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 300 min\n09:00 Ionescu Maria ⚠\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C2 · 180 min\n10:00 Radu Cristian\n13:00 Marin Paul",
+      "title": "Luni, 7 decembrie 2026"
+     },
+     "2026-12-10": {
+      "cards": [
+       "08:00–11:00 · Georgescu Ana · 180 min\nCură\nde confirmat (propusă din calculator) · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 3\nFișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)\nDoză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)\nDoză cumulată Oxaliplatină: 85 efectuat mg/m² (limita 850, 10%)\nConfirmă programarea\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+      ],
+      "pharmacy": "Listă pentru farmacie – Joi, 10.12.2026Nicio cură programată în această zi.",
+      "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Georgescu Ana (?)\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C3 · 180 min",
+      "title": "Joi, 10 decembrie 2026"
+     },
+     "2026-12-24": {
+      "cards": [],
+      "pharmacy": "Listă pentru farmacie – Joi, 24.12.2026Nicio cură programată în această zi.",
+      "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+      "title": "Joi, 24 decembrie 2026"
+     }
+    },
+    "fileStatus": "",
+    "history": "",
+    "month": "Lu\nMa\nMi\nJo\nVi\nSâ\nDu\n30\n1\n1\n2\n3\n4\n1\n5\n6\n7\n6\n8\n9\n10\n1\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n1\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+    "search:1960515400012": "Niciun pacient găsit.",
+    "search:marinescu": "Marinescu Dana\nUltima cură: 13.11.2026 (FOLFOX6 C1) · Următoarea: 04.12.2026\nUltima imagistică: 20.10.2026 · Următoarea: neprogramată, scadentă 15.12.2026\n20.10.2026 11:00 · Imagistică · efectuat\n13.11.2026 08:30 · FOLFOX6 C1 · efectuat\n04.12.2026 08:30 · FOLFOX6 C2 · programat",
+    "search:popescu": "Popescu Ion\nUltima cură: 06.11.2026 (AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C2) · Următoarea: 25.12.2026\nUltima imagistică: 01.10.2026 · Următoarea: neprogramată, scadentă 26.11.2026\n01.10.2026 08:00 · Imagistică · efectuat\n16.10.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C1/6 · efectuat\n06.11.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C2/6 · efectuat – doză redusă\n25.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat",
+    "sheetsCount": "8 fișe",
+    "week": "Lu 07\n4 cure · 28%\nMa 08\n0 cure · 0%\nMi 09\n0 cure · 0%\nJo 10\n1 cure · 7%\nVi 11\n0 cure · 0%\nSâ 12\n0 cure · 0%\nDu 13\n0 cure · 0%\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Marin Paul · P1\n08:00 Toma Irina · P2\n09:00 Ionescu Maria · P2\n10:00 Radu Cristian\n12:00 Anulat Test · P1\n13:00 Marin Paul\n16:00 Pacient Nou Scris · P1\n08:00 Georgescu Ana · P1",
+    "xss": 0
+   },
+   "sheets": 8
+  },
+  "reopenedElsewhere": {
+   "alerts": "Alerte analize\nMarinescu Dana · 04.12 · lipsesc: Hemoleucogramă, Creatinină/uree, ALT/AST/bilirubină, Na/K/Ca\nIonescu Maria · 07.12 · lipsesc: Hemogramă\nPacient Nou Scris · 07.12 · lipsesc: Hemoleucogramă, Creatinină/uree, ALT/AST/bilirubină, Na/K/Ca",
+   "alerts2": "De programat / de verificat\nStan Elena · următoarea cură de programat (scadentă 27.10.2026)\nStan Elena · nicio imagistică înregistrată (prima cură efectuată: 01.09.2026)\nPopescu Ion · reevaluare imagistică de programat (scadentă 26.11.2026)\nIonescu Maria · programare neconfirmată (Cură din 01.12.2026) – marchează efectuat, amânat sau anulat\nDumitru Vasile · cură amânată din 30.11.2026 – de reprogramat\nRadu Cristian · cură amânată din 02.12.2026 – de reprogramat\nGeorgescu Ana · ciclul 3 propus din calculator pentru 10.12.2026 – de confirmat\nMarinescu Dana · reevaluare imagistică de programat (scadentă 15.12.2026)\nPopescu Ion · ciclul 4 propus din calculator pentru 25.12.2026 – de confirmat",
+   "backupStatus": "",
+   "beds": "4",
+   "calcUrl": "oncologie.html",
+   "cumulativeSettings": "Doxorubicină (aplicație: 550)\nEpirubicină (aplicație: 900)\nDaunorubicină (aplicație: 400)\nIdarubicină (fără limită în aplicație)\nMitoxantronă (fără limită în aplicație)\nOxaliplatină (aplicație: 850)\nBleomicină (aplicație: 400)\nMitomicină C (aplicație: 60)",
+   "days": {
+    "2026-11-06": {
+     "cards": [
+      "08:00–11:00 · Popescu Ion · 180 min\nCură\nefectuat – doză redusă · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2 din 6 · neutropenie\nFișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 2 (24.11.2025, 18:00)\nDoză cumulată Doxorubicină: 108 efectuat + 120 anterior = 228 mg/m² (limita 400, 57%)\nNotă clinică: reducere 20%\nAnterior (16.10.2026, ciclul 1: Neutropenie gr. 3, Greață gr. 2)\nEfectuat\nAnulat\nCalculator\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Vineri, 06.11.202608:00 · Pat 1 · Popescu Ion · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · fișă: AC-T (Neoadjuvant) [Breast Cancer] · ciclul 2/6Notă clinică: reducere 20%MedicamentDozăDoză schemăSolventDuratăZiuaDoxorubicin86.4 mgCyclophosphamide864 mg",
+     "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Popescu Ion ✓↓\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C2/6 · 180 min",
+     "title": "Vineri, 6 noiembrie 2026"
+    },
+    "2026-11-13": {
+     "cards": [
+      "08:30–11:30 · Marinescu Dana · 180 min\nCură\nefectuat · Chimioterapie · FOLFOX6 · ciclul 1\nFișă nesalvată – deschide calculatorul pentru a o genera\nToxicitate Neuropatie periferică gr. 2, Greață gr. 1\nNotă clinică: toleranță bună\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (5)"
+     ],
+     "pharmacy": "Listă pentru farmacie – Vineri, 13.11.202608:30 · Pat 1 · Marinescu Dana · FOLFOX6 · ciclul 1Notă clinică: toleranță bună⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+     "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:30 Marinescu Dana ✓\nFOLFOX6 · C1 · 180 min",
+     "title": "Vineri, 13 noiembrie 2026"
+    },
+    "2026-12-04": {
+     "cards": [
+      "08:30–11:30 · Marinescu Dana · 180 min\nCură\nprogramat · Chimioterapie · FOLFOX6 · ciclul 2 · verifică neuropatia\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnterior (13.11.2026, ciclul 1: Neuropatie periferică gr. 2, Greață gr. 1) · notă: toleranță bună\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Vineri, 04.12.202608:30 · Pat 2 · Marinescu Dana · FOLFOX6 · ciclul 2⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+     "schedule": "Pat 1\nliber\nPat 2\n3 h\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:30 Marinescu Dana ⚠\nFOLFOX6 · C2 · 180 min",
+     "title": "Vineri, 4 decembrie 2026"
+    },
+    "2026-12-07": {
+     "cards": [
+      "08:00–12:00 · Marin Paul · 240 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+      "12:00–14:00 · Anulat Test · 120 min\nCură\nanulat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge",
+      "16:00–16:30 · Pacient Nou Scris · 30 min\nCură\nprogramat · Chimioterapie\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (1)",
+      "08:00–13:00 · Toma Irina · 300 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+      "09:00–12:00 · Ionescu Maria · 180 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnalize 1/2 \nHemogramă\nCreatinină\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+      "10:00–10:30 · Radu Cristian · 30 min\nConsultație\nprogramat\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge",
+      "13:00–13:30 · Marin Paul · 30 min\nConsultație\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Luni, 07.12.202608:00 · Pat 1 · Marin Paul · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.08:00 · Pat 2 · Toma Irina · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.09:00 · Pat 2 · Ionescu Maria · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.16:00 · Pat 1 · Pacient Nou Scris · Chimioterapie⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+     "schedule": "Pat 1\n4.5 h\nPat 2\n8 h\nPat 3\nliber\nPat 4\nliber\nAlte\n1 h\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Marin Paul\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 240 min\n12:00 Anulat Test\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 120 min\n16:00 Pacient Nou Scris ⚠\n08:00 Toma Irina\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 300 min\n09:00 Ionescu Maria ⚠\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C2 · 180 min\n10:00 Radu Cristian\n13:00 Marin Paul",
+     "title": "Luni, 7 decembrie 2026"
+    },
+    "2026-12-10": {
+     "cards": [
+      "08:00–11:00 · Georgescu Ana · 180 min\nCură\nde confirmat (propusă din calculator) · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 3\nFișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)\nDoză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)\nDoză cumulată Oxaliplatină: 85 efectuat mg/m² (limita 850, 10%)\nConfirmă programarea\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Joi, 10.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Georgescu Ana (?)\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C3 · 180 min",
+     "title": "Joi, 10 decembrie 2026"
+    },
+    "2026-12-24": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Joi, 24.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Joi, 24 decembrie 2026"
+    }
+   },
+   "fileStatus": "",
+   "history": "",
+   "month": "Lu\nMa\nMi\nJo\nVi\nSâ\nDu\n30\n1\n1\n2\n3\n4\n1\n5\n6\n7\n6\n8\n9\n10\n1\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n1\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+   "search:1960515400012": "Niciun pacient găsit.",
+   "search:marinescu": "Marinescu Dana\nUltima cură: 13.11.2026 (FOLFOX6 C1) · Următoarea: 04.12.2026\nUltima imagistică: 20.10.2026 · Următoarea: neprogramată, scadentă 15.12.2026\n20.10.2026 11:00 · Imagistică · efectuat\n13.11.2026 08:30 · FOLFOX6 C1 · efectuat\n04.12.2026 08:30 · FOLFOX6 C2 · programat",
+   "search:popescu": "Popescu Ion\nUltima cură: 06.11.2026 (AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C2) · Următoarea: 25.12.2026\nUltima imagistică: 01.10.2026 · Următoarea: neprogramată, scadentă 26.11.2026\n01.10.2026 08:00 · Imagistică · efectuat\n16.10.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C1/6 · efectuat\n06.11.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C2/6 · efectuat – doză redusă\n25.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat",
+   "sheetsCount": "8 fișe",
+   "week": "Lu 07\n4 cure · 28%\nMa 08\n0 cure · 0%\nMi 09\n0 cure · 0%\nJo 10\n1 cure · 7%\nVi 11\n0 cure · 0%\nSâ 12\n0 cure · 0%\nDu 13\n0 cure · 0%\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Marin Paul · P1\n08:00 Toma Irina · P2\n09:00 Ionescu Maria · P2\n10:00 Radu Cristian\n12:00 Anulat Test · P1\n13:00 Marin Paul\n16:00 Pacient Nou Scris · P1\n08:00 Georgescu Ana · P1",
+   "xss": 0
+  },
+  "resumeOffered": false,
+  "scheduler": {
+   "alerts": "Alerte analize\nMarinescu Dana · 04.12 · lipsesc: Hemoleucogramă, Creatinină/uree, ALT/AST/bilirubină, Na/K/Ca\nIonescu Maria · 07.12 · lipsesc: Hemogramă\nPacient Nou Scris · 07.12 · lipsesc: Hemoleucogramă, Creatinină/uree, ALT/AST/bilirubină, Na/K/Ca",
+   "alerts2": "De programat / de verificat\nStan Elena · următoarea cură de programat (scadentă 27.10.2026)\nStan Elena · nicio imagistică înregistrată (prima cură efectuată: 01.09.2026)\nPopescu Ion · reevaluare imagistică de programat (scadentă 26.11.2026)\nIonescu Maria · programare neconfirmată (Cură din 01.12.2026) – marchează efectuat, amânat sau anulat\nDumitru Vasile · cură amânată din 30.11.2026 – de reprogramat\nRadu Cristian · cură amânată din 02.12.2026 – de reprogramat\nGeorgescu Ana · ciclul 3 propus din calculator pentru 10.12.2026 – de confirmat\nMarinescu Dana · reevaluare imagistică de programat (scadentă 15.12.2026)\nPopescu Ion · ciclul 4 propus din calculator pentru 25.12.2026 – de confirmat",
+   "backupStatus": "",
+   "beds": "3",
+   "calcUrl": "oncologie.html",
+   "cumulativeSettings": "Doxorubicină (aplicație: 550)\nEpirubicină (aplicație: 900)\nDaunorubicină (aplicație: 400)\nIdarubicină (fără limită în aplicație)\nMitoxantronă (fără limită în aplicație)\nOxaliplatină (aplicație: 850)\nBleomicină (aplicație: 400)\nMitomicină C (aplicație: 60)",
+   "days": {
+    "2026-11-06": {
+     "cards": [
+      "08:00–11:00 · Popescu Ion · 180 min\nCură\nefectuat – doză redusă · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2 din 6 · neutropenie\nFișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 2 (24.11.2025, 18:00)\nDoză cumulată Doxorubicină: 108 efectuat + 120 anterior = 228 mg/m² (limita 400, 57%)\nNotă clinică: reducere 20%\nAnterior (16.10.2026, ciclul 1: Neutropenie gr. 3, Greață gr. 2)\nEfectuat\nAnulat\nCalculator\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Vineri, 06.11.202608:00 · Pat 1 · Popescu Ion · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · fișă: AC-T (Neoadjuvant) [Breast Cancer] · ciclul 2/6Notă clinică: reducere 20%MedicamentDozăDoză schemăSolventDuratăZiuaDoxorubicin86.4 mgCyclophosphamide864 mg",
+     "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Popescu Ion ✓↓\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C2/6 · 180 min",
+     "title": "Vineri, 6 noiembrie 2026"
+    },
+    "2026-11-13": {
+     "cards": [
+      "08:30–11:30 · Marinescu Dana · 180 min\nCură\nefectuat · Chimioterapie · FOLFOX6 · ciclul 1\nFișă nesalvată – deschide calculatorul pentru a o genera\nToxicitate Neuropatie periferică gr. 2, Greață gr. 1\nNotă clinică: toleranță bună\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (5)"
+     ],
+     "pharmacy": "Listă pentru farmacie – Vineri, 13.11.202608:30 · Pat 1 · Marinescu Dana · FOLFOX6 · ciclul 1Notă clinică: toleranță bună⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+     "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:30 Marinescu Dana ✓\nFOLFOX6 · C1 · 180 min",
+     "title": "Vineri, 13 noiembrie 2026"
+    },
+    "2026-12-04": {
+     "cards": [
+      "08:30–11:30 · Marinescu Dana · 180 min\nCură\nprogramat · Chimioterapie · FOLFOX6 · ciclul 2 · verifică neuropatia\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnterior (13.11.2026, ciclul 1: Neuropatie periferică gr. 2, Greață gr. 1) · notă: toleranță bună\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Vineri, 04.12.202608:30 · Pat 2 · Marinescu Dana · FOLFOX6 · ciclul 2⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+     "schedule": "Pat 1\nliber\nPat 2\n3 h\nPat 3\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:30 Marinescu Dana ⚠\nFOLFOX6 · C2 · 180 min",
+     "title": "Vineri, 4 decembrie 2026"
+    },
+    "2026-12-07": {
+     "cards": [
+      "08:00–12:00 · Marin Paul · 240 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+      "12:00–14:00 · Anulat Test · 120 min\nCură\nanulat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge",
+      "16:00–16:30 · Pacient Nou Scris · 30 min\nCură\nprogramat · Chimioterapie\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnalize 0/4 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (1)",
+      "08:00–13:00 · Toma Irina · 300 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nFișă nesalvată – deschide calculatorul pentru a o genera\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+      "09:00–12:00 · Ionescu Maria · 180 min\nCură\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2\nFișă nesalvată – deschide calculatorul pentru a o genera\nAnalize 1/2 \nHemogramă\nCreatinină\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+      "10:00–10:30 · Radu Cristian · 30 min\nConsultație\nprogramat\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge",
+      "13:00–13:30 · Marin Paul · 30 min\nConsultație\nprogramat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Luni, 07.12.202608:00 · Pat 1 · Marin Paul · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.08:00 · Pat 2 · Toma Irina · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.09:00 · Pat 2 · Ionescu Maria · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 2⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.16:00 · Pat 1 · Pacient Nou Scris · Chimioterapie⚠ Fișă nesalvată. Generează fișa în calculator pentru această programare.",
+     "schedule": "Pat 1\n4.5 h\nPat 2\n8 h\nPat 3\nliber\nAlte\n1 h\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Marin Paul\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 240 min\n12:00 Anulat Test\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 120 min\n16:00 Pacient Nou Scris ⚠\n08:00 Toma Irina\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · 300 min\n09:00 Ionescu Maria ⚠\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C2 · 180 min\n10:00 Radu Cristian\n13:00 Marin Paul",
+     "title": "Luni, 7 decembrie 2026"
+    },
+    "2026-12-10": {
+     "cards": [
+      "08:00–11:00 · Georgescu Ana · 180 min\nCură\nde confirmat (propusă din calculator) · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · ciclul 3\nFișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)\nDoză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)\nDoză cumulată Oxaliplatină: 85 efectuat mg/m² (limita 850, 10%)\nConfirmă programarea\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge"
+     ],
+     "pharmacy": "Listă pentru farmacie – Joi, 10.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\n3 h\nPat 2\nliber\nPat 3\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Georgescu Ana (?)\nAC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) · C3 · 180 min",
+     "title": "Joi, 10 decembrie 2026"
+    },
+    "2026-12-24": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Joi, 24.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Joi, 24 decembrie 2026"
+    }
+   },
+   "fileStatus": "",
+   "history": "",
+   "month": "Lu\nMa\nMi\nJo\nVi\nSâ\nDu\n30\n1\n1\n2\n3\n4\n1\n5\n6\n7\n6\n8\n9\n10\n1\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n1\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+   "search:1960515400012": "Niciun pacient găsit.",
+   "search:marinescu": "Marinescu Dana\nUltima cură: 13.11.2026 (FOLFOX6 C1) · Următoarea: 04.12.2026\nUltima imagistică: 20.10.2026 · Următoarea: neprogramată, scadentă 15.12.2026\n20.10.2026 11:00 · Imagistică · efectuat\n13.11.2026 08:30 · FOLFOX6 C1 · efectuat\n04.12.2026 08:30 · FOLFOX6 C2 · programat",
+   "search:popescu": "Popescu Ion\nUltima cură: 06.11.2026 (AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C2) · Următoarea: 25.12.2026\nUltima imagistică: 01.10.2026 · Următoarea: neprogramată, scadentă 26.11.2026\n01.10.2026 08:00 · Imagistică · efectuat\n16.10.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C1/6 · efectuat\n06.11.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant) C2/6 · efectuat – doză redusă\n25.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat",
+   "sheetsCount": "8 fișe",
+   "week": "Lu 07\n4 cure · 38%\nMa 08\n0 cure · 0%\nMi 09\n0 cure · 0%\nJo 10\n1 cure · 9%\nVi 11\n0 cure · 0%\nSâ 12\n0 cure · 0%\nDu 13\n0 cure · 0%\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n08:00 Marin Paul · P1\n08:00 Toma Irina · P2\n09:00 Ionescu Maria · P2\n10:00 Radu Cristian\n12:00 Anulat Test · P1\n13:00 Marin Paul\n16:00 Pacient Nou Scris · P1\n08:00 Georgescu Ana · P1",
+   "xss": 0
+  },
+  "security": {
+   "encryptedAppKeys": [
+    "onco_programator_v1",
+    "onco_programator_v1_view",
+    "onco_programator_v1_p",
+    "onco_programator_v1_lb",
+    "onco_programator_v1_hist",
+    "onco_programator_v1_del",
+    "onco_programator_v1_b",
+    "onco_programator_v1_calc",
+    "onco_programator_v1_lim",
+    "onco_programator_v1_prior",
+    "onco_programator_cap",
+    "onco_patients_v1",
+    "onco_sheets_v1",
+    "clinical-treatment-data"
+   ],
+   "lockVisible": false,
+   "pageErrors": 0,
+   "plaintextAppKeys": [],
+   "quarantined": 0
+  },
+  "snapshots": {
+   "count": 1,
+   "plaintext": 0
+  },
+  "writtenEncrypted": true,
+  "writtenPayload": {
+   "A": [
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 4,
+     "cod": "Popescu Ion",
+     "cyn": 8,
+     "da": "2026-12-25",
+     "dur": 120,
+     "fin": false,
+     "id": "cmx8mvz40z3ad",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "pr": true,
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Popescu Ion",
+     "cyn": 6,
+     "da": "2026-10-16",
+     "dur": 180,
+     "fin": false,
+     "id": "a1",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "tox": {
+      "nausea": 2,
+      "neutropenia": 3
+     },
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "reducere 20%",
+     "cn": 2,
+     "cod": "Popescu Ion",
+     "cyn": 6,
+     "da": "2026-11-06",
+     "dur": 180,
+     "fin": false,
+     "id": "a2",
+     "iv": 21,
+     "loc": 1,
+     "mo": "neutropenie",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "redus",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Popescu Ion",
+     "cyn": 0,
+     "da": "2026-10-01",
+     "dur": 30,
+     "fin": false,
+     "id": "a3",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "rv": 8,
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Imagistică",
+     "trat": ""
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Ionescu Maria",
+     "cyn": 0,
+     "da": "2026-12-01",
+     "dur": 180,
+     "fin": false,
+     "id": "b1",
+     "iv": 14,
+     "loc": 2,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemogramă"
+      },
+      {
+       "d": true,
+       "n": "Creatinină"
+      }
+     ],
+     "cln": "",
+     "cn": 2,
+     "cod": "Ionescu Maria",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 180,
+     "fin": false,
+     "id": "b2",
+     "iv": 14,
+     "loc": 2,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "09:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 2,
+     "cod": "Georgescu Ana",
+     "cyn": 0,
+     "da": "2026-11-19",
+     "dur": 180,
+     "fin": false,
+     "id": "c1",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 3,
+     "cod": "Georgescu Ana",
+     "cyn": 0,
+     "da": "2026-12-10",
+     "dur": 180,
+     "fin": false,
+     "id": "c2",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "pr": true,
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Dumitru Vasile",
+     "cyn": 0,
+     "da": "2026-11-09",
+     "dur": 180,
+     "fin": false,
+     "id": "d1",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 2,
+     "cod": "Dumitru Vasile",
+     "cyn": 0,
+     "da": "2026-11-30",
+     "dur": 180,
+     "fin": false,
+     "id": "d2",
+     "iv": 21,
+     "loc": 1,
+     "mo": "febră",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "amanat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Stan Elena",
+     "cyn": 0,
+     "da": "2026-09-01",
+     "dur": 180,
+     "fin": false,
+     "id": "e1",
+     "iv": 28,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 2,
+     "cod": "Stan Elena",
+     "cyn": 0,
+     "da": "2026-09-29",
+     "dur": 180,
+     "fin": false,
+     "id": "e2",
+     "iv": 28,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 6,
+     "cod": "Vasilescu Radu",
+     "cyn": 6,
+     "da": "2026-11-02",
+     "dur": 180,
+     "fin": false,
+     "id": "f1",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "efectuat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Marin Paul",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 240,
+     "fin": false,
+     "id": "g1",
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Toma Irina",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 300,
+     "fin": false,
+     "id": "g2",
+     "loc": 2,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Marin Paul",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 30,
+     "fin": false,
+     "id": "g3",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "programat",
+     "ti": "13:00",
+     "tip": "Consultație",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Anulat Test",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 120,
+     "fin": false,
+     "id": "g4",
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "st": "anulat",
+     "ti": "12:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie"
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      }
+     ],
+     "cln": "toleranță bună",
+     "cn": 1,
+     "cod": "Marinescu Dana",
+     "cyn": 0,
+     "da": "2026-11-13",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367600000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "FOLFOX6",
+     "st": "efectuat",
+     "ti": "08:30",
+     "tip": "Cură",
+     "tox": {
+      "nausea": 1,
+      "neuropathy": 2
+     },
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      }
+     ],
+     "cln": "",
+     "cn": 2,
+     "cod": "Marinescu Dana",
+     "cyn": 0,
+     "da": "2026-12-04",
+     "dur": 180,
+     "fin": false,
+     "id": "imx8mvz40beazk",
+     "iv": 21,
+     "loc": 2,
+     "mo": "",
+     "nt": "verifică neuropatia",
+     "prot": "FOLFOX6",
+     "st": "programat",
+     "ti": "08:30",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Marinescu Dana",
+     "cyn": 0,
+     "da": "2026-10-20",
+     "dur": 30,
+     "fin": false,
+     "id": "imx8mvz40viwzg",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "rv": 8,
+     "st": "efectuat",
+     "ti": "11:00",
+     "tip": "Imagistică",
+     "trat": "",
+     "upd": 1796367600000
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 0,
+     "cod": "Radu Cristian",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 30,
+     "fin": false,
+     "id": "imx8mvz40hecuo",
+     "loc": 0,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "st": "programat",
+     "ti": "10:00",
+     "tip": "Consultație",
+     "trat": "",
+     "upd": 1796367600000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "TSH"
+      },
+      {
+       "d": false,
+       "n": "fT3"
+      },
+      {
+       "d": false,
+       "n": "fT4"
+      },
+      {
+       "d": false,
+       "n": "Cortizol"
+      },
+      {
+       "d": false,
+       "n": "Glicemie"
+      }
+     ],
+     "cln": "",
+     "cn": 4,
+     "cod": "Radu Cristian",
+     "cyn": 0,
+     "da": "2026-12-02",
+     "dur": 240,
+     "fin": false,
+     "id": "imx8mvz4007nz9",
+     "iv": 21,
+     "loc": 1,
+     "mo": "febră",
+     "nt": "",
+     "prot": "Pembrolizumab",
+     "st": "amanat",
+     "ti": "09:00",
+     "tip": "Cură",
+     "trat": "Imunoterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      }
+     ],
+     "cln": "",
+     "cn": 0,
+     "cod": "Pacient Nou Scris",
+     "cyn": 0,
+     "da": "2026-12-07",
+     "dur": 30,
+     "fin": false,
+     "id": "1796368200000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "",
+     "st": "programat",
+     "ti": "16:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796368200000
+    }
+   ],
+   "B": [
+    {
+     "a": "2026-12-24",
+     "b": "2026-12-26",
+     "id": "blk1",
+     "m": "Crăciun"
+    }
+   ],
+   "H": [
+    {
+     "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)",
+     "cod": "Popescu Ion",
+     "id": "cmx8mvz40z3ad",
+     "t": 1796367600000
+    },
+    {
+     "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)",
+     "cod": "Popescu Ion",
+     "id": "cmx8mvz40z3ad",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (13.11.2026 08:30, ciclul 1)",
+     "cod": "Marinescu Dana",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (04.12.2026 08:30, ciclul 2)",
+     "cod": "Marinescu Dana",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (20.10.2026 11:00)",
+     "cod": "Marinescu Dana",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (07.12.2026 10:00)",
+     "cod": "Radu Cristian",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (02.12.2026 09:00, ciclul 4)",
+     "cod": "Radu Cristian",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (07.12.2026 16:00)",
+     "cod": "Pacient Nou Scris",
+     "id": "1796368200000",
+     "t": 1796368200000
+    }
+   ],
+   "L": {
+    "Doxorubicin": 400
+   },
+   "P": [
+    "Protocol propriu X"
+   ],
+   "Q": [
+    {
+     "age": "60",
+     "bsaCapEnabled": false,
+     "cnp": "1960515400012",
+     "creatinine": "",
+     "creatinineUnit": "mg/dL",
+     "firstName": "Ion",
+     "foNumber": "F-123",
+     "height": "178",
+     "heightUnit": "cm",
+     "id": "1960515400012",
+     "lastCycle": 3,
+     "lastName": "Popescu",
+     "lastRegimenId": "ac-t-neoadj",
+     "lastRegimenName": "AC-T (Neoadjuvant)",
+     "lastTreatmentDate": "2026-12-04",
+     "savedAt": 1796367600000,
+     "sex": "male",
+     "weight": "80",
+     "weightUnit": "kg"
+    }
+   ],
+   "R": {
+    "popescu ion": {
+     "Doxorubicin": 120
+    },
+    "stan elena": {
+     "Mitomycin C": 10
+    }
+   },
+   "S": [
+    {
+     "apptId": "a1",
+     "bsa": 1.8,
+     "cnp": "1960515400012",
+     "cycle": 1,
+     "drugs": [
+      {
+       "dose": 108,
+       "name": "Doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 1080,
+       "name": "Cyclophosphamide",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Popescu Ion",
+     "id": "s1",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "a2",
+     "bsa": 1.8,
+     "cnp": "1960515400012",
+     "cycle": 2,
+     "drugs": [
+      {
+       "dose": 86.4,
+       "name": "Doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 864,
+       "name": "Cyclophosphamide",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Ion Popescu",
+     "id": "s2",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "bsa": 1.8,
+     "cnp": "",
+     "cycle": 2,
+     "drugs": [
+      {
+       "dose": 153,
+       "name": "Oxaliplatin",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Georgescu Ana",
+     "id": "s3",
+     "premeds": [],
+     "regimenId": "x",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "zz",
+     "bsa": 1.8,
+     "cnp": "2851231123454",
+     "cycle": 1,
+     "drugs": [
+      {
+       "dose": 108,
+       "name": "Doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 1080,
+       "name": "Cyclophosphamide",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Popescu Ion",
+     "id": "s4",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "d1",
+     "bsa": 0,
+     "cnp": "",
+     "cycle": 1,
+     "drugs": [
+      {
+       "dose": 180,
+       "name": "Epirubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 30,
+       "name": "Bleomycin",
+       "unit": "units"
+      }
+     ],
+     "fullName": "Dumitru Vasile",
+     "id": "s5",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "c2",
+     "bsa": 1.8,
+     "cnp": "",
+     "cycle": 3,
+     "drugs": [
+      {
+       "dose": 108,
+       "name": "Doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 1080,
+       "name": "Cyclophosphamide",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Alt Nume",
+     "id": "s6",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "apptId": "e1",
+     "bsa": 1.8,
+     "cnp": "",
+     "cycle": 1,
+     "drugs": [
+      {
+       "dose": 70,
+       "name": "Liposomal doxorubicin",
+       "unit": "mg"
+      },
+      {
+       "dose": 18,
+       "name": "Mitomycin C",
+       "unit": "mg"
+      }
+     ],
+     "fullName": "Stan Elena",
+     "id": "s7",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "savedAt": 1764000000000
+    },
+    {
+     "bsa": 1.98,
+     "cnp": "1960515400012",
+     "cycle": 3,
+     "drugs": [
+      {
+       "day": "Day 1",
+       "dose": 95,
+       "duration": "5-10 minutes",
+       "name": "Doxorubicin",
+       "route": "IV",
+       "schemeDose": "60 mg/m²",
+       "solvent": "NS",
+       "unit": "mg"
+      },
+      {
+       "day": "Day 1",
+       "dose": 1100,
+       "duration": "30-60 minutes",
+       "name": "Cyclophosphamide",
+       "route": "IV",
+       "schemeDose": "600 mg/m²",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg"
+      },
+      {
+       "day": "Day 1",
+       "dose": 346.5,
+       "duration": "3 ore",
+       "name": "Paclitaxel",
+       "route": "IV",
+       "schemeDose": "175 mg/m²",
+       "solvent": "NS",
+       "unit": "mg",
+       "volume": 500
+      }
+     ],
+     "fullName": "Popescu Ion",
+     "id": "1796367600000-wde3z",
+     "premeds": [],
+     "regimenId": "ac-t-neoadj",
+     "regimenName": "AC-T (Neoadjuvant)",
+     "savedAt": 1796367600000,
+     "treatmentDate": "2026-12-04"
+    }
+   ],
+   "U": "oncologie.html",
+   "X": [
+    {
+     "id": "zz-sters",
+     "t": 1796281200000
+    }
+   ],
+   "cap": 3,
+   "v": 1
+  }
+ }
 }

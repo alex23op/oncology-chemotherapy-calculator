@@ -21,7 +21,12 @@ if (err) throw new Error(err);
 // 1. Reference data (regimens, limits, cumulative drug table, renal thresholds, validation limits).
 const ref = await page.evaluate(() => {
   const O = window.__oracle;
-  return { regimens: O.Ln, limits: O.Yf, cumulativeDrugs: O.$0, renalLow: O.__ocRenalLow, validationLimits: O.It };
+  // Supportive-care catalog (Romanian names, categories, doses, timing, "de verificat" flags); icons are components and are dropped.
+  const supportive = JSON.parse(JSON.stringify(O.jx));
+  return {
+    regimens: O.Ln, limits: O.Yf, cumulativeDrugs: O.$0, renalLow: O.__ocRenalLow, validationLimits: O.It,
+    supportiveCatalog: supportive, supportiveNameMapRoEn: O.YU, pevSolventOptions: O.QU, toxicityItems: O.b_,
+  };
 });
 writeJson(path.join(OUT, "reference-data.json"), ref);
 
@@ -59,6 +64,13 @@ for (const pt of patients) {
           base.forEach((G, i) => { if (G.choiceSpec) H[`${t.id}|${i}`] = G.choiceSpec.options[k].value; });
           scenarios.push({ id: `c1-opt${k}`, cycle: 1, H });
           if (hasLoading) scenarios.push({ id: `c2-opt${k}`, cycle: 2, H });
+        }
+        // mixed: different options for different choice drugs (only when there are 2+ choice drugs)
+        const idx = base.map((G, i) => (G.choiceSpec ? i : -1)).filter((i) => i >= 0);
+        if (idx.length > 1) {
+          const Hm = {};
+          idx.forEach((i, k) => { Hm[`${t.id}|${i}`] = base[i].choiceSpec.options[k % 2].value; });
+          scenarios.push({ id: "c1-mixed", cycle: 1, H: Hm });
         }
         // an invalid choice (outside range / not an option) must stay pending
         const Hbad = {};

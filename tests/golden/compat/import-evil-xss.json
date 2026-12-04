@@ -1,0 +1,245 @@
+{
+ "info": {
+  "dialogs": [
+   "confirm: Fișierul NU este criptat (de exemplu un export dintr-o versiune veche). Îl importați?"
+  ],
+  "rawKeyNames": [
+   "i18nextLng",
+   "oc_vault",
+   "ocenc:clinical-treatment-data",
+   "ocenc:ocmeta",
+   "ocenc:onco_patients_v1",
+   "ocenc:onco_programator_cap",
+   "ocenc:onco_programator_v1",
+   "ocenc:onco_programator_v1_b",
+   "ocenc:onco_programator_v1_calc",
+   "ocenc:onco_programator_v1_del",
+   "ocenc:onco_programator_v1_hist",
+   "ocenc:onco_programator_v1_lim",
+   "ocenc:onco_programator_v1_p",
+   "ocenc:onco_programator_v1_prior",
+   "ocenc:onco_programator_v1_view",
+   "ocenc:onco_sheets_v1",
+   "pdfOrientation",
+   "smartNavSettings"
+  ]
+ },
+ "strict": {
+  "calculator": {
+   "patientSearch:1960515400012": "Salvează pacientul\n\nNiciun pacient găsit.",
+   "patientSearch:Marinescu": "Salvează pacientul\n\nNiciun pacient găsit.",
+   "patientSearch:Popescu": "Salvează pacientul\n\nNiciun pacient găsit.",
+   "resumePrompt": false,
+   "xss": 0
+  },
+  "data": {
+   "chemo-app-favorite-regimens": null,
+   "clinical-treatment-data": {
+    "isSessionComplete": false,
+    "supportiveData": {
+     "emetogenicRiskLevel": "minimal",
+     "groupedPremedications": {
+      "groups": [],
+      "individual": []
+     },
+     "selectedAntiemetics": [],
+     "selectedPremedications": []
+    }
+   },
+   "onco_patients_v1": [
+    {
+     "cnp": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "firstName": "A",
+     "id": "q1",
+     "lastName": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "savedAt": 1
+    }
+   ],
+   "onco_programator_cap": "",
+   "onco_programator_v1": [
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+      }
+     ],
+     "cln": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "cn": 0,
+     "cod": "Test <img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "cyn": 0,
+     "da": "2026-12-04",
+     "dur": 30,
+     "fin": false,
+     "id": "x1",
+     "loc": 0,
+     "mo": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "nt": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "prot": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "st": "programat",
+     "ti": "09:00",
+     "tip": "Consultație",
+     "trat": ""
+    },
+    {
+     "an": [],
+     "cln": "",
+     "cn": 1,
+     "cod": "Test2",
+     "cyn": 0,
+     "da": "2026-12-04",
+     "dur": 60,
+     "fin": false,
+     "id": "x2b",
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "prot": "FOLFOX6",
+     "st": "programat",
+     "ti": "10:00",
+     "tip": "Cură",
+     "trat": ""
+    }
+   ],
+   "onco_programator_v1_b": [
+    {
+     "a": "2026-12-03",
+     "b": "2026-12-03",
+     "id": "imgsrcxonerrorwindow.__xss31",
+     "m": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+    }
+   ],
+   "onco_programator_v1_calc": "javascript:window.__xss4=1",
+   "onco_programator_v1_del": [],
+   "onco_programator_v1_hist": [
+    {
+     "c": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "id": "x1",
+     "t": 1
+    }
+   ],
+   "onco_programator_v1_lb": null,
+   "onco_programator_v1_lim": {},
+   "onco_programator_v1_p": [
+    "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+   ],
+   "onco_programator_v1_prior": {
+    "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">": {
+     "Doxorubicin": 5
+    }
+   },
+   "onco_programator_v1_view": null,
+   "onco_sheets_v1": [
+    {
+     "apptId": "x2\"><b>",
+     "bsa": 1.8,
+     "cnp": "",
+     "cycle": 1,
+     "drugs": [
+      {
+       "day": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+       "dose": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+       "duration": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+       "name": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+       "schemeDose": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+       "solvent": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+       "unit": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+      }
+     ],
+     "fullName": "Test2",
+     "id": "sx",
+     "premeds": [
+      "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">"
+     ],
+     "regimenId": "r",
+     "regimenName": "FOLFOX6",
+     "savedAt": 1
+    }
+   ]
+  },
+  "resumeOffered": false,
+  "scheduler": {
+   "alerts": "Alerte analize\nTest <img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> · 04.12 · lipsesc: <img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+   "alerts2": "",
+   "backupStatus": "",
+   "beds": "4",
+   "calcUrl": "javascript:window.__xss4=1",
+   "cumulativeSettings": "Doxorubicină (aplicație: 550)\nEpirubicină (aplicație: 900)\nDaunorubicină (aplicație: 400)\nIdarubicină (fără limită în aplicație)\nMitoxantronă (fără limită în aplicație)\nOxaliplatină (aplicație: 850)\nBleomicină (aplicație: 400)\nMitomicină C (aplicație: 60)",
+   "days": {
+    "2026-11-06": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Vineri, 06.11.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Vineri, 6 noiembrie 2026"
+    },
+    "2026-11-13": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Vineri, 13.11.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Vineri, 13 noiembrie 2026"
+    },
+    "2026-12-04": {
+     "cards": [
+      "10:00–11:00 · Test2 · 60 min\nCură\nprogramat · FOLFOX6 · ciclul 1\nFișă salvată: FOLFOX6, ciclul 1, asociată după nume – verifică pacientul (01.01.1970, 02:00)\nEfectuat\nAnulat\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge",
+      "09:00–09:30 · Test <img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> · 30 min\nConsultație\nprogramat · <img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> · <img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> · <img src=x onerror=\"window.__xss=(window.__xss||0)+1\">\nNotă clinică: <img src=x onerror=\"window.__xss=(window.__xss||0)+1\">\nAnalize 0/1 \n<img src=x onerror=\"window.__xss=(window.__xss||0)+1\">\nEfectuat\nAnulat\nCopiază\nEditează\nȘterge\nIstoric (1)"
+     ],
+     "pharmacy": "Listă pentru farmacie – Vineri, 04.12.202610:00 · Pat 1 · Test2 · FOLFOX6 · ciclul 1⚠ Fișă asociată după nume, nu direct din programare. Verifică identitatea pacientului (CNP) înainte de preparare.MedicamentDozăDoză schemăSolventDuratăZiua<img src=x onerror=\"window.__xss=(window.__xss||0)+1\"><img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> <img src=x onerror=\"window.__xss=(window.__xss||0)+1\"><img src=x onerror=\"window.__xss=(window.__xss||0)+1\"><img src=x onerror=\"window.__xss=(window.__xss||0)+1\"><img src=x onerror=\"window.__xss=(window.__xss||0)+1\"><img src=x onerror=\"window.__xss=(window.__xss||0)+1\">Premedicație: <img src=x onerror=\"window.__xss=(window.__xss||0)+1\">",
+     "schedule": "Pat 1\n1 h\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\n0.5 h\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n10:00 Test2\nFOLFOX6 · C1 · 60 min\n09:00 Test <img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> ⚠",
+     "title": "Vineri, 4 decembrie 2026"
+    },
+    "2026-12-07": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Luni, 07.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Luni, 7 decembrie 2026"
+    },
+    "2026-12-10": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Joi, 10.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Joi, 10 decembrie 2026"
+    },
+    "2026-12-24": {
+     "cards": [],
+     "pharmacy": "Listă pentru farmacie – Joi, 24.12.2026Nicio cură programată în această zi.",
+     "schedule": "Pat 1\nliber\nPat 2\nliber\nPat 3\nliber\nPat 4\nliber\nAlte\nliber\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+     "title": "Joi, 24 decembrie 2026"
+    }
+   },
+   "fileStatus": "",
+   "history": "",
+   "month": "Lu\nMa\nMi\nJo\nVi\nSâ\nDu\n30\n1\n2\n3\n4\n2\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+   "search:1960515400012": "Niciun pacient găsit.",
+   "search:marinescu": "Niciun pacient găsit.",
+   "search:popescu": "Niciun pacient găsit.",
+   "sheetsCount": "1 fișe",
+   "week": "Lu 07\n0 cure · 0%\nMa 08\n0 cure · 0%\nMi 09\n0 cure · 0%\nJo 10\n0 cure · 0%\nVi 11\n0 cure · 0%\nSâ 12\n0 cure · 0%\nDu 13\n0 cure · 0%\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00",
+   "xss": 0
+  },
+  "security": {
+   "encryptedAppKeys": [
+    "onco_programator_v1",
+    "onco_programator_v1_view",
+    "onco_programator_v1_p",
+    "onco_programator_v1_hist",
+    "onco_programator_v1_del",
+    "onco_programator_v1_b",
+    "onco_programator_v1_calc",
+    "onco_programator_v1_lim",
+    "onco_programator_v1_prior",
+    "onco_programator_cap",
+    "onco_patients_v1",
+    "onco_sheets_v1",
+    "clinical-treatment-data"
+   ],
+   "lockVisible": false,
+   "pageErrors": 0,
+   "plaintextAppKeys": [],
+   "quarantined": 0
+  },
+  "snapshots": {
+   "count": 1,
+   "plaintext": 0
+  }
+ }
+}

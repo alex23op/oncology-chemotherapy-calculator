@@ -4,6 +4,12 @@
   "patient": "P04-obese",
   "regimen": "ac-t-neoadj"
  },
+ "dialogs": [
+  {
+   "message": "Doza finală depășește limita din aplicație pentru: Paclitaxel. Generezi totuși fișa?",
+   "type": "confirm"
+  }
+ ],
  "docx": {
   "paragraphs": [
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
