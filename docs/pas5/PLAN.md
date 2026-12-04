@@ -26,6 +26,8 @@ Data: 2026-12-04. Inventarul de pornire este în [INVENTAR.md](INVENTAR.md).
 | Verificatorul independent | Verificare completă după fiecare parte a etapei (2a, 2b, 2c); la 2c verifică și etapa 2 în ansamblu (04.12.2026) |
 | Lista numelor în română (O16) | Verificată de utilizator (04.12.2026): 25 de nume schimbate, restul rămân la fel. Etoposide → Etopozid, Leucovorin → Calciu folinat (leucovorin), nab-Paclitaxel rămâne. Fișier: `src/core/data/drug-display-names.ro.json` |
 | Ciclul din legătura programatorului (O19) | Se completează din programare; medicul îl poate modifica (04.12.2026) |
+| Textele clinice în engleză din datele schemelor | Se traduc, doar la afișare; lista o verifică utilizatorul, ca la medicamente (04.12.2026). Partea 1 acum: tipurile și subtipurile de cancer, ziua administrării, durata, diluția. Partea 2 în etapa 5: descrierile schemelor, schemele de administrare, avertismentele din limitele de doză. Numele schemelor (AC-T, FOLFOX6 etc.) rămân neschimbate. |
+| Limba din cod și din GitHub | Comentariile, testele, mesajele de commit și documentele se scriu în română; comentariile vechi se traduc pe măsură ce se lucrează la fiecare fișier, restul în etapa 5 (04.12.2026). Numele variabilelor rămân în engleză. |
 | Saltul automat din pasul 5 (O20) | Eliminat: pasul 5 nu mai trece singur la pasul 6; „salt automat” rămâne la ceilalți pași (04.12.2026) |
 | Id-urile grupelor PEV (O18) | Unice, independente de ceas (fără schimbare vizibilă) |
 | Lovable | Nu se mai folosește |
@@ -135,6 +137,7 @@ Revizuită pe 04.12.2026, după recenzia independentă a planului: [RECENZIE-PLA
 - **O17:** numărul ciclului se salvează ca număr.
 - **O18:** id-uri unice pentru grupele PEV.
 - **O20:** pasul 5 nu mai sare singur la pasul 6 (nici la deschidere, nici la modificări).
+- **Textele clinice traduse (partea 1):** doar la afișare. Verificarea limitei de doză citește durata și ziua din date (în engleză) ca să deosebească perfuzia continuă de bolus; dacă medicul modifică durata, verificarea trebuie să recunoască și forma în română. Fișele salvate păstrează textele ca acum (compatibilitate cu versiunea actuală). Etichetele din programator (`[Breast Cancer]`) rămân în engleză până la etapa 3, pentru că leagă programările existente de schemă.
 - **O19:** la deschiderea din programator (`&cycle=`), numărul ciclului se completează din programare și rămâne modificabil.
 - **M2 și O1:** se elimină alarmele false (niraparib 300 mg, paclitaxel 200 mg/m², carboplatin, depășirea din rotunjire).
 - **O12:** textul `{drug}` netradus.
