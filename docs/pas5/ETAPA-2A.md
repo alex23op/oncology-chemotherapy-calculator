@@ -36,7 +36,9 @@ Diferențele intenționate sunt aplicate explicit înainte de comparație (`test
 
 | Cod | Diferență | Motiv |
 |---|---|---|
-| D5 | Selectorul de limbă scos din antet; textele pentru cititorul de ecran („deschis”/„închis”, etichetele butoanelor) în română | Decizia „doar română” |
+| D5 | Selectorul de limbă scos din antet (și cheia `i18nextLng` nu se mai scrie); textele pentru cititorul de ecran („deschis”/„închis”, etichetele butoanelor din antet și din cardurile schemelor) în română | Decizia „doar română” |
+| D6 | Mesajul „Niciun regim găsit…” apare o dată pentru fiecare căutare (acum se repetă la fiecare redesenare a listei goale) | Mesajul repetat nu adaugă informație |
+| — | Căutarea din pasul 2 găsește și numele afișate în română („pulmonar”, „Cisplatină”), nu doar pe cele din date | Altfel căutarea nu s-ar potrivi cu ce se vede |
 | M8 | Avertisment „IMC … kg/m² (peste 30). Dozele se calculează cu greutatea reală.” | Decizia M8 |
 | O16 | Numele medicamentelor în română pe cardurile schemelor | Lista verificată de utilizator |
 | Texte clinice, partea 1 | Ziua administrării, tipurile și subtipurile de cancer în română | Lista verificată de utilizator |
@@ -47,20 +49,47 @@ O observație la comparație: în versiunea actuală, validarea câmpurilor porn
 
 ## Compatibilitatea datelor (33 de scenarii)
 
-`npm run test:compat dist-single/oncologie.html`: scenariul cu parola greșită trece complet. În celelalte 32, seiful se deschide, datele se decriptează, iar programatorul și căutarea pacienților funcționează. Diferențele care rămân vin toate dintr-un singur loc: la pornire, cu un formular reluat, versiunea actuală rulează logica pașilor 3–6:
+`npm run test:compat dist-single/oncologie.html`: scenariul cu parola greșită trece complet. În celelalte 32, seiful se deschide și datele se decriptează. Diferențele care rămân vin aproape toate din același loc: la pornire, cu un formular reluat, versiunea actuală rulează logica pașilor 3–6:
 
 - salvează fișa;
 - propune din nou ciclul următor în programator (de aici diferențele de dată și durată ale programării și cele din vederea lunii);
 - actualizează pacientul în listă;
 - scrie valorile implicite ale tratamentului suportiv (de aici cheia `clinical-treatment-data` în lista cheilor criptate).
 
-Aceste efecte se scriu în etapa 2b. Criteriul de ieșire al etapei 2b este ca partea strictă a celor 33 de scenarii să treacă integral.
+Consecințe ale acestor efecte, găsite de verificarea independentă:
+
+- în scenariul cu o intrare coruptă în seif, versiunea actuală reface lista pacienților din formularul reluat, iar versiunea nouă încă nu („Nu există pacienți salvați încă”);
+- cu un formular de mai puțin de 5 minute, versiunea actuală îl rescrie, iar versiunea nouă îl lasă neschimbat;
+- formularele vechi (`doseWork`) sunt aduse la formatul nou abia la pasul 4.
+
+Alte două chei lipsesc din alt motiv: `i18nextLng` (alegerea limbii, scoasă – D5) și `pdfOrientation` (orientarea fișei, pasul 6).
+
+Aceste efecte se scriu în etapa 2b. Criteriul de ieșire al etapei 2b este ca partea strictă a celor 33 de scenarii să treacă integral, cu excepția cheii `i18nextLng`.
+
+## Verificarea independentă (04.12.2026)
+
+Agent separat, pe o copie a depozitului. A confirmat: construcția fișierului unic, fișierele copiate neschimbate, starea formularului (linie cu linie), căutarea și lista pacienților, cadrul asistentului, cele 8 ecrane identice și explicația diferențelor de compatibilitate. Sondele lui suplimentare (prag BSA, clearance, „Reia datele” acceptat și refuzat, încărcarea unui pacient, legătura `?regimen=`, alegerea schemei fără date) au dat același rezultat ca versiunea actuală.
+
+| Constatare | Ce s-a făcut |
+|---|---|
+| **Câmpul de greutate poate pierde sau strica ce scrie utilizatorul** („72,5” devine 725; după trecerea la lbs, valoarea se convertește și unitatea revine la kg; greutatea salvată poate diferi de cea afișată). Se întâmplă la fel în versiunea actuală; noua versiune o reproducea. | **O23 – de decis.** Propunere: formularul rămâne singura sursă a valorilor scrise; greutatea în kg se calculează separat, fără să fie scrisă înapoi în câmp. |
+| Partea „un pacient salvat cu valori vechi cere confirmare” din M8 lipsea. | **O24 – de decis** forma confirmării. |
+| Căutarea din pasul 2 găsea doar textele în engleză. | Corectat: caută și în română. |
+| Avertismentul IMC compara valoarea rotunjită (IMC 30,01–30,04 nu avertiza). | Corectat, cu test. |
+| Două etichete din antet pentru cititorul de ecran erau în engleză. | Traduse. |
+| Starea „Se încarcă tipurile de cancer...” la prima afișare lipsea. | Adăugată, ca acum. |
+| Mesajul „Niciun regim găsit…” apare o dată, nu la fiecare redesenare. | Păstrat; notat ca D6. |
+| `src/legacy/README.md` era în engleză. | Tradus. |
+| `npm run lint` dă 3 erori în fișiere neatinse (`command.tsx`, `textarea.tsx`, `tailwind.config.ts`). | Rămâne pentru etapa 5 (curățenie). |
+| Comparația ecranelor nu acoperă schimbarea unităților și dialogul „Reia datele”. | Acoperite de sondele verificatorului; după decizia O23 se adaugă un ecran cu schimbarea unităților. |
 
 ## Observații noi
 
 | Nr. | Ce se întâmplă acum | Ce face versiunea nouă |
 |---|---|---|
 | O22 | Câteva texte din dicționar folosesc `{term}` în loc de `{{term}}` și se afișează ca atare („Căutare în {subcategory}:”). | Textele se completează. |
+| O23 | Greutatea circulă din formular în pagină convertită în kg și înapoi în formular, în timp ce utilizatorul scrie: cifre pierdute sau adăugate, unitatea lbs revine la kg, greutatea salvată poate diferi de cea afișată. Rezultatul variază de la o rulare la alta. | De decis (vezi mai sus). |
+| O24 | La încărcarea unui pacient salvat apare doar un mesaj „Verifică greutatea, înălțimea și creatinina”. | De decis: forma confirmării cerute de M8. |
 
 ## Fișiere șterse
 
@@ -70,6 +99,6 @@ Verificarea automată de pe GitHub (`.github/workflows/ci.yml`) rulează acum te
 
 ## Ce urmează
 
-- Verificarea independentă a etapei 2a.
+- Deciziile O23 și O24, apoi corecturile lor (fac parte din etapa 2a, pentru că sunt în pasul 1).
 - Tabelul „1b” (20 de texte de pe ecranul schemelor) de verificat de utilizator.
 - Etapa 2b.

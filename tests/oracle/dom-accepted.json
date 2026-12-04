@@ -34,5 +34,17 @@
   "în \\{subcategory\\}\"",
   "în Cancer colorectal\"",
   "O22: textul cu {subcategory} se completează (aria-label)"
+ ],
+ [
+  "header",
+  "aria-label=\"Smart navigation settings\"",
+  "aria-label=\"Setări de navigare\"",
+  "D5: eticheta pentru cititorul de ecran, în română"
+ ],
+ [
+  "header",
+  "aria-label=\"Application settings and status\"",
+  "aria-label=\"Setări și starea aplicației\"",
+  "D5: eticheta pentru cititorul de ecran, în română"
  ]
 ]

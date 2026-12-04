@@ -20,7 +20,7 @@ function NavSettings() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" aria-label="Smart navigation settings">
+        <Button variant="outline" size="sm" aria-label="Setări de navigare">
           <Settings2 className="h-4 w-4" />
         </Button>
       </DialogTrigger>
@@ -66,7 +66,7 @@ export default function Header() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3" role="group" aria-label="Application settings and status">
+          <div className="flex items-center gap-3" role="group" aria-label="Setări și starea aplicației">
             <Badge
               variant="outline"
               className="flex items-center gap-1 border-amber-500 text-amber-700"

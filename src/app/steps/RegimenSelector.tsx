@@ -155,16 +155,27 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
   const [subtype, setSubtype] = useState("all");
   const [favorites, setFavorites] = useState<Set<string>>(loadFavorites);
 
-  const cancers = useMemo(
-    () => CANCER_TYPES.filter((c) => c.name.toLowerCase().includes(query.toLowerCase()) || String(c.category).toLowerCase().includes(query.toLowerCase())),
-    [query],
-  );
+  // Căutarea găsește atât textul din date (engleză), cât și cel afișat (română).
+  const cancers = useMemo(() => {
+    const q = query.toLowerCase();
+    return CANCER_TYPES.filter(
+      (c) => c.name.toLowerCase().includes(q) || String(c.category).toLowerCase().includes(q) || clinicalText("cancerTypes", c.name).toLowerCase().includes(q),
+    );
+  }, [query]);
+  // Ca acum: la prima afișare apare „Se încarcă tipurile de cancer...”.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const regimensOf = useCallback((c: (typeof CANCER_TYPES)[number], sub: string, q: string): AnyRegimen[] => {
     let list = c.regimens as AnyRegimen[];
     if (WITH_SUBTYPES.has(c.id) && sub !== "all") list = list.filter((r) => r.subtype === sub);
     if (q.trim() && sub !== "all") {
       const s = q.toLowerCase();
-      list = list.filter((r) => r.name.toLowerCase().includes(s) || r.description.toLowerCase().includes(s) || r.drugs.some((d) => d.name.toLowerCase().includes(s)));
+      list = list.filter(
+        (r) =>
+          r.name.toLowerCase().includes(s) ||
+          r.description.toLowerCase().includes(s) ||
+          r.drugs.some((d) => d.name.toLowerCase().includes(s) || drugDisplayName(d.name).toLowerCase().includes(s)),
+      );
     }
     return list;
   }, []);
@@ -204,7 +215,8 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
     setTerm("");
   }, []);
 
-  // Fără rezultate la căutarea într-o subcategorie: un mesaj (o dată pentru fiecare căutare).
+  // Fără rezultate la căutarea într-o subcategorie: un mesaj, o dată pentru fiecare căutare
+  // (D6: acum mesajul se repetă la fiecare redesenare a listei goale).
   const open = cancers.find((c) => c.id === openId);
   const openList = open ? regimensOf(open, subtype, term) : [];
   useEffect(() => {
@@ -217,6 +229,14 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openId, subtype, term, openList.length]);
 
+  if (!ready)
+    return (
+      <Card className="w-full">
+        <CardContent className="py-8">
+          <div className="text-center text-muted-foreground">{t("cancerSelector.loading", "Loading cancer types...")}</div>
+        </CardContent>
+      </Card>
+    );
   return (
     <Card className="w-full">
       <CardHeader className="pb-4">

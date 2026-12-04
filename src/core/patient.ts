@@ -216,11 +216,14 @@ export function patientIdentity(d: { cnp?: string; fullName?: string } | null | 
 
 /** IMC în kg/m², rotunjit la o zecimală; 0 când lipsesc datele. */
 export function bmi(weight: number, height: number, weightUnit?: string, heightUnit?: string): number {
+  return Math.round(bmiExact(weight, height, weightUnit, heightUnit) * 10) / 10;
+}
+function bmiExact(weight: number, height: number, weightUnit?: string, heightUnit?: string): number {
   if (!weight || !height || weight <= 0 || height <= 0) return 0;
   const kg = weightUnit === "lbs" ? weight * LB_TO_KG : weight;
   const m = (heightUnit === "inches" ? height * IN_TO_CM : height) / 100;
   if (!(kg > 0) || !(m > 0)) return 0;
-  return Math.round((kg / (m * m)) * 10) / 10;
+  return kg / (m * m);
 }
 
 /**
@@ -228,6 +231,8 @@ export function bmi(weight: number, height: number, weightUnit?: string, heightU
  * (decizia din 2026); medicul este doar atenționat. Altfel, null.
  */
 export function bmiWarning(weight: number, height: number, weightUnit?: string, heightUnit?: string): string | null {
+  // Pragul se compară cu valoarea exactă (IMC 30,04 e peste 30); afișarea e rotunjită.
+  if (!(bmiExact(weight, height, weightUnit, heightUnit) > 30 + 1e-9)) return null; // toleranță pentru rotunjirea în virgulă mobilă
   const v = bmi(weight, height, weightUnit, heightUnit);
-  return v > 30 ? `IMC ${v.toFixed(1).replace(".", ",")} kg/m² (peste 30). Dozele se calculează cu greutatea reală.` : null;
+  return `IMC ${v.toFixed(1).replace(".", ",")} kg/m² (peste 30). Dozele se calculează cu greutatea reală.`;
 }
