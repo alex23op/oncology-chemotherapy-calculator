@@ -66,13 +66,14 @@ A găsit însă probleme, toate corectate:
 | D1 (O6) | La salvarea unei fișe, fișa unui **omonim cu alt CNP** nu mai este ștearsă. Înlocuirea se face doar dacă numele e același **și** CNP-urile coincid sau unul lipsește. | Ștergerea afecta lista pentru farmacie și dozele cumulative ale omonimului. Testat explicit. |
 | D1b | La regenerarea fișei, ID-ul refolosit ține cont de CNP, nu doar de nume. | Altfel, fișa omonimului ar fi fost suprascrisă pe altă cale. |
 | D2 | Calculul pentru carboplatin nu mai scrie în consola browserului (doze, greutate, vârstă). | Date personale în consolă (punct LOW din audit). Nu schimbă nimic clinic. |
+| D4 (O14) | În proiecția dozelor cumulative de la „Calcul doze”, bleomicina se numără în unități absolute, nu împărțită la suprafața corporală. | Decizie medicală (04.12.2026): aceeași unitate ca în programator și în dozele efectuate. Testat explicit (30 de unități rămân 30). |
 | D3 | Dozele cumulative: când nu se dă CNP-ul, dar se dă programarea, CNP-ul se ia din fișa acelei programări, ca în programator. | O singură regulă pentru ambele părți. Calculatorul nu trimite niciodată programarea, deci pentru el nu se schimbă nimic. Comportamentul e verificat față de copia din programator. |
 
 ## Observații noi despre versiunea actuală (păstrate deocamdată)
 
 | # | Observație | Propunere |
 | --- | --- | --- |
-| O14 | **Bleomicină în proiecția din calculator.** În proiecția dozelor cumulative afișată la „Calcul doze”, bleomicina e împărțită la suprafața corporală. De exemplu, la regimul `gu-101`, 30 unități apar ca aproximativ 15 „unități” planificate. Peste tot în rest, bleomicina se numără în unități absolute: în programator, în dozele efectuate și în cele anterioare. | **Decizie medicală:** propun unități absolute, ca în programator. Până la confirmare, codul păstrează comportamentul actual, marcat în cod. |
+| O14 | **Bleomicină în proiecția din calculator.** În proiecția dozelor cumulative afișată la „Calcul doze”, bleomicina e împărțită la suprafața corporală. De exemplu, la regimul `gu-101`, 30 unități apar ca aproximativ 15 „unități” planificate. Peste tot în rest, bleomicina se numără în unități absolute: în programator, în dozele efectuate și în cele anterioare. | **Decis (04.12.2026): unități absolute**, ca peste tot în aplicație. Corectat (D4). |
 | O15 | **Volumul de solvent nu se poate schimba.** La regimurile cu mai multe volume posibile, verificarea concentrației folosește mereu primul volum, iar pe fișă volumul nu apare deloc. | De decis în etapa 2, la ecranul de doze. |
 | O16 | **Numele medicamentelor.** Medicamentele apar pe ecran în engleză (cheile din date). Planul prevedea un nume afișat în română, separat de cheie. Nu e încă făcut. | Etapa 2. |
 | O17 | **Numărul ciclului poate fi text** (de exemplu „2”). La excluderea ciclului curent din dozele cumulative, „2” nu este egal cu 2. | Etapa 2: numărul ciclului se salvează ca număr. |

@@ -37,7 +37,7 @@ describe("dose step equals the oracle", () => {
     expect(errors).toEqual([]);
   });
 
-  it("planned cumulative projection (includes O14 as in the oracle)", () => {
+  it("planned cumulative projection; bleomycin in absolute units (D4)", () => {
     const sched = readGolden("scheduler/scheduler-functions.json").inputs;
     const ctx = () => clone({ appts: sched.appts, sheets: sched.sheets, limits: sched.limits, prior: sched.prior });
     const errors: string[] = [];
@@ -45,7 +45,19 @@ describe("dose step equals the oracle", () => {
       let X = lines(p.regimen, p.pt ?? { bsa: 1.98, w: 80, a: 60, c: 88.89 });
       if (p.pt) X = calculateRegimen(reg(p.regimen), { bsa: p.p, weight: p.pt.w, age: p.pt.a, crcl: p.pt.c }, {}, 1);
       if (p.edited) X = X.map((L) => ({ ...L, finalDose: Math.round(L.finalDose * 0.8 * 10) / 10 }));
-      diff(plain(plannedCumulative(p.d, p.p, X, p.I, reg(p.regimen).id, ctx)), p.out ?? null, `${p.regimen} ${JSON.stringify(p.d)} I=${p.I} p=${p.p}`, errors);
+      const got = plain(plannedCumulative(p.d, p.p, X, p.I, reg(p.regimen).id, ctx));
+      let want = p.out ?? null;
+      // D4: the oracle divided bleomycin by BSA; expected now = the oracle's row with planned in absolute units.
+      if (want && want.rows.some((r: any) => r.key === "Bleomycin")) {
+        const units = X.filter((L) => /bleomycin/i.test(L.drug.name) && !L.pendingChoice && L.finalDose > 0 && L.drug.unit !== "AUC").reduce((a, L) => a + L.finalDose, 0);
+        want = clone(want);
+        const r = want.rows.find((x: any) => x.key === "Bleomycin");
+        const total = r.done + r.prior + units;
+        Object.assign(r, { planned: Math.round(units * 10) / 10, total: Math.round(total * 10) / 10 });
+        if (r.limit) Object.assign(r, { pct: Math.round((total / r.limit) * 100), over: total > r.limit });
+        expect(r.planned, "bleomycin planned = units on the sheet (30; 24 when edited to 80%)").toBe(p.edited ? 24 : 30);
+      }
+      diff(got, want, `${p.regimen} ${JSON.stringify(p.d)} I=${p.I} p=${p.p}`, errors);
     }
     expect(errors).toEqual([]);
   });

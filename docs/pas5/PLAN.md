@@ -15,6 +15,7 @@ Data: 2026-12-04. Inventarul de pornire este în [INVENTAR.md](INVENTAR.md).
 | M5 | Exportul Word rămâne cu CNP și nume |
 | M8 | Greutate reală, cu avertisment la IMC > 30 |
 | Premedicația | Nu se adaugă automat pe fișă; medicul o alege de fiecare dată la „Îngrijiri suportive” (confirmat 04.12.2026) |
+| Bleomicina în dozele cumulative | Se numără peste tot în unități absolute, inclusiv în proiecția de la „Calcul doze” (O14 → D4, confirmat 04.12.2026) |
 | Lovable | Nu se mai folosește |
 | GitHub | Branch `pas5-rescriere`, cu pull request la fiecare etapă |
 

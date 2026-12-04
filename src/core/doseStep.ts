@@ -2,6 +2,7 @@
 // patient and inputs, editing a dose line, the planned cumulative projection, and the checks plus
 // data for generating the treatment sheet.
 import { cumulativeFor, cumulativeKey, type CumulativeContext } from "./cumulative";
+import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { patientIdentity, validatePatientSafe } from "./patient";
 import type { DrugCalculation, Regimen } from "./types";
@@ -61,8 +62,7 @@ export function applyDoseEdit(
  * Cumulative doses including this sheet's planned doses (per m² of the effective BSA), excluding
  * the same cycle of the same regimen if it was already done. Null when there is nothing to show.
  *
- * O14 (docs/pas5/ETAPA-1.md): as in the current version, bleomycin is also divided by BSA here,
- * although bleomycin is counted in absolute units everywhere else. Pending the physician's decision.
+ * Bleomycin (absolute units) is not divided by BSA (D4; the old version divided it, O14).
  */
 export function plannedCumulative(
   patient: { fullName?: string; cnp?: string } | null | undefined,
@@ -77,7 +77,10 @@ export function plannedCumulative(
   const planned: Record<string, number> = {};
   (lines || []).forEach((S) => {
     const k = cumulativeKey(S.drug.name);
-    if (k && !S.pendingChoice && S.finalDose > 0 && S.drug.unit !== "AUC") planned[k] = (planned[k] || 0) + S.finalDose / bsa;
+    if (!k || S.pendingChoice || !(S.finalDose > 0) || S.drug.unit === "AUC") return;
+    // D4 (O14, confirmed 04.12.2026): bleomycin counts in absolute units, as everywhere else.
+    const abs = CUMULATIVE_DRUGS.find((c) => c.key === k)?.abs;
+    planned[k] = (planned[k] || 0) + (abs ? S.finalDose : S.finalDose / bsa);
   });
   if (!Object.keys(planned).length) return null;
   try {
