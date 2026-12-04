@@ -1,0 +1,33 @@
+{
+ "appointments": 17,
+ "createdAt": "2026-12-04T09:00:00+02:00 (frozen clock)",
+ "datafileEnvelope": "{\"onco_enc\":1,\"kdf\":",
+ "exportEnvelope": "{\"onco_enc\":1,\"kdf\":",
+ "idbSnapshots": 1,
+ "kind": "vault-v1",
+ "password": "parola-test-123",
+ "rawKeys": [
+  "i18nextLng",
+  "oc_vault",
+  "ocenc:chemo-app-favorite-regimens",
+  "ocenc:clinical-treatment-data",
+  "ocenc:onco_patients_v1",
+  "ocenc:onco_programator_cap",
+  "ocenc:onco_programator_v1",
+  "ocenc:onco_programator_v1_b",
+  "ocenc:onco_programator_v1_calc",
+  "ocenc:onco_programator_v1_del",
+  "ocenc:onco_programator_v1_hist",
+  "ocenc:onco_programator_v1_lb",
+  "ocenc:onco_programator_v1_lim",
+  "ocenc:onco_programator_v1_p",
+  "ocenc:onco_programator_v1_prior",
+  "ocenc:onco_programator_v1_view",
+  "ocenc:onco_sheets_v1",
+  "pdfOrientation",
+  "smartNavSettings"
+ ],
+ "recoveryCode": "56EC-D9EK-T2ZK-CRPE-VJFH-48KA",
+ "sourceHtml": "tests/fixtures/source-versions/oncologie-vault-v1.html",
+ "sourceSha256": "5c44986169a94b43c94bd0064408e857ade5fddc0bfd2433b80f265c34ca01ed"
+}

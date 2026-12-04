@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# oracle harness build output
+tests/oracle/.cache/

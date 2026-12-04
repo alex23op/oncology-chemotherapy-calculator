@@ -1,0 +1,567 @@
+{
+ "case": {
+  "id": "U03",
+  "patient": "P06-crcl20",
+  "regimen": "00280a"
+ },
+ "docx": {
+  "paragraphs": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
+   "Cisplatin 75 mg/m² + Etoposide 100 mg/m²      Ciclul 1 din 4",
+   "DATE PACIENT",
+   "Pacient",
+   "Pacient Test00280a",
+   "Nr. F.O.",
+   "F-00280a",
+   "CNP",
+   "2460404400010",
+   "Diagnostic",
+   "Vârstă · sex",
+   "80 ani · Feminin",
+   "Greutate · înălțime",
+   "60 kg · 160 cm",
+   "Suprafață corporală",
+   "1.62 m²",
+   "Clearance creatinină",
+   "17 mL/min",
+   "Data tratamentului",
+   "04.12.2026",
+   "Următorul ciclu",
+   "25.12.2026",
+   "PREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE",
+   "Fără premedicație.",
+   "PROTOCOL CHIMIOTERAPIE",
+   "Nr.",
+   "Medicament",
+   "Doză schemă",
+   "Doză calculată",
+   "Solvent",
+   "Durată",
+   "Adm.",
+   "Ora început / sfârșit",
+   "1",
+   "Cisplatin",
+   "IV · Ziua 1",
+   "Pre and post hydration required · ⚠ Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.",
+   "75 mg/m²",
+   "121.5 mg",
+   "NaCl 0,9%",
+   "1–2 h",
+   "☐",
+   "…… / ……",
+   "2",
+   "Etoposide",
+   "IV · Zilele 1–3",
+   "⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul.",
+   "100 mg/m²",
+   "162 mg",
+   "NaCl 0,9%",
+   "60 min",
+   "☐",
+   "…… / ……",
+   "OBSERVAȚII",
+   "CERTIFICARE ȘI VALIDARE",
+   "MEDIC",
+   "Semnătură și parafă",
+   "ASISTENT MEDICAL",
+   "Semnătură și parafă",
+   "FARMACIST",
+   "Semnătură și parafă",
+   "Generat 04.12.2026 · Cisplatin 75 mg/m² + Etoposide 100 mg/m² · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "suggestedFilename": "fisa-tratament-2460404400010-cisplatin-75-mg-m-etoposide-100-mg-m--ciclul1-2026-12-04.docx"
+ },
+ "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - Cisplatin 75 mg/m² + Etoposide 100 mg/m²\nCalculele de doze\nEditează\nCisplatin\n\n75 mg/m² • IV • Day 1\n\n⚠ Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.\n\nDoză calculată\n\n121.5 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n121.5 mg\n\nTimp de administrare\n\n1-2 hours\n\nEtoposide\n\n100 mg/m² • IV • Days 1-3\n\n⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul.\n\nDoză calculată\n\n162.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n162.0 mg\n\nTimp de administrare\n\n60 min\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "generateEnabled": true,
+ "savedDoses": [
+  {
+   "adjustments": [
+    "Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează."
+   ],
+   "administrationDuration": "1-2 hours",
+   "calculatedDose": 121.50000000000001,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "1-2 hours",
+    "day": "Day 1",
+    "dilution": "1000 mL NaCl",
+    "dosage": "75",
+    "name": "Cisplatin",
+    "notes": "Pre and post hydration required",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 121.5,
+   "notes": "",
+   "originalDosage": "75",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "adjustments": [
+    "Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul."
+   ],
+   "administrationDuration": "60 min",
+   "calculatedDose": 162,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "60 min",
+    "day": "Days 1-3",
+    "dilution": "1000 mL NaCl",
+    "dosage": "100",
+    "name": "Etoposide",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 162,
+   "notes": "",
+   "originalDosage": "100",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  }
+ ],
+ "seed": {
+  "choices": {},
+  "pd": {
+   "age": "80",
+   "bsa": 1.62,
+   "bsaCapEnabled": false,
+   "cnp": "2460404400010",
+   "creatinine": "2.5",
+   "creatinineClearance": 17,
+   "creatinineUnit": "mg/dL",
+   "cycleNumber": 1,
+   "effectiveBsa": 1.62,
+   "firstName": "Test00280a",
+   "foNumber": "F-00280a",
+   "fullName": "Pacient Test00280a",
+   "height": "160",
+   "heightUnit": "cm",
+   "lastName": "Pacient",
+   "sex": "female",
+   "treatmentDate": "2026-12-04",
+   "weight": "60",
+   "weightUnit": "kg"
+  }
+ },
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCisplatin 75 mg/m² + Etoposide 100 mg/m²\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPacient Test00280a\tNr. F.O.\tF-00280a\nCNP\t2460404400010\tDiagnostic\t\nVârstă · sex\t80 ani · Feminin\tGreutate · înălțime\t60 kg · 160 cm\nSuprafață corporală\t1.62 m²\tClearance creatinină\t17 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCisplatin\nIV · Ziua 1\nPre and post hydration required · ⚠ Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.\n\t75 mg/m²\t121.5 mg\tNaCl 0,9%\t1–2 h\t☐\t…… / ……\n2\tEtoposide\nIV · Zilele 1–3\n⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul.\n\t100 mg/m²\t162 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Cisplatin 75 mg/m² + Etoposide 100 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "storage": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Mg/K/PO4"
+     }
+    ],
+    "cn": 2,
+    "cod": "Pacient Test00280a",
+    "cyn": 4,
+    "da": "2026-12-25",
+    "dur": 120,
+    "fin": false,
+    "id": "cmx8mvz40z3ad",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "00280a",
+    "pr": true,
+    "prot": "Cisplatin 75 mg/m² + Etoposide 100 mg/m² [SCLC]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   }
+  ],
+  "form": {
+   "doseData": {
+    "calculations": [
+     {
+      "adjustmentNotes": "⚠ Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.",
+      "administrationDuration": "1-2 hours",
+      "calculatedDose": 121.50000000000001,
+      "day": "Day 1",
+      "dilution": "1000 mL NaCl",
+      "dosage": "75",
+      "finalDose": 121.5,
+      "name": "Cisplatin",
+      "notes": "Pre and post hydration required",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     },
+     {
+      "adjustmentNotes": "⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul.",
+      "administrationDuration": "60 min",
+      "calculatedDose": 162,
+      "day": "Days 1-3",
+      "dilution": "1000 mL NaCl",
+      "dosage": "100",
+      "finalDose": 162,
+      "name": "Etoposide",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     }
+    ],
+    "treatmentData": {
+     "bsaCapEnabled": false,
+     "calculatedDrugs": [
+      {
+       "adjustmentNotes": "⚠ Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.",
+       "administrationDuration": "1-2 hours",
+       "calculatedDose": 121.50000000000001,
+       "day": "Day 1",
+       "dilution": "1000 mL NaCl",
+       "dosage": "75",
+       "finalDose": 121.5,
+       "name": "Cisplatin",
+       "notes": "Pre and post hydration required",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      },
+      {
+       "adjustmentNotes": "⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul.",
+       "administrationDuration": "60 min",
+       "calculatedDose": 162,
+       "day": "Days 1-3",
+       "dilution": "1000 mL NaCl",
+       "dosage": "100",
+       "finalDose": 162,
+       "name": "Etoposide",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      }
+     ],
+     "clinicalNotes": "",
+     "effectiveBsa": 1.62,
+     "patient": {
+      "age": 80,
+      "bsa": 1.62,
+      "cnp": "2460404400010",
+      "creatinineClearance": 17,
+      "cycleNumber": 1,
+      "foNumber": "F-00280a",
+      "fullName": "Pacient Test00280a",
+      "height": 160,
+      "sex": "female",
+      "treatmentDate": "2026-12-04",
+      "weight": 60
+     },
+     "premedications": {
+      "antiemetics": [],
+      "gastroprotection": [],
+      "infusionReactionProphylaxis": [],
+      "organProtection": [],
+      "other": []
+     },
+     "preparingPharmacist": "",
+     "regimen": {
+      "category": "advanced",
+      "cycles": 4,
+      "description": "SCLC extensive stage, alternative to carboplatin (HSE/NCCP 00280)",
+      "drugs": [
+       {
+        "administrationDuration": "1-2 hours",
+        "day": "Day 1",
+        "dilution": "1000 mL NaCl",
+        "dosage": "75",
+        "name": "Cisplatin",
+        "notes": "Pre and post hydration required",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "administrationDuration": "60 min",
+        "day": "Days 1-3",
+        "dilution": "1000 mL NaCl",
+        "dosage": "100",
+        "name": "Etoposide",
+        "route": "IV",
+        "unit": "mg/m²"
+       }
+      ],
+      "id": "00280a",
+      "name": "Cisplatin 75 mg/m² + Etoposide 100 mg/m²",
+      "premedications": [
+       {
+        "category": "antiemetic",
+        "dosage": "8",
+        "indication": "High emetogenic risk",
+        "isRequired": true,
+        "isStandard": true,
+        "name": "5-HT3 antagonist",
+        "route": "IV",
+        "timing": "30 min before",
+        "unit": "mg"
+       },
+       {
+        "category": "corticosteroid",
+        "dosage": "12",
+        "indication": "Antiemetic",
+        "isRequired": true,
+        "isStandard": true,
+        "name": "Dexamethasone",
+        "route": "IV",
+        "timing": "30 min before",
+        "unit": "mg"
+       }
+      ],
+      "schedule": "Day 1-3 every 21 days",
+      "subtype": "SCLC"
+     },
+     "solventGroups": {
+      "groups": [],
+      "individual": []
+     },
+     "verifyingNurse": ""
+    }
+   },
+   "doseWork": {
+    "choices": {},
+    "inputsKey": "1620|60|80|17",
+    "key": "2460404400010|00280a|1",
+    "saved": [
+     {
+      "adjustments": [
+       "Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează."
+      ],
+      "administrationDuration": "1-2 hours",
+      "calculatedDose": 121.50000000000001,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "1-2 hours",
+       "day": "Day 1",
+       "dilution": "1000 mL NaCl",
+       "dosage": "75",
+       "name": "Cisplatin",
+       "notes": "Pre and post hydration required",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 121.5,
+      "notes": "",
+      "originalDosage": "75",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "adjustments": [
+       "Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul."
+      ],
+      "administrationDuration": "60 min",
+      "calculatedDose": 162,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "60 min",
+       "day": "Days 1-3",
+       "dilution": "1000 mL NaCl",
+       "dosage": "100",
+       "name": "Etoposide",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 162,
+      "notes": "",
+      "originalDosage": "100",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     }
+    ]
+   },
+   "isSessionComplete": false,
+   "lastUpdated": "2026-12-04T07:00:00.000Z",
+   "patientData": {
+    "age": "80",
+    "bsa": 1.62,
+    "bsaCapEnabled": false,
+    "cnp": "2460404400010",
+    "creatinine": "2.5",
+    "creatinineClearance": 17,
+    "creatinineUnit": "mg/dL",
+    "cycleNumber": 1,
+    "effectiveBsa": 1.62,
+    "firstName": "Test00280a",
+    "foNumber": "F-00280a",
+    "fullName": "Pacient Test00280a",
+    "height": "160",
+    "heightUnit": "cm",
+    "lastName": "Pacient",
+    "nextCycleDate": "2026-12-25",
+    "sex": "female",
+    "treatmentDate": "2026-12-04",
+    "weight": "60",
+    "weightUnit": "kg"
+   },
+   "regimenData": {
+    "selectedRegimen": {
+     "category": "advanced",
+     "cycles": 4,
+     "description": "SCLC extensive stage, alternative to carboplatin (HSE/NCCP 00280)",
+     "drugs": [
+      {
+       "administrationDuration": "1-2 hours",
+       "day": "Day 1",
+       "dilution": "1000 mL NaCl",
+       "dosage": "75",
+       "name": "Cisplatin",
+       "notes": "Pre and post hydration required",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "60 min",
+       "day": "Days 1-3",
+       "dilution": "1000 mL NaCl",
+       "dosage": "100",
+       "name": "Etoposide",
+       "route": "IV",
+       "unit": "mg/m²"
+      }
+     ],
+     "id": "00280a",
+     "name": "Cisplatin 75 mg/m² + Etoposide 100 mg/m²",
+     "premedications": [
+      {
+       "category": "antiemetic",
+       "dosage": "8",
+       "indication": "High emetogenic risk",
+       "isRequired": true,
+       "isStandard": true,
+       "name": "5-HT3 antagonist",
+       "route": "IV",
+       "timing": "30 min before",
+       "unit": "mg"
+      },
+      {
+       "category": "corticosteroid",
+       "dosage": "12",
+       "indication": "Antiemetic",
+       "isRequired": true,
+       "isStandard": true,
+       "name": "Dexamethasone",
+       "route": "IV",
+       "timing": "30 min before",
+       "unit": "mg"
+      }
+     ],
+     "schedule": "Day 1-3 every 21 days",
+     "subtype": "SCLC"
+    }
+   }
+  },
+  "hist": [
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Test00280a",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   },
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Test00280a",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   }
+  ],
+  "patients": [
+   {
+    "age": "80",
+    "bsaCapEnabled": false,
+    "cnp": "2460404400010",
+    "creatinine": "",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Test00280a",
+    "foNumber": "F-00280a",
+    "height": "160",
+    "heightUnit": "cm",
+    "id": "2460404400010",
+    "lastCycle": 1,
+    "lastName": "Pacient",
+    "lastRegimenId": "00280a",
+    "lastRegimenName": "Cisplatin 75 mg/m² + Etoposide 100 mg/m²",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "female",
+    "weight": "60",
+    "weightUnit": "kg"
+   }
+  ],
+  "sheets": [
+   {
+    "bsa": 1.62,
+    "cnp": "2460404400010",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 1",
+      "dose": 121.5,
+      "duration": "1-2 hours",
+      "name": "Cisplatin",
+      "route": "IV",
+      "schemeDose": "75 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     },
+     {
+      "day": "Days 1-3",
+      "dose": 162,
+      "duration": "60 min",
+      "name": "Etoposide",
+      "route": "IV",
+      "schemeDose": "100 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Pacient Test00280a",
+    "id": "1796367600000-wde3z",
+    "premeds": [],
+    "regimenId": "00280a",
+    "regimenName": "Cisplatin 75 mg/m² + Etoposide 100 mg/m²",
+    "savedAt": 1796367600000,
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "toasts": [
+  "Fișa de tratament a fost generată cu succes",
+  "Dozele au fost salvate"
+ ]
+}

@@ -1,0 +1,937 @@
+{
+ "case": {
+  "choose": 1,
+  "cycle": 2,
+  "id": "U08",
+  "patient": "P02-std-m",
+  "regimen": "breast-tcph-adj",
+  "scenario": "c2-opt1"
+ },
+ "docx": {
+  "paragraphs": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
+   "TCPH (Adjuvant HER2+)      Ciclul 2 din 6",
+   "DATE PACIENT",
+   "Pacient",
+   "Pacient Testbreast",
+   "Nr. F.O.",
+   "F-breast-tcph-adj",
+   "CNP",
+   "1960515400012",
+   "Diagnostic",
+   "Vârstă · sex",
+   "60 ani · Masculin",
+   "Greutate · înălțime",
+   "80 kg · 178 cm",
+   "Suprafață corporală",
+   "1.98 m²",
+   "Clearance creatinină",
+   "89 mL/min",
+   "Data tratamentului",
+   "04.12.2026",
+   "Următorul ciclu",
+   "25.12.2026",
+   "PREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE",
+   "Fără premedicație.",
+   "PROTOCOL CHIMIOTERAPIE",
+   "Nr.",
+   "Medicament",
+   "Doză schemă",
+   "Doză calculată",
+   "Solvent",
+   "Durată",
+   "Adm.",
+   "Ora început / sfârșit",
+   "1",
+   "Docetaxel",
+   "IV · 1",
+   "75 mg/m²",
+   "148.5 mg",
+   "NaCl 0,9%",
+   "60 min",
+   "☐",
+   "…… / ……",
+   "2",
+   "Carboplatin",
+   "IV · 1",
+   "AUC6 AUC",
+   "683.3 mg",
+   "NaCl 0,9%",
+   "30–60 min",
+   "☐",
+   "…… / ……",
+   "3",
+   "Trastuzumab",
+   "IV · 1",
+   "6 mg/kg",
+   "480 mg",
+   "NaCl 0,9%",
+   "90 min first dose, apoi 30 min",
+   "☐",
+   "…… / ……",
+   "4",
+   "Pertuzumab",
+   "IV · 1",
+   "fără verificare de doză maximă în aplicație",
+   "420 mg",
+   "420 mg",
+   "NaCl 0,9%",
+   "60 min first dose, apoi 30 min",
+   "☐",
+   "…… / ……",
+   "OBSERVAȚII",
+   "CERTIFICARE ȘI VALIDARE",
+   "MEDIC",
+   "Semnătură și parafă",
+   "ASISTENT MEDICAL",
+   "Semnătură și parafă",
+   "FARMACIST",
+   "Semnătură și parafă",
+   "Generat 04.12.2026 · TCPH (Adjuvant HER2+) · Ciclul 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "suggestedFilename": "fisa-tratament-1960515400012-tcph-adjuvant-her2--ciclul2-2026-12-04.docx"
+ },
+ "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - TCPH (Adjuvant HER2+)\nCalculele de doze\nEditează\nDocetaxel\n\n75 mg/m² • IV • 1\n\nDoză calculată\n\n148.5 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n148.5 mg\n\nTimp de administrare\n\n60 minutes\n\nCarboplatin\n\nAUC6 AUC • IV • 1\n\nDoză finală\n\n683.3 mg\n\nAUC6 × (GFR + 25) = 683.3 mg\n\nAjustare (%)\n\n0%\n\nDoză ajustată\n\n-\n\nTimp de administrare\n\n30-60 minutes\n\nTrastuzumab\n\n6 mg/kg • IV • 1\n\nDoză de încărcare și doză de întreținere. Alegeți doza pentru acest ciclu (ciclul 2).\n\nÎncărcare: 8 mg/kg\nÎntreținere: 6 mg/kg (recomandat pentru ciclul 2)\n\nDoză aleasă: 6 mg/kg\n\nDoză calculată\n\n480.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n480.0 mg\n\nTimp de administrare\n\n90 minutes first dose, then 30 minutes\n\nPertuzumab\n\n420 mg • IV • 1\n\nFără verificare de doză maximă în aplicație pentru acest medicament.\n\nDoză de încărcare și doză de întreținere. Alegeți doza pentru acest ciclu (ciclul 2).\n\nÎncărcare: 840 mg\nÎntreținere: 420 mg (recomandat pentru ciclul 2)\n\nDoză aleasă: 420 mg\n\nDoză calculată\n\n420.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n420.0 mg\n\nTimp de administrare\n\n60 minutes first dose, then 30 minutes\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 3 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "generateEnabled": true,
+ "savedDoses": [
+  {
+   "administrationDuration": "60 minutes",
+   "calculatedDose": 148.5,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "60 minutes",
+    "day": "1",
+    "dilution": "250-500 mL NS or D5W",
+    "dosage": "75",
+    "drugClass": "chemotherapy",
+    "mechanismOfAction": "Microtubule stabilizer",
+    "name": "Docetaxel",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 148.5,
+   "notes": "",
+   "originalDosage": "75",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "administrationDuration": "30-60 minutes",
+   "calculatedDose": 683.34,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "30-60 minutes",
+    "day": "1",
+    "dilution": "250-500 mL D5W",
+    "dosage": "AUC6",
+    "drugClass": "chemotherapy",
+    "mechanismOfAction": "DNA crosslinking agent",
+    "name": "Carboplatin",
+    "route": "IV",
+    "unit": "AUC"
+   },
+   "finalDose": 683.3,
+   "notes": "",
+   "originalDosage": "AUC6",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "administrationDuration": "90 minutes first dose, then 30 minutes",
+   "calculatedDose": 480,
+   "choiceSpec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 8
+     },
+     {
+      "id": "maintenance",
+      "value": 6
+     }
+    ],
+    "suggestedId": "maintenance"
+   },
+   "drug": {
+    "administrationDuration": "90 minutes first dose, then 30 minutes",
+    "day": "1",
+    "dosage": "6",
+    "drugClass": "targeted",
+    "mechanismOfAction": "HER2 receptor antagonist",
+    "monitoring": [
+     "LVEF",
+     "Infusion reactions"
+    ],
+    "name": "Trastuzumab",
+    "route": "IV",
+    "unit": "mg/kg"
+   },
+   "finalDose": 480,
+   "notes": "",
+   "originalDosage": "8 mg/kg loading, then 6 mg/kg",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "administrationDuration": "60 minutes first dose, then 30 minutes",
+   "calculatedDose": 420,
+   "choiceSpec": {
+    "kind": "loading",
+    "options": [
+     {
+      "id": "loading",
+      "value": 840
+     },
+     {
+      "id": "maintenance",
+      "value": 420
+     }
+    ],
+    "suggestedId": "maintenance"
+   },
+   "drug": {
+    "administrationDuration": "60 minutes first dose, then 30 minutes",
+    "day": "1",
+    "dosage": "420",
+    "drugClass": "targeted",
+    "mechanismOfAction": "HER2 dimerization inhibitor",
+    "monitoring": [
+     "LVEF",
+     "Diarrhea"
+    ],
+    "name": "Pertuzumab",
+    "route": "IV",
+    "unit": "mg"
+   },
+   "finalDose": 420,
+   "notes": "",
+   "originalDosage": "840 mg loading, then 420 mg",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  }
+ ],
+ "seed": {
+  "choices": {
+   "breast-tcph-adj|2": 6,
+   "breast-tcph-adj|3": 420
+  },
+  "pd": {
+   "age": "60",
+   "bsa": 1.98,
+   "bsaCapEnabled": false,
+   "cnp": "1960515400012",
+   "creatinine": "1",
+   "creatinineClearance": 88.89,
+   "creatinineUnit": "mg/dL",
+   "cycleNumber": 2,
+   "effectiveBsa": 1.98,
+   "firstName": "Testbreast",
+   "foNumber": "F-breast-tcph-adj",
+   "fullName": "Pacient Testbreast",
+   "height": "178",
+   "heightUnit": "cm",
+   "lastName": "Pacient",
+   "sex": "male",
+   "treatmentDate": "2026-12-04",
+   "weight": "80",
+   "weightUnit": "kg"
+  }
+ },
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTCPH (Adjuvant HER2+)\nCICLUL\n2\ndin 6\nDATE PACIENT\nPacient\tPacient Testbreast\tNr. F.O.\tF-breast-tcph-adj\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDocetaxel\nIV · 1\n\t75 mg/m²\t148.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\n2\tCarboplatin\nIV · 1\n\tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……\n3\tTrastuzumab\nIV · 1\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t90 min first dose, apoi 30 min\t☐\t…… / ……\n4\tPertuzumab\nIV · 1\nfără verificare de doză maximă în aplicație\n\t420 mg\t420 mg\tNaCl 0,9%\t60 min first dose, apoi 30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · TCPH (Adjuvant HER2+) · Ciclul 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "storage": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cn": 3,
+    "cod": "Pacient Testbreast",
+    "cyn": 6,
+    "da": "2026-12-25",
+    "dur": 120,
+    "fin": false,
+    "id": "cmx8mvz40z3ad",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "breast-tcph-adj",
+    "pr": true,
+    "prot": "TCPH (Adjuvant HER2+) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Anti-HER2",
+    "upd": 1796367600000
+   }
+  ],
+  "form": {
+   "doseData": {
+    "calculations": [
+     {
+      "administrationDuration": "60 minutes",
+      "calculatedDose": 148.5,
+      "day": "1",
+      "dilution": "250-500 mL NS or D5W",
+      "dosage": "75",
+      "drugClass": "chemotherapy",
+      "finalDose": 148.5,
+      "mechanismOfAction": "Microtubule stabilizer",
+      "name": "Docetaxel",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "30-60 minutes",
+      "calculatedDose": 683.34,
+      "day": "1",
+      "dilution": "250-500 mL D5W",
+      "dosage": "AUC6",
+      "drugClass": "chemotherapy",
+      "finalDose": 683.3,
+      "mechanismOfAction": "DNA crosslinking agent",
+      "name": "Carboplatin",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "AUC"
+     },
+     {
+      "administrationDuration": "90 minutes first dose, then 30 minutes",
+      "calculatedDose": 480,
+      "day": "1",
+      "dosage": "6",
+      "drugClass": "targeted",
+      "finalDose": 480,
+      "mechanismOfAction": "HER2 receptor antagonist",
+      "monitoring": [
+       "LVEF",
+       "Infusion reactions"
+      ],
+      "name": "Trastuzumab",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/kg"
+     },
+     {
+      "administrationDuration": "60 minutes first dose, then 30 minutes",
+      "calculatedDose": 420,
+      "day": "1",
+      "dosage": "420",
+      "drugClass": "targeted",
+      "finalDose": 420,
+      "mechanismOfAction": "HER2 dimerization inhibitor",
+      "monitoring": [
+       "LVEF",
+       "Diarrhea"
+      ],
+      "name": "Pertuzumab",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "treatmentData": {
+     "bsaCapEnabled": false,
+     "calculatedDrugs": [
+      {
+       "administrationDuration": "60 minutes",
+       "calculatedDose": 148.5,
+       "day": "1",
+       "dilution": "250-500 mL NS or D5W",
+       "dosage": "75",
+       "drugClass": "chemotherapy",
+       "finalDose": 148.5,
+       "mechanismOfAction": "Microtubule stabilizer",
+       "name": "Docetaxel",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "30-60 minutes",
+       "calculatedDose": 683.34,
+       "day": "1",
+       "dilution": "250-500 mL D5W",
+       "dosage": "AUC6",
+       "drugClass": "chemotherapy",
+       "finalDose": 683.3,
+       "mechanismOfAction": "DNA crosslinking agent",
+       "name": "Carboplatin",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "AUC"
+      },
+      {
+       "administrationDuration": "90 minutes first dose, then 30 minutes",
+       "calculatedDose": 480,
+       "day": "1",
+       "dosage": "6",
+       "drugClass": "targeted",
+       "finalDose": 480,
+       "mechanismOfAction": "HER2 receptor antagonist",
+       "monitoring": [
+        "LVEF",
+        "Infusion reactions"
+       ],
+       "name": "Trastuzumab",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/kg"
+      },
+      {
+       "administrationDuration": "60 minutes first dose, then 30 minutes",
+       "calculatedDose": 420,
+       "day": "1",
+       "dosage": "420",
+       "drugClass": "targeted",
+       "finalDose": 420,
+       "mechanismOfAction": "HER2 dimerization inhibitor",
+       "monitoring": [
+        "LVEF",
+        "Diarrhea"
+       ],
+       "name": "Pertuzumab",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg"
+      }
+     ],
+     "clinicalNotes": "",
+     "effectiveBsa": 1.98,
+     "patient": {
+      "age": 60,
+      "bsa": 1.98,
+      "cnp": "1960515400012",
+      "creatinineClearance": 88.89,
+      "cycleNumber": 2,
+      "foNumber": "F-breast-tcph-adj",
+      "fullName": "Pacient Testbreast",
+      "height": 178,
+      "sex": "male",
+      "treatmentDate": "2026-12-04",
+      "weight": 80
+     },
+     "premedications": {
+      "antiemetics": [],
+      "gastroprotection": [],
+      "infusionReactionProphylaxis": [],
+      "organProtection": [],
+      "other": []
+     },
+     "preparingPharmacist": "",
+     "regimen": {
+      "biomarkerRequirements": [
+       {
+        "name": "HER2",
+        "required": true,
+        "status": "positive",
+        "testingMethod": "IHC/FISH",
+        "threshold": "IHC 3+ or FISH amplified",
+        "turnaroundTime": "48-72 hours"
+       }
+      ],
+      "category": "adjuvant",
+      "cycles": 6,
+      "description": "Docetaxel, Carboplatin, Trastuzumab, Pertuzumab for adjuvant HER2+ breast cancer",
+      "drugs": [
+       {
+        "administrationDuration": "60 minutes",
+        "day": "1",
+        "dilution": "250-500 mL NS or D5W",
+        "dosage": "75",
+        "drugClass": "chemotherapy",
+        "mechanismOfAction": "Microtubule stabilizer",
+        "name": "Docetaxel",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "administrationDuration": "30-60 minutes",
+        "day": "1",
+        "dilution": "250-500 mL D5W",
+        "dosage": "AUC6",
+        "drugClass": "chemotherapy",
+        "mechanismOfAction": "DNA crosslinking agent",
+        "name": "Carboplatin",
+        "route": "IV",
+        "unit": "AUC"
+       },
+       {
+        "administrationDuration": "90 minutes first dose, then 30 minutes",
+        "day": "1",
+        "dosage": "8 mg/kg loading, then 6 mg/kg",
+        "drugClass": "targeted",
+        "mechanismOfAction": "HER2 receptor antagonist",
+        "monitoring": [
+         "LVEF",
+         "Infusion reactions"
+        ],
+        "name": "Trastuzumab",
+        "route": "IV",
+        "unit": "mg/kg"
+       },
+       {
+        "administrationDuration": "60 minutes first dose, then 30 minutes",
+        "day": "1",
+        "dosage": "840 mg loading, then 420 mg",
+        "drugClass": "targeted",
+        "mechanismOfAction": "HER2 dimerization inhibitor",
+        "monitoring": [
+         "LVEF",
+         "Diarrhea"
+        ],
+        "name": "Pertuzumab",
+        "route": "IV",
+        "unit": "mg"
+       }
+      ],
+      "eligibilityCriteria": {
+       "biomarkers": [
+        "HER2 positive"
+       ],
+       "contraindications": [
+        "LVEF <50%",
+        "Severe hearing impairment"
+       ],
+       "ecogStatus": [
+        0,
+        1
+       ]
+      },
+      "id": "breast-tcph-adj",
+      "lineOfTherapy": "first-line",
+      "mechanismOfAction": "Dual HER2 blockade with chemotherapy backbone",
+      "name": "TCPH (Adjuvant HER2+)",
+      "premedications": [
+       {
+        "category": "corticosteroid",
+        "dosage": "8",
+        "indication": "Hypersensitivity prevention",
+        "isRequired": true,
+        "isStandard": true,
+        "name": "Dexamethasone",
+        "route": "PO",
+        "timing": "12h and 6h before, then day of treatment",
+        "unit": "mg"
+       }
+      ],
+      "responseRates": {
+       "overall": 85,
+       "progressionFreeSurvival": "Not reached at 5 years"
+      },
+      "schedule": "Every 21 days"
+     },
+     "solventGroups": {
+      "groups": [],
+      "individual": []
+     },
+     "verifyingNurse": ""
+    }
+   },
+   "doseWork": {
+    "choices": {
+     "breast-tcph-adj|2": 6,
+     "breast-tcph-adj|3": 420
+    },
+    "inputsKey": "1980|80|60|88.89",
+    "key": "1960515400012|breast-tcph-adj|2",
+    "saved": [
+     {
+      "administrationDuration": "60 minutes",
+      "calculatedDose": 148.5,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "60 minutes",
+       "day": "1",
+       "dilution": "250-500 mL NS or D5W",
+       "dosage": "75",
+       "drugClass": "chemotherapy",
+       "mechanismOfAction": "Microtubule stabilizer",
+       "name": "Docetaxel",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 148.5,
+      "notes": "",
+      "originalDosage": "75",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "administrationDuration": "30-60 minutes",
+      "calculatedDose": 683.34,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "30-60 minutes",
+       "day": "1",
+       "dilution": "250-500 mL D5W",
+       "dosage": "AUC6",
+       "drugClass": "chemotherapy",
+       "mechanismOfAction": "DNA crosslinking agent",
+       "name": "Carboplatin",
+       "route": "IV",
+       "unit": "AUC"
+      },
+      "finalDose": 683.3,
+      "notes": "",
+      "originalDosage": "AUC6",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "administrationDuration": "90 minutes first dose, then 30 minutes",
+      "calculatedDose": 480,
+      "choiceSpec": {
+       "kind": "loading",
+       "options": [
+        {
+         "id": "loading",
+         "value": 8
+        },
+        {
+         "id": "maintenance",
+         "value": 6
+        }
+       ],
+       "suggestedId": "maintenance"
+      },
+      "drug": {
+       "administrationDuration": "90 minutes first dose, then 30 minutes",
+       "day": "1",
+       "dosage": "6",
+       "drugClass": "targeted",
+       "mechanismOfAction": "HER2 receptor antagonist",
+       "monitoring": [
+        "LVEF",
+        "Infusion reactions"
+       ],
+       "name": "Trastuzumab",
+       "route": "IV",
+       "unit": "mg/kg"
+      },
+      "finalDose": 480,
+      "notes": "",
+      "originalDosage": "8 mg/kg loading, then 6 mg/kg",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "administrationDuration": "60 minutes first dose, then 30 minutes",
+      "calculatedDose": 420,
+      "choiceSpec": {
+       "kind": "loading",
+       "options": [
+        {
+         "id": "loading",
+         "value": 840
+        },
+        {
+         "id": "maintenance",
+         "value": 420
+        }
+       ],
+       "suggestedId": "maintenance"
+      },
+      "drug": {
+       "administrationDuration": "60 minutes first dose, then 30 minutes",
+       "day": "1",
+       "dosage": "420",
+       "drugClass": "targeted",
+       "mechanismOfAction": "HER2 dimerization inhibitor",
+       "monitoring": [
+        "LVEF",
+        "Diarrhea"
+       ],
+       "name": "Pertuzumab",
+       "route": "IV",
+       "unit": "mg"
+      },
+      "finalDose": 420,
+      "notes": "",
+      "originalDosage": "840 mg loading, then 420 mg",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     }
+    ]
+   },
+   "isSessionComplete": false,
+   "lastUpdated": "2026-12-04T07:00:00.000Z",
+   "patientData": {
+    "age": "60",
+    "bsa": 1.98,
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "1",
+    "creatinineClearance": 88.89,
+    "creatinineUnit": "mg/dL",
+    "cycleNumber": 2,
+    "effectiveBsa": 1.98,
+    "firstName": "Testbreast",
+    "foNumber": "F-breast-tcph-adj",
+    "fullName": "Pacient Testbreast",
+    "height": "178",
+    "heightUnit": "cm",
+    "lastName": "Pacient",
+    "nextCycleDate": "2026-12-25",
+    "sex": "male",
+    "treatmentDate": "2026-12-04",
+    "weight": "80",
+    "weightUnit": "kg"
+   },
+   "regimenData": {
+    "selectedRegimen": {
+     "biomarkerRequirements": [
+      {
+       "name": "HER2",
+       "required": true,
+       "status": "positive",
+       "testingMethod": "IHC/FISH",
+       "threshold": "IHC 3+ or FISH amplified",
+       "turnaroundTime": "48-72 hours"
+      }
+     ],
+     "category": "adjuvant",
+     "cycles": 6,
+     "description": "Docetaxel, Carboplatin, Trastuzumab, Pertuzumab for adjuvant HER2+ breast cancer",
+     "drugs": [
+      {
+       "administrationDuration": "60 minutes",
+       "day": "1",
+       "dilution": "250-500 mL NS or D5W",
+       "dosage": "75",
+       "drugClass": "chemotherapy",
+       "mechanismOfAction": "Microtubule stabilizer",
+       "name": "Docetaxel",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "30-60 minutes",
+       "day": "1",
+       "dilution": "250-500 mL D5W",
+       "dosage": "AUC6",
+       "drugClass": "chemotherapy",
+       "mechanismOfAction": "DNA crosslinking agent",
+       "name": "Carboplatin",
+       "route": "IV",
+       "unit": "AUC"
+      },
+      {
+       "administrationDuration": "90 minutes first dose, then 30 minutes",
+       "day": "1",
+       "dosage": "8 mg/kg loading, then 6 mg/kg",
+       "drugClass": "targeted",
+       "mechanismOfAction": "HER2 receptor antagonist",
+       "monitoring": [
+        "LVEF",
+        "Infusion reactions"
+       ],
+       "name": "Trastuzumab",
+       "route": "IV",
+       "unit": "mg/kg"
+      },
+      {
+       "administrationDuration": "60 minutes first dose, then 30 minutes",
+       "day": "1",
+       "dosage": "840 mg loading, then 420 mg",
+       "drugClass": "targeted",
+       "mechanismOfAction": "HER2 dimerization inhibitor",
+       "monitoring": [
+        "LVEF",
+        "Diarrhea"
+       ],
+       "name": "Pertuzumab",
+       "route": "IV",
+       "unit": "mg"
+      }
+     ],
+     "eligibilityCriteria": {
+      "biomarkers": [
+       "HER2 positive"
+      ],
+      "contraindications": [
+       "LVEF <50%",
+       "Severe hearing impairment"
+      ],
+      "ecogStatus": [
+       0,
+       1
+      ]
+     },
+     "id": "breast-tcph-adj",
+     "lineOfTherapy": "first-line",
+     "mechanismOfAction": "Dual HER2 blockade with chemotherapy backbone",
+     "name": "TCPH (Adjuvant HER2+)",
+     "premedications": [
+      {
+       "category": "corticosteroid",
+       "dosage": "8",
+       "indication": "Hypersensitivity prevention",
+       "isRequired": true,
+       "isStandard": true,
+       "name": "Dexamethasone",
+       "route": "PO",
+       "timing": "12h and 6h before, then day of treatment",
+       "unit": "mg"
+      }
+     ],
+     "responseRates": {
+      "overall": 85,
+      "progressionFreeSurvival": "Not reached at 5 years"
+     },
+     "schedule": "Every 21 days"
+    }
+   }
+  },
+  "hist": [
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 3, de confirmat)",
+    "cod": "Pacient Testbreast",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   },
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 3, de confirmat)",
+    "cod": "Pacient Testbreast",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   }
+  ],
+  "patients": [
+   {
+    "age": "60",
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Testbreast",
+    "foNumber": "F-breast-tcph-adj",
+    "height": "178",
+    "heightUnit": "cm",
+    "id": "1960515400012",
+    "lastCycle": 2,
+    "lastName": "Pacient",
+    "lastRegimenId": "breast-tcph-adj",
+    "lastRegimenName": "TCPH (Adjuvant HER2+)",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "male",
+    "weight": "80",
+    "weightUnit": "kg"
+   }
+  ],
+  "sheets": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 2,
+    "drugs": [
+     {
+      "day": "1",
+      "dose": 148.5,
+      "duration": "60 minutes",
+      "name": "Docetaxel",
+      "route": "IV",
+      "schemeDose": "75 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     },
+     {
+      "day": "1",
+      "dose": 683.3,
+      "duration": "30-60 minutes",
+      "name": "Carboplatin",
+      "route": "IV",
+      "schemeDose": "AUC6 AUC",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     },
+     {
+      "day": "1",
+      "dose": 480,
+      "duration": "90 minutes first dose, then 30 minutes",
+      "name": "Trastuzumab",
+      "route": "IV",
+      "schemeDose": "6 mg/kg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     },
+     {
+      "day": "1",
+      "dose": 420,
+      "duration": "60 minutes first dose, then 30 minutes",
+      "name": "Pertuzumab",
+      "route": "IV",
+      "schemeDose": "420 mg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Pacient Testbreast",
+    "id": "1796367600000-wde3z",
+    "premeds": [],
+    "regimenId": "breast-tcph-adj",
+    "regimenName": "TCPH (Adjuvant HER2+)",
+    "savedAt": 1796367600000,
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "toasts": [
+  "Fișa de tratament a fost generată cu succes",
+  "Dozele au fost salvate"
+ ]
+}

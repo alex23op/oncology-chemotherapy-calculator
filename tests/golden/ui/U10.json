@@ -1,0 +1,553 @@
+{
+ "case": {
+  "choose": 1,
+  "id": "U10",
+  "patient": "P03-small-old",
+  "regimen": "nccn-sclc-lim-001",
+  "scenario": "c1-opt1"
+ },
+ "docx": {
+  "paragraphs": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
+   "Cisplatin + Etoposide + RT      Ciclul 1 din 4",
+   "DATE PACIENT",
+   "Pacient",
+   "Pacient Testnccnsc",
+   "Nr. F.O.",
+   "F-nccn-sclc-lim-001",
+   "CNP",
+   "2510101400017",
+   "Diagnostic",
+   "Vârstă · sex",
+   "75 ani · Feminin",
+   "Greutate · înălțime",
+   "45 kg · 150 cm",
+   "Suprafață corporală",
+   "1.37 m²",
+   "Clearance creatinină",
+   "49 mL/min",
+   "Data tratamentului",
+   "04.12.2026",
+   "Următorul ciclu",
+   "25.12.2026",
+   "PREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE",
+   "Fără premedicație.",
+   "PROTOCOL CHIMIOTERAPIE",
+   "Nr.",
+   "Medicament",
+   "Doză schemă",
+   "Doză calculată",
+   "Solvent",
+   "Durată",
+   "Adm.",
+   "Ora început / sfârșit",
+   "1",
+   "Cisplatin",
+   "IV · Ziua 1",
+   "Concurrent with radiation therapy · ⚠ Atenție: la clearance-ul creatininei de 49 mL/min datele din aplicație indică o reducere de 50% (aprox. 54.8 mg). Doza NU a fost modificată; decide dacă o reduci.",
+   "80 mg/m²",
+   "109.6 mg",
+   "NaCl 0,9%",
+   "1–2 h",
+   "☐",
+   "…… / ……",
+   "2",
+   "Etoposide",
+   "IV · Zilele 1–3",
+   "⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul.",
+   "100 mg/m²",
+   "137 mg",
+   "NaCl 0,9%",
+   "60 min",
+   "☐",
+   "…… / ……",
+   "OBSERVAȚII",
+   "CERTIFICARE ȘI VALIDARE",
+   "MEDIC",
+   "Semnătură și parafă",
+   "ASISTENT MEDICAL",
+   "Semnătură și parafă",
+   "FARMACIST",
+   "Semnătură și parafă",
+   "Generat 04.12.2026 · Cisplatin + Etoposide + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "suggestedFilename": "fisa-tratament-2510101400017-cisplatin-etoposide-rt-ciclul1-2026-12-04.docx"
+ },
+ "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - Cisplatin + Etoposide + RT\nCalculele de doze\nEditează\nCisplatin\n\n80 mg/m² • IV • Day 1\n\n⚠ Atenție: la clearance-ul creatininei de 49 mL/min datele din aplicație indică o reducere de 50% (aprox. 54.8 mg). Doza NU a fost modificată; decide dacă o reduci.\n\nDoza are interval (60–80 mg/m²). Alegeți doza pentru acest pacient.\n\nLimita inferioară: 60 mg/m²\nLimita superioară: 80 mg/m²\nAltă valoare\n\nDoză aleasă: 80 mg/m²\n\nDoză calculată\n\n109.6 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n109.6 mg\n\nTimp de administrare\n\n1-2 hours\n\nEtoposide\n\n100 mg/m² • IV • Days 1-3\n\n⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul.\n\nDoză calculată\n\n137.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n137.0 mg\n\nTimp de administrare\n\n60 min\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "generateEnabled": true,
+ "savedDoses": [
+  {
+   "adjustments": [
+    "Atenție: la clearance-ul creatininei de 49 mL/min datele din aplicație indică o reducere de 50% (aprox. 54.8 mg). Doza NU a fost modificată; decide dacă o reduci."
+   ],
+   "administrationDuration": "1-2 hours",
+   "calculatedDose": 109.60000000000001,
+   "choiceSpec": {
+    "kind": "range",
+    "max": 80,
+    "min": 60,
+    "options": [
+     {
+      "id": "lower",
+      "value": 60
+     },
+     {
+      "id": "upper",
+      "value": 80
+     }
+    ]
+   },
+   "drug": {
+    "administrationDuration": "1-2 hours",
+    "day": "Day 1",
+    "dilution": "1000 mL NaCl",
+    "dosage": "80",
+    "name": "Cisplatin",
+    "notes": "Concurrent with radiation therapy",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 109.6,
+   "notes": "",
+   "originalDosage": "60-80",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "adjustments": [
+    "Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul."
+   ],
+   "administrationDuration": "60 min",
+   "calculatedDose": 137,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "60 min",
+    "day": "Days 1-3",
+    "dilution": "1000 mL NaCl",
+    "dosage": "100",
+    "name": "Etoposide",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 137,
+   "notes": "",
+   "originalDosage": "100",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  }
+ ],
+ "seed": {
+  "choices": {
+   "nccn-sclc-lim-001|0": 80
+  },
+  "pd": {
+   "age": "75",
+   "bsa": 1.37,
+   "bsaCapEnabled": false,
+   "cnp": "2510101400017",
+   "creatinine": "0.7",
+   "creatinineClearance": 49.33,
+   "creatinineUnit": "mg/dL",
+   "cycleNumber": 1,
+   "effectiveBsa": 1.37,
+   "firstName": "Testnccnsc",
+   "foNumber": "F-nccn-sclc-lim-001",
+   "fullName": "Pacient Testnccnsc",
+   "height": "150",
+   "heightUnit": "cm",
+   "lastName": "Pacient",
+   "sex": "female",
+   "treatmentDate": "2026-12-04",
+   "weight": "45",
+   "weightUnit": "kg"
+  }
+ },
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCisplatin + Etoposide + RT\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPacient Testnccnsc\tNr. F.O.\tF-nccn-sclc-lim-001\nCNP\t2510101400017\tDiagnostic\t\nVârstă · sex\t75 ani · Feminin\tGreutate · înălțime\t45 kg · 150 cm\nSuprafață corporală\t1.37 m²\tClearance creatinină\t49 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCisplatin\nIV · Ziua 1\nConcurrent with radiation therapy · ⚠ Atenție: la clearance-ul creatininei de 49 mL/min datele din aplicație indică o reducere de 50% (aprox. 54.8 mg). Doza NU a fost modificată; decide dacă o reduci.\n\t80 mg/m²\t109.6 mg\tNaCl 0,9%\t1–2 h\t☐\t…… / ……\n2\tEtoposide\nIV · Zilele 1–3\n⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul.\n\t100 mg/m²\t137 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Cisplatin + Etoposide + RT · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "storage": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Mg/K/PO4"
+     }
+    ],
+    "cn": 2,
+    "cod": "Pacient Testnccnsc",
+    "cyn": 4,
+    "da": "2026-12-25",
+    "dur": 120,
+    "fin": false,
+    "id": "cmx8mvz40z3ad",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "nccn-sclc-lim-001",
+    "pr": true,
+    "prot": "Cisplatin + Etoposide + RT [SCLC]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   }
+  ],
+  "form": {
+   "doseData": {
+    "calculations": [
+     {
+      "adjustmentNotes": "⚠ Atenție: la clearance-ul creatininei de 49 mL/min datele din aplicație indică o reducere de 50% (aprox. 54.8 mg). Doza NU a fost modificată; decide dacă o reduci.",
+      "administrationDuration": "1-2 hours",
+      "calculatedDose": 109.60000000000001,
+      "day": "Day 1",
+      "dilution": "1000 mL NaCl",
+      "dosage": "80",
+      "finalDose": 109.6,
+      "name": "Cisplatin",
+      "notes": "Concurrent with radiation therapy",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     },
+     {
+      "adjustmentNotes": "⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul.",
+      "administrationDuration": "60 min",
+      "calculatedDose": 137,
+      "day": "Days 1-3",
+      "dilution": "1000 mL NaCl",
+      "dosage": "100",
+      "finalDose": 137,
+      "name": "Etoposide",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     }
+    ],
+    "treatmentData": {
+     "bsaCapEnabled": false,
+     "calculatedDrugs": [
+      {
+       "adjustmentNotes": "⚠ Atenție: la clearance-ul creatininei de 49 mL/min datele din aplicație indică o reducere de 50% (aprox. 54.8 mg). Doza NU a fost modificată; decide dacă o reduci.",
+       "administrationDuration": "1-2 hours",
+       "calculatedDose": 109.60000000000001,
+       "day": "Day 1",
+       "dilution": "1000 mL NaCl",
+       "dosage": "80",
+       "finalDose": 109.6,
+       "name": "Cisplatin",
+       "notes": "Concurrent with radiation therapy",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      },
+      {
+       "adjustmentNotes": "⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul.",
+       "administrationDuration": "60 min",
+       "calculatedDose": 137,
+       "day": "Days 1-3",
+       "dilution": "1000 mL NaCl",
+       "dosage": "100",
+       "finalDose": 137,
+       "name": "Etoposide",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      }
+     ],
+     "clinicalNotes": "",
+     "effectiveBsa": 1.37,
+     "patient": {
+      "age": 75,
+      "bsa": 1.37,
+      "cnp": "2510101400017",
+      "creatinineClearance": 49.33,
+      "cycleNumber": 1,
+      "foNumber": "F-nccn-sclc-lim-001",
+      "fullName": "Pacient Testnccnsc",
+      "height": 150,
+      "sex": "female",
+      "treatmentDate": "2026-12-04",
+      "weight": 45
+     },
+     "premedications": {
+      "antiemetics": [],
+      "gastroprotection": [],
+      "infusionReactionProphylaxis": [],
+      "organProtection": [],
+      "other": []
+     },
+     "preparingPharmacist": "",
+     "regimen": {
+      "category": "advanced",
+      "cycles": 4,
+      "description": "Limited-stage standard chemoradiation (NCCN 3.2025)",
+      "drugs": [
+       {
+        "administrationDuration": "1-2 hours",
+        "day": "Day 1",
+        "dilution": "1000 mL NaCl",
+        "dosage": "60-80",
+        "name": "Cisplatin",
+        "notes": "Concurrent with radiation therapy",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "administrationDuration": "60 min",
+        "day": "Days 1-3",
+        "dilution": "1000 mL NaCl",
+        "dosage": "100",
+        "name": "Etoposide",
+        "route": "IV",
+        "unit": "mg/m²"
+       }
+      ],
+      "id": "nccn-sclc-lim-001",
+      "name": "Cisplatin + Etoposide + RT",
+      "schedule": "Every 21 days x 4 with concurrent RT",
+      "subtype": "SCLC"
+     },
+     "solventGroups": {
+      "groups": [],
+      "individual": []
+     },
+     "verifyingNurse": ""
+    }
+   },
+   "doseWork": {
+    "choices": {
+     "nccn-sclc-lim-001|0": 80
+    },
+    "inputsKey": "1370|45|75|49.33",
+    "key": "2510101400017|nccn-sclc-lim-001|1",
+    "saved": [
+     {
+      "adjustments": [
+       "Atenție: la clearance-ul creatininei de 49 mL/min datele din aplicație indică o reducere de 50% (aprox. 54.8 mg). Doza NU a fost modificată; decide dacă o reduci."
+      ],
+      "administrationDuration": "1-2 hours",
+      "calculatedDose": 109.60000000000001,
+      "choiceSpec": {
+       "kind": "range",
+       "max": 80,
+       "min": 60,
+       "options": [
+        {
+         "id": "lower",
+         "value": 60
+        },
+        {
+         "id": "upper",
+         "value": 80
+        }
+       ]
+      },
+      "drug": {
+       "administrationDuration": "1-2 hours",
+       "day": "Day 1",
+       "dilution": "1000 mL NaCl",
+       "dosage": "80",
+       "name": "Cisplatin",
+       "notes": "Concurrent with radiation therapy",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 109.6,
+      "notes": "",
+      "originalDosage": "60-80",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "adjustments": [
+       "Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 49 mL/min verifică RCP/protocolul."
+      ],
+      "administrationDuration": "60 min",
+      "calculatedDose": 137,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "60 min",
+       "day": "Days 1-3",
+       "dilution": "1000 mL NaCl",
+       "dosage": "100",
+       "name": "Etoposide",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 137,
+      "notes": "",
+      "originalDosage": "100",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     }
+    ]
+   },
+   "isSessionComplete": false,
+   "lastUpdated": "2026-12-04T07:00:00.000Z",
+   "patientData": {
+    "age": "75",
+    "bsa": 1.37,
+    "bsaCapEnabled": false,
+    "cnp": "2510101400017",
+    "creatinine": "0.7",
+    "creatinineClearance": 49.33,
+    "creatinineUnit": "mg/dL",
+    "cycleNumber": 1,
+    "effectiveBsa": 1.37,
+    "firstName": "Testnccnsc",
+    "foNumber": "F-nccn-sclc-lim-001",
+    "fullName": "Pacient Testnccnsc",
+    "height": "150",
+    "heightUnit": "cm",
+    "lastName": "Pacient",
+    "nextCycleDate": "2026-12-25",
+    "sex": "female",
+    "treatmentDate": "2026-12-04",
+    "weight": "45",
+    "weightUnit": "kg"
+   },
+   "regimenData": {
+    "selectedRegimen": {
+     "category": "advanced",
+     "cycles": 4,
+     "description": "Limited-stage standard chemoradiation (NCCN 3.2025)",
+     "drugs": [
+      {
+       "administrationDuration": "1-2 hours",
+       "day": "Day 1",
+       "dilution": "1000 mL NaCl",
+       "dosage": "60-80",
+       "name": "Cisplatin",
+       "notes": "Concurrent with radiation therapy",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "60 min",
+       "day": "Days 1-3",
+       "dilution": "1000 mL NaCl",
+       "dosage": "100",
+       "name": "Etoposide",
+       "route": "IV",
+       "unit": "mg/m²"
+      }
+     ],
+     "id": "nccn-sclc-lim-001",
+     "name": "Cisplatin + Etoposide + RT",
+     "schedule": "Every 21 days x 4 with concurrent RT",
+     "subtype": "SCLC"
+    }
+   }
+  },
+  "hist": [
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Testnccnsc",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   },
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Testnccnsc",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   }
+  ],
+  "patients": [
+   {
+    "age": "75",
+    "bsaCapEnabled": false,
+    "cnp": "2510101400017",
+    "creatinine": "",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Testnccnsc",
+    "foNumber": "F-nccn-sclc-lim-001",
+    "height": "150",
+    "heightUnit": "cm",
+    "id": "2510101400017",
+    "lastCycle": 1,
+    "lastName": "Pacient",
+    "lastRegimenId": "nccn-sclc-lim-001",
+    "lastRegimenName": "Cisplatin + Etoposide + RT",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "female",
+    "weight": "45",
+    "weightUnit": "kg"
+   }
+  ],
+  "sheets": [
+   {
+    "bsa": 1.37,
+    "cnp": "2510101400017",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 1",
+      "dose": 109.6,
+      "duration": "1-2 hours",
+      "name": "Cisplatin",
+      "route": "IV",
+      "schemeDose": "80 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     },
+     {
+      "day": "Days 1-3",
+      "dose": 137,
+      "duration": "60 min",
+      "name": "Etoposide",
+      "route": "IV",
+      "schemeDose": "100 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Pacient Testnccnsc",
+    "id": "1796367600000-wde3z",
+    "premeds": [],
+    "regimenId": "nccn-sclc-lim-001",
+    "regimenName": "Cisplatin + Etoposide + RT",
+    "savedAt": 1796367600000,
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "toasts": [
+  "Fișa de tratament a fost generată cu succes",
+  "Dozele au fost salvate"
+ ]
+}

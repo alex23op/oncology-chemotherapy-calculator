@@ -1,0 +1,205 @@
+{
+ "dialogs": [
+  "confirm: Fișierul NU este criptat (de exemplu un export dintr-o versiune veche). Îl importați?"
+ ],
+ "idbSnapshots": 1,
+ "keys": {
+  "chemo-app-favorite-regimens": null,
+  "clinical-treatment-data": {
+   "isSessionComplete": false,
+   "supportiveData": {
+    "emetogenicRiskLevel": "minimal",
+    "groupedPremedications": {
+     "groups": [],
+     "individual": []
+    },
+    "selectedAntiemetics": [],
+    "selectedPremedications": []
+   }
+  },
+  "onco_patients_v1": null,
+  "onco_programator_cap": 2,
+  "onco_programator_v1": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 4,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-25",
+    "dur": 120,
+    "fin": false,
+    "id": "cmx8mvz40z3ad",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pr": true,
+    "prot": "AC-T (Neoadjuvant)",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie"
+   },
+   {
+    "an": [],
+    "cln": "",
+    "cn": 1,
+    "cod": "Popescu Ion",
+    "cyn": 6,
+    "da": "2026-10-16",
+    "dur": 180,
+    "fin": false,
+    "id": "a1",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "prot": "AC-T (Neoadjuvant)",
+    "st": "efectuat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "tox": {
+     "nausea": 2,
+     "neutropenia": 3
+    },
+    "trat": "Chimioterapie"
+   },
+   {
+    "an": [],
+    "cln": "reducere 20%",
+    "cn": 2,
+    "cod": "Popescu Ion",
+    "cyn": 6,
+    "da": "2026-11-06",
+    "dur": 180,
+    "fin": false,
+    "id": "a2",
+    "iv": 21,
+    "loc": 1,
+    "mo": "neutropenie",
+    "nt": "",
+    "prot": "AC-T (Neoadjuvant)",
+    "st": "redus",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie"
+   },
+   {
+    "an": [],
+    "cln": "",
+    "cn": 0,
+    "cod": "Popescu Ion",
+    "cyn": 0,
+    "da": "2026-10-01",
+    "dur": 30,
+    "fin": false,
+    "id": "a3",
+    "loc": 0,
+    "mo": "",
+    "nt": "",
+    "prot": "FOLFOX",
+    "rv": 8,
+    "st": "efectuat",
+    "ti": "08:00",
+    "tip": "Imagistică",
+    "trat": ""
+   },
+   {
+    "an": [],
+    "cln": "",
+    "cn": 1,
+    "cod": "Ionescu Maria",
+    "cyn": 0,
+    "da": "2026-12-01",
+    "dur": 180,
+    "fin": false,
+    "id": "b1",
+    "iv": 14,
+    "loc": 2,
+    "mo": "",
+    "nt": "",
+    "prot": "AC-T (Neoadjuvant)",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie"
+   },
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemogramă"
+     },
+     {
+      "d": true,
+      "n": "Creatinină"
+     }
+    ],
+    "cln": "",
+    "cn": 2,
+    "cod": "Ionescu Maria",
+    "cyn": 0,
+    "da": "2026-12-07",
+    "dur": 180,
+    "fin": false,
+    "id": "b2",
+    "iv": 14,
+    "loc": 2,
+    "mo": "",
+    "nt": "",
+    "prot": "AC-T (Neoadjuvant)",
+    "st": "programat",
+    "ti": "09:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie"
+   }
+  ],
+  "onco_programator_v1_b": null,
+  "onco_programator_v1_calc": null,
+  "onco_programator_v1_del": null,
+  "onco_programator_v1_hist": null,
+  "onco_programator_v1_lb": null,
+  "onco_programator_v1_lim": null,
+  "onco_programator_v1_p": null,
+  "onco_programator_v1_prior": null,
+  "onco_programator_v1_view": null,
+  "onco_sheets_v1": null
+ },
+ "lockVisible": false,
+ "pageErrors": 0,
+ "plaintextLeak": [],
+ "quarantined": [],
+ "rawKeyNames": [
+  "i18nextLng",
+  "oc_vault",
+  "ocenc:clinical-treatment-data",
+  "ocenc:ocmeta",
+  "ocenc:onco_programator_cap",
+  "ocenc:onco_programator_v1",
+  "pdfOrientation",
+  "smartNavSettings"
+ ],
+ "snapshotsPlaintext": 0
+}

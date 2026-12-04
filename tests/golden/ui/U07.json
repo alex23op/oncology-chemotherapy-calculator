@@ -1,0 +1,416 @@
+{
+ "case": {
+  "choose": 1,
+  "id": "U07",
+  "patient": "P01-std-f",
+  "regimen": "docetaxel-met",
+  "scenario": "c1-opt1"
+ },
+ "docx": {
+  "paragraphs": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
+   "Docetaxel      Ciclul 1 din 6",
+   "DATE PACIENT",
+   "Pacient",
+   "Pacient Testdoceta",
+   "Nr. F.O.",
+   "F-docetaxel-met",
+   "CNP",
+   "2690304400014",
+   "Diagnostic",
+   "Vârstă · sex",
+   "55 ani · Feminin",
+   "Greutate · înălțime",
+   "65 kg · 165 cm",
+   "Suprafață corporală",
+   "1.72 m²",
+   "Clearance creatinină",
+   "82 mL/min",
+   "Data tratamentului",
+   "04.12.2026",
+   "Următorul ciclu",
+   "25.12.2026",
+   "PREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE",
+   "Fără premedicație.",
+   "PROTOCOL CHIMIOTERAPIE",
+   "Nr.",
+   "Medicament",
+   "Doză schemă",
+   "Doză calculată",
+   "Solvent",
+   "Durată",
+   "Adm.",
+   "Ora început / sfârșit",
+   "1",
+   "Docetaxel",
+   "IV · Ziua 1",
+   "100 mg/m²",
+   "172 mg",
+   "NaCl 0,9%",
+   "1 h",
+   "☐",
+   "…… / ……",
+   "OBSERVAȚII",
+   "CERTIFICARE ȘI VALIDARE",
+   "MEDIC",
+   "Semnătură și parafă",
+   "ASISTENT MEDICAL",
+   "Semnătură și parafă",
+   "FARMACIST",
+   "Semnătură și parafă",
+   "Generat 04.12.2026 · Docetaxel · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "suggestedFilename": "fisa-tratament-2690304400014-docetaxel-ciclul1-2026-12-04.docx"
+ },
+ "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - Docetaxel\nCalculele de doze\nEditează\nDocetaxel\n\n100 mg/m² • IV • Day 1\n\nDoza are interval (75–100 mg/m²). Alegeți doza pentru acest pacient.\n\nLimita inferioară: 75 mg/m²\nLimita superioară: 100 mg/m²\nAltă valoare\n\nDoză aleasă: 100 mg/m²\n\nDoză calculată\n\n172.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n172.0 mg\n\nTimp de administrare\n\n1 hour\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "generateEnabled": true,
+ "savedDoses": [
+  {
+   "administrationDuration": "1 hour",
+   "calculatedDose": 172,
+   "choiceSpec": {
+    "kind": "range",
+    "max": 100,
+    "min": 75,
+    "options": [
+     {
+      "id": "lower",
+      "value": 75
+     },
+     {
+      "id": "upper",
+      "value": 100
+     }
+    ]
+   },
+   "drug": {
+    "administrationDuration": "1 hour",
+    "day": "Day 1",
+    "dilution": "Normal saline 250mL",
+    "dosage": "100",
+    "name": "Docetaxel",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 172,
+   "notes": "",
+   "originalDosage": "75-100",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  }
+ ],
+ "seed": {
+  "choices": {
+   "docetaxel-met|0": 100
+  },
+  "pd": {
+   "age": "55",
+   "bsa": 1.72,
+   "bsaCapEnabled": false,
+   "cnp": "2690304400014",
+   "creatinine": "0.8",
+   "creatinineClearance": 81.53,
+   "creatinineUnit": "mg/dL",
+   "cycleNumber": 1,
+   "effectiveBsa": 1.72,
+   "firstName": "Testdoceta",
+   "foNumber": "F-docetaxel-met",
+   "fullName": "Pacient Testdoceta",
+   "height": "165",
+   "heightUnit": "cm",
+   "lastName": "Pacient",
+   "sex": "female",
+   "treatmentDate": "2026-12-04",
+   "weight": "65",
+   "weightUnit": "kg"
+  }
+ },
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nDocetaxel\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPacient Testdoceta\tNr. F.O.\tF-docetaxel-met\nCNP\t2690304400014\tDiagnostic\t\nVârstă · sex\t55 ani · Feminin\tGreutate · înălțime\t65 kg · 165 cm\nSuprafață corporală\t1.72 m²\tClearance creatinină\t82 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDocetaxel\nIV · Ziua 1\n\t100 mg/m²\t172 mg\tNaCl 0,9%\t1 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Docetaxel · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "storage": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     }
+    ],
+    "cn": 2,
+    "cod": "Pacient Testdoceta",
+    "cyn": 6,
+    "da": "2026-12-25",
+    "dur": 120,
+    "fin": false,
+    "id": "cmx8mvz40z3ad",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "docetaxel-met",
+    "pr": true,
+    "prot": "Docetaxel [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   }
+  ],
+  "form": {
+   "doseData": {
+    "calculations": [
+     {
+      "administrationDuration": "1 hour",
+      "calculatedDose": 172,
+      "day": "Day 1",
+      "dilution": "Normal saline 250mL",
+      "dosage": "100",
+      "finalDose": 172,
+      "name": "Docetaxel",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     }
+    ],
+    "treatmentData": {
+     "bsaCapEnabled": false,
+     "calculatedDrugs": [
+      {
+       "administrationDuration": "1 hour",
+       "calculatedDose": 172,
+       "day": "Day 1",
+       "dilution": "Normal saline 250mL",
+       "dosage": "100",
+       "finalDose": 172,
+       "name": "Docetaxel",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      }
+     ],
+     "clinicalNotes": "",
+     "effectiveBsa": 1.72,
+     "patient": {
+      "age": 55,
+      "bsa": 1.72,
+      "cnp": "2690304400014",
+      "creatinineClearance": 81.53,
+      "cycleNumber": 1,
+      "foNumber": "F-docetaxel-met",
+      "fullName": "Pacient Testdoceta",
+      "height": 165,
+      "sex": "female",
+      "treatmentDate": "2026-12-04",
+      "weight": 65
+     },
+     "premedications": {
+      "antiemetics": [],
+      "gastroprotection": [],
+      "infusionReactionProphylaxis": [],
+      "organProtection": [],
+      "other": []
+     },
+     "preparingPharmacist": "",
+     "regimen": {
+      "category": "metastatic",
+      "cycles": 6,
+      "description": "Single-agent docetaxel for metastatic disease",
+      "drugs": [
+       {
+        "administrationDuration": "1 hour",
+        "day": "Day 1",
+        "dilution": "Normal saline 250mL",
+        "dosage": "75-100",
+        "name": "Docetaxel",
+        "route": "IV",
+        "unit": "mg/m²"
+       }
+      ],
+      "id": "docetaxel-met",
+      "name": "Docetaxel",
+      "schedule": "Every 3 weeks"
+     },
+     "solventGroups": {
+      "groups": [],
+      "individual": []
+     },
+     "verifyingNurse": ""
+    }
+   },
+   "doseWork": {
+    "choices": {
+     "docetaxel-met|0": 100
+    },
+    "inputsKey": "1720|65|55|81.53",
+    "key": "2690304400014|docetaxel-met|1",
+    "saved": [
+     {
+      "administrationDuration": "1 hour",
+      "calculatedDose": 172,
+      "choiceSpec": {
+       "kind": "range",
+       "max": 100,
+       "min": 75,
+       "options": [
+        {
+         "id": "lower",
+         "value": 75
+        },
+        {
+         "id": "upper",
+         "value": 100
+        }
+       ]
+      },
+      "drug": {
+       "administrationDuration": "1 hour",
+       "day": "Day 1",
+       "dilution": "Normal saline 250mL",
+       "dosage": "100",
+       "name": "Docetaxel",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 172,
+      "notes": "",
+      "originalDosage": "75-100",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     }
+    ]
+   },
+   "isSessionComplete": false,
+   "lastUpdated": "2026-12-04T07:00:00.000Z",
+   "patientData": {
+    "age": "55",
+    "bsa": 1.72,
+    "bsaCapEnabled": false,
+    "cnp": "2690304400014",
+    "creatinine": "0.8",
+    "creatinineClearance": 81.53,
+    "creatinineUnit": "mg/dL",
+    "cycleNumber": 1,
+    "effectiveBsa": 1.72,
+    "firstName": "Testdoceta",
+    "foNumber": "F-docetaxel-met",
+    "fullName": "Pacient Testdoceta",
+    "height": "165",
+    "heightUnit": "cm",
+    "lastName": "Pacient",
+    "nextCycleDate": "2026-12-25",
+    "sex": "female",
+    "treatmentDate": "2026-12-04",
+    "weight": "65",
+    "weightUnit": "kg"
+   },
+   "regimenData": {
+    "selectedRegimen": {
+     "category": "metastatic",
+     "cycles": 6,
+     "description": "Single-agent docetaxel for metastatic disease",
+     "drugs": [
+      {
+       "administrationDuration": "1 hour",
+       "day": "Day 1",
+       "dilution": "Normal saline 250mL",
+       "dosage": "75-100",
+       "name": "Docetaxel",
+       "route": "IV",
+       "unit": "mg/m²"
+      }
+     ],
+     "id": "docetaxel-met",
+     "name": "Docetaxel",
+     "schedule": "Every 3 weeks"
+    }
+   }
+  },
+  "hist": [
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Testdoceta",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   },
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Testdoceta",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   }
+  ],
+  "patients": [
+   {
+    "age": "55",
+    "bsaCapEnabled": false,
+    "cnp": "2690304400014",
+    "creatinine": "",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Testdoceta",
+    "foNumber": "F-docetaxel-met",
+    "height": "165",
+    "heightUnit": "cm",
+    "id": "2690304400014",
+    "lastCycle": 1,
+    "lastName": "Pacient",
+    "lastRegimenId": "docetaxel-met",
+    "lastRegimenName": "Docetaxel",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "female",
+    "weight": "65",
+    "weightUnit": "kg"
+   }
+  ],
+  "sheets": [
+   {
+    "bsa": 1.72,
+    "cnp": "2690304400014",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 1",
+      "dose": 172,
+      "duration": "1 hour",
+      "name": "Docetaxel",
+      "route": "IV",
+      "schemeDose": "100 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Pacient Testdoceta",
+    "id": "1796367600000-wde3z",
+    "premeds": [],
+    "regimenId": "docetaxel-met",
+    "regimenName": "Docetaxel",
+    "savedAt": 1796367600000,
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "toasts": [
+  "Fișa de tratament a fost generată cu succes",
+  "Dozele au fost salvate"
+ ]
+}

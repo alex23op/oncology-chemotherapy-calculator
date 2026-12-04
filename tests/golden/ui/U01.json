@@ -1,0 +1,986 @@
+{
+ "case": {
+  "id": "U01",
+  "patient": "P02-std-m",
+  "pev": {
+   "meds": [
+    "Ondansetron",
+    "Dexametazonă"
+   ],
+   "solvent": "Ser fiziologic 0.9% 100ml"
+  },
+  "regimen": "gi-colorectal-003"
+ },
+ "docx": {
+  "paragraphs": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
+   "mFOLFOX6      Ciclul 1 din 12",
+   "DATE PACIENT",
+   "Pacient",
+   "Pacient Testgicolo",
+   "Nr. F.O.",
+   "F-gi-colorectal-003",
+   "CNP",
+   "1960515400012",
+   "Diagnostic",
+   "Vârstă · sex",
+   "60 ani · Masculin",
+   "Greutate · înălțime",
+   "80 kg · 178 cm",
+   "Suprafață corporală",
+   "1.98 m²",
+   "Clearance creatinină",
+   "89 mL/min",
+   "Data tratamentului",
+   "04.12.2026",
+   "Următorul ciclu",
+   "18.12.2026",
+   "PREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE",
+   "Adm.",
+   "Medicament",
+   "Doză",
+   "Cale",
+   "Moment / observații",
+   "PEV 1 · NaCl 0,9% 100 mL",
+   "☐",
+   "Ondansetron",
+   "8 mg",
+   "IV",
+   "cu 30 min înainte de chimioterapie",
+   "☐",
+   "Dexametazonă",
+   "8 mg",
+   "IV",
+   "cu 30 min înainte de chimioterapie",
+   "PROTOCOL CHIMIOTERAPIE",
+   "Nr.",
+   "Medicament",
+   "Doză schemă",
+   "Doză calculată",
+   "Solvent",
+   "Durată",
+   "Adm.",
+   "Ora început / sfârșit",
+   "1",
+   "Oxaliplatin",
+   "IV · Ziua 1",
+   "Use only Glucose 5%, neurotoxicity monitoring",
+   "85 mg/m²",
+   "168.3 mg",
+   "Glucoză 5%",
+   "2 h",
+   "☐",
+   "…… / ……",
+   "2",
+   "Leucovorin",
+   "IV · Ziua 1",
+   "fără verificare de doză maximă în aplicație",
+   "400 mg/m²",
+   "792 mg",
+   "NaCl 0,9%",
+   "2 h",
+   "☐",
+   "…… / ……",
+   "3",
+   "5-Fluorouracil",
+   "IV · Ziua 1",
+   "Bolus, omit if hematologic toxicity",
+   "400 mg/m²",
+   "792 mg",
+   "NaCl 0,9%",
+   "2–5 min",
+   "☐",
+   "…… / ……",
+   "4",
+   "5-Fluorouracil",
+   "IV · Zilele 1–3",
+   "Continuous infusion, DPD testing recommended",
+   "2400 mg/m²",
+   "4752 mg",
+   "NaCl 0,9%",
+   "46 h",
+   "☐",
+   "…… / ……",
+   "OBSERVAȚII",
+   "CERTIFICARE ȘI VALIDARE",
+   "MEDIC",
+   "Semnătură și parafă",
+   "ASISTENT MEDICAL",
+   "Semnătură și parafă",
+   "FARMACIST",
+   "Semnătură și parafă",
+   "Generat 04.12.2026 · mFOLFOX6 · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "suggestedFilename": "fisa-tratament-1960515400012-mfolfox6-ciclul1-2026-12-04.docx"
+ },
+ "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - mFOLFOX6\nCalculele de doze\nEditează\n\nDoze cumulative (antracicline, oxaliplatin, bleomicină, mitomicină)\n\nOxaliplatină: 85 planificat mg/m² (limita 850, 10%)\n\nLimita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.\n\nOxaliplatin\n\n85 mg/m² • IV • Day 1\n\nDoză calculată\n\n168.3 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n168.3 mg\n\nTimp de administrare\n\n2 h\n\nLeucovorin\n\n400 mg/m² • IV • Day 1\n\nFără verificare de doză maximă în aplicație pentru acest medicament.\n\nDoză calculată\n\n792.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n792.0 mg\n\nTimp de administrare\n\n2 h\n\n5-Fluorouracil\n\n400 mg/m² • IV • Day 1\n\nDoză calculată\n\n792.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n792.0 mg\n\nTimp de administrare\n\n2-5 minutes\n\n5-Fluorouracil\n\n2400 mg/m² • IV • Days 1-3\n\nDoză calculată\n\n4752.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n4752.0 mg\n\nTimp de administrare\n\n46 h\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 18/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "generateEnabled": true,
+ "savedDoses": [
+  {
+   "administrationDuration": "2 h",
+   "calculatedDose": 168.3,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "2 h",
+    "availableSolvents": [
+     "D5W"
+    ],
+    "availableVolumes": [
+     250,
+     500
+    ],
+    "day": "Day 1",
+    "dilution": "250-500 mL D5W",
+    "dosage": "85",
+    "drugClass": "chemotherapy",
+    "name": "Oxaliplatin",
+    "notes": "Use only Glucose 5%, neurotoxicity monitoring",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 168.3,
+   "notes": "",
+   "originalDosage": "85",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "D5W",
+   "selectedVolume": 250,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "administrationDuration": "2 h",
+   "calculatedDose": 792,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "2 h",
+    "availableSolvents": [
+     "NS",
+     "D5W"
+    ],
+    "availableVolumes": [
+     100,
+     250,
+     500
+    ],
+    "day": "Day 1",
+    "dosage": "400",
+    "drugClass": "chemotherapy",
+    "name": "Leucovorin",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 792,
+   "notes": "",
+   "originalDosage": "400",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "NS",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "administrationDuration": "2-5 minutes",
+   "calculatedDose": 792,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "2-5 minutes",
+    "day": "Day 1",
+    "dosage": "400",
+    "drugClass": "chemotherapy",
+    "name": "5-Fluorouracil",
+    "notes": "Bolus, omit if hematologic toxicity",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 792,
+   "notes": "",
+   "originalDosage": "400",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "administrationDuration": "46 h",
+   "calculatedDose": 4752,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "46 h",
+    "day": "Days 1-3",
+    "dosage": "2400",
+    "drugClass": "chemotherapy",
+    "name": "5-Fluorouracil",
+    "notes": "Continuous infusion, DPD testing recommended",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 4752,
+   "notes": "",
+   "originalDosage": "2400",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  }
+ ],
+ "seed": {
+  "choices": {},
+  "pd": {
+   "age": "60",
+   "bsa": 1.98,
+   "bsaCapEnabled": false,
+   "cnp": "1960515400012",
+   "creatinine": "1",
+   "creatinineClearance": 88.89,
+   "creatinineUnit": "mg/dL",
+   "cycleNumber": 1,
+   "effectiveBsa": 1.98,
+   "firstName": "Testgicolo",
+   "foNumber": "F-gi-colorectal-003",
+   "fullName": "Pacient Testgicolo",
+   "height": "178",
+   "heightUnit": "cm",
+   "lastName": "Pacient",
+   "sex": "male",
+   "treatmentDate": "2026-12-04",
+   "weight": "80",
+   "weightUnit": "kg"
+  }
+ },
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nmFOLFOX6\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPacient Testgicolo\tNr. F.O.\tF-gi-colorectal-003\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nADM.\tMEDICAMENT\tDOZĂ\tCALE\tMOMENT / OBSERVAȚII\nPEV 1 · NaCl 0,9% 100 mL\n☐\tOndansetron\t8 mg\tIV\tcu 30 min înainte de chimioterapie\n☐\tDexametazonă\t8 mg\tIV\tcu 30 min înainte de chimioterapie\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\nUse only Glucose 5%, neurotoxicity monitoring\n\t85 mg/m²\t168.3 mg\tGlucoză 5%\t2 h\t☐\t…… / ……\n2\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Ziua 1\nBolus, omit if hematologic toxicity\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\nContinuous infusion, DPD testing recommended\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · mFOLFOX6 · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "storage": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "CEA"
+     }
+    ],
+    "cn": 2,
+    "cod": "Pacient Testgicolo",
+    "cyn": 12,
+    "da": "2026-12-18",
+    "dur": 120,
+    "fin": false,
+    "id": "cmx8mvz40z3ad",
+    "iv": 14,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "gi-colorectal-003",
+    "pr": true,
+    "prot": "mFOLFOX6 [Colorectal]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   }
+  ],
+  "form": {
+   "doseData": {
+    "calculations": [
+     {
+      "administrationDuration": "2 h",
+      "availableSolvents": [
+       "D5W"
+      ],
+      "availableVolumes": [
+       250,
+       500
+      ],
+      "calculatedDose": 168.3,
+      "day": "Day 1",
+      "dilution": "250-500 mL D5W",
+      "dosage": "85",
+      "drugClass": "chemotherapy",
+      "finalDose": 168.3,
+      "name": "Oxaliplatin",
+      "notes": "Use only Glucose 5%, neurotoxicity monitoring",
+      "route": "IV",
+      "solvent": "D5W",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "2 h",
+      "availableSolvents": [
+       "NS",
+       "D5W"
+      ],
+      "availableVolumes": [
+       100,
+       250,
+       500
+      ],
+      "calculatedDose": 792,
+      "day": "Day 1",
+      "dosage": "400",
+      "drugClass": "chemotherapy",
+      "finalDose": 792,
+      "name": "Leucovorin",
+      "route": "IV",
+      "solvent": "NS",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "2-5 minutes",
+      "calculatedDose": 792,
+      "day": "Day 1",
+      "dosage": "400",
+      "drugClass": "chemotherapy",
+      "finalDose": 792,
+      "name": "5-Fluorouracil",
+      "notes": "Bolus, omit if hematologic toxicity",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "46 h",
+      "calculatedDose": 4752,
+      "day": "Days 1-3",
+      "dosage": "2400",
+      "drugClass": "chemotherapy",
+      "finalDose": 4752,
+      "name": "5-Fluorouracil",
+      "notes": "Continuous infusion, DPD testing recommended",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     }
+    ],
+    "treatmentData": {
+     "bsaCapEnabled": false,
+     "calculatedDrugs": [
+      {
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "D5W"
+       ],
+       "availableVolumes": [
+        250,
+        500
+       ],
+       "calculatedDose": 168.3,
+       "day": "Day 1",
+       "dilution": "250-500 mL D5W",
+       "dosage": "85",
+       "drugClass": "chemotherapy",
+       "finalDose": 168.3,
+       "name": "Oxaliplatin",
+       "notes": "Use only Glucose 5%, neurotoxicity monitoring",
+       "route": "IV",
+       "solvent": "D5W",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "NS",
+        "D5W"
+       ],
+       "availableVolumes": [
+        100,
+        250,
+        500
+       ],
+       "calculatedDose": 792,
+       "day": "Day 1",
+       "dosage": "400",
+       "drugClass": "chemotherapy",
+       "finalDose": 792,
+       "name": "Leucovorin",
+       "route": "IV",
+       "solvent": "NS",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "2-5 minutes",
+       "calculatedDose": 792,
+       "day": "Day 1",
+       "dosage": "400",
+       "drugClass": "chemotherapy",
+       "finalDose": 792,
+       "name": "5-Fluorouracil",
+       "notes": "Bolus, omit if hematologic toxicity",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "46 h",
+       "calculatedDose": 4752,
+       "day": "Days 1-3",
+       "dosage": "2400",
+       "drugClass": "chemotherapy",
+       "finalDose": 4752,
+       "name": "5-Fluorouracil",
+       "notes": "Continuous infusion, DPD testing recommended",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      }
+     ],
+     "clinicalNotes": "",
+     "effectiveBsa": 1.98,
+     "patient": {
+      "age": 60,
+      "bsa": 1.98,
+      "cnp": "1960515400012",
+      "creatinineClearance": 88.89,
+      "cycleNumber": 1,
+      "foNumber": "F-gi-colorectal-003",
+      "fullName": "Pacient Testgicolo",
+      "height": 178,
+      "sex": "male",
+      "treatmentDate": "2026-12-04",
+      "weight": 80
+     },
+     "premedications": {
+      "antiemetics": [],
+      "gastroprotection": [],
+      "infusionReactionProphylaxis": [],
+      "organProtection": [],
+      "other": []
+     },
+     "preparingPharmacist": "",
+     "regimen": {
+      "category": "metastatic",
+      "cycles": 12,
+      "description": "Colorectal metastatic first-line (HSE/NCCP, NCCN 3.2025)",
+      "drugs": [
+       {
+        "administrationDuration": "2 h",
+        "availableSolvents": [
+         "D5W"
+        ],
+        "availableVolumes": [
+         250,
+         500
+        ],
+        "day": "Day 1",
+        "dilution": "250-500 mL D5W",
+        "dosage": "85",
+        "drugClass": "chemotherapy",
+        "name": "Oxaliplatin",
+        "notes": "Use only Glucose 5%, neurotoxicity monitoring",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "administrationDuration": "2 h",
+        "availableSolvents": [
+         "NS",
+         "D5W"
+        ],
+        "availableVolumes": [
+         100,
+         250,
+         500
+        ],
+        "day": "Day 1",
+        "dosage": "400",
+        "drugClass": "chemotherapy",
+        "name": "Leucovorin",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "administrationDuration": "2-5 minutes",
+        "day": "Day 1",
+        "dosage": "400",
+        "drugClass": "chemotherapy",
+        "name": "5-Fluorouracil",
+        "notes": "Bolus, omit if hematologic toxicity",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "administrationDuration": "46 h",
+        "day": "Days 1-3",
+        "dosage": "2400",
+        "drugClass": "chemotherapy",
+        "name": "5-Fluorouracil",
+        "notes": "Continuous infusion, DPD testing recommended",
+        "route": "IV",
+        "unit": "mg/m²"
+       }
+      ],
+      "eligibilityCriteria": {
+       "ecogStatus": [
+        0,
+        1,
+        2
+       ]
+      },
+      "id": "gi-colorectal-003",
+      "lineOfTherapy": "first-line",
+      "name": "mFOLFOX6",
+      "schedule": "q14d",
+      "subtype": "Colorectal"
+     },
+     "solventGroups": {
+      "groups": [
+       {
+        "id": "group-1796367600000",
+        "medications": [
+         {
+          "category": "Antagonist al receptorilor 5-HT3",
+          "class": "Antagonist serotoninergic",
+          "dosage": "8",
+          "drugSpecific": [
+           "cisplatin",
+           "carboplatin",
+           "doxorubicin",
+           "cyclophosphamide"
+          ],
+          "evidenceLevel": "IA",
+          "indication": "Prevenția greței și vărsăturilor acute induse de chimioterapie",
+          "isRequired": true,
+          "isStandard": true,
+          "name": "Ondansetron",
+          "rationale": "Medicament de primă linie pentru prevenția emezei acute în schemele cu risc emetogen moderat sau înalt",
+          "route": "IV",
+          "solvent": null,
+          "timing": "cu 30 min înainte de chimioterapie",
+          "unit": "mg"
+         },
+         {
+          "category": "Corticosteroid",
+          "class": "Antiinflamator",
+          "dosage": "8",
+          "drugSpecific": [
+           "paclitaxel",
+           "docetaxel",
+           "carboplatin",
+           "oxaliplatin",
+           "cisplatin",
+           "doxorubicin",
+           "cyclophosphamide"
+          ],
+          "evidenceLevel": "IA",
+          "indication": "Prevenția greței și vărsăturilor induse de chimioterapie; prevenția reacțiilor de hipersensibilitate",
+          "isRequired": true,
+          "isStandard": true,
+          "name": "Dexametazonă",
+          "rationale": "Efect antiemetic sinergic, reduce emeza tardivă și previne reacțiile severe de hipersensibilitate",
+          "route": "IV",
+          "solvent": null,
+          "timing": "cu 30 min înainte de chimioterapie",
+          "unit": "mg"
+         }
+        ],
+        "notes": "",
+        "solvent": "Soluție NaCl 0.9% 100ml"
+       }
+      ],
+      "individual": []
+     },
+     "verifyingNurse": ""
+    }
+   },
+   "doseWork": {
+    "choices": {},
+    "inputsKey": "1980|80|60|88.89",
+    "key": "1960515400012|gi-colorectal-003|1",
+    "saved": [
+     {
+      "administrationDuration": "2 h",
+      "calculatedDose": 168.3,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "D5W"
+       ],
+       "availableVolumes": [
+        250,
+        500
+       ],
+       "day": "Day 1",
+       "dilution": "250-500 mL D5W",
+       "dosage": "85",
+       "drugClass": "chemotherapy",
+       "name": "Oxaliplatin",
+       "notes": "Use only Glucose 5%, neurotoxicity monitoring",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 168.3,
+      "notes": "",
+      "originalDosage": "85",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "D5W",
+      "selectedVolume": 250,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "administrationDuration": "2 h",
+      "calculatedDose": 792,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "NS",
+        "D5W"
+       ],
+       "availableVolumes": [
+        100,
+        250,
+        500
+       ],
+       "day": "Day 1",
+       "dosage": "400",
+       "drugClass": "chemotherapy",
+       "name": "Leucovorin",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 792,
+      "notes": "",
+      "originalDosage": "400",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "NS",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "administrationDuration": "2-5 minutes",
+      "calculatedDose": 792,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "2-5 minutes",
+       "day": "Day 1",
+       "dosage": "400",
+       "drugClass": "chemotherapy",
+       "name": "5-Fluorouracil",
+       "notes": "Bolus, omit if hematologic toxicity",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 792,
+      "notes": "",
+      "originalDosage": "400",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "administrationDuration": "46 h",
+      "calculatedDose": 4752,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "46 h",
+       "day": "Days 1-3",
+       "dosage": "2400",
+       "drugClass": "chemotherapy",
+       "name": "5-Fluorouracil",
+       "notes": "Continuous infusion, DPD testing recommended",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 4752,
+      "notes": "",
+      "originalDosage": "2400",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     }
+    ]
+   },
+   "isSessionComplete": false,
+   "lastUpdated": "2026-12-04T07:00:00.000Z",
+   "patientData": {
+    "age": "60",
+    "bsa": 1.98,
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "1",
+    "creatinineClearance": 88.89,
+    "creatinineUnit": "mg/dL",
+    "cycleNumber": 1,
+    "effectiveBsa": 1.98,
+    "firstName": "Testgicolo",
+    "foNumber": "F-gi-colorectal-003",
+    "fullName": "Pacient Testgicolo",
+    "height": "178",
+    "heightUnit": "cm",
+    "lastName": "Pacient",
+    "nextCycleDate": "2026-12-18",
+    "sex": "male",
+    "treatmentDate": "2026-12-04",
+    "weight": "80",
+    "weightUnit": "kg"
+   },
+   "regimenData": {
+    "selectedRegimen": {
+     "category": "metastatic",
+     "cycles": 12,
+     "description": "Colorectal metastatic first-line (HSE/NCCP, NCCN 3.2025)",
+     "drugs": [
+      {
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "D5W"
+       ],
+       "availableVolumes": [
+        250,
+        500
+       ],
+       "day": "Day 1",
+       "dilution": "250-500 mL D5W",
+       "dosage": "85",
+       "drugClass": "chemotherapy",
+       "name": "Oxaliplatin",
+       "notes": "Use only Glucose 5%, neurotoxicity monitoring",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "NS",
+        "D5W"
+       ],
+       "availableVolumes": [
+        100,
+        250,
+        500
+       ],
+       "day": "Day 1",
+       "dosage": "400",
+       "drugClass": "chemotherapy",
+       "name": "Leucovorin",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "2-5 minutes",
+       "day": "Day 1",
+       "dosage": "400",
+       "drugClass": "chemotherapy",
+       "name": "5-Fluorouracil",
+       "notes": "Bolus, omit if hematologic toxicity",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "46 h",
+       "day": "Days 1-3",
+       "dosage": "2400",
+       "drugClass": "chemotherapy",
+       "name": "5-Fluorouracil",
+       "notes": "Continuous infusion, DPD testing recommended",
+       "route": "IV",
+       "unit": "mg/m²"
+      }
+     ],
+     "eligibilityCriteria": {
+      "ecogStatus": [
+       0,
+       1,
+       2
+      ]
+     },
+     "id": "gi-colorectal-003",
+     "lineOfTherapy": "first-line",
+     "name": "mFOLFOX6",
+     "schedule": "q14d",
+     "subtype": "Colorectal"
+    }
+   },
+   "supportiveData": {
+    "emetogenicRiskLevel": "moderate",
+    "groupedPremedications": {
+     "groups": [
+      {
+       "id": "group-1796367600000",
+       "medications": [
+        {
+         "category": "Antagonist al receptorilor 5-HT3",
+         "class": "Antagonist serotoninergic",
+         "dosage": "8",
+         "drugSpecific": [
+          "cisplatin",
+          "carboplatin",
+          "doxorubicin",
+          "cyclophosphamide"
+         ],
+         "evidenceLevel": "IA",
+         "indication": "Prevenția greței și vărsăturilor acute induse de chimioterapie",
+         "isRequired": true,
+         "isStandard": true,
+         "name": "Ondansetron",
+         "rationale": "Medicament de primă linie pentru prevenția emezei acute în schemele cu risc emetogen moderat sau înalt",
+         "route": "IV",
+         "solvent": null,
+         "timing": "cu 30 min înainte de chimioterapie",
+         "unit": "mg"
+        },
+        {
+         "category": "Corticosteroid",
+         "class": "Antiinflamator",
+         "dosage": "8",
+         "drugSpecific": [
+          "paclitaxel",
+          "docetaxel",
+          "carboplatin",
+          "oxaliplatin",
+          "cisplatin",
+          "doxorubicin",
+          "cyclophosphamide"
+         ],
+         "evidenceLevel": "IA",
+         "indication": "Prevenția greței și vărsăturilor induse de chimioterapie; prevenția reacțiilor de hipersensibilitate",
+         "isRequired": true,
+         "isStandard": true,
+         "name": "Dexametazonă",
+         "rationale": "Efect antiemetic sinergic, reduce emeza tardivă și previne reacțiile severe de hipersensibilitate",
+         "route": "IV",
+         "solvent": null,
+         "timing": "cu 30 min înainte de chimioterapie",
+         "unit": "mg"
+        }
+       ],
+       "notes": "",
+       "solvent": "Soluție NaCl 0.9% 100ml"
+      }
+     ],
+     "individual": []
+    },
+    "selectedAntiemetics": [],
+    "selectedPremedications": []
+   }
+  },
+  "hist": [
+   {
+    "a": "propusă din calculator (18.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Testgicolo",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   },
+   {
+    "a": "propusă din calculator (18.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Testgicolo",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   }
+  ],
+  "patients": [
+   {
+    "age": "60",
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Testgicolo",
+    "foNumber": "F-gi-colorectal-003",
+    "height": "178",
+    "heightUnit": "cm",
+    "id": "1960515400012",
+    "lastCycle": 1,
+    "lastName": "Pacient",
+    "lastRegimenId": "gi-colorectal-003",
+    "lastRegimenName": "mFOLFOX6",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "male",
+    "weight": "80",
+    "weightUnit": "kg"
+   }
+  ],
+  "sheets": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 1",
+      "dose": 168.3,
+      "duration": "2 h",
+      "name": "Oxaliplatin",
+      "route": "IV",
+      "schemeDose": "85 mg/m²",
+      "solvent": "D5W",
+      "unit": "mg"
+     },
+     {
+      "day": "Day 1",
+      "dose": 792,
+      "duration": "2 h",
+      "name": "Leucovorin",
+      "route": "IV",
+      "schemeDose": "400 mg/m²",
+      "solvent": "NS",
+      "unit": "mg"
+     },
+     {
+      "day": "Day 1",
+      "dose": 792,
+      "duration": "2-5 minutes",
+      "name": "5-Fluorouracil",
+      "route": "IV",
+      "schemeDose": "400 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     },
+     {
+      "day": "Days 1-3",
+      "dose": 4752,
+      "duration": "46 h",
+      "name": "5-Fluorouracil",
+      "route": "IV",
+      "schemeDose": "2400 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Pacient Testgicolo",
+    "id": "1796367600000-wde3z",
+    "premeds": [],
+    "regimenId": "gi-colorectal-003",
+    "regimenName": "mFOLFOX6",
+    "savedAt": 1796367600000,
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "toasts": [
+  "Fișa de tratament a fost generată cu succes",
+  "Dozele au fost salvate"
+ ]
+}

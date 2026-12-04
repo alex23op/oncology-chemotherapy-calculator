@@ -1,0 +1,555 @@
+{
+ "case": {
+  "id": "U06",
+  "patient": "P05-crcl40",
+  "regimen": "gi-colorectal-009"
+ },
+ "docx": {
+  "paragraphs": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
+   "CAPEOX      Ciclul 1 din 8",
+   "DATE PACIENT",
+   "Pacient",
+   "Pacient Testgicolo",
+   "Nr. F.O.",
+   "F-gi-colorectal-009",
+   "CNP",
+   "1480303400019",
+   "Diagnostic",
+   "Vârstă · sex",
+   "78 ani · Masculin",
+   "Greutate · înălțime",
+   "70 kg · 170 cm",
+   "Suprafață corporală",
+   "1.81 m²",
+   "Clearance creatinină",
+   "38 mL/min",
+   "Data tratamentului",
+   "04.12.2026",
+   "Următorul ciclu",
+   "25.12.2026",
+   "PREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE",
+   "Fără premedicație.",
+   "PROTOCOL CHIMIOTERAPIE",
+   "Nr.",
+   "Medicament",
+   "Doză schemă",
+   "Doză calculată",
+   "Solvent",
+   "Durată",
+   "Adm.",
+   "Ora început / sfârșit",
+   "1",
+   "Oxaliplatin",
+   "IV · Ziua 1",
+   "⚠ Aplicația nu are regulă renală pentru Oxaliplatin; la clearance-ul creatininei de 38 mL/min verifică RCP/protocolul.",
+   "130 mg/m²",
+   "235.3 mg",
+   "Glucoză 5%",
+   "2 h",
+   "☐",
+   "…… / ……",
+   "2",
+   "Capecitabine",
+   "PO · Zilele 1–14",
+   "Twice daily, with food, DPD testing recommended · ⚠ Atenție: la clearance-ul creatininei de 38 mL/min datele din aplicație indică o reducere de 25% (aprox. 1357.5 mg). Doza NU a fost modificată; decide dacă o reduci.",
+   "1000 mg/m²",
+   "1810 mg",
+   "NaCl 0,9%",
+   "–",
+   "☐",
+   "…… / ……",
+   "OBSERVAȚII",
+   "CERTIFICARE ȘI VALIDARE",
+   "MEDIC",
+   "Semnătură și parafă",
+   "ASISTENT MEDICAL",
+   "Semnătură și parafă",
+   "FARMACIST",
+   "Semnătură și parafă",
+   "Generat 04.12.2026 · CAPEOX · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "suggestedFilename": "fisa-tratament-1480303400019-capeox-ciclul1-2026-12-04.docx"
+ },
+ "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - CAPEOX\nCalculele de doze\nEditează\n\nDoze cumulative (antracicline, oxaliplatin, bleomicină, mitomicină)\n\nOxaliplatină: 130 planificat mg/m² (limita 850, 15%)\n\nLimita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.\n\nOxaliplatin\n\n130 mg/m² • IV • Day 1\n\n⚠ Aplicația nu are regulă renală pentru Oxaliplatin; la clearance-ul creatininei de 38 mL/min verifică RCP/protocolul.\n\nDoză calculată\n\n235.3 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n235.3 mg\n\nTimp de administrare\n\n2 h\n\nCapecitabine\n\n1000 mg/m² • PO • Days 1-14\n\n⚠ Atenție: la clearance-ul creatininei de 38 mL/min datele din aplicație indică o reducere de 25% (aprox. 1357.5 mg). Doza NU a fost modificată; decide dacă o reduci.\n\nDoză calculată\n\n1810.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n1810.0 mg\n\nTimp de administrare\n\n-\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "generateEnabled": true,
+ "savedDoses": [
+  {
+   "adjustments": [
+    "Aplicația nu are regulă renală pentru Oxaliplatin; la clearance-ul creatininei de 38 mL/min verifică RCP/protocolul."
+   ],
+   "administrationDuration": "2 h",
+   "calculatedDose": 235.3,
+   "choiceSpec": null,
+   "drug": {
+    "administrationDuration": "2 h",
+    "availableSolvents": [
+     "D5W"
+    ],
+    "availableVolumes": [
+     250,
+     500
+    ],
+    "day": "Day 1",
+    "dosage": "130",
+    "drugClass": "chemotherapy",
+    "name": "Oxaliplatin",
+    "route": "IV",
+    "unit": "mg/m²"
+   },
+   "finalDose": 235.3,
+   "notes": "",
+   "originalDosage": "130",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "D5W",
+   "selectedVolume": 250,
+   "solvent": "Normal Saline 0.9%"
+  },
+  {
+   "adjustments": [
+    "Atenție: la clearance-ul creatininei de 38 mL/min datele din aplicație indică o reducere de 25% (aprox. 1357.5 mg). Doza NU a fost modificată; decide dacă o reduci."
+   ],
+   "calculatedDose": 1810,
+   "choiceSpec": null,
+   "drug": {
+    "day": "Days 1-14",
+    "dosage": "1000",
+    "drugClass": "chemotherapy",
+    "name": "Capecitabine",
+    "notes": "Twice daily, with food, DPD testing recommended",
+    "route": "PO",
+    "unit": "mg/m²"
+   },
+   "finalDose": 1810,
+   "notes": "",
+   "originalDosage": "1000",
+   "pendingChoice": false,
+   "reductionPercentage": 0,
+   "selected": true,
+   "selectedSolventType": "Normal Saline 0.9%",
+   "selectedVolume": 100,
+   "solvent": "Normal Saline 0.9%"
+  }
+ ],
+ "seed": {
+  "choices": {},
+  "pd": {
+   "age": "78",
+   "bsa": 1.81,
+   "bsaCapEnabled": false,
+   "cnp": "1480303400019",
+   "creatinine": "1.6",
+   "creatinineClearance": 37.67,
+   "creatinineUnit": "mg/dL",
+   "cycleNumber": 1,
+   "effectiveBsa": 1.81,
+   "firstName": "Testgicolo",
+   "foNumber": "F-gi-colorectal-009",
+   "fullName": "Pacient Testgicolo",
+   "height": "170",
+   "heightUnit": "cm",
+   "lastName": "Pacient",
+   "sex": "male",
+   "treatmentDate": "2026-12-04",
+   "weight": "70",
+   "weightUnit": "kg"
+  }
+ },
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCAPEOX\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPacient Testgicolo\tNr. F.O.\tF-gi-colorectal-009\nCNP\t1480303400019\tDiagnostic\t\nVârstă · sex\t78 ani · Masculin\tGreutate · înălțime\t70 kg · 170 cm\nSuprafață corporală\t1.81 m²\tClearance creatinină\t38 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\n⚠ Aplicația nu are regulă renală pentru Oxaliplatin; la clearance-ul creatininei de 38 mL/min verifică RCP/protocolul.\n\t130 mg/m²\t235.3 mg\tGlucoză 5%\t2 h\t☐\t…… / ……\n2\tCapecitabine\nPO · Zilele 1–14\nTwice daily, with food, DPD testing recommended · ⚠ Atenție: la clearance-ul creatininei de 38 mL/min datele din aplicație indică o reducere de 25% (aprox. 1357.5 mg). Doza NU a fost modificată; decide dacă o reduci.\n\t1000 mg/m²\t1810 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · CAPEOX · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "storage": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "CEA"
+     }
+    ],
+    "cn": 2,
+    "cod": "Pacient Testgicolo",
+    "cyn": 8,
+    "da": "2026-12-25",
+    "dur": 120,
+    "fin": false,
+    "id": "cmx8mvz40z3ad",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "gi-colorectal-009",
+    "pr": true,
+    "prot": "CAPEOX [Colorectal]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   }
+  ],
+  "form": {
+   "doseData": {
+    "calculations": [
+     {
+      "adjustmentNotes": "⚠ Aplicația nu are regulă renală pentru Oxaliplatin; la clearance-ul creatininei de 38 mL/min verifică RCP/protocolul.",
+      "administrationDuration": "2 h",
+      "availableSolvents": [
+       "D5W"
+      ],
+      "availableVolumes": [
+       250,
+       500
+      ],
+      "calculatedDose": 235.3,
+      "day": "Day 1",
+      "dosage": "130",
+      "drugClass": "chemotherapy",
+      "finalDose": 235.3,
+      "name": "Oxaliplatin",
+      "route": "IV",
+      "solvent": "D5W",
+      "unit": "mg/m²"
+     },
+     {
+      "adjustmentNotes": "⚠ Atenție: la clearance-ul creatininei de 38 mL/min datele din aplicație indică o reducere de 25% (aprox. 1357.5 mg). Doza NU a fost modificată; decide dacă o reduci.",
+      "calculatedDose": 1810,
+      "day": "Days 1-14",
+      "dosage": "1000",
+      "drugClass": "chemotherapy",
+      "finalDose": 1810,
+      "name": "Capecitabine",
+      "notes": "Twice daily, with food, DPD testing recommended",
+      "route": "PO",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     }
+    ],
+    "treatmentData": {
+     "bsaCapEnabled": false,
+     "calculatedDrugs": [
+      {
+       "adjustmentNotes": "⚠ Aplicația nu are regulă renală pentru Oxaliplatin; la clearance-ul creatininei de 38 mL/min verifică RCP/protocolul.",
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "D5W"
+       ],
+       "availableVolumes": [
+        250,
+        500
+       ],
+       "calculatedDose": 235.3,
+       "day": "Day 1",
+       "dosage": "130",
+       "drugClass": "chemotherapy",
+       "finalDose": 235.3,
+       "name": "Oxaliplatin",
+       "route": "IV",
+       "solvent": "D5W",
+       "unit": "mg/m²"
+      },
+      {
+       "adjustmentNotes": "⚠ Atenție: la clearance-ul creatininei de 38 mL/min datele din aplicație indică o reducere de 25% (aprox. 1357.5 mg). Doza NU a fost modificată; decide dacă o reduci.",
+       "calculatedDose": 1810,
+       "day": "Days 1-14",
+       "dosage": "1000",
+       "drugClass": "chemotherapy",
+       "finalDose": 1810,
+       "name": "Capecitabine",
+       "notes": "Twice daily, with food, DPD testing recommended",
+       "route": "PO",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      }
+     ],
+     "clinicalNotes": "",
+     "effectiveBsa": 1.81,
+     "patient": {
+      "age": 78,
+      "bsa": 1.81,
+      "cnp": "1480303400019",
+      "creatinineClearance": 37.67,
+      "cycleNumber": 1,
+      "foNumber": "F-gi-colorectal-009",
+      "fullName": "Pacient Testgicolo",
+      "height": 170,
+      "sex": "male",
+      "treatmentDate": "2026-12-04",
+      "weight": 70
+     },
+     "premedications": {
+      "antiemetics": [],
+      "gastroprotection": [],
+      "infusionReactionProphylaxis": [],
+      "organProtection": [],
+      "other": []
+     },
+     "preparingPharmacist": "",
+     "regimen": {
+      "category": "metastatic",
+      "cycles": 8,
+      "description": "Capecitabine and oxaliplatin for metastatic colorectal cancer (NCCN 3.2025)",
+      "drugs": [
+       {
+        "administrationDuration": "2 h",
+        "availableSolvents": [
+         "D5W"
+        ],
+        "availableVolumes": [
+         250,
+         500
+        ],
+        "day": "Day 1",
+        "dosage": "130",
+        "drugClass": "chemotherapy",
+        "name": "Oxaliplatin",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "day": "Days 1-14",
+        "dosage": "1000",
+        "drugClass": "chemotherapy",
+        "name": "Capecitabine",
+        "notes": "Twice daily, with food, DPD testing recommended",
+        "route": "PO",
+        "unit": "mg/m²"
+       }
+      ],
+      "id": "gi-colorectal-009",
+      "lineOfTherapy": "first-line",
+      "name": "CAPEOX",
+      "schedule": "q21d",
+      "subtype": "Colorectal"
+     },
+     "solventGroups": {
+      "groups": [],
+      "individual": []
+     },
+     "verifyingNurse": ""
+    }
+   },
+   "doseWork": {
+    "choices": {},
+    "inputsKey": "1810|70|78|37.67",
+    "key": "1480303400019|gi-colorectal-009|1",
+    "saved": [
+     {
+      "adjustments": [
+       "Aplicația nu are regulă renală pentru Oxaliplatin; la clearance-ul creatininei de 38 mL/min verifică RCP/protocolul."
+      ],
+      "administrationDuration": "2 h",
+      "calculatedDose": 235.3,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "D5W"
+       ],
+       "availableVolumes": [
+        250,
+        500
+       ],
+       "day": "Day 1",
+       "dosage": "130",
+       "drugClass": "chemotherapy",
+       "name": "Oxaliplatin",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 235.3,
+      "notes": "",
+      "originalDosage": "130",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "D5W",
+      "selectedVolume": 250,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "adjustments": [
+       "Atenție: la clearance-ul creatininei de 38 mL/min datele din aplicație indică o reducere de 25% (aprox. 1357.5 mg). Doza NU a fost modificată; decide dacă o reduci."
+      ],
+      "calculatedDose": 1810,
+      "choiceSpec": null,
+      "drug": {
+       "day": "Days 1-14",
+       "dosage": "1000",
+       "drugClass": "chemotherapy",
+       "name": "Capecitabine",
+       "notes": "Twice daily, with food, DPD testing recommended",
+       "route": "PO",
+       "unit": "mg/m²"
+      },
+      "finalDose": 1810,
+      "notes": "",
+      "originalDosage": "1000",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     }
+    ]
+   },
+   "isSessionComplete": false,
+   "lastUpdated": "2026-12-04T07:00:00.000Z",
+   "patientData": {
+    "age": "78",
+    "bsa": 1.81,
+    "bsaCapEnabled": false,
+    "cnp": "1480303400019",
+    "creatinine": "1.6",
+    "creatinineClearance": 37.67,
+    "creatinineUnit": "mg/dL",
+    "cycleNumber": 1,
+    "effectiveBsa": 1.81,
+    "firstName": "Testgicolo",
+    "foNumber": "F-gi-colorectal-009",
+    "fullName": "Pacient Testgicolo",
+    "height": "170",
+    "heightUnit": "cm",
+    "lastName": "Pacient",
+    "nextCycleDate": "2026-12-25",
+    "sex": "male",
+    "treatmentDate": "2026-12-04",
+    "weight": "70",
+    "weightUnit": "kg"
+   },
+   "regimenData": {
+    "selectedRegimen": {
+     "category": "metastatic",
+     "cycles": 8,
+     "description": "Capecitabine and oxaliplatin for metastatic colorectal cancer (NCCN 3.2025)",
+     "drugs": [
+      {
+       "administrationDuration": "2 h",
+       "availableSolvents": [
+        "D5W"
+       ],
+       "availableVolumes": [
+        250,
+        500
+       ],
+       "day": "Day 1",
+       "dosage": "130",
+       "drugClass": "chemotherapy",
+       "name": "Oxaliplatin",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "day": "Days 1-14",
+       "dosage": "1000",
+       "drugClass": "chemotherapy",
+       "name": "Capecitabine",
+       "notes": "Twice daily, with food, DPD testing recommended",
+       "route": "PO",
+       "unit": "mg/m²"
+      }
+     ],
+     "id": "gi-colorectal-009",
+     "lineOfTherapy": "first-line",
+     "name": "CAPEOX",
+     "schedule": "q21d",
+     "subtype": "Colorectal"
+    }
+   }
+  },
+  "hist": [
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Testgicolo",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   },
+   {
+    "a": "propusă din calculator (25.12.2026 08:00, ciclul 2, de confirmat)",
+    "cod": "Pacient Testgicolo",
+    "id": "cmx8mvz40z3ad",
+    "t": 1796367600000
+   }
+  ],
+  "patients": [
+   {
+    "age": "78",
+    "bsaCapEnabled": false,
+    "cnp": "1480303400019",
+    "creatinine": "",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Testgicolo",
+    "foNumber": "F-gi-colorectal-009",
+    "height": "170",
+    "heightUnit": "cm",
+    "id": "1480303400019",
+    "lastCycle": 1,
+    "lastName": "Pacient",
+    "lastRegimenId": "gi-colorectal-009",
+    "lastRegimenName": "CAPEOX",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "male",
+    "weight": "70",
+    "weightUnit": "kg"
+   }
+  ],
+  "sheets": [
+   {
+    "bsa": 1.81,
+    "cnp": "1480303400019",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 1",
+      "dose": 235.3,
+      "duration": "2 h",
+      "name": "Oxaliplatin",
+      "route": "IV",
+      "schemeDose": "130 mg/m²",
+      "solvent": "D5W",
+      "unit": "mg"
+     },
+     {
+      "day": "Days 1-14",
+      "dose": 1810,
+      "duration": "",
+      "name": "Capecitabine",
+      "route": "PO",
+      "schemeDose": "1000 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Pacient Testgicolo",
+    "id": "1796367600000-wde3z",
+    "premeds": [],
+    "regimenId": "gi-colorectal-009",
+    "regimenName": "CAPEOX",
+    "savedAt": 1796367600000,
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "toasts": [
+  "Fișa de tratament a fost generată cu succes",
+  "Dozele au fost salvate"
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "v": 1,
+ "cap": 2,
+ "A": [
+  {
+   "id": "cmx8mvz40z3ad",
+   "cod": "Popescu Ion",
+   "tip": "Cură",
+   "dur": 120,
+   "da": "2026-12-25",
+   "ti": "08:00",
+   "nt": "",
+   "st": "programat",
+   "mo": "",
+   "loc": 1,
+   "trat": "Chimioterapie",
+   "prot": "AC-T (Neoadjuvant)",
+   "cn": 4,
+   "an": [
+    {
+     "n": "Hemoleucogramă",
+     "d": false
+    },
+    {
+     "n": "Creatinină/uree",
+     "d": false
+    },
+    {
+     "n": "ALT/AST/bilirubină",
+     "d": false
+    },
+    {
+     "n": "Na/K/Ca",
+     "d": false
+    },
+    {
+     "n": "Ecocardiografie/FEVS",
+     "d": false
+    }
+   ],
+   "cyn": 8,
+   "iv": 21,
+   "fin": false,
+   "pr": true,
+   "cln": ""
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 1,
+   "cod": "Popescu Ion",
+   "cyn": 6,
+   "da": "2026-10-16",
+   "dur": 180,
+   "fin": false,
+   "id": "a1",
+   "iv": 21,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant)",
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "tox": {
+    "nausea": 2,
+    "neutropenia": 3
+   },
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "reducere 20%",
+   "cn": 2,
+   "cod": "Popescu Ion",
+   "cyn": 6,
+   "da": "2026-11-06",
+   "dur": 180,
+   "fin": false,
+   "id": "a2",
+   "iv": 21,
+   "loc": 1,
+   "mo": "neutropenie",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant)",
+   "st": "redus",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 0,
+   "cod": "Popescu Ion",
+   "cyn": 0,
+   "da": "2026-10-01",
+   "dur": 30,
+   "fin": false,
+   "id": "a3",
+   "loc": 0,
+   "mo": "",
+   "nt": "",
+   "prot": "FOLFOX",
+   "rv": 8,
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Imagistică",
+   "trat": ""
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 1,
+   "cod": "Ionescu Maria",
+   "cyn": 0,
+   "da": "2026-12-01",
+   "dur": 180,
+   "fin": false,
+   "id": "b1",
+   "iv": 14,
+   "loc": 2,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant)",
+   "st": "programat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [
+    {
+     "n": "Hemogramă",
+     "d": false
+    },
+    {
+     "n": "Creatinină",
+     "d": true
+    }
+   ],
+   "cln": "",
+   "cn": 2,
+   "cod": "Ionescu Maria",
+   "cyn": 0,
+   "da": "2026-12-07",
+   "dur": 180,
+   "fin": false,
+   "id": "b2",
+   "iv": 14,
+   "loc": 2,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant)",
+   "st": "programat",
+   "ti": "09:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  }
+ ]
+}

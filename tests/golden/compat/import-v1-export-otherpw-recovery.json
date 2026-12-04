@@ -1,0 +1,48 @@
+{
+ "dialogs": [
+  "prompt: Fișierul este criptat cu altă parolă. Introduceți parola cu care a fost salvat sau codul de recuperare:",
+  "alert: Fișierul este criptat cu altă parolă."
+ ],
+ "idbSnapshots": 0,
+ "keys": {
+  "chemo-app-favorite-regimens": null,
+  "clinical-treatment-data": {
+   "isSessionComplete": false,
+   "supportiveData": {
+    "emetogenicRiskLevel": "minimal",
+    "groupedPremedications": {
+     "groups": [],
+     "individual": []
+    },
+    "selectedAntiemetics": [],
+    "selectedPremedications": []
+   }
+  },
+  "onco_patients_v1": null,
+  "onco_programator_cap": null,
+  "onco_programator_v1": null,
+  "onco_programator_v1_b": null,
+  "onco_programator_v1_calc": null,
+  "onco_programator_v1_del": null,
+  "onco_programator_v1_hist": null,
+  "onco_programator_v1_lb": null,
+  "onco_programator_v1_lim": null,
+  "onco_programator_v1_p": null,
+  "onco_programator_v1_prior": null,
+  "onco_programator_v1_view": null,
+  "onco_sheets_v1": null
+ },
+ "lockVisible": false,
+ "pageErrors": 0,
+ "plaintextLeak": [],
+ "quarantined": [],
+ "rawKeyNames": [
+  "i18nextLng",
+  "oc_vault",
+  "ocenc:clinical-treatment-data",
+  "ocenc:ocmeta",
+  "pdfOrientation",
+  "smartNavSettings"
+ ],
+ "snapshotsPlaintext": 0
+}

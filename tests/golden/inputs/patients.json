@@ -1,0 +1,14 @@
+[
+ {"id": "P01-std-f", "note": "standard, femeie", "weight": 65, "height": 165, "age": 55, "sex": "female", "creatinine": 0.8},
+ {"id": "P02-std-m", "note": "standard, bărbat", "weight": 80, "height": 178, "age": 60, "sex": "male", "creatinine": 1.0},
+ {"id": "P03-small-old", "note": "BSA mic, vârstnică", "weight": 45, "height": 150, "age": 75, "sex": "female", "creatinine": 0.7},
+ {"id": "P04-obese", "note": "IMC 41,5, BSA mare", "weight": 120, "height": 170, "age": 50, "sex": "male", "creatinine": 0.9},
+ {"id": "P05-crcl40", "note": "clearance ~40", "weight": 70, "height": 170, "age": 78, "sex": "male", "creatinine": 1.6},
+ {"id": "P06-crcl20", "note": "clearance <30", "weight": 60, "height": 160, "age": 80, "sex": "female", "creatinine": 2.5},
+ {"id": "P07-no-creat", "note": "creatinină lipsă", "weight": 70, "height": 170, "age": 60, "sex": "female", "creatinine": null},
+ {"id": "P08-crcl-high", "note": "clearance >125 (plafon Calvert)", "weight": 90, "height": 185, "age": 25, "sex": "male", "creatinine": 0.6},
+ {"id": "P09-crcl55", "note": "clearance ~55", "weight": 75, "height": 172, "age": 70, "sex": "female", "creatinine": 1.1},
+ {"id": "P10-obese-cap", "note": "ca P04, cu plafon BSA 2", "weight": 120, "height": 170, "age": 50, "sex": "male", "creatinine": 0.9, "bsaCap": true},
+ {"id": "P11-crcl45-f", "note": "clearance ~45 (prag capecitabină/pemetrexed)", "weight": 62, "height": 158, "age": 72, "sex": "female", "creatinine": 1.15},
+ {"id": "P12-crcl35", "note": "clearance ~35 (prag topotecan/capecitabină)", "weight": 58, "height": 160, "age": 79, "sex": "female", "creatinine": 1.35}
+]

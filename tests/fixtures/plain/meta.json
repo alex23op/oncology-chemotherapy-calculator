@@ -1,0 +1,32 @@
+{
+ "appointments": 17,
+ "createdAt": "2026-12-04T09:00:00+02:00 (frozen clock)",
+ "datafileEnvelope": "{\n \"v\": 1,\n \"cap\": 3",
+ "exportEnvelope": "{\n \"v\": 1,\n \"cap\": 3",
+ "idbSnapshots": 1,
+ "kind": "plain",
+ "password": null,
+ "rawKeys": [
+  "chemo-app-favorite-regimens",
+  "clinical-treatment-data",
+  "i18nextLng",
+  "onco_patients_v1",
+  "onco_programator_cap",
+  "onco_programator_v1",
+  "onco_programator_v1_b",
+  "onco_programator_v1_calc",
+  "onco_programator_v1_del",
+  "onco_programator_v1_hist",
+  "onco_programator_v1_lb",
+  "onco_programator_v1_lim",
+  "onco_programator_v1_p",
+  "onco_programator_v1_prior",
+  "onco_programator_v1_view",
+  "onco_sheets_v1",
+  "pdfOrientation",
+  "smartNavSettings"
+ ],
+ "recoveryCode": null,
+ "sourceHtml": "tests/fixtures/source-versions/oncologie-plain.html",
+ "sourceSha256": "c60fb97868099d31c2752c832fb92975f38c7a667d7a08ddb8ead3eebb75d478"
+}

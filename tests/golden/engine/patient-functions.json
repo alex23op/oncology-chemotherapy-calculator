@@ -1,0 +1,1021 @@
+{
+ "bsa": [
+  {
+   "args": [
+    65,
+    165,
+    "kg",
+    "cm"
+   ],
+   "out": 1.72
+  },
+  {
+   "args": [
+    143.3,
+    65,
+    "lbs",
+    "inches"
+   ],
+   "out": 1.72
+  },
+  {
+   "args": [
+    0,
+    165,
+    "kg",
+    "cm"
+   ],
+   "out": 0
+  },
+  {
+   "args": [
+    65,
+    0,
+    "kg",
+    "cm"
+   ],
+   "out": 0
+  },
+  {
+   "args": [
+    5,
+    50,
+    "kg",
+    "cm"
+   ],
+   "out": 0.3
+  },
+  {
+   "args": [
+    400,
+    250,
+    "kg",
+    "cm"
+   ],
+   "out": 3.5
+  },
+  {
+   "args": [
+    1,
+    50,
+    "kg",
+    "cm"
+   ],
+   "out": 0.3
+  },
+  {
+   "args": [
+    65,
+    165,
+    "lbs",
+    "cm"
+   ],
+   "out": 1.23
+  },
+  {
+   "args": [
+    -3,
+    160,
+    "kg",
+    "cm"
+   ],
+   "out": 0
+  }
+ ],
+ "cnp": [
+  {
+   "input": "1960515400012",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "1960515400012"
+  },
+  {
+   "input": "2851231123454",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "2851231123454"
+  },
+  {
+   "input": "5000229000117",
+   "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
+   "out": {
+    "isValid": false,
+    "reason": "county"
+   },
+   "sanitized": "5000229000117"
+  },
+  {
+   "input": "6000229000119",
+   "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
+   "out": {
+    "isValid": false,
+    "reason": "county"
+   },
+   "sanitized": "6000229000119"
+  },
+  {
+   "input": "7000229520011",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "7000229520011"
+  },
+  {
+   "input": "8000229520013",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "8000229520013"
+  },
+  {
+   "input": "9000229460011",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "9000229460011"
+  },
+  {
+   "input": "3199901010015",
+   "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
+   "out": {
+    "isValid": false,
+    "reason": "date"
+   },
+   "sanitized": "3199901010015"
+  },
+  {
+   "input": "4199901010017",
+   "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
+   "out": {
+    "isValid": false,
+    "reason": "date"
+   },
+   "sanitized": "4199901010017"
+  },
+  {
+   "input": "1000229400011",
+   "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
+   "out": {
+    "isValid": false,
+    "reason": "date"
+   },
+   "sanitized": "1000229400011"
+  },
+  {
+   "input": "1960229400018",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "1960229400018"
+  },
+  {
+   "input": "1960515000014",
+   "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
+   "out": {
+    "isValid": false,
+    "reason": "county"
+   },
+   "sanitized": "1960515000014"
+  },
+  {
+   "input": "1960515470013",
+   "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
+   "out": {
+    "isValid": false,
+    "reason": "county"
+   },
+   "sanitized": "1960515470013"
+  },
+  {
+   "input": "1960515510014",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "1960515510014"
+  },
+  {
+   "input": "1960515520011",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "1960515520011"
+  },
+  {
+   "input": "1960515530019",
+   "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
+   "out": {
+    "isValid": false,
+    "reason": "county"
+   },
+   "sanitized": "1960515530019"
+  },
+  {
+   "input": "1961315400016",
+   "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
+   "out": {
+    "isValid": false,
+    "reason": "date"
+   },
+   "sanitized": "1961315400016"
+  },
+  {
+   "input": "1960000400015",
+   "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
+   "out": {
+    "isValid": false,
+    "reason": "date"
+   },
+   "sanitized": "1960000400015"
+  },
+  {
+   "input": "1960431400019",
+   "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
+   "out": {
+    "isValid": false,
+    "reason": "date"
+   },
+   "sanitized": "1960431400019"
+  },
+  {
+   "input": "1960515400010",
+   "message": "CNP invalid: cifra de control nu corespunde. Verificați dacă ați introdus corect toate cifrele",
+   "out": {
+    "isValid": false,
+    "reason": "checksum"
+   },
+   "sanitized": "1960515400010"
+  },
+  {
+   "input": "0960515400013",
+   "message": "CNP invalid: prima cifră trebuie să fie între 1 și 9",
+   "out": {
+    "isValid": false,
+    "reason": "sex"
+   },
+   "sanitized": "0960515400013"
+  },
+  {
+   "input": "196051540001",
+   "message": "Vă rugăm să introduceți un CNP valid de 13 cifre",
+   "out": {
+    "isValid": false,
+    "reason": "length"
+   },
+   "sanitized": "196051540001"
+  },
+  {
+   "input": "19605154000123",
+   "message": null,
+   "out": {
+    "isValid": true
+   },
+   "sanitized": "1960515400012"
+  },
+  {
+   "input": "1960-515-40001x",
+   "message": "Vă rugăm să introduceți un CNP valid de 13 cifre",
+   "out": {
+    "isValid": false,
+    "reason": "length"
+   },
+   "sanitized": "196051540001"
+  },
+  {
+   "input": "",
+   "message": "Vă rugăm să introduceți un CNP valid de 13 cifre",
+   "out": {
+    "isValid": false,
+    "reason": "length"
+   },
+   "sanitized": ""
+  },
+  {
+   "input": "abc",
+   "message": "Vă rugăm să introduceți un CNP valid de 13 cifre",
+   "out": {
+    "isValid": false,
+    "reason": "length"
+   },
+   "sanitized": ""
+  }
+ ],
+ "crcl": [
+  {
+   "args": [
+    55,
+    65,
+    0.8,
+    "female",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 81.53
+  },
+  {
+   "args": [
+    60,
+    80,
+    1,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 88.89
+  },
+  {
+   "args": [
+    60,
+    80,
+    88.4,
+    "male",
+    "kg",
+    "μmol/L"
+   ],
+   "out": 88.89
+  },
+  {
+   "args": [
+    60,
+    176.4,
+    1,
+    "male",
+    "lbs",
+    "mg/dL"
+   ],
+   "out": 88.9
+  },
+  {
+   "args": [
+    20,
+    150,
+    0.1,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 300
+  },
+  {
+   "args": [
+    139,
+    80,
+    1,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 1.11
+  },
+  {
+   "args": [
+    150,
+    80,
+    1,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 0
+  },
+  {
+   "args": [
+    60,
+    80,
+    0,
+    "male",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 0
+  },
+  {
+   "args": [
+    60,
+    80,
+    1,
+    "",
+    "kg",
+    "mg/dL"
+   ],
+   "out": 0
+  }
+ ],
+ "full": [
+  {
+   "first": "Ion",
+   "last": "Popescu",
+   "out": "Popescu Ion"
+  },
+  {
+   "first": "",
+   "last": "Popescu",
+   "out": "Popescu"
+  },
+  {
+   "first": "Ion",
+   "last": "",
+   "out": "Ion"
+  },
+  {
+   "first": "  Ana Maria ",
+   "last": " Ionescu ",
+   "out": "Ionescu Ana Maria"
+  }
+ ],
+ "names": [
+  {
+   "input": "  Popescu   Ion ",
+   "o9": "Popescu Ion",
+   "s9": "Popescu Ion"
+  },
+  {
+   "input": "<b>Ion</b>",
+   "o9": "bIon/b",
+   "s9": "bIonb"
+  },
+  {
+   "input": "javascript:alert(1)",
+   "o9": "alert(1)",
+   "s9": "javascriptalert"
+  },
+  {
+   "input": "Ana-Maria onclick=x",
+   "o9": "Ana-Maria x",
+   "s9": "Ana-Maria onclickx"
+  },
+  {
+   "input": "Ștefan Țăranu",
+   "o9": "Ștefan Țăranu",
+   "s9": "Ștefan Țăranu"
+  },
+  {
+   "input": "",
+   "o9": "",
+   "s9": ""
+  }
+ ],
+ "nd": [
+  {
+   "input": [
+    70,
+    "kg"
+   ],
+   "out": 70
+  },
+  {
+   "input": [
+    154.3,
+    "lbs"
+   ],
+   "out": 69.9892456
+  },
+  {
+   "input": [
+    0,
+    "kg"
+   ],
+   "out": 0
+  }
+ ],
+ "validation": [
+  {
+   "input": {},
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "weight": "abc"
+   },
+   "out": {
+    "errors": [
+     "Greutatea trebuie să fie un număr valid"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Greutatea trebuie să fie un număr valid"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "weight": "0.5"
+   },
+   "out": {
+    "errors": [
+     "Greutatea trebuie să fie cel puțin 1 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Greutatea trebuie să fie cel puțin 1 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "600"
+   },
+   "out": {
+    "errors": [
+     "Greutatea nu poate depăși 500 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Greutatea nu poate depăși 500 kg"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "8"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate pediatrică - verificați protocoalele de dozare"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "160"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   }
+  },
+  {
+   "input": {
+    "weight": "352",
+    "weightUnit": "lbs"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²"
+    ]
+   }
+  },
+  {
+   "input": {
+    "height": "17"
+   },
+   "out": {
+    "errors": [
+     "Înălțimea trebuie să fie cel puțin 50 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Înălțimea trebuie să fie cel puțin 50 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "300"
+   },
+   "out": {
+    "errors": [
+     "Înălțimea nu poate depăși 250 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Înălțimea nu poate depăși 250 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "x"
+   },
+   "out": {
+    "errors": [
+     "Înălțimea trebuie să fie un număr valid"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Înălțimea trebuie să fie un număr valid"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "height": "100",
+    "heightUnit": "inches"
+   },
+   "out": {
+    "errors": [
+     "Înălțimea nu poate depăși 250 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Înălțimea nu poate depăși 250 cm"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "age": "-1"
+   },
+   "out": {
+    "errors": [
+     "Vârsta trebuie să fie cel puțin 0"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Vârsta trebuie să fie cel puțin 0"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "130"
+   },
+   "out": {
+    "errors": [
+     "Vârsta nu poate depăși 120 ani"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   },
+   "valid": {
+    "errors": [
+     "Vârsta nu poate depăși 120 ani"
+    ],
+    "isValid": false,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "10"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient pediatric - verificați protocoalele de dozare și regimurile pediatrice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "80"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Pacient vârstnic - luați în considerare reducerea dozei și monitorizarea intensificată"
+    ]
+   }
+  },
+  {
+   "input": {
+    "age": "z"
+   },
+   "out": {
+    "errors": [
+     "Vârsta trebuie să fie un număr valid"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Vârsta trebuie să fie un număr valid"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "bsa": 0.4
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "ASC scăzută - verificați calculele și luați în considerare protocoalele pediatrice"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "ASC scăzută - verificați calculele și luați în considerare protocoalele pediatrice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "bsa": 3.6
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "ASC ridicată - luați în considerare limitarea dozei la 2.2 m² pentru unele medicamente"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "ASC ridicată - luați în considerare limitarea dozei la 2.2 m² pentru unele medicamente"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 4
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală severă - luați în considerare reducerea dozei sau evitarea nefrotoxice"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală severă - luați în considerare reducerea dozei sau evitarea nefrotoxice"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 25
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală moderat-severă - poate fi necesară ajustarea dozei"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală moderat-severă - poate fi necesară ajustarea dozei"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 45
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Insuficiență renală ușoară-moderată - monitorizați nefrotoxicitatea"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinineClearance": 90
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": []
+   }
+  },
+  {
+   "input": {
+    "creatinine": "0.05"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină neobișnuit de mică - verificați valorile de laborator"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină neobișnuit de mică - verificați valorile de laborator"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinine": "20"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină sever crescută - luați în considerare consult nefrologie"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină sever crescută - luați în considerare consult nefrologie"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinine": "1500",
+    "creatinineUnit": "μmol/L"
+   },
+   "out": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină sever crescută - luați în considerare consult nefrologie"
+    ]
+   },
+   "valid": {
+    "errors": [],
+    "isValid": true,
+    "warnings": [
+     "Creatinină sever crescută - luați în considerare consult nefrologie"
+    ]
+   }
+  },
+  {
+   "input": {
+    "creatinine": "q"
+   },
+   "out": {
+    "errors": [
+     "Creatinina trebuie să fie un număr valid"
+    ],
+    "isValid": false,
+    "warnings": []
+   },
+   "valid": {
+    "errors": [
+     "Creatinina trebuie să fie un număr valid"
+    ],
+    "isValid": false,
+    "warnings": []
+   }
+  }
+ ],
+ "who": [
+  {
+   "input": {
+    "cnp": "1960515400010",
+    "fullName": "X"
+   },
+   "out": "1960515400010"
+  },
+  {
+   "input": {
+    "cnp": "",
+    "fullName": "Popescu  Ion"
+   },
+   "out": "popescu ion"
+  },
+  {
+   "input": {
+    "fullName": "Ștefan Țăranu"
+   },
+   "out": "stefan taranu"
+  },
+  {
+   "input": null,
+   "out": ""
+  }
+ ]
+}

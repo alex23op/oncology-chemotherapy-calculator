@@ -1,0 +1,1037 @@
+{
+ "chemo-app-favorite-regimens": [
+  "ac-t-neoadj",
+  "gi-colorectal-003"
+ ],
+ "clinical-treatment-data": {
+  "doseData": {
+   "calculations": [
+    {
+     "administrationDuration": "5-10 minutes",
+     "availableSolvents": [
+      "NS",
+      "D5W"
+     ],
+     "availableVolumes": [
+      50,
+      100,
+      250
+     ],
+     "calculatedDose": 118.8,
+     "day": "Day 1",
+     "dilution": "Normal saline 50-100mL",
+     "dosage": "60",
+     "finalDose": 118.8,
+     "name": "Doxorubicin",
+     "route": "IV",
+     "solvent": "NS",
+     "unit": "mg/m²"
+    },
+    {
+     "administrationDuration": "30-60 minutes",
+     "calculatedDose": 1188,
+     "day": "Day 1",
+     "dilution": "Normal saline 250mL",
+     "dosage": "600",
+     "finalDose": 1188,
+     "name": "Cyclophosphamide",
+     "route": "IV",
+     "solvent": "Normal Saline 0.9%",
+     "unit": "mg/m²"
+    },
+    {
+     "administrationDuration": "3 hours",
+     "availableSolvents": [
+      "NS"
+     ],
+     "availableVolumes": [
+      500
+     ],
+     "calculatedDose": 346.5,
+     "day": "Day 1",
+     "dilution": "NaCl 0,9% 500 mL",
+     "dosage": "175",
+     "finalDose": 346.5,
+     "name": "Paclitaxel",
+     "route": "IV",
+     "solvent": "NS",
+     "unit": "mg/m²",
+     "volume": 500
+    }
+   ],
+   "treatmentData": {
+    "bsaCapEnabled": false,
+    "calculatedDrugs": [
+     {
+      "administrationDuration": "5-10 minutes",
+      "availableSolvents": [
+       "NS",
+       "D5W"
+      ],
+      "availableVolumes": [
+       50,
+       100,
+       250
+      ],
+      "calculatedDose": 118.8,
+      "day": "Day 1",
+      "dilution": "Normal saline 50-100mL",
+      "dosage": "60",
+      "finalDose": 118.8,
+      "name": "Doxorubicin",
+      "route": "IV",
+      "solvent": "NS",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "30-60 minutes",
+      "calculatedDose": 1188,
+      "day": "Day 1",
+      "dilution": "Normal saline 250mL",
+      "dosage": "600",
+      "finalDose": 1188,
+      "name": "Cyclophosphamide",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "3 hours",
+      "availableSolvents": [
+       "NS"
+      ],
+      "availableVolumes": [
+       500
+      ],
+      "calculatedDose": 346.5,
+      "day": "Day 1",
+      "dilution": "NaCl 0,9% 500 mL",
+      "dosage": "175",
+      "finalDose": 346.5,
+      "name": "Paclitaxel",
+      "route": "IV",
+      "solvent": "NS",
+      "unit": "mg/m²",
+      "volume": 500
+     }
+    ],
+    "clinicalNotes": "",
+    "effectiveBsa": 1.98,
+    "patient": {
+     "age": 60,
+     "bsa": 1.98,
+     "cnp": "1960515400012",
+     "creatinineClearance": 88.89,
+     "cycleNumber": 3,
+     "foNumber": "F-123",
+     "fullName": "Popescu Ion",
+     "height": 178,
+     "sex": "male",
+     "treatmentDate": "2026-12-04",
+     "weight": 80
+    },
+    "premedications": {
+     "antiemetics": [],
+     "gastroprotection": [],
+     "infusionReactionProphylaxis": [],
+     "organProtection": [],
+     "other": []
+    },
+    "preparingPharmacist": "",
+    "regimen": {
+     "category": "neoadjuvant",
+     "cycleLength": 21,
+     "cycles": 8,
+     "description": "Doxorubicin/Cyclophosphamide followed by Paclitaxel",
+     "drugs": [
+      {
+       "administrationDuration": "5-10 minutes",
+       "availableSolvents": [
+        "NS",
+        "D5W"
+       ],
+       "availableVolumes": [
+        50,
+        100,
+        250
+       ],
+       "day": "Day 1",
+       "dilution": "Normal saline 50-100mL",
+       "dosage": "60",
+       "name": "Doxorubicin",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "30-60 minutes",
+       "day": "Day 1",
+       "dilution": "Normal saline 250mL",
+       "dosage": "600",
+       "name": "Cyclophosphamide",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "3 hours",
+       "availableSolvents": [
+        "NS"
+       ],
+       "availableVolumes": [
+        500
+       ],
+       "day": "Day 1",
+       "dilution": "NaCl 0,9% 500 mL",
+       "dosage": "175",
+       "name": "Paclitaxel",
+       "route": "IV",
+       "unit": "mg/m²"
+      }
+     ],
+     "id": "ac-t-neoadj",
+     "name": "AC-T (Neoadjuvant)",
+     "premedications": [
+      {
+       "administrationDuration": "IV push over 2-5 minutes",
+       "category": "antiemetic",
+       "dilution": "ser fiziologic 50mL",
+       "dosage": "8",
+       "indication": "Prevention of acute CINV",
+       "isRequired": true,
+       "isStandard": true,
+       "name": "Ondansetron",
+       "route": "IV",
+       "timing": "30 min prior",
+       "unit": "mg"
+      },
+      {
+       "administrationDuration": "IV push over 2-3 minutes",
+       "category": "corticosteroid",
+       "dilution": "ser fiziologic 50mL",
+       "dosage": "12",
+       "indication": "Prevention of delayed CINV",
+       "isRequired": true,
+       "isStandard": true,
+       "name": "Dexamethasone",
+       "route": "IV",
+       "timing": "30 min prior",
+       "unit": "mg"
+      }
+     ],
+     "schedule": "AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles"
+    },
+    "solventGroups": {
+     "groups": [
+      {
+       "id": "group-1796367600000",
+       "medications": [
+        {
+         "category": "Antagonist al receptorilor 5-HT3",
+         "class": "Antagonist serotoninergic",
+         "dosage": "8",
+         "drugSpecific": [
+          "cisplatin",
+          "carboplatin",
+          "doxorubicin",
+          "cyclophosphamide"
+         ],
+         "evidenceLevel": "IA",
+         "indication": "Prevenția greței și vărsăturilor acute induse de chimioterapie",
+         "isRequired": true,
+         "isStandard": true,
+         "name": "Ondansetron",
+         "rationale": "Medicament de primă linie pentru prevenția emezei acute în schemele cu risc emetogen moderat sau înalt",
+         "route": "IV",
+         "solvent": null,
+         "timing": "cu 30 min înainte de chimioterapie",
+         "unit": "mg"
+        },
+        {
+         "category": "Corticosteroid",
+         "class": "Antiinflamator",
+         "dosage": "8",
+         "drugSpecific": [
+          "paclitaxel",
+          "docetaxel",
+          "carboplatin",
+          "oxaliplatin",
+          "cisplatin",
+          "doxorubicin",
+          "cyclophosphamide"
+         ],
+         "evidenceLevel": "IA",
+         "indication": "Prevenția greței și vărsăturilor induse de chimioterapie; prevenția reacțiilor de hipersensibilitate",
+         "isRequired": true,
+         "isStandard": true,
+         "name": "Dexametazonă",
+         "rationale": "Efect antiemetic sinergic, reduce emeza tardivă și previne reacțiile severe de hipersensibilitate",
+         "route": "IV",
+         "solvent": null,
+         "timing": "cu 30 min înainte de chimioterapie",
+         "unit": "mg"
+        }
+       ],
+       "notes": "",
+       "solvent": "Soluție NaCl 0.9% 100ml"
+      }
+     ],
+     "individual": []
+    },
+    "verifyingNurse": ""
+   }
+  },
+  "doseWork": {
+   "choices": {},
+   "inputsKey": "1980|80|60|88.89",
+   "key": "ac-t-neoadj|3",
+   "saved": [
+    {
+     "administrationDuration": "5-10 minutes",
+     "calculatedDose": 118.8,
+     "choiceSpec": null,
+     "drug": {
+      "administrationDuration": "5-10 minutes",
+      "availableSolvents": [
+       "NS",
+       "D5W"
+      ],
+      "availableVolumes": [
+       50,
+       100,
+       250
+      ],
+      "day": "Day 1",
+      "dilution": "Normal saline 50-100mL",
+      "dosage": "60",
+      "name": "Doxorubicin",
+      "route": "IV",
+      "unit": "mg/m²"
+     },
+     "finalDose": 118.8,
+     "notes": "",
+     "originalDosage": "60",
+     "pendingChoice": false,
+     "reductionPercentage": 0,
+     "selected": true,
+     "selectedSolventType": "NS",
+     "selectedVolume": 50,
+     "solvent": "Normal Saline 0.9%"
+    },
+    {
+     "administrationDuration": "30-60 minutes",
+     "calculatedDose": 1188,
+     "choiceSpec": null,
+     "drug": {
+      "administrationDuration": "30-60 minutes",
+      "day": "Day 1",
+      "dilution": "Normal saline 250mL",
+      "dosage": "600",
+      "name": "Cyclophosphamide",
+      "route": "IV",
+      "unit": "mg/m²"
+     },
+     "finalDose": 1188,
+     "notes": "",
+     "originalDosage": "600",
+     "pendingChoice": false,
+     "reductionPercentage": 0,
+     "selected": true,
+     "selectedSolventType": "Normal Saline 0.9%",
+     "selectedVolume": 100,
+     "solvent": "Normal Saline 0.9%"
+    },
+    {
+     "administrationDuration": "3 hours",
+     "calculatedDose": 346.5,
+     "choiceSpec": null,
+     "drug": {
+      "administrationDuration": "3 hours",
+      "availableSolvents": [
+       "NS"
+      ],
+      "availableVolumes": [
+       500
+      ],
+      "day": "Day 1",
+      "dilution": "NaCl 0,9% 500 mL",
+      "dosage": "175",
+      "name": "Paclitaxel",
+      "route": "IV",
+      "unit": "mg/m²"
+     },
+     "finalDose": 346.5,
+     "notes": "",
+     "originalDosage": "175",
+     "pendingChoice": false,
+     "reductionPercentage": 0,
+     "selected": true,
+     "selectedSolventType": "NS",
+     "selectedVolume": 500,
+     "solvent": "Normal Saline 0.9%"
+    }
+   ]
+  },
+  "isSessionComplete": false,
+  "lastUpdated": "2026-12-04T07:00:00.000Z",
+  "patientData": {
+   "age": "60",
+   "bsa": 1.98,
+   "bsaCapEnabled": false,
+   "cnp": "1960515400012",
+   "creatinine": "1",
+   "creatinineClearance": 88.89,
+   "creatinineUnit": "mg/dL",
+   "cycleNumber": 3,
+   "effectiveBsa": 1.98,
+   "firstName": "Ion",
+   "foNumber": "F-123",
+   "fullName": "Popescu Ion",
+   "height": "178",
+   "heightUnit": "cm",
+   "lastName": "Popescu",
+   "nextCycleDate": "2026-12-25",
+   "sex": "male",
+   "treatmentDate": "2026-12-04",
+   "weight": "80",
+   "weightUnit": "kg"
+  },
+  "regimenData": {
+   "selectedRegimen": {
+    "category": "neoadjuvant",
+    "cycleLength": 21,
+    "cycles": 8,
+    "description": "Doxorubicin/Cyclophosphamide followed by Paclitaxel",
+    "drugs": [
+     {
+      "administrationDuration": "5-10 minutes",
+      "availableSolvents": [
+       "NS",
+       "D5W"
+      ],
+      "availableVolumes": [
+       50,
+       100,
+       250
+      ],
+      "day": "Day 1",
+      "dilution": "Normal saline 50-100mL",
+      "dosage": "60",
+      "name": "Doxorubicin",
+      "route": "IV",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "30-60 minutes",
+      "day": "Day 1",
+      "dilution": "Normal saline 250mL",
+      "dosage": "600",
+      "name": "Cyclophosphamide",
+      "route": "IV",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "3 hours",
+      "availableSolvents": [
+       "NS"
+      ],
+      "availableVolumes": [
+       500
+      ],
+      "day": "Day 1",
+      "dilution": "NaCl 0,9% 500 mL",
+      "dosage": "175",
+      "name": "Paclitaxel",
+      "route": "IV",
+      "unit": "mg/m²"
+     }
+    ],
+    "id": "ac-t-neoadj",
+    "name": "AC-T (Neoadjuvant)",
+    "premedications": [
+     {
+      "administrationDuration": "IV push over 2-5 minutes",
+      "category": "antiemetic",
+      "dilution": "ser fiziologic 50mL",
+      "dosage": "8",
+      "indication": "Prevention of acute CINV",
+      "isRequired": true,
+      "isStandard": true,
+      "name": "Ondansetron",
+      "route": "IV",
+      "timing": "30 min prior",
+      "unit": "mg"
+     },
+     {
+      "administrationDuration": "IV push over 2-3 minutes",
+      "category": "corticosteroid",
+      "dilution": "ser fiziologic 50mL",
+      "dosage": "12",
+      "indication": "Prevention of delayed CINV",
+      "isRequired": true,
+      "isStandard": true,
+      "name": "Dexamethasone",
+      "route": "IV",
+      "timing": "30 min prior",
+      "unit": "mg"
+     }
+    ],
+    "schedule": "AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles"
+   }
+  },
+  "supportiveData": {
+   "emetogenicRiskLevel": "high",
+   "groupedPremedications": {
+    "groups": [
+     {
+      "id": "group-1796367600000",
+      "medications": [
+       {
+        "category": "Antagonist al receptorilor 5-HT3",
+        "class": "Antagonist serotoninergic",
+        "dosage": "8",
+        "drugSpecific": [
+         "cisplatin",
+         "carboplatin",
+         "doxorubicin",
+         "cyclophosphamide"
+        ],
+        "evidenceLevel": "IA",
+        "indication": "Prevenția greței și vărsăturilor acute induse de chimioterapie",
+        "isRequired": true,
+        "isStandard": true,
+        "name": "Ondansetron",
+        "rationale": "Medicament de primă linie pentru prevenția emezei acute în schemele cu risc emetogen moderat sau înalt",
+        "route": "IV",
+        "solvent": null,
+        "timing": "cu 30 min înainte de chimioterapie",
+        "unit": "mg"
+       },
+       {
+        "category": "Corticosteroid",
+        "class": "Antiinflamator",
+        "dosage": "8",
+        "drugSpecific": [
+         "paclitaxel",
+         "docetaxel",
+         "carboplatin",
+         "oxaliplatin",
+         "cisplatin",
+         "doxorubicin",
+         "cyclophosphamide"
+        ],
+        "evidenceLevel": "IA",
+        "indication": "Prevenția greței și vărsăturilor induse de chimioterapie; prevenția reacțiilor de hipersensibilitate",
+        "isRequired": true,
+        "isStandard": true,
+        "name": "Dexametazonă",
+        "rationale": "Efect antiemetic sinergic, reduce emeza tardivă și previne reacțiile severe de hipersensibilitate",
+        "route": "IV",
+        "solvent": null,
+        "timing": "cu 30 min înainte de chimioterapie",
+        "unit": "mg"
+       }
+      ],
+      "notes": "",
+      "solvent": "Soluție NaCl 0.9% 100ml"
+     }
+    ],
+    "individual": []
+   },
+   "selectedAntiemetics": [],
+   "selectedPremedications": []
+  }
+ },
+ "onco_patients_v1": [
+  {
+   "age": "60",
+   "bsaCapEnabled": false,
+   "cnp": "1960515400012",
+   "creatinine": "",
+   "creatinineUnit": "mg/dL",
+   "firstName": "Ion",
+   "foNumber": "F-123",
+   "height": "178",
+   "heightUnit": "cm",
+   "id": "1960515400012",
+   "lastCycle": 3,
+   "lastName": "Popescu",
+   "lastRegimenId": "ac-t-neoadj",
+   "lastRegimenName": "AC-T (Neoadjuvant)",
+   "lastTreatmentDate": "2026-12-04",
+   "savedAt": 1796367600000,
+   "sex": "male",
+   "weight": "80",
+   "weightUnit": "kg"
+  }
+ ],
+ "onco_programator_cap": 3,
+ "onco_programator_v1": [
+  {
+   "an": [
+    {
+     "d": false,
+     "n": "Hemoleucogramă"
+    },
+    {
+     "d": false,
+     "n": "Creatinină/uree"
+    },
+    {
+     "d": false,
+     "n": "ALT/AST/bilirubină"
+    },
+    {
+     "d": false,
+     "n": "Na/K/Ca"
+    },
+    {
+     "d": false,
+     "n": "Ecocardiografie/FEVS"
+    }
+   ],
+   "cln": "",
+   "cn": 4,
+   "cod": "Popescu Ion",
+   "cyn": 8,
+   "da": "2026-12-25",
+   "dur": 120,
+   "fin": false,
+   "id": "cmx8mvz40z3ad",
+   "iv": 21,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "pid": "ac-t-neoadj",
+   "pr": true,
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+   "st": "programat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie",
+   "upd": 1796367600000
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 1,
+   "cod": "Popescu Ion",
+   "cyn": 6,
+   "da": "2026-10-16",
+   "dur": 180,
+   "fin": false,
+   "id": "a1",
+   "iv": 21,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "pid": "ac-t-neoadj",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "tox": {
+    "nausea": 2,
+    "neutropenia": 3
+   },
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "reducere 20%",
+   "cn": 2,
+   "cod": "Popescu Ion",
+   "cyn": 6,
+   "da": "2026-11-06",
+   "dur": 180,
+   "fin": false,
+   "id": "a2",
+   "iv": 21,
+   "loc": 1,
+   "mo": "neutropenie",
+   "nt": "",
+   "pid": "ac-t-neoadj",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "redus",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 0,
+   "cod": "Popescu Ion",
+   "cyn": 0,
+   "da": "2026-10-01",
+   "dur": 30,
+   "fin": false,
+   "id": "a3",
+   "loc": 0,
+   "mo": "",
+   "nt": "",
+   "prot": "",
+   "rv": 8,
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Imagistică",
+   "trat": ""
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 1,
+   "cod": "Ionescu Maria",
+   "cyn": 0,
+   "da": "2026-12-01",
+   "dur": 180,
+   "fin": false,
+   "id": "b1",
+   "iv": 14,
+   "loc": 2,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "programat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [
+    {
+     "d": false,
+     "n": "Hemogramă"
+    },
+    {
+     "d": true,
+     "n": "Creatinină"
+    }
+   ],
+   "cln": "",
+   "cn": 2,
+   "cod": "Ionescu Maria",
+   "cyn": 0,
+   "da": "2026-12-07",
+   "dur": 180,
+   "fin": false,
+   "id": "b2",
+   "iv": 14,
+   "loc": 2,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "programat",
+   "ti": "09:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 2,
+   "cod": "Georgescu Ana",
+   "cyn": 0,
+   "da": "2026-11-19",
+   "dur": 180,
+   "fin": false,
+   "id": "c1",
+   "iv": 21,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 3,
+   "cod": "Georgescu Ana",
+   "cyn": 0,
+   "da": "2026-12-10",
+   "dur": 180,
+   "fin": false,
+   "id": "c2",
+   "iv": 21,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "pr": true,
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "programat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 1,
+   "cod": "Dumitru Vasile",
+   "cyn": 0,
+   "da": "2026-11-09",
+   "dur": 180,
+   "fin": false,
+   "id": "d1",
+   "iv": 21,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 2,
+   "cod": "Dumitru Vasile",
+   "cyn": 0,
+   "da": "2026-11-30",
+   "dur": 180,
+   "fin": false,
+   "id": "d2",
+   "iv": 21,
+   "loc": 1,
+   "mo": "febră",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "amanat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 1,
+   "cod": "Stan Elena",
+   "cyn": 0,
+   "da": "2026-09-01",
+   "dur": 180,
+   "fin": false,
+   "id": "e1",
+   "iv": 28,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 2,
+   "cod": "Stan Elena",
+   "cyn": 0,
+   "da": "2026-09-29",
+   "dur": 180,
+   "fin": false,
+   "id": "e2",
+   "iv": 28,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 6,
+   "cod": "Vasilescu Radu",
+   "cyn": 6,
+   "da": "2026-11-02",
+   "dur": 180,
+   "fin": false,
+   "id": "f1",
+   "iv": 21,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 0,
+   "cod": "Marin Paul",
+   "cyn": 0,
+   "da": "2026-12-07",
+   "dur": 240,
+   "fin": false,
+   "id": "g1",
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "programat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 0,
+   "cod": "Toma Irina",
+   "cyn": 0,
+   "da": "2026-12-07",
+   "dur": 300,
+   "fin": false,
+   "id": "g2",
+   "loc": 2,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "programat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 0,
+   "cod": "Marin Paul",
+   "cyn": 0,
+   "da": "2026-12-07",
+   "dur": 30,
+   "fin": false,
+   "id": "g3",
+   "loc": 0,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "programat",
+   "ti": "13:00",
+   "tip": "Consultație",
+   "trat": "Chimioterapie"
+  },
+  {
+   "an": [],
+   "cln": "",
+   "cn": 0,
+   "cod": "Anulat Test",
+   "cyn": 0,
+   "da": "2026-12-07",
+   "dur": 120,
+   "fin": false,
+   "id": "g4",
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer] (neoadjuvant)",
+   "st": "anulat",
+   "ti": "12:00",
+   "tip": "Cură",
+   "trat": "Chimioterapie"
+  }
+ ],
+ "onco_programator_v1_b": [
+  {
+   "a": "2026-12-24",
+   "b": "2026-12-26",
+   "id": "blk1",
+   "m": "Crăciun"
+  }
+ ],
+ "onco_programator_v1_calc": "oncologie.html",
+ "onco_programator_v1_del": [
+  {
+   "id": "zz-sters",
+   "t": 1796281200000
+  }
+ ],
+ "onco_programator_v1_hist": [
+  {
+   "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)",
+   "cod": "Popescu Ion",
+   "id": "cmx8mvz40z3ad",
+   "t": 1796367600000
+  },
+  {
+   "a": "propusă din calculator (25.12.2026 08:00, ciclul 4, de confirmat)",
+   "cod": "Popescu Ion",
+   "id": "cmx8mvz40z3ad",
+   "t": 1796367600000
+  }
+ ],
+ "onco_programator_v1_lb": 1796367600000,
+ "onco_programator_v1_lim": {
+  "Doxorubicin": 400
+ },
+ "onco_programator_v1_p": [
+  "Protocol propriu X"
+ ],
+ "onco_programator_v1_prior": {
+  "popescu ion": {
+   "Doxorubicin": 120
+  },
+  "stan elena": {
+   "Mitomycin C": 10
+  }
+ },
+ "onco_programator_v1_view": "w",
+ "onco_sheets_v1": [
+  {
+   "bsa": 1.98,
+   "cnp": "1960515400012",
+   "cycle": 3,
+   "drugs": [
+    {
+     "day": "Day 1",
+     "dose": 118.8,
+     "duration": "5-10 minutes",
+     "name": "Doxorubicin",
+     "route": "IV",
+     "schemeDose": "60 mg/m²",
+     "solvent": "NS",
+     "unit": "mg"
+    },
+    {
+     "day": "Day 1",
+     "dose": 1188,
+     "duration": "30-60 minutes",
+     "name": "Cyclophosphamide",
+     "route": "IV",
+     "schemeDose": "600 mg/m²",
+     "solvent": "Normal Saline 0.9%",
+     "unit": "mg"
+    },
+    {
+     "day": "Day 1",
+     "dose": 346.5,
+     "duration": "3 hours",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "schemeDose": "175 mg/m²",
+     "solvent": "NS",
+     "unit": "mg",
+     "volume": 500
+    }
+   ],
+   "fullName": "Popescu Ion",
+   "id": "1796367600000-wde3z",
+   "premeds": [],
+   "regimenId": "ac-t-neoadj",
+   "regimenName": "AC-T (Neoadjuvant)",
+   "savedAt": 1796367600000,
+   "treatmentDate": "2026-12-04"
+  }
+ ]
+}
