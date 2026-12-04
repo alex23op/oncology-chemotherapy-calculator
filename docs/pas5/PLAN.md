@@ -16,6 +16,10 @@ Data: 2026-12-04. Inventarul de pornire este în [INVENTAR.md](INVENTAR.md).
 | M8 | Greutate reală, cu avertisment la IMC > 30 |
 | Premedicația | Nu se adaugă automat pe fișă; medicul o alege de fiecare dată la „Îngrijiri suportive” (confirmat 04.12.2026) |
 | Bleomicina în dozele cumulative | Se numără peste tot în unități absolute, inclusiv în proiecția de la „Calcul doze” (O14 → D4, confirmat 04.12.2026) |
+| Ecranele în etapa 2 | Rămân la fel ca acum (aceiași pași, butoane, texte); îmbunătățirile de aspect după rescriere (04.12.2026) |
+| Volumul de solvent (O15) | Se alege la „Calcul doze”; fișa și verificarea concentrației folosesc volumul ales (04.12.2026) |
+| Numele medicamentelor (O16) | Afișate în română pe ecran și pe fișă; numele în engleză rămân cheie internă; lista se verifică de medic (04.12.2026) |
+| Numărul ciclului (O17) | Se salvează ca număr (04.12.2026) |
 | Lovable | Nu se mai folosește |
 | GitHub | Branch `pas5-rescriere`, cu pull request la fiecare etapă |
 
