@@ -26,6 +26,7 @@ Data: 2026-12-04. Inventarul de pornire este în [INVENTAR.md](INVENTAR.md).
 | Verificatorul independent | Verificare completă după fiecare parte a etapei (2a, 2b, 2c); la 2c verifică și etapa 2 în ansamblu (04.12.2026) |
 | Lista numelor în română (O16) | Verificată de utilizator (04.12.2026): 25 de nume schimbate, restul rămân la fel. Etoposide → Etopozid, Leucovorin → Calciu folinat (leucovorin), nab-Paclitaxel rămâne. Fișier: `src/core/data/drug-display-names.ro.json` |
 | Ciclul din legătura programatorului (O19) | Se completează din programare; medicul îl poate modifica (04.12.2026) |
+| Saltul automat din pasul 5 (O20) | Eliminat: pasul 5 nu mai trece singur la pasul 6; „salt automat” rămâne la ceilalți pași (04.12.2026) |
 | Id-urile grupelor PEV (O18) | Unice, independente de ceas (fără schimbare vizibilă) |
 | Lovable | Nu se mai folosește |
 | GitHub | Branch `pas5-rescriere`, cu pull request la fiecare etapă |
@@ -133,6 +134,7 @@ Revizuită pe 04.12.2026, după recenzia independentă a planului: [RECENZIE-PLA
 - **O15:** volumul se alege la „Calcul doze”. Implicit rămâne primul volum, ca acum; doar alegerea altui volum schimbă ceva.
 - **O17:** numărul ciclului se salvează ca număr.
 - **O18:** id-uri unice pentru grupele PEV.
+- **O20:** pasul 5 nu mai sare singur la pasul 6 (nici la deschidere, nici la modificări).
 - **O19:** la deschiderea din programator (`&cycle=`), numărul ciclului se completează din programare și rămâne modificabil.
 - **M2 și O1:** se elimină alarmele false (niraparib 300 mg, paclitaxel 200 mg/m², carboplatin, depășirea din rotunjire).
 - **O12:** textul `{drug}` netradus.
