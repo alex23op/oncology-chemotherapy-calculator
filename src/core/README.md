@@ -36,7 +36,7 @@ argument. Both the calculator and the scheduler use these modules, so each rule 
   (`tests/golden`, see `tests/golden/README.md`), plus structure and consistency checks of the data files.
 - `npm run test:core:diff` (about a minute): src/core against the running oracle on random inputs
   (tens of thousands of cases), including the scheduler's copies.
-- `node tests/oracle/mutants.mjs` (minutes): applies 73 small changes to src/core; each must be caught
+- `node tests/oracle/mutants.mjs` (minutes): applies 74 small changes to src/core; each must be caught
   by one of the two tests above, or be listed as equivalent with the reason.
 
 Intended differences are listed in `docs/pas5/ETAPA-1.md` and asserted explicitly in the tests.

@@ -32,12 +32,12 @@ Sunt trei niveluri de teste:
 | --- | --- | --- |
 | `npm run test:core` (86 de teste) | Compară codul nou cu fișierele de referință generate din versiunea actuală: 2.880 de cazuri de doze, toate limitele și regulile renale, valorile de la granița fiecărui prag, 800 de editări de doză, 1.347 de proiecții cumulative, 24 de scenarii de generare a fișei, fișele salvate, dozele cumulative (ambele copii vechi). Plus structura și coerența fișierelor de date. | câteva secunde |
 | `npm run test:core:diff` | Rulează codul nou și versiunea actuală în același browser, pe date generate aleator: peste 100.000 de cazuri, inclusiv valori absurde, unități diferite și text în loc de numere. Compară și cu copiile din programator. Pică la orice diferență neprevăzută. Scris de verificatorul independent și preluat în proiect. | aproximativ 1 minut |
-| `node tests/oracle/mutants.mjs` | Strică intenționat codul nou în 73 de locuri (cele propuse de verificator plus ale mele) și verifică dacă testele de mai sus prind fiecare greșeală. | câteva minute |
+| `node tests/oracle/mutants.mjs` | Strică intenționat codul nou în 74 de locuri (cele propuse de verificator plus ale mele) și verifică dacă testele de mai sus prind fiecare greșeală. | câteva minute |
 
 **Rezultat:**
 - toate cele 86 de teste trec;
 - testul diferențial nu găsește nicio diferență neprevăzută;
-- din cele 73 de greșeli introduse intenționat, 70 sunt prinse, iar 3 nu schimbă nimic.
+- din cele 74 de greșeli introduse intenționat, 71 sunt prinse, iar 3 nu schimbă nimic.
 
 Cele 3 sunt modificări care, cu datele actuale, dau oricum același rezultat. Motivul e scris în `mutants.mjs` pentru fiecare.
 
