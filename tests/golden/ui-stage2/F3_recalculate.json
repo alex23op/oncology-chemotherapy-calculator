@@ -1,0 +1,108 @@
+{
+ "afterRecalc": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - AC-T (Neoadjuvant)\nCalculele de doze\nEditează\n\nDoze cumulative (antracicline, oxaliplatin, bleomicină, mitomicină)\n\nDoxorubicină: 60 planificat mg/m² (limita 550, 11%)\n\nLimita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.\n\nDoxorubicin\n\n60 mg/m² • IV • Day 1\n\nDoză calculată\n\n124.8 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n124.8 mg\n\nTimp de administrare\n\n5-10 minutes\n\nCyclophosphamide\n\n600 mg/m² • IV • Day 1\n\nDoză calculată\n\n1248.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n1248.0 mg\n\nTimp de administrare\n\n30-60 minutes\n\nPaclitaxel\n\n175 mg/m² • IV • Day 1\n\nDoză calculată\n\n364.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n364.0 mg\n\nTimp de administrare\n\n3 hours\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "dialogs": [],
+ "doseWorkAfter": {
+  "choices": {},
+  "inputsKey": "2080|90|60|100",
+  "key": "1960515400012|ac-t-neoadj|1",
+  "saved": null
+ },
+ "generateEnabledWhenStale": false,
+ "recalcButtons": 1,
+ "saved": {
+  "choices": {},
+  "inputsKey": "1980|80|60|88.89",
+  "key": "1960515400012|ac-t-neoadj|1",
+  "saved": [
+   {
+    "administrationDuration": "5-10 minutes",
+    "calculatedDose": 118.8,
+    "choiceSpec": null,
+    "drug": {
+     "administrationDuration": "5-10 minutes",
+     "availableSolvents": [
+      "NS",
+      "D5W"
+     ],
+     "availableVolumes": [
+      50,
+      100,
+      250
+     ],
+     "day": "Day 1",
+     "dilution": "Normal saline 50-100mL",
+     "dosage": "60",
+     "name": "Doxorubicin",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 118.8,
+    "notes": "",
+    "originalDosage": "60",
+    "pendingChoice": false,
+    "reductionPercentage": 0,
+    "selected": true,
+    "selectedSolventType": "NS",
+    "selectedVolume": 50,
+    "solvent": "Normal Saline 0.9%"
+   },
+   {
+    "administrationDuration": "30-60 minutes",
+    "calculatedDose": 1188,
+    "choiceSpec": null,
+    "drug": {
+     "administrationDuration": "30-60 minutes",
+     "day": "Day 1",
+     "dilution": "Normal saline 250mL",
+     "dosage": "600",
+     "name": "Cyclophosphamide",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 1188,
+    "notes": "",
+    "originalDosage": "600",
+    "pendingChoice": false,
+    "reductionPercentage": 0,
+    "selected": true,
+    "selectedSolventType": "Normal Saline 0.9%",
+    "selectedVolume": 100,
+    "solvent": "Normal Saline 0.9%"
+   },
+   {
+    "administrationDuration": "3 hours",
+    "calculatedDose": 346.5,
+    "choiceSpec": null,
+    "drug": {
+     "administrationDuration": "3 hours",
+     "availableSolvents": [
+      "NS"
+     ],
+     "availableVolumes": [
+      500
+     ],
+     "day": "Day 1",
+     "dilution": "NaCl 0,9% 500 mL",
+     "dosage": "175",
+     "name": "Paclitaxel",
+     "route": "IV",
+     "unit": "mg/m²"
+    },
+    "finalDose": 346.5,
+    "notes": "",
+    "originalDosage": "175",
+    "pendingChoice": false,
+    "reductionPercentage": 0,
+    "selected": true,
+    "selectedSolventType": "NS",
+    "selectedVolume": 500,
+    "solvent": "Normal Saline 0.9%"
+   }
+  ]
+ },
+ "staleScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - AC-T (Neoadjuvant)\nCalculele de doze\nEditează\nDatele pacientului (greutate, înălțime, vârstă sau creatinină) s-au schimbat după salvarea dozelor. Dozele afișate sunt cele salvate și pot fi vechi.\nRecalculează\n\nDoze cumulative (antracicline, oxaliplatin, bleomicină, mitomicină)\n\nDoxorubicină: 57.1 planificat mg/m² (limita 550, 10%)\n\nLimita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.\n\nDoxorubicin\n\n60 mg/m² • IV • Day 1\n\nDoză calculată\n\n118.8 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n118.8 mg\n\nTimp de administrare\n\n5-10 minutes\n\nCyclophosphamide\n\n600 mg/m² • IV • Day 1\n\nDoză calculată\n\n1188.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n1188.0 mg\n\nTimp de administrare\n\n30-60 minutes\n\nPaclitaxel\n\n175 mg/m² • IV • Day 1\n\nDoză calculată\n\n346.5 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n346.5 mg\n\nTimp de administrare\n\n3 hours\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "toastsWhenStale": [
+  "Regim selectat\nAC-T (Neoadjuvant) selectat. Dozele au fost calculate pe baza datelor pacientului.",
+  "Dozele au fost salvate"
+ ]
+}

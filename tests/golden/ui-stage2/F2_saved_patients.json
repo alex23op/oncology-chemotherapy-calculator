@@ -1,0 +1,151 @@
+{
+ "afterDelete": {
+  "patients": [
+   {
+    "age": "60",
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "1",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Ion",
+    "foNumber": "F-77",
+    "height": "178",
+    "heightUnit": "cm",
+    "id": "1960515400012",
+    "lastCycle": 1,
+    "lastName": "Popescu",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "male",
+    "weight": "80",
+    "weightUnit": "kg"
+   }
+  ],
+  "search": "Salvează pacientul\n\nNiciun pacient găsit.",
+  "toasts": [
+   "Pacient salvat: Popescu Ion",
+   "Pacient salvat: Ionescu Maria",
+   "Date încărcate pentru Popescu Ion. Verifică greutatea, înălțimea și creatinina înainte de calcul."
+  ]
+ },
+ "afterLoad": {
+  "form": {
+   "isSessionComplete": false,
+   "patientData": {
+    "age": "60",
+    "bsa": 1.98,
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "1",
+    "creatinineClearance": 88.89,
+    "creatinineUnit": "mg/dL",
+    "cycleNumber": 2,
+    "effectiveBsa": 1.98,
+    "firstName": "Ion",
+    "foNumber": "F-77",
+    "fullName": "Popescu Ion",
+    "height": "178",
+    "heightUnit": "cm",
+    "lastName": "Popescu",
+    "sex": "male",
+    "treatmentDate": "2026-12-04",
+    "weight": "80",
+    "weightUnit": "kg"
+   },
+   "supportiveData": {
+    "emetogenicRiskLevel": "minimal",
+    "groupedPremedications": {
+     "groups": [],
+     "individual": []
+    },
+    "selectedAntiemetics": [],
+    "selectedPremedications": []
+   }
+  },
+  "main": "1\n1. Date pacient\n2\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nDate pacient expanded\nSalvează pacientul\nDate pacient\nDate de identificare pacient\nNume de familie *\nPrenume *\nCNP *\nNumăr F.O. *\nDate antropometrice și clinice\nGreutate\nkg\nÎnălțime\ncm\nVârstă\nSex\nMasculin\nCreatinină serică\nmg/dL\nDetalii pacient și tratament\nAplică prag BSA 2.0 m²\nBSA calculată: 1.98 m² | BSA folosită: 1.98 m²\nASC calculată\n\n1.98 m²\n\nConform formulei DuBois (validat)\n\nClearance creatinină\n\n88.89 mL/min\n\nConform formulei Cockcroft-Gault (validat)\n\nSalvează\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "toasts": [
+   "Pacient salvat: Popescu Ion",
+   "Pacient salvat: Ionescu Maria",
+   "Date încărcate pentru Popescu Ion. Verifică greutatea, înălțimea și creatinina înainte de calcul."
+  ]
+ },
+ "afterSave": {
+  "patients": [
+   {
+    "age": "60",
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "1",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Ion",
+    "foNumber": "F-77",
+    "height": "178",
+    "heightUnit": "cm",
+    "id": "1960515400012",
+    "lastCycle": 1,
+    "lastName": "Popescu",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "male",
+    "weight": "80",
+    "weightUnit": "kg"
+   }
+  ],
+  "toasts": [
+   "Pacient salvat: Popescu Ion"
+  ]
+ },
+ "afterSave2": {
+  "patients": [
+   {
+    "age": "60",
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "1",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Ion",
+    "foNumber": "F-77",
+    "height": "178",
+    "heightUnit": "cm",
+    "id": "1960515400012",
+    "lastCycle": 1,
+    "lastName": "Popescu",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "male",
+    "weight": "80",
+    "weightUnit": "kg"
+   },
+   {
+    "age": "41",
+    "bsaCapEnabled": false,
+    "cnp": "2851231123454",
+    "creatinine": "0.7",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Maria",
+    "foNumber": "F-77",
+    "height": "160",
+    "heightUnit": "cm",
+    "id": "2851231123454",
+    "lastCycle": 1,
+    "lastName": "Ionescu",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "female",
+    "weight": "62",
+    "weightUnit": "kg"
+   }
+  ]
+ },
+ "deleteButtons": 1,
+ "dialogs": [
+  {
+   "message": "Ștergi pacientul Ionescu Maria din lista salvată? Fișele deja generate nu se șterg.",
+   "type": "confirm"
+  }
+ ],
+ "search:1960515": "Salvează pacientul\nPopescu Ion · CNP 1960515400012\nfără schemă salvată · 2026-12-04",
+ "search:Pop": "Salvează pacientul\nPopescu Ion · CNP 1960515400012\nfără schemă salvată · 2026-12-04",
+ "search:ionescu": "Salvează pacientul\nIonescu Maria · CNP 2851231123454\nfără schemă salvată · 2026-12-04",
+ "search:zzz": "Salvează pacientul\n\nNiciun pacient găsit."
+}

@@ -1,0 +1,576 @@
+{
+ "afterChooseRegimen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nÎngrijiri suportive expanded\nClasificarea riscului emetogen\n\nEvaluarea riscului de greață și vărsături pe baza regimului de chimioterapie\n\nRisc emetogen global:\nHIGH (>90%)\n\nHigh likelihood of emesis without antiemetic prophylaxis\n\nAcut (0-24h):\n0-24 hours: 90-100% without prophylaxis\nÎntârziat (24-120h):\n24-120 hours: 60-90% without prophylaxis\nEvaluarea riscului pe medicamente\nDoxorubicin\n60 mg/m²\n\nWhen combined with cyclophosphamide (AC regimen) (Dose ≥60mg/m²)\n\nHIGH\nCyclophosphamide\n600 mg/m²\nHIGH\nPaclitaxel\n175 mg/m²\n\nEspecially with carboplatin combination\n\nMODERATE\nGhiduri clinice: Clasificare bazată pe NCCN 2024, ASCO 2020 și MASCC/ESMO 2023 pentru utilizarea antiemeticelor în oncologie. Nivelurile de risc determină strategiile adecvate de profilaxie antiemetică.\nGrupează medicamentele care pot fi administrate în aceeași pungă de solvent pentru o administrare mai eficientă.\nPerfuzii Endovenoase (PEV)\nAdaugă PEV nou\nAdaugă PEV nou\nSalvează\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "afterGenerate": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n✓\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nDetalii tratament expanded\nDetalii Tratament\nNumăr ciclu\n\nMaximum: 8 cicluri\n\nData administrării\n04/12/2026\nData următorului ciclu(Auto: +21 zile)\n25/12/2026\n\nData poate fi editată manual dacă este necesar\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nInformații Protocol\n\nRegim: AC-T (Neoadjuvant)\n\nProgram: AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles\n\nDurata ciclu: 21 zile\n\nCicluri totale: 8\n\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "dialogs": [],
+ "doseAfterSave": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - AC-T (Neoadjuvant)\nCalculele de doze\nEditează\n\nDoze cumulative (antracicline, oxaliplatin, bleomicină, mitomicină)\n\nDoxorubicină: 60 planificat mg/m² (limita 550, 11%)\n\nLimita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.\n\nDoxorubicin\n\n60 mg/m² • IV • Day 1\n\nDoză calculată\n\n118.8 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n118.8 mg\n\nTimp de administrare\n\n5-10 minutes\n\nCyclophosphamide\n\n600 mg/m² • IV • Day 1\n\nDoză calculată\n\n1188.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n1188.0 mg\n\nTimp de administrare\n\n30-60 minutes\n\nPaclitaxel\n\n175 mg/m² • IV • Day 1\n\nDoză calculată\n\n346.5 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n346.5 mg\n\nTimp de administrare\n\n3 hours\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nSalvat ✓ 09:00\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+ "empty": {
+  "1. Date pacient": "1\n1. Date pacient\n2\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nDate pacient expanded\nSalvează pacientul\nDate pacient\nDate de identificare pacient\nNume de familie *\nPrenume *\nCNP *\nNumăr F.O. *\nDate antropometrice și clinice\nGreutate\nkg\nÎnălțime\ncm\nVârstă\nSex\nSelectați sexul\nCreatinină serică\nmg/dL\nDetalii pacient și tratament\nAplică prag BSA 2.0 m²\nSalvează\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "2. Selectare regim": "✓\n1. Date pacient\n2\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nSelectare regim expanded\nSelectare tip cancer și regim\nCăutare tipuri de cancer\nCăutați tipuri de cancer și categorii\nBreast Cancer\nSolid Tumor\nSelectează\nLung Cancer\nLung Cancer\nSelectează\nHead & Neck Cancer\nSolid Tumor\nSelectează\nGynaecological Cancers\nGynaecology\nSelectează\nGenitourinary Cancers\nGenitourinary\nSelectează\nGastrointestinal Cancers\nGastrointestinal\nSelectează\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "3. Îngrijiri suportive": "✓\n1. Date pacient\n✓\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nÎngrijiri suportive expanded\nSelectați un tip de cancer și un regim pentru a calcula dozele.\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "4. Calcul doze": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nNu a fost selectat niciun regim\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "5. Detalii tratament": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n✓\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nDetalii tratament expanded\nDetalii Tratament\nNumăr ciclu\nData administrării\n04/12/2026\nData următorului ciclu\nSelectați data următorului ciclu\n\nData poate fi editată manual dacă este necesar\n\nPropune ciclul următor în programator (de confirmat)\n\nSchema nu are un interval cunoscut: alege data următorului ciclu de mai sus ca să fie propus în programator.\n\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "6. Revizuire & Print": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n✓\n4. Calcul doze\n✓\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nRevizuire & Print expanded\nSelectați un tip de cancer și un regim pentru a calcula dozele.\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei."
+ },
+ "filled": {
+  "1. Date pacient": "1\n1. Date pacient\n2\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nDate pacient expanded\nSalvează pacientul\nDate pacient\nDate de identificare pacient\nNume de familie *\nPrenume *\nCNP *\nNumăr F.O. *\nDate antropometrice și clinice\nGreutate\nkg\nÎnălțime\ncm\nVârstă\nSex\nMasculin\nCreatinină serică\nmg/dL\nDetalii pacient și tratament\nAplică prag BSA 2.0 m²\nBSA calculată: 1.98 m² | BSA folosită: 1.98 m²\nASC calculată\n\n1.98 m²\n\nConform formulei DuBois (validat)\n\nClearance creatinină\n\n88.89 mL/min\n\nConform formulei Cockcroft-Gault (validat)\n\nSalvează\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "2. Selectare regim": "✓\n1. Date pacient\n2\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nSelectare regim expanded\nSelectare tip cancer și regim\nCăutare tipuri de cancer\nCăutați tipuri de cancer și categorii\nBreast Cancer\nSolid Tumor\nSelectează\nLung Cancer\nLung Cancer\nSelectează\nHead & Neck Cancer\nSolid Tumor\nSelectează\nGynaecological Cancers\nGynaecology\nSelectează\nGenitourinary Cancers\nGenitourinary\nSelectează\nGastrointestinal Cancers\nGastrointestinal\nSelectează\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "3. Îngrijiri suportive": "✓\n1. Date pacient\n✓\n2. Selectare regim\n3\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nÎngrijiri suportive expanded\nClasificarea riscului emetogen\n\nEvaluarea riscului de greață și vărsături pe baza regimului de chimioterapie\n\nRisc emetogen global:\nHIGH (>90%)\n\nHigh likelihood of emesis without antiemetic prophylaxis\n\nAcut (0-24h):\n0-24 hours: 90-100% without prophylaxis\nÎntârziat (24-120h):\n24-120 hours: 60-90% without prophylaxis\nEvaluarea riscului pe medicamente\nDoxorubicin\n60 mg/m²\n\nWhen combined with cyclophosphamide (AC regimen) (Dose ≥60mg/m²)\n\nHIGH\nCyclophosphamide\n600 mg/m²\nHIGH\nPaclitaxel\n175 mg/m²\n\nEspecially with carboplatin combination\n\nMODERATE\nGhiduri clinice: Clasificare bazată pe NCCN 2024, ASCO 2020 și MASCC/ESMO 2023 pentru utilizarea antiemeticelor în oncologie. Nivelurile de risc determină strategiile adecvate de profilaxie antiemetică.\nGrupează medicamentele care pot fi administrate în aceeași pungă de solvent pentru o administrare mai eficientă.\nPerfuzii Endovenoase (PEV)\nAdaugă PEV nou\nAdaugă PEV nou\nSalvează\nCalcul doze\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "4. Calcul doze": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - AC-T (Neoadjuvant)\nCalculele de doze\nEditează\n\nDoze cumulative (antracicline, oxaliplatin, bleomicină, mitomicină)\n\nDoxorubicină: 60 planificat mg/m² (limita 550, 11%)\n\nLimita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.\n\nDoxorubicin\n\n60 mg/m² • IV • Day 1\n\nDoză calculată\n\n118.8 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n118.8 mg\n\nTimp de administrare\n\n5-10 minutes\n\nCyclophosphamide\n\n600 mg/m² • IV • Day 1\n\nDoză calculată\n\n1188.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n1188.0 mg\n\nTimp de administrare\n\n30-60 minutes\n\nPaclitaxel\n\n175 mg/m² • IV • Day 1\n\nDoză calculată\n\n346.5 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n346.5 mg\n\nTimp de administrare\n\n3 hours\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "5. Detalii tratament": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n✓\n4. Calcul doze\n✓\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nRevizuire & Print expanded\nCompletați calculul dozelor pentru a genera fișa de tratament.\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
+  "6. Revizuire & Print": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n✓\n4. Calcul doze\n✓\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nRevizuire & Print expanded\nCompletați calculul dozelor pentru a genera fișa de tratament.\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei."
+ },
+ "storage": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cn": 2,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-25",
+    "dur": 120,
+    "fin": false,
+    "id": "cmx8mvz40z3ad",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "pr": true,
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   }
+  ],
+  "form": {
+   "doseData": {
+    "calculations": [
+     {
+      "administrationDuration": "5-10 minutes",
+      "availableSolvents": [
+       "NS",
+       "D5W"
+      ],
+      "availableVolumes": [
+       50,
+       100,
+       250
+      ],
+      "calculatedDose": 118.8,
+      "day": "Day 1",
+      "dilution": "Normal saline 50-100mL",
+      "dosage": "60",
+      "finalDose": 118.8,
+      "name": "Doxorubicin",
+      "route": "IV",
+      "solvent": "NS",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "30-60 minutes",
+      "calculatedDose": 1188,
+      "day": "Day 1",
+      "dilution": "Normal saline 250mL",
+      "dosage": "600",
+      "finalDose": 1188,
+      "name": "Cyclophosphamide",
+      "route": "IV",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg/m²"
+     },
+     {
+      "administrationDuration": "3 hours",
+      "availableSolvents": [
+       "NS"
+      ],
+      "availableVolumes": [
+       500
+      ],
+      "calculatedDose": 346.5,
+      "day": "Day 1",
+      "dilution": "NaCl 0,9% 500 mL",
+      "dosage": "175",
+      "finalDose": 346.5,
+      "name": "Paclitaxel",
+      "route": "IV",
+      "solvent": "NS",
+      "unit": "mg/m²",
+      "volume": 500
+     }
+    ],
+    "treatmentData": {
+     "bsaCapEnabled": false,
+     "calculatedDrugs": [
+      {
+       "administrationDuration": "5-10 minutes",
+       "availableSolvents": [
+        "NS",
+        "D5W"
+       ],
+       "availableVolumes": [
+        50,
+        100,
+        250
+       ],
+       "calculatedDose": 118.8,
+       "day": "Day 1",
+       "dilution": "Normal saline 50-100mL",
+       "dosage": "60",
+       "finalDose": 118.8,
+       "name": "Doxorubicin",
+       "route": "IV",
+       "solvent": "NS",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "30-60 minutes",
+       "calculatedDose": 1188,
+       "day": "Day 1",
+       "dilution": "Normal saline 250mL",
+       "dosage": "600",
+       "finalDose": 1188,
+       "name": "Cyclophosphamide",
+       "route": "IV",
+       "solvent": "Normal Saline 0.9%",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "3 hours",
+       "availableSolvents": [
+        "NS"
+       ],
+       "availableVolumes": [
+        500
+       ],
+       "calculatedDose": 346.5,
+       "day": "Day 1",
+       "dilution": "NaCl 0,9% 500 mL",
+       "dosage": "175",
+       "finalDose": 346.5,
+       "name": "Paclitaxel",
+       "route": "IV",
+       "solvent": "NS",
+       "unit": "mg/m²",
+       "volume": 500
+      }
+     ],
+     "clinicalNotes": "",
+     "effectiveBsa": 1.98,
+     "patient": {
+      "age": 60,
+      "bsa": 1.98,
+      "cnp": "1960515400012",
+      "creatinineClearance": 88.89,
+      "cycleNumber": 1,
+      "foNumber": "F-77",
+      "fullName": "Popescu Ion",
+      "height": 178,
+      "nextCycleDate": "2026-12-25",
+      "sex": "male",
+      "treatmentDate": "2026-12-04",
+      "weight": 80
+     },
+     "premedications": {
+      "antiemetics": [],
+      "gastroprotection": [],
+      "infusionReactionProphylaxis": [],
+      "organProtection": [],
+      "other": []
+     },
+     "preparingPharmacist": "",
+     "regimen": {
+      "category": "neoadjuvant",
+      "cycleLength": 21,
+      "cycles": 8,
+      "description": "Doxorubicin/Cyclophosphamide followed by Paclitaxel",
+      "drugs": [
+       {
+        "administrationDuration": "5-10 minutes",
+        "availableSolvents": [
+         "NS",
+         "D5W"
+        ],
+        "availableVolumes": [
+         50,
+         100,
+         250
+        ],
+        "day": "Day 1",
+        "dilution": "Normal saline 50-100mL",
+        "dosage": "60",
+        "name": "Doxorubicin",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "administrationDuration": "30-60 minutes",
+        "day": "Day 1",
+        "dilution": "Normal saline 250mL",
+        "dosage": "600",
+        "name": "Cyclophosphamide",
+        "route": "IV",
+        "unit": "mg/m²"
+       },
+       {
+        "administrationDuration": "3 hours",
+        "availableSolvents": [
+         "NS"
+        ],
+        "availableVolumes": [
+         500
+        ],
+        "day": "Day 1",
+        "dilution": "NaCl 0,9% 500 mL",
+        "dosage": "175",
+        "name": "Paclitaxel",
+        "route": "IV",
+        "unit": "mg/m²"
+       }
+      ],
+      "id": "ac-t-neoadj",
+      "name": "AC-T (Neoadjuvant)",
+      "premedications": [
+       {
+        "administrationDuration": "IV push over 2-5 minutes",
+        "category": "antiemetic",
+        "dilution": "ser fiziologic 50mL",
+        "dosage": "8",
+        "indication": "Prevention of acute CINV",
+        "isRequired": true,
+        "isStandard": true,
+        "name": "Ondansetron",
+        "route": "IV",
+        "timing": "30 min prior",
+        "unit": "mg"
+       },
+       {
+        "administrationDuration": "IV push over 2-3 minutes",
+        "category": "corticosteroid",
+        "dilution": "ser fiziologic 50mL",
+        "dosage": "12",
+        "indication": "Prevention of delayed CINV",
+        "isRequired": true,
+        "isStandard": true,
+        "name": "Dexamethasone",
+        "route": "IV",
+        "timing": "30 min prior",
+        "unit": "mg"
+       }
+      ],
+      "schedule": "AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles"
+     },
+     "solventGroups": {
+      "groups": [],
+      "individual": []
+     },
+     "verifyingNurse": ""
+    }
+   },
+   "doseWork": {
+    "choices": {},
+    "inputsKey": "1980|80|60|88.89",
+    "key": "1960515400012|ac-t-neoadj|1",
+    "saved": [
+     {
+      "administrationDuration": "5-10 minutes",
+      "calculatedDose": 118.8,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "5-10 minutes",
+       "availableSolvents": [
+        "NS",
+        "D5W"
+       ],
+       "availableVolumes": [
+        50,
+        100,
+        250
+       ],
+       "day": "Day 1",
+       "dilution": "Normal saline 50-100mL",
+       "dosage": "60",
+       "name": "Doxorubicin",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 118.8,
+      "notes": "",
+      "originalDosage": "60",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "NS",
+      "selectedVolume": 50,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "administrationDuration": "30-60 minutes",
+      "calculatedDose": 1188,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "30-60 minutes",
+       "day": "Day 1",
+       "dilution": "Normal saline 250mL",
+       "dosage": "600",
+       "name": "Cyclophosphamide",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 1188,
+      "notes": "",
+      "originalDosage": "600",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "Normal Saline 0.9%",
+      "selectedVolume": 100,
+      "solvent": "Normal Saline 0.9%"
+     },
+     {
+      "administrationDuration": "3 hours",
+      "calculatedDose": 346.5,
+      "choiceSpec": null,
+      "drug": {
+       "administrationDuration": "3 hours",
+       "availableSolvents": [
+        "NS"
+       ],
+       "availableVolumes": [
+        500
+       ],
+       "day": "Day 1",
+       "dilution": "NaCl 0,9% 500 mL",
+       "dosage": "175",
+       "name": "Paclitaxel",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      "finalDose": 346.5,
+      "notes": "",
+      "originalDosage": "175",
+      "pendingChoice": false,
+      "reductionPercentage": 0,
+      "selected": true,
+      "selectedSolventType": "NS",
+      "selectedVolume": 500,
+      "solvent": "Normal Saline 0.9%"
+     }
+    ]
+   },
+   "isSessionComplete": false,
+   "patientData": {
+    "age": "60",
+    "bsa": 1.98,
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "1",
+    "creatinineClearance": 88.89,
+    "creatinineUnit": "mg/dL",
+    "cycleNumber": 1,
+    "effectiveBsa": 1.98,
+    "firstName": "Ion",
+    "foNumber": "F-77",
+    "fullName": "Popescu Ion",
+    "height": "178",
+    "heightUnit": "cm",
+    "lastName": "Popescu",
+    "nextCycleDate": "2026-12-25",
+    "sex": "male",
+    "treatmentDate": "2026-12-04",
+    "weight": "80",
+    "weightUnit": "kg"
+   },
+   "regimenData": {
+    "selectedRegimen": {
+     "category": "neoadjuvant",
+     "cycleLength": 21,
+     "cycles": 8,
+     "description": "Doxorubicin/Cyclophosphamide followed by Paclitaxel",
+     "drugs": [
+      {
+       "administrationDuration": "5-10 minutes",
+       "availableSolvents": [
+        "NS",
+        "D5W"
+       ],
+       "availableVolumes": [
+        50,
+        100,
+        250
+       ],
+       "day": "Day 1",
+       "dilution": "Normal saline 50-100mL",
+       "dosage": "60",
+       "name": "Doxorubicin",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "30-60 minutes",
+       "day": "Day 1",
+       "dilution": "Normal saline 250mL",
+       "dosage": "600",
+       "name": "Cyclophosphamide",
+       "route": "IV",
+       "unit": "mg/m²"
+      },
+      {
+       "administrationDuration": "3 hours",
+       "availableSolvents": [
+        "NS"
+       ],
+       "availableVolumes": [
+        500
+       ],
+       "day": "Day 1",
+       "dilution": "NaCl 0,9% 500 mL",
+       "dosage": "175",
+       "name": "Paclitaxel",
+       "route": "IV",
+       "unit": "mg/m²"
+      }
+     ],
+     "id": "ac-t-neoadj",
+     "name": "AC-T (Neoadjuvant)",
+     "premedications": [
+      {
+       "administrationDuration": "IV push over 2-5 minutes",
+       "category": "antiemetic",
+       "dilution": "ser fiziologic 50mL",
+       "dosage": "8",
+       "indication": "Prevention of acute CINV",
+       "isRequired": true,
+       "isStandard": true,
+       "name": "Ondansetron",
+       "route": "IV",
+       "timing": "30 min prior",
+       "unit": "mg"
+      },
+      {
+       "administrationDuration": "IV push over 2-3 minutes",
+       "category": "corticosteroid",
+       "dilution": "ser fiziologic 50mL",
+       "dosage": "12",
+       "indication": "Prevention of delayed CINV",
+       "isRequired": true,
+       "isStandard": true,
+       "name": "Dexamethasone",
+       "route": "IV",
+       "timing": "30 min prior",
+       "unit": "mg"
+      }
+     ],
+     "schedule": "AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles"
+    }
+   },
+   "supportiveData": {
+    "emetogenicRiskLevel": "high",
+    "groupedPremedications": {
+     "groups": [],
+     "individual": []
+    },
+    "selectedAntiemetics": [],
+    "selectedPremedications": []
+   }
+  },
+  "patients": [
+   {
+    "age": "60",
+    "bsaCapEnabled": false,
+    "cnp": "1960515400012",
+    "creatinine": "",
+    "creatinineUnit": "mg/dL",
+    "firstName": "Ion",
+    "foNumber": "F-77",
+    "height": "178",
+    "heightUnit": "cm",
+    "id": "1960515400012",
+    "lastCycle": 1,
+    "lastName": "Popescu",
+    "lastRegimenId": "ac-t-neoadj",
+    "lastRegimenName": "AC-T (Neoadjuvant)",
+    "lastTreatmentDate": "2026-12-04",
+    "savedAt": 1796367600000,
+    "sex": "male",
+    "weight": "80",
+    "weightUnit": "kg"
+   }
+  ],
+  "sheets": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 1",
+      "dose": 118.8,
+      "duration": "5-10 minutes",
+      "name": "Doxorubicin",
+      "route": "IV",
+      "schemeDose": "60 mg/m²",
+      "solvent": "NS",
+      "unit": "mg"
+     },
+     {
+      "day": "Day 1",
+      "dose": 1188,
+      "duration": "30-60 minutes",
+      "name": "Cyclophosphamide",
+      "route": "IV",
+      "schemeDose": "600 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     },
+     {
+      "day": "Day 1",
+      "dose": 346.5,
+      "duration": "3 hours",
+      "name": "Paclitaxel",
+      "route": "IV",
+      "schemeDose": "175 mg/m²",
+      "solvent": "NS",
+      "unit": "mg",
+      "volume": 500
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "id": "1796367600000-wde3z",
+    "premeds": [],
+    "regimenId": "ac-t-neoadj",
+    "regimenName": "AC-T (Neoadjuvant)",
+    "savedAt": 1796367600000,
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "toasts": [
+  "Regim selectat\nAC-T (Neoadjuvant) selectat. Dozele au fost calculate pe baza datelor pacientului.",
+  "Dozele au fost salvate",
+  "Ciclul următor a fost propus în programator\nCiclul 2: 25.12.2026, ora 08:00, pat 1. Rămâne „de confirmat” până îl confirmi în programator.",
+  "Fișa de tratament a fost generată cu succes"
+ ]
+}
