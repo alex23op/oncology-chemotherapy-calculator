@@ -24,7 +24,9 @@ Data: 2026-12-04. Inventarul de pornire este în [INVENTAR.md](INVENTAR.md).
 | „Toate ciclurile” (O3) | Primul ciclu propus e cel mai devreme azi, următoarele se calculează de la el, iar întârzierea se afișează (04.12.2026) |
 | Fișă cu alt nume (O2) | Dozele ei nu se adună la cumulative; se afișează avertisment (04.12.2026) |
 | Verificatorul independent | Verificare completă după fiecare parte a etapei (2a, 2b, 2c); la 2c verifică și etapa 2 în ansamblu (04.12.2026) |
-| Lista numelor în română (O16) | O verifică utilizatorul, în documentul de audit (04.12.2026) |
+| Lista numelor în română (O16) | Verificată de utilizator (04.12.2026): 25 de nume schimbate, restul rămân la fel. Etoposide → Etopozid, Leucovorin → Calciu folinat (leucovorin), nab-Paclitaxel rămâne. Fișier: `src/core/data/drug-display-names.ro.json` |
+| Ciclul din legătura programatorului (O19) | Se completează din programare; medicul îl poate modifica (04.12.2026) |
+| Id-urile grupelor PEV (O18) | Unice, independente de ceas (fără schimbare vizibilă) |
 | Lovable | Nu se mai folosește |
 | GitHub | Branch `pas5-rescriere`, cu pull request la fiecare etapă |
 
@@ -128,12 +130,14 @@ Revizuită pe 04.12.2026, după recenzia independentă a planului: [RECENZIE-PLA
 - Grupele PEV, alegerea dozei, „Salvează dozele”, invalidarea la schimbarea datelor, propunerea ciclului următor.
 - **O15:** volumul se alege la „Calcul doze”. Implicit rămâne primul volum, ca acum; doar alegerea altui volum schimbă ceva.
 - **O17:** numărul ciclului se salvează ca număr.
+- **O18:** id-uri unice pentru grupele PEV.
+- **O19:** la deschiderea din programator (`&cycle=`), numărul ciclului se completează din programare și rămâne modificabil.
 - **M2 și O1:** se elimină alarmele false (niraparib 300 mg, paclitaxel 200 mg/m², carboplatin, depășirea din rotunjire).
 - **O12:** textul `{drug}` netradus.
 - **Gata când:** fluxurile U01–U11 și referințele de la 2.0 trec, cu diferențele decise marcate explicit.
 
 **2c – Revizuire, fișa tipărită, Word, fișele salvate:**
-- **O16:** numele în română doar pe ecran și pe fișă. Lista o verifică medicul; până atunci și pentru medicamentele fără nume verificat rămâne numele în engleză. Un test verifică că datele salvate rămân identice cu cele de acum (numele în engleză ca cheie).
+- **O16:** numele în română doar la afișare (ecran, fișă, Word; în programator la etapa 3), din `drug-display-names.ro.json` (lista verificată pe 04.12.2026). Un test verifică că datele salvate rămân identice cu cele de acum (numele în engleză ca cheie).
 - **Gata când:**
   - fișa și Word-ul pentru toate cele 194 de regimuri sunt identice cu versiunea actuală, în afara diferențelor decise;
   - versiunea actuală citește tot ce scrie cea nouă (regula 6);

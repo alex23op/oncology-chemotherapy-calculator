@@ -29,10 +29,9 @@ Pentru fiecare flux se păstrează: textul ecranelor, mesajele (toast) în ordin
 | Nr. | Ce se întâmplă | Propunere |
 |---|---|---|
 | O18 | Grupele PEV primesc id-ul `group-<ora curentă în ms>`. Două grupe create în aceeași milisecundă ar avea același id și s-ar modifica împreună. În practică nu se întâmplă (clicurile sunt mai rare), dar apare în teste cu ceasul fixat; în F5 ceasul e mutat cu un minut între cele două grupe. | Etapa 2b: id-uri unice, independente de ceas. Nu schimbă nimic vizibil. |
-| O19 | **Ciclul din legătura programatorului este ignorat.** Programatorul trimite `&cycle=2`, dar calculatorul salvează fișa cu ciclul 1. Programatorul afișează apoi „Fișa e pentru ciclul 1, programarea este pentru ciclul 2”. | **De decis:** la deschiderea din programator, ciclul să fie completat din programare (modificabil de medic). |
+| O19 | **Ciclul din legătura programatorului este ignorat.** Programatorul trimite `&cycle=2`, dar calculatorul salvează fișa cu ciclul 1. Programatorul afișează apoi „Fișa e pentru ciclul 1, programarea este pentru ciclul 2”. | **Decis (04.12.2026):** la deschiderea din programator, ciclul se completează din programare și rămâne modificabil. Se face în etapa 2b. |
 
 ## Ce urmează
 
-- Decizia pentru O19.
-- Tabelul cu numele medicamentelor în română (O16), pentru verificare.
+- Lista numelor în română a fost verificată (04.12.2026) și salvată în `src/core/data/drug-display-names.ro.json`, cu test.
 - Etapa 2a, urmată de verificarea independentă.

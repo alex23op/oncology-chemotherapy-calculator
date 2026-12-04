@@ -53,3 +53,12 @@ export const TREATMENT_CATALOG = treatmentJson as {
   her2AntibodyPattern: string;
   anthracyclinePattern: string;
 };
+
+// Romanian display names of the regimen drugs (decision O16, list checked by the physician on
+// 04.12.2026). Display only: the English names stay the keys for limits, renal rules,
+// cumulative doses and saved data. Names absent here are shown unchanged.
+import drugDisplayNamesJson from "./data/drug-display-names.ro.json";
+export const DRUG_DISPLAY_NAMES_RO = drugDisplayNamesJson as Record<string, string>;
+export function drugDisplayName(key: string): string {
+  return Object.prototype.hasOwnProperty.call(DRUG_DISPLAY_NAMES_RO, key) ? DRUG_DISPLAY_NAMES_RO[key] : key;
+}
