@@ -1,73 +1,33 @@
-# Welcome to your Lovable project
+# Onco-Cal – calculator de doze oncologice și programator
 
-## Project info
+Aplicație offline, într-un singur fișier HTML (`oncologie.html`), în limba română. Datele
+rămân pe calculatorul utilizatorului, criptate cu parolă.
 
-**URL**: https://lovable.dev/projects/2126f993-77d0-405f-978c-21f89dddad5b
+> Rescrierea este în curs (ramura `pas5-rescriere`). Planul și deciziile sunt în
+> [`docs/pas5/PLAN.md`](docs/pas5/PLAN.md). Până la etapa 6 se folosește versiunea actuală.
 
-## How can I edit this code?
+## Structura
 
-There are several ways of editing your application.
+| Dosar | Ce conține |
+|---|---|
+| `src/core` | Nucleul clinic: calculul dozelor, BSA, clearance, limite, fișe, doze cumulate, pacienți salvați. Testat față de versiunea actuală. |
+| `src/core/data` | Datele clinice (scheme, limite, reguli renale, traduceri verificate) în fișiere JSON. |
+| `src/app` | Interfața (React): antetul, asistentul în 6 pași, pagina programatorului. |
+| `src/legacy` | Seiful și programatorul, copiate neschimbate din versiunea actuală (se rescriu în etapele 3 și 4). |
+| `src/components/ui` | Componentele de bază ale interfeței (butoane, câmpuri, ferestre). |
+| `tests/oracle` | Versiunea actuală (oracolul) și testele care compară aplicația nouă cu ea. |
+| `docs/pas5` | Planul, deciziile și documentele fiecărei etape. |
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/2126f993-77d0-405f-978c-21f89dddad5b) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Comenzi
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm ci                 # instalarea dependențelor
+npm run test:core      # testele nucleului clinic
+npm run test:core:diff # nucleul comparat cu versiunea actuală pe cazuri aleatoare
+npm run build          # construiește dist-single/oncologie.html
+npm run test:dom       # ecranele comparate cu versiunea actuală (după build)
+npm run test:compat    # compatibilitatea datelor (seif, import, export)
 ```
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/2126f993-77d0-405f-978c-21f89dddad5b) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Testele care deschid aplicația în browser folosesc Chrome (`/usr/bin/google-chrome` sau
+variabila `CHROME`).

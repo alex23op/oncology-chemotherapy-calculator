@@ -4,17 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "build": "node scripts/build-single.mjs",
     "lint": "eslint .",
-    "preview": "vite preview",
     "oracle:harness": "node tests/oracle/build-harness.mjs",
     "oracle:golden": "node tests/oracle/build-harness.mjs && node tests/oracle/gen-golden-engine.mjs && node tests/oracle/gen-golden-scheduler.mjs && node tests/oracle/gen-golden-ui.mjs",
     "oracle:fixtures": "node tests/oracle/gen-fixtures.mjs",
     "test:compat": "node tests/oracle/run-compat.mjs",
     "test:core": "vitest run --config vitest.core.config.ts",
-    "test:core:diff": "node tests/oracle/build-harness.mjs && node tests/oracle/diff/run-diff.mjs"
+    "test:core:diff": "node tests/oracle/build-harness.mjs && node tests/oracle/diff/run-diff.mjs",
+    "test:dom": "node tests/oracle/dom-compare.mjs dist-single/oncologie.html"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",
