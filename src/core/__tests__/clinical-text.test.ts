@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, CLINICAL_TEXT_RO, clinicalText } from "../data";
+import { CANCER_TYPES, CLINICAL_TEXT_RO, REGIMEN_CHANGES, clinicalText } from "../data";
 import { checkMaxDose, isContinuousAdministration } from "../dose";
 
 const regimens = CANCER_TYPES.flatMap((c) => c.regimens);
-const drugs = regimens.flatMap((r) => r.drugs);
+// și formele vechi ale schemelor schimbate (05.12.2026): fișele salvate înainte le folosesc încă
+const drugs = [...regimens, ...REGIMEN_CHANGES.flatMap((c) => (c.from ? [c.from] : []))].flatMap((r) => r.drugs);
 
 describe("Textele clinice în română (partea 1)", () => {
   it("acoperă exact textele din scheme", () => {

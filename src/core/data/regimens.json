@@ -3154,7 +3154,7 @@
             "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 (400 mg/m² cycle 1, then 250 mg/m²)",
+            "day": "Day 1",
             "drugClass": "targeted",
             "mechanismOfAction": "EGFR monoclonal antibody",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
@@ -3163,6 +3163,10 @@
               "Skin toxicity",
               "Electrolytes",
               "Infusion reactions"
+            ],
+            "extraDays": [
+              8,
+              15
             ]
           },
           {
@@ -3261,7 +3265,7 @@
             "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 (400 mg/m² cycle 1, then 250 mg/m²)",
+            "day": "Day 1",
             "drugClass": "targeted",
             "mechanismOfAction": "EGFR monoclonal antibody",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
@@ -3270,6 +3274,10 @@
               "Skin toxicity",
               "Electrolytes",
               "Infusion reactions"
+            ],
+            "extraDays": [
+              8,
+              15
             ]
           },
           {

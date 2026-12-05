@@ -179,6 +179,14 @@ describe("schemele (05.12.2026)", () => {
       expect(q.drug.notes).toBeUndefined();
     }
   });
+  it("cetuximab în schemele EXTREME (ORL, 21 de zile): zilele 8 și 15 cu 250 mg/m²", () => {
+    for (const id of ["00418a", "00417a"]) {
+      const { r, i } = line(id, "Cetuximab");
+      const q = line(id, "Cetuximab", { [choiceKey(r.id, i)]: 250 }, 2).q;
+      expect(q.drug.day).toBe("Day 1");
+      expect(q.extraAdministrations?.map((x) => x.day)).toEqual([8, 15]);
+    }
+  });
   it("cetuximab la 21 de zile (CAPEOX): zilele 8 și 15 cu 250 mg/m²", () => {
     const { r, i } = line("gi-colorectal-011", "Cetuximab");
     const q = line("gi-colorectal-011", "Cetuximab", { [choiceKey(r.id, i)]: 400 }).q;

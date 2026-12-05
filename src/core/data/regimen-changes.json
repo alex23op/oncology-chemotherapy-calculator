@@ -668,5 +668,232 @@
         }
       ]
     }
+  },
+  {
+    "id": "00418a",
+    "date": "2026-12-05",
+    "reason": "Schema EXTREME: cetuximab săptămânal în ciclul de 21 de zile – ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei.",
+    "from": {
+      "id": "00418a",
+      "name": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
+      "description": "Triple combination therapy for recurrent/metastatic HNSCC",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 6 cycles",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Cetuximab",
+          "dosage": "400/250",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 (400 mg/m² cycle 1, then 250 mg/m²)",
+          "drugClass": "targeted",
+          "mechanismOfAction": "EGFR monoclonal antibody",
+          "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
+          "dilution": "Normal saline 0.9%",
+          "monitoring": [
+            "Skin toxicity",
+            "Electrolytes",
+            "Infusion reactions"
+          ]
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "500 mL Glucose 5%",
+          "monitoring": [
+            "CBC",
+            "Renal function"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "1000",
+          "unit": "mg/m²/day",
+          "route": "IV",
+          "day": "Days 1-4",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "24 hours CI",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Diphenhydramine",
+          "dosage": "50",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before cetuximab",
+          "category": "antihistamine",
+          "indication": "Prevention of infusion reactions",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        },
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00417a",
+    "date": "2026-12-05",
+    "reason": "Schema EXTREME: cetuximab săptămânal în ciclul de 21 de zile – ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei.",
+    "from": {
+      "id": "00417a",
+      "name": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
+      "description": "Triple combination therapy for recurrent/metastatic HNSCC",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 6 cycles",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Cetuximab",
+          "dosage": "400/250",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 (400 mg/m² cycle 1, then 250 mg/m²)",
+          "drugClass": "targeted",
+          "mechanismOfAction": "EGFR monoclonal antibody",
+          "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
+          "dilution": "Normal saline 0.9%",
+          "monitoring": [
+            "Skin toxicity",
+            "Electrolytes",
+            "Infusion reactions"
+          ]
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "1000",
+          "unit": "mg/m²/day",
+          "route": "IV",
+          "day": "Days 1-4",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "24 hours CI",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Diphenhydramine",
+          "dosage": "50",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before cetuximab",
+          "category": "antihistamine",
+          "indication": "Prevention of infusion reactions",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        },
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment",
+          "Hearing loss"
+        ]
+      }
+    }
   }
 ]
