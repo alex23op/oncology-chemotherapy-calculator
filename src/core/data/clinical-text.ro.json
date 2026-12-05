@@ -162,5 +162,31 @@
     "MET exon 14 skipping": "MET exon 14 skipping",
     "NTRK gene fusion": "Fuziune genică NTRK",
     "RET gene fusion": "Fuziune genică RET"
+  },
+  "riskLevels": {
+    "HIGH": "RIDICAT",
+    "MODERATE": "MODERAT",
+    "LOW": "SCĂZUT",
+    "MINIMAL": "MINIM"
+  },
+  "riskTexts": {
+    "High likelihood of emesis without antiemetic prophylaxis": "Probabilitate mare de emeză fără profilaxie antiemetică",
+    "Moderate likelihood of emesis without antiemetic prophylaxis": "Probabilitate moderată de emeză fără profilaxie antiemetică",
+    "Low likelihood of emesis without antiemetic prophylaxis": "Probabilitate mică de emeză fără profilaxie antiemetică",
+    "Minimal likelihood of emesis without antiemetic prophylaxis": "Probabilitate minimă de emeză fără profilaxie antiemetică",
+    "0-24 hours: 90-100% without prophylaxis": "0–24 ore: 90–100% fără profilaxie",
+    "24-120 hours: 60-90% without prophylaxis": "24–120 ore: 60–90% fără profilaxie",
+    "0-24 hours: 30-90% without prophylaxis": "0–24 ore: 30–90% fără profilaxie",
+    "24-120 hours: 10-30% without prophylaxis": "24–120 ore: 10–30% fără profilaxie",
+    "0-24 hours: 10-30% without prophylaxis": "0–24 ore: 10–30% fără profilaxie",
+    "24-120 hours: <10% without prophylaxis": "24–120 ore: <10% fără profilaxie",
+    "0-24 hours: <10% without prophylaxis": "0–24 ore: <10% fără profilaxie",
+    "24-120 hours: <5% without prophylaxis": "24–120 ore: <5% fără profilaxie",
+    "When combined with cyclophosphamide (AC regimen)": "În asociere cu ciclofosfamidă (schema AC)",
+    "When combined with cyclophosphamide": "În asociere cu ciclofosfamidă",
+    "AUC-dependent emetogenicity": "Emetogenitate dependentă de AUC",
+    "When used as single agent": "În monoterapie",
+    "Especially with carboplatin combination": "Mai ales în asociere cu carboplatin",
+    "Weekly administration or as single agent": "Administrare săptămânală sau în monoterapie"
   }
 }

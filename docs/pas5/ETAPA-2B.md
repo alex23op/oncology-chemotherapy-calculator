@@ -48,12 +48,12 @@ Regulile vechi rămân în cod doar pentru teste (`{ legacy: true }`, `withOrigi
 
 Constatări rezolvate: O19 după „Reia datele”; protecția la erori pe toți pașii; O1 aplicat și alarmei pe doza calculată, cu test în interfață; `withOriginalLimits` pune la loc valorile de dinainte și un test verifică `drug-limits.json` față de `limit-changes.json`; O17 și pe fișa din stare; testele volumului (implicit primul volum, volumul exact pe fișă); comentarii și teste traduse în română.
 
-Rămâne de decis: numele medicamentelor în mesajele alarmelor și în notele renale (vezi mai jos).
+Decis de utilizator (05.12.2026) și aplicat: numele medicamentelor din mesajele alarmelor și din notele renale apar în română, pe ecran și în notele de pe fișă (`drugNamesInText`); datele salvate ale dozelor rămân neschimbate.
 
 ## De verificat de utilizator
 
-- Tabelul „1c”: textele riscului emetogen (pasul 3). Până la verificare se afișează în engleză.
-- Numele medicamentelor din mesajele alarmelor și din notele renale (de exemplu „Doza calculată de Cyclophosphamide … depășește”) sunt în engleză, deși titlul cardului e „Ciclofosfamidă”. Aceste mesaje ajung și pe fișă.
+- Tabelul „1c” (riscul emetogen, pasul 3): verificat de utilizator (05.12.2026), cu „emeză” în loc de „vărsături”; aplicat în `src/core/data/clinical-text.ro.json`.
+- Rămân în engleză până la partea 2 a traducerilor (etapa 5): avertismentele din limitele de doză („Premedication required…”) și schema de administrare („Program:”).
 
 ## Rămâne pentru etapa 2c
 

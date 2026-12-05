@@ -6,7 +6,8 @@
 // - O15: la medicamentele cu mai multe volume de solvent, volumul se alege aici; verificarea
 //   concentrației și fișa folosesc volumul ales. Implicit rămâne primul volum.
 // - O12: eticheta pentru cititorul de ecran a câmpului „Doză finală” conține numele medicamentului.
-// - Numele medicamentelor, zilele și duratele se afișează în română (doar afișare; datele rămân).
+// - Numele medicamentelor, zilele și duratele se afișează în română (doar afișare; datele rămân),
+//   inclusiv în mesajele alarmelor și în notele renale (decizia din 05.12.2026).
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -18,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { clinicalText, drugDisplayName } from "@/core/data";
+import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { calculateRegimen, choiceKey, finalDoseChecks, hasNoLimit, isValidChoice } from "@/core/dose";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
 import { describeCumulativeRow, loadCumulativeContext } from "@/core/cumulative";
@@ -224,6 +225,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       supportiveData: state.supportiveData,
       confirm: (m) => window.confirm(m),
       displayName: drugDisplayName,
+      displayText: drugNamesInText,
     });
     if (!res.ok) {
       if ("error" in res) toast.error(res.error);
@@ -369,10 +371,10 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 </div>
                 {!q.pendingChoice && (q.adjustments?.length || q.doseAlert?.isExceeded) && (
                   <div className="mb-3 rounded-md border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900" role="alert" data-testid={`dose-notice-${k}`}>
-                    {q.adjustments?.map((x, j) => <p key={j}>⚠ {x}</p>)}
+                    {q.adjustments?.map((x, j) => <p key={j}>⚠ {drugNamesInText(x)}</p>)}
                     {q.doseAlert?.isExceeded && (
                       <p>
-                        ⚠ {q.doseAlert.warning}
+                        ⚠ {drugNamesInText(q.doseAlert.warning)}
                         {q.doseAlert.suggestedAction ? ` ${q.doseAlert.suggestedAction}` : ""}
                       </p>
                     )}
@@ -381,7 +383,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 {checks.length > 0 && (
                   <div className="mb-3 rounded-md border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900" role="alert" data-testid={`dose-check-${k}`}>
                     {checks.map((x, j) => (
-                      <p key={j}>⚠ {x}</p>
+                      <p key={j}>⚠ {drugNamesInText(x)}</p>
                     ))}
                   </div>
                 )}

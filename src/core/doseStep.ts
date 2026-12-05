@@ -136,6 +136,8 @@ export interface GenerateInput {
   confirm: (message: string) => boolean;
   /** Numele afișat al medicamentului în mesaje (implicit, numele din date). */
   displayName?: (name: string) => string;
+  /** Textul notelor de pe fișă, cu numele afișate (implicit, neschimbat). */
+  displayText?: (text: string) => string;
 }
 
 export type GenerateResult = { ok: false; error: string } | { ok: false; cancelled: true } | { ok: true; sheet: Record<string, unknown> };
@@ -185,7 +187,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
           ...q.drug,
           calculatedDose: q.calculatedDose,
           finalDose: q.finalDose,
-          adjustmentNotes: sheetNote(q, cx),
+          adjustmentNotes: ((n) => (n && g.displayText ? g.displayText(n) : n))(sheetNote(q, cx)),
           preparationInstructions: q.preparationInstructions,
           administrationDuration: q.administrationDuration || q.drug.administrationDuration,
           solvent: q.selectedSolventType || q.solvent || "Normal Saline 0.9%",

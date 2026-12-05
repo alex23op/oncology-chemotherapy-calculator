@@ -111,6 +111,18 @@ export function drugDisplayName(key: string): string {
   return Object.prototype.hasOwnProperty.call(DRUG_DISPLAY_NAMES_RO, key) ? DRUG_DISPLAY_NAMES_RO[key] : key;
 }
 
+// Numele medicamentelor din mesajele alarmelor și din notele renale („Doza calculată de
+// Cyclophosphamide …”), înlocuite cu numele românești din aceeași listă verificată – doar la
+// afișare și pe fișă (decizia din 05.12.2026). Mesajele din date rămân neschimbate.
+const escRe = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const NAMES_RE = new RegExp(
+  `(?<![\\w-])(${Object.keys(DRUG_DISPLAY_NAMES_RO).sort((a, b) => b.length - a.length).map(escRe).join("|")})(?![\\w])`,
+  "g",
+);
+export function drugNamesInText(text: string): string {
+  return text.replace(NAMES_RE, (m) => DRUG_DISPLAY_NAMES_RO[m] ?? m);
+}
+
 // Textele clinice din datele schemelor, traduse doar pentru afișare (partea 1, verificată de
 // utilizator pe 04.12.2026). Originalul rămâne în date și în fișele salvate; un text care nu
 // e în listă se afișează neschimbat.

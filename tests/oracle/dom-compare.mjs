@@ -227,6 +227,9 @@ const ACCEPTED = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/oracle/dom-ac
 // tipurilor de cancer, subcategoriile. Descrierile schemelor rămân în engleză (partea 2).
 const DRUGS = JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/drug-display-names.ro.json"), "utf8"));
 const CLIN = JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/clinical-text.ro.json"), "utf8"));
+// Numele medicamentelor din mesajele alarmelor și notele renale, în română (05.12.2026).
+const NAMES_RE = new RegExp(`(?<![\\w-])(${Object.keys(DRUGS).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w])`, "g");
+const namesInText = (t) => t.replace(NAMES_RE, (m) => DRUGS[m] ?? m);
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function translatedLine(line, ctx) {
   const m = line.match(/^(\s*)"(.*)"$/);
@@ -245,6 +248,11 @@ function translatedLine(line, ctx) {
     if (ctx.anyBadge && CLIN.linesOfTherapy[txt]) return `${ind}"${CLIN.linesOfTherapy[txt]}"`;
     // Pasul 3, riscul emetogen: numele medicamentului din rândul fiecărui medicament.
     if (ctx.riskDrug && DRUGS[txt]) return `${ind}"${DRUGS[txt]}"`;
+    // Pasul 3, tabelul 1c (verificat 05.12.2026): nivelul și textele riscului emetogen.
+    if (CLIN.riskTexts?.[txt]) return `${ind}"${CLIN.riskTexts[txt]}"`;
+    if (CLIN.riskLevels?.[txt]) return `${ind}"${CLIN.riskLevels[txt]}"`;
+    // Pasul 4: mesajele alarmelor și notele renale, cu numele românești.
+    if (ctx.notice) return `${ind}"${namesInText(txt)}"`;
     // Pasul 4: numele medicamentului (titlul cardului), ziua și durata administrării.
     if (ctx.doseDrug && DRUGS[txt]) return `${ind}"${DRUGS[txt]}"`;
     const day = txt.match(/^• (.*)$/);
@@ -285,6 +293,7 @@ function applyAccepted(name, lines) {
       anyBadge: stack.some((e) => /^div\..*rounded-full/.test(e.tag)),
       h3: stack.some((e) => e.tag.startsWith("h3.font-semibold.text-foreground")),
       trigger: stack.some((e) => /role="combobox"/.test(e.tag)),
+      notice: stack.some((e) => /data-testid="dose-(notice|check)-/.test(e.tag)),
       doseCard: stack.some((e) => /^div\.border(\.border-amber-500)?\.p-4\.rounded-lg/.test(e.tag)),
       doseDrug: stack.length && /^h4\.font-medium$/.test(stack[stack.length - 1].tag),
       pMedium: stack.length && /^p\.font-medium$/.test(stack[stack.length - 1].tag),
