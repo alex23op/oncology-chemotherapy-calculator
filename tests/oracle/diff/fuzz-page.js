@@ -1,4 +1,6 @@
 // In-page differential fuzzer: window.__oracle (oracle) vs window.__core (src/core bundle).
+// Alertele dozei finale se compară cu regulile vechi ({ legacy: true }); diferențele O1/M2 sunt
+// verificate în src/core/__tests__/engine.test.ts.
 // Written by the independent verifier of stage 1; run by tests/oracle/diff/run-diff.mjs.
 (function () {
   function mkRng(seed) {
@@ -182,9 +184,9 @@
             if (chance(0.1)) ed.doseAlert = pick([undefined, { isExceeded: true, warning: "x", suggestedAction: "y" }]);
             const Eo = { ...Go, ...ed }, Ec = { ...Gc, ...ed };
             const cx = pick(cxs);
-            cmp("finalDoseAlert", run(() => O.__ocFinalAlert(Eo, cx)), run(() => C.dose.finalDoseAlert(Ec, cx)), [Eo.drug.name, ed, cx], stats, fails);
-            cmp("finalDoseChecks", run(() => O.__ocChecks(Eo, cx)), run(() => C.dose.finalDoseChecks(Ec, cx)), [Eo.drug.name, ed, cx], stats, fails);
-            cmp("sheetNote", run(() => O.__ocNotes(Eo, cx)), run(() => C.dose.sheetNote(Ec, cx)), [Eo.drug.name, ed, cx], stats, fails);
+            cmp("finalDoseAlert", run(() => O.__ocFinalAlert(Eo, cx)), run(() => C.dose.finalDoseAlert(Ec, cx, { legacy: true })), [Eo.drug.name, ed, cx], stats, fails);
+            cmp("finalDoseChecks", run(() => O.__ocChecks(Eo, cx)), run(() => C.dose.finalDoseChecks(Ec, cx, { legacy: true })), [Eo.drug.name, ed, cx], stats, fails);
+            cmp("sheetNote", run(() => O.__ocNotes(Eo, cx)), run(() => C.dose.sheetNote(Ec, cx, { legacy: true })), [Eo.drug.name, ed, cx], stats, fails);
           });
         }
       }

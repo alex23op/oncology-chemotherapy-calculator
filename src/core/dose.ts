@@ -256,43 +256,58 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
 
 type Line = Partial<DrugCalculation> & { drug?: Partial<Drug> };
 
+/** Pasul de rotunjire al dozelor (mg), sub care o depășire a limitei nu e semnalată (O1). */
+export const ROUNDING_STEP_MG = 0.05;
+
 /** Maximum-dose check on the FINAL dose (after edits), in the limit's unit. */
-export function finalDoseAlert(q: Line | null | undefined, c: DoseContext | null | undefined): DoseAlert | null {
+/** `legacy: true` reproduce regulile versiunii actuale, înainte de O1 și M2 (doar pentru teste). */
+export interface AlertRules {
+  legacy?: boolean;
+}
+
+export function finalDoseAlert(q: Line | null | undefined, c: DoseContext | null | undefined, o: AlertRules = {}): DoseAlert | null {
   if (!q || q.pendingChoice || !c) return null;
   const d = (q.drug || {}) as Partial<Drug>;
   const fd = Number(q.finalDose) || 0;
   if (!(fd > 0)) return null;
   const u = (DRUG_LIMITS[d.name as string] || ({} as { unit?: string })).unit;
-  let m = fd;
+  let div = 1;
   if (u === "mg/m²" || u === "mg/m²/day") {
     if (!(c.bsa > 0)) return null;
-    m = fd / c.bsa;
+    div = c.bsa;
   } else if (u === "mg/kg") {
     if (!(c.weight > 0)) return null;
-    m = fd / c.weight;
+    div = c.weight;
   } else if (u === "AUC") {
     if (!(c.crcl > 0)) return null;
-    m = fd / (Math.min(c.crcl, GFR_CAP) + 25);
+    div = Math.min(c.crcl, GFR_CAP) + 25;
   }
-  const x = checkMaxDose(d.name as string, m, c.schedule, d);
-  return x && x.isExceeded ? x : null;
+  const x = checkMaxDose(d.name as string, fd / div, c.schedule, d);
+  if (!x || !x.isExceeded) return null;
+  if (o.legacy) return x;
+  // O1: o depășire de cel mult pasul de rotunjire al dozei (0,05 mg) nu e o depășire reală
+  // (doza din protocol egală cu limita, rotunjită în sus). Decizia din 04.12.2026.
+  const beyondRounding = checkMaxDose(d.name as string, (fd - ROUNDING_STEP_MG) / div, c.schedule, d);
+  return beyondRounding && beyondRounding.isExceeded ? x : null;
 }
 
 /**
  * Checks shown on the dose step and the sheet: final-dose limit (when cx is given and the dose was
  * edited), oral fixed dose changed, and solution concentration above the maximum.
  */
-export function finalDoseChecks(G: Line | null | undefined, cx: DoseContext | null): string[] {
+export function finalDoseChecks(G: Line | null | undefined, cx: DoseContext | null, o: AlertRules = {}): string[] {
   const w: string[] = [];
   if (!G || G.pendingChoice) return w;
   const d = (G.drug || {}) as Partial<Drug>;
   const fd = Number(G.finalDose);
   if (cx) {
-    const fa = finalDoseAlert(G, cx);
+    const fa = finalDoseAlert(G, cx, o);
     if (fa && !(G.doseAlert && Math.abs(fd - Number(G.calculatedDose)) < 0.05)) w.push(fa.warning.replace("Doza calculată", "Doza finală"));
   }
   if (/\b(po|oral|p\.o\.)\b/i.test(String(d.route || "")) && d.unit === "mg") {
-    const p = parseFloat(String(G.originalDosage ?? d.dosage).replace(",", "."));
+    // M2: la o doză aleasă dintr-un interval (ex. niraparib 200–300 mg), doza din protocol e
+    // cea aleasă; altfel, valoarea din protocol (acum se compara mereu cu prima valoare).
+    const p = parseFloat(String(G.choiceSpec && !o.legacy ? d.dosage : (G.originalDosage ?? d.dosage)).replace(",", "."));
     if (Number.isFinite(p) && Number.isFinite(fd) && Math.abs(fd - p) > 0.05)
       w.push(`Medicament oral cu doză fixă: doza de pe fișă (${fd} mg) diferă de doza din protocol (${p} mg).`);
   }
@@ -308,8 +323,8 @@ export function finalDoseChecks(G: Line | null | undefined, cx: DoseContext | nu
 }
 
 /** The "⚠ …" note printed on the sheet for a drug line (undefined when there is nothing to say). */
-export function sheetNote(q: Line, c: DoseContext | null): string | undefined {
-  const fa = finalDoseAlert(q, c);
-  const w = [...(q.adjustments || []), fa ? fa.warning.replace("Doza calculată", "Doza finală") : null, ...finalDoseChecks(q, null)].filter(Boolean);
+export function sheetNote(q: Line, c: DoseContext | null, o: AlertRules = {}): string | undefined {
+  const fa = finalDoseAlert(q, c, o);
+  const w = [...(q.adjustments || []), fa ? fa.warning.replace("Doza calculată", "Doza finală") : null, ...finalDoseChecks(q, null, o)].filter(Boolean);
   return w.length ? "⚠ " + w.join(" • ") : undefined;
 }

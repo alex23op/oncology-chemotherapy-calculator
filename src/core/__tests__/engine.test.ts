@@ -27,25 +27,28 @@ describe("dose engine equals the oracle on every regimen × test patient × choi
         const t = regimens.get(c.regimen)!;
         const cx = { bsa: p, weight: pt.weight, crcl: g.crcl, schedule: t.schedule };
         const items = calculateRegimen(t, { bsa: p, weight: pt.weight, age: pt.age, crcl: g.crcl }, c.choices, c.scenario.startsWith("c2") ? 2 : 1);
+        // Regulile versiunii actuale (legacy) trebuie să dea exact rezultatul salvat din oracol;
+        // diferențele regulilor noi (O1, M2) sunt verificate separat, mai jos.
+        const L = { legacy: true };
         const drugs = items.map((G) => {
           const r: any = pick(G);
-          r.checks = finalDoseChecks(G, cx);
-          r.notes = sheetNote(G, cx);
-          r.finalAlert = finalDoseAlert(G, cx);
+          r.checks = finalDoseChecks(G, cx, L);
+          r.notes = sheetNote(G, cx, L);
+          r.finalAlert = finalDoseAlert(G, cx, L);
           if (G.finalDose > 0) {
             r.edited = [1.25, 0.8, 1.1].map((f) => {
               const fd = Math.round(G.calculatedDose * f * 10) / 10;
               const E = { ...G, finalDose: fd };
-              return { factor: f, finalDose: fd, checks: finalDoseChecks(E, cx), notes: sheetNote(E, cx), finalAlert: finalDoseAlert(E, cx) };
+              return { factor: f, finalDose: fd, checks: finalDoseChecks(E, cx, L), notes: sheetNote(E, cx, L), finalAlert: finalDoseAlert(E, cx, L) };
             });
           }
           const vols = G.drug.availableVolumes;
-          if (Array.isArray(vols) && vols.length > 1) r.volumes = vols.map((v) => ({ volume: v, checks: finalDoseChecks({ ...G, selectedVolume: v }, cx) }));
+          if (Array.isArray(vols) && vols.length > 1) r.volumes = vols.map((v) => ({ volume: v, checks: finalDoseChecks({ ...G, selectedVolume: v }, cx, L) }));
           return r;
         });
         const gate = {
           missingDose: items.filter((q) => q.selected !== false && !(Number(q.finalDose) > 0)).map((q) => q.drug.name),
-          overLimit: items.filter((q) => finalDoseAlert(q, cx)).map((q) => q.drug.name),
+          overLimit: items.filter((q) => finalDoseAlert(q, cx, L)).map((q) => q.drug.name),
           pending: items.filter((q) => q.pendingChoice).map((q) => q.drug.name),
         };
         diff(plain({ drugs, gate }), { drugs: c.drugs, gate: c.gate }, `${c.regimen}/${c.scenario}`, errors);
@@ -97,10 +100,68 @@ describe("synthetic boundaries equal the oracle", () => {
   it("final-dose checks, alerts and sheet notes", () => {
     const errors: string[] = [];
     s.checks.forEach((c: any, i: number) => {
-      diff(plain(finalDoseChecks(c.G, c.cx)), c.checks, `#${i}/checks`, errors);
-      diff(plain(finalDoseAlert(c.G, c.cx)), c.finalAlert ?? null, `#${i}/finalAlert`, errors);
-      diff(plain(sheetNote(c.G, c.cx)), c.notes, `#${i}/notes`, errors);
+      const L = { legacy: true };
+      diff(plain(finalDoseChecks(c.G, c.cx, L)), c.checks, `#${i}/checks`, errors);
+      diff(plain(finalDoseAlert(c.G, c.cx, L)), c.finalAlert ?? null, `#${i}/finalAlert`, errors);
+      diff(plain(sheetNote(c.G, c.cx, L)), c.notes, `#${i}/notes`, errors);
     });
     expect(errors).toEqual([]);
+  });
+});
+
+// O1 și M2 (decizii din 04.12.2026): regulile noi diferă de cele vechi DOAR prin:
+// - O1: alerta „doza finală depășește limita” dispare când depășirea e de cel mult 0,05 mg;
+// - M2: la medicamentele orale cu doză aleasă din interval, „diferă de doza din protocol” dispare
+//   când doza de pe fișă e cea aleasă.
+describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise", () => {
+  it("toate schemele × pacienții de test × dozele modificate", () => {
+    const errors: string[] = [];
+    let o1 = 0, m2 = 0, same = 0;
+    for (const pt of patients) {
+      const g = readGolden(`engine/${pt.id}.json`);
+      for (const c of g.cases) {
+        const t = regimens.get(c.regimen)!;
+        const cx = { bsa: g.effectiveBsa, weight: pt.weight, crcl: g.crcl, schedule: t.schedule };
+        const items = calculateRegimen(t, { bsa: g.effectiveBsa, weight: pt.weight, age: pt.age, crcl: g.crcl }, c.choices, c.scenario.startsWith("c2") ? 2 : 1);
+        for (const G of items) {
+          const variants = [G, ...(G.finalDose > 0 ? [1.25, 0.8, 1.1, 1.0003].map((f) => ({ ...G, finalDose: Math.round(G.calculatedDose * f * 100) / 100 })) : [])];
+          for (const E of variants) {
+            const oldA = finalDoseAlert(E, cx, { legacy: true });
+            const newA = finalDoseAlert(E, cx);
+            if (!!oldA !== !!newA) {
+              // permis doar O1: alerta veche, fără depășire de peste 0,05 mg
+              const below = !finalDoseAlert({ ...E, finalDose: E.finalDose - 0.05 }, cx, { legacy: true });
+              if (oldA && !newA && below) o1++;
+              else errors.push(`${c.regimen}/${G.drug.name}/${E.finalDose}: alertă ${!!oldA} -> ${!!newA}`);
+            }
+            const oc = finalDoseChecks(E, null, { legacy: true });
+            const nc = finalDoseChecks(E, null);
+            if (JSON.stringify(oc) === JSON.stringify(nc)) { same++; continue; }
+            const removed = oc.filter((x) => !nc.includes(x));
+            const added = nc.filter((x) => !oc.includes(x));
+            const oral = (x: string) => x.startsWith("Medicament oral cu doză fixă");
+            const chosen = parseFloat(String(E.drug.dosage));
+            // fie mesajul dispare (doza de pe fișă = doza aleasă), fie doza de referință devine cea aleasă
+            const okM2 =
+              !!G.choiceSpec &&
+              removed.every(oral) &&
+              added.every((x) => oral(x) && x.endsWith(`diferă de doza din protocol (${chosen} mg).`)) &&
+              (added.length ? removed.length === added.length : Math.abs(Number(E.finalDose) - chosen) <= 0.05);
+            if (okM2) m2++;
+            else errors.push(`${c.regimen}/${G.drug.name}/${E.finalDose}: ${JSON.stringify(oc)} -> ${JSON.stringify(nc)}`);
+          }
+        }
+      }
+    }
+    expect(errors.slice(0, 10)).toEqual([]);
+    expect(o1).toBeGreaterThan(0);
+    expect(m2).toBeGreaterThan(0);
+    expect(same).toBeGreaterThan(1000);
+  });
+  it("o depășire reală rămâne semnalată", () => {
+    const pac = { drug: { name: "Paclitaxel", unit: "mg/m²", dosage: "175" }, finalDose: 175 * 1.8 + 0.06, calculatedDose: 315 };
+    expect(finalDoseAlert(pac, { bsa: 1.8, weight: 70, crcl: 90, schedule: "q3w" })).not.toBeNull();
+    expect(finalDoseAlert({ ...pac, finalDose: 175 * 1.8 + 0.04 }, { bsa: 1.8, weight: 70, crcl: 90, schedule: "q3w" })).toBeNull();
+    expect(finalDoseAlert({ ...pac, finalDose: 175 * 1.8 + 0.04 }, { bsa: 1.8, weight: 70, crcl: 90, schedule: "q3w" }, { legacy: true })).not.toBeNull();
   });
 });
