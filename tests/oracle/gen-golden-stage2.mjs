@@ -12,8 +12,9 @@ import { toScheduler } from "./probes.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dir, "../..");
-const HARNESS = path.join(dir, ".cache/harness.html");
-const OUT = path.join(root, "tests/golden/ui-stage2");
+// TARGET/OUT permit rularea acelorași fluxuri pe aplicația nouă (tests/app/stage2-compare.mjs).
+const HARNESS = process.env.TARGET ? path.resolve(process.env.TARGET) : path.join(dir, ".cache/harness.html");
+const OUT = process.env.OUT ? path.resolve(process.env.OUT) : path.join(root, "tests/golden/ui-stage2");
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const STEPS = ["1. Date pacient", "2. Selectare regim", "3. Îngrijiri suportive", "4. Calcul doze", "5. Detalii tratament", "6. Revizuire & Print"];
 const P = { last: "Popescu", first: "Ion", cnp: "1960515400012", fo: "F-77", weight: "80", height: "178", age: "60", sex: "Masculin", creat: "1" };
@@ -68,7 +69,10 @@ async function fillPatient(pg, p = P) {
   await pg.fill("#creatinine", p.creat);
   await pg.waitForTimeout(500);
 }
+// Aplicația nouă afișează tipurile de cancer în română (textele clinice, partea 1).
+const CANCER_RO = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/clinical-text.ro.json"), "utf8")).cancerTypes;
 async function chooseCancer(pg, cancer) {
+  if (process.env.TARGET) cancer = CANCER_RO[cancer] ?? cancer;
   await step(pg, 1);
   const card = pg.locator(`xpath=//*[normalize-space(text())=${JSON.stringify(cancer)}]/ancestor::*[.//button[normalize-space()='Selectează' or normalize-space()='Selectat']][1]`);
   const sel = card.getByRole("button", { name: "Selectează", exact: true });

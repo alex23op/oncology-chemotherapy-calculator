@@ -1,0 +1,160 @@
+// Scenariile U01–U11 (tests/golden/ui) rulate pe fișierul construit, pentru pașii 1–5:
+// aceleași date de pornire, același drum prin interfață (PEV, „Salvează dozele”, „Generează
+// fișa”), apoi se compară cu versiunea actuală: dozele salvate, butonul de generare,
+// ferestrele de confirmare, mesajele (sonner) și ce s-a scris în stocare (fișa, pacientul,
+// programarea propusă, istoricul, formularul). Fișa tipărită și Word-ul vin în etapa 2c.
+//
+// Diferențe acceptate (decise), aplicate înainte de comparație – vezi `accepted()`.
+// Folosire: node tests/app/ui-golden.mjs [dist-single/oncologie.html] [U01,U05]
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { openApp, vault, stable } from "../oracle/runner.mjs";
+
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(dir, "../..");
+const FILE = path.resolve(process.argv[2] || "dist-single/oncologie.html");
+const ONLY = process.argv[3] ? process.argv[3].split(",") : null;
+const DRUGS = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/drug-display-names.ro.json"), "utf8"));
+const CLIN = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/clinical-text.ro.json"), "utf8"));
+
+/** Diferențele decise, aplicate pe ambele părți. */
+function accepted(x) {
+  const walk = (v, key) => {
+    if (typeof v === "string") {
+      // id-ul fișei: sufix aleator (vezi run-compat.mjs)
+      if (/^\d{13}-[a-z0-9]{5}$/.test(v)) return v.slice(0, 14) + "*";
+      // id-ul programării propuse: „c” + ceas + 4 caractere aleatoare
+      if (/^c[a-z0-9]{8}[a-z0-9]{4}$/.test(v) && key === "id") return v.slice(0, 9) + "*";
+      return v;
+    }
+    if (Array.isArray(v)) return v.map((e) => walk(e, key));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, e]) => [k, walk(e, k)]));
+    return v;
+  };
+  return walk(x, "");
+}
+/** Mesajele: numele medicamentelor în română (O16). */
+const roToast = (s) => Object.entries(DRUGS).reduce((t, [en, ro]) => t.replace(new RegExp(`\\b${en}\\b`, "g"), ro), s);
+void CLIN;
+
+let failures = 0;
+const check = (name, ok, detail = "") => {
+  console.log(`${ok ? "ok   " : "EȘEC "} ${name}${ok ? "" : "  " + detail}`);
+  if (!ok) failures++;
+};
+function firstDiff(a, b, p = "") {
+  if (JSON.stringify(a) === JSON.stringify(b)) return null;
+  if (a && b && typeof a == "object" && typeof b == "object") {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const d = firstDiff(a[k], b[k], `${p}.${k}`);
+      if (d) return d;
+    }
+  }
+  return `${p}: acum=${JSON.stringify(a)?.slice(0, 160)} nou=${JSON.stringify(b)?.slice(0, 160)}`;
+}
+
+// O1 (decis 04.12.2026): la U05/U11 (pacient obez, AC-T), paclitaxel depășește limita doar din
+// rotunjire („175.0 mg/m² depășește limita de 175”). Alarma nu mai apare: fără fereastra de
+// confirmare și fără nota de pe fișă. U11 (confirmare refuzată) devine astfel identic cu U05:
+// fișa se generează.
+const O1_NOTE = "⚠ Doza finală de Paclitaxel (175.0 mg/m²) depășește limita recomandată de 175 mg/m²";
+const goldenFor = (g) => {
+  if (!["U05", "U11"].includes(g.case.id)) return g;
+  const base = g.case.id === "U11" ? JSON.parse(fs.readFileSync(path.join(root, "tests/golden/ui/U05.json"), "utf8")) : g;
+  const out = JSON.parse(JSON.stringify(base));
+  out.case = g.case;
+  out.dialogs = [];
+  const strip = (list) => (list || []).forEach((d) => {
+    if (typeof d.adjustmentNotes === "string") {
+      const rest = d.adjustmentNotes.split("\n").filter((l) => l !== O1_NOTE);
+      d.adjustmentNotes = rest.length ? rest.join("\n") : undefined;
+    }
+  });
+  strip(out.storage.form?.doseData?.calculations);
+  strip(out.storage.form?.doseData?.treatmentData?.calculatedDrugs);
+  return out;
+};
+
+const files = fs.readdirSync(path.join(root, "tests/golden/ui")).filter((f) => /^U\d+\.json$/.test(f)).sort();
+for (const f of files) {
+  const g = goldenFor(JSON.parse(fs.readFileSync(path.join(root, "tests/golden/ui", f), "utf8")));
+  const c = g.case;
+  if (ONLY && !ONLY.includes(c.id)) continue;
+  const app = await openApp(FILE, { onDialog: (d) => (c.declineConfirm && d.type() === "confirm" ? false : true) });
+  const pg = app.page;
+  await pg.setViewportSize({ width: 1300, height: 1800 });
+  await vault(pg);
+  const reg = g.storage.form?.regimenData?.selectedRegimen ?? g.seed.reg;
+  await pg.evaluate(
+    ({ pd, reg, choices, rid, cycle }) => {
+      const st = { patientData: pd, regimenData: { selectedRegimen: reg }, isSessionComplete: false, lastUpdated: new Date(Date.now() - 3 * 3600e3).toISOString() };
+      if (Object.keys(choices).length) {
+        const who = String(pd.cnp || "").replace(/\D/g, "") || pd.fullName;
+        st.doseWork = { key: `${who}|${rid}|${cycle}`, inputsKey: "seed", choices, saved: null };
+      }
+      localStorage.setItem("clinical-treatment-data", JSON.stringify(st));
+    },
+    { pd: g.seed.pd, reg, choices: g.seed.choices || {}, rid: c.regimen, cycle: c.cycle || 1 },
+  );
+  await pg.evaluate(() => window.__ocVault.flush());
+  await pg.reload();
+  await vault(pg);
+  await pg.waitForTimeout(800);
+  await pg.getByText("Reia datele").click();
+  await pg.waitForTimeout(600);
+  if (c.pev) {
+    await pg.getByText("Îngrijiri suportive").first().click();
+    await pg.waitForTimeout(800);
+    await pg.getByText("Adaugă PEV nou").first().click();
+    await pg.waitForTimeout(400);
+    await pg.getByText("Fără solvent").first().click();
+    await pg.getByRole("option", { name: c.pev.solvent }).click();
+    await pg.getByText("Selectează medicamente pentru acest PEV...").click();
+    for (const m of c.pev.meds) {
+      await pg.getByPlaceholder("Caută medicament...").fill(m);
+      await pg.waitForTimeout(200);
+      await pg.getByText(m, { exact: true }).last().click();
+    }
+    await pg.keyboard.press("Escape");
+    await pg.getByTestId("save-support").click();
+    await pg.waitForTimeout(500);
+  }
+  await pg.getByText("Calcul doze").first().click();
+  await pg.waitForTimeout(1200);
+  await pg.getByText("Salvează dozele").last().click();
+  await pg.waitForTimeout(600);
+  const afterSave = await pg.evaluate(() => JSON.parse(localStorage.getItem("clinical-treatment-data")));
+  const saved = (afterSave.doseWork && afterSave.doseWork.saved) || [];
+  const genBtn = pg.getByText("Generează fișa tratament").last();
+  const generateEnabled = await genBtn.isEnabled();
+  // Sonner păstrează mesajele cât sunt vizibile; se citesc imediat după generare.
+  if (generateEnabled) {
+    await genBtn.click();
+    await pg.waitForTimeout(2000);
+  }
+  const toasts = await pg.evaluate(() => [...document.querySelectorAll("[data-sonner-toast]")].map((t) => t.innerText.trim()));
+  const store = await pg.evaluate(() => {
+    const j = (k) => {
+      try {
+        return JSON.parse(localStorage.getItem(k));
+      } catch {
+        return localStorage.getItem(k);
+      }
+    };
+    return { sheets: j("onco_sheets_v1"), patients: j("onco_patients_v1"), appts: j("onco_programator_v1"), hist: j("onco_programator_v1_hist"), form: j("clinical-treatment-data") };
+  });
+  const N = (x) => JSON.parse(JSON.stringify(stable(accepted(x ?? null))));
+  check(`${c.id}: dozele salvate`, !firstDiff(N(g.savedDoses), N(saved)), firstDiff(N(g.savedDoses), N(saved)));
+  check(`${c.id}: butonul „Generează fișa” (${g.generateEnabled ? "activ" : "inactiv"})`, g.generateEnabled === generateEnabled);
+  check(`${c.id}: ferestrele de confirmare`, JSON.stringify(g.dialogs.map((d) => roToast(d.message))) === JSON.stringify(app.dialogs.map((d) => d.message)), JSON.stringify(app.dialogs));
+  check(`${c.id}: mesajele`, JSON.stringify(g.toasts.map(roToast).sort()) === JSON.stringify([...toasts].sort()), JSON.stringify({ acum: g.toasts, nou: toasts }));
+  for (const k of ["sheets", "patients", "appts", "hist"]) check(`${c.id}: stocarea ${k}`, !firstDiff(N(g.storage[k]), N(store[k])), firstDiff(N(g.storage[k]), N(store[k])));
+  const gf = g.storage.form || {}, nf = store.form || {};
+  for (const k of ["patientData", "regimenData", "supportiveData", "doseWork", "doseData"])
+    check(`${c.id}: formularul ${k}`, !firstDiff(N(gf[k]), N(nf[k])), firstDiff(N(gf[k]), N(nf[k])));
+  check(`${c.id}: fără erori pe pagină`, app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
+console.log(failures ? `${failures} verificări eșuate` : "toate verificările au trecut");
+process.exit(failures ? 1 : 0);
