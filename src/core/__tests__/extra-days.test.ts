@@ -1,0 +1,108 @@
+// Zilele 8 și 15 de cetuximab (05.12.2026): fișele separate, premedicația pe zile, vizitele
+// propuse în programator și legarea fișelor de vizite.
+import { describe, expect, it } from "vitest";
+import { CANCER_TYPES } from "../data";
+import { calculateRegimen, choiceKey, possibleExtraDays, variantKey } from "../dose";
+import { generateSheet, maintenanceMinutes } from "../doseStep";
+import { APPTS_KEY, proposeExtraDays, proposeNextCycle } from "../proposal";
+import { buildSheetRecord, matchSheet, upsertSheet } from "../sheets";
+
+const REG = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
+const patient = { fullName: "Popescu Ion", cnp: "1960515400012", weight: "80", height: "178", age: "60", creatinine: "1", sex: "male", cycleNumber: 2, treatmentDate: "2026-12-07" };
+const PT = { bsa: 1.98, weight: 80, age: 60, crcl: 88.89 };
+const dex = { name: "Dexametazonă", dosage: "8", unit: "mg", route: "IV", category: "antiemetic" };
+function gen(id: string, choices: Record<string, number>, supportiveData: any = null, confirm: (m: string) => boolean = () => true) {
+  const t = REG.get(id)!;
+  const X = calculateRegimen(t, PT, choices, 2);
+  return generateSheet({ patient, computed: X, shown: X, stale: false, regimen: t, bsa: 1.98, weight: 80, crcl: 88.89, age: "60", height: "178", sex: "male", supportiveData, confirm });
+}
+class Mem {
+  m = new Map<string, string>();
+  getItem(k: string) {
+    return this.m.has(k) ? this.m.get(k)! : null;
+  }
+  setItem(k: string, v: string) {
+    this.m.set(k, v);
+  }
+}
+
+describe("zilele 8/15 de cetuximab", () => {
+  it("zilele posibile ale schemei", () => {
+    expect(possibleExtraDays(REG.get("gi-colorectal-011"))).toEqual([8, 15]);
+    expect(possibleExtraDays(REG.get("gi-colorectal-008"))).toEqual([8]);
+    expect(possibleExtraDays(REG.get("ac-t-neoadj"))).toEqual([]);
+  });
+  it("fișa zilei 1 are doar ziua 1; fișele zilelor 8 și 15 au cetuximab 250 mg/m² și premedicația zilei", () => {
+    const t = REG.get("gi-colorectal-011")!;
+    const i = t.drugs.findIndex((d) => d.name === "Cetuximab");
+    const r = gen("gi-colorectal-011", { [choiceKey(t.id, i)]: 250 }, {
+      selectedAntiemetics: [],
+      extraDays: { "8": { selectedAntiemetics: [dex], groupedPremedications: { groups: [], individual: [] } }, "15": { selectedAntiemetics: [dex], groupedPremedications: { groups: [], individual: [] } } },
+    }) as any;
+    expect(r.ok).toBe(true);
+    const cet = r.sheet.calculatedDrugs.find((d: any) => d.name === "Cetuximab");
+    expect(cet).toMatchObject({ day: "Day 1", finalDose: 495 });
+    expect(r.sheet.extraSheets.map((x: any) => x.day)).toEqual([8, 15]);
+    const d8 = r.sheet.extraSheets[0];
+    expect(d8.calculatedDrugs).toHaveLength(1);
+    expect(d8.calculatedDrugs[0]).toMatchObject({ name: "Cetuximab", dosage: "250", day: "Day 8", finalDose: 495 });
+    expect(d8.calculatedDrugs[0].variants).toBeUndefined();
+    expect(d8.premedications.antiemetics.map((x: any) => x.name)).toEqual(["Dexametazonă"]);
+    expect(d8.visitMinutes).toBe(60);
+  });
+  it("o zi fără premedicație cere confirmare; „nu” anulează generarea", () => {
+    const t = REG.get("gi-colorectal-011")!;
+    const i = t.drugs.findIndex((d) => d.name === "Cetuximab");
+    const asked: string[] = [];
+    const r = gen("gi-colorectal-011", { [choiceKey(t.id, i)]: 250 }, null, (m) => (asked.push(m), false));
+    expect(asked).toEqual(["Nu e aleasă premedicația pentru ziua 8 și ziua 15. Generezi totuși fișele?"]);
+    expect(r).toEqual({ ok: false, cancelled: true });
+  });
+  it("cetuximab la 2 săptămâni: fără fișe separate; scheme fără zile 8/15: datele fișei ca înainte", () => {
+    const t = REG.get("gi-colorectal-008")!;
+    const i = t.drugs.findIndex((d) => d.name === "Cetuximab");
+    const r = gen("gi-colorectal-008", { [variantKey(t.id, i)]: 1 }) as any;
+    expect(r.ok && "extraSheets" in r.sheet).toBe(false);
+    const a = gen("ac-t-neoadj", {}) as any;
+    expect("extraSheets" in a.sheet).toBe(false);
+  });
+  it("durata vizitei: întreținerea din textul duratei, altfel 60 de minute", () => {
+    expect(maintenanceMinutes("120 minutes (loading), 60 minutes (maintenance)")).toBe(60);
+    expect(maintenanceMinutes("90 min")).toBe(90);
+    expect(maintenanceMinutes("2 h")).toBe(120);
+    expect(maintenanceMinutes(undefined)).toBe(60);
+  });
+  it("vizitele zilelor 8/15: propuse „de confirmat”, cu ora zilei 1; nu se confundă cu ciclurile", () => {
+    const store = new Mem();
+    const tr = { patient, regimen: { id: "gi-colorectal-011", name: "CAPEOX + Cetuximab" }, extraSheets: [{ day: 8, visitMinutes: 60 }, { day: 15, visitMinutes: 60 }] };
+    store.setItem(APPTS_KEY, JSON.stringify([{ id: "d1", cod: "Popescu Ion", tip: "Cură", dur: 240, da: "2026-12-07", ti: "09:30", st: "programat", pid: "gi-colorectal-011", cn: 2, loc: 1 }]));
+    let n = 0;
+    const res = proposeExtraDays(tr, store as any, { newId: () => "x" + ++n, now: () => 1 });
+    expect(res.map((x) => [x.day, x.status, x.appt?.da, x.appt?.ti, x.appt?.dur, x.appt?.zi, x.appt?.cn, x.appt?.pr])).toEqual([
+      [8, "ok", "2026-12-14", "09:30", 60, 8, 2, true],
+      [15, "ok", "2026-12-21", "09:30", 60, 15, 2, true],
+    ]);
+    // a doua generare înlocuiește propunerile, nu le dublează
+    const again = proposeExtraDays(tr, store as any, { newId: () => "y" + ++n, now: () => 2 });
+    expect(again.map((x) => x.appt?.id)).toEqual(["x1", "x2"]);
+    expect(JSON.parse(store.getItem(APPTS_KEY)!).filter((a: any) => a.zi).length).toBe(2);
+    // o vizită confirmată nu se mai schimbă
+    const list = JSON.parse(store.getItem(APPTS_KEY)!).map((a: any) => (a.id === "x1" ? { ...a, pr: false } : a));
+    store.setItem(APPTS_KEY, JSON.stringify(list));
+    expect(proposeExtraDays(tr, store as any, { now: () => 3 })[0].status).toBe("exists");
+    // ciclul următor folosește ora și durata zilei 1, nu ale vizitei din ziua 8
+    const next = proposeNextCycle({ patient: { ...patient, nextCycleDate: "2026-12-28" }, regimen: tr.regimen }, store as any, { newId: () => "n1", now: () => 4 });
+    expect(next.status === "ok" && [next.appt.dur, next.appt.ti, next.appt.cn]).toEqual([240, "09:30", 3]);
+  });
+  it("fișele: a zilei 8 nu o înlocuiește pe a zilei 1; programarea zilei 8 primește fișa zilei 8", () => {
+    const base = { patient: { fullName: "Popescu Ion", cnp: "1960515400012", cycleNumber: 2 }, regimen: { id: "r", name: "R" }, calculatedDrugs: [{ name: "Cetuximab", finalDose: 495 }] };
+    const s1 = buildSheetRecord(base, undefined, 100);
+    const s8 = buildSheetRecord({ ...base, day: 8 }, undefined, 99);
+    expect(s8.day).toBe(8);
+    expect("day" in s1).toBe(false);
+    const list = upsertSheet(upsertSheet([], s8), s1);
+    expect(list).toHaveLength(2);
+    expect(matchSheet(list, { id: "a", cod: "Popescu Ion", cn: 2, pid: "r", prot: "" })?.id).toBe(s1.id);
+    expect(matchSheet(list, { id: "b", cod: "Popescu Ion", cn: 2, pid: "r", prot: "", zi: 8 })?.id).toBe(s8.id);
+  });
+});

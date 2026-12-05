@@ -296,6 +296,16 @@ export function variantSpecFor(d: Pick<Drug, "variants">): ChoiceSpec | null {
   return d.variants?.length ? { kind: "variant", options: d.variants.map((v, j) => ({ id: v.id, value: j, label: v.label })) } : null;
 }
 
+/** Zilele 8/15 posibile ale schemei (din medicamente și din variantele lor), sortate. */
+export function possibleExtraDays(regimen: Pick<Regimen, "drugs"> | null | undefined): number[] {
+  const set = new Set<number>();
+  for (const d of regimen?.drugs || []) {
+    (d.extraDays || []).forEach((x) => set.add(x));
+    (d.variants || []).forEach((v) => (v.extraDays || []).forEach((x) => set.add(x)));
+  }
+  return [...set].sort((a, b) => a - b);
+}
+
 /** Intervalul ciclului ales prin variantă (pembrolizumab 400 mg → 42 de zile), sau null. */
 export function chosenIntervalDays(regimen: Pick<Regimen, "id" | "drugs"> | null | undefined, choices: Record<string, number> | undefined): number | null {
   if (!regimen) return null;

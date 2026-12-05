@@ -10,8 +10,9 @@ import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
 import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { IN_TO_CM, patientIdentity, weightKg } from "@/core/patient";
-import { dmy, proposeNextCycle, withdrawProposal } from "@/core/proposal";
-import { chosenIntervalDays } from "@/core/dose";
+import { dmy, proposeExtraDays, proposeNextCycle, withdrawProposal } from "@/core/proposal";
+import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
+import { Button } from "@/components/ui/button";
 import { doseWorkKey } from "@/core/doseStep";
 import { createSheetSaver, type SheetSource } from "@/core/sheets";
 import {
@@ -33,7 +34,7 @@ import PatientForm from "../steps/PatientForm";
 import PatientSearch from "../steps/PatientSearch";
 import RegimenSelector from "../steps/RegimenSelector";
 import RiskCard from "../steps/support/RiskCard";
-import SupportiveSelection, { type Grouping } from "../steps/support/SupportiveSelection";
+import SupportiveSelection, { newGroupId, type Grouping } from "../steps/support/SupportiveSelection";
 import DoseCalculator from "../steps/doses/DoseCalculator";
 import TreatmentDetails from "../steps/TreatmentDetails";
 import SchedulerBox from "../steps/doses/SchedulerBox";
@@ -107,9 +108,20 @@ function WizardContent() {
   const [premeds, setPremeds] = useState<any[]>(sd?.selectedPremedications || []);
   const [antiemetics, setAntiemetics] = useState<any[]>(sd?.selectedAntiemetics || []);
   const [grouping, setGrouping] = useState<Grouping>(sd?.groupedPremedications || { groups: [], individual: [] });
+  // Zilele 8/15 (cetuximab săptămânal, 05.12.2026): premedicația fiecărei zile, aleasă separat.
+  // Pornesc goale; „Copiază de la ziua 1/8” le completează; nimic precompletat.
+  const extraDayList = useMemo(() => possibleExtraDays(regimen), [regimen]);
+  const [supportDay, setSupportDay] = useState(1);
+  const [extraSupport, setExtraSupport] = useState<Record<string, { selectedAntiemetics: any[]; groupedPremedications: Grouping; emetogenicRiskLevel?: string }>>(
+    sd?.extraDays || {},
+  );
+  useEffect(() => {
+    if (supportDay !== 1 && !extraDayList.includes(supportDay)) setSupportDay(1);
+  }, [extraDayList, supportDay]);
   useEffect(() => {
     const d = state.supportiveData;
     if (!d) return;
+    if (JSON.stringify(d.extraDays || {}) !== JSON.stringify(extraSupport)) setExtraSupport(d.extraDays || {});
     if (d.emetogenicRiskLevel !== risk) setRisk(d.emetogenicRiskLevel || "minimal");
     if (JSON.stringify(d.selectedPremedications) !== JSON.stringify(premeds)) setPremeds(d.selectedPremedications || []);
     if (JSON.stringify(d.selectedAntiemetics) !== JSON.stringify(antiemetics)) setAntiemetics(d.selectedAntiemetics || []);
@@ -123,8 +135,38 @@ function WizardContent() {
       selectedPremedications: premeds,
       selectedAntiemetics: antiemetics,
       groupedPremedications: grouping,
+      // doar când există (compatibil cu datele de acum)
+      ...(Object.keys(extraSupport).length ? { extraDays: extraSupport } : {}),
     });
-  }, [risk, premeds, antiemetics, grouping, setSupportiveData]);
+  }, [risk, premeds, antiemetics, grouping, extraSupport, setSupportiveData]);
+  const dayData = (day: number) => extraSupport[String(day)] || { selectedAntiemetics: [], groupedPremedications: { groups: [], individual: [] } };
+  const setDayData = useCallback(
+    (day: number, patch: Partial<{ selectedAntiemetics: any[]; groupedPremedications: Grouping; emetogenicRiskLevel: string }>) =>
+      setExtraSupport((all) => {
+        const cur = all[String(day)] || { selectedAntiemetics: [], groupedPremedications: { groups: [], individual: [] } };
+        const next = { ...cur, ...patch };
+        return JSON.stringify(next) === JSON.stringify(cur) ? all : { ...all, [String(day)]: next };
+      }),
+    [],
+  );
+  /** Copiază premedicația altei zile (grupele PEV primesc id-uri noi, O18). */
+  const copyDay = (from: number, to: number) => {
+    const src = from === 1 ? { selectedAntiemetics: antiemetics, groupedPremedications: grouping } : dayData(from);
+    const groups: Grouping["groups"] = [];
+    for (const g of src.groupedPremedications.groups) groups.push({ ...g, id: newGroupId(groups), medications: g.medications.map((m) => ({ ...m })) });
+    setDayData(to, {
+      selectedAntiemetics: src.selectedAntiemetics.map((m: any) => ({ ...m })),
+      groupedPremedications: { groups, individual: src.groupedPremedications.individual.map((m) => ({ ...m })) },
+    });
+  };
+  // Medicamentele zilei 8/15: cele care se mai administrează în acea zi (cu doza de întreținere).
+  const dayDrugs = (day: number) =>
+    (regimen?.drugs || [])
+      .filter((d: any) => (d.extraDays || []).includes(day) || (d.variants || []).some((v: any) => (v.extraDays || []).includes(day)))
+      .map((d: any) => {
+        const spec = choiceSpecFor({ dosage: d.extraDays ? d.dosage : (d.variants || []).find((v: any) => (v.extraDays || []).includes(day))?.dosage }, 2);
+        return { ...d, dosage: String(spec?.kind === "loading" ? spec.options[1].value : d.dosage), day: `Day ${day}` };
+      });
   const toAgents = (list: any[]) =>
     list.map((k) => ({
       name: k.name,
@@ -231,6 +273,23 @@ function WizardContent() {
     };
   }, [treatment, state.patientData]);
 
+  const mainSavedAt = useRef(0);
+  /** Salvează fișele zilelor 8/15, legate de vizitele lor (dacă sunt propuse). */
+  const saveExtraSheets = (c: any, ids: Record<number, string>) => {
+    if (!Array.isArray(c?.extraSheets)) return;
+    for (const es of c.extraSheets) {
+      try {
+        saveSheet(
+          { ...c, calculatedDrugs: es.calculatedDrugs, premedications: es.premedications, day: es.day } as SheetSource,
+          ids[es.day],
+          localStorage,
+          (mainSavedAt.current || Date.now()) - es.day,
+        );
+      } catch (e) {
+        console.warn("Fișa zilei " + es.day + " nu a putut fi salvată", e);
+      }
+    }
+  };
   // La fiecare fișă: se salvează local (legată de programarea din legătură, doar pentru
   // pacientul pentru care s-a deschis calculatorul) și pacientul intră în lista salvată.
   useEffect(() => {
@@ -253,7 +312,11 @@ function WizardContent() {
         });
         return undefined;
       })();
-      saveSheet(c as SheetSource, link);
+      const rec = saveSheet(c as SheetSource, link);
+      mainSavedAt.current = rec.savedAt;
+      // Fișele zilelor 8/15 (05.12.2026): salvate separat, cu o oră de salvare înaintea fișei
+      // zilei 1, ca programatorul vechi să lege tot fișa zilei 1 de programarea zilei 1.
+      saveExtraSheets(c, {});
     } catch (e) {
       console.warn("Fișa nu a putut fi salvată local", e);
     }
@@ -267,12 +330,23 @@ function WizardContent() {
 
   // Ciclul următor se propune în programator („de confirmat”); debifarea retrage propunerea.
   const lastToast = useRef("");
-  const proposal = useRef<{ src: unknown; apptId?: string }>({ src: null });
+  const proposal = useRef<{ src: unknown; apptId?: string; extraIds?: Record<number, string> }>({ src: null });
   useEffect(() => {
     const c = sheet;
     if (proposal.current.src !== treatment) proposal.current = { src: treatment };
     if (!c || !Array.isArray(c.calculatedDrugs) || !c.calculatedDrugs.length || !c.patient?.fullName) return;
     if (!addToScheduler) {
+      // retrage și vizitele propuse pentru zilele 8/15
+      const extraIds = proposal.current.extraIds || {};
+      proposal.current.extraIds = undefined;
+      for (const x of Object.values(extraIds)) {
+        try {
+          withdrawProposal(x);
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+      if (Object.keys(extraIds).length) saveExtraSheets(c, {});
       const id = proposal.current.apptId;
       if (id) {
         proposal.current.apptId = undefined;
@@ -308,9 +382,31 @@ function WizardContent() {
         console.warn(e);
       }
     }
-    const sig = `${c.patient.fullName}|${c.regimen?.id}|${c.patient.cycleNumber}|${k.status}|${k.status === "ok" ? k.appt.da + k.appt.ti : ""}`;
+    // Vizitele din zilele 8/15 (05.12.2026), cu fișele lor legate de ele.
+    let extraMsg = "";
+    if (Array.isArray(c.extraSheets) && c.extraSheets.length) {
+      try {
+        const res = proposeExtraDays(c, localStorage, { replaceIds: proposal.current.extraIds });
+        const ids: Record<number, string> = {};
+        for (const x of res) if (x.status === "ok" && x.appt) ids[x.day] = x.appt.id;
+        proposal.current.extraIds = ids;
+        saveExtraSheets(c, ids);
+        extraMsg = res
+          .map((x) => (x.status === "ok" ? `ziua ${x.day}: ${dmy(x.appt!.da)}, ora ${x.appt!.ti}` : x.status === "noSlot" ? `ziua ${x.day}: nu s-a găsit loc` : x.status === "exists" ? `ziua ${x.day}: deja programată` : ""))
+          .filter(Boolean)
+          .join("; ");
+      } catch (e) {
+        console.warn("Zilele 8/15 nu au putut fi propuse în programator", e);
+      }
+    }
+    const sig = `${c.patient.fullName}|${c.regimen?.id}|${c.patient.cycleNumber}|${k.status}|${k.status === "ok" ? k.appt.da + k.appt.ti : ""}|${extraMsg}`;
     if (lastToast.current === sig) return;
     lastToast.current = sig;
+    if (extraMsg)
+      radixToast({
+        title: "Vizitele pentru cetuximab au fost propuse în programator",
+        description: `${extraMsg}. Rămân „de confirmat” până le confirmi în programator.`,
+      });
     if (k.status === "ok")
       radixToast({
         title: t("index.toasts.scheduled.title", {
@@ -429,8 +525,43 @@ function WizardContent() {
         <StepBoundary name="Îngrijiri suportive">
           {regimen ? (
             <div className="space-y-6">
-              <RiskCard drugs={regimen.drugs} onRiskLevelChange={setRisk} />
-              <SupportiveSelection selectedAgents={selectedAgents} onSelectionChange={onSelection} groupedPremedications={grouping} onGroupingChange={setGrouping} />
+              {extraDayList.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Ziua din ciclu" data-testid="support-days">
+                  {[1, ...extraDayList].map((d) => (
+                    <Button key={d} type="button" size="sm" role="tab" aria-selected={supportDay === d} variant={supportDay === d ? "default" : "outline"} onClick={() => setSupportDay(d)}>
+                      Ziua {d}
+                    </Button>
+                  ))}
+                  <span className="text-xs text-muted-foreground">Premedicația se alege separat pentru fiecare zi cu administrare.</span>
+                </div>
+              )}
+              {supportDay === 1 ? (
+                <>
+                  <RiskCard drugs={regimen.drugs} onRiskLevelChange={setRisk} />
+                  <SupportiveSelection selectedAgents={selectedAgents} onSelectionChange={onSelection} groupedPremedications={grouping} onGroupingChange={setGrouping} />
+                </>
+              ) : (
+                <div className="space-y-6" data-testid={`support-day-${supportDay}`}>
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="button" size="sm" variant="outline" onClick={() => copyDay(1, supportDay)} data-testid="copy-from-1">
+                      Copiază de la ziua 1
+                    </Button>
+                    {supportDay > 8 && extraDayList.includes(8) && (
+                      <Button type="button" size="sm" variant="outline" onClick={() => copyDay(8, supportDay)} data-testid="copy-from-8">
+                        Copiază de la ziua 8
+                      </Button>
+                    )}
+                  </div>
+                  <RiskCard key={`risk-${supportDay}`} drugs={dayDrugs(supportDay)} onRiskLevelChange={(l: string) => setDayData(supportDay, { emetogenicRiskLevel: l })} />
+                  <SupportiveSelection
+                    key={`sel-${supportDay}`}
+                    selectedAgents={toAgents(dayData(supportDay).selectedAntiemetics)}
+                    onSelectionChange={(list: any[]) => setDayData(supportDay, { selectedAntiemetics: fromAgents(list) })}
+                    groupedPremedications={dayData(supportDay).groupedPremedications}
+                    onGroupingChange={(g: Grouping) => setDayData(supportDay, { groupedPremedications: g })}
+                  />
+                </div>
+              )}
               <SaveButton testId="save-support" />
             </div>
           ) : (

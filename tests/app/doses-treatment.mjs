@@ -198,5 +198,37 @@ const BREAST = 0, LUNG = 1;
   await app.close();
 }
 
+// Zilele 8/15 de cetuximab (CAPEOX + cetuximab): premedicația pe zile, fișele separate, vizitele.
+{
+  const app = await open("#/?regimen=gi-colorectal-011");
+  const pg = app.page;
+  await fillPatient(pg);
+  await pg.waitForTimeout(800);
+  await step(pg, "3.");
+  check("pasul 3: zilele 1, 8 și 15", (await pg.getByTestId("support-days").innerText()).replace(/\s+/g, " ").includes("Ziua 1 Ziua 8 Ziua 15"));
+  await pg.getByTestId("support-days").getByRole("tab", { name: "Ziua 8", exact: true }).click();
+  await pg.waitForTimeout(300);
+  check("ziua 8 pornește goală", (await pg.getByTestId("support-day-8").innerText()).length > 0 && (await pg.evaluate(() => JSON.parse(localStorage.getItem("clinical-treatment-data") || "{}").supportiveData?.extraDays?.["8"])) === undefined);
+  await pg.getByTestId("support-days").getByRole("tab", { name: "Ziua 1", exact: true }).click();
+  await step(pg, "4.");
+  const k = (await pg.locator("h4").allInnerTexts()).findIndex((x) => x === "Cetuximab");
+  await pg.getByTestId(`dose-choice-${k}`).getByRole("button").first().click();
+  await pg.waitForTimeout(400);
+  check("pasul 4: zilele 8 și 15 afișate", (await pg.getByTestId(`extra-days-${k}`).innerText()).includes("Ziua 15"));
+  await pg.getByRole("button", { name: "Generează fișa tratament" }).click();
+  await pg.waitForTimeout(1500);
+  check("fără premedicație la zilele 8/15: se cere confirmare", app.dialogs.some((d) => d.message.includes("Nu e aleasă premedicația pentru ziua 8 și ziua 15")), JSON.stringify(app.dialogs));
+  const st = await pg.evaluate(() => ({ s: JSON.parse(localStorage.getItem("onco_sheets_v1") || "[]"), a: JSON.parse(localStorage.getItem("onco_programator_v1") || "[]") }));
+  const days = st.s.map((x) => x.day || 1).sort((a, b) => a - b);
+  check("fișele salvate: ziua 1, 8 și 15", JSON.stringify(days) === "[1,8,15]", JSON.stringify(days));
+  const visits = st.a.filter((x) => x.zi).map((x) => [x.zi, x.pr, x.dur]);
+  check("vizitele zilelor 8 și 15 propuse „de confirmat”, de 60 de minute", JSON.stringify(visits.sort()) === "[[15,true,60],[8,true,60]]", JSON.stringify(visits));
+  const linked = st.s.filter((x) => x.day > 1).every((x) => st.a.some((a) => a.id === x.apptId && a.zi === x.day));
+  check("fișele zilelor 8/15 legate de vizitele lor", linked);
+  check("ciclul următor rămâne propus (nu e retras de vizitele zilelor 8/15)", st.a.some((x) => !x.zi && x.pr && x.cn === 2), JSON.stringify(st.a.map((x) => [x.cn, x.zi, x.pr])));
+  check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
+
 console.log(failures ? `${failures} verificări eșuate` : "toate verificările au trecut");
 process.exit(failures ? 1 : 0);

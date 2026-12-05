@@ -176,11 +176,12 @@ export function planNextCycle(
   const target = isIsoDay(p.nextDate) ? p.nextDate : interval ? addDays(p.treatmentDate, interval) : null;
   if (!target) return { status: "needDate" };
   const next = cycle + 1;
-  const same = (a: Appt) => nameKey(a.cod) === nameKey(cod) && a.pid === p.regimenId && a.cn === next && a.tip === "Cură" && a.st !== "anulat";
+  // vizitele din zilele 8/15 (zi > 1, 05.12.2026) nu sunt cicluri: nu se iau în calcul
+  const same = (a: Appt) => nameKey(a.cod) === nameKey(cod) && a.pid === p.regimenId && a.cn === next && a.tip === "Cură" && a.st !== "anulat" && !(a.zi > 1);
   const existing = list.find(same);
   if (existing && !(existing.pr && existing.st === "programat")) return { status: "exists", appt: existing };
   const last = list
-    .filter((a) => nameKey(a.cod) === nameKey(cod) && a.tip === "Cură" && a.pid === p.regimenId && a.cn <= cycle && !a.pr)
+    .filter((a) => nameKey(a.cod) === nameKey(cod) && a.tip === "Cură" && a.pid === p.regimenId && a.cn <= cycle && !a.pr && !(a.zi > 1))
     .sort((a, b) => (a.da + a.ti < b.da + b.ti ? 1 : -1))[0];
   const dur = last?.dur || 120;
   const ti = last?.ti || "08:00";
@@ -292,4 +293,84 @@ export function withdrawProposal(id: string, store: Store = localStorage, now: (
   const hist = readJson(store, APPTS_KEY + "_hist", []);
   store.setItem(APPTS_KEY + "_hist", JSON.stringify(appendHistory(Array.isArray(hist) ? hist : [], { t: now(), id, cod: a.cod, a: `propunere retrasă (${dmy(a.da)}, ciclul ${a.cn})` })));
   return true;
+}
+
+// ---- Vizitele din zilele 8 și 15 (cetuximab săptămânal, 05.12.2026) -----------------------------
+
+export interface ExtraDayResult {
+  day: number;
+  status: "ok" | "exists" | "noSlot" | "invalid";
+  appt?: Appt;
+  target?: string;
+}
+
+/**
+ * Propune în programator vizitele din zilele 8/15 ale ciclului curent („de confirmat”), cu durata
+ * administrării din ziua respectivă și ora din ziua 1 a ciclului. O vizită confirmată sau mutată
+ * de medic nu se mai schimbă; o propunere încă neconfirmată se înlocuiește (replaceIds).
+ */
+export function proposeExtraDays(
+  treatment: { patient?: Record<string, any>; regimen?: { id?: string; name?: string }; extraSheets?: { day: number; visitMinutes?: number }[] },
+  store: Store = localStorage,
+  o: ProposalOptions & { replaceIds?: Record<number, string> } = {},
+): ExtraDayResult[] {
+  const now = o.now ?? Date.now;
+  const rand = o.rand ?? Math.random;
+  const pt = treatment.patient;
+  const reg = treatment.regimen;
+  const days = treatment.extraSheets || [];
+  if (!days.length) return [];
+  const cycle = Math.floor(Number(pt?.cycleNumber));
+  const start = String(pt?.treatmentDate || "");
+  if (!pt || !reg?.id || !(cycle >= 1) || !isIsoDay(start)) return days.map((x) => ({ day: x.day, status: "invalid" as const }));
+  const cod = personName(pt);
+  const entry = catalogEntry(reg.id);
+  const beds = Math.max(1, Math.floor(Number(store.getItem(BEDS_KEY))) || 4);
+  const blocks = readJson(store, APPTS_KEY + "_b", []);
+  const out: ExtraDayResult[] = [];
+  for (const x of days) {
+    let list = normalizeAppts(readJson(store, APPTS_KEY, []), rand, now).ok;
+    const mine = (a: Appt) => nameKey(a.cod) === nameKey(cod) && a.pid === reg.id && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat";
+    const existing = list.find((a) => mine(a) && a.zi === x.day);
+    if (existing && !isPendingProposal(existing)) {
+      out.push({ day: x.day, status: "exists", appt: existing });
+      continue;
+    }
+    const replaceId = existing?.id ?? o.replaceIds?.[x.day];
+    if (replaceId) list = list.filter((a) => !(a.id === replaceId && isPendingProposal(a)));
+    const day1 = list.find((a) => mine(a) && !(a.zi > 1));
+    const target = addDays(start, x.day - 1);
+    const dur = x.visitMinutes && x.visitMinutes > 0 ? x.visitMinutes : 60;
+    const slot = findSlot(list, { target, ti: day1?.ti || "08:00", dur, cod, beds, blocks: Array.isArray(blocks) ? blocks : [], maxShift: 3 });
+    if (!slot) {
+      out.push({ day: x.day, status: "noSlot", target });
+      continue;
+    }
+    const appt: Appt = {
+      id: replaceId ?? o.newId?.() ?? "c" + now().toString(36) + rand().toString(36).slice(2, 6),
+      cod,
+      tip: "Cură",
+      dur,
+      da: slot.da,
+      ti: slot.ti,
+      nt: `Cetuximab – ziua ${x.day} a ciclului ${cycle}`,
+      st: "programat",
+      mo: "",
+      loc: slot.loc,
+      trat: entry?.tr || "Chimioterapie",
+      prot: entry?.l || reg.name || reg.id,
+      cn: cycle,
+      zi: x.day,
+      an: [],
+      pid: reg.id,
+      pr: true,
+      upd: now(),
+    };
+    store.setItem(APPTS_KEY, JSON.stringify(list.concat(appt)));
+    const hist = readJson(store, APPTS_KEY + "_hist", []);
+    const what = `${replaceId ? "propunere actualizată" : "propusă din calculator"} (${dmy(appt.da)} ${appt.ti}, ziua ${x.day} a ciclului ${cycle}, de confirmat)`;
+    store.setItem(APPTS_KEY + "_hist", JSON.stringify(appendHistory(Array.isArray(hist) ? hist : [], { t: now(), id: appt.id, cod, a: what })));
+    out.push({ day: x.day, status: "ok", appt, target });
+  }
+  return out;
 }

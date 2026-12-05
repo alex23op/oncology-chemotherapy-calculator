@@ -131,7 +131,13 @@ export interface GenerateInput {
   age: unknown;
   height: unknown;
   sex: unknown;
-  supportiveData?: { selectedAntiemetics?: PremedItem[]; selectedPremedications?: PremedItem[]; groupedPremedications?: unknown } | null;
+  supportiveData?: {
+    selectedAntiemetics?: PremedItem[];
+    selectedPremedications?: PremedItem[];
+    groupedPremedications?: unknown;
+    /** premedicația zilelor 8/15 (cetuximab săptămânal, 05.12.2026) */
+    extraDays?: Record<string, { selectedAntiemetics?: PremedItem[]; groupedPremedications?: unknown }>;
+  } | null;
   /** Întrebarea când o doză finală depășește limita; false anulează. */
   confirm: (message: string) => boolean;
   /** Numele afișat al medicamentului în mesaje (implicit, numele din date). */
@@ -165,6 +171,10 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   const over = (g.shown || []).filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name));
   if (over.length && !g.confirm(`Doza finală depășește limita din aplicație pentru: ${over.join(", ")}. Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};
+  // Zilele 8/15 (05.12.2026): o fișă separată pe zi; o zi fără premedicație cere confirmare.
+  const extra = extraSheetsFor(g.shown || [], sd, g.displayText);
+  const noPremed = extra.filter((x) => !hasPremed(x)).map((x) => `ziua ${x.day}`);
+  if (noPremed.length && !g.confirm(`Nu e aleasă premedicația pentru ${noPremed.join(" și ")}. Generezi totuși fișele?`)) return { ok: false, cancelled: true };
   const sheet = {
     patient: {
       fullName: d.fullName,
@@ -209,6 +219,70 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     verifyingNurse: "",
     bsaCapEnabled: d.bsaCapEnabled,
     effectiveBsa: g.bsa,
+    ...(extra.length ? { extraSheets: extra } : {}),
   };
   return { ok: true, sheet };
+}
+
+/** Fișa separată a unei zile 8/15: medicamentele zilei (doza de întreținere) și premedicația ei. */
+export interface ExtraSheet {
+  day: number;
+  /** durata vizitei în programator (minute): durata administrării de întreținere */
+  visitMinutes: number;
+  calculatedDrugs: Record<string, unknown>[];
+  premedications: ReturnType<typeof groupPremedications>;
+  solventGroups: { groups: unknown[]; individual: unknown[] };
+}
+
+const hasPremed = (x: ExtraSheet) =>
+  Object.values(x.premedications).some((l) => Array.isArray(l) && l.length > 0) || x.solventGroups.groups.length > 0 || x.solventGroups.individual.length > 0;
+
+/** Minutele administrării de întreținere din textul duratei („60 minutes (maintenance)”), altfel 60. */
+export function maintenanceMinutes(text: unknown): number {
+  const t = String(text || "");
+  const m = t.match(/(\d+)\s*min\w*\s*\((maintenance|întreținere)\)/i) || t.match(/^\s*(\d+)\s*min/i);
+  if (m) return Number(m[1]);
+  const h = t.match(/^\s*(\d+(?:[.,]\d+)?)\s*h/i);
+  return h ? Math.round(parseFloat(h[1].replace(",", ".")) * 60) : 60;
+}
+
+function extraSheetsFor(
+  shown: DrugCalculation[],
+  sd: NonNullable<GenerateInput["supportiveData"]>,
+  displayText?: (t: string) => string,
+): ExtraSheet[] {
+  const byDay = new Map<number, ExtraSheet>();
+  for (const q of shown) {
+    if (q.selected === false) continue;
+    for (const x of q.extraAdministrations || []) {
+      const own = sd.extraDays?.[String(x.day)] || {};
+      const e =
+        byDay.get(x.day) ??
+        ({
+          day: x.day,
+          visitMinutes: 0,
+          calculatedDrugs: [],
+          premedications: groupPremedications(own.selectedAntiemetics || [], []),
+          solventGroups: (own.groupedPremedications as ExtraSheet["solventGroups"]) || { groups: [], individual: [] },
+        } as ExtraSheet);
+      const notes = q.adjustments?.length ? "⚠ " + q.adjustments.join(" • ") : undefined;
+      const { variants: _v, extraDays: _e, ...drug } = q.drug;
+      void _v;
+      void _e;
+      e.calculatedDrugs.push({
+        name: q.drug.name,
+        ...drug,
+        dosage: String(x.dosage),
+        day: `Day ${x.day}`,
+        calculatedDose: x.finalDose,
+        finalDose: x.finalDose,
+        adjustmentNotes: notes && displayText ? displayText(notes) : notes,
+        administrationDuration: q.administrationDuration || q.drug.administrationDuration,
+        solvent: q.selectedSolventType || q.solvent || "Normal Saline 0.9%",
+      });
+      e.visitMinutes = Math.max(e.visitMinutes, maintenanceMinutes(q.administrationDuration || q.drug.administrationDuration));
+      byDay.set(x.day, e);
+    }
+  }
+  return [...byDay.values()].sort((a, b) => a.day - b.day);
 }

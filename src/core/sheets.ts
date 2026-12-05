@@ -36,7 +36,8 @@ function samePatient(a: Pick<SheetRecord, "fullName" | "cnp">, b: Pick<SheetReco
 export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEETS): SheetRecord[] {
   const replaces = (i: SheetRecord) =>
     (!!s.apptId && i.apptId === s.apptId && samePatient(i, s)) ||
-    (samePatient(i, s) && i.regimenId === s.regimenId && i.cycle === s.cycle);
+    // fișele zilelor 8/15 (day > 1, 05.12.2026) nu înlocuiesc fișa zilei 1 a aceluiași ciclu
+    (samePatient(i, s) && i.regimenId === s.regimenId && i.cycle === s.cycle && (Number(i.day) || 1) === (Number(s.day) || 1));
   return list.filter((i) => !replaces(i)).concat(s).slice(-max);
 }
 
@@ -45,7 +46,7 @@ export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEET
  * name or CNP does not match the appointment), else, for a cure with a cycle number, the latest
  * sheet with the same name, cycle and regimen (flagged `weak`).
  */
-export function matchSheet(sheets: SheetRecord[], a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot">): (SheetRecord & { mismatch?: true; weak?: true }) | null {
+export function matchSheet(sheets: SheetRecord[], a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number }): (SheetRecord & { mismatch?: true; weak?: true }) | null {
   const latest = (l: SheetRecord[]) => l.slice().sort((x, y) => y.savedAt - x.savedAt)[0] || null;
   const byAppt = latest(sheets.filter((s) => s.apptId === a.id));
   if (byAppt)
@@ -55,7 +56,11 @@ export function matchSheet(sheets: SheetRecord[], a: Pick<Appointment, "id" | "c
   if (!a.cn) return null;
   const s = latest(
     sheets.filter(
-      (s) => nameKey(s.fullName) === nameKey(a.cod) && s.cycle === a.cn && (a.pid ? s.regimenId === a.pid : !!a.prot && nameKey(s.regimenName) === nameKey(a.prot)),
+      (s) =>
+        nameKey(s.fullName) === nameKey(a.cod) &&
+        s.cycle === a.cn &&
+        (Number(s.day) || 1) === (Number(a.zi) || 1) && // ziua din ciclu (05.12.2026)
+        (a.pid ? s.regimenId === a.pid : !!a.prot && nameKey(s.regimenName) === nameKey(a.prot)),
     ),
   );
   return s ? { ...s, weak: true } : null;
@@ -85,6 +90,8 @@ export interface SheetSource {
     administrationDuration?: string;
   }[];
   premedications?: Record<string, unknown>;
+  /** ziua din ciclu a fișei separate (8, 15 – cetuximab); lipsă = ziua 1 */
+  day?: number;
 }
 
 const PREMED_GROUPS = ["antiemetics", "infusionReactionProphylaxis", "gastroprotection", "organProtection", "other"];
@@ -119,6 +126,7 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
       duration: l.administrationDuration || "",
     })),
     premeds,
+    ...(Number(t.day) > 1 ? { day: Number(t.day) } : {}),
   };
 }
 
@@ -130,12 +138,15 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
  * the name when there is no CNP), so a namesake's sheet is never overwritten through a reused id.
  */
 export function createSheetSaver() {
-  let last: { key: string; id: string } | null = null;
+  // ultima fișă salvată, pe fiecare zi din ciclu (ziua 1 și fișele separate ale zilelor 8/15)
+  const last = new Map<number, { key: string; id: string }>();
   return function saveSheet(t: SheetSource, apptId: string | undefined, storage: Store = localStorage, now = Date.now()): SheetRecord {
     const rec = buildSheetRecord(t, apptId, now);
+    const day = Number(rec.day) || 1;
     const key = patientIdentity({ cnp: rec.cnp, fullName: rec.fullName }) + "|" + rec.regimenId + "|" + rec.cycle + "|" + (apptId || "");
-    if (!last || last.key !== key) last = { key, id: rec.id };
-    rec.id = last.id;
+    const l = last.get(day);
+    if (!l || l.key !== key) last.set(day, { key, id: rec.id });
+    rec.id = last.get(day)!.id;
     const others = loadSheets(storage).filter((l) => l.id !== rec.id);
     storage.setItem(SHEETS_KEY, JSON.stringify(upsertSheet(others, rec)));
     return rec;
