@@ -6,9 +6,10 @@
 //   - numele medicamentelor în română (O16) – se verifică separat că apar, apoi se readuc la
 //     numele din date, ca restul textului să se compare exact;
 //   - ziua și durata traduse (clinical-text.ro.json), cu „–” între cifre;
-//   - schemele schimbate prin decizie clinică (regimen-changes.json) și limitele schimbate
-//     (limit-changes.json): se raportează diferențele, fără să fie eșec;
-//   - fișele zilelor 8/15: se verifică separat (pagini în plus, după fișa zilei 1).
+//   - limitele schimbate (limit-changes.json): nota „depășește limita” a acestor medicamente;
+//   - schemele schimbate prin decizie clinică (regimen-changes.json): TOATE diferențele lor
+//     (fișa, Word-ul, fișa salvată, numele fișierului) și textul fișelor zilelor 8/15 se compară
+//     cu lista verificată tests/app/sheets-changed.json (refăcută cu UPDATE=1, apoi revizuită).
 // Fișa salvată (onco_sheets_v1, citită de programator) trebuie să rămână identică.
 //
 // Folosire: node tests/app/sheets-compare.mjs [dist-single/oncologie.html] [id1,id2] (aprox. 25 min)
@@ -87,6 +88,31 @@ async function docxSections(buf) {
     : [];
 }
 
+/** Toate rândurile diferite (diff pe rânduri, LCS), ca listă „- vechi” / „+ nou”. */
+function lineDiff(a, b) {
+  const x = a.split("\n"), y = b.split("\n");
+  const L = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < x.length || j < y.length) {
+    if (i < x.length && j < y.length && x[i] === y[j]) (i++, j++);
+    else if (j < y.length && (i === x.length || L[i][j + 1] >= L[i + 1][j])) out.push("+ " + y[j++]);
+    else out.push("- " + x[i++]);
+  }
+  return out;
+}
+function keyDiff(a, b, p = "", out = []) {
+  if (JSON.stringify(a) === JSON.stringify(b)) return out;
+  if (a && b && typeof a == "object" && typeof b == "object") {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) keyDiff(a[k], b[k], `${p}.${k}`, out);
+  } else out.push(`${p}: ${JSON.stringify(a)} → ${JSON.stringify(b)}`);
+  return out;
+}
+const SNAP_FILE = path.join(root, "tests/app/sheets-changed.json");
+const snapshot = fs.existsSync(SNAP_FILE) ? JSON.parse(fs.readFileSync(SNAP_FILE, "utf8")) : {};
+const newSnapshot = {};
+
 function firstLineDiff(a, b) {
   const x = a.split("\n"), y = b.split("\n");
   for (let i = 0; i < Math.max(x.length, y.length); i++) if (x[i] !== y[i]) return `rândul ${i + 1}: acum=${JSON.stringify(x[i])} nou=${JSON.stringify(y[i])}`;
@@ -95,7 +121,6 @@ function firstLineDiff(a, b) {
 const normRecord = (r) => (r ? stable(JSON.parse(JSON.stringify({ ...r, id: undefined, savedAt: undefined, day: undefined, apptId: undefined }))) : r);
 
 let failures = 0;
-const changedDiffs = [];
 const check = (name, ok, detail = "") => {
   if (!ok) {
     console.log(`EȘEC  ${name}  ${detail}`);
@@ -179,12 +204,27 @@ for (const g of golden) {
   const d1 = firstLineDiff(want, got);
   const dDocx = firstLineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), backToEn(docx.sections[0].join("\n")));
   const newRec = normRecord(docx.record.find((r) => !r.day || r.day === 1));
-  const dRec = JSON.stringify(normRecord(g.sheetRecord)) === JSON.stringify(newRec) ? null : `fișa salvată diferă: ${JSON.stringify(normRecord(g.sheetRecord)).slice(0, 400)} // ${JSON.stringify(newRec).slice(0, 400)}`;
-  const dName = g.docx.suggestedFilename === docx.name ? null : `numele fișierului: ${docx.name}`;
-  const diffs = [d1 && `fișa: ${d1}`, dDocx && `Word: ${dDocx}`, dRec, dName].filter(Boolean);
-  if (CHANGED.has(rid)) {
-    if (diffs.length) changedDiffs.push(`${rid}: ${diffs[0]}`);
-  } else for (const x of diffs) check(rid, false, x);
+  if (CHANGED.has(rid) || sheets.length > 1) {
+    // schemele schimbate și fișele zilelor 8/15: tot ce diferă, comparat cu lista verificată
+    const snap = {
+      sheet: lineDiff(want, got),
+      word: lineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), backToEn(docx.sections[0].join("\n"))),
+      record: keyDiff(normRecord(g.sheetRecord), newRec),
+      fileName: g.docx.suggestedFilename === docx.name ? [] : [docx.name],
+      extraSheets: sheets.slice(1).map((x) => x.text.replace(/Generat [\d.]+, [\d:]+/, "Generat …")),
+      extraWord: docx.sections.slice(1).map((x) => x.join("\n").replace(/Generat [\d.]+/, "Generat …")),
+      extraRecords: docx.record.filter((r) => r.day > 1).map((r) => normRecord({ ...r, day: undefined })),
+    };
+    newSnapshot[rid] = snap;
+    if (!process.env.UPDATE) {
+      const d = keyDiff(snapshot[rid] ?? null, JSON.parse(JSON.stringify(snap)));
+      check(`${rid}: diferențele decise (sheets-changed.json)`, d.length === 0, d.slice(0, 3).join(" | "));
+    }
+  } else {
+    const dRec = JSON.stringify(normRecord(g.sheetRecord)) === JSON.stringify(newRec) ? null : `fișa salvată diferă: ${keyDiff(normRecord(g.sheetRecord), newRec).slice(0, 3).join(" | ")}`;
+    const dName = g.docx.suggestedFilename === docx.name ? null : `numele fișierului: ${docx.name}`;
+    for (const x of [d1 && `fișa: ${d1}`, dDocx && `Word: ${dDocx}`, dRec, dName].filter(Boolean)) check(rid, false, x);
+  }
   // fișele zilelor 8/15: pagini separate, aceleași în Word
   check(`${rid}: Word are câte o secțiune pe fișă`, docx.sections.length === sheets.length, `${docx.sections.length} secțiuni, ${sheets.length} fișe`);
   for (const s of sheets.slice(1)) {
@@ -196,6 +236,9 @@ for (const g of golden) {
 if (app.errors.length) check("fără erori pe pagină", false, app.errors.join(" | "));
 await app.close();
 console.log(`\n${n} scheme comparate`);
-if (changedDiffs.length) console.log(`Scheme schimbate prin decizie (diferențe așteptate):\n  ${changedDiffs.join("\n  ")}`);
+if (process.env.UPDATE) {
+  fs.writeFileSync(SNAP_FILE, JSON.stringify(ONLY ? { ...snapshot, ...newSnapshot } : newSnapshot, null, 1) + "\n");
+  console.log(`scris ${SNAP_FILE}: ${Object.keys(newSnapshot).length} scheme – revizuiește diferențele`);
+}
 console.log(failures ? `${failures} verificări eșuate` : "toate verificările au trecut");
 process.exit(failures ? 1 : 0);

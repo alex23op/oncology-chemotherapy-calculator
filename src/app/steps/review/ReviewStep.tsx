@@ -3,6 +3,7 @@
 // salvat se șterge) și aplicația revine la pasul 1.
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import TreatmentSheet from "./TreatmentSheet";
 
@@ -40,9 +41,21 @@ export default function ReviewStep({ sheet, hasRegimen, onDone }: Props) {
       </div>
     );
 
+  // Ca acum, după export sesiunea se încheie; dacă exportul eșuează, utilizatorul primește un
+  // mesaj și rămâne la pasul 6 (versiunea actuală nu spunea nimic).
   const exportWord = async () => {
-    const { downloadTreatmentDocx } = await import("../../export/treatmentDocx");
-    await downloadTreatmentDocx({ ...sheet, orientation });
+    try {
+      const { downloadTreatmentDocx } = await import("../../export/treatmentDocx");
+      await downloadTreatmentDocx({ ...sheet, orientation });
+    } catch (e) {
+      console.error("Exportul Word a eșuat", e);
+      toast({
+        title: t("index.toasts.exportError.title", { defaultValue: "Export Error" }),
+        description: t("index.toasts.exportError.description", { defaultValue: "Failed to export treatment sheet." }),
+        variant: "destructive",
+      });
+      return;
+    }
     onDone();
   };
   const print = () => {

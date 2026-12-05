@@ -170,14 +170,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   if (missing.length)
     return { ok: false, error: `Doză lipsă sau 0 pentru: ${missing.join(", ")}. Completează datele pacientului (creatinină, greutate, înălțime).` };
   // zilele 8/15: doza lipsă sau 0 oprește generarea, ca la ziua 1
-  const extraLines = (g.shown || []).flatMap((q) =>
-    q.selected === false
-      ? []
-      : (q.extraAdministrations || []).map((x) => ({
-          x,
-          q: { ...q, calculatedDose: x.calculatedDose ?? x.finalDose, finalDose: x.finalDose, reductionPercentage: 0, drug: { ...q.drug, dosage: String(x.dosage) } } as DrugCalculation,
-        })),
-  );
+  const extraLines = (g.shown || []).flatMap((q) => (q.selected === false ? [] : (q.extraAdministrations || []).map((x) => ({ x, q: extraLine(q, x) }))));
   const missingExtra = extraLines.filter(({ x }) => !(Number(x.finalDose) > 0)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`);
   if (missingExtra.length) return { ok: false, error: `Doză lipsă sau 0 pentru: ${missingExtra.join(", ")}. Completează doza în pasul dozelor.` };
   const cx = { bsa: g.bsa, weight: g.weight, crcl: g.crcl, schedule: g.regimen.schedule };
@@ -188,7 +181,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   if (over.length && !g.confirm(`Doza finală depășește limita din aplicație pentru: ${over.join(", ")}. Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};
   // Zilele 8/15 (05.12.2026): o fișă separată pe zi; o zi fără premedicație cere confirmare.
-  const extra = extraSheetsFor(g.shown || [], sd, g.displayText);
+  const extra = extraSheetsFor(g.shown || [], sd, g.displayText, cx);
   const noPremed = extra.filter((x) => !hasPremed(x)).map((x) => `ziua ${x.day}`);
   if (noPremed.length && !g.confirm(`Nu e aleasă premedicația pentru ${noPremed.join(" și ")}. Generezi totuși fișele?`)) return { ok: false, cancelled: true };
   const sheet = {
@@ -305,10 +298,36 @@ export function maintenanceMinutes(text: unknown): number {
   return h ? Math.round(parseFloat(h[1].replace(",", ".")) * 60) : 60;
 }
 
+/** Linia de doză a unei zile 8/15, pentru verificări (limita, nota de pe fișă). */
+function extraLine(q: DrugCalculation, x: NonNullable<DrugCalculation["extraAdministrations"]>[number]): DrugCalculation {
+  return {
+    ...q,
+    calculatedDose: x.calculatedDose ?? x.finalDose,
+    finalDose: x.finalDose,
+    reductionPercentage: 0,
+    doseAlert: undefined,
+    drug: { ...q.drug, dosage: String(x.dosage) },
+  } as DrugCalculation;
+}
+
+/**
+ * Durata administrării în zilele 8/15: durata de întreținere din text, iar la cetuximab fără ea,
+ * 60 de minute (decizia medicului: 120 de minute la încărcare, 60 de la a doua administrare).
+ * Altfel, durata din ziua 1 (de exemplu paclitaxel „60 minutes”).
+ */
+export function extraDayDuration(q: DrugCalculation): string {
+  const t = String(q.administrationDuration || q.drug.administrationDuration || "");
+  const m = t.match(/(\d+)\s*(?:de\s+)?min\w*\s*\((maintenance|întreținere)\)/i);
+  if (m) return `${m[1]} min`;
+  if (q.drug.name === "Cetuximab") return "60 min";
+  return t;
+}
+
 function extraSheetsFor(
   shown: DrugCalculation[],
   sd: NonNullable<GenerateInput["supportiveData"]>,
-  displayText?: (t: string) => string,
+  displayText: ((t: string) => string) | undefined,
+  cx: { bsa: number; weight: number; crcl: number; schedule?: string },
 ): ExtraSheet[] {
   const byDay = new Map<number, ExtraSheet>();
   for (const q of shown) {
@@ -325,25 +344,35 @@ function extraSheetsFor(
           premedications: groupPremedications(own.selectedAntiemetics || [], []),
           solventGroups: (own.groupedPremedications as ExtraSheet["solventGroups"]) || { groups: [], individual: [] },
         } as ExtraSheet);
-      const notes = q.adjustments?.length ? "⚠ " + q.adjustments.join(" • ") : undefined;
+      // nota de pe fișă: doza calculată când medicul a modificat-o (05.12.2026), apoi notele
+      // și alarma de limită pentru doza zilei, ca la ziua 1
+      const line = extraLine(q, x);
+      const changed = Math.abs(Number(x.finalDose) - Number(line.calculatedDose)) > 0.05;
+      const base = sheetNote(line, cx);
+      const parts = [
+        changed ? `Doză modificată de medic; doza calculată: ${line.calculatedDose} mg (${x.dosage} ${q.drug.unit})` : "",
+        base ? base.replace(/^⚠ /, "") : "",
+      ].filter(Boolean);
+      const notes = parts.length ? "⚠ " + parts.join(" • ") : undefined;
       const { variants: _v, extraDays: _e, ...drug } = q.drug;
       void _v;
       void _e;
+      const duration = extraDayDuration(q);
       e.calculatedDrugs.push({
         name: q.drug.name,
         ...drug,
         dosage: String(x.dosage),
         day: `Day ${x.day}`,
-        calculatedDose: x.calculatedDose ?? x.finalDose,
+        calculatedDose: line.calculatedDose,
         finalDose: x.finalDose,
         adjustmentNotes: notes && displayText ? displayText(notes) : notes,
-        administrationDuration: q.administrationDuration || q.drug.administrationDuration,
+        administrationDuration: duration,
         solvent: q.selectedSolventType || q.solvent || "Normal Saline 0.9%",
         // volumul ca în ziua 1 (paclitaxel 500 mL)
         volume: sheetVolume(q),
       });
       // medicamentele zilei se administrează unul după altul (ziua 15: paclitaxel, apoi cetuximab)
-      e.visitMinutes += maintenanceMinutes(q.administrationDuration || q.drug.administrationDuration);
+      e.visitMinutes += maintenanceMinutes(duration);
       e.drugNames.push(displayText ? displayText(q.drug.name) : q.drug.name);
       byDay.set(x.day, e);
     }

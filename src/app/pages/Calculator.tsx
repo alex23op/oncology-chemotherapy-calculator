@@ -76,20 +76,6 @@ function WizardContent() {
   const [addToScheduler, setAddToScheduler] = useState(true);
   // Fișa generată la pasul 4 (păstrată în stare, ca acum: doseData.treatmentData).
   const [treatment, setTreatment] = useState<any>(state.doseData?.treatmentData || null);
-  const [orientation] = useState<string>(() => {
-    try {
-      return localStorage.getItem("pdfOrientation") || "portrait";
-    } catch {
-      return "portrait";
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem("pdfOrientation", orientation);
-    } catch {
-      /* stocarea locală poate lipsi */
-    }
-  }, [orientation]);
   useEffect(() => {
     const td = state.doseData?.treatmentData;
     if (td && td !== treatment) setTreatment(td);

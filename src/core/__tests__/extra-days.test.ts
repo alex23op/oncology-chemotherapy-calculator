@@ -16,6 +16,9 @@ function gen(id: string, choices: Record<string, number>, supportiveData: any = 
   const X = calculateRegimen(t, PT, choices, 2);
   return generateSheet({ patient, computed: X, shown: X, stale: false, regimen: t, bsa: 1.98, weight: 80, crcl: 88.89, age: "60", height: "178", sex: "male", supportiveData, confirm });
 }
+function gen2(t: any, shown: any) {
+  return generateSheet({ patient, computed: shown, shown, stale: false, regimen: t, bsa: 1.98, weight: 80, crcl: 88.89, age: "60", height: "178", sex: "male", supportiveData: null, confirm: () => true }) as any;
+}
 class Mem {
   m = new Map<string, string>();
   getItem(k: string) {
@@ -118,6 +121,30 @@ describe("zilele 8/15 de cetuximab", () => {
       [8, "ok", "2026-12-14", 60, "Paclitaxel – ziua 8 a ciclului 2"],
       [15, "ok", "2026-12-21", 120, "Paclitaxel + Cetuximab – ziua 15 a ciclului 2"],
     ]);
+  });
+  it("fișa zilei 8/15: doza calculată lângă doza modificată, alarma de limită, durata de întreținere", () => {
+    const t = REG.get("gi-colorectal-008")!;
+    const i = t.drugs.findIndex((d) => d.name === "Cetuximab");
+    const X = calculateRegimen(t, PT, { [variantKey(t.id, i)]: 0, [choiceKey(t.id, i)]: 250 }, 2);
+    expect(X[i].extraAdministrations?.map((x) => x.day)).toEqual([8]);
+    const plain = gen2(t, X).sheet.extraSheets[0];
+    expect(plain.calculatedDrugs[0].administrationDuration).toBe("60 min"); // nu „2 h” din ziua 1
+    expect(plain.visitMinutes).toBe(60);
+    expect(plain.calculatedDrugs[0].adjustmentNotes).toBeUndefined();
+    // modificată în jos: nota arată doza calculată
+    const low = gen2(t, applyExtraDoseEdit(X, i, 8, "400").lines).sheet.extraSheets[0].calculatedDrugs[0];
+    expect(low.adjustmentNotes).toBe("⚠ Doză modificată de medic; doza calculată: 495 mg (250 mg/m²)");
+    // peste limită (400 mg/m² pe săptămână): și alarma, ca la ziua 1
+    const high = gen2(t, applyExtraDoseEdit(X, i, 8, "1200").lines).sheet.extraSheets[0].calculatedDrugs[0];
+    expect(high.adjustmentNotes).toContain("Doză modificată de medic; doza calculată: 495 mg");
+    expect(high.adjustmentNotes).toContain("depășește limita recomandată");
+  });
+  it("paclitaxel + cetuximab: ziua 15 cu cetuximab 60 de minute (a doua administrare)", () => {
+    const t = REG.get("00696a")!;
+    const X = calculateRegimen(t, PT, {}, 2);
+    const d15 = gen2(t, X).sheet.extraSheets[1];
+    expect(d15.calculatedDrugs.map((d: any) => d.administrationDuration)).toEqual(["60 minutes", "60 min"]);
+    expect(d15.visitMinutes).toBe(120);
   });
   it("dozele salvate înainte de schimbare (fără doza calculată a zilelor 8/15) își păstrează referința", () => {
     const t = REG.get("gi-colorectal-011")!;

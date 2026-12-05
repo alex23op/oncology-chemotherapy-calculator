@@ -1,0 +1,660 @@
+{
+ "nccn-lung-met-003": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-sclc-2l-001": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00418a": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ziua 15\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 15\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ziua 15      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 15\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "00418a",
+    "regimenName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
+    "treatmentDate": "2026-12-04"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "00418a",
+    "regimenName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "00417a": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ziua 15\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 15\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ziua 15      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 15\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "00417a",
+    "regimenName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
+    "treatmentDate": "2026-12-04"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "00417a",
+    "regimenName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "00696a": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Zilele 1, 8, 15",
+   "+ IV · Ziua 1",
+   "+ \t500 mg/m²\t990 mg\tNaCl 0,9%\t120 de minute (doza de încărcare), 60 de minute (doza de întreținere)\t☐\t…… / ……",
+   "- IV · Zilele 1, 15 (400 mg/m² cycle 1, then 250 mg/m²)",
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t120 de minute (doza de încărcare), 60 de minute (doza de întreținere)\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Zilele 1, 8, 15",
+   "+ IV · Ziua 1",
+   "+ 500 mg/m²",
+   "+ 990 mg",
+   "- IV · Zilele 1, 15 (400 mg/m² cycle 1, then 250 mg/m²)",
+   "- 400 mg/m²",
+   "- 792 mg"
+  ],
+  "record": [
+   ".drugs.0.day: \"Days 1, 8, 15\" → \"Day 1\"",
+   ".drugs.1.day: \"Days 1, 15 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\"",
+   ".drugs.1.dose: 792 → 990",
+   ".drugs.1.schemeDose: \"400 mg/m²\" → \"500 mg/m²\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 8\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 500 mL\t60 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 15\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 15\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 500 mL\t60 de minute\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 15\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 8\n80 mg/m²\n158.4 mg\nNaCl 0,9% 500 mL\n60 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 15      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 15\n80 mg/m²\n158.4 mg\nNaCl 0,9% 500 mL\n60 de minute\n☐\n…… / ……\n2\nCetuximab\nIV · Ziua 15\n500 mg/m²\n990 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 158.4,
+      "duration": "60 minutes",
+      "name": "Paclitaxel",
+      "route": "IV",
+      "schemeDose": "80 mg/m²",
+      "solvent": "NS",
+      "unit": "mg",
+      "volume": 500
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "00696a",
+    "regimenName": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
+    "treatmentDate": "2026-12-04"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 158.4,
+      "duration": "60 minutes",
+      "name": "Paclitaxel",
+      "route": "IV",
+      "schemeDose": "80 mg/m²",
+      "solvent": "NS",
+      "unit": "mg",
+      "volume": 500
+     },
+     {
+      "day": "Day 15",
+      "dose": 990,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "500 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "00696a",
+    "regimenName": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "gi-005": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-008": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.4.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFOX + Cetuximab · Ziua 8\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · FOLFOX + Cetuximab · Ciclul 1 · Ziua 8 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFOX + Cetuximab · Ziua 8      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · FOLFOX + Cetuximab · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "gi-colorectal-008",
+    "regimenName": "FOLFOX + Cetuximab",
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "gi-colorectal-011": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.2.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCAPEOX + Cetuximab · Ziua 8\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · CAPEOX + Cetuximab · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCAPEOX + Cetuximab · Ziua 15\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 15\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · CAPEOX + Cetuximab · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCAPEOX + Cetuximab · Ziua 8      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · CAPEOX + Cetuximab · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCAPEOX + Cetuximab · Ziua 15      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 15\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · CAPEOX + Cetuximab · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "gi-colorectal-011",
+    "regimenName": "CAPEOX + Cetuximab",
+    "treatmentDate": "2026-12-04"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "gi-colorectal-011",
+    "regimenName": "CAPEOX + Cetuximab",
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "gi-colorectal-014": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.4.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRI + Cetuximab · Ziua 8\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · FOLFIRI + Cetuximab · Ciclul 1 · Ziua 8 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRI + Cetuximab · Ziua 8      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · FOLFIRI + Cetuximab · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "gi-colorectal-014",
+    "regimenName": "FOLFIRI + Cetuximab",
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "gi-colorectal-036": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1, ciclul 1",
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1, ciclul 1",
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-039": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-040": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-046": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Cetuximab · Ziua 8\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Irinotecan + Cetuximab · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Cetuximab · Ziua 15\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 15\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Irinotecan + Cetuximab · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Cetuximab · Ziua 8      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Irinotecan + Cetuximab · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Cetuximab · Ziua 15      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 15\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Irinotecan + Cetuximab · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "gi-colorectal-046",
+    "regimenName": "Irinotecan + Cetuximab",
+    "treatmentDate": "2026-12-04"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "gi-colorectal-046",
+    "regimenName": "Irinotecan + Cetuximab",
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ },
+ "gi-colorectal-051": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-056": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-057": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-058": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal"
+  ],
+  "record": [
+   ".drugs.5.day: \"Day 1 cycle 1\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEncorafenib + FOLFOX + Cetuximab · Ziua 8\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Encorafenib + FOLFOX + Cetuximab · Ciclul 1 · Ziua 8 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEncorafenib + FOLFOX + Cetuximab · Ziua 8      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Encorafenib + FOLFOX + Cetuximab · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 495,
+      "duration": "60 min",
+      "name": "Cetuximab",
+      "route": "IV",
+      "schemeDose": "250 mg/m²",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "gi-colorectal-058",
+    "regimenName": "Encorafenib + FOLFOX + Cetuximab",
+    "treatmentDate": "2026-12-04"
+   }
+  ]
+ }
+}

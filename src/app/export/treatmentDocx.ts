@@ -23,8 +23,11 @@ const FONT = "Arial";
 const LINE = { style: BorderStyle.SINGLE, size: 4, color: "555555" };
 const BORDERS = { top: LINE, bottom: LINE, left: LINE, right: LINE };
 
+// Caracterele de control (în afară de tab și rând nou) fac fișierul Word invalid; se scot.
+// eslint-disable-next-line no-control-regex
+const clean = (s: string) => String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
 const run = (text: string, o: { size?: number; bold?: boolean; italics?: boolean; color?: string } = {}) =>
-  new TextRun({ text, font: FONT, size: o.size ?? 18, bold: o.bold, italics: o.italics, color: o.color });
+  new TextRun({ text: clean(text), font: FONT, size: o.size ?? 18, bold: o.bold, italics: o.italics, color: o.color });
 
 const para = (children: string | TextRun[], o: { align?: (typeof AlignmentType)[keyof typeof AlignmentType]; before?: number; after?: number } = {}) =>
   new Paragraph({ children: typeof children === "string" ? [run(children)] : children, alignment: o.align, spacing: { before: o.before ?? 0, after: o.after ?? 0 } });
