@@ -81,7 +81,7 @@ const RegimenCard = memo(function RegimenCard({
                     <p className="font-semibold text-xs">Biomarkeri necesari:</p>
                     {regimen.biomarkerRequirements.map((b: any, i: number) => (
                       <p key={i} className="text-xs">
-                        {b.name}: {b.status}
+                        {clinicalText("biomarkerNames", b.name)}: {clinicalText("biomarkerStatus", b.status)}
                       </p>
                     ))}
                   </div>
@@ -98,7 +98,7 @@ const RegimenCard = memo(function RegimenCard({
             </Badge>
             {regimen.lineOfTherapy && (
               <Badge variant="outline" className="text-xs">
-                {regimen.lineOfTherapy}
+                {clinicalText("linesOfTherapy", regimen.lineOfTherapy)}
               </Badge>
             )}
           </div>
@@ -159,7 +159,7 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
   const cancers = useMemo(() => {
     const q = query.toLowerCase();
     return CANCER_TYPES.filter(
-      (c) => c.name.toLowerCase().includes(q) || String(c.category).toLowerCase().includes(q) || clinicalText("cancerTypes", c.name).toLowerCase().includes(q),
+      (c) => c.name.toLowerCase().includes(q) || String(c.category).toLowerCase().includes(q) || clinicalText("cancerTypes", c.name).toLowerCase().includes(q) || clinicalText("categories", String(c.category)).toLowerCase().includes(q),
     );
   }, [query]);
   // Ca acum: la prima afișare apare „Se încarcă tipurile de cancer...”.
@@ -270,7 +270,7 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
                 <div>
                   <h3 className="font-semibold text-foreground">{clinicalText("cancerTypes", c.name)}</h3>
                   <Badge variant="secondary" className="mt-1">
-                    {String(c.category)}
+                    {clinicalText("categories", String(c.category))}
                   </Badge>
                 </div>
                 <Button

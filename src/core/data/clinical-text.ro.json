@@ -134,5 +134,33 @@
     "250 mL NS": "NaCl 0,9% 250 mL",
     "10-20 mL NS": "NaCl 0,9% 10-20 mL",
     "250-500 mL D5W or NS": "Glucoză 5% sau NaCl 0,9% 250-500 mL"
+  },
+  "categories": {
+    "Solid Tumor": "Tumori solide",
+    "Lung Cancer": "Cancer pulmonar",
+    "Gynaecology": "Ginecologie",
+    "Genitourinary": "Genito-urinar",
+    "Gastrointestinal": "Gastrointestinal"
+  },
+  "linesOfTherapy": {
+    "first-line": "Linia 1",
+    "second-line": "Linia a 2-a",
+    "third-line": "Linia a 3-a"
+  },
+  "biomarkerStatus": {
+    "positive": "pozitiv",
+    "negative": "negativ",
+    "high": "crescut",
+    "low": "scăzut",
+    "mutated": "mutant",
+    "wild-type": "nemutant (wild-type)",
+    "amplified": "amplificat"
+  },
+  "biomarkerNames": {
+    "Hormone Receptor": "Receptori hormonali",
+    "MSI/MMR Status": "Status MSI/MMR",
+    "MET exon 14 skipping": "MET exon 14 skipping",
+    "NTRK gene fusion": "Fuziune genică NTRK",
+    "RET gene fusion": "Fuziune genică RET"
   }
 }

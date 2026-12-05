@@ -67,7 +67,16 @@ export function drugDisplayName(key: string): string {
 // utilizator pe 04.12.2026). Originalul rămâne în date și în fișele salvate; un text care nu
 // e în listă se afișează neschimbat.
 import clinicalTextJson from "./data/clinical-text.ro.json";
-export type ClinicalTextKind = "cancerTypes" | "subtypes" | "days" | "durations" | "dilutions";
+export type ClinicalTextKind =
+  | "cancerTypes"
+  | "subtypes"
+  | "days"
+  | "durations"
+  | "dilutions"
+  | "categories"
+  | "linesOfTherapy"
+  | "biomarkerStatus"
+  | "biomarkerNames";
 export const CLINICAL_TEXT_RO = clinicalTextJson as Record<ClinicalTextKind, Record<string, string>>;
 export function clinicalText(kind: ClinicalTextKind, original: string | undefined | null): string {
   const v = String(original ?? "");

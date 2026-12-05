@@ -151,6 +151,10 @@ function translatedLine(line, ctx) {
       if (d) return `${ind}"(${CLIN.days[d[1]] ?? d[1]})"`;
       if (txt === "more") return `${ind}"altele"`;
     }
+    // Partea 1b: eticheta categoriei și linia de tratament (insigne), biomarkerii nu apar în DOM
+    // decât la trecerea mouse-ului (fereastră separată).
+    if (ctx.anyBadge && CLIN.categories[txt]) return `${ind}"${CLIN.categories[txt]}"`;
+    if (ctx.anyBadge && CLIN.linesOfTherapy[txt]) return `${ind}"${CLIN.linesOfTherapy[txt]}"`;
     if (ctx.h3 && CLIN.cancerTypes[txt]) return `${ind}"${CLIN.cancerTypes[txt]}"`;
     if (ctx.trigger && CLIN.subtypes[txt]) return `${ind}"${CLIN.subtypes[txt]}"`;
     if (ctx.trigger && SUBCAT_DICT[txt]) return `${ind}"${CLIN.subtypes[SUBCAT_DICT[txt]]}"`;
@@ -176,6 +180,7 @@ function applyAccepted(name, lines) {
     while (stack.length && stack[stack.length - 1].ind >= ind) stack.pop();
     const ctx = {
       badge: stack.some((e) => /^div\..*rounded-full.*text-xs/.test(e.tag) && /border/.test(e.tag)),
+      anyBadge: stack.some((e) => /^div\..*rounded-full/.test(e.tag)),
       h3: stack.some((e) => e.tag.startsWith("h3.font-semibold.text-foreground")),
       trigger: stack.some((e) => /role="combobox"/.test(e.tag)),
     };

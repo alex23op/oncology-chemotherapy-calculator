@@ -89,7 +89,7 @@ Agent separat, pe o copie a depozitului. A confirmat: construcția fișierului u
 |---|---|---|
 | O22 | Câteva texte din dicționar folosesc `{term}` în loc de `{{term}}` și se afișează ca atare („Căutare în {subcategory}:”). | Textele se completează. |
 | O23 | Greutatea circulă din formular în pagină convertită în kg și înapoi în formular, în timp ce utilizatorul scrie: cifre pierdute sau adăugate, unitatea lbs revine la kg, greutatea salvată poate diferi de cea afișată. Rezultatul variază de la o rulare la alta. | De decis (vezi mai sus). |
-| O24 | La încărcarea unui pacient salvat apare doar un mesaj „Verifică greutatea, înălțimea și creatinina”. | De decis: forma confirmării cerute de M8. |
+| O24 | La încărcarea unui pacient salvat apare doar un mesaj „Verifică greutatea, înălțimea și creatinina”. | **Decis (05.12.2026):** fereastră de confirmare cu valorile salvate și data lor; schema se alege doar după răspuns. |
 
 ## Fișiere șterse
 
@@ -100,5 +100,5 @@ Verificarea automată de pe GitHub (`.github/workflows/ci.yml`) rulează acum te
 ## Ce urmează
 
 - Deciziile O23 și O24, apoi corecturile lor (fac parte din etapa 2a, pentru că sunt în pasul 1).
-- Tabelul „1b” (20 de texte de pe ecranul schemelor) de verificat de utilizator.
+- Tabelul „1b” verificat de utilizator (05.12.2026) și aplicat: categoriile, liniile de tratament și biomarkerii apar în română.
 - Etapa 2b.
