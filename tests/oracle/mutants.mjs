@@ -1,6 +1,6 @@
 // Mutation check: applies each mutant to a temporary copy of src/core and runs test:core and the
 // differential test. A mutant that survives both shows a gap in the tests (or is an equivalent change).
-//   node tests/oracle/mutants.mjs            (several minutes)
+//   node tests/oracle/mutants.mjs            (several minutes; ONLY_MUT="text1§text2" for some)
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -31,7 +31,7 @@ const M = [
   ["dose.ts", "(fd / v).toFixed(2)", "(fd / v).toFixed(1)"],
   ["dose.ts", "G.availableVolumes?.[0] || 100", "G.availableVolumes?.[0] || 250"],
   ["dose.ts", "if (lo && crcl < lo && suggested === calculated)", "if (lo && crcl <= lo && suggested === calculated)"],
-  ["dose.ts", "m = fd / (Math.min(c.crcl, GFR_CAP) + 25);", "m = fd / (c.crcl + 25);"],
+  ["dose.ts", "div = Math.min(c.crcl, GFR_CAP) + 25;", "div = c.crcl + 25;"],
   ["dose.ts", "if (u === \"AUC\") return ctx.crcl > 0 ? dose / (Math.min(ctx.crcl, GFR_CAP) + 25) : null;", "if (u === \"AUC\") return ctx.crcl > 0 ? dose / (ctx.crcl + 25) : null;"],
   ["dose.ts", "if (!(c.weight > 0)) return null;", "if (!(c.weight >= 0)) return null;"],
   ["dose.ts", "if (!(dose > 0)) dose = 0;", ""],
@@ -41,7 +41,7 @@ const M = [
   ["dose.ts", "else max = Math.max(...Object.values(mp));\n  } else", "else max = Math.min(...Object.values(mp));\n  } else"],
   ["dose.ts", 'w.join(" • ")', 'w.join(" · ")'],
   ["dose.ts", "return hi > lo", "return hi >= lo"],
-  ["dose.ts", "const pending = !!spec && !ok;", "const pending = !ok && !!spec && chosen === undefined;"],
+  ["dose.ts", "const pending = (!!vSpec && !variant) || (!!spec && !ok);", "const pending = (!!vSpec && !variant) || (!ok && !!spec && chosen === undefined);"],
   ["dose.ts", "d.unit === \"mg/m²/day\" || d.unit === \"g/m²/day\" ? n * bsa : n;", "d.unit === \"mg/m²/day\" ? n * bsa : n;"],
   ["dose.ts", "if (calculated > 0 && suggested === 0)", "if (calculated > 0 && suggested <= 0.0001)"],
   ["patient.ts", "Math.max(0.3, Math.min(3.5, bsa))", "Math.max(0.2, Math.min(3.5, bsa))"],
@@ -74,7 +74,7 @@ const M = [
   ["sheets.ts", "now - s.savedAt < days * 864e5", "now - s.savedAt <= days * 864e5"],
   ["sheets.ts", "return !ca || !cb || ca === cb;", "return ca === cb;"],
   ["sheets.ts", "(a.pid ? s.regimenId === a.pid : !!a.prot && nameKey(s.regimenName) === nameKey(a.prot))", "(a.pid ? s.regimenId === a.pid : nameKey(s.regimenName) === nameKey(a.prot))"],
-  ["sheets.ts", "if (!last || last.key !== key) last = { key, id: rec.id };", "last = { key, id: rec.id };"],
+  ["sheets.ts", "if (!l || l.key !== key) last.set(day, { key, id: rec.id });", "last.set(day, { key, id: rec.id });"],
   ["catalog.ts", "return /^weekly|weekly/.test(e) && !/continuous|daily/.test(e) ? 7 : 0;", "return /^weekly|weekly/.test(e) ? 7 : 0;"],
   ["catalog.ts", 'if (labels[a.l] > 1) a.l += " #" + a.id;', ""],
   ["text.ts", ".replace(/[̀-ͯ]/g, \"\")", ""],
@@ -89,21 +89,42 @@ const M = [
   ["doseStep.ts", "V.finalDose = Math.round(V.calculatedDose * (1 - q / 100) * 10) / 10;", "V.finalDose = V.calculatedDose * (1 - q / 100);"],
   ["doseStep.ts", ' || S.drug.unit === "AUC") return;', ") return;"],
   ["doseStep.ts", "(abs ? S.finalDose : S.finalDose / bsa)", "(S.finalDose / bsa)"],
-  ["doseStep.ts", "q.drug.availableVolumes.length === 1 ?", "q.drug.availableVolumes.length >= 1 ?"],
+  ["doseStep.ts", "if (v.length === 1) return v[0];", "if (v.length >= 1) return v[0];"],
   ["doseStep.ts", "if (!validatePatientSafe(d).isValid)", "if (false)"],
   ["doseStep.ts", "q.selected !== false && !(Number(q.finalDose) > 0)", "!(Number(q.finalDose) > 0)"],
-  ["doseStep.ts", "cycleNumber: d.cycleNumber || 1,", "cycleNumber: d.cycleNumber,"],
+  ["doseStep.ts", "cycleNumber: Number(d.cycleNumber) || 1,", "cycleNumber: Number(d.cycleNumber),"],
   ["doseStep.ts", 'q.category === "antihistamine" || lc(q).includes("allerg")', 'q.category === "antihistamine"'],
   ["doseStep.ts", "(capEnabled ? Math.min(bsa, 2) : bsa)", "(capEnabled ? Math.min(bsa, 2.2) : bsa)"],
   // --- renal factor 0 (LOW-1) ---
   ["dose.ts", "return b.factor === 0 ? 0 : dose * b.factor;", "return dose * b.factor;"],
+  // --- deciziile clinice (05.12.2026): regulile renale, zilele 8/15 ---
+  ["renal.ts", "(b.maxInclusive ? c <= b.max : c < b.max)", "(b.maxInclusive ? c < b.max : c < b.max)"],
+  ["renal.ts", "(b.maxInclusive ? c <= b.max : c < b.max)", "(b.maxInclusive ? c <= b.max : c <= b.max)"],
+  ["renal.ts", "const c = crcl;", "const c = Math.round(crcl);"],
+  ["renal.ts", "Math.floor(p.crcl * 10) / 10", "Math.round(p.crcl * 10) / 10"],
+  ["renal.ts", "(p.cycle ?? 1) >= cr.fromCycle", "(p.cycle ?? 1) > cr.fromCycle"],
+  ["renal.ts", "(p.creatinineMgDl ?? 0) >= cr.atLeastMgDl", "(p.creatinineMgDl ?? 0) > cr.atLeastMgDl"],
+  ["renal.ts", "!rule && p.crcl < RENAL_DECISIONS.generalWarningBelow", "!rule && p.crcl <= RENAL_DECISIONS.generalWarningBelow"],
+  ["doseStep.ts", "!(fin <= calc * 0.99)", "!(fin < calc)"],
+  ["doseStep.ts", "if (finalDose > calculatedDose + 0.05) increase = true;", ""],
+  ["doseStep.ts", "e.visitMinutes += maintenanceMinutes", "e.visitMinutes = maintenanceMinutes"],
+  ["doseStep.ts", "volume: sheetVolume(q),\n      });", "});"],
+  // --- fișa tipărită și Word-ul (etapa 2c) ---
+  ["sheetView.ts", "if (tr !== t) return enDash(tr);\n  const m = t.match", "if (tr !== t) return tr;\n  const m = t.match"],
+  ["sheetView.ts", 'return /[–,]/.test(n) ? `Zilele ${n}` : `Ziua ${n}`;', 'return `Zilele ${n}`;'],
+  ["sheetView.ts", ".replace(/\\bhours?\\b/gi, \"h\")", ".replace(/\\bhours?\\b/gi, \"ore\")"],
+  ["sheetView.ts", "addDays(p.treatmentDate, Number(x.day) - 1)", "addDays(p.treatmentDate, Number(x.day))"],
+  ["sheetView.ts", 'name: drugDisplayName(String(n.name ?? "")),', 'name: String(n.name ?? ""),'],
+  ["sheetView.ts", "fixed(t.bsa, 2)", "fixed(t.bsa, 1)"],
+  ["sheetView.ts", 'if (/^(no-solvent|no solvent|none)$/i.test(e)) return "fără solvent";', ""],
+  ["sheetView.ts", '${v.day > 1 ? ` · Ziua ${v.day}` : ""}', ""],
 ];
 // Baseline: the unmutated copy must pass both, otherwise every mutant would look "killed".
 execSync("npx vitest run --config vitest.core.config.ts", { cwd: tmp, stdio: "pipe" });
 execSync("node tests/oracle/diff/run-diff.mjs 1500 1,2", { cwd: tmp, stdio: "pipe" });
 console.log("baseline passes");
 const results = [];
-for (const [f, a, b] of M) {
+for (const [f, a, b] of M.filter(([f, a]) => !process.env.ONLY_MUT || process.env.ONLY_MUT.split("§").some((x) => a.includes(x)))) {
   const p = root + f;
   const orig = fs.readFileSync(p, "utf8");
   if (!orig.includes(a)) { results.push(["NOT-APPLIED", f, a]); console.log(results.at(-1).join(" | ")); continue; }

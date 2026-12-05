@@ -1,8 +1,8 @@
+@import './styles/medical-print.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import './styles/medical-print.css';
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
@@ -122,7 +122,7 @@ All colors MUST be HSL.
   }
 }
 
-/* Print: show only the protocol container when printing from Review tab */
+/* Tipărirea din pasul 6: se tipărește doar fișa (ca în versiunea actuală). */
 @media print {
   .printing-protocol * {
     visibility: hidden !important;
@@ -130,6 +130,9 @@ All colors MUST be HSL.
   .printing-protocol #protocol-print,
   .printing-protocol #protocol-print * {
     visibility: visible !important;
+  }
+  .printing-protocol :not(#protocol-print):not(#protocol-print *):not(:has(#protocol-print)) {
+    display: none !important;
   }
   .printing-protocol #protocol-print {
     position: absolute;

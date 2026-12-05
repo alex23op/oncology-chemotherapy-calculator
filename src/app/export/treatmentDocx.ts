@@ -1,0 +1,213 @@
+// Fișa de tratament în Word (pasul 6), ca exportul actual (oncologie.html: CX), din același model
+// ca fișa tipărită. Fișele zilelor 8/15 sunt secțiuni separate, deci pagini separate (05.12.2026).
+import {
+  AlignmentType,
+  BorderStyle,
+  Document,
+  Packer,
+  PageOrientation,
+  Paragraph,
+  ShadingType,
+  Table,
+  TableCell,
+  TableLayoutType,
+  TableRow,
+  TextRun,
+  VerticalAlign,
+  WidthType,
+} from "docx";
+import { toIsoDay } from "@/core/text";
+import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, formatDate, sheetViews, type SheetView } from "@/core/sheetView";
+
+const FONT = "Arial";
+const LINE = { style: BorderStyle.SINGLE, size: 4, color: "555555" };
+const BORDERS = { top: LINE, bottom: LINE, left: LINE, right: LINE };
+
+const run = (text: string, o: { size?: number; bold?: boolean; italics?: boolean; color?: string } = {}) =>
+  new TextRun({ text, font: FONT, size: o.size ?? 18, bold: o.bold, italics: o.italics, color: o.color });
+
+const para = (children: string | TextRun[], o: { align?: (typeof AlignmentType)[keyof typeof AlignmentType]; before?: number; after?: number } = {}) =>
+  new Paragraph({ children: typeof children === "string" ? [run(children)] : children, alignment: o.align, spacing: { before: o.before ?? 0, after: o.after ?? 0 } });
+
+const heading = (text: string) =>
+  new Paragraph({
+    children: [run(text.toUpperCase(), { bold: true, size: 18 })],
+    spacing: { before: 200, after: 80 },
+    border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "222222", space: 1 } },
+  });
+
+type CellContent = string | TextRun[][];
+const cell = (content: CellContent, o: { w?: number; span?: number; head?: boolean; bold?: boolean; center?: boolean } = {}) =>
+  new TableCell({
+    borders: BORDERS,
+    width: o.w ? { size: o.w, type: WidthType.PERCENTAGE } : undefined,
+    columnSpan: o.span,
+    verticalAlign: VerticalAlign.CENTER,
+    margins: { top: 50, bottom: 50, left: 80, right: 80 },
+    shading: o.head ? { type: ShadingType.CLEAR, fill: "E8ECF1", color: "auto" } : undefined,
+    children: (Array.isArray(content) ? content : [content]).map((r) =>
+      para(typeof r === "string" ? [run(r, { bold: o.bold || o.head, size: o.head ? 16 : 18 })] : r, { align: o.center ? AlignmentType.CENTER : undefined }),
+    ),
+  });
+
+const fixedTable = (percents: number[], width: number) => ({
+  layout: TableLayoutType.FIXED,
+  columnWidths: percents.map((p) => Math.round((width * p) / 100)),
+  width: { size: width, type: WidthType.DXA },
+});
+
+function patientTable(v: SheetView) {
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: v.patientRows.map((row) => new TableRow({ children: row.flatMap(([label, value]) => [cell(label, { head: true, w: 18 }), cell(value || "", { w: 32 })]) })),
+  });
+}
+
+function premedTable(v: SheetView, width: number) {
+  if (!v.premeds) return null;
+  const rows = [
+    new TableRow({
+      tableHeader: true,
+      children: [
+        cell("Adm.", { head: true, w: 6, center: true }),
+        cell("Medicament", { head: true, w: 34 }),
+        cell("Doză", { head: true, w: 16, center: true }),
+        cell("Cale", { head: true, w: 10, center: true }),
+        cell("Moment / observații", { head: true, w: 34 }),
+      ],
+    }),
+    ...v.premeds.map((r) =>
+      r.kind === "group"
+        ? new TableRow({ children: [cell(r.text || "", { span: 5, bold: true })] })
+        : r.kind === "note"
+          ? new TableRow({ children: [cell(r.text || "", { span: 5 })] })
+          : new TableRow({
+              children: [
+                cell("☐", { center: true, w: 6 }),
+                cell(r.name || "", { w: 34 }),
+                cell(r.dose || "", { w: 16, center: true }),
+                cell(r.route || "", { w: 10, center: true }),
+                cell(r.note || "", { w: 34 }),
+              ],
+            }),
+    ),
+  ];
+  return new Table({ ...fixedTable([6, 34, 16, 10, 34], width), rows });
+}
+
+function drugTable(v: SheetView, width: number) {
+  const head = new TableRow({
+    tableHeader: true,
+    children: [
+      cell("Nr.", { head: true, w: 4, center: true }),
+      cell("Medicament", { head: true, w: 30 }),
+      cell("Doză schemă", { head: true, w: 12, center: true }),
+      cell("Doză calculată", { head: true, w: 12, center: true }),
+      cell("Solvent", { head: true, w: 14 }),
+      cell("Durată", { head: true, w: 8, center: true }),
+      cell("Adm.", { head: true, w: 5, center: true }),
+      cell("Ora început / sfârșit", { head: true, w: 12, center: true }),
+    ],
+  });
+  const rows = v.drugs.map((d) => {
+    const name: TextRun[][] = [[run(d.name, { bold: true })]];
+    if (d.sub) name.push([run(d.sub, { size: 15 })]);
+    if (d.notes) name.push([run(d.notes, { size: 15, italics: true })]);
+    return new TableRow({
+      cantSplit: true,
+      children: [
+        cell(String(d.nr), { center: true }),
+        cell(name),
+        cell(d.schemeDose, { center: true }),
+        cell([[run(d.finalDose, { bold: true })]], { center: true }),
+        cell(d.solvent),
+        cell(d.duration, { center: true }),
+        cell("☐", { center: true }),
+        cell("…… / ……", { center: true }),
+      ],
+    });
+  });
+  return new Table({ ...fixedTable([4, 29, 12, 12, 14, 9, 6, 14], width), rows: [head, ...rows] });
+}
+
+function notesTable(text: string) {
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: (text ? [text, "", ""] : ["", "", ""]).map((t) => new TableRow({ height: { value: 380, rule: "atLeast" }, children: [cell(t)] })),
+  });
+}
+
+function signTable() {
+  const box = (role: string) =>
+    new TableCell({
+      borders: BORDERS,
+      width: { size: 33, type: WidthType.PERCENTAGE },
+      margins: { top: 60, bottom: 60, left: 100, right: 100 },
+      children: [para([run(role.toUpperCase(), { bold: true, size: 16 })]), para(" ", { before: 500 }), para([run("Semnătură și parafă", { size: 14, color: "555555" })])],
+    });
+  return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ cantSplit: true, children: [box("Medic"), box("Asistent medical"), box("Farmacist")] })] });
+}
+
+function sectionChildren(v: SheetView, width: number, today: string) {
+  const pre = premedTable(v, width);
+  return [
+    new Paragraph({ children: [run("FIȘĂ DE TRATAMENT CHIMIOTERAPIC", { bold: true, size: 30 })], spacing: { after: 40 } }),
+    new Paragraph({
+      children: [run(v.regimenLine, { bold: true, size: 24 }), run(`      Ciclul ${v.cycle}${v.cycles ? ` din ${v.cycles}` : ""}`, { bold: true, size: 22 })],
+      spacing: { after: 100 },
+      border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: "111111", space: 4 } },
+    }),
+    heading("Date pacient"),
+    patientTable(v),
+    heading("Premedicație și îngrijiri suportive"),
+    ...(pre ? [pre] : [para([run("Fără premedicație.", { italics: true })])]),
+    heading("Protocol chimioterapie"),
+    drugTable(v, width),
+    heading("Observații"),
+    notesTable(v.clinicalNotes),
+    heading("Certificare și validare"),
+    signTable(),
+    para(
+      [
+        run(`Generat ${formatDate(today)} · ${v.regimenName} · Ciclul ${v.cycle}${v.day > 1 ? ` · Ziua ${v.day}` : ""}. ${FOOTER_ALPHA} ${FOOTER_LIMITS}`, {
+          size: 14,
+          color: "555555",
+        }),
+      ],
+      { align: AlignmentType.CENTER, before: 200 },
+    ),
+  ];
+}
+
+/** Construiește documentul Word (fără descărcare); folosit și de teste. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function buildTreatmentDocx(td: any, today = toIsoDay(new Date())): Document {
+  const landscape = td.orientation === "landscape";
+  const width = landscape ? 15238 : 10306;
+  return new Document({
+    sections: sheetViews(td).map((v) => ({
+      properties: {
+        page: {
+          size: { orientation: landscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT },
+          margin: { top: 700, bottom: 700, left: 800, right: 800 },
+        },
+      },
+      children: sectionChildren(v, width, today),
+    })),
+  });
+}
+
+/** Generează și descarcă fișa în Word. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function downloadTreatmentDocx(td: any): Promise<void> {
+  const today = toIsoDay(new Date());
+  const blob = await Packer.toBlob(buildTreatmentDocx(td, today));
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = docxFileName(td, today);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

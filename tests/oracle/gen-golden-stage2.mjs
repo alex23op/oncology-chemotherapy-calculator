@@ -182,6 +182,13 @@ const flows = {
     await pg.waitForTimeout(400);
     await pg.getByTestId("patient-result").first().click();
     await pg.waitForTimeout(600);
+    // O24 (aplicația nouă): confirmarea valorilor salvate; „Sunt actuale”.
+    const ok = pg.getByTestId("confirm-patient-ok");
+    if (await ok.count()) {
+      r.confirmDialog = (await pg.getByTestId("confirm-patient-values").innerText()).trim();
+      await ok.click();
+      await pg.waitForTimeout(400);
+    }
     r.afterLoad = { main: await main(pg), toasts: await toasts(pg), form: (await store(pg)).form };
     await pg.getByTestId("patient-search-input").fill("ionescu");
     await pg.waitForTimeout(400);

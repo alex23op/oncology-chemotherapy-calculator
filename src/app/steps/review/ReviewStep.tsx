@@ -1,0 +1,81 @@
+// Pasul 6, „Revizuire & Print”: fișa de tratament (cu fișele zilelor 8/15), orientarea Word-ului,
+// exportul Word și tipărirea. Ca acum: după export sau tipărire sesiunea se încheie (formularul
+// salvat se șterge) și aplicația revine la pasul 1.
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import TreatmentSheet from "./TreatmentSheet";
+
+const ORIENTATION_KEY = "pdfOrientation";
+
+interface Props {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  sheet: any;
+  hasRegimen: boolean;
+  onDone: () => void;
+}
+
+export default function ReviewStep({ sheet, hasRegimen, onDone }: Props) {
+  const { t } = useTranslation();
+  const [orientation, setOrientation] = useState<string>(() => {
+    try {
+      return localStorage.getItem(ORIENTATION_KEY) || "portrait";
+    } catch {
+      return "portrait";
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(ORIENTATION_KEY, orientation);
+    } catch {
+      /* stocarea poate lipsi */
+    }
+  }, [orientation]);
+
+  const ready = hasRegimen && !!sheet && Array.isArray(sheet.calculatedDrugs) && sheet.calculatedDrugs.length > 0;
+  if (!ready)
+    return (
+      <div className="text-sm text-muted-foreground">
+        {hasRegimen ? (sheet ? "Se încarcă fișa de tratament..." : "Completați calculul dozelor pentru a genera fișa de tratament.") : "Selectați un tip de cancer și un regim pentru a calcula dozele."}
+      </div>
+    );
+
+  const exportWord = async () => {
+    const { downloadTreatmentDocx } = await import("../../export/treatmentDocx");
+    await downloadTreatmentDocx({ ...sheet, orientation });
+    onDone();
+  };
+  const print = () => {
+    document.body.classList.add("printing-protocol");
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove("printing-protocol");
+      onDone();
+    }, 1000);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div id="protocol-print">
+        <TreatmentSheet treatmentData={sheet} />
+      </div>
+      <div className="flex flex-col sm:flex-row gap-2 sm:justify-end">
+        <Select value={orientation} onValueChange={setOrientation}>
+          <SelectTrigger className="w-[140px]">
+            <SelectValue placeholder={t("doseCalculator.orientation", { defaultValue: "Orientation" })} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="portrait">{t("doseCalculator.portrait", { defaultValue: "Portrait" })}</SelectItem>
+            <SelectItem value="landscape">{t("doseCalculator.landscape", { defaultValue: "Landscape" })}</SelectItem>
+          </SelectContent>
+        </Select>
+        <button className="inline-flex items-center gap-2 px-3 py-2 rounded border bg-background hover-scale" onClick={exportWord}>
+          {t("doseCalculator.exportDocx")}
+        </button>
+        <button className="inline-flex items-center gap-2 px-3 py-2 rounded border bg-background hover-scale" onClick={print}>
+          {t("doseCalculator.print")}
+        </button>
+      </div>
+    </div>
+  );
+}

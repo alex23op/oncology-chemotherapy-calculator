@@ -122,6 +122,12 @@ describe("reguli renale (05.12.2026)", () => {
     expect(notes(drug("Etoposide", "100"), 0)).toContain("ajustarea renală pentru Etoposide nu a fost evaluată");
     expect(notes(drug("Gemcitabine", "1000"), 0)).toBe("");
   });
+  it("o doză invalidă (negativă, NaN) rămâne 0, nu se calculează", () => {
+    for (const [dosage, unit] of [["-5", "mg"], ["-75", "mg/m²"]] as const) {
+      const r = calculateDrugDose(drug("Foo", dosage, unit), { bsa: BSA, weight: 70, age: 60, crcl: 80 });
+      expect([r.calculatedDose, r.finalDose]).toEqual([0, 0]);
+    }
+  });
   it("doza nu se modifică niciodată", () => {
     const r = calculateDrugDose(drug("Cisplatin", "75"), { bsa: BSA, weight: 70, age: 60, crcl: 20 });
     expect(r.finalDose).toBe(135);

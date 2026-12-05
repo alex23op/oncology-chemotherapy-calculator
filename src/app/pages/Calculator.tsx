@@ -37,6 +37,7 @@ import RiskCard from "../steps/support/RiskCard";
 import SupportiveSelection, { newGroupId, type Grouping } from "../steps/support/SupportiveSelection";
 import DoseCalculator from "../steps/doses/DoseCalculator";
 import TreatmentDetails from "../steps/TreatmentDetails";
+import ReviewStep from "../steps/review/ReviewStep";
 import SchedulerBox from "../steps/doses/SchedulerBox";
 import StepBoundary from "../components/StepBoundary";
 import { Section, Stepper, WizardProvider, useWizard } from "../wizard/Wizard";
@@ -69,7 +70,7 @@ function WizardContent() {
   const { t } = useTranslation();
   const { autoJumpEnabled } = useSmartNav();
   const { goTo, activeStepId } = useWizard();
-  const { state, setPatientData, setRegimenData, setSupportiveData, setDoseData, loadCount } = usePersistence();
+  const { state, setPatientData, setRegimenData, setSupportiveData, setDoseData, loadCount, markSessionComplete } = usePersistence();
   // O23: datele pacientului vin doar din formular (starea salvată); pagina nu le mai scrie înapoi.
   const [formKey, setFormKey] = useState(0);
   const [addToScheduler, setAddToScheduler] = useState(true);
@@ -654,9 +655,14 @@ function WizardContent() {
       </Section>
       <Section id="review" title={t("wizard.steps.review", { defaultValue: "Review & Print" })}>
         <StepBoundary name="Revizuire & Print">
-          <div className="text-sm text-muted-foreground">
-            {regimen ? "Completați calculul dozelor pentru a genera fișa de tratament." : "Selectați un tip de cancer și un regim pentru a calcula dozele."}
-          </div>
+          <ReviewStep
+            sheet={sheet}
+            hasRegimen={!!regimen}
+            onDone={() => {
+              markSessionComplete();
+              setTimeout(() => goTo("patient"), 100);
+            }}
+          />
         </StepBoundary>
       </Section>
       <AlertDialog open={!!toConfirm}>

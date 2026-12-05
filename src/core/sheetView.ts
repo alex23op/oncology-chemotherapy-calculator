@@ -1,0 +1,244 @@
+// Fișa de tratament (pasul 6): textul afișat pe fișa tipărită și în Word, din datele fișei
+// generate la „Calcul doze”. Fișa tipărită și Word-ul folosesc același model, ca să nu difere.
+// Formatarea e cea din versiunea actuală (oncologie.html: _s, vT, bT, wT, Ji, xT, nm, CT, i7),
+// plus diferențele decise: numele medicamentelor în română (O16), textele clinice traduse
+// (ziua, durata) și fișele separate ale zilelor 8/15 (05.12.2026).
+import { clinicalText, DRUG_LIMITS, drugDisplayName } from "./data";
+import { addDays } from "./proposal";
+
+/** Data în format românesc (zz.ll.aaaa); textul nerecunoscut rămâne neschimbat. */
+export function formatDate(v: unknown): string {
+  if (!v) return "";
+  const t = String(v);
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(t) ? new Date(`${t}T00:00:00`) : new Date(t);
+  return isNaN(d.getTime()) ? t : d.toLocaleDateString("ro-RO", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+/** Cratima dintre cifre devine linie scurtă (–), ca pe fișa actuală. */
+const enDash = (s: string) => s.replace(/(\d)\s*-\s*(\d)/g, "$1–$2");
+
+/** Ziua administrării: traducerea verificată, altfel regula fișei actuale („Days 1-3” → „Zilele 1–3”). */
+export function dayText(v: unknown): string {
+  const t = String(v ?? "");
+  if (!t) return "";
+  const tr = clinicalText("days", t);
+  if (tr !== t) return enDash(tr);
+  const m = t.match(/^\s*Days?\s+(.+?)\s*$/i);
+  if (!m) return t;
+  const n = m[1].replace(/\s*-\s*/g, "–");
+  return /[–,]/.test(n) ? `Zilele ${n}` : `Ziua ${n}`;
+}
+
+/** Durata administrării: traducerea verificată, altfel regula fișei actuale. */
+export function durationText(v: unknown): string {
+  const t = String(v ?? "");
+  if (!t) return "";
+  const tr = clinicalText("durations", t);
+  if (tr !== t) return enDash(tr);
+  return t
+    .replace(/(\d)\s*-\s*(\d)/g, "$1–$2")
+    .replace(/\bminutes?\b/gi, "min")
+    .replace(/\bhours?\b/gi, "h")
+    .replace(/\bfirst infusion\b/gi, "prima perfuzie")
+    .replace(/\bthen\b/gi, "apoi");
+}
+
+const NOTE_TEXT: Record<string, string> = { "continuous infusion": "Perfuzie continuă", bolus: "Bolus" };
+const noteText = (v: unknown) => (v ? (NOTE_TEXT[String(v).trim().toLowerCase()] ?? String(v)) : "");
+
+/** Numărul cu `digits` zecimale; gol dacă nu e număr. */
+export function fixed(v: unknown, digits = 0): string {
+  const n = typeof v === "number" ? v : parseFloat(String(v));
+  return isNaN(n) ? "" : n.toFixed(digits);
+}
+
+export function sexText(v: unknown): string {
+  const e = String(v ?? "").trim().toLowerCase();
+  if (["male", "m", "masculin"].includes(e)) return "Masculin";
+  if (["female", "f", "feminin"].includes(e)) return "Feminin";
+  return String(v ?? "");
+}
+
+/** Solventul: NaCl 0,9% / Glucoză 5% în forma fișei actuale. */
+export function solventText(v: unknown): string {
+  const e = String(v ?? "").trim();
+  if (/^(no-solvent|no solvent|none)$/i.test(e)) return "fără solvent";
+  const m = e.match(/^(.*?)[\s,]*(\d+)\s*ml$/i);
+  const r = (m ? m[1] : e)
+    .trim()
+    .toLowerCase()
+    .replace(/^solu[tț]ie\s+/, "")
+    .replace(/\s+/g, " ");
+  const vol = m ? ` ${m[2]} mL` : "";
+  if (/^(ns|normal saline( 0[.,]9%)?|nacl 0[.,]9%|sodium chloride 0[.,]9%|ser fiziologic( 0[.,]9%)?)$/.test(r)) return `NaCl 0,9%${vol}`;
+  if (/^(d5w|dextrose 5%|glucose 5%|gluco(z|s)[aă] 5%)$/.test(r)) return `Glucoză 5%${vol}`;
+  return e;
+}
+
+/** Momentul premedicației („30 minutes before chemotherapy” → „30 min înainte de chimioterapie”). */
+export function timingText(v: unknown): string {
+  return v
+    ? String(v)
+        .replace(/(\d+)\s*minutes?\s+before\s+chemotherapy/gi, "$1 min înainte de chimioterapie")
+        .replace(/(\d+)\s*hours?\s+before\s+chemotherapy/gi, "$1 h înainte de chimioterapie")
+        .replace(/(\d+)\s*minutes?\s+after\s+chemotherapy/gi, "$1 min după chimioterapie")
+        .replace(/\bbefore chemotherapy\b/gi, "înainte de chimioterapie")
+        .replace(/\bafter chemotherapy\b/gi, "după chimioterapie")
+    : "";
+}
+
+/** Numele pacientului: „Nume Prenume” din câmpurile separate, dacă lipsește numele complet. */
+function personName(first = "", last = ""): string {
+  const n = String(first).trim();
+  const r = String(last).trim();
+  return !n && !r ? "" : n ? (r ? `${r} ${n}` : n) : r;
+}
+
+type Any = Record<string, any>;
+
+export interface PremedRow {
+  kind: "group" | "med" | "note";
+  text?: string;
+  name?: string;
+  dose?: string;
+  route?: string;
+  note?: string;
+}
+export interface DrugRow {
+  nr: number;
+  name: string;
+  /** calea și ziua („IV · Ziua 1”) */
+  sub: string;
+  /** notele schemei, notele dozei, lipsa limitei */
+  notes: string;
+  schemeDose: string;
+  finalDose: string;
+  solvent: string;
+  duration: string;
+}
+export interface SheetView {
+  /** 1 pentru fișa principală, 8/15 pentru fișele separate */
+  day: number;
+  regimenName: string;
+  /** rândul de sub titlu: numele schemei, iar la fișele 8/15 și ziua */
+  regimenLine: string;
+  cycle: string;
+  cycles?: string;
+  patientRows: [string, string][][];
+  premeds: PremedRow[] | null;
+  drugs: DrugRow[];
+  clinicalNotes: string;
+  nextCycleDate: string;
+}
+
+const unitDose = (o: Any) => (o.unitCount && o.unitType ? `${o.unitCount} ${o.unitType}` : `${o.dosage ?? ""} ${o.unit ?? ""}`.trim());
+
+function premedRows(premedications: Any | undefined, solventGroups: Any | undefined): PremedRow[] | null {
+  const groups: Any[] = solventGroups?.groups ?? [];
+  const individual: Any[] = solventGroups?.individual ?? [];
+  const inGroups = new Set([...groups.flatMap((g) => (g.medications || []).map((m: Any) => m.name)), ...individual.map((m) => m.name)]);
+  const p = premedications || {};
+  const rest = [...(p.antiemetics || []), ...(p.infusionReactionProphylaxis || []), ...(p.gastroprotection || []), ...(p.organProtection || []), ...(p.other || [])].filter(
+    (m: Any) => !inGroups.has(m.name),
+  );
+  if (!groups.length && !individual.length && !rest.length) return null;
+  const med = (m: Any): PremedRow => ({ kind: "med", name: m.name, dose: unitDose(m), route: m.route || "", note: m.userNotes || timingText(m.timing) });
+  const rows: PremedRow[] = [];
+  groups.forEach((g, i) => {
+    rows.push({ kind: "group", text: `PEV ${i + 1} · ${solventText(g.solvent)}` });
+    (g.medications || []).forEach((m: Any) => rows.push(med(m)));
+    if (g.notes) rows.push({ kind: "note", text: `Notă: ${g.notes}` });
+  });
+  individual.forEach((m) => rows.push(med(m)));
+  rest.forEach((m: Any) => rows.push(med(m)));
+  return rows;
+}
+
+const noLimit = (name: unknown) => !(DRUG_LIMITS as Any)[String(name || "")];
+
+function drugRows(list: Any[]): DrugRow[] {
+  return (list || []).map((n, i) => ({
+    nr: i + 1,
+    name: drugDisplayName(String(n.name ?? "")),
+    sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
+    notes: [noteText(n.notes), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
+    schemeDose: `${n.dosage} ${n.unit}`,
+    finalDose: `${n.finalDose} mg`,
+    solvent: `${solventText(n.solvent)}${n.volume ? ` ${n.volume} mL` : ""}`,
+    duration: durationText(n.administrationDuration) || "–",
+  }));
+}
+
+function patientRows(t: Any, treatmentDate: unknown): [string, string][][] {
+  const ageSex = [t.age ? `${t.age} ani` : "", sexText(t.sex)].filter(Boolean).join(" · ");
+  const wh = [t.weight ? `${fixed(t.weight, 1).replace(/\.0$/, "")} kg` : "", t.height ? `${fixed(t.height)} cm` : ""].filter(Boolean).join(" · ");
+  return [
+    [
+      ["Pacient", t.fullName || personName(t.firstName, t.lastName)],
+      ["Nr. F.O.", t.foNumber || ""],
+    ],
+    [
+      ["CNP", t.cnp || ""],
+      ["Diagnostic", t.diagnosis || ""],
+    ],
+    [
+      ["Vârstă · sex", ageSex],
+      ["Greutate · înălțime", wh],
+    ],
+    [
+      ["Suprafață corporală", t.bsa ? `${fixed(t.bsa, 2)} m²` : ""],
+      ["Clearance creatinină", t.creatinineClearance ? `${fixed(t.creatinineClearance)} mL/min` : ""],
+    ],
+    [
+      ["Data tratamentului", formatDate(treatmentDate)],
+      ["Următorul ciclu", formatDate(t.nextCycleDate)],
+    ],
+  ];
+}
+
+/**
+ * Fișele de tipărit: fișa zilei 1, apoi câte o fișă pentru fiecare zi 8/15 (pagini separate).
+ * La zilele 8/15, data tratamentului e ziua respectivă a ciclului.
+ */
+export function sheetViews(td: Any): SheetView[] {
+  const p: Any = td?.patient || {};
+  const reg: Any = td?.regimen || {};
+  const base = {
+    regimenName: String(reg.name ?? ""),
+    cycle: String(p.cycleNumber ?? ""),
+    cycles: reg.cycles ? String(reg.cycles) : undefined,
+    clinicalNotes: String(td?.clinicalNotes || ""),
+    nextCycleDate: p.nextCycleDate ? formatDate(p.nextCycleDate) : "",
+  };
+  const main: SheetView = {
+    ...base,
+    day: 1,
+    regimenLine: base.regimenName,
+    patientRows: patientRows(p, p.treatmentDate),
+    premeds: premedRows(td?.premedications, td?.solventGroups),
+    drugs: drugRows(td?.calculatedDrugs || []),
+  };
+  const extra = (Array.isArray(td?.extraSheets) ? td.extraSheets : []).map(
+    (x: Any): SheetView => ({
+      ...base,
+      day: Number(x.day),
+      regimenLine: `${base.regimenName} · Ziua ${x.day}`,
+      patientRows: patientRows(p, /^\d{4}-\d{2}-\d{2}$/.test(String(p.treatmentDate || "")) ? addDays(p.treatmentDate, Number(x.day) - 1) : ""),
+      premeds: premedRows(x.premedications, x.solventGroups),
+      drugs: drugRows(x.calculatedDrugs || []),
+    }),
+  );
+  return [main, ...extra];
+}
+
+/** Numele fișierului Word, ca acum. */
+export function docxFileName(td: Any, today: string): string {
+  return `fisa-tratament-${td.patient.cnp}-${String(td.regimen.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-ciclul${td.patient.cycleNumber}-${today}.docx`;
+}
+
+/** Rândul de jos al fișei tipărite (prima linie). */
+export function footerLine(v: SheetView, generatedAt: string): string {
+  return `Generat ${generatedAt} · ${v.regimenName} · Ciclul ${v.cycle}${v.day > 1 ? ` · Ziua ${v.day}` : ""}${v.nextCycleDate ? ` · Următorul ciclu ${v.nextCycleDate}` : ""}`;
+}
+export const FOOTER_ALPHA = "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.";
+export const FOOTER_LIMITS = "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.";

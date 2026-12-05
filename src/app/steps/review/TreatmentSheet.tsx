@@ -1,0 +1,184 @@
+// Fișa de tratament tipărită (pasul 6): aceeași structură și aceleași clase ca fișa actuală
+// (medical-print.css). Fișele zilelor 8/15 urmează, fiecare pe pagină nouă.
+import { Fragment } from "react";
+import { FOOTER_ALPHA, FOOTER_LIMITS, footerLine, sheetViews, type SheetView } from "@/core/sheetView";
+
+function Kv({ label, value }: { label: string; value: string }) {
+  return (
+    <>
+      <th scope="row" className="ms-k">
+        {label}
+      </th>
+      <td className="ms-v">{value || <span className="ms-blank" />}</td>
+    </>
+  );
+}
+
+function Premeds({ rows }: { rows: SheetView["premeds"] }) {
+  if (!rows) return <p className="ms-empty">Fără premedicație.</p>;
+  return (
+    <table className="ms-table">
+      <thead>
+        <tr>
+          <th className="ms-chk">Adm.</th>
+          <th>Medicament</th>
+          <th className="ms-w-dose">Doză</th>
+          <th className="ms-w-route">Cale</th>
+          <th className="ms-w-note">Moment / observații</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) =>
+          r.kind === "group" ? (
+            <tr key={i} className="ms-sub">
+              <td colSpan={5}>{r.text}</td>
+            </tr>
+          ) : r.kind === "note" ? (
+            <tr key={i}>
+              <td colSpan={5} className="ms-note-row">
+                {r.text}
+              </td>
+            </tr>
+          ) : (
+            <tr key={i}>
+              <td className="ms-chk">☐</td>
+              <td>{r.name}</td>
+              <td className="ms-c">{r.dose}</td>
+              <td className="ms-c">{r.route}</td>
+              <td>{r.note}</td>
+            </tr>
+          ),
+        )}
+      </tbody>
+    </table>
+  );
+}
+
+function Drugs({ v }: { v: SheetView }) {
+  return (
+    <>
+      <table className="ms-table">
+        <thead>
+          <tr>
+            <th className="ms-w-nr">Nr.</th>
+            <th>Medicament</th>
+            <th className="ms-w-dose">Doză schemă</th>
+            <th className="ms-w-dose">Doză calculată</th>
+            <th className="ms-w-solv">Solvent</th>
+            <th className="ms-w-dur">Durată</th>
+            <th className="ms-chk">Adm.</th>
+            <th className="ms-w-time">Ora început / sfârșit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v.drugs.map((d) => (
+            <tr key={d.nr}>
+              <td className="ms-c">{d.nr}</td>
+              <td>
+                <strong>{d.name}</strong>
+                <div className="ms-sm">{d.sub}</div>
+                {d.notes && <div className="ms-sm ms-it">{d.notes}</div>}
+              </td>
+              <td className="ms-c">{d.schemeDose}</td>
+              <td className="ms-c">
+                <strong>{d.finalDose}</strong>
+              </td>
+              <td>{d.solvent}</td>
+              <td className="ms-c">{d.duration}</td>
+              <td className="ms-chk">☐</td>
+              <td className="ms-time">…… / ……</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {v.clinicalNotes && (
+        <div className="ms-notes">
+          <strong>Notificări clinice:</strong> {v.clinicalNotes}
+        </div>
+      )}
+    </>
+  );
+}
+
+function OneSheet({ v, generatedAt, pageBreak }: { v: SheetView; generatedAt: string; pageBreak: boolean }) {
+  return (
+    <div className={`medical-sheet-print ms${pageBreak ? " ms-page" : ""}`} data-testid={`sheet-day-${v.day}`}>
+      <header className="ms-head">
+        <div>
+          <h1>Fișă de tratament chimioterapic</h1>
+          <div className="ms-regimen">{v.regimenLine}</div>
+        </div>
+        <div className="ms-cycle">
+          <span>Ciclul</span>
+          <strong>{v.cycle}</strong>
+          {v.cycles ? <small>din {v.cycles}</small> : null}
+        </div>
+      </header>
+      <section className="ms-sec">
+        <h2>Date pacient</h2>
+        <table className="ms-kv">
+          <tbody>
+            {v.patientRows.map((row, i) => (
+              <tr key={i}>
+                {row.map(([label, value]) => (
+                  <Kv key={label} label={label} value={value} />
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <section className="ms-sec">
+        <h2>Premedicație și îngrijiri suportive</h2>
+        <Premeds rows={v.premeds} />
+      </section>
+      <section className="ms-sec">
+        <h2>Protocol chimioterapie</h2>
+        <Drugs v={v} />
+      </section>
+      <section className="ms-sec ms-keep">
+        <h2>Observații</h2>
+        <div className="ms-obs" />
+      </section>
+      <section className="ms-sec ms-keep">
+        <h2>Certificare și validare</h2>
+        <div className="ms-sign">
+          {["Medic", "Asistent medical", "Farmacist"].map((role) => (
+            <div key={role} className="ms-sign-box">
+              <div className="ms-sign-role">{role}</div>
+              <div className="ms-sign-name" />
+              <div className="ms-sign-line">Semnătură și parafă</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <footer className="ms-foot">
+        {footerLine(v, generatedAt)}
+        <br />
+        {FOOTER_ALPHA}
+        <br />
+        {FOOTER_LIMITS}
+      </footer>
+    </div>
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function TreatmentSheet({ treatmentData }: { treatmentData: any }) {
+  if (!Array.isArray(treatmentData?.calculatedDrugs) || treatmentData.calculatedDrugs.length === 0)
+    return (
+      <div className="text-center py-8">
+        <p className="text-muted-foreground">Nu s-au calculat medicamente</p>
+      </div>
+    );
+  const generatedAt = new Date().toLocaleString("ro-RO");
+  return (
+    <>
+      {sheetViews(treatmentData).map((v, i) => (
+        <Fragment key={v.day}>
+          <OneSheet v={v} generatedAt={generatedAt} pageBreak={i > 0} />
+        </Fragment>
+      ))}
+    </>
+  );
+}

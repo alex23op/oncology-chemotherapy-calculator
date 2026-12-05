@@ -1,0 +1,201 @@
+// Etapa 2c: fișa tipărită și Word-ul pentru FIECARE schemă, comparate cu versiunea actuală
+// (tests/golden/sheets, generate de tests/oracle/gen-golden-sheets.mjs cu același pacient și
+// aceleași alegeri: prima opțiune la fiecare doză de ales).
+//
+// Diferențe acceptate (decise), aplicate înainte de comparație:
+//   - numele medicamentelor în română (O16) – se verifică separat că apar, apoi se readuc la
+//     numele din date, ca restul textului să se compare exact;
+//   - ziua și durata traduse (clinical-text.ro.json), cu „–” între cifre;
+//   - schemele schimbate prin decizie clinică (regimen-changes.json) și limitele schimbate
+//     (limit-changes.json): se raportează diferențele, fără să fie eșec;
+//   - fișele zilelor 8/15: se verifică separat (pagini în plus, după fișa zilei 1).
+// Fișa salvată (onco_sheets_v1, citită de programator) trebuie să rămână identică.
+//
+// Folosire: node tests/app/sheets-compare.mjs [dist-single/oncologie.html] [id1,id2] (aprox. 25 min)
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import JSZip from "jszip";
+import { openApp, stable, vault } from "../oracle/runner.mjs";
+
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(dir, "../..");
+const FILE = path.resolve(process.argv[2] || "dist-single/oncologie.html");
+const ONLY = process.argv[3] ? process.argv[3].split(",") : null;
+const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
+const DRUGS = read("src/core/data/drug-display-names.ro.json");
+const CLIN = read("src/core/data/clinical-text.ro.json");
+const LIMIT_CHANGED = new Set(read("src/core/data/limit-changes.json").map((x) => x.drug ?? x.name));
+const CHANGED = new Set(read("src/core/data/regimen-changes.json").map((x) => x.id));
+const REGIMENS = new Map(read("src/core/data/regimens.json").flatMap((g) => g.regimens.map((r) => [r.id, r])));
+const golden = [1, 2, 3, 4].flatMap((i) => read(`tests/golden/sheets/sheets-${i}.json`));
+
+// Regulile fișei actuale (oncologie.html: vT, bT), scrise independent de codul nou.
+const oldDay = (t) => {
+  const m = String(t || "").match(/^\s*Days?\s+(.+?)\s*$/i);
+  if (!m) return String(t || "");
+  const n = m[1].replace(/\s*-\s*/g, "–");
+  return /[–,]/.test(n) ? `Zilele ${n}` : `Ziua ${n}`;
+};
+const oldDur = (t) =>
+  String(t || "")
+    .replace(/(\d)\s*-\s*(\d)/g, "$1–$2")
+    .replace(/\bminutes?\b/gi, "min")
+    .replace(/\bhours?\b/gi, "h")
+    .replace(/\bfirst infusion\b/gi, "prima perfuzie")
+    .replace(/\bthen\b/gi, "apoi");
+const dash = (s) => s.replace(/(\d)\s*-\s*(\d)/g, "$1–$2");
+const newDay = (t) => (Object.hasOwn(CLIN.days, t) ? dash(CLIN.days[t]) : oldDay(t));
+const newDur = (t) => (Object.hasOwn(CLIN.durations, t) ? dash(CLIN.durations[t]) : oldDur(t));
+
+const RO_TO_EN = Object.entries(DRUGS).filter(([en, ro]) => en !== ro).sort((a, b) => b[1].length - a[1].length);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Numele românești readuse la numele din date (doar ca textul rămas să se compare exact). */
+const backToEn = (s) => RO_TO_EN.reduce((t, [en, ro]) => t.replace(new RegExp(`(?<![\\p{L}\\p{N}])${esc(ro)}(?![\\p{L}\\p{N}])`, "gu"), en), s);
+
+/** Textul fișei actuale cu ziua și durata traduse, pentru medicamentele schemei. */
+function goldenWithTranslations(text, reg) {
+  let t = text;
+  for (const d of reg.drugs || []) {
+    if (d.day) {
+      const a = oldDay(d.day), b = newDay(d.day);
+      if (a !== b) t = t.split(` · ${a}\n`).join(` · ${b}\n`).split(` · ${a}\t`).join(` · ${b}\t`);
+    }
+    if (d.administrationDuration) {
+      const a = oldDur(d.administrationDuration), b = newDur(d.administrationDuration);
+      if (a !== b) t = t.split(`\t${a}\t`).join(`\t${b}\t`).split(`\n${a}\n`).join(`\n${b}\n`);
+    }
+  }
+  return t;
+}
+
+async function docxSections(buf) {
+  const zip = await JSZip.loadAsync(buf);
+  const xml = await zip.file("word/document.xml").async("string");
+  // fiecare secțiune se termină cu <w:sectPr> (în paragraf, la secțiunile din mijloc)
+  return xml.split(/<w:sectPr[\s>]/).slice(0, -1).length
+    ? xml
+        .split(/<w:sectPr[\s>]/)
+        .map((part) =>
+          part
+            .split(/<\/w:p>/)
+            .map((p) => [...p.matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>/g)].map((m) => m[1]).join(""))
+            .map((s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'"))
+            .filter((s) => s.trim() !== ""),
+        )
+        .filter((x) => x.length)
+    : [];
+}
+
+function firstLineDiff(a, b) {
+  const x = a.split("\n"), y = b.split("\n");
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if (x[i] !== y[i]) return `rândul ${i + 1}: acum=${JSON.stringify(x[i])} nou=${JSON.stringify(y[i])}`;
+  return null;
+}
+const normRecord = (r) => (r ? stable(JSON.parse(JSON.stringify({ ...r, id: undefined, savedAt: undefined, day: undefined, apptId: undefined }))) : r);
+
+let failures = 0;
+const changedDiffs = [];
+const check = (name, ok, detail = "") => {
+  if (!ok) {
+    console.log(`EȘEC  ${name}  ${detail}`);
+    failures++;
+  }
+};
+
+const app = await openApp(FILE, { onDialog: () => true });
+const pg = app.page;
+await pg.setViewportSize({ width: 1300, height: 1800 });
+await vault(pg);
+let n = 0;
+for (const g of golden) {
+  const rid = g.regimen;
+  if (ONLY && !ONLY.includes(rid)) continue;
+  const reg = REGIMENS.get(rid);
+  app.dialogs.length = 0;
+  await pg.evaluate((reg) => {
+    for (const k of ["onco_programator_v1", "onco_programator_v1_hist", "onco_sheets_v1", "onco_patients_v1"]) localStorage.removeItem(k);
+    const pd = {
+      firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400012", foNumber: "F-1",
+      weight: "80", height: "178", age: "60", sex: "male", creatinine: "1", weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL",
+      cycleNumber: 1, treatmentDate: "2026-12-04", bsa: 1.98, creatinineClearance: 88.89, effectiveBsa: 1.98,
+    };
+    localStorage.setItem("clinical-treatment-data", JSON.stringify({ patientData: pd, regimenData: { selectedRegimen: reg }, isSessionComplete: false, lastUpdated: new Date(Date.now() - 3 * 3600e3).toISOString() }));
+  }, reg);
+  await pg.evaluate(() => window.__ocVault.flush());
+  await pg.reload();
+  await vault(pg);
+  await pg.waitForTimeout(500);
+  await pg.getByText("Reia datele").click();
+  await pg.waitForTimeout(400);
+  await pg.getByText("Calcul doze").first().click();
+  await pg.waitForTimeout(800);
+  // prima opțiune la variante și la dozele de ales (ca la versiunea actuală)
+  for (const kind of ["dose-variant-", "dose-choice-"]) {
+    for (let k = 0; k < 12; k++) {
+      const box = pg.getByTestId(`${kind}${k}`);
+      if (await box.count()) {
+        await box.getByRole("button").first().click();
+        await pg.waitForTimeout(150);
+      }
+    }
+  }
+  await pg.getByText("Salvează dozele").last().click();
+  await pg.waitForTimeout(300);
+  const gen = pg.getByText("Generează fișa tratament").last();
+  const enabled = await gen.isEnabled();
+  let sheets = [], docx = null;
+  if (enabled) {
+    await gen.click();
+    await pg.waitForTimeout(1200);
+    await pg.getByText("Revizuire & Print").first().click();
+    await pg.waitForTimeout(800);
+    sheets = await pg.evaluate(() => [...document.querySelectorAll("#protocol-print .ms")].map((e) => ({ id: e.getAttribute("data-testid"), text: e.innerText })));
+    const record = await pg.evaluate(() => JSON.parse(localStorage.getItem("onco_sheets_v1") || "[]"));
+    const [dl] = await Promise.all([pg.waitForEvent("download"), pg.getByText("Exportă DOCX").click()]);
+    docx = { name: dl.suggestedFilename(), sections: await docxSections(fs.readFileSync(await dl.path())), record };
+    await pg.waitForTimeout(300);
+  }
+  n++;
+  const extraDays = (reg.drugs || []).flatMap((d) => [...(d.extraDays || []), ...((d.variants || [])[0]?.extraDays || [])]);
+  const expectSheets = 1 + new Set(extraDays).size;
+  const tag = CHANGED.has(rid) ? `${rid} (schemă schimbată prin decizie)` : rid;
+  check(`${tag}: fișa se generează`, enabled && sheets.length === expectSheets, `activ=${enabled}, fișe=${sheets.length}, așteptat ${expectSheets}`);
+  if (!enabled || !sheets.length) continue;
+  const main = sheets[0].text;
+  // numele în română (O16): fiecare medicament al schemei apare cu numele afișat
+  for (const d of reg.drugs || []) {
+    const ro = DRUGS[d.name] ?? d.name;
+    if (!main.includes(ro)) check(`${rid}: numele românesc ${ro}`, false);
+  }
+  // limitele schimbate prin decizie (de ex. paclitaxel 200 mg/m²): nota „depășește limita” a
+  // versiunii actuale pentru aceste medicamente nu se mai cere (se verifică în testele de doze)
+  const limitNote = new RegExp(`(^|\\n)⚠ Doza finală de (${[...LIMIT_CHANGED].map(esc).join("|")}) \\([^)]*\\) depășește limita recomandată[^\\n]*`, "g");
+  const dropLimit = (t) => t.replace(limitNote, "");
+  g.sheetText = dropLimit(g.sheetText);
+  g.docx.paragraphs = g.docx.paragraphs.filter((p) => !new RegExp(limitNote.source).test("\n" + p));
+  const want = goldenWithTranslations(g.sheetText, reg);
+  const got = backToEn(main);
+  const d1 = firstLineDiff(want, got);
+  const dDocx = firstLineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), backToEn(docx.sections[0].join("\n")));
+  const newRec = normRecord(docx.record.find((r) => !r.day || r.day === 1));
+  const dRec = JSON.stringify(normRecord(g.sheetRecord)) === JSON.stringify(newRec) ? null : `fișa salvată diferă: ${JSON.stringify(normRecord(g.sheetRecord)).slice(0, 400)} // ${JSON.stringify(newRec).slice(0, 400)}`;
+  const dName = g.docx.suggestedFilename === docx.name ? null : `numele fișierului: ${docx.name}`;
+  const diffs = [d1 && `fișa: ${d1}`, dDocx && `Word: ${dDocx}`, dRec, dName].filter(Boolean);
+  if (CHANGED.has(rid)) {
+    if (diffs.length) changedDiffs.push(`${rid}: ${diffs[0]}`);
+  } else for (const x of diffs) check(rid, false, x);
+  // fișele zilelor 8/15: pagini separate, aceleași în Word
+  check(`${rid}: Word are câte o secțiune pe fișă`, docx.sections.length === sheets.length, `${docx.sections.length} secțiuni, ${sheets.length} fișe`);
+  for (const s of sheets.slice(1)) {
+    const day = s.id.replace("sheet-day-", "");
+    check(`${rid}: fișa zilei ${day}`, s.text.includes(`· Ziua ${day}`) && s.text.includes("Data tratamentului"), s.text.slice(0, 200));
+  }
+  process.stdout.write(".");
+}
+if (app.errors.length) check("fără erori pe pagină", false, app.errors.join(" | "));
+await app.close();
+console.log(`\n${n} scheme comparate`);
+if (changedDiffs.length) console.log(`Scheme schimbate prin decizie (diferențe așteptate):\n  ${changedDiffs.join("\n  ")}`);
+console.log(failures ? `${failures} verificări eșuate` : "toate verificările au trecut");
+process.exit(failures ? 1 : 0);
