@@ -6,7 +6,7 @@ export default defineConfig({
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
   test: {
     environment: "node",
-    include: ["src/core/**/*.test.ts"],
+    include: ["src/core/**/*.test.ts", "src/scheduler/**/*.test.ts"],
     testTimeout: 120000,
   },
 });
