@@ -89,12 +89,54 @@ async function typeSlowly(pg, sel, text) {
   await pg.waitForTimeout(600);
   const txt2 = (await dlg.innerText()).replace(/\s+/g, " ");
   check("datele vechi în lbs/inch apar în kg/cm", /Greutate: 80 kg/.test(txt2) && /Înălțime: 177,8 cm/.test(txt2), txt2);
-  // Schema nu se poate alege cât timp fereastra e deschisă (legătura ?regimen= așteaptă).
   await pg.getByTestId("confirm-patient-ok").click();
   await pg.waitForTimeout(800);
   const s = await saved(pg);
   check("după confirmare: câmpurile sunt în kg/cm", (await pg.inputValue("#weight")) === "80" && (await pg.inputValue("#height")) === "177.8" && s.weightUnit === "kg" && s.heightUnit === "cm", JSON.stringify({ w: s.weight, h: s.height }));
   check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
+
+// O24 cu schemă salvată (legătura ?regimen=): schema așteaptă răspunsul; după „Le modific”
+// așteaptă și ieșirea din pasul „Date pacient”; după „Sunt actuale” se alege imediat.
+for (const answer of ["edit", "ok"]) {
+  const app = await open(true);
+  const pg = app.page;
+  await pg.evaluate(() =>
+    localStorage.setItem(
+      "onco_patients_v1",
+      JSON.stringify([
+        { id: "1960515400012", firstName: "Ion", lastName: "Popescu", cnp: "1960515400012", foNumber: "FO-1", sex: "male", age: "60", weight: "72.25", weightUnit: "kg", height: "178", heightUnit: "cm", creatinine: "1", creatinineUnit: "mg/dL", bsaCapEnabled: false, lastRegimenId: "ac-t-neoadj", lastRegimenName: "AC-T (Neoadjuvant)", lastCycle: 1, savedAt: 1796367600000 },
+      ]),
+    ),
+  );
+  await pg.reload();
+  await vault(pg);
+  await pg.waitForTimeout(900);
+  await pg.getByTestId("patient-search-input").fill("Pop");
+  await pg.getByTestId("patient-result").first().click();
+  await pg.waitForTimeout(1200);
+  const regimen = () => pg.evaluate(() => JSON.parse(localStorage.getItem("clinical-treatment-data") || "{}").regimenData?.selectedRegimen?.id ?? null);
+  const openSection = () => pg.evaluate(() => [...document.querySelectorAll("[data-state=open] > h3 button, h3 button[data-state=open]")].map((b) => b.innerText.trim()).join("|"));
+  check(`[${answer}] cât timp fereastra e deschisă, schema nu e aleasă`, (await regimen()) === null);
+  const txt = (await pg.getByTestId("confirm-patient-values").innerText()).replace(/\s+/g, " ");
+  check(`[${answer}] greutatea în kg apare exact (72,25)`, /Greutate: 72,25 kg/.test(txt), txt);
+  if (answer === "edit") {
+    await pg.getByTestId("confirm-patient-edit").click();
+    await pg.waitForTimeout(1500);
+    check("[edit] după „Le modific”, schema încă nu e aleasă", (await regimen()) === null);
+    check("[edit] rămâne pe pasul pacientului, cursorul pe greutate", /Date pacient/.test(await openSection()) && (await pg.evaluate(() => document.activeElement?.id)) === "weight", await openSection());
+    await typeSlowly(pg, "#weight", "74");
+    await pg.locator("nav[aria-label=progress] button").filter({ hasText: "2." }).click();
+    await pg.waitForTimeout(1500);
+    check("[edit] după ieșirea din pasul pacientului, schema se alege", (await regimen()) === "ac-t-neoadj");
+    check("[edit] cu greutatea corectată", (await saved(pg)).weight === "74");
+  } else {
+    await pg.getByTestId("confirm-patient-ok").click();
+    await pg.waitForTimeout(1500);
+    check("[ok] după „Sunt actuale”, schema se alege", (await regimen()) === "ac-t-neoadj");
+  }
+  check(`[${answer}] fără erori pe pagină`, app.errors.length === 0, app.errors.join(" | "));
   await app.close();
 }
 process.exit(failures ? 1 : 0);

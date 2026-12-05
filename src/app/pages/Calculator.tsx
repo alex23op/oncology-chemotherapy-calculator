@@ -35,9 +35,11 @@ type AnyRegimen = Regimen & Record<string, any>;
 /** Valorile salvate ale pacientului, în kg și cm (O25: datele vechi în lbs/inch se convertesc). */
 function SavedValues({ p }: { p: SavedPatient }) {
   const n = (v: string) => parseFloat(v);
-  const one = (x: number) => (Math.round(x * 10) / 10).toString().replace(".", ",");
-  const w = n(p.weight) > 0 ? `${one(weightKg(n(p.weight), p.weightUnit))} kg` : "necompletată";
-  const h = n(p.height) > 0 ? `${one(p.heightUnit === "inches" ? n(p.height) * IN_TO_CM : n(p.height))} cm` : "necompletată";
+  // Valorile în kg/cm se arată exact cum sunt salvate; doar cele convertite se rotunjesc.
+  const comma = (x: number | string) => String(x).replace(".", ",");
+  const one = (x: number) => comma(Math.round(x * 10) / 10);
+  const w = n(p.weight) > 0 ? `${p.weightUnit === "lbs" ? one(weightKg(n(p.weight), "lbs")) : comma(n(p.weight))} kg` : "necompletată";
+  const h = n(p.height) > 0 ? `${p.heightUnit === "inches" ? one(n(p.height) * IN_TO_CM) : comma(n(p.height))} cm` : "necompletată";
   const c = n(p.creatinine) > 0 ? `${p.creatinine.replace(".", ",")} ${p.creatinineUnit}` : "necompletată";
   return (
     <ul className="list-disc pl-5 text-foreground">
@@ -51,7 +53,7 @@ function SavedValues({ p }: { p: SavedPatient }) {
 function WizardContent() {
   const { t } = useTranslation();
   const { autoJumpEnabled } = useSmartNav();
-  const { goTo } = useWizard();
+  const { goTo, activeStepId } = useWizard();
   const { state, setRegimenData, loadCount } = usePersistence();
   // O23: datele pacientului vin doar din formular (starea salvată); pagina nu le mai scrie înapoi.
   const [formKey, setFormKey] = useState(0);
@@ -59,6 +61,12 @@ function WizardContent() {
   const [regimen, setRegimen] = useState<AnyRegimen | null>(state.regimenData?.selectedRegimen ?? null);
   // O24: pacientul încărcat așteaptă confirmarea valorilor; până atunci schema nu se alege.
   const [toConfirm, setToConfirm] = useState<SavedPatient | null>(null);
+  // După „Le modific”, schema din legătură (?regimen=) așteaptă până când utilizatorul
+  // părăsește pasul „Date pacient”, ca să fie aleasă cu valorile corectate.
+  const [editingValues, setEditingValues] = useState(false);
+  useEffect(() => {
+    if (editingValues && activeStepId !== "patient") setEditingValues(false);
+  }, [editingValues, activeStepId]);
 
   useEffect(() => {
     const r = state.regimenData?.selectedRegimen;
@@ -96,7 +104,7 @@ function WizardContent() {
   const regimenParam = params.get("regimen");
   const announced = useRef(false);
   useEffect(() => {
-    if (!regimenParam || regimen || toConfirm) return;
+    if (!regimenParam || regimen || toConfirm || editingValues) return;
     const r = CANCER_TYPES.flatMap((c) => c.regimens).find((x) => x.id === regimenParam) as AnyRegimen | undefined;
     if (!r) return;
     const p = state.patientData;
@@ -114,7 +122,7 @@ function WizardContent() {
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [regimenParam, state.patientData, regimen, toConfirm]);
+  }, [regimenParam, state.patientData, regimen, toConfirm, editingValues]);
 
   const savePatient = () => {
     const r = state.patientData && patientRecord(state.patientData, regimen ? { id: regimen.id, name: regimen.name } : undefined);
@@ -163,7 +171,8 @@ function WizardContent() {
             <AlertDialogDescription asChild>
               <div className="space-y-2">
                 <p>
-                  {toConfirm && patientName(toConfirm)}: valori salvate pe {toConfirm && new Date(toConfirm.savedAt).toLocaleDateString("ro-RO")}.
+                  {toConfirm && patientName(toConfirm)}: valori salvate{" "}
+                  {toConfirm && Number.isFinite(toConfirm.savedAt) ? `pe ${new Date(toConfirm.savedAt).toLocaleDateString("ro-RO")}` : "la o dată necunoscută"}.
                 </p>
                 {toConfirm && <SavedValues p={toConfirm} />}
                 <p>Sunt valorile de azi?</p>
@@ -174,6 +183,7 @@ function WizardContent() {
             <AlertDialogCancel
               data-testid="confirm-patient-edit"
               onClick={() => {
+                setEditingValues(true);
                 setToConfirm(null);
                 goTo("patient");
                 setTimeout(() => document.getElementById("weight")?.focus(), 300);

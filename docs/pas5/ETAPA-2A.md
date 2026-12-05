@@ -83,6 +83,16 @@ Agent separat, pe o copie a depozitului. A confirmat: construcția fișierului u
 | `npm run lint` dă 3 erori în fișiere neatinse (`command.tsx`, `textarea.tsx`, `tailwind.config.ts`). | Rămâne pentru etapa 5 (curățenie). |
 | Comparația ecranelor nu acoperă schimbarea unităților și dialogul „Reia datele”. | Acoperite de sondele verificatorului; alegerea unităților a fost scoasă (O25); câmpurile sunt testate de `npm run test:app`. |
 
+## A doua verificare independentă (05.12.2026), pentru O23–O25
+
+A confirmat O23 (nicio cale nu mai rescrie câmpurile; datele salvate sunt identice octet cu octet cu cele ale versiunii actuale, iar versiunea actuală le citește corect) și O25 (conversia datelor vechi, atât din lista pacienților, cât și dintr-un formular reluat).
+
+| Constatare | Ce s-a făcut |
+|---|---|
+| După „Le modific”, schema din legătura `?regimen=` (pacient salvat cu schemă) se alegea imediat, cu valorile vechi, iar asistentul trecea mai departe. | Corectat: după „Le modific”, schema așteaptă până când utilizatorul iese din pasul „Date pacient”; se alege apoi cu valorile corectate. Test pentru ambele butoane. |
+| Fereastra rotunjea și greutățile în kg (72,25 apărea 72,3). | Corectat: valorile în kg/cm apar exact; doar cele convertite din lbs/inch se rotunjesc. |
+| Fără data salvării apărea „Invalid Date”. | Corectat: „la o dată necunoscută”. |
+
 ## Observații noi
 
 | Nr. | Ce se întâmplă acum | Ce face versiunea nouă |
