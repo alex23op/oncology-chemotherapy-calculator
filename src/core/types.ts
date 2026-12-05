@@ -36,6 +36,9 @@ export interface DrugVariant {
 export interface ExtraAdministration {
   day: number;
   dosage: number;
+  /** doza calculată (întreținere × suprafața corporală) */
+  calculatedDose: number;
+  /** doza de pe fișă; medicul o poate modifica (05.12.2026) */
   finalDose: number;
 }
 

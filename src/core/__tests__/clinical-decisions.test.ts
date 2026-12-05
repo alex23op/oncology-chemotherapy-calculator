@@ -16,8 +16,10 @@ describe("reguli renale (05.12.2026)", () => {
   it("cisplatină: contraindicată sub 60 mL/min; creatinina ≥ 1,5 mg/dL de la ciclul 2", () => {
     const d = drug("Cisplatin", "75");
     expect(notes(d, 59)).toContain(CONTRA);
-    expect(notes(d, 59.4)).toContain(CONTRA); // rotunjit: 59
-    expect(notes(d, 59.6)).toBe(""); // rotunjit: 60
+    expect(notes(d, 59.4)).toContain(CONTRA);
+    expect(notes(d, 59.6)).toContain(CONTRA); // orice valoare sub prag (decizia din 05.12.2026)
+    expect(notes(d, 59.6)).toContain("59,6 mL/min");
+    expect(notes(d, 59.96)).toContain("59,9 mL/min"); // trunchiat, nu „60”
     expect(notes(d, 60)).toBe("");
     expect(notes(d, 25)).toContain(CONTRA);
     expect(notes(d, 80, { cycle: 2, creatinineMgDl: 1.5 })).toContain("Pentru repetarea curei: creatinina < 1,5 mg/dL și BUN < 25 mg/dL. Verificați.");
@@ -29,6 +31,8 @@ describe("reguli renale (05.12.2026)", () => {
     expect(notes(drug("Capecitabine", "1250", "mg/m²", "PO"), 30)).toContain("reducere de 25%");
     expect(notes(drug("Capecitabine", "1250", "mg/m²", "PO"), 50)).toContain("reducere de 25%");
     expect(notes(drug("Capecitabine", "1250", "mg/m²", "PO"), 51)).toBe("");
+    expect(notes(drug("Capecitabine", "1250", "mg/m²", "PO"), 50.4)).toBe(""); // „până la 50 inclusiv”
+    expect(notes(drug("Capecitabine", "1250", "mg/m²", "PO"), 29.9)).toContain(CONTRA);
     const c1000 = notes(drug("Capecitabine", "1000", "mg/m²", "PO"), 40);
     expect(c1000).toContain("la doza de start de 1000 mg/m² nu se reduce doza");
     expect(c1000).not.toContain("reducere de");
@@ -38,7 +42,10 @@ describe("reguli renale (05.12.2026)", () => {
     const n = notes(drug("Pemetrexed", "500"), 44);
     expect(n).toContain(NOT_REC);
     expect(n).not.toContain(CONTRA);
-    expect(notes(drug("Pemetrexed", "500"), 45)).toBe("");
+    expect(notes(drug("Pemetrexed", "500"), 44.9)).toContain(NOT_REC);
+    expect(notes(drug("Pemetrexed", "500"), 45)).toContain("clearance sub 50 mL/min: verifică RCP/protocolul");
+    expect(notes(drug("Pemetrexed", "500"), 49.9)).toContain("clearance sub 50 mL/min");
+    expect(notes(drug("Pemetrexed", "500"), 50)).toBe("");
   });
   it("topotecan i.v.: 20–39 → 0,75 mg/m²/zi; sub 20 nerecomandat; de la 40 nimic", () => {
     const d = drug("Topotecan", "1.5");
@@ -59,17 +66,23 @@ describe("reguli renale (05.12.2026)", () => {
     const d = drug("Etoposide", "100");
     expect(notes(d, 51)).toBe("");
     expect(notes(d, 50)).toContain("reducere de 25%");
+    expect(notes(d, 50.6)).toBe(""); // peste 50: doza întreagă
     expect(notes(d, 15)).toContain("reducere de 25%");
     expect(notes(d, 14)).toContain("Etoposide: verifică RCP.");
   });
-  it("metotrexat: ≥ 100 mg/m² contraindicat sub 60; sub 100 mg/m² și monoterapia în mg/kg contraindicat sub 30", () => {
+  it("metotrexat: ≥ 100 mg/m² contraindicat sub 60; sub 100 mg/m² și monoterapia în mg/kg: verificare la 30–49, contraindicat sub 30", () => {
     expect(notes(drug("Methotrexate", "300"), 59)).toContain(CONTRA);
     expect(notes(drug("Methotrexate", "100"), 59)).toContain(CONTRA);
     expect(notes(drug("Methotrexate", "300"), 60)).toBe("");
     expect(notes(drug("Methotrexate", "99"), 59)).toBe("");
+    expect(notes(drug("Methotrexate", "99"), 50)).toBe("");
+    expect(notes(drug("Methotrexate", "99"), 49.9)).toContain("clearance sub 50 mL/min: verifică RCP/protocolul");
+    expect(notes(drug("Methotrexate", "99"), 30)).toContain("clearance sub 50 mL/min");
+    expect(notes(drug("Methotrexate", "99"), 29.6)).toContain(CONTRA);
     expect(notes(drug("Methotrexate", "99"), 29)).toContain(CONTRA);
     const mono = drug("Methotrexate", "0.4-1.0", "mg/kg", "IM/IV");
-    expect(notes(mono, 45)).toBe("");
+    expect(notes(mono, 45)).toContain("clearance sub 50 mL/min");
+    expect(notes(mono, 50)).toBe("");
     expect(notes(mono, 29)).toContain(CONTRA);
   });
   it("bleomicină: 10–50 → 75%; sub 10 → 50%", () => {
@@ -200,8 +213,8 @@ describe("schemele (05.12.2026)", () => {
     const q = line("gi-colorectal-011", "Cetuximab", { [choiceKey(r.id, i)]: 400 }).q;
     expect(q.finalDose).toBe(720);
     expect(q.extraAdministrations).toEqual([
-      { day: 8, dosage: 250, finalDose: 450 },
-      { day: 15, dosage: 250, finalDose: 450 },
+      { day: 8, dosage: 250, calculatedDose: 450, finalDose: 450 },
+      { day: 15, dosage: 250, calculatedDose: 450, finalDose: 450 },
     ]);
   });
   it("cetuximab la 14 zile (FOLFOX): varianta săptămânală (zilele 1 și 8) sau 500 mg/m² la 2 săptămâni", () => {
@@ -210,7 +223,7 @@ describe("schemele (05.12.2026)", () => {
     expect(q.variantSpec?.options.map((o) => o.id)).toEqual(["weekly", "q2w"]);
     const weekly = line("gi-colorectal-008", "Cetuximab", { [variantKey(r.id, i)]: 0, [choiceKey(r.id, i)]: 250 }, 2).q;
     expect(weekly).toMatchObject({ pendingChoice: false, finalDose: 450, variantId: "weekly" });
-    expect(weekly.extraAdministrations).toEqual([{ day: 8, dosage: 250, finalDose: 450 }]);
+    expect(weekly.extraAdministrations).toEqual([{ day: 8, dosage: 250, calculatedDose: 450, finalDose: 450 }]);
     const q2w = line("gi-colorectal-008", "Cetuximab", { [variantKey(r.id, i)]: 1 }).q;
     expect(q2w).toMatchObject({ pendingChoice: false, finalDose: 900, variantId: "q2w" });
     expect(q2w.extraAdministrations).toBeUndefined();

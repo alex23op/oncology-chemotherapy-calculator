@@ -21,7 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
-import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
+import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
 import { describeCumulativeRow, loadCumulativeContext } from "@/core/cumulative";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import type { DrugCalculation, Regimen } from "@/core/types";
@@ -177,6 +177,20 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
         return res.lines;
       }),
     [tr],
+  );
+
+  // Dozele zilelor 8/15 se pot modifica (05.12.2026); aplicația doar avertizează.
+  const editExtra = useCallback(
+    (index: number, day: number, value: string) =>
+      setDraft((lines) => {
+        const res = applyExtraDoseEdit(lines, index, day, value);
+        if (res.increase)
+          toast.warning(`Atenție! Doza din ziua ${day} pentru ${name(res.lines[index])} este mai mare decât doza calculată. Verificați și confirmați dacă doza este corectă.`, {
+            duration: 8000,
+          });
+        return res.lines;
+      }),
+    [],
   );
 
   const saveEdits = () => {
@@ -559,10 +573,38 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                   // Zilele 8/15 de cetuximab: doza de întreținere, cu fișă separată (05.12.2026).
                   <div className="mt-4 rounded-md border border-blue-300 bg-blue-50 p-3 text-sm text-blue-900" data-testid={`extra-days-${k}`}>
                     {q.extraAdministrations.map((x) => (
-                      <p key={x.day}>
-                        Ziua {x.day}: {x.dosage} {q.drug.unit} = <strong>{x.finalDose.toFixed(1)} mg</strong> (fișă separată, vizită separată în programator)
-                      </p>
+                      <div key={x.day} className="flex flex-wrap items-center gap-2 py-0.5">
+                        <span>
+                          Ziua {x.day}: {x.dosage} {q.drug.unit} = {(x.calculatedDose ?? x.finalDose).toFixed(1)} mg calculat
+                        </span>
+                        {editing ? (
+                          <Input
+                            type="number"
+                            value={x.finalDose}
+                            onChange={(e) => editExtra(k, x.day, e.target.value)}
+                            className="h-8 w-28"
+                            min="0"
+                            step="0.1"
+                            data-testid={`extra-dose-${k}-${x.day}`}
+                            aria-label={`Doza finală pentru ${name(q)}, ziua ${x.day}`}
+                          />
+                        ) : (
+                          <span>
+                            → doza pe fișă: <strong data-testid={`extra-final-${k}-${x.day}`}>{x.finalDose.toFixed(1)} mg</strong>
+                          </span>
+                        )}
+                        <span className="text-blue-800/80">(fișă separată, vizită separată în programator)</span>
+                      </div>
                     ))}
+                    {(() => {
+                      const w = extraDoseReductionWarning(q);
+                      return w ? (
+                        <p className="mt-2 font-medium text-amber-800" data-testid={`extra-reduction-warning-${k}`}>
+                          ⚠ Doza din ziua 1 a fost redusă cu {w.percent}%, dar doza din ziua {w.days.join(" și ziua ")} a rămas cea calculată. Verificați și modificați-o
+                          dacă este cazul (butonul „Editează”).
+                        </p>
+                      ) : null;
+                    })()}
                   </div>
                 )}
               </div>

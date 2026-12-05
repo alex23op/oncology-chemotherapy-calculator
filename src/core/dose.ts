@@ -327,7 +327,10 @@ export function chosenIntervalDays(regimen: Pick<Regimen, "id" | "drugs"> | null
 /** Dozele din zilele 8/15: doza de întreținere (din încărcare/întreținere sau doza schemei), pe m². */
 function extraAdministrations(G: Drug, spec: ChoiceSpec | null, bsa: number) {
   const maint = spec?.kind === "loading" ? spec.options.find((x) => x.id === "maintenance")!.value : parseFloat(String(G.dosage));
-  return (G.extraDays || []).map((day) => ({ day, dosage: maint, finalDose: bsa > 0 ? Math.round(maint * bsa * 10) / 10 : 0 }));
+  return (G.extraDays || []).map((day) => {
+    const dose = bsa > 0 ? Math.round(maint * bsa * 10) / 10 : 0;
+    return { day, dosage: maint, calculatedDose: dose, finalDose: dose };
+  });
 }
 
 export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Record<string, number>, cycle: number | string, o: AlertRules = {}): DrugCalculation[] {

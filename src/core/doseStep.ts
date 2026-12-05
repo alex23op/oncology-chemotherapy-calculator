@@ -169,8 +169,22 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   const missing = (g.shown || []).filter((q) => q.selected !== false && !(Number(q.finalDose) > 0)).map((q) => dn(q.drug.name));
   if (missing.length)
     return { ok: false, error: `Doză lipsă sau 0 pentru: ${missing.join(", ")}. Completează datele pacientului (creatinină, greutate, înălțime).` };
+  // zilele 8/15: doza lipsă sau 0 oprește generarea, ca la ziua 1
+  const extraLines = (g.shown || []).flatMap((q) =>
+    q.selected === false
+      ? []
+      : (q.extraAdministrations || []).map((x) => ({
+          x,
+          q: { ...q, calculatedDose: x.calculatedDose ?? x.finalDose, finalDose: x.finalDose, reductionPercentage: 0, drug: { ...q.drug, dosage: String(x.dosage) } } as DrugCalculation,
+        })),
+  );
+  const missingExtra = extraLines.filter(({ x }) => !(Number(x.finalDose) > 0)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`);
+  if (missingExtra.length) return { ok: false, error: `Doză lipsă sau 0 pentru: ${missingExtra.join(", ")}. Completează doza în pasul dozelor.` };
   const cx = { bsa: g.bsa, weight: g.weight, crcl: g.crcl, schedule: g.regimen.schedule };
-  const over = (g.shown || []).filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name));
+  const over = [
+    ...(g.shown || []).filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name)),
+    ...extraLines.filter(({ q }) => finalDoseAlert(q, cx)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`),
+  ];
   if (over.length && !g.confirm(`Doza finală depășește limita din aplicație pentru: ${over.join(", ")}. Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};
   // Zilele 8/15 (05.12.2026): o fișă separată pe zi; o zi fără premedicație cere confirmare.
@@ -227,6 +241,43 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   return { ok: true, sheet };
 }
 
+/**
+ * Modificarea dozei unei zile 8/15 (05.12.2026): medicul poate schimba orice doză; aplicația doar
+ * avertizează. Întoarce liniile noi și dacă doza a crescut peste cea calculată.
+ */
+export function applyExtraDoseEdit(lines: DrugCalculation[], index: number, day: number, value: string): { lines: DrugCalculation[]; increase: boolean } {
+  const v = parseFloat(String(value).replace(",", "."));
+  let increase = false;
+  const out = lines.map((q, k) => {
+    if (k !== index || !q.extraAdministrations) return q;
+    return {
+      ...q,
+      extraAdministrations: q.extraAdministrations.map((x) => {
+        if (x.day !== day) return x;
+        const finalDose = Number.isFinite(v) && v >= 0 ? v : 0;
+        // dozele salvate înainte de 05.12.2026 nu au calculatedDose: atunci doza de pe fișă e cea calculată
+        const calculatedDose = x.calculatedDose ?? x.finalDose;
+        if (finalDose > calculatedDose + 0.05) increase = true;
+        return { ...x, calculatedDose, finalDose };
+      }),
+    };
+  });
+  return { lines: out, increase };
+}
+
+/**
+ * Avertismentul când doza din ziua 1 a fost redusă, dar dozele zilelor 8/15 au rămas cele calculate.
+ * Întoarce procentul reducerii din ziua 1 și zilele rămase nemodificate, sau null.
+ */
+export function extraDoseReductionWarning(q: DrugCalculation): { percent: number; days: number[] } | null {
+  const calc = Number(q.calculatedDose) || 0;
+  const fin = Number(q.finalDose) || 0;
+  // o rotunjire mică (sub 1%, de exemplu la flacon) nu e o reducere
+  if (!q.extraAdministrations?.length || !(calc > 0) || !(fin <= calc * 0.99)) return null;
+  const days = q.extraAdministrations.filter((x) => x.finalDose >= (x.calculatedDose ?? x.finalDose) - 0.05).map((x) => x.day);
+  return days.length ? { percent: Math.round((1 - fin / calc) * 100), days } : null;
+}
+
 /** Fișa separată a unei zile 8/15: medicamentele zilei (doza de întreținere) și premedicația ei. */
 export interface ExtraSheet {
   day: number;
@@ -277,7 +328,7 @@ function extraSheetsFor(
         ...drug,
         dosage: String(x.dosage),
         day: `Day ${x.day}`,
-        calculatedDose: x.finalDose,
+        calculatedDose: x.calculatedDose ?? x.finalDose,
         finalDose: x.finalDose,
         adjustmentNotes: notes && displayText ? displayText(notes) : notes,
         administrationDuration: q.administrationDuration || q.drug.administrationDuration,

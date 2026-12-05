@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { CANCER_TYPES } from "../data";
 import { calculateRegimen, choiceKey, possibleExtraDays, variantKey } from "../dose";
-import { generateSheet, maintenanceMinutes } from "../doseStep";
+import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, generateSheet, maintenanceMinutes } from "../doseStep";
 import { APPTS_KEY, proposeExtraDays, proposeNextCycle } from "../proposal";
 import { buildSheetRecord, matchSheet, upsertSheet } from "../sheets";
 
@@ -49,6 +49,53 @@ describe("zilele 8/15 de cetuximab", () => {
     expect(d8.calculatedDrugs[0].variants).toBeUndefined();
     expect(d8.premedications.antiemetics.map((x: any) => x.name)).toEqual(["Dexametazonă"]);
     expect(d8.visitMinutes).toBe(60);
+  });
+  it("dozele zilelor 8/15 se pot modifica; fișa zilei arată doza calculată și doza modificată", () => {
+    const t = REG.get("gi-colorectal-011")!;
+    const i = t.drugs.findIndex((d) => d.name === "Cetuximab");
+    const X = calculateRegimen(t, PT, { [choiceKey(t.id, i)]: 250 }, 2);
+    expect(X[i].extraAdministrations).toEqual([
+      { day: 8, dosage: 250, calculatedDose: 495, finalDose: 495 },
+      { day: 15, dosage: 250, calculatedDose: 495, finalDose: 495 },
+    ]);
+    // reducerea zilei 1 fără zilele 8/15: avertisment
+    const red = applyDoseEdit(X, i, "reductionPercentage", "20").lines;
+    expect(extraDoseReductionWarning(red[i])).toEqual({ percent: 20, days: [8, 15] });
+    // ziua 8 redusă și ea: avertismentul rămâne doar pentru ziua 15
+    const e8 = applyExtraDoseEdit(red, i, 8, "396");
+    expect(e8.increase).toBe(false);
+    expect(extraDoseReductionWarning(e8.lines[i])).toEqual({ percent: 20, days: [15] });
+    const both = applyExtraDoseEdit(e8.lines, i, 15, "396").lines;
+    expect(extraDoseReductionWarning(both[i])).toBeNull();
+    // fără reducere în ziua 1: fără avertisment; creșterea peste calcul e semnalată
+    expect(extraDoseReductionWarning(X[i])).toBeNull();
+    expect(applyExtraDoseEdit(X, i, 8, "520").increase).toBe(true);
+    // fișa zilei 8 primește doza modificată
+    const r = generateSheet({ patient, computed: X, shown: both, stale: false, regimen: t, bsa: 1.98, weight: 80, crcl: 88.89, age: "60", height: "178", sex: "male", supportiveData: null, confirm: () => true }) as any;
+    expect(r.ok).toBe(true);
+    expect(r.sheet.extraSheets[0].calculatedDrugs[0]).toMatchObject({ calculatedDose: 495, finalDose: 396 });
+    const g = (shown: any, confirm: (m: string) => boolean = () => true) =>
+      generateSheet({ patient, computed: X, shown, stale: false, regimen: t, bsa: 1.98, weight: 80, crcl: 88.89, age: "60", height: "178", sex: "male", supportiveData: null, confirm }) as any;
+    // doza zilei 8 ștearsă: generarea se oprește
+    expect(g(applyExtraDoseEdit(X, i, 8, "").lines).error).toContain("Doză lipsă sau 0 pentru: Cetuximab (ziua 8)");
+    // peste limita săptămânală (400 mg/m²): se cere confirmare; „nu” anulează
+    const asked: string[] = [];
+    const big = g(applyExtraDoseEdit(X, i, 15, "1200").lines, (m) => (asked.push(m), false));
+    expect(big.cancelled).toBe(true);
+    expect(asked[0]).toContain("Cetuximab (ziua 15)");
+    // reducere sub 1% în ziua 1 (rotunjire): fără avertisment
+    expect(extraDoseReductionWarning(applyDoseEdit(X, i, "finalDose", "491").lines[i])).toBeNull();
+  });
+  it("dozele salvate înainte de schimbare (fără doza calculată a zilelor 8/15) își păstrează referința", () => {
+    const t = REG.get("gi-colorectal-011")!;
+    const i = t.drugs.findIndex((d) => d.name === "Cetuximab");
+    const X = calculateRegimen(t, PT, { [choiceKey(t.id, i)]: 250 }, 2);
+    const old = X.map((q, k) => (k === i ? { ...q, extraAdministrations: q.extraAdministrations!.map(({ calculatedDose: _c, ...x }) => x) } : q)) as any;
+    const red = applyDoseEdit(old, i, "reductionPercentage", "20").lines;
+    const e = applyExtraDoseEdit(red, i, 8, "396").lines;
+    expect(e[i].extraAdministrations![0]).toMatchObject({ calculatedDose: 495, finalDose: 396 });
+    expect(applyExtraDoseEdit(e, i, 8, "520").increase).toBe(true);
+    expect(extraDoseReductionWarning(e[i])).toEqual({ percent: 20, days: [15] });
   });
   it("o zi fără premedicație cere confirmare; „nu” anulează generarea", () => {
     const t = REG.get("gi-colorectal-011")!;

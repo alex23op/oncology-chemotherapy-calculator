@@ -1,5 +1,5 @@
 {
-  "_comment": "Regulile renale decise de medic (docs/pas5/DECIZII-CLINICE.md, 05.12.2026). Clearance-ul (Cockcroft-Gault) se compară rotunjit la mL/min întregi, ca în mesaje: o bandă se aplică pentru min <= ClCr < max. Prima bandă potrivită câștigă; deasupra tuturor benzilor nu apare nimic. kind: contraindicated, notRecommended, reduce (factor), dosePerM2 (doza recomandată pe m²/zi), check (text propriu), general (avertismentul general). when: doar pentru doza din schemă (protocolDoseAtLeast / protocolDoseBelow, în unitatea schemei; unit) sau pentru calea de administrare (route). Aplicația nu modifică niciodată singură doza: toate apar ca avertismente. renal-rules.json rămâne doar pentru comparația cu versiunea veche.",
+  "_comment": "Regulile renale decise de medic (docs/pas5/DECIZII-CLINICE.md, 05.12.2026). Clearance-ul (Cockcroft-Gault) se compară cu valoarea exactă (decizia din 05.12.2026: orice valoare sub prag, de exemplu 29,6 sub 30, intră în bandă): o bandă se aplică pentru min <= ClCr < max, sau ClCr <= max când maxInclusive e true (benzile „până la 50 inclusiv”). Mesajele arată clearance-ul trunchiat la o zecimală. Prima bandă potrivită câștigă; deasupra tuturor benzilor nu apare nimic. kind: contraindicated, notRecommended, reduce (factor), dosePerM2 (doza recomandată pe m²/zi), check (text propriu), general (avertismentul general). when: doar pentru doza din schemă (protocolDoseAtLeast / protocolDoseBelow, în unitatea schemei; unit) sau pentru calea de administrare (route). Aplicația nu modifică niciodată singură doza: toate apar ca avertismente. renal-rules.json rămâne doar pentru comparația cu versiunea veche.",
   "rules": {
     "Cisplatin": [
       {
@@ -14,24 +14,32 @@
       },
       {
         "min": 30,
-        "max": 51,
+        "max": 50,
         "kind": "reduce",
         "factor": 0.75,
         "when": {
           "protocolDoseAtLeast": 1250
-        }
+        },
+        "maxInclusive": true
       },
       {
         "min": 30,
-        "max": 51,
+        "max": 50,
         "kind": "check",
-        "text": "la doza de start de {dose} mg/m² nu se reduce doza; verifică funcția renală și RCP."
+        "text": "la doza de start de {dose} mg/m² nu se reduce doza; verifică funcția renală și RCP.",
+        "maxInclusive": true
       }
     ],
     "Pemetrexed": [
       {
         "max": 45,
         "kind": "notRecommended"
+      },
+      {
+        "min": 45,
+        "max": 50,
+        "kind": "check",
+        "text": "clearance sub 50 mL/min: verifică RCP/protocolul pentru ajustarea dozei."
       }
     ],
     "Topotecan": [
@@ -77,9 +85,10 @@
       },
       {
         "min": 15,
-        "max": 51,
+        "max": 50,
         "kind": "reduce",
-        "factor": 0.75
+        "factor": 0.75,
+        "maxInclusive": true
       }
     ],
     "Methotrexate": [
@@ -94,6 +103,12 @@
       {
         "max": 30,
         "kind": "contraindicated"
+      },
+      {
+        "min": 30,
+        "max": 50,
+        "kind": "check",
+        "text": "clearance sub 50 mL/min: verifică RCP/protocolul pentru ajustarea dozei."
       }
     ],
     "Bleomycin": [
@@ -104,9 +119,10 @@
       },
       {
         "min": 10,
-        "max": 51,
+        "max": 50,
         "kind": "reduce",
-        "factor": 0.75
+        "factor": 0.75,
+        "maxInclusive": true
       }
     ],
     "Cyclophosphamide": [
@@ -117,8 +133,9 @@
       },
       {
         "min": 10,
-        "max": 51,
-        "kind": "general"
+        "max": 50,
+        "kind": "general",
+        "maxInclusive": true
       }
     ],
     "Oxaliplatin": [

@@ -77,3 +77,18 @@ generarea fișei, ca acum.
 
 Varianta de generare (toate fișele odată, cu datele din ziua 1) e cea pentru versiunea alpha; se poate
 schimba după testare.
+
+## Completări (05.12.2026, seara)
+
+1. **Dozele de cetuximab din zilele 8/15** se pot modifica (butonul „Editează”), ca orice doză.
+   Precompletat: 250 mg/m² × suprafața corporală. Dacă doza din ziua 1 e redusă, iar o zi 8/15 a
+   rămas la doza calculată, apare un avertisment. Creșterea peste doza calculată dă avertisment.
+   Fișa zilei arată doza calculată și doza modificată; farmacia primește doza modificată.
+2. **Clearance sub 50 mL/min:** metotrexat sub 100 mg/m² (și monoterapia în mg/kg) la 30–49 și
+   pemetrexed la 45–49 primesc „clearance sub 50 mL/min: verifică RCP/protocolul pentru ajustarea
+   dozei”.
+3. **Pragurile:** orice valoare sub prag intră în bandă (de exemplu 29,6 mL/min este „sub 30”).
+   Se compară valoarea exactă; benzile „până la 50” includ 50 (50,6 nu mai intră). Mesajele arată
+   clearance-ul trunchiat la o zecimală (49,96 apare 49,9). Avertismentul pentru zilele 8/15 apare
+   de la o reducere de 1% a dozei din ziua 1; o doză 8/15 lipsă oprește generarea, iar o doză 8/15
+   peste limită cere confirmare, ca la ziua 1.

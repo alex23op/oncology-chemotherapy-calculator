@@ -293,6 +293,38 @@ const stored = (pg) => pg.evaluate(() => ({ s: JSON.parse(localStorage.getItem("
   check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
   await app.close();
 }
+// Dozele zilelor 8/15 se pot modifica; avertisment când doza din ziua 1 e redusă, iar ele nu.
+{
+  const app = await open("#/?regimen=gi-colorectal-011");
+  const pg = app.page;
+  await fillPatient(pg);
+  await pg.waitForTimeout(800);
+  await step(pg, "4.");
+  const k = (await pg.locator("h4").allInnerTexts()).findIndex((x) => x === "Cetuximab");
+  await pg.getByTestId(`dose-choice-${k}`).getByRole("button").first().click();
+  await pg.waitForTimeout(300);
+  const calc8 = parseFloat(await pg.getByTestId(`extra-final-${k}-8`).innerText());
+  await pg.getByRole("button", { name: "Editează" }).first().click();
+  await pg.getByLabel("Introduceți procentul de reducere pentru Cetuximab").fill("20");
+  await pg.waitForTimeout(200);
+  check("reducere în ziua 1: avertisment pentru zilele 8 și 15", /redusă cu 20%.*ziua 8 și ziua 15/.test(await pg.getByTestId(`extra-reduction-warning-${k}`).innerText()));
+  const d8 = Math.round(calc8 * 0.8 * 10) / 10;
+  await pg.getByTestId(`extra-dose-${k}-8`).fill(String(d8));
+  await pg.waitForTimeout(200);
+  check("după modificarea zilei 8: avertismentul rămâne doar pentru ziua 15", /ziua 15/.test(await pg.getByTestId(`extra-reduction-warning-${k}`).innerText()) && !/ziua 8/.test(await pg.getByTestId(`extra-reduction-warning-${k}`).innerText()));
+  await pg.getByRole("button", { name: "Salvează", exact: true }).first().click();
+  await pg.waitForTimeout(300);
+  check("doza zilei 8 salvată", (await pg.getByTestId(`extra-final-${k}-8`).innerText()).startsWith(d8.toFixed(1)));
+  await generate(pg);
+  const st = await stored(pg);
+  const s8 = st.s.find((x) => x.day === 8);
+  const cet = s8?.drugs?.find((x) => x.name === "Cetuximab");
+  check("fișa salvată a zilei 8 are doza modificată (pentru farmacie)", !!cet && Math.abs(cet.dose - d8) < 0.01, JSON.stringify(cet));
+  const s15 = st.s.find((x) => x.day === 15)?.drugs?.find((x) => x.name === "Cetuximab");
+  check("fișa zilei 15 are doza calculată (nemodificată)", !!s15 && Math.abs(s15.dose - calc8) < 0.01, JSON.stringify(s15));
+  check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
 
 console.log(failures ? `${failures} verificări eșuate` : "toate verificările au trecut");
 process.exit(failures ? 1 : 0);

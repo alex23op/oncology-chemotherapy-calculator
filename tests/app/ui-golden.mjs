@@ -43,12 +43,12 @@ const RENAL_EXPECT = {
     0: [/^Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL\/min/],
     1: [/^Atenție: la clearance-ul creatininei de 17 mL\/min datele din aplicație indică o reducere de 25%/],
   },
-  // U06, 38 mL/min: oxaliplatină 30–60 → nimic; capecitabină 1000 mg/m² la 30–50 → doar verificare
-  U06: { 0: [], 1: [/^Atenție: la clearance-ul creatininei de 38 mL\/min, Capecitabine: la doza de start de 1000 mg\/m² nu se reduce doza/] },
-  // U10, 49 mL/min: cisplatină contraindicată sub 60 (era reducere 50%); etopozid → reducere 25%
+  // U06, 37,6 mL/min: oxaliplatină 30–60 → nimic; capecitabină 1000 mg/m² la 30–50 → doar verificare
+  U06: { 0: [], 1: [/^Atenție: la clearance-ul creatininei de 37,6 mL\/min, Capecitabine: la doza de start de 1000 mg\/m² nu se reduce doza/] },
+  // U10, 49,3 mL/min: cisplatină contraindicată sub 60 (era reducere 50%); etopozid → reducere 25%
   U10: {
-    0: [/^Atenție: medicamentul este contraindicat la clearance-ul creatininei de 49 mL\/min/],
-    1: [/^Atenție: la clearance-ul creatininei de 49 mL\/min datele din aplicație indică o reducere de 25%/],
+    0: [/^Atenție: medicamentul este contraindicat la clearance-ul creatininei de 49,3 mL\/min/],
+    1: [/^Atenție: la clearance-ul creatininei de 49,3 mL\/min datele din aplicație indică o reducere de 25%/],
   },
 };
 /** Diferențele decise, aplicate pe ambele părți. */

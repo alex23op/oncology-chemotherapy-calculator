@@ -9,6 +9,8 @@ export type RenalKind = "contraindicated" | "notRecommended" | "reduce" | "doseP
 export interface RenalBand {
   min?: number;
   max: number;
+  /** banda include și valoarea `max` („până la 50 inclusiv”) */
+  maxInclusive?: boolean;
   kind: RenalKind;
   factor?: number;
   value?: number;
@@ -28,7 +30,7 @@ export const hasRenalRule = (name: string): boolean => Object.prototype.hasOwnPr
 const num = (x: number, digits = 1) => String(Math.round(x * 10 ** digits) / 10 ** digits).replace(".", ",");
 
 function applies(b: RenalBand, d: Pick<Drug, "dosage" | "unit" | "route">, c: number): boolean {
-  if (!((b.min === undefined || c >= b.min) && c < b.max)) return false;
+  if (!((b.min === undefined || c >= b.min) && (b.maxInclusive ? c <= b.max : c < b.max))) return false;
   const w = b.when;
   if (!w) return true;
   const dose = parseFloat(String(d.dosage));
@@ -42,11 +44,13 @@ function applies(b: RenalBand, d: Pick<Drug, "dosage" | "unit" | "route">, c: nu
 /** Banda care se aplică, sau null (fără regulă, clearance necunoscut sau peste toate benzile). */
 export function renalBand(d: Pick<Drug, "name" | "dosage" | "unit" | "route">, crcl: number): RenalBand | null {
   if (!(crcl > 0)) return null;
-  const c = Math.round(crcl);
+  // Decizia medicului (05.12.2026): orice valoare sub prag intră în bandă (29,6 e „sub 30”),
+  // deci se compară valoarea exactă, nu cea rotunjită.
+  const c = crcl;
   return (RENAL_DECISIONS.rules[d.name] || []).find((b) => applies(b, d, c)) ?? null;
 }
 
-const generalText = (name: string, c: number) => `Aplicația nu are regulă renală pentru ${name}; la clearance-ul creatininei de ${c} mL/min verifică RCP/protocolul.`;
+const generalText = (name: string, c: string) => `Aplicația nu are regulă renală pentru ${name}; la clearance-ul creatininei de ${c} mL/min verifică RCP/protocolul.`;
 
 export interface RenalInput {
   crcl: number;
@@ -69,7 +73,8 @@ export function renalWarnings(d: Drug, calculated: number, p: RenalInput): strin
         `Clearance-ul creatininei este necunoscut: ajustarea renală pentru ${d.name} nu a fost evaluată. Completează creatinina, vârsta, greutatea și sexul.`,
       );
   } else if (calculated > 0) {
-    const c = Math.round(p.crcl);
+    // trunchiat la o zecimală, ca mesajul să nu arate pragul (49,96 → 49,9, nu 50)
+    const c = String(Math.floor(p.crcl * 10) / 10).replace(".", ",");
     const b = renalBand(d, p.crcl);
     if (b) {
       switch (b.kind) {
@@ -98,7 +103,7 @@ export function renalWarnings(d: Drug, calculated: number, p: RenalInput): strin
           w.push(generalText(d.name, c));
           break;
       }
-    } else if (!rule && c < RENAL_DECISIONS.generalWarningBelow && !new RegExp(RENAL_DECISIONS.generalExemptNamePattern, "i").test(String(d.name).trim())) {
+    } else if (!rule && p.crcl < RENAL_DECISIONS.generalWarningBelow && !new RegExp(RENAL_DECISIONS.generalExemptNamePattern, "i").test(String(d.name).trim())) {
       w.push(generalText(d.name, c));
     }
   }
