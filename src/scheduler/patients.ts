@@ -1,18 +1,9 @@
 // @ts-nocheck – cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
-// Pacienții salvați (onco_patients_v1), ca în calculator.
+// Pacienții salvați (onco_patients_v1): citirea și salvarea din src/core/patients (H9), ca în
+// calculator; combinarea la importul unui fișier e a programatorului.
 
-var PATIENTS_KEY = "onco_patients_v1";
-function loadPatients(storage = localStorage) {
-  try {
-    const v = JSON.parse(storage.getItem(PATIENTS_KEY) || "[]");
-    return Array.isArray(v) ? v.filter((x) => !!x && typeof x === "object" && typeof x.id === "string" && !!x.id) : [];
-  } catch {
-    return [];
-  }
-}
-function savePatients(list, storage = localStorage, max = 2e3) {
-  storage.setItem(PATIENTS_KEY, JSON.stringify(list.slice().sort((a, b) => a.savedAt - b.savedAt).slice(-max)));
-}
+import { PATIENTS_KEY, loadPatients, savePatients } from "@/core/patients";
+
 function mergePatients(local, incoming) {
   const out = /* @__PURE__ */ new Map();
   local.forEach((p) => out.set(p.id, p));

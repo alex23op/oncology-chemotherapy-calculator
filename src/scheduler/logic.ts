@@ -1,5 +1,11 @@
 // @ts-nocheck – cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
 // Logica programărilor: date, locuri libere, scadențe, alerte, istoric, combinarea datelor.
+// Datele programărilor, locul liber și datele calendaristice vin din src/core/appointments (H9):
+// aceeași implementare ca în calculator.
+import { active as act, addDays as addD, blocked as blockAt, bedFree, findSlot, isPendingProposal as isProposed, normalizeAppts as normalizeCore, overlaps, STATUSES, weekend as isWeekend } from "@/core/appointments";
+import { nameKey as pk } from "@/core/text";
+/** Lista curățată (id unic, câmpuri cu tipul corect). */
+const normalizeAppts = (raw) => normalizeCore(raw);
 
 var LUNI = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
 var ZILE = ["Luni", "Mar\u021Bi", "Miercuri", "Joi", "Vineri", "S\xE2mb\u0103t\u0103", "Duminic\u0103"];
@@ -18,11 +24,6 @@ var p2 = (n) => (n < 10 ? "0" : "") + n;
 var iso = (Y, M, D) => Y + "-" + p2(M + 1) + "-" + p2(D);
 var todayIso = (now = /* @__PURE__ */ new Date()) => iso(now.getFullYear(), now.getMonth(), now.getDate());
 var daysFrom = (k, today2) => Math.round((+/* @__PURE__ */ new Date(k + "T00:00:00") - +/* @__PURE__ */ new Date(today2 + "T00:00:00")) / 864e5);
-var addD = (k, n) => {
-  const d = /* @__PURE__ */ new Date(k + "T00:00:00");
-  d.setDate(d.getDate() + n);
-  return iso(d.getFullYear(), d.getMonth(), d.getDate());
-};
 var fmt = (d) => {
   const a = d.split("-");
   return a[2] + "." + a[1];
@@ -41,15 +42,7 @@ var endT = (a) => {
 };
 var esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 var nz = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-var pk = (c) => nz(String(c || "").trim().replace(/\s+/g, " "));
-var isProposed = (a) => a.pr === true && a.st === "programat";
-var act = (a) => a.st !== "anulat" && a.st !== "amanat";
 var byDateTime = (a, b) => a.da + a.ti < b.da + b.ti ? -1 : a.da + a.ti > b.da + b.ti ? 1 : 0;
-var overlaps = (o, a) => {
-  const s = mins(o.ti), e = s + (+o.dur || 0);
-  return a.id !== o.id && a.da === o.da && act(a) && mins(a.ti) < e && mins(a.ti) + +a.dur > s;
-};
-var bedFree = (all, o, b) => !all.some((a) => a.tip === "Cur\u0103" && +a.loc === b && overlaps(o, a));
 function laneLayout(list) {
   const ends = [], rows = [];
   list.slice().sort((a, b) => mins(a.ti) - mins(b.ti)).forEach((a) => {
@@ -105,36 +98,10 @@ function dueList(A2, t) {
   return out.sort((a, b) => a.d < b.d ? -1 : 1);
 }
 var analysisAlerts = (A2, today2) => A2.filter((a) => a.st === "programat" && a.an && a.an.some((x) => !x.d) && daysFrom(a.da, today2) <= 3).sort((a, b) => a.da < b.da ? -1 : 1);
-var blockAt = (blocks, k) => blocks.filter((r) => k >= r.a && k <= r.b)[0];
-var isWeekend = (k) => {
-  const d = (/* @__PURE__ */ new Date(k + "T00:00:00")).getDay();
-  return d === 0 || d === 6;
-};
 function weekDays(k) {
   const d = /* @__PURE__ */ new Date(k + "T00:00:00");
   const mon = addD(k, -((d.getDay() + 6) % 7));
   return Array.from({ length: 7 }, (_, i) => addD(mon, i));
-}
-function findSlot(all, q) {
-  var _a, _b, _c, _d;
-  const open = (_a = q.openMin) != null ? _a : 7 * 60, close = (_b = q.closeMin) != null ? _b : 18 * 60, max = (_c = q.maxShift) != null ? _c : 14;
-  const pref = mins(q.ti);
-  const times = [];
-  for (let t = open; t + q.dur <= close; t += 30) times.push(t);
-  if (!times.includes(pref) && pref + q.dur <= 1440) times.push(pref);
-  times.sort((a, b) => Math.abs(a - pref) - Math.abs(b - pref) || a - b);
-  const hhmm = (m2) => p2(Math.floor(m2 / 60)) + ":" + p2(m2 % 60);
-  for (let shift = 0; shift <= max; shift++) {
-    const da = addD(q.target, shift);
-    if (((_d = q.skipWeekends) != null ? _d : true) && isWeekend(da)) continue;
-    if (q.blocks && blockAt(q.blocks, da)) continue;
-    for (const t of times) {
-      const probe = { id: "__probe", cod: q.cod, tip: "Cur\u0103", dur: q.dur, da, ti: hhmm(t), nt: "", st: "programat", mo: "", loc: 0, trat: "", prot: "", cn: 0, an: [] };
-      if (all.some((a) => pk(a.cod) === pk(q.cod) && overlaps(probe, a))) continue;
-      for (let b = 1; b <= q.beds; b++) if (bedFree(all, probe, b)) return { da, ti: probe.ti, loc: b, shift };
-    }
-  }
-  return null;
 }
 var nextTarget = (done) => addD(done.da, done.iv || 21);
 function planSeries(all, last, total, o) {
@@ -175,48 +142,8 @@ function backupStatus(lastTs, now, count, maxDays = 7) {
   return { due: days >= maxDays, never: false, days };
 }
 var dayAppts = (A2, k) => A2.filter((a) => a.da === k && act(a)).sort((a, b) => mins(a.ti) - mins(b.ti));
-var STATUSES = ["programat", "efectuat", "redus", "amanat", "anulat"];
 var RE_DATE = /^\d{4}-\d{2}-\d{2}$/;
 var RE_TIME = /^\d{1,2}:\d{2}$/;
-function normalizeAppts(raw) {
-  var _a, _b, _c, _d, _e, _f;
-  const list = Array.isArray(raw) ? raw : [];
-  const seen = /* @__PURE__ */ new Set();
-  const ok = [];
-  for (const r of list) {
-    if (!r || typeof r !== "object") continue;
-    const a = r;
-    if (typeof a.da !== "string" || !RE_DATE.test(a.da) || typeof a.ti !== "string" || !RE_TIME.test(a.ti)) continue;
-    let id = String((_a = a.id) != null ? _a : "").replace(/[^\w.-]/g, "");
-    if (!id || seen.has(id)) id = "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    seen.add(id);
-    ok.push({
-      ...a,
-      id,
-      cod: String((_b = a.cod) != null ? _b : ""),
-      tip: ["Cur\u0103", "Consulta\u021Bie", "Imagistic\u0103", "Analize"].indexOf(String(a.tip)) > -1 ? String(a.tip) : "Consulta\u021Bie",
-      dur: +a.dur > 0 ? +a.dur : 30,
-      da: a.da,
-      ti: a.ti.length === 4 ? "0" + a.ti : a.ti,
-      nt: String((_c = a.nt) != null ? _c : ""),
-      st: STATUSES.includes(String(a.st)) ? String(a.st) : "programat",
-      mo: String((_d = a.mo) != null ? _d : ""),
-      loc: +a.loc || 0,
-      trat: Object.prototype.hasOwnProperty.call(TR, String(a.trat)) ? String(a.trat) : "",
-      prot: String((_f = a.prot) != null ? _f : ""),
-      cn: +a.cn || 0,
-      cyn: +a.cyn > 0 ? Math.floor(+a.cyn) : 0,
-      iv: +a.iv > 0 ? Math.floor(+a.iv) : void 0,
-      rv: a.rv == null || a.rv === "" || !(+a.rv >= 0) ? void 0 : Math.floor(+a.rv),
-      fin: !!a.fin,
-      tox: cleanTox(a.tox),
-      cln: typeof a.cln === "string" ? a.cln : "",
-      pr: a.pr === true ? true : void 0,
-      an: Array.isArray(a.an) ? a.an.filter((x) => x && typeof x.n === "string").map((x) => ({ n: x.n, d: !!x.d })) : []
-    });
-  }
-  return { ok, skipped: list.length - ok.length };
-}
 var TOX = [
   ["nausea", "Grea\u021B\u0103"],
   ["vomit", "V\u0103rs\u0103turi"],

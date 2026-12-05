@@ -7,6 +7,7 @@ import * as L from "../logic";
 import * as S from "../sheets";
 import * as C from "../cumulative";
 import * as P from "../patients";
+import { DRUG_LIMITS } from "../../core/data";
 
 const G = readGolden("scheduler/scheduler-functions.json");
 const { appts, sheets, prior, limits } = G.inputs;
@@ -86,7 +87,11 @@ describe("programatorul: funcțiile, identice cu versiunea actuală", () => {
     check("weekDays", m.weekDays.map(([d]: any) => [d, L.weekDays(d)]), m.weekDays);
     check("isWeekend", m.isWeekend.map(([d]: any) => [d, L.isWeekend(d)]), m.isWeekend);
     check("isFinal", [appts[0], appts[11], { fin: true }, { cn: 7, cyn: 6 }].map((a) => L.isFinal(a)), m.isFinal);
-    check("TOX", { TOX: L.TOX, STATUSES: L.STATUSES, ANTHRA: C.ANTHRA, drugLimits: S.drugLimits }, { TOX: m.TOX, STATUSES: m.STATUSES, ANTHRA: m.ANTHRA, drugLimits: m.drugLimits });
+    check("TOX", { TOX: L.TOX, STATUSES: L.STATUSES, ANTHRA: C.ANTHRA }, { TOX: m.TOX, STATUSES: m.STATUSES, ANTHRA: m.ANTHRA });
+    // limitele de doză ale programatorului sunt acum cele din src/core/data; pentru cumulative contează
+    // doar doza maximă cumulativă, care nu s-a schimbat
+    const cum = (lim: Record<string, any>) => Object.fromEntries(Object.entries(lim).filter(([, v]) => v.maxCumulative).map(([k, v]) => [k, [v.maxCumulative, v.unit]]));
+    check("maxCumulative", cum(DRUG_LIMITS), cum(m.drugLimits));
     const more = R.more;
     const probe = { id: "p", da: "2026-12-07", ti: "09:00", dur: 60 };
     check("nextTarget", appts.filter((a: any) => a.st === "efectuat" || a.st === "redus").map((a: any) => [a.id, L.nextTarget(a)]), more.nextTarget);
