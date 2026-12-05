@@ -141,6 +141,8 @@ export default function PatientForm() {
   const { t } = useTranslation();
   const { state, setPatientData } = usePersistence();
   const [form, setForm] = useState<Form>(() => formFrom(state.patientData));
+  const stateRef = useRef(state.patientData);
+  stateRef.current = state.patientData;
   const [validation, setValidation] = useState<Validation>({ isValid: true, errors: [], warnings: [] });
   const timer = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -151,12 +153,21 @@ export default function PatientForm() {
       if ((field === "firstName" || field === "lastName") && typeof value == "string") v = sanitizeName(value);
       else if (typeof value == "string") v = sanitizeText(value);
       const next = { ...form, [field]: v };
-      const withName = { ...next, fullName: fullName(next.firstName, next.lastName) };
+      const withName: Form & { fullName: string } = { ...next, fullName: fullName(next.firstName, next.lastName) };
       setForm(withName);
       const bsa = next.weight && next.height ? bsaOf(next) : 0;
       const crcl = crclOf(next);
       const effectiveBsa = next.bsaCapEnabled ? Math.min(bsa, 2) : bsa;
-      setPatientData({ ...withName, bsa, creatinineClearance: crcl, effectiveBsa });
+      // Ciclul și datele tratamentului țin de pasul 5 (și de legătura din programator, O19):
+      // formularul le scrie doar dacă lipsesc, ca să nu readucă o valoare veche.
+      const { cycleNumber, treatmentDate, nextCycleDate, ...rest } = withName;
+      const cur = stateRef.current || {};
+      const own = {
+        ...(cur.cycleNumber === undefined ? { cycleNumber } : {}),
+        ...(cur.treatmentDate === undefined ? { treatmentDate } : {}),
+        ...(!("nextCycleDate" in cur) ? { nextCycleDate } : {}),
+      };
+      setPatientData({ ...rest, ...own, bsa, creatinineClearance: crcl, effectiveBsa });
       clearTimeout(timer.current);
       timer.current = setTimeout(() => {
         try {

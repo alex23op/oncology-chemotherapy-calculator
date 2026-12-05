@@ -13,7 +13,7 @@
     "test:core": "vitest run --config vitest.core.config.ts",
     "test:core:diff": "node tests/oracle/build-harness.mjs && node tests/oracle/diff/run-diff.mjs",
     "test:dom": "node tests/oracle/dom-compare.mjs dist-single/oncologie.html",
-    "test:app": "node tests/app/patient-form.mjs dist-single/oncologie.html"
+    "test:app": "node tests/app/patient-form.mjs dist-single/oncologie.html && node tests/app/doses-treatment.mjs dist-single/oncologie.html"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",

@@ -33,6 +33,7 @@ import RegimenSelector from "../steps/RegimenSelector";
 import RiskCard from "../steps/support/RiskCard";
 import SupportiveSelection, { type Grouping } from "../steps/support/SupportiveSelection";
 import DoseCalculator from "../steps/doses/DoseCalculator";
+import TreatmentDetails from "../steps/TreatmentDetails";
 import SchedulerBox from "../steps/doses/SchedulerBox";
 import StepBoundary from "../components/StepBoundary";
 import { Section, Stepper, WizardProvider, useWizard } from "../wizard/Wizard";
@@ -416,7 +417,10 @@ function WizardContent() {
         </StepBoundary>
       </Section>
       <Section id="treatment" title={t("wizard.steps.treatment", { defaultValue: "Treatment details" })}>
-        <div className="text-sm text-muted-foreground">Pasul se construiește în etapa 2b.</div>
+        {/* O20: pasul 5 nu mai trece singur la pasul 6. */}
+        <StepBoundary name="Detalii tratament">
+          <TreatmentDetails selectedRegimen={regimen} addToScheduler={addToScheduler} onAddToSchedulerChange={setAddToScheduler} />
+        </StepBoundary>
       </Section>
       <Section id="review" title={t("wizard.steps.review", { defaultValue: "Review & Print" })}>
         <div className="text-sm text-muted-foreground">

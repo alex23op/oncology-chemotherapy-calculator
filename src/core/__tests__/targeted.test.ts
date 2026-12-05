@@ -39,7 +39,9 @@ describe("targeted boundaries equal the oracle", () => {
       const cn = c.cycleNumber === "__undefined__" ? undefined : c.cycleNumber;
       const d = { fullName: "Popescu Ion", cnp: "1960515400012", weight: "80", height: "178", age: "60", creatinine: "1", cycleNumber: cn };
       const r = generateSheet({ patient: d, computed: X, shown: X, stale: false, regimen: t, bsa: 1.98, weight: 80, crcl: 88.89, age: "60", height: "178", sex: "male", supportiveData: null, confirm: () => true });
-      expect(r.ok && diff(plain((r as any).sheet.patient), c.patient)).toEqual([]);
+      // O17 (decis 04.12.2026): numărul ciclului ajunge pe fișă ca număr („3” -> 3).
+      const want = { ...c.patient, cycleNumber: Number(c.patient.cycleNumber) || 1 };
+      expect(r.ok && diff(plain((r as any).sheet.patient), want)).toEqual([]);
     }
   });
 });

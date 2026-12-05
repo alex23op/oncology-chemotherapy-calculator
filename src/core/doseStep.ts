@@ -168,7 +168,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
       fullName: d.fullName,
       cnp: d.cnp,
       foNumber: d.foNumber,
-      cycleNumber: d.cycleNumber || 1,
+      cycleNumber: Number(d.cycleNumber) || 1, // O17: ca număr (datele vechi pot avea text)
       treatmentDate: d.treatmentDate,
       nextCycleDate: d.nextCycleDate,
       age: g.age,

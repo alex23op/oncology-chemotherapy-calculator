@@ -154,6 +154,18 @@ const SCREENS = {
   },
   // Pasul 4: AC-T (mai multe volume la doxorubicină), editarea, carboplatin (AUC), niraparib
   // (doză de ales din interval).
+  // Pasul 5: fără „salt automat”, ca versiunea actuală să nu treacă singură la pasul 6 (O20).
+  async step5_act(pg) {
+    await pg.evaluate(() => localStorage.setItem("smartNavSettings", JSON.stringify({ autoCollapseEnabled: true, autoJumpEnabled: false, calendarFirst: false })));
+    await pg.reload();
+    await vault(pg);
+    await pg.waitForTimeout(800);
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Breast Cancer", "AC-T (Neoadjuvant)");
+    await step(pg, "5.");
+    await pg.waitForTimeout(600);
+    return pg.evaluate(SERIALIZE, "main");
+  },
   async step4_act(pg) {
     await fillPatient(pg);
     await chooseRegimen(pg, "Breast Cancer", "AC-T (Neoadjuvant)");

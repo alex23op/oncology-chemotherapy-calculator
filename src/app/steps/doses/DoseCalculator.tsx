@@ -74,7 +74,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const p = effectiveBsa(bsa, d?.bsaCapEnabled);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Line[]>([]);
-  const cycle = d?.cycleNumber || 1;
+  const cycle = Number(d?.cycleNumber) || 1; // O17: numărul ciclului ca număr
   const workKey = doseWorkKey(d, t?.id);
   const inputsKey = doseInputsKey(p, n, i, s);
   const stored = state.doseWork && state.doseWork.key === workKey ? state.doseWork : undefined;
