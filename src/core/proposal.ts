@@ -300,7 +300,7 @@ export function withdrawProposal(id: string, store: Store = localStorage, now: (
   return true;
 }
 
-// ---- Vizitele din zilele 8 și 15 (cetuximab săptămânal, 05.12.2026) -----------------------------
+// ---- Vizitele din zilele 8 și 15 (cetuximab săptămânal, paclitaxel + cetuximab; 05.12.2026) -----------------------------
 
 export interface ExtraDayResult {
   day: number;
@@ -315,7 +315,7 @@ export interface ExtraDayResult {
  * de medic nu se mai schimbă; o propunere încă neconfirmată se înlocuiește (replaceIds).
  */
 export function proposeExtraDays(
-  treatment: { patient?: Record<string, any>; regimen?: { id?: string; name?: string }; extraSheets?: { day: number; visitMinutes?: number }[] },
+  treatment: { patient?: Record<string, any>; regimen?: { id?: string; name?: string }; extraSheets?: { day: number; visitMinutes?: number; drugNames?: string[] }[] },
   store: Store = localStorage,
   o: ProposalOptions & { replaceIds?: Record<number, string> } = {},
 ): ExtraDayResult[] {
@@ -358,7 +358,7 @@ export function proposeExtraDays(
       dur,
       da: slot.da,
       ti: slot.ti,
-      nt: `Cetuximab – ziua ${x.day} a ciclului ${cycle}`,
+      nt: `${x.drugNames?.length ? x.drugNames.join(" + ") : "Cetuximab"} – ziua ${x.day} a ciclului ${cycle}`,
       st: "programat",
       mo: "",
       loc: slot.loc,

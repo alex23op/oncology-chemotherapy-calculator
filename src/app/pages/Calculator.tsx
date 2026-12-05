@@ -447,7 +447,7 @@ function WizardContent() {
     lastToast.current = sig;
     if (extraMsg)
       radixToast({
-        title: "Vizitele pentru cetuximab au fost propuse în programator",
+        title: "Vizitele din zilele 8/15 au fost propuse în programator",
         description: `${extraMsg}. Rămân „de confirmat” până le confirmi în programator.`,
       });
     if (k.status === "ok")

@@ -219,13 +219,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
           solvent: q.selectedSolventType || q.solvent || "Normal Saline 0.9%",
           // Volumul pe fișă: singurul volum al schemei; la mai multe volume, doar cel ales explicit
           // la „Calcul doze” (O15). Fără alegere, ca acum: nu se tipărește.
-          volume: Array.isArray(q.drug.availableVolumes)
-            ? q.drug.availableVolumes.length === 1
-              ? q.drug.availableVolumes[0]
-              : q.volumeChosen && q.drug.availableVolumes.length > 1
-                ? q.selectedVolume
-                : undefined
-            : undefined,
+          volume: sheetVolume(q),
         }))
       : [],
     premedications: groupPremedications(sd.selectedAntiemetics || [], sd.selectedPremedications || []),
@@ -281,8 +275,10 @@ export function extraDoseReductionWarning(q: DrugCalculation): { percent: number
 /** Fișa separată a unei zile 8/15: medicamentele zilei (doza de întreținere) și premedicația ei. */
 export interface ExtraSheet {
   day: number;
-  /** durata vizitei în programator (minute): durata administrării de întreținere */
+  /** durata vizitei în programator (minute): suma administrărilor din ziua respectivă */
   visitMinutes: number;
+  /** numele medicamentelor zilei, pentru nota vizitei din programator */
+  drugNames: string[];
   calculatedDrugs: Record<string, unknown>[];
   premedications: ReturnType<typeof groupPremedications>;
   solventGroups: { groups: unknown[]; individual: unknown[] };
@@ -291,12 +287,21 @@ export interface ExtraSheet {
 const hasPremed = (x: ExtraSheet) =>
   Object.values(x.premedications).some((l) => Array.isArray(l) && l.length > 0) || x.solventGroups.groups.length > 0 || x.solventGroups.individual.length > 0;
 
+/** Volumul pe fișă: singurul volum al schemei; la mai multe volume, doar cel ales explicit (O15). */
+function sheetVolume(q: DrugCalculation): number | undefined {
+  const v = q.drug.availableVolumes;
+  if (!Array.isArray(v)) return undefined;
+  if (v.length === 1) return v[0];
+  return q.volumeChosen && v.length > 1 ? q.selectedVolume : undefined;
+}
+
 /** Minutele administrării de întreținere din textul duratei („60 minutes (maintenance)”), altfel 60. */
 export function maintenanceMinutes(text: unknown): number {
   const t = String(text || "");
-  const m = t.match(/(\d+)\s*min\w*\s*\((maintenance|întreținere)\)/i) || t.match(/^\s*(\d+)\s*min/i);
+  // și textul modificat în română: „90 de minute”, „2 ore”, „1,5 ore”
+  const m = t.match(/(\d+)\s*(?:de\s+)?min\w*\s*\((maintenance|întreținere)\)/i) || t.match(/^\s*(\d+)\s*(?:de\s+)?min/i);
   if (m) return Number(m[1]);
-  const h = t.match(/^\s*(\d+(?:[.,]\d+)?)\s*h/i);
+  const h = t.match(/^\s*(\d+(?:[.,]\d+)?)\s*(?:de\s+)?(?:h|or[eă])/i);
   return h ? Math.round(parseFloat(h[1].replace(",", ".")) * 60) : 60;
 }
 
@@ -315,6 +320,7 @@ function extraSheetsFor(
         ({
           day: x.day,
           visitMinutes: 0,
+          drugNames: [],
           calculatedDrugs: [],
           premedications: groupPremedications(own.selectedAntiemetics || [], []),
           solventGroups: (own.groupedPremedications as ExtraSheet["solventGroups"]) || { groups: [], individual: [] },
@@ -333,8 +339,12 @@ function extraSheetsFor(
         adjustmentNotes: notes && displayText ? displayText(notes) : notes,
         administrationDuration: q.administrationDuration || q.drug.administrationDuration,
         solvent: q.selectedSolventType || q.solvent || "Normal Saline 0.9%",
+        // volumul ca în ziua 1 (paclitaxel 500 mL)
+        volume: sheetVolume(q),
       });
-      e.visitMinutes = Math.max(e.visitMinutes, maintenanceMinutes(q.administrationDuration || q.drug.administrationDuration));
+      // medicamentele zilei se administrează unul după altul (ziua 15: paclitaxel, apoi cetuximab)
+      e.visitMinutes += maintenanceMinutes(q.administrationDuration || q.drug.administrationDuration);
+      e.drugNames.push(displayText ? displayText(q.drug.name) : q.drug.name);
       byDay.set(x.day, e);
     }
   }

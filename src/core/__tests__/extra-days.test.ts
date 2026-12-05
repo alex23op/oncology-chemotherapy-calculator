@@ -86,6 +86,39 @@ describe("zilele 8/15 de cetuximab", () => {
     // reducere sub 1% în ziua 1 (rotunjire): fără avertisment
     expect(extraDoseReductionWarning(applyDoseEdit(X, i, "finalDose", "491").lines[i])).toBeNull();
   });
+  it("paclitaxel + cetuximab (28 de zile): ziua 8 doar paclitaxel, ziua 15 paclitaxel + cetuximab 500 mg/m²", () => {
+    const t = REG.get("00696a")!;
+    expect(possibleExtraDays(t)).toEqual([8, 15]);
+    const r = gen("00696a", {}, {
+      selectedAntiemetics: [],
+      extraDays: { "8": { selectedAntiemetics: [dex] }, "15": { selectedAntiemetics: [dex] } },
+    }) as any;
+    expect(r.ok).toBe(true);
+    expect(r.sheet.calculatedDrugs.map((d: any) => [d.name, d.day, d.finalDose])).toEqual([
+      ["Paclitaxel", "Day 1", 158.4],
+      ["Cetuximab", "Day 1", 990],
+    ]);
+    const [d8, d15] = r.sheet.extraSheets;
+    expect(d8.calculatedDrugs.map((d: any) => [d.name, d.dosage, d.day, d.finalDose])).toEqual([["Paclitaxel", "80", "Day 8", 158.4]]);
+    expect(d15.calculatedDrugs.map((d: any) => [d.name, d.dosage, d.day, d.finalDose])).toEqual([
+      ["Paclitaxel", "80", "Day 15", 158.4],
+      ["Cetuximab", "500", "Day 15", 990],
+    ]);
+    // vizita: administrările una după alta (60 + 60 de minute în ziua 15)
+    expect([d8.visitMinutes, d15.visitMinutes]).toEqual([60, 120]);
+    expect([d8.drugNames, d15.drugNames]).toEqual([["Paclitaxel"], ["Paclitaxel", "Cetuximab"]]);
+    // volumul paclitaxelului, ca în ziua 1
+    expect(d8.calculatedDrugs[0].volume).toBe(500);
+    expect(r.sheet.calculatedDrugs[0].volume).toBe(500);
+    const store = new Mem();
+    store.setItem(APPTS_KEY, JSON.stringify([{ id: "d1", cod: "Popescu Ion", tip: "Cură", dur: 240, da: "2026-12-07", ti: "09:30", st: "programat", pid: "00696a", cn: 2, loc: 1 }]));
+    let n = 0;
+    const res = proposeExtraDays({ patient, regimen: t, extraSheets: r.sheet.extraSheets }, store as any, { newId: () => "p" + ++n, now: () => 1 });
+    expect(res.map((x) => [x.day, x.status, x.appt?.da, x.appt?.dur, x.appt?.nt])).toEqual([
+      [8, "ok", "2026-12-14", 60, "Paclitaxel – ziua 8 a ciclului 2"],
+      [15, "ok", "2026-12-21", 120, "Paclitaxel + Cetuximab – ziua 15 a ciclului 2"],
+    ]);
+  });
   it("dozele salvate înainte de schimbare (fără doza calculată a zilelor 8/15) își păstrează referința", () => {
     const t = REG.get("gi-colorectal-011")!;
     const i = t.drugs.findIndex((d) => d.name === "Cetuximab");
@@ -112,6 +145,9 @@ describe("zilele 8/15 de cetuximab", () => {
     expect(r.ok && "extraSheets" in r.sheet).toBe(false);
     const a = gen("ac-t-neoadj", {}) as any;
     expect("extraSheets" in a.sheet).toBe(false);
+  });
+  it("durata vizitei: și textul modificat în română", () => {
+    expect(["90 de minute", "2 ore", "1,5 ore", "1 oră", "45 min"].map(maintenanceMinutes)).toEqual([90, 120, 90, 60, 45]);
   });
   it("durata vizitei: întreținerea din textul duratei, altfel 60 de minute", () => {
     expect(maintenanceMinutes("120 minutes (loading), 60 minutes (maintenance)")).toBe(60);

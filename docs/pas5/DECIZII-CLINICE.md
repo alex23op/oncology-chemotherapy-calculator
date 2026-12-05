@@ -92,3 +92,8 @@ schimba după testare.
    clearance-ul trunchiat la o zecimală (49,96 apare 49,9). Avertismentul pentru zilele 8/15 apare
    de la o reducere de 1% a dozei din ziua 1; o doză 8/15 lipsă oprește generarea, iar o doză 8/15
    peste limită cere confirmare, ca la ziua 1.
+4. **Paclitaxel + cetuximab (00696a, 28 de zile):** ciclul 2 începe în ziua 29. Ziua 8 (paclitaxel
+   80 mg/m²) și ziua 15 (paclitaxel 80 mg/m² + cetuximab 500 mg/m²) au fișe separate, pe pagini
+   diferite, și vizite propuse „de confirmat” în programator. Fișa zilei 1 are doar ziua 1.
+   Durata vizitei: suma administrărilor zilei (ziua 8: 60 de minute; ziua 15: 60 + 60 = 120).
+   Premedicația zilelor 8/15 pornește goală, ca la celelalte scheme.

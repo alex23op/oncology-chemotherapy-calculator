@@ -325,6 +325,31 @@ const stored = (pg) => pg.evaluate(() => ({ s: JSON.parse(localStorage.getItem("
   check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
   await app.close();
 }
+// Paclitaxel + cetuximab (28 de zile): fișe și vizite pentru ziua 8 (paclitaxel) și 15 (paclitaxel + cetuximab).
+{
+  const app = await open("#/?regimen=00696a");
+  const pg = app.page;
+  await fillPatient(pg);
+  await pg.waitForTimeout(800);
+  await step(pg, "3.");
+  const tabs = await pg.getByRole("tab").allInnerTexts();
+  check("pasul 3: tab-uri pentru ziua 1, 8 și 15", ["Ziua 1", "Ziua 8", "Ziua 15"].every((x) => tabs.some((t) => t.includes(x))), JSON.stringify(tabs));
+  await step(pg, "4.");
+  const k = (await pg.locator("h4").allInnerTexts()).findIndex((x) => x === "Paclitaxel");
+  check("paclitaxel: zilele 8 și 15 afișate", (await pg.getByTestId(`extra-days-${k}`).innerText()).includes("Ziua 15"));
+  await generate(pg);
+  const st = await stored(pg);
+  const a8 = st.a.find((x) => x.zi === 8), a15 = st.a.find((x) => x.zi === 15);
+  check("vizita zilei 8: paclitaxel, 60 de minute, de confirmat", !!a8 && a8.pr && a8.dur === 60 && /^Paclitaxel – ziua 8/.test(a8.nt), JSON.stringify(a8));
+  check("vizita zilei 15: paclitaxel + cetuximab, 120 de minute", !!a15 && a15.dur === 120 && /^Paclitaxel \+ Cetuximab – ziua 15/.test(a15.nt), JSON.stringify(a15));
+  const s8 = st.s.find((x) => x.day === 8), s15 = st.s.find((x) => x.day === 15), s1 = st.s.find((x) => !x.day || x.day === 1);
+  check("fișa zilei 8: doar paclitaxel", JSON.stringify(s8?.drugs?.map((x) => x.name)) === '["Paclitaxel"]', JSON.stringify(s8?.drugs));
+  check("fișa zilei 15: paclitaxel și cetuximab", JSON.stringify(s15?.drugs?.map((x) => x.name)) === '["Paclitaxel","Cetuximab"]', JSON.stringify(s15?.drugs));
+  check("fișa zilei 1: ambele medicamente, doar ziua 1", s1?.drugs?.length === 2 && s1.drugs.every((x) => x.day === "Day 1"), JSON.stringify(s1?.drugs?.map((x) => x.day)));
+  check("fișele zilelor legate de vizitele lor", s8?.apptId === a8?.id && s15?.apptId === a15?.id);
+  check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
 
 console.log(failures ? `${failures} verificări eșuate` : "toate verificările au trecut");
 process.exit(failures ? 1 : 0);

@@ -899,7 +899,7 @@
   {
     "id": "00696a",
     "date": "2026-12-05",
-    "reason": "Cetuximab 500 mg/m² în zilele 1 și 15 (echivalentul administrării la 14 zile), fără doză de încărcare.",
+    "reason": "Cetuximab 500 mg/m² în zilele 1 și 15 (echivalentul administrării la 14 zile), fără doză de încărcare. Zilele 8 (paclitaxel) și 15 (paclitaxel + cetuximab): fișe separate și vizite propuse în programator.",
     "from": {
       "id": "00696a",
       "name": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",

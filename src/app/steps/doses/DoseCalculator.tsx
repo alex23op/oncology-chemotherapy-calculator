@@ -108,7 +108,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     const merge = (prev: Line[] | null | undefined) =>
       computed.map((c, k) => {
         const v = prev?.[k];
-        return v && v.drug.dosage === c.drug.dosage && !!v.pendingChoice === !!c.pendingChoice && v.calculatedDose === c.calculatedDose ? v : c;
+        // o linie salvată înainte ca schema să primească zilele 8/15 (sau altă zi) se recalculează
+        const sameDays =
+          v &&
+          v.drug.day === c.drug.day &&
+          JSON.stringify((v.extraAdministrations || []).map((x) => [x.day, x.dosage])) === JSON.stringify((c.extraAdministrations || []).map((x) => [x.day, x.dosage]));
+        return v && sameDays && v.drug.dosage === c.drug.dosage && !!v.pendingChoice === !!c.pendingChoice && v.calculatedDose === c.calculatedDose ? v : c;
       });
     setDraft((prev) => merge(prev));
     if (!keepStale) setSaved((prev) => (prev ? merge(prev) : null));

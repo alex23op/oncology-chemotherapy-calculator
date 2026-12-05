@@ -3706,7 +3706,7 @@
             "dosage": "80",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Days 1, 8, 15",
+            "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Taxane (microtubule stabilizer)",
             "administrationDuration": "60 minutes",
@@ -3721,6 +3721,10 @@
             ],
             "availableVolumes": [
               500
+            ],
+            "extraDays": [
+              8,
+              15
             ]
           },
           {
@@ -3728,7 +3732,7 @@
             "dosage": "500",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Days 1, 15",
+            "day": "Day 1",
             "drugClass": "targeted",
             "mechanismOfAction": "EGFR monoclonal antibody",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
@@ -3737,6 +3741,9 @@
               "Skin toxicity",
               "Electrolytes",
               "Infusion reactions"
+            ],
+            "extraDays": [
+              15
             ]
           }
         ],
