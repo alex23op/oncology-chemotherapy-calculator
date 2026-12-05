@@ -3725,10 +3725,10 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400/250",
+            "dosage": "500",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Days 1, 15 (400 mg/m² cycle 1, then 250 mg/m²)",
+            "day": "Days 1, 15",
             "drugClass": "targeted",
             "mechanismOfAction": "EGFR monoclonal antibody",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",

@@ -187,6 +187,13 @@ describe("schemele (05.12.2026)", () => {
       expect(q.extraAdministrations?.map((x) => x.day)).toEqual([8, 15]);
     }
   });
+  it("paclitaxel + cetuximab (ORL, 28 de zile): cetuximab 500 mg/m² în zilele 1 și 15, fără alegere, fără alarmă", () => {
+    const { q } = line("00696a", "Cetuximab");
+    expect(q).toMatchObject({ pendingChoice: false, choiceSpec: null, finalDose: 900 });
+    expect(q.drug.day).toBe("Days 1, 15");
+    expect(q.doseAlert).toBeUndefined();
+    expect(q.extraAdministrations).toBeUndefined();
+  });
   it("cetuximab la 21 de zile (CAPEOX): zilele 8 și 15 cu 250 mg/m²", () => {
     const { r, i } = line("gi-colorectal-011", "Cetuximab");
     const q = line("gi-colorectal-011", "Cetuximab", { [choiceKey(r.id, i)]: 400 }).q;

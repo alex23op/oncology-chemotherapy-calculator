@@ -895,5 +895,108 @@
         ]
       }
     }
+  },
+  {
+    "id": "00696a",
+    "date": "2026-12-05",
+    "reason": "Cetuximab 500 mg/m² în zilele 1 și 15 (echivalentul administrării la 14 zile), fără doză de încărcare.",
+    "from": {
+      "id": "00696a",
+      "name": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
+      "description": "Weekly paclitaxel with biweekly cetuximab, q28d cycles",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "schedule": "q28d cycles",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Paclitaxel",
+          "dosage": "80",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1, 8, 15",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Taxane (microtubule stabilizer)",
+          "administrationDuration": "60 minutes",
+          "monitoring": [
+            "CBC",
+            "Neuropathy assessment",
+            "Hypersensitivity reactions"
+          ],
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400/250",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1, 15 (400 mg/m² cycle 1, then 250 mg/m²)",
+          "drugClass": "targeted",
+          "mechanismOfAction": "EGFR monoclonal antibody",
+          "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
+          "dilution": "Normal saline 0.9%",
+          "monitoring": [
+            "Skin toxicity",
+            "Electrolytes",
+            "Infusion reactions"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before paclitaxel",
+          "category": "corticosteroid",
+          "indication": "Prevention of hypersensitivity reactions",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        },
+        {
+          "name": "Diphenhydramine",
+          "dosage": "50",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antihistamine",
+          "indication": "Prevention of hypersensitivity reactions",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Ranitidine",
+          "dosage": "50",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before paclitaxel",
+          "category": "h2_blocker",
+          "indication": "Prevention of hypersensitivity reactions",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "Severe neuropathy",
+          "Severe cardiac disease"
+        ]
+      }
+    }
   }
 ]

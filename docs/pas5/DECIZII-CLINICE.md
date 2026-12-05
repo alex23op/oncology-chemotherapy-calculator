@@ -53,7 +53,11 @@ generarea fișei, ca acum.
     schemele de 21 de zile) – 250 mg/m². Schemele săptămânale (cetuximab singur, encorafenib, sotorasib,
     adagrasib): 400 la ciclul 1, 250 de la ciclul 2.
   - Varianta la 2 săptămâni (schemele la 14 zile): 500 mg/m² în ziua 1, fără zilele 8/15.
-  - Medicul poate schimba oricând încărcarea cu întreținerea.
+  - Medicul poate schimba oricând încărcarea cu întreținerea; doza recomandată se confirmă cu un
+    clic, ca până acum.
+  - Schemele EXTREME (ORL, 21 de zile, cu carboplatină sau cisplatină): și zilele 8 și 15, 250 mg/m².
+  - „Paclitaxel d1,8,15 + Cetuximab d1,15” (28 de zile): cetuximab 500 mg/m² în zilele 1 și 15
+    (echivalentul administrării la 14 zile), fără încărcare.
 
 ## Zilele 8 și 15 de cetuximab
 
