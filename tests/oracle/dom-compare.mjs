@@ -5,7 +5,8 @@
 // Diferențele intenționate sunt listate în ACCEPTED (cu motivul); orice altă diferență e eroare.
 import fs from "node:fs";
 import path from "node:path";
-import { openApp, vault } from "./runner.mjs";
+import { openApp, vault, FIXED_NOW } from "./runner.mjs";
+const FIXED = FIXED_NOW.getTime();
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const ORACLE = path.join(ROOT, "tests/oracle/.cache/harness.html");
@@ -65,6 +66,27 @@ async function openCancer(pg, cancerOriginal) {
   await pg.waitForTimeout(500);
 }
 
+async function chooseRegimen(pg, cancerOriginal, name) {
+  await step(pg, "2.");
+  await openCancer(pg, cancerOriginal);
+  await pg.locator(`xpath=//h4[normalize-space(text())="${name}"]/ancestor::div[contains(@class,"p-3")][1]//button[normalize-space()="Calculează dozele"]`).first().click();
+  await pg.waitForTimeout(800);
+}
+async function addPev(pg, solventLabel, meds) {
+  await pg.getByRole("button", { name: "Adaugă PEV nou" }).first().click();
+  await pg.waitForTimeout(300);
+  await pg.locator("main button[role=combobox]").filter({ hasText: /^Fără solvent$/ }).last().click();
+  await pg.getByRole("option", { name: solventLabel, exact: true }).click();
+  await pg.waitForTimeout(200);
+  for (const m of meds) {
+    await pg.locator("main button[role=combobox]").filter({ hasText: "Selectează medicamente pentru acest PEV..." }).last().click();
+    await pg.getByPlaceholder("Caută medicament...").fill(m);
+    await pg.locator("[data-radix-popper-content-wrapper] .cursor-pointer").filter({ hasText: m }).first().click();
+    await pg.keyboard.press("Escape");
+    await pg.waitForTimeout(250);
+  }
+}
+
 const SCREENS = {
   async step1_empty(pg) {
     return pg.evaluate(SERIALIZE, "main");
@@ -108,6 +130,24 @@ const SCREENS = {
     await pg.getByTestId("patient-search-input").fill("Pop");
     await pg.waitForTimeout(400);
     return pg.evaluate(SERIALIZE, "[data-testid=patient-search]");
+  },
+  async step3_act(pg) {
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Breast Cancer", "AC-T (Neoadjuvant)");
+    await step(pg, "3.");
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step3_two_pev(pg) {
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Gastrointestinal Cancers", "mFOLFOX6");
+    await step(pg, "3.");
+    await addPev(pg, "Ser fiziologic 0.9% 100ml", ["Ondansetron", "Dexametazonă"]);
+    await pg.clock.setFixedTime(FIXED + 1);
+    await addPev(pg, "Glucoză 5% 250ml", ["Famotidină i.v."]);
+    await pg.locator("main input[type=number][placeholder='1, 2, 3...']").first().fill("2");
+    await pg.locator("main select").first().selectOption("fiole");
+    await pg.waitForTimeout(400);
+    return pg.evaluate(SERIALIZE, "main");
   },
   async header(pg) {
     return pg.evaluate(SERIALIZE, "header");
@@ -155,6 +195,8 @@ function translatedLine(line, ctx) {
     // decât la trecerea mouse-ului (fereastră separată).
     if (ctx.anyBadge && CLIN.categories[txt]) return `${ind}"${CLIN.categories[txt]}"`;
     if (ctx.anyBadge && CLIN.linesOfTherapy[txt]) return `${ind}"${CLIN.linesOfTherapy[txt]}"`;
+    // Pasul 3, riscul emetogen: numele medicamentului din rândul fiecărui medicament.
+    if (ctx.riskDrug && DRUGS[txt]) return `${ind}"${DRUGS[txt]}"`;
     if (ctx.h3 && CLIN.cancerTypes[txt]) return `${ind}"${CLIN.cancerTypes[txt]}"`;
     if (ctx.trigger && CLIN.subtypes[txt]) return `${ind}"${CLIN.subtypes[txt]}"`;
     if (ctx.trigger && SUBCAT_DICT[txt]) return `${ind}"${CLIN.subtypes[SUBCAT_DICT[txt]]}"`;
@@ -180,6 +222,7 @@ function applyAccepted(name, lines) {
     while (stack.length && stack[stack.length - 1].ind >= ind) stack.pop();
     const ctx = {
       badge: stack.some((e) => /^div\..*rounded-full.*text-xs/.test(e.tag) && /border/.test(e.tag)),
+      riskDrug: stack.length >= 2 && /^span\.font-medium$/.test(stack[stack.length - 1].tag) && /^div\.flex\.gap-2\.items-center\.mb-1$/.test(stack[stack.length - 2].tag),
       anyBadge: stack.some((e) => /^div\..*rounded-full/.test(e.tag)),
       h3: stack.some((e) => e.tag.startsWith("h3.font-semibold.text-foreground")),
       trigger: stack.some((e) => /role="combobox"/.test(e.tag)),

@@ -1,7 +1,7 @@
 // Pagina calculatorului: antetul și asistentul în 6 pași. Etapa 2a: pașii 1–2 (pacient,
 // schemă), legătura din programator (?regimen=&appt=) și cadrul celorlalți pași; pașii 3–6
 // se scriu în etapele 2b–2c.
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Info } from "lucide-react";
@@ -27,6 +27,8 @@ import { usePersistence } from "../state/persistence";
 import PatientForm from "../steps/PatientForm";
 import PatientSearch from "../steps/PatientSearch";
 import RegimenSelector from "../steps/RegimenSelector";
+import RiskCard from "../steps/support/RiskCard";
+import SupportiveSelection, { type Grouping } from "../steps/support/SupportiveSelection";
 import { Section, Stepper, WizardProvider, useWizard } from "../wizard/Wizard";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -54,11 +56,70 @@ function WizardContent() {
   const { t } = useTranslation();
   const { autoJumpEnabled } = useSmartNav();
   const { goTo, activeStepId } = useWizard();
-  const { state, setRegimenData, loadCount } = usePersistence();
+  const { state, setRegimenData, setSupportiveData, loadCount } = usePersistence();
   // O23: datele pacientului vin doar din formular (starea salvată); pagina nu le mai scrie înapoi.
   const [formKey, setFormKey] = useState(0);
   const [, setAddToScheduler] = useState(true);
   const [regimen, setRegimen] = useState<AnyRegimen | null>(state.regimenData?.selectedRegimen ?? null);
+  // Pasul 3: riscul emetogen, lista aleasă și gruparea PEV (ca acum, păstrate în stare).
+  const sd = state.supportiveData;
+  const [risk, setRisk] = useState<string>(sd?.emetogenicRiskLevel || "minimal");
+  const [premeds, setPremeds] = useState<any[]>(sd?.selectedPremedications || []);
+  const [antiemetics, setAntiemetics] = useState<any[]>(sd?.selectedAntiemetics || []);
+  const [grouping, setGrouping] = useState<Grouping>(sd?.groupedPremedications || { groups: [], individual: [] });
+  useEffect(() => {
+    const d = state.supportiveData;
+    if (!d) return;
+    if (d.emetogenicRiskLevel !== risk) setRisk(d.emetogenicRiskLevel || "minimal");
+    if (JSON.stringify(d.selectedPremedications) !== JSON.stringify(premeds)) setPremeds(d.selectedPremedications || []);
+    if (JSON.stringify(d.selectedAntiemetics) !== JSON.stringify(antiemetics)) setAntiemetics(d.selectedAntiemetics || []);
+    if (JSON.stringify(d.groupedPremedications) !== JSON.stringify(grouping)) setGrouping(d.groupedPremedications || { groups: [], individual: [] });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.supportiveData]);
+  // Ca acum: valorile pasului 3 se scriu în stare de la pornire (și la fiecare schimbare).
+  useEffect(() => {
+    setSupportiveData({ emetogenicRiskLevel: risk, selectedPremedications: premeds, selectedAntiemetics: antiemetics, groupedPremedications: grouping });
+  }, [risk, premeds, antiemetics, grouping, setSupportiveData]);
+  const toAgents = (list: any[]) =>
+    list.map((k) => ({
+      name: k.name,
+      category: k.category || "antiemetic",
+      class: k.class,
+      dosage: k.dosage,
+      unit: k.unit,
+      route: k.route,
+      timing: k.timing,
+      indication: k.indication,
+      rationale: k.rationale,
+      isRequired: true,
+      isStandard: true,
+      evidenceLevel: k.evidenceLevel,
+      drugSpecific: [],
+      administrationDuration: k.administrationDuration,
+      weightBased: false,
+      notes: k.notes,
+      solvent: null,
+    }));
+  const fromAgents = (list: any[]) =>
+    list.map((k) => ({
+      name: k.name,
+      class: k.class,
+      mechanism: k.mechanism || k.class || "",
+      dosage: k.dosage,
+      unit: k.unit,
+      route: k.route,
+      timing: k.timing,
+      duration: k.duration,
+      indication: k.indication,
+      evidenceLevel: k.evidenceLevel,
+      notes: k.notes,
+      category: k.category,
+      rationale: k.rationale,
+      administrationDuration: k.administrationDuration,
+    }));
+  const selectedAgents = useMemo(() => toAgents(antiemetics), [antiemetics]);
+  const onSelection = useCallback((list: any[]) => setAntiemetics(fromAgents(list)), []);
+
   // O24: pacientul încărcat așteaptă confirmarea valorilor; până atunci schema nu se alege.
   const [toConfirm, setToConfirm] = useState<SavedPatient | null>(null);
   // După „Le modific”, schema din legătură (?regimen=) așteaptă până când utilizatorul
@@ -151,7 +212,15 @@ function WizardContent() {
         <RegimenSelector onRegimenSelect={selectRegimen} />
       </Section>
       <Section id="support" title={t("wizard.steps.support", { defaultValue: "Supportive care" })}>
-        <div className="text-sm text-muted-foreground">{regimen ? "Pasul se construiește în etapa 2b." : t("doseCalculator.emptyState")}</div>
+        {regimen ? (
+          <div className="space-y-6">
+            <RiskCard drugs={regimen.drugs} onRiskLevelChange={setRisk} />
+            <SupportiveSelection selectedAgents={selectedAgents} onSelectionChange={onSelection} groupedPremedications={grouping} onGroupingChange={setGrouping} />
+            <SaveButton testId="save-support" />
+          </div>
+        ) : (
+          <div className="text-sm text-muted-foreground">{t("doseCalculator.emptyState")}</div>
+        )}
       </Section>
       <Section id="doses" title={t("wizard.steps.doses", { defaultValue: "Dose calculation" })}>
         <div className="text-sm text-muted-foreground">Pasul se construiește în etapa 2b.</div>

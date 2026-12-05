@@ -76,10 +76,21 @@ export type ClinicalTextKind =
   | "categories"
   | "linesOfTherapy"
   | "biomarkerStatus"
-  | "biomarkerNames";
-export const CLINICAL_TEXT_RO = clinicalTextJson as Record<ClinicalTextKind, Record<string, string>>;
+  | "biomarkerNames"
+  | "riskLevels"
+  | "riskTexts";
+export const CLINICAL_TEXT_RO = clinicalTextJson as unknown as Partial<Record<ClinicalTextKind, Record<string, string>>> & Record<"cancerTypes" | "subtypes" | "days" | "durations" | "dilutions" | "categories" | "linesOfTherapy" | "biomarkerStatus" | "biomarkerNames", Record<string, string>>;
 export function clinicalText(kind: ClinicalTextKind, original: string | undefined | null): string {
   const v = String(original ?? "");
   const m = CLINICAL_TEXT_RO[kind];
-  return Object.prototype.hasOwnProperty.call(m, v) ? m[v] : v;
+  return m && Object.prototype.hasOwnProperty.call(m, v) ? m[v] : v;
 }
+
+// Catalogul tratamentului suportiv (pasul 3) și numele în engleză ale medicamentelor, folosite
+// la căutare; identice cu versiunea actuală.
+import supportiveCatalogJson from "./data/supportive-catalog.json";
+import supportiveNameMapJson from "./data/supportive-name-map.json";
+import pevSolventsJson from "./data/pev-solvents.json";
+export const SUPPORTIVE_CATALOG = supportiveCatalogJson as unknown as { id: string; name: string; agents: Record<string, unknown>[] }[];
+export const SUPPORTIVE_NAME_MAP = supportiveNameMapJson as Record<string, string>;
+export const PEV_SOLVENTS = pevSolventsJson as { value: string; key: string }[];

@@ -42,13 +42,16 @@ const editFn = between("R=E.useCallback((G,O,S)=>{P(", ")},[m]),Q=E.useCallb", "
 const plannedFn = between("_=E.useMemo(()=>", ",[ee,d==null?void 0:d.fullName,p,I,t==null?void 0:t.id])", "planned cumulative");
 const gateFn = between("T=E.useCallback(", ",[d,ee,i,n,r,p,s,a,t,h,x.supportiveData,X,m,K])", "generate gate");
 
+// Riscul emetogen (componenta CU, pasul 3), copiat exact.
+const emesisFn = between("CU=({drugs:t,onRiskLevelChange:e})=>{const{t:n}=tn(),r=E.useMemo(()=>{", "},[t]);he.useEffect(()=>{e==null||e(r.overallRisk)", "emetogenic risk");
+
 // Module-scope identifiers to expose (must exist at top level of the module).
 const names = [
   "W$", "R$", "H$", "U$", "B$", "V$", "$y", "Y$", "X$", "mh", "Yf", "ch", "px", "JA", "a9",
   "__ocChecks", "__ocNotes", "__ocFinalAlert", "__ocValid", "__ocRenal", "__ocRenalLow", "__ocWho", "__ocNoLimit",
   "j$", "Ix", "C_", "L$", "M$", "F$", "Rx", "T$", "A$", "x_", "Tt", "tb", "AT", "Ln", "$0", "o9", "s9", "Wf", "nd", "It", "YU", "jx", "QU", "P$", "_$", "D$", "b_", "_e", "Oa", "V0", "fh", "w7", "g7", "y7", "v7", "b7",
   // Propunerea și retragerea ciclului următor (etapa 2b).
-  "N7", "zx", "p7", "S$", "v_", "p_", "Ml", "h_", "Fx", "DT", "C7",
+  "wU", "xU", "N7", "zx", "p7", "S$", "v_", "p_", "Ml", "h_", "Fx", "DT", "C7",
 ];
 const expose =
   ";try{window.__oracle={" +
@@ -56,6 +59,7 @@ const expose =
   `drugs:(t,p,n,i,s,H,I)=>t.drugs.map(${drugCb}),` +
   `doseEdit:(C,G,O,S,yt,m)=>(${editFn})(C),` +
   `plannedCumulative:(d,p,ee,I,t,F$)=>(()=>${plannedFn})(),` +
+  `emetogenicRisk:(t)=>(()=>{${emesisFn}})(),` +
   `generateSheet:(d,X,K,ee,p,n,s,t,x,i,r,a,h,m,yt,window)=>(${gateFn})(),` +
   names.map((n) => `${JSON.stringify(n)}:(typeof ${n}==="undefined"?void 0:${n})`).join(",") +
   "}}catch(e){window.__oracleError=String(e&&e.stack||e)}\n";
