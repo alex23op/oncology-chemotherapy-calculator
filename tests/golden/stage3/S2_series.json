@@ -1,0 +1,194 @@
+{
+ "afterConfirm": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-10",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367600000",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   },
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 2,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-31",
+    "dur": 180,
+    "fin": false,
+    "id": "17963676010003qbs",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367601000
+   },
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 3,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2027-01-21",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367601000z11s",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367601000
+   },
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 4,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2027-02-11",
+    "dur": 180,
+    "fin": true,
+    "id": "1796367601000ffpv",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367601000
+   }
+  ],
+  "dialogs": [],
+  "undo": "↶ Revino: serie Popescu Ion (3 cicluri)"
+ },
+ "dialogsLeft": [],
+ "panel": "Toate ciclurile – Popescu Ion (AC-T (Neoadjuvant) [Breast Cancer])\nPornește de la ciclul 1 din 10.12.2026. Nimic nu se salvează până nu confirmi.\nNumăr total de cicluri\nInterval (zile)\n\tCiclul\tData\tOra\tPat\t\n\t2\tJoi 31.12.2026\t08:00\t1\t\n\t3\tJoi 21.01.2027\t08:00\t1\t\n\t4\tJoi 11.02.2027\t08:00\t1\t\n\t5\tJoi 04.03.2027\t08:00\t1\t\n\t6\tJoi 25.03.2027\t08:00\t1\t\n\t7\tJoi 15.04.2027\t08:00\t1\t\n\t8\tJoi 06.05.2027\t08:00\t1\t\nProgramează selectate\nÎnchide",
+ "panel4": "Toate ciclurile – Popescu Ion (AC-T (Neoadjuvant) [Breast Cancer])\nPornește de la ciclul 1 din 10.12.2026. Nimic nu se salvează până nu confirmi.\nNumăr total de cicluri\nInterval (zile)\n\tCiclul\tData\tOra\tPat\t\n\t2\tJoi 31.12.2026\t08:00\t1\t\n\t3\tJoi 21.01.2027\t08:00\t1\t\n\t4\tJoi 11.02.2027\t08:00\t1\t\nProgramează selectate\nÎnchide",
+ "pastCardButtons": [
+  "Efectuat",
+  "Anulat",
+  "Calculator",
+  "Propune următoarea",
+  "Toate ciclurile",
+  "Copiază",
+  "Editează",
+  "Șterge"
+ ],
+ "pastPanel": "Toate ciclurile – Radu Cristian (AC-T (Neoadjuvant) [Breast Cancer])\nPornește de la ciclul 1 din 01.10.2026. Nimic nu se salvează până nu confirmi.\nNumăr total de cicluri\nInterval (zile)\n\tCiclul\tData\tOra\tPat\t\n\t2\tJoi 22.10.2026\t08:00\t1\t\n\t3\tJoi 12.11.2026\t08:00\t1\t\n\t4\tJoi 03.12.2026\t08:00\t1\t\n\t5\tJoi 24.12.2026\t08:00\t1\t\n\t6\tJoi 14.01.2027\t08:00\t1\t\n\t7\tJoi 04.02.2027\t08:00\t1\t\n\t8\tJoi 25.02.2027\t08:00\t1\t\nProgramează selectate\nÎnchide"
+}

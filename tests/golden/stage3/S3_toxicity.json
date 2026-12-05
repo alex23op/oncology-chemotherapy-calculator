@@ -1,0 +1,57 @@
+{
+ "appts": [
+  {
+   "an": [
+    {
+     "d": false,
+     "n": "Hemoleucogramă"
+    },
+    {
+     "d": false,
+     "n": "Creatinină/uree"
+    },
+    {
+     "d": false,
+     "n": "ALT/AST/bilirubină"
+    },
+    {
+     "d": false,
+     "n": "Na/K/Ca"
+    },
+    {
+     "d": false,
+     "n": "Ecocardiografie/FEVS"
+    }
+   ],
+   "cln": "reducere 20% data viitoare",
+   "cn": 1,
+   "cod": "Popescu Ion",
+   "cyn": 8,
+   "da": "2026-11-20",
+   "dur": 180,
+   "fin": false,
+   "id": "1796367600000",
+   "iv": 21,
+   "loc": 1,
+   "mo": "",
+   "nt": "",
+   "pid": "ac-t-neoadj",
+   "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+   "st": "efectuat",
+   "ti": "08:00",
+   "tip": "Cură",
+   "tox": {
+    "nausea": 2,
+    "neutropenia": 3
+   },
+   "trat": "Chimioterapie",
+   "upd": 1796367600000
+  }
+ ],
+ "card": "08:00–11:00 · Popescu Ion · 180 min\nCură\nefectuat · Chimioterapie · AC-T (Neoadjuvant) [Breast Cancer] · ciclul 1 din 8\nFișă nesalvată – deschide calculatorul pentru a o genera\nToxicitate Neutropenie gr. 3, Greață gr. 2\nNotă clinică: reducere 20% data viitoare\nAnalize 0/5 \nHemoleucogramă\nCreatinină/uree\nALT/AST/bilirubină\nNa/K/Ca\nEcocardiografie/FEVS\nEfectuat\nAnulat\nCalculator\nPropune următoarea\nToate ciclurile\nCopiază\nEditează\nȘterge\nIstoric (1)",
+ "dialogsLeft": [],
+ "prevInForm": {
+  "cln": "",
+  "tox": "La programarea anterioară (20.11.2026, ciclul 1: Neutropenie gr. 3, Greață gr. 2)\nNotă: reducere 20% data viitoare"
+ }
+}

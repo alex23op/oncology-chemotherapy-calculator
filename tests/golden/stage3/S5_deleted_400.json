@@ -1,0 +1,26 @@
+{
+ "del": [
+  {
+   "id": "aproape",
+   "t": 1761894000000
+  },
+  {
+   "id": "nou",
+   "t": 1796281200000
+  },
+  {
+   "id": "rau id!",
+   "t": 1796367600000
+  },
+  {
+   "id": "1796367600000",
+   "t": 1796367601000
+  }
+ ],
+ "dialogsLeft": [
+  {
+   "message": "Ștergi programarea pentru Popescu Ion?",
+   "type": "confirm"
+  }
+ ]
+}

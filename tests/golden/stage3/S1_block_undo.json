@@ -1,0 +1,153 @@
+{
+ "afterUndo": {
+  "day": {
+   "banner": "",
+   "cellClass": "d s",
+   "events": []
+  },
+  "store": {
+   "onco_programator_cap": 4,
+   "onco_programator_v1": [],
+   "onco_programator_v1_b": [],
+   "onco_programator_v1_del": [
+    {
+     "id": "1796367601000",
+     "t": 1796367602000
+    },
+    {
+     "id": "1796367600000",
+     "t": 1796367602000
+    }
+   ],
+   "onco_programator_v1_hist": [
+    {
+     "a": "programare creată (24.12.2026 08:00, ciclul 1)",
+     "cod": "Popescu Ion",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (25.12.2026 08:00, ciclul 1)",
+     "cod": "Ionescu Maria",
+     "id": "1796367601000",
+     "t": 1796367601000
+    }
+   ]
+  }
+ },
+ "blocked": {
+  "day": {
+   "banner": "⛔ Zi blocată: sărbătoare legală (24.12.2026 – 26.12.2026) Deblochează",
+   "cellClass": "d s bk",
+   "events": [
+    "08:00 Popescu Ion ⚠\nAC-T (Neoadjuvant) [Breast Cancer] · C1/8 · 180 min"
+   ]
+  },
+  "next": {
+   "banner": "⛔ Zi blocată: sărbătoare legală (24.12.2026 – 26.12.2026) Deblochează",
+   "cellClass": "d s bk",
+   "events": []
+  },
+  "store": {
+   "onco_programator_cap": 4,
+   "onco_programator_v1": [
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 1,
+     "cod": "Popescu Ion",
+     "cyn": 8,
+     "da": "2026-12-24",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367600000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    }
+   ],
+   "onco_programator_v1_b": [
+    {
+     "a": "2026-12-24",
+     "b": "2026-12-26",
+     "id": "1796367601000",
+     "m": "sărbătoare legală"
+    }
+   ],
+   "onco_programator_v1_del": null,
+   "onco_programator_v1_hist": [
+    {
+     "a": "programare creată (24.12.2026 08:00, ciclul 1)",
+     "cod": "Popescu Ion",
+     "id": "1796367600000",
+     "t": 1796367600000
+    }
+   ]
+  },
+  "undo": "↶ Revino: zi blocată"
+ },
+ "dialogsLeft": [],
+ "inBlocked": {
+  "day": {
+   "banner": "⛔ Zi blocată: sărbătoare legală (24.12.2026 – 26.12.2026) Deblochează",
+   "cellClass": "d s bk",
+   "events": [
+    "08:00 Ionescu Maria ⚠\nAC-T (Neoadjuvant) [Breast Cancer] · C1/8 · 180 min"
+   ]
+  },
+  "dialogs": [
+   {
+    "message": "Ziua este blocată (sărbătoare legală). Programezi oricum?",
+    "type": "confirm"
+   }
+  ]
+ },
+ "unblock": {
+  "blocks": [],
+  "day": {
+   "banner": "",
+   "cellClass": "d s",
+   "events": []
+  },
+  "dialogs": [
+   {
+    "message": "Deblochezi intervalul 31.12.2026?",
+    "type": "confirm"
+   }
+  ]
+ },
+ "undoLabels": [
+  "↶ Revino: programare Ionescu Maria",
+  "↶ Revino: zi blocată",
+  "↶ Revino: programare Popescu Ion"
+ ]
+}

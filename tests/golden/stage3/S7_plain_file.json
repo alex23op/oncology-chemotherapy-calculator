@@ -1,0 +1,149 @@
+{
+ "afterOpen": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-10",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367600000",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   },
+   {
+    "an": [],
+    "cln": "",
+    "cn": 0,
+    "cod": "Ionescu Maria",
+    "cyn": 0,
+    "da": "2026-12-11",
+    "dur": 120,
+    "fin": false,
+    "id": "p1",
+    "loc": 2,
+    "mo": "",
+    "nt": "",
+    "prot": "",
+    "st": "programat",
+    "ti": "09:00",
+    "tip": "Cură",
+    "trat": ""
+   }
+  ],
+  "fileIsEncrypted": true,
+  "status": "Conectat la programari-oncologie.json: datele au fost combinate"
+ },
+ "autoPlain": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-10",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367600000",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   },
+   {
+    "an": [],
+    "cln": "",
+    "cn": 0,
+    "cod": "Ionescu Maria",
+    "cyn": 0,
+    "da": "2026-12-11",
+    "dur": 120,
+    "fin": false,
+    "id": "p1",
+    "loc": 2,
+    "mo": "",
+    "nt": "",
+    "prot": "",
+    "st": "programat",
+    "ti": "09:00",
+    "tip": "Cură",
+    "trat": ""
+   }
+  ],
+  "reconnect": true,
+  "status": "Fișierul de date a fost înlocuit cu unul NECRIPTAT (posibil modificat din afara aplicației). Nu l-am combinat și nu l-am modificat. Verificați fișierul, apoi apăsați „Reconectează fișierul”."
+ },
+ "dialogsLeft": [],
+ "open": {
+  "dialogs": [
+   {
+    "message": "Fișierul de date NU este criptat. Îl folosiți? La următoarea salvare va fi rescris criptat.",
+    "type": "confirm"
+   }
+  ],
+  "merge": "Datele din fișier diferă de cele din acest browser\nFișier: programari-oncologie.json\nDoar în fișier: 1 programări · doar în browser: 1 · modificate diferit: 0 · identice: 0.\n\nCombină păstrează toate programările din ambele părți (la cele modificate diferit se păstrează varianta modificată cel mai recent; programările șterse rămân șterse). Folosește fișierul înlocuiește programările din browser. Folosește datele din browser înlocuiește conținutul fișierului.\nCombină (recomandat)\nFolosește fișierul\nFolosește datele din browser",
+  "status": ""
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "dialogsLeft": [],
+ "files": {
+  "programari-2026-12-04.json": {
+   "A": [
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 1,
+     "cod": "Popescu Ion",
+     "cyn": 8,
+     "da": "2026-12-10",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367600000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    }
+   ],
+   "B": [],
+   "H": [
+    {
+     "a": "programare creată (10.12.2026 08:00, ciclul 1)",
+     "cod": "Popescu Ion",
+     "id": "1796367600000",
+     "t": 1796367600000
+    }
+   ],
+   "L": {},
+   "P": [
+    "AC-T (Neoadjuvant) [Breast Cancer]"
+   ],
+   "Q": [],
+   "R": {},
+   "S": [],
+   "U": "",
+   "X": [],
+   "cap": 4,
+   "v": 1
+  }
+ },
+ "status": "Copie zilnică salvată: programari-2026-12-04.json"
+}

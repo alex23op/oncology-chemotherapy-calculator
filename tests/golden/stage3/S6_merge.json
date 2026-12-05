@@ -1,0 +1,683 @@
+{
+ "b": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-10",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367600000",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "din browser",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367602000
+   },
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Radu Cristian",
+    "cyn": 8,
+    "da": "2026-12-12",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367602000",
+    "iv": 21,
+    "loc": 3,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367602000
+   }
+  ],
+  "dialog": "Datele din fișier diferă de cele din acest browser\nFișier: programari-oncologie.json\nDoar în fișier: 1 programări · doar în browser: 1 · modificate diferit: 1 · identice: 0.\n\nCombină păstrează toate programările din ambele părți (la cele modificate diferit se păstrează varianta modificată cel mai recent; programările șterse rămân șterse). Folosește fișierul înlocuiește programările din browser. Folosește datele din browser înlocuiește conținutul fișierului.\nCombină (recomandat)\nFolosește fișierul\nFolosește datele din browser",
+  "file": {
+   "A": [
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 1,
+     "cod": "Popescu Ion",
+     "cyn": 8,
+     "da": "2026-12-10",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367600000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "din browser",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367602000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 1,
+     "cod": "Radu Cristian",
+     "cyn": 8,
+     "da": "2026-12-12",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367602000",
+     "iv": 21,
+     "loc": 3,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367602000
+    }
+   ],
+   "B": [],
+   "H": [
+    {
+     "a": "programare creată (10.12.2026 08:00, ciclul 1)",
+     "cod": "Popescu Ion",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (11.12.2026 08:00, ciclul 1)",
+     "cod": "Ionescu Maria",
+     "id": "1796367601000",
+     "t": 1796367601000
+    },
+    {
+     "a": "programare ștearsă (11.12.2026 08:00)",
+     "cod": "Ionescu Maria",
+     "id": "1796367601000",
+     "t": 1796367602000
+    },
+    {
+     "a": "salvat fără modificări",
+     "cod": "Popescu Ion",
+     "id": "1796367600000",
+     "t": 1796367602000
+    },
+    {
+     "a": "programare creată (12.12.2026 08:00, ciclul 1)",
+     "cod": "Radu Cristian",
+     "id": "1796367602000",
+     "t": 1796367602000
+    }
+   ],
+   "L": {},
+   "P": [
+    "AC-T (Neoadjuvant) [Breast Cancer]"
+   ],
+   "Q": [],
+   "R": {},
+   "S": [],
+   "U": "",
+   "X": [
+    {
+     "id": "1796367601000",
+     "t": 1796367602000
+    }
+   ],
+   "cap": 4,
+   "v": 1
+  },
+  "status": "Conectat la programari-oncologie.json: fișierul a fost actualizat cu datele din browser"
+ },
+ "dialogsLeft": [
+  {
+   "message": "Ștergi programarea pentru Ionescu Maria?",
+   "type": "confirm"
+  }
+ ],
+ "f": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-10",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367600000",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "din fișier",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367600000
+   },
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Ionescu Maria",
+    "cyn": 8,
+    "da": "2026-12-11",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367601000",
+    "iv": 21,
+    "loc": 2,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367601000
+   }
+  ],
+  "dialog": "Datele din fișier diferă de cele din acest browser\nFișier: programari-oncologie.json\nDoar în fișier: 1 programări · doar în browser: 1 · modificate diferit: 1 · identice: 0.\n\nCombină păstrează toate programările din ambele părți (la cele modificate diferit se păstrează varianta modificată cel mai recent; programările șterse rămân șterse). Folosește fișierul înlocuiește programările din browser. Folosește datele din browser înlocuiește conținutul fișierului.\nCombină (recomandat)\nFolosește fișierul\nFolosește datele din browser",
+  "file": {
+   "A": [
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 1,
+     "cod": "Popescu Ion",
+     "cyn": 8,
+     "da": "2026-12-10",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367600000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "din fișier",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367600000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 1,
+     "cod": "Ionescu Maria",
+     "cyn": 8,
+     "da": "2026-12-11",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367601000",
+     "iv": 21,
+     "loc": 2,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367601000
+    }
+   ],
+   "B": [],
+   "H": [
+    {
+     "a": "programare creată (10.12.2026 08:00, ciclul 1)",
+     "cod": "Popescu Ion",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (11.12.2026 08:00, ciclul 1)",
+     "cod": "Ionescu Maria",
+     "id": "1796367601000",
+     "t": 1796367601000
+    }
+   ],
+   "L": {},
+   "P": [
+    "AC-T (Neoadjuvant) [Breast Cancer]"
+   ],
+   "Q": [],
+   "R": {},
+   "S": [],
+   "U": "",
+   "X": [
+    {
+     "id": "1796367601000",
+     "t": 1796367602000
+    }
+   ],
+   "cap": 4,
+   "v": 1
+  },
+  "status": "Conectat la programari-oncologie.json: s-au folosit datele din fișier"
+ },
+ "m": {
+  "appts": [
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Popescu Ion",
+    "cyn": 8,
+    "da": "2026-12-10",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367600000",
+    "iv": 21,
+    "loc": 1,
+    "mo": "",
+    "nt": "din browser",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367602000
+   },
+   {
+    "an": [
+     {
+      "d": false,
+      "n": "Hemoleucogramă"
+     },
+     {
+      "d": false,
+      "n": "Creatinină/uree"
+     },
+     {
+      "d": false,
+      "n": "ALT/AST/bilirubină"
+     },
+     {
+      "d": false,
+      "n": "Na/K/Ca"
+     },
+     {
+      "d": false,
+      "n": "Ecocardiografie/FEVS"
+     }
+    ],
+    "cln": "",
+    "cn": 1,
+    "cod": "Radu Cristian",
+    "cyn": 8,
+    "da": "2026-12-12",
+    "dur": 180,
+    "fin": false,
+    "id": "1796367602000",
+    "iv": 21,
+    "loc": 3,
+    "mo": "",
+    "nt": "",
+    "pid": "ac-t-neoadj",
+    "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+    "st": "programat",
+    "ti": "08:00",
+    "tip": "Cură",
+    "trat": "Chimioterapie",
+    "upd": 1796367602000
+   }
+  ],
+  "dialog": "Datele din fișier diferă de cele din acest browser\nFișier: programari-oncologie.json\nDoar în fișier: 1 programări · doar în browser: 1 · modificate diferit: 1 · identice: 0.\n\nCombină păstrează toate programările din ambele părți (la cele modificate diferit se păstrează varianta modificată cel mai recent; programările șterse rămân șterse). Folosește fișierul înlocuiește programările din browser. Folosește datele din browser înlocuiește conținutul fișierului.\nCombină (recomandat)\nFolosește fișierul\nFolosește datele din browser",
+  "file": {
+   "A": [
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 1,
+     "cod": "Popescu Ion",
+     "cyn": 8,
+     "da": "2026-12-10",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367600000",
+     "iv": 21,
+     "loc": 1,
+     "mo": "",
+     "nt": "din browser",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367602000
+    },
+    {
+     "an": [
+      {
+       "d": false,
+       "n": "Hemoleucogramă"
+      },
+      {
+       "d": false,
+       "n": "Creatinină/uree"
+      },
+      {
+       "d": false,
+       "n": "ALT/AST/bilirubină"
+      },
+      {
+       "d": false,
+       "n": "Na/K/Ca"
+      },
+      {
+       "d": false,
+       "n": "Ecocardiografie/FEVS"
+      }
+     ],
+     "cln": "",
+     "cn": 1,
+     "cod": "Radu Cristian",
+     "cyn": 8,
+     "da": "2026-12-12",
+     "dur": 180,
+     "fin": false,
+     "id": "1796367602000",
+     "iv": 21,
+     "loc": 3,
+     "mo": "",
+     "nt": "",
+     "pid": "ac-t-neoadj",
+     "prot": "AC-T (Neoadjuvant) [Breast Cancer]",
+     "st": "programat",
+     "ti": "08:00",
+     "tip": "Cură",
+     "trat": "Chimioterapie",
+     "upd": 1796367602000
+    }
+   ],
+   "B": [],
+   "H": [
+    {
+     "a": "programare creată (10.12.2026 08:00, ciclul 1)",
+     "cod": "Popescu Ion",
+     "id": "1796367600000",
+     "t": 1796367600000
+    },
+    {
+     "a": "programare creată (11.12.2026 08:00, ciclul 1)",
+     "cod": "Ionescu Maria",
+     "id": "1796367601000",
+     "t": 1796367601000
+    },
+    {
+     "a": "programare ștearsă (11.12.2026 08:00)",
+     "cod": "Ionescu Maria",
+     "id": "1796367601000",
+     "t": 1796367602000
+    },
+    {
+     "a": "salvat fără modificări",
+     "cod": "Popescu Ion",
+     "id": "1796367600000",
+     "t": 1796367602000
+    },
+    {
+     "a": "programare creată (12.12.2026 08:00, ciclul 1)",
+     "cod": "Radu Cristian",
+     "id": "1796367602000",
+     "t": 1796367602000
+    }
+   ],
+   "L": {},
+   "P": [
+    "AC-T (Neoadjuvant) [Breast Cancer]"
+   ],
+   "Q": [],
+   "R": {},
+   "S": [],
+   "U": "",
+   "X": [
+    {
+     "id": "1796367601000",
+     "t": 1796367602000
+    }
+   ],
+   "cap": 4,
+   "v": 1
+  },
+  "status": "Conectat la programari-oncologie.json: datele au fost combinate"
+ }
+}
