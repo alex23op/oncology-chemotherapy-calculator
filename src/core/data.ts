@@ -115,9 +115,11 @@ export function drugDisplayName(key: string): string {
 // Cyclophosphamide …”), înlocuite cu numele românești din aceeași listă verificată – doar la
 // afișare și pe fișă (decizia din 05.12.2026). Mesajele din date rămân neschimbate.
 const escRe = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Limitele cuvântului țin cont de literele românești (\p{L}), ca funcția să poată fi aplicată și
+// pe un text deja tradus fără să-l strice („Carboplatină” nu devine „Carboplatinăă”).
 const NAMES_RE = new RegExp(
-  `(?<![\\w-])(${Object.keys(DRUG_DISPLAY_NAMES_RO).sort((a, b) => b.length - a.length).map(escRe).join("|")})(?![\\w])`,
-  "g",
+  `(?<![\\p{L}\\p{N}_-])(${Object.keys(DRUG_DISPLAY_NAMES_RO).sort((a, b) => b.length - a.length).map(escRe).join("|")})(?![\\p{L}\\p{N}_])`,
+  "gu",
 );
 export function drugNamesInText(text: string): string {
   return text.replace(NAMES_RE, (m) => DRUG_DISPLAY_NAMES_RO[m] ?? m);

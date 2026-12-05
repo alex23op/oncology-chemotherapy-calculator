@@ -228,7 +228,7 @@ const ACCEPTED = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/oracle/dom-ac
 const DRUGS = JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/drug-display-names.ro.json"), "utf8"));
 const CLIN = JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/clinical-text.ro.json"), "utf8"));
 // Numele medicamentelor din mesajele alarmelor și notele renale, în română (05.12.2026).
-const NAMES_RE = new RegExp(`(?<![\\w-])(${Object.keys(DRUGS).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w])`, "g");
+const NAMES_RE = new RegExp(`(?<![\\p{L}\\p{N}_-])(${Object.keys(DRUGS).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}_])`, "gu");
 const namesInText = (t) => t.replace(NAMES_RE, (m) => DRUGS[m] ?? m);
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function translatedLine(line, ctx) {
@@ -250,6 +250,13 @@ function translatedLine(line, ctx) {
     if (ctx.riskDrug && DRUGS[txt]) return `${ind}"${DRUGS[txt]}"`;
     // Pasul 3, tabelul 1c (verificat 05.12.2026): nivelul și textele riscului emetogen.
     if (CLIN.riskTexts?.[txt]) return `${ind}"${CLIN.riskTexts[txt]}"`;
+    // nota cu pragul de doză: partea de bază se traduce, sufixul doar după aprobare
+    const dose = txt.match(/^(.*) \((Dose ≥(\d+(?:\.\d+)?)(.*))\)$/);
+    if (dose && CLIN.riskTexts?.[dose[1]]) {
+      const tpl = CLIN.riskTexts["(Dose ≥{{threshold}}{{unit}})"];
+      const suffix = tpl ? tpl.replace("{{threshold}}", dose[3]).replace("{{unit}}", dose[4]) : `(${dose[2]})`;
+      return `${ind}"${CLIN.riskTexts[dose[1]]} ${suffix}"`;
+    }
     if (CLIN.riskLevels?.[txt]) return `${ind}"${CLIN.riskLevels[txt]}"`;
     // Pasul 4: mesajele alarmelor și notele renale, cu numele românești.
     if (ctx.notice) return `${ind}"${namesInText(txt)}"`;

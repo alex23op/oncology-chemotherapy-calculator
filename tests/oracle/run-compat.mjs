@@ -271,7 +271,7 @@ scenarios["export-roundtrip-vault-v2"] = async () => {
 const RO_DRUGS = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/drug-display-names.ro.json"), "utf8"));
 const RO_CLIN = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/clinical-text.ro.json"), "utf8"));
 const DRUGS = RO_DRUGS;
-const NAMES_RE = new RegExp(`(?<![\\w-])(${Object.keys(DRUGS).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w])`, "g");
+const NAMES_RE = new RegExp(`(?<![\\p{L}\\p{N}_-])(${Object.keys(DRUGS).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}_])`, "gu");
 const namesInText = (t) => t.replace(NAMES_RE, (m) => DRUGS[m] ?? m);
 const roLine = (l) => {
   if (l.startsWith("⚠")) return namesInText(l);

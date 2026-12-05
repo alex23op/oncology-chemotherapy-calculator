@@ -1,6 +1,6 @@
 // Pasul 3, cardul „Risc emetogen”, ca în versiunea actuală. Textele clinice (nivelurile,
-// descrierile, intervalele, notele) trec prin traducerile verificate; până la verificare se
-// afișează originalul.
+// descrierile, intervalele, notele) se afișează prin traducerile verificate (tabelul 1c,
+// 05.12.2026); un text fără traducere aprobată se afișează în original.
 import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { CircleCheckBig, Clock, Info, TriangleAlert } from "lucide-react";
@@ -33,6 +33,14 @@ const border = (l: RiskLevel) =>
         : "border-l-green-500 bg-green-50";
 const levelLabel = (l: RiskLevel) => clinicalText("riskLevels", l.toUpperCase());
 const text = (s: string | undefined) => clinicalText("riskTexts", s);
+/** Nota medicamentului: nota de bază tradusă, plus sufixul pragului de doză (tradus doar după aprobare). */
+const riskNote = (d: { notes?: string; baseNotes?: string; doseThreshold?: { threshold: number; unit: string } }) => {
+  if (!d.doseThreshold) return text(d.notes);
+  const t = d.doseThreshold;
+  const tpl = text("(Dose ≥{{threshold}}{{unit}})");
+  const suffix = tpl === "(Dose ≥{{threshold}}{{unit}})" ? `(Dose ≥${t.threshold}${t.unit})` : tpl.replace("{{threshold}}", String(t.threshold)).replace("{{unit}}", t.unit);
+  return [d.baseNotes ? text(d.baseNotes) : "", suffix].filter(Boolean).join(" ");
+};
 
 export default function RiskCard({ drugs, onRiskLevelChange }: { drugs: Drug[]; onRiskLevelChange?: (l: RiskLevel) => void }) {
   const { t } = useTranslation();
@@ -87,7 +95,7 @@ export default function RiskCard({ drugs, onRiskLevelChange }: { drugs: Drug[]; 
                       {d.drug.dosage} {d.drug.unit}
                     </span>
                   </div>
-                  {d.notes && <p className="text-xs text-muted-foreground">{text(d.notes)}</p>}
+                  {d.notes && <p className="text-xs text-muted-foreground">{riskNote(d)}</p>}
                 </div>
                 <Badge variant={variant(d.riskLevel)} className="text-xs">
                   {levelLabel(d.riskLevel)}

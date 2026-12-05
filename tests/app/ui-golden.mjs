@@ -18,7 +18,7 @@ const ONLY = process.argv[3] ? process.argv[3].split(",") : null;
 const DRUGS = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/drug-display-names.ro.json"), "utf8"));
 const CLIN = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/clinical-text.ro.json"), "utf8"));
 
-const NAMES_RE = new RegExp(`(?<![\\w-])(${Object.keys(DRUGS).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w])`, "g");
+const NAMES_RE = new RegExp(`(?<![\\p{L}\\p{N}_-])(${Object.keys(DRUGS).sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}_])`, "gu");
 const namesInText = (t) => t.replace(NAMES_RE, (m) => DRUGS[m] ?? m);
 /** Notele de pe fișă din versiunea actuală, cu numele românești (decizia din 05.12.2026). */
 function namesInNotes(x) {

@@ -25,7 +25,11 @@ const ORDER: Record<RiskLevel, number> = { minimal: 0, low: 1, moderate: 2, high
 export interface DrugRisk<D> {
   drug: D;
   riskLevel: RiskLevel;
+  /** Nota, ca în versiunea actuală (în engleză, cu sufixul pragului de doză). */
   notes?: string;
+  /** Pentru afișare: nota fără sufix și pragul de doză depășit, ca să poată fi traduse separat. */
+  baseNotes?: string;
+  doseThreshold?: { threshold: number; unit: string };
 }
 export function classifyEmetogenicRisk<D extends { name: string; dosage?: string | number }>(drugs: D[]): { overallRisk: RiskLevel; drugRisks: DrugRisk<D>[] } {
   let overall: RiskLevel = "minimal";
@@ -35,14 +39,16 @@ export function classifyEmetogenicRisk<D extends { name: string; dosage?: string
     if (rule) {
       let level = rule.riskLevel;
       let notes = rule.notes;
+      let doseThreshold: DrugRisk<D>["doseThreshold"];
       if (rule.doseDependency && d.dosage && parseFloat(String(d.dosage)) >= rule.doseDependency.threshold) {
         level = rule.doseDependency.higherRisk;
         notes = `${notes || ""} (Dose ≥${rule.doseDependency.threshold}${rule.doseDependency.unit})`.trim();
+        doseThreshold = { threshold: rule.doseDependency.threshold, unit: rule.doseDependency.unit };
       }
-      drugRisks.push({ drug: d, riskLevel: level, notes });
+      drugRisks.push({ drug: d, riskLevel: level, notes, baseNotes: rule.notes, ...(doseThreshold ? { doseThreshold } : {}) });
       if (ORDER[level] > ORDER[overall]) overall = level;
     } else {
-      drugRisks.push({ drug: d, riskLevel: "low", notes: "Risk level not classified" });
+      drugRisks.push({ drug: d, riskLevel: "low", notes: "Risk level not classified", baseNotes: "Risk level not classified" });
       if (ORDER.low > ORDER[overall]) overall = "low";
     }
   }

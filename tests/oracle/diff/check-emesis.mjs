@@ -20,7 +20,10 @@ const r = await app.page.evaluate(() => {
   for (const r of regs)
     for (const drugs of variants(r.drugs)) {
       n++;
-      const a = JSON.stringify(O.emetogenicRisk(drugs)), b = JSON.stringify(C.classifyEmetogenicRisk(drugs));
+      // câmpurile noi doar pentru afișare (baseNotes, doseThreshold) nu există în versiunea actuală;
+      // restul trebuie să fie identic
+      const strip = (x) => ({ ...x, drugRisks: x.drugRisks.map(({ baseNotes, doseThreshold, ...rest }) => rest) });
+      const a = JSON.stringify(O.emetogenicRisk(drugs)), b = JSON.stringify(strip(C.classifyEmetogenicRisk(drugs)));
       if (a !== b && bad.length < 3) bad.push({ r: r.id, a: a.slice(0, 300), b: b.slice(0, 300) });
       else if (a !== b) bad.push(1);
     }

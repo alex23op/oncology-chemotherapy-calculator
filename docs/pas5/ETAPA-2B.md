@@ -54,6 +54,11 @@ Decis de utilizator (05.12.2026) și aplicat: numele medicamentelor din mesajele
 
 - Tabelul „1c” (riscul emetogen, pasul 3): verificat de utilizator (05.12.2026), cu „emeză” în loc de „vărsături”; aplicat în `src/core/data/clinical-text.ro.json`.
 - Rămân în engleză până la partea 2 a traducerilor (etapa 5): avertismentele din limitele de doză („Premedication required…”) și schema de administrare („Program:”).
+- Pe cardul de risc emetogen rămân în engleză, până la aprobarea traducerii: sufixul pragului de doză („(Dose ≥60mg/m²)”, la AC-T, cisplatină ≥50 mg/m², metotrexat) și nota „Risk level not classified” (16 medicamente fără clasificare). Nota de bază dinaintea sufixului se afișează deja tradusă.
+
+## A doua verificare independentă (05.12.2026, commit 84ab7a5)
+
+Constatări rezolvate: nota de risc cu sufixul pragului de doză se traduce acum pe părți (nota de bază și sufixul separat); `drugNamesInText` recunoaște literele românești ca limită de cuvânt, deci poate fi aplicată și pe un text deja tradus (test de idempotență); un test fără efect înlocuit; comentariul din `RiskCard` actualizat. Rămân de aprobat de utilizator: traducerea sufixului și a notei „Risk level not classified”. Avertismentele din limitele de doză (de exemplu „Leucovorin rescue required for high doses.” la metotrexat) rămân pentru partea 2 a traducerilor.
 
 ## Rămâne pentru etapa 2c
 
