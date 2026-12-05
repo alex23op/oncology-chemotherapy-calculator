@@ -17,7 +17,7 @@ const seeds = (process.argv[3] || "1,2,3").split(",").map(Number);
 const entry = path.join(dir, ".core-entry.ts");
 fs.writeFileSync(
   entry,
-  ["patient", "dose", "doseStep", "catalog", "sheets", "cumulative", "text", "data"].map((m) => `export * as ${m} from "../../../src/core/${m}";`).join("\n") + "\n",
+  ["patient", "dose", "doseStep", "catalog", "sheets", "cumulative", "text", "data", "proposal", "patients"].map((m) => `export * as ${m} from "../../../src/core/${m}";`).join("\n") + "\n",
 );
 const res = await build({ entryPoints: [entry], bundle: true, format: "iife", globalName: "__core", write: false, platform: "browser", loader: { ".json": "json" }, logLevel: "error" });
 fs.rmSync(entry);
@@ -39,6 +39,7 @@ const { page } = app;
 await page.waitForFunction(() => !!window.__oracle || !!window.__oracleError, null, { timeout: 30000 });
 await page.addScriptTag({ content: coreJs });
 await page.addScriptTag({ content: fs.readFileSync(path.join(dir, "fuzz-page.js"), "utf8") });
+await page.addScriptTag({ content: fs.readFileSync(path.join(dir, "fuzz-proposal.js"), "utf8") });
 const total = {}, fails = {};
 let d1 = 0;
 for (const seed of seeds) {
@@ -46,6 +47,7 @@ for (const seed of seeds) {
   const r2 = await page.evaluate(([s, n]) => window.__fuzzSheets(s, n), [seed, Math.floor(N / 4)]);
   merge(total, fails, r2);
   d1 += r2.d1.count;
+  merge(total, fails, await page.evaluate(([s, n]) => window.__fuzzProposal(s, n), [seed, Math.floor(N / 2)]));
 }
 // Sheet saver: sequences without a CNP conflict between namesakes must match the oracle exactly.
 const saver = await page.evaluate(() => {
