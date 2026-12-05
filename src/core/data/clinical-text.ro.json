@@ -187,6 +187,8 @@
     "AUC-dependent emetogenicity": "Emetogenitate dependentă de AUC",
     "When used as single agent": "În monoterapie",
     "Especially with carboplatin combination": "Mai ales în asociere cu carboplatin",
-    "Weekly administration or as single agent": "Administrare săptămânală sau în monoterapie"
+    "Weekly administration or as single agent": "Administrare săptămânală sau în monoterapie",
+    "(Dose ≥{{threshold}}{{unit}})": "(doză ≥{{threshold}} {{unit}})",
+    "Risk level not classified": "Nivel de risc neclasificat"
   }
 }

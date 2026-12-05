@@ -137,6 +137,13 @@ const SCREENS = {
     await step(pg, "3.");
     return pg.evaluate(SERIALIZE, "main");
   },
+  // cisplatină ≥50 mg/m²: nota de risc e doar sufixul pragului de doză
+  async step3_cisplatin(pg) {
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Lung Cancer", "Cisplatin 75 mg/m² + Etoposide 100 mg/m²");
+    await step(pg, "3.");
+    return pg.evaluate(SERIALIZE, "main");
+  },
   async step3_two_pev(pg) {
     await fillPatient(pg);
     await chooseRegimen(pg, "Gastrointestinal Cancers", "mFOLFOX6");
@@ -251,6 +258,9 @@ function translatedLine(line, ctx) {
     // Pasul 3, tabelul 1c (verificat 05.12.2026): nivelul și textele riscului emetogen.
     if (CLIN.riskTexts?.[txt]) return `${ind}"${CLIN.riskTexts[txt]}"`;
     // nota cu pragul de doză: partea de bază se traduce, sufixul doar după aprobare
+    const only = txt.match(/^\(Dose ≥(\d+(?:\.\d+)?)(.*)\)$/);
+    const tplOnly = CLIN.riskTexts?.["(Dose ≥{{threshold}}{{unit}})"];
+    if (only && tplOnly) return `${ind}"${tplOnly.replace("{{threshold}}", only[1]).replace("{{unit}}", only[2])}"`;
     const dose = txt.match(/^(.*) \((Dose ≥(\d+(?:\.\d+)?)(.*))\)$/);
     if (dose && CLIN.riskTexts?.[dose[1]]) {
       const tpl = CLIN.riskTexts["(Dose ≥{{threshold}}{{unit}})"];

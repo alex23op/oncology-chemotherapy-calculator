@@ -36,5 +36,8 @@ describe("nota de risc cu pragul de doză", () => {
     expect(dox.baseNotes).toBe("When combined with cyclophosphamide (AC regimen)");
     expect(dox.doseThreshold).toEqual({ threshold: 60, unit: "mg/m²" });
     expect(clinicalText("riskTexts", dox.baseNotes)).toBe("În asociere cu ciclofosfamidă (schema AC)");
+    // aprobate 05.12.2026
+    expect(clinicalText("riskTexts", "(Dose ≥{{threshold}}{{unit}})")).toBe("(doză ≥{{threshold}} {{unit}})");
+    expect(clinicalText("riskTexts", "Risk level not classified")).toBe("Nivel de risc neclasificat");
   });
 });
