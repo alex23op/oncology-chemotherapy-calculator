@@ -17,8 +17,9 @@ import limitChangesJson from "./data/limit-changes.json";
 export interface LimitChange {
   drug: string;
   path: string[];
-  from: number;
-  to: number;
+  /** valoarea veche; null = câmpul nu exista */
+  from: unknown;
+  to: unknown;
   date: string;
   reason: string;
 }
@@ -43,8 +44,9 @@ export function withOriginalLimits<T>(fn: () => T): T {
   if (originalDepth++ === 0)
     saved = LIMIT_CHANGES.map((c) => {
       const { o, k } = limitSlot(c);
-      const cur = o[k];
-      o[k] = c.from;
+      const cur = k in o ? o[k] : ABSENT;
+      if (c.from === null) delete o[k];
+      else o[k] = c.from;
       return cur;
     });
   try {
@@ -54,11 +56,13 @@ export function withOriginalLimits<T>(fn: () => T): T {
     if (--originalDepth === 0)
       LIMIT_CHANGES.forEach((c, i) => {
         const { o, k } = limitSlot(c);
-        o[k] = saved[i];
+        if (saved[i] === ABSENT) delete o[k];
+        else o[k] = saved[i];
       });
   }
 }
 let originalDepth = 0;
+const ABSENT = Symbol("absent");
 
 export interface CumulativeDrug {
   key: string; // English drug name (lookup key)

@@ -24,10 +24,20 @@ describe("datele de referință, identice cu versiunea actuală", () => {
     expect(Object.keys(DRUG_LIMITS).length).toBe(33);
     // valorile versiunii actuale, plus doar schimbările decise (limit-changes.json)
     expect(withOriginalLimits(() => diff(plain(DRUG_LIMITS), ref.limits))).toEqual([]);
-    expect(LIMIT_CHANGES.map((c) => `${c.drug}.${c.path.join(".")}=${c.to}`)).toEqual(["Paclitaxel.maxPerCycle.q3w=200"]);
+    expect(LIMIT_CHANGES.map((c) => `${c.drug}.${c.path.join(".")}=${JSON.stringify(c.to)}`)).toEqual([
+      "Paclitaxel.maxPerCycle.q3w=200",
+      "Cyclophosphamide.maxPerCycle=600",
+      "Topotecan.maxPerCycle=4",
+      'Methotrexate.variantByProtocolDose=[{"unit":"mg/kg","key":"low"},{"below":100,"key":"low"},{"atMost":1000,"key":"intermediate"},{"key":"high"}]',
+      "Carboplatin.maxTotalMg=1000",
+      "Bevacizumab.maxTotalMg=1500",
+    ]);
     // drug-limits.json și limit-changes.json trebuie să spună același lucru (verificat pe
     // valorile de la încărcare, înaintea oricărui apel withOriginalLimits)
     expect(LIMIT_VALUES_AT_LOAD).toEqual(LIMIT_CHANGES.map((c) => c.to));
+    // după o comparație cu valorile vechi, valorile noi sunt la loc (și câmpurile noi există iar)
+    withOriginalLimits(() => expect("maxTotalMg" in DRUG_LIMITS.Carboplatin).toBe(false));
+    expect(DRUG_LIMITS.Carboplatin.maxTotalMg).toBe(1000);
     expect((DRUG_LIMITS.Paclitaxel.maxPerCycle as Record<string, number>).q3w).toBe(200);
   });
   it("dozele cumulative, limitele de validare, pragurile renale", () => {

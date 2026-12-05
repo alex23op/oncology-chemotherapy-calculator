@@ -9,5 +9,77 @@
     "to": 200,
     "date": "2026-12-05",
     "reason": "Schemele pulmonare cu paclitaxel 200 mg/m² la 21 de zile (Nivolumab + Carboplatin + Paclitaxel; Nivolumab + Ipilimumab + Carboplatin + Paclitaxel) dădeau alarmă la fiecare calcul (M2). Decizia utilizatorului (medic): limita crește la 200 mg/m² pentru toate schemele cu paclitaxel."
+  },
+  {
+    "drug": "Cyclophosphamide",
+    "path": [
+      "maxPerCycle"
+    ],
+    "from": {
+      "low": 600,
+      "high": 4000
+    },
+    "to": 600,
+    "date": "2026-12-05",
+    "reason": "Toate schemele au 600 mg/m²; 4000 nu apare în nicio schemă. Decizia medicului: limita 600 mg/m² (DECIZII-CLINICE.md)."
+  },
+  {
+    "drug": "Topotecan",
+    "path": [
+      "maxPerCycle"
+    ],
+    "from": {
+      "iv": 4,
+      "po": 2.3
+    },
+    "to": 4,
+    "date": "2026-12-05",
+    "reason": "Avertisment peste 4 mg/m² la ambele căi (i.v. și oral). Valoarea verificată era deja 4 (cea mai mare)."
+  },
+  {
+    "drug": "Methotrexate",
+    "path": [
+      "variantByProtocolDose"
+    ],
+    "from": null,
+    "to": [
+      {
+        "unit": "mg/kg",
+        "key": "low"
+      },
+      {
+        "below": 100,
+        "key": "low"
+      },
+      {
+        "atMost": 1000,
+        "key": "intermediate"
+      },
+      {
+        "key": "high"
+      }
+    ],
+    "date": "2026-12-05",
+    "reason": "Limita = plafonul categoriei dozei din schemă (monoterapia în mg/kg → 100 mg/m²; 300 mg/m² → 1000 mg/m²). Înainte se folosea mereu 8000."
+  },
+  {
+    "drug": "Carboplatin",
+    "path": [
+      "maxTotalMg"
+    ],
+    "from": null,
+    "to": 1000,
+    "date": "2026-12-05",
+    "reason": "Avertisment peste 1000 mg doză totală."
+  },
+  {
+    "drug": "Bevacizumab",
+    "path": [
+      "maxTotalMg"
+    ],
+    "from": null,
+    "to": 1500,
+    "date": "2026-12-05",
+    "reason": "Avertisment peste 1500 mg doză totală (pe lângă limita de 15 mg/kg)."
   }
 ]

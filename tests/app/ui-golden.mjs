@@ -30,9 +30,29 @@ function namesInNotes(x) {
   };
   return walk(x, "");
 }
+// Regulile renale decise (05.12.2026) schimbă notele renale: se scot de pe ambele părți și se
+// verifică separat, explicit, mai jos (RENAL_EXPECT). Restul notelor rămâne comparat exact.
+const RENAL_NOTE = /^(Atenție: (la clearance-ul creatininei|medicamentul este contraindicat|medicamentul nu este recomandat|creatinina serică)|Aplicația nu are regulă renală|Clearance-ul creatininei este necunoscut)/;
+const withoutRenal = (list) => {
+  const rest = list.filter((x) => !RENAL_NOTE.test(x));
+  return rest.length ? rest : undefined;
+};
+const RENAL_EXPECT = {
+  // etopozid la 17 mL/min: 15–50 → reducere 25% (era „nu are regulă renală”)
+  U03: { 1: [/^Atenție: la clearance-ul creatininei de 17 mL\/min datele din aplicație indică o reducere de 25%/] },
+  // oxaliplatină la 38 mL/min: 30–60 → nimic (era „nu are regulă renală”)
+  U06: { 0: [] },
+  // cisplatină la 49 mL/min: contraindicată sub 60 (era reducere 50%)
+  U10: { 0: [/^Atenție: medicamentul este contraindicat la clearance-ul creatininei de 49 mL\/min/] },
+};
 /** Diferențele decise, aplicate pe ambele părți. */
-function accepted(x) {
+function accepted(x, renal = false) {
   const walk = (v, key) => {
+    if (renal && key === "adjustments" && Array.isArray(v)) return withoutRenal(v);
+    if (renal && key === "adjustmentNotes" && typeof v === "string") {
+      const parts = withoutRenal(v.replace(/^⚠ /, "").split(" • "));
+      return parts ? "⚠ " + parts.join(" • ") : undefined;
+    }
     if (typeof v === "string") {
       // id-ul fișei: sufix aleator (vezi run-compat.mjs)
       if (/^\d{13}-[a-z0-9]{5}$/.test(v)) return v.slice(0, 14) + "*";
@@ -158,7 +178,8 @@ for (const f of files) {
     };
     return { sheets: j("onco_sheets_v1"), patients: j("onco_patients_v1"), appts: j("onco_programator_v1"), hist: j("onco_programator_v1_hist"), form: j("clinical-treatment-data") };
   });
-  const N = (x) => JSON.parse(JSON.stringify(stable(accepted(x ?? null))));
+  // notele renale se scot doar la cazurile cu note schimbate prin decizie (RENAL_EXPECT)
+  const N = (x) => JSON.parse(JSON.stringify(stable(accepted(x ?? null, c.id in RENAL_EXPECT))));
   check(`${c.id}: dozele salvate`, !firstDiff(N(g.savedDoses), N(saved)), firstDiff(N(g.savedDoses), N(saved)));
   check(`${c.id}: butonul „Generează fișa” (${g.generateEnabled ? "activ" : "inactiv"})`, g.generateEnabled === generateEnabled);
   check(`${c.id}: ferestrele de confirmare`, JSON.stringify(g.dialogs.map((d) => roToast(d.message))) === JSON.stringify(app.dialogs.map((d) => d.message)), JSON.stringify(app.dialogs));
@@ -167,6 +188,11 @@ for (const f of files) {
   const gf = g.storage.form || {}, nf = store.form || {};
   for (const k of ["patientData", "regimenData", "supportiveData", "doseWork", "doseData"])
     check(`${c.id}: formularul ${k}`, !firstDiff(N(gf[k]), N(nf[k])), firstDiff(N(gf[k]), N(nf[k])));
+  for (const [i, want] of Object.entries(RENAL_EXPECT[c.id] || {})) {
+    const got = ((saved[i] && saved[i].adjustments) || []).filter((x) => RENAL_NOTE.test(x));
+    const ok = got.length === want.length && want.every((re, j) => re.test(got[j]));
+    check(`${c.id}: notele renale noi (medicamentul ${i})`, ok, JSON.stringify(got));
+  }
   check(`${c.id}: fără erori pe pagină`, app.errors.length === 0, app.errors.join(" | "));
   await app.close();
 }

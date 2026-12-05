@@ -5,7 +5,7 @@ import { nameKey } from "./text";
 
 const LB_TO_KG = 0.453592;
 export const IN_TO_CM = 2.54;
-const UMOL_PER_MGDL = 88.4;
+export const UMOL_PER_MGDL = 88.4;
 
 /** Weight in kg (lbs converted); non-finite -> 0. */
 export function weightKg(value: number, unit?: string): number {
@@ -235,4 +235,11 @@ export function bmiWarning(weight: number, height: number, weightUnit?: string, 
   if (!(bmiExact(weight, height, weightUnit, heightUnit) > 30 + 1e-9)) return null; // toleranță pentru rotunjirea în virgulă mobilă
   const v = bmi(weight, height, weightUnit, heightUnit);
   return `IMC ${v.toFixed(1).replace(".", ",")} kg/m² (peste 30). Dozele se calculează cu greutatea reală.`;
+}
+
+/** Creatinina serică în mg/dL (0 când lipsește sau nu e un număr). */
+export function creatinineMgDl(value: unknown, unit?: string): number {
+  const v = parseFloat(String(value ?? ""));
+  if (!(v > 0)) return 0;
+  return /mol/i.test(String(unit || "")) ? v / UMOL_PER_MGDL : v;
 }

@@ -97,3 +97,26 @@ describe("cumulative-drugs.json and validation-limits.json", () => {
     }
   });
 });
+
+// Regulile renale decise (05.12.2026): o greșeală de tastare n-ar trebui să oprească pe tăcute o regulă.
+import { RENAL_DECISIONS } from "../renal";
+describe("renal-decisions.json", () => {
+  const KINDS = ["contraindicated", "notRecommended", "reduce", "dosePerM2", "check", "general"];
+  it("fiecare bandă are tipul, limitele și valorile corecte; medicamentele există în scheme", () => {
+    const names = new Set(CANCER_TYPES.flatMap((g) => g.regimens.flatMap((r) => r.drugs.map((d) => d.name))));
+    for (const [name, bands] of Object.entries(RENAL_DECISIONS.rules)) {
+      expect(names.has(name), `${name} nu apare în nicio schemă`).toBe(true);
+      for (const b of bands) {
+        expect(KINDS, `${name}: tip necunoscut`).toContain(b.kind);
+        expect(isPosNum(b.max), `${name}: max`).toBe(true);
+        if (b.min !== undefined) expect(b.min < b.max, `${name}: min < max`).toBe(true);
+        if (b.kind === "reduce") expect((b.factor ?? 0) > 0 && (b.factor ?? 0) < 1, `${name}: factor`).toBe(true);
+        if (b.kind === "dosePerM2") expect(isPosNum(b.value), `${name}: value`).toBe(true);
+        if (b.kind === "check") expect(typeof b.text, `${name}: text`).toBe("string");
+        for (const k of Object.keys(b.when || {})) expect(["protocolDoseAtLeast", "protocolDoseBelow", "unit", "route"]).toContain(k);
+      }
+    }
+    expect(isPosNum(RENAL_DECISIONS.generalWarningBelow)).toBe(true);
+    expect(() => new RegExp(RENAL_DECISIONS.generalExemptNamePattern, "i")).not.toThrow();
+  });
+});

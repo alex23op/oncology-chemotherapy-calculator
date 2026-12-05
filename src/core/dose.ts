@@ -2,6 +2,7 @@
 // dose choices (ranges, loading/maintenance), and checks on the final (possibly edited) dose.
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
 import { DRUG_LIMITS, RENAL_RULES, withOriginalLimits } from "./data";
+import { renalWarnings } from "./renal";
 import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, Regimen } from "./types";
 
 const GFR_CAP = 125; // Calvert: GFR capped at 125 mL/min
@@ -18,7 +19,9 @@ export function checkMaxDose(name: string, value: number, schedule?: string, dru
   if (!r) return { isExceeded: false };
   let max: number;
   const mp = r.maxPerCycle;
-  if (typeof mp === "number") max = mp;
+  const byDose = r.variantByProtocolDose && drug && mp && typeof mp === "object" ? pickByProtocolDose(r.variantByProtocolDose, drug) : undefined;
+  if (byDose && typeof mp === "object" && mp[byDose] !== undefined) max = mp[byDose];
+  else if (typeof mp === "number") max = mp;
   else if (mp && typeof mp === "object") {
     const s = String(schedule || "").toLowerCase();
     const details = drug
@@ -38,6 +41,18 @@ export function checkMaxDose(name: string, value: number, schedule?: string, dru
         suggestedAction: r.warnings || "Verificați doza și considerați reducerea sau consultați ghidurile locale",
       }
     : { isExceeded: false };
+}
+
+/** Varianta limitei după doza din schemă (metotrexat): prima regulă potrivită. */
+function pickByProtocolDose(rules: NonNullable<import("./types").LimitInfo["variantByProtocolDose"]>, drug: Partial<Drug>): string | undefined {
+  const dose = parseFloat(String(drug.dosage));
+  for (const x of rules) {
+    if (x.unit !== undefined && drug.unit !== x.unit) continue;
+    if (x.below !== undefined && !(dose < x.below)) continue;
+    if (x.atMost !== undefined && !(dose <= x.atMost)) continue;
+    return x.key;
+  }
+  return undefined;
 }
 
 /**
@@ -136,6 +151,10 @@ export interface DosePatient {
   weight: number; // kg
   age: number;
   crcl: number; // mL/min, 0 when unknown
+  /** creatinina serică în mg/dL, pentru verificarea de la repetarea curei (cisplatină) */
+  creatinineMgDl?: number;
+  /** ciclul curent (calculateRegimen îl completează) */
+  cycle?: number;
 }
 
 /** Calculates one drug's dose for a patient. Warnings go to `adjustments`; the dose is never reduced. */
@@ -158,6 +177,12 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
     else if (/m²/.test(d.unit || "") && !(bsa > 0)) notes.push("Suprafața corporală (BSA) lipsește: completează înălțimea și greutatea.");
   }
   const calculated = dose;
+  if (!o.legacy) {
+    // Regulile renale decise de medic (05.12.2026); vezi renal.ts.
+    renalWarnings(d, calculated, { crcl, bsa, creatinineMgDl: pt.creatinineMgDl, cycle: pt.cycle }).forEach((q) => notes.push(q));
+    if (!(dose > 0)) dose = 0;
+    return withLimitAlert(d, dose, pt, schedule, notes);
+  }
   const suggested = renalSuggestedDose(dose, crcl, d);
   if (!(crcl > 0) && dose > 0 && DRUG_LIMITS[d.name]?.renalAdjustment)
     notes.push(
@@ -173,16 +198,11 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
     );
   if (!(dose > 0)) dose = 0;
   renalNotes(d, crcl, calculated, suggested).forEach((q) => notes.push(q));
-
   const lu = (x: number) => {
     const v = inLimitUnit(d.name, x, { bsa, weight, crcl });
     return v === null ? x : v;
   };
-  const alert = o.legacy ? withOriginalLimits(() => checkMaxDose(d.name, lu(dose), schedule, d)) : checkMaxDose(d.name, lu(dose), schedule, d);
-  // O1: o depășire de cel mult pasul de rotunjire (0,05 mg), de exemplu din BSA-ul rotunjit, nu
-  // e o depășire reală (decizia din 04.12.2026).
-  if (alert.isExceeded && !o.legacy && !checkMaxDose(d.name, lu(dose - ROUNDING_STEP_MG), schedule, d).isExceeded)
-    return { calculatedDose: dose, finalDose: Math.round(dose * 10) / 10, reductionPercentage: 0, doseAlert: undefined, concentrationAlert: undefined, adjustments: notes.length ? notes : undefined };
+  const alert = withOriginalLimits(() => checkMaxDose(d.name, lu(dose), schedule, d));
   return {
     calculatedDose: dose,
     finalDose: Math.round(dose * 10) / 10,
@@ -191,6 +211,43 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
     concentrationAlert: undefined,
     adjustments: notes.length ? notes : undefined,
   };
+}
+
+/** Rezultatul cu verificarea limitei (regulile noi: O1, limitele decise, doza totală maximă). */
+function withLimitAlert(d: Drug, dose: number, pt: DosePatient, schedule: string | undefined, notes: string[]): DoseResult {
+  const alert = limitAlert(d, dose, pt, schedule);
+  return {
+    calculatedDose: dose,
+    finalDose: Math.round(dose * 10) / 10,
+    reductionPercentage: 0,
+    doseAlert: alert ?? undefined,
+    concentrationAlert: undefined,
+    adjustments: notes.length ? notes : undefined,
+  };
+}
+
+/**
+ * Verificarea limitei pe o doză în mg (regulile noi): limita în unitatea ei și, unde există,
+ * doza totală maximă în mg (carboplatină 1000 mg, bevacizumab 1500 mg – decizia din 05.12.2026).
+ * O1: o depășire de cel mult pasul de rotunjire (0,05 mg) nu e o depășire reală.
+ */
+export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | "weight" | "crcl">, schedule?: string): DoseAlert | null {
+  // fără BSA, greutate sau clearance, limita în unitatea ei nu se poate verifica (ca înainte)
+  const v = inLimitUnit(d.name, dose, pt);
+  if (v !== null) {
+    const a = checkMaxDose(d.name, v, schedule, d);
+    const vr = inLimitUnit(d.name, dose - ROUNDING_STEP_MG, pt) as number;
+    if (a.isExceeded && checkMaxDose(d.name, vr, schedule, d).isExceeded) return a as DoseAlert;
+  }
+  const lim = DRUG_LIMITS[d.name];
+  const total = lim?.maxTotalMg;
+  if (typeof total === "number" && dose - ROUNDING_STEP_MG > total)
+    return {
+      isExceeded: true,
+      warning: `Doza calculată de ${d.name} (${dose.toFixed(1)} mg) depășește doza totală maximă recomandată de ${total} mg`,
+      suggestedAction: lim.warnings || "Verificați doza și considerați reducerea sau consultați ghidurile locale",
+    };
+  return null;
 }
 
 // ---- dose choices ----------------------------------------------------------------------------
@@ -243,7 +300,7 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
     const drug: Drug = ok ? { ...G, dosage: String(chosen) } : G;
     const pending = !!spec && !ok;
     return {
-      ...calculateDrugDose(drug, pt, regimen.schedule, o),
+      ...calculateDrugDose(drug, { ...pt, cycle: Number(cycle) || 1 }, regimen.schedule, o),
       ...(pending ? { calculatedDose: 0, finalDose: 0 } : {}),
       drug,
       choiceSpec: spec,
@@ -293,13 +350,13 @@ export function finalDoseAlert(q: Line | null | undefined, c: DoseContext | null
     if (!(c.crcl > 0)) return null;
     div = Math.min(c.crcl, GFR_CAP) + 25;
   }
-  const x = checkMaxDose(d.name as string, fd / div, c.schedule, d);
-  if (!x || !x.isExceeded) return null;
-  if (o.legacy) return x;
-  // O1: o depășire de cel mult pasul de rotunjire al dozei (0,05 mg) nu e o depășire reală
-  // (doza din protocol egală cu limita, rotunjită în sus). Decizia din 04.12.2026.
-  const beyondRounding = checkMaxDose(d.name as string, (fd - ROUNDING_STEP_MG) / div, c.schedule, d);
-  return beyondRounding && beyondRounding.isExceeded ? x : null;
+  if (o.legacy) {
+    const x = checkMaxDose(d.name as string, fd / div, c.schedule, d);
+    return x && x.isExceeded ? x : null;
+  }
+  // Regulile noi: O1 (fără alarmă din rotunjire, 04.12.2026), limitele decise și doza totală
+  // maximă (05.12.2026). Mesajul spune „Doza calculată”; pe fișă devine „Doza finală”.
+  return limitAlert(d as Drug, fd, c, c.schedule);
 }
 
 /**

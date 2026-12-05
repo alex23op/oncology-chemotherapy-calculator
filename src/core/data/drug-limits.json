@@ -30,7 +30,8 @@
     "maxPerCycle": 7,
     "unit": "AUC",
     "gfrCap": 125,
-    "warnings": "Use Calvert formula: dose = AUC × (GFR + 25). Cap GFR at 125 mL/min."
+    "warnings": "Use Calvert formula: dose = AUC × (GFR + 25). Cap GFR at 125 mL/min.",
+    "maxTotalMg": 1000
   },
   "Oxaliplatin": {
     "maxPerCycle": 130,
@@ -105,7 +106,24 @@
       "high": 8000
     },
     "unit": "mg/m²",
-    "warnings": "Leucovorin rescue required for high doses. Monitor renal function, mucositis."
+    "warnings": "Leucovorin rescue required for high doses. Monitor renal function, mucositis.",
+    "variantByProtocolDose": [
+      {
+        "unit": "mg/kg",
+        "key": "low"
+      },
+      {
+        "below": 100,
+        "key": "low"
+      },
+      {
+        "atMost": 1000,
+        "key": "intermediate"
+      },
+      {
+        "key": "high"
+      }
+    ]
   },
   "Irinotecan": {
     "maxPerCycle": 350,
@@ -118,10 +136,7 @@
     "warnings": "Monitor for delayed diarrhea. Premedication with corticosteroids."
   },
   "Topotecan": {
-    "maxPerCycle": {
-      "iv": 4,
-      "po": 2.3
-    },
+    "maxPerCycle": 4,
     "unit": "mg/m²",
     "warnings": "Monitor myelosuppression.",
     "renalAdjustment": {
@@ -135,10 +150,7 @@
     "warnings": "Monitor for secondary leukemia with prolonged use."
   },
   "Cyclophosphamide": {
-    "maxPerCycle": {
-      "low": 600,
-      "high": 4000
-    },
+    "maxPerCycle": 600,
     "unit": "mg/m²",
     "warnings": "Monitor for hemorrhagic cystitis. Mesna may be required for high doses."
   },
@@ -170,7 +182,8 @@
   "Bevacizumab": {
     "maxPerCycle": 15,
     "unit": "mg/kg",
-    "warnings": "Monitor for bleeding, thrombosis, hypertension, proteinuria."
+    "warnings": "Monitor for bleeding, thrombosis, hypertension, proteinuria.",
+    "maxTotalMg": 1500
   },
   "Cetuximab": {
     "maxPerCycle": {

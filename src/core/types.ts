@@ -46,6 +46,10 @@ export interface LimitInfo {
   maxConcentration?: number;
   concentrationUnit?: string;
   gfrCap?: number;
+  /** doza totală maximă în mg, verificată pe lângă limita în unitatea ei (05.12.2026) */
+  maxTotalMg?: number;
+  /** alegerea variantei de limită după doza din schemă (metotrexat, 05.12.2026) */
+  variantByProtocolDose?: { unit?: string; below?: number; atMost?: number; key: string }[];
 }
 
 export interface DoseAlert {

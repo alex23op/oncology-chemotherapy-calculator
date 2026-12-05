@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, withOriginalLimits } from "../data";
+import { CANCER_TYPES, LIMIT_CHANGES, withOriginalLimits } from "../data";
 import { calculateRegimen, checkMaxDose, choiceSpecFor, finalDoseAlert, finalDoseChecks, isValidChoice, renalNotes, renalSuggestedDose, sheetNote } from "../dose";
 import { buildCatalog, cycleIntervalDays } from "../catalog";
 import { diff, plain, readGolden } from "./golden";
@@ -118,7 +118,8 @@ describe("cazurile limită sintetice, identice cu versiunea actuală", () => {
 describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise", () => {
   it("toate schemele × pacienții de test × dozele modificate", () => {
     const errors: string[] = [];
-    let o1 = 0, m2 = 0, same = 0, pac = 0, o1calc = 0;
+    let o1 = 0, m2 = 0, same = 0, pac = 0, o1calc = 0, lim = 0;
+    const LIMITS_CHANGED = new Set(LIMIT_CHANGES.map((c) => c.drug));
     for (const pt of patients) {
       const g = readGolden(`engine/${pt.id}.json`);
       for (const c of g.cases) {
@@ -134,6 +135,7 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
           const pacli = G.drug.name === "Paclitaxel" && perM2 > 175 && perM2 <= 200.05;
           const rounding = was && !now && !checkMaxDose(G.drug.name, (G.calculatedDose - 0.05) / (G.drug.unit === "mg/kg" ? cx.weight : cx.bsa), cx.schedule, G.drug).isExceeded;
           if (was && !now && (pacli || rounding)) o1calc++;
+          else if (LIMITS_CHANGED.has(G.drug.name)) lim++;
           else errors.push(`${c.regimen}/${G.drug.name}: alarma pe doza calculată ${was} -> ${now}`);
         });
         for (const G of items) {
@@ -149,6 +151,8 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
               const pacli = G.drug.name === "Paclitaxel" && perM2 > 175 && perM2 <= 200.05;
               if (oldA && !newA && pacli) pac++;
               else if (oldA && !newA && below) o1++;
+              // celelalte limite schimbate prin decizie (limit-changes.json, 05.12.2026)
+              else if (LIMITS_CHANGED.has(G.drug.name) && G.drug.name !== "Paclitaxel") lim++;
               else errors.push(`${c.regimen}/${G.drug.name}/${E.finalDose}: alertă ${!!oldA} -> ${!!newA}`);
             }
             const oc = finalDoseChecks(E, null, { legacy: true });
@@ -175,6 +179,7 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
     expect(m2).toBeGreaterThan(0);
     expect(pac).toBeGreaterThan(0);
     expect(o1calc).toBeGreaterThan(0);
+    expect(lim).toBeGreaterThan(0);
     expect(same).toBeGreaterThan(1000);
   });
   it("o depășire reală rămâne semnalată", () => {

@@ -23,7 +23,7 @@ import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { calculateRegimen, choiceKey, finalDoseChecks, hasNoLimit, isValidChoice } from "@/core/dose";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
 import { describeCumulativeRow, loadCumulativeContext } from "@/core/cumulative";
-import { validatePatientSafe } from "@/core/patient";
+import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import type { DrugCalculation, Regimen } from "@/core/types";
 import { usePersistence } from "../../state/persistence";
 
@@ -76,6 +76,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Line[]>([]);
   const cycle = Number(d?.cycleNumber) || 1; // O17: numărul ciclului ca număr
+  // creatinina serică, pentru verificarea cisplatinei la repetarea curei (05.12.2026)
+  const crMgDl = creatinineMgDl(d?.creatinine, d?.creatinineUnit);
   const workKey = doseWorkKey(d, t?.id);
   const inputsKey = doseInputsKey(p, n, i, s);
   const stored = state.doseWork && state.doseWork.key === workKey ? state.doseWork : undefined;
@@ -89,9 +91,9 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const keyRef = useRef(workKey);
 
   const computed: Line[] = useMemo(
-    () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s }, choices, cycle) : []),
+    () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s, creatinineMgDl: crMgDl }, choices, cycle) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t, p, n, i, s, choices, cycle],
+    [t, p, n, i, s, choices, cycle, crMgDl],
   );
 
   const savedRef = useRef(saved);
