@@ -46,13 +46,8 @@ export default function PatientSearch({
       nextCycleDate: undefined,
     });
     setQuery("");
+    // O24: în locul mesajului de acum, pagina cere confirmarea valorilor (fereastră).
     onPicked(p);
-    toast.info(
-      t("patientSearch.loaded", {
-        defaultValue: "Date încărcate pentru {{name}}. Verifică greutatea, înălțimea și creatinina înainte de calcul.",
-        name: patientName(p),
-      }),
-    );
   };
   const saveCurrent = () => {
     const r = patientRecord(state.patientData ?? {}, currentRegimen ?? undefined);

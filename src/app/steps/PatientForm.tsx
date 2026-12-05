@@ -1,6 +1,11 @@
 // Pasul 1 – „Date pacient”: identificare, date antropometrice și clinice, pragul BSA 2,0 m²,
 // BSA (DuBois) și clearance-ul creatininei (Cockcroft-Gault), ca în versiunea actuală.
 // Nou (decizia M8): la IMC peste 30 apare un avertisment; dozele rămân pe greutatea reală.
+// Nou (O23): câmpurile păstrează exact ce scrie utilizatorul; aplicația nu mai rescrie
+// valorile în timp ce se tastează. Formularul se reîncarcă doar la un pacient încărcat sau
+// la „Reia datele” (pagina schimbă atunci cheia componentei).
+// Nou (O25): greutatea doar în kg, înălțimea doar în cm; datele vechi în lbs/inch se
+// convertesc o dată, la încărcare.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Calculator, Calendar, CircleCheckBig, TriangleAlert, User } from "lucide-react";
@@ -24,6 +29,7 @@ import {
   sanitizeText,
   validateCnp,
   validatePatient,
+  IN_TO_CM,
   weightKg,
 } from "@/core/patient";
 import { localIsoDay } from "../dates";
@@ -34,10 +40,27 @@ import i18n from "../i18n";
 type Form = Record<string, any>;
 type Validation = { isValid: boolean; errors: string[]; warnings: string[] };
 
-/** Ce primește pagina la fiecare schimbare: greutatea în kg, BSA, BSA folosită, clearance. */
-export type PatientChange = Form & { bsa: number; creatinineClearance: number; effectiveBsa: number };
+/** Greutate în lbs / înălțime în inch (date vechi) -> kg / cm, rotunjite la o zecimală. */
+function toMetric(f: Form): Form {
+  const out = { ...f };
+  const one = (x: number) => String(Math.round(x * 10) / 10);
+  if (out.weightUnit === "lbs") {
+    const w = parseFloat(out.weight);
+    out.weight = isFinite(w) && w > 0 ? one(weightKg(w, "lbs")) : out.weight;
+  }
+  if (out.heightUnit === "inches") {
+    const h = parseFloat(out.height);
+    out.height = isFinite(h) && h > 0 ? one(h * IN_TO_CM) : out.height;
+  }
+  out.weightUnit = "kg";
+  out.heightUnit = "cm";
+  return out;
+}
 
 function formFrom(p: Form | undefined): Form {
+  return toMetric(formFromRaw(p));
+}
+function formFromRaw(p: Form | undefined): Form {
   const today = localIsoDay(new Date());
   if (!p)
     return {
@@ -114,26 +137,13 @@ function showValidation(v: Validation, context: string) {
     });
 }
 
-export default function PatientForm({ onPatientDataChange }: { onPatientDataChange: (p: PatientChange) => void }) {
+export default function PatientForm() {
   const { t } = useTranslation();
   const { state, setPatientData } = usePersistence();
   const [form, setForm] = useState<Form>(() => formFrom(state.patientData));
   const [validation, setValidation] = useState<Validation>({ isValid: true, errors: [], warnings: [] });
   const timer = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => () => clearTimeout(timer.current), []);
-
-  const toPage = useCallback(
-    (f: Form, bsa: number, crcl: number, effectiveBsa: number) =>
-      onPatientDataChange({
-        ...f,
-        weight: f.weight ? String(weightKg(parseFloat(f.weight || "0"), f.weightUnit)) : f.weight,
-        weightUnit: "kg",
-        bsa,
-        creatinineClearance: crcl,
-        effectiveBsa,
-      }),
-    [onPatientDataChange],
-  );
 
   const change = useCallback(
     (field: string, value: any) => {
@@ -147,7 +157,6 @@ export default function PatientForm({ onPatientDataChange }: { onPatientDataChan
       const crcl = crclOf(next);
       const effectiveBsa = next.bsaCapEnabled ? Math.min(bsa, 2) : bsa;
       setPatientData({ ...withName, bsa, creatinineClearance: crcl, effectiveBsa });
-      toPage(withName, bsa, crcl, effectiveBsa);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => {
         try {
@@ -157,7 +166,7 @@ export default function PatientForm({ onPatientDataChange }: { onPatientDataChan
         }
       }, 300);
     },
-    [form, setPatientData, toPage],
+    [form, setPatientData],
   );
 
   useEffect(() => {
@@ -165,18 +174,15 @@ export default function PatientForm({ onPatientDataChange }: { onPatientDataChan
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [validation]);
 
-  // Datele din formularul salvat (reluare, pacient încărcat) ajung în câmpuri și în pagină.
+  // La deschidere: datele încărcate (pacient salvat, „Reia datele”) se scriu o dată în stare,
+  // cu BSA și clearance calculate și unitățile metrice (O25).
   useEffect(() => {
     if (!state.patientData) return;
-    const f = formFrom(state.patientData);
-    setForm(f);
-    if (f.weight && f.height) {
-      const bsa = bsaOf(f);
-      const crcl = crclOf(f);
-      toPage({ ...f, weight: String(weightKg(parseFloat(f.weight), f.weightUnit)) }, bsa, crcl, f.bsaCapEnabled ? Math.min(bsa, 2) : bsa);
-    }
+    const bsa = form.weight && form.height ? bsaOf(form) : 0;
+    const crcl = crclOf(form);
+    setPatientData({ ...form, bsa, creatinineClearance: crcl, effectiveBsa: form.bsaCapEnabled ? Math.min(bsa, 2) : bsa });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.patientData]);
+  }, []);
 
   const changeCnp = useCallback(
     (raw: string) => {
@@ -259,30 +265,18 @@ export default function PatientForm({ onPatientDataChange }: { onPatientDataChan
               <Label htmlFor="weight">{t("patientForm.weight")}</Label>
               <div className="flex gap-2">
                 <Input id="weight" type="number" placeholder={t("patientForm.placeholders.enterWeight")} value={form.weight} onChange={(e) => change("weight", e.target.value)} className="flex-1" />
-                <Select value={form.weightUnit} onValueChange={(v) => change("weightUnit", v)}>
-                  <SelectTrigger className="w-20">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="kg">{t("patientForm.units.kg")}</SelectItem>
-                    <SelectItem value="lbs">{t("patientForm.units.lbs")}</SelectItem>
-                  </SelectContent>
-                </Select>
+                <span className="flex h-10 w-20 items-center rounded-md border border-input bg-muted/30 px-3 text-sm text-muted-foreground" aria-hidden={true}>
+                  kg
+                </span>
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="height">{t("patientForm.height")}</Label>
               <div className="flex gap-2">
                 <Input id="height" type="number" placeholder={t("patientForm.placeholders.enterHeight")} value={form.height} onChange={(e) => change("height", e.target.value)} className="flex-1" />
-                <Select value={form.heightUnit} onValueChange={(v) => change("heightUnit", v)}>
-                  <SelectTrigger className="w-20">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="cm">{t("patientForm.units.cm")}</SelectItem>
-                    <SelectItem value="inches">{t("patientForm.units.in")}</SelectItem>
-                  </SelectContent>
-                </Select>
+                <span className="flex h-10 w-20 items-center rounded-md border border-input bg-muted/30 px-3 text-sm text-muted-foreground" aria-hidden={true}>
+                  cm
+                </span>
               </div>
             </div>
             <div className="space-y-2">

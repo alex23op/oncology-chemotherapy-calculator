@@ -72,8 +72,8 @@ Agent separat, pe o copie a depozitului. A confirmat: construcția fișierului u
 
 | Constatare | Ce s-a făcut |
 |---|---|
-| **Câmpul de greutate poate pierde sau strica ce scrie utilizatorul** („72,5” devine 725; după trecerea la lbs, valoarea se convertește și unitatea revine la kg; greutatea salvată poate diferi de cea afișată). Se întâmplă la fel în versiunea actuală; noua versiune o reproducea. | **O23 – de decis.** Propunere: formularul rămâne singura sursă a valorilor scrise; greutatea în kg se calculează separat, fără să fie scrisă înapoi în câmp. |
-| Partea „un pacient salvat cu valori vechi cere confirmare” din M8 lipsea. | **O24 – de decis** forma confirmării. |
+| **Câmpul de greutate poate pierde sau strica ce scrie utilizatorul** („72,5” devine 725; după trecerea la lbs, valoarea se convertește și unitatea revine la kg; greutatea salvată poate diferi de cea afișată). Se întâmplă la fel în versiunea actuală; noua versiune o reproducea. | **O23 – corectat** (vezi mai jos); plus O25: doar kg și cm. |
+| Partea „un pacient salvat cu valori vechi cere confirmare” din M8 lipsea. | **O24 – făcut:** fereastră de confirmare. |
 | Căutarea din pasul 2 găsea doar textele în engleză. | Corectat: caută și în română. |
 | Avertismentul IMC compara valoarea rotunjită (IMC 30,01–30,04 nu avertiza). | Corectat, cu test. |
 | Două etichete din antet pentru cititorul de ecran erau în engleză. | Traduse. |
@@ -81,15 +81,16 @@ Agent separat, pe o copie a depozitului. A confirmat: construcția fișierului u
 | Mesajul „Niciun regim găsit…” apare o dată, nu la fiecare redesenare. | Păstrat; notat ca D6. |
 | `src/legacy/README.md` era în engleză. | Tradus. |
 | `npm run lint` dă 3 erori în fișiere neatinse (`command.tsx`, `textarea.tsx`, `tailwind.config.ts`). | Rămâne pentru etapa 5 (curățenie). |
-| Comparația ecranelor nu acoperă schimbarea unităților și dialogul „Reia datele”. | Acoperite de sondele verificatorului; după decizia O23 se adaugă un ecran cu schimbarea unităților. |
+| Comparația ecranelor nu acoperă schimbarea unităților și dialogul „Reia datele”. | Acoperite de sondele verificatorului; alegerea unităților a fost scoasă (O25); câmpurile sunt testate de `npm run test:app`. |
 
 ## Observații noi
 
 | Nr. | Ce se întâmplă acum | Ce face versiunea nouă |
 |---|---|---|
 | O22 | Câteva texte din dicționar folosesc `{term}` în loc de `{{term}}` și se afișează ca atare („Căutare în {subcategory}:”). | Textele se completează. |
-| O23 | Greutatea circulă din formular în pagină convertită în kg și înapoi în formular, în timp ce utilizatorul scrie: cifre pierdute sau adăugate, unitatea lbs revine la kg, greutatea salvată poate diferi de cea afișată. Rezultatul variază de la o rulare la alta. | De decis (vezi mai sus). |
-| O24 | La încărcarea unui pacient salvat apare doar un mesaj „Verifică greutatea, înălțimea și creatinina”. | **Decis (05.12.2026):** fereastră de confirmare cu valorile salvate și data lor; schema se alege doar după răspuns. |
+| O23 | Greutatea circulă din formular în pagină convertită în kg și înapoi în formular, în timp ce utilizatorul scrie: cifre pierdute sau adăugate, unitatea lbs revine la kg, greutatea salvată poate diferi de cea afișată. Rezultatul variază de la o rulare la alta. | **Corectat (05.12.2026):** formularul e singura sursă; nimic nu se mai scrie înapoi în câmpuri. Test: `npm run test:app` (6 valori × 3 încercări, tastate cifră cu cifră). |
+| O24 | La încărcarea unui pacient salvat apare doar un mesaj „Verifică greutatea, înălțimea și creatinina”. | **Făcut (05.12.2026):** fereastra „Confirmați datele pacientului” cu greutatea, înălțimea, creatinina și data salvării; „Sunt actuale” / „Le modific” (cursorul merge la greutate). Până la răspuns, schema nu se alege (nici prin legătura `?regimen=`). Test în `npm run test:app`. |
+| O25 | Greutatea se poate introduce în kg sau lbs, înălțimea în cm sau inch. | **Făcut (05.12.2026):** doar kg și cm (un câmp fix în locul alegerii); datele vechi în lbs/inch se convertesc o dată, la încărcare (rotunjite la o zecimală). |
 
 ## Fișiere șterse
 
@@ -99,6 +100,5 @@ Verificarea automată de pe GitHub (`.github/workflows/ci.yml`) rulează acum te
 
 ## Ce urmează
 
-- Deciziile O23 și O24, apoi corecturile lor (fac parte din etapa 2a, pentru că sunt în pasul 1).
 - Tabelul „1b” verificat de utilizator (05.12.2026) și aplicat: categoriile, liniile de tratament și biomarkerii apar în română.
 - Etapa 2b.

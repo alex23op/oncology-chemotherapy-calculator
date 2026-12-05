@@ -46,5 +46,17 @@
   "aria-label=\"Application settings and status\"",
   "aria-label=\"Setări și starea aplicației\"",
   "D5: eticheta pentru cititorul de ecran, în română"
+ ],
+ [
+  "*",
+  "\\n( +)button\\.\\[&>span\\]:line-clamp-1[^\\n]*\\.w-20 \\[role=\"combobox\"[^\\n]*\\n\\1  span\\n\\1    \"kg\"\\n\\1  svg[^\\n]*",
+  "\n$1span.bg-muted/30.border.border-input.flex.h-10.items-center.px-3.rounded-md.text-muted-foreground.text-sm.w-20 [aria-hidden=\"true\"]\n$1  \"kg\"",
+  "O25: doar kg (alegerea unității scoasă)"
+ ],
+ [
+  "*",
+  "\\n( +)button\\.\\[&>span\\]:line-clamp-1[^\\n]*\\.w-20 \\[role=\"combobox\"[^\\n]*\\n\\1  span\\n\\1    \"cm\"\\n\\1  svg[^\\n]*",
+  "\n$1span.bg-muted/30.border.border-input.flex.h-10.items-center.px-3.rounded-md.text-muted-foreground.text-sm.w-20 [aria-hidden=\"true\"]\n$1  \"cm\"",
+  "O25: doar cm (alegerea unității scoasă)"
  ]
 ]

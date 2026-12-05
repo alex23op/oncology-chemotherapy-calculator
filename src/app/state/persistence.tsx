@@ -101,6 +101,8 @@ interface Ctx {
   resetAllData: () => void;
   markSessionComplete: () => void;
   hasPersistedData: boolean;
+  /** Crește la fiecare încărcare din afara formularului („Reia datele”, ștergerea tuturor datelor). */
+  loadCount: number;
 }
 const PersistenceContext = createContext<Ctx | undefined>(undefined);
 
@@ -109,6 +111,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
   const [hasPersistedData, setHasPersistedData] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);
   const [recovered, setRecovered] = useState<FormState | null>(null);
+  const [loadCount, setLoadCount] = useState(0);
 
   useEffect(() => {
     try {
@@ -159,6 +162,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
   }, []);
   const resetAllData = () => {
     dispatch({ type: "RESET_ALL" });
+    setLoadCount((n) => n + 1);
     localStorage.removeItem(FORM_KEY);
     setHasPersistedData(false);
     toast.success("Toate datele au fost șterse. Puteți începe un nou caz.");
@@ -173,6 +177,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
   const answerRecovery = (resume: boolean) => {
     if (resume && recovered) {
       dispatch({ type: "LOAD_FROM_STORAGE", payload: recovered });
+      setLoadCount((n) => n + 1);
       toast.success("Datele anterioare au fost restaurate cu succes.");
     } else {
       localStorage.removeItem(FORM_KEY);
@@ -185,7 +190,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
   const p = recovered?.patientData;
   return (
     <PersistenceContext.Provider
-      value={{ state, setPatientData, setRegimenData, setSupportiveData, setDoseData, setDoseWork, saveNow, resetAllData, markSessionComplete, hasPersistedData }}
+      value={{ state, setPatientData, setRegimenData, setSupportiveData, setDoseData, setDoseWork, saveNow, resetAllData, markSessionComplete, hasPersistedData, loadCount }}
     >
       {children}
       {showRecovery && (

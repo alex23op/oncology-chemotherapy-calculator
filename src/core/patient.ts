@@ -4,7 +4,7 @@ import { VALIDATION_LIMITS as L, VALIDATION_MESSAGES } from "./data";
 import { nameKey } from "./text";
 
 const LB_TO_KG = 0.453592;
-const IN_TO_CM = 2.54;
+export const IN_TO_CM = 2.54;
 const UMOL_PER_MGDL = 88.4;
 
 /** Weight in kg (lbs converted); non-finite -> 0. */

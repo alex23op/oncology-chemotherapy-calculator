@@ -27,6 +27,9 @@ jobs:
       - name: Construirea fișierului unic (dist-single/oncologie.html)
         run: npm run build
 
+      - name: Testele fișierului construit (câmpurile pacientului, confirmarea)
+        run: npm run test:app
+
       - name: Păstrarea fișierului construit
         uses: actions/upload-artifact@v4
         with:

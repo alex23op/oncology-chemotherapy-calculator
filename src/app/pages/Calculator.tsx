@@ -7,13 +7,24 @@ import { useTranslation } from "react-i18next";
 import { Info } from "lucide-react";
 import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
-import { loadPatients, patientRecord, savePatients, upsertPatient } from "@/core/patients";
+import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
+import { IN_TO_CM, weightKg } from "@/core/patient";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import type { Regimen } from "@/core/types";
 import Header from "../components/Header";
 import SaveButton from "../components/SaveButton";
 import { useSmartNav } from "../smartNav";
 import { usePersistence } from "../state/persistence";
-import PatientForm, { type PatientChange } from "../steps/PatientForm";
+import PatientForm from "../steps/PatientForm";
 import PatientSearch from "../steps/PatientSearch";
 import RegimenSelector from "../steps/RegimenSelector";
 import { Section, Stepper, WizardProvider, useWizard } from "../wizard/Wizard";
@@ -21,35 +32,49 @@ import { Section, Stepper, WizardProvider, useWizard } from "../wizard/Wizard";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyRegimen = Regimen & Record<string, any>;
 
+/** Valorile salvate ale pacientului, în kg și cm (O25: datele vechi în lbs/inch se convertesc). */
+function SavedValues({ p }: { p: SavedPatient }) {
+  const n = (v: string) => parseFloat(v);
+  const one = (x: number) => (Math.round(x * 10) / 10).toString().replace(".", ",");
+  const w = n(p.weight) > 0 ? `${one(weightKg(n(p.weight), p.weightUnit))} kg` : "necompletată";
+  const h = n(p.height) > 0 ? `${one(p.heightUnit === "inches" ? n(p.height) * IN_TO_CM : n(p.height))} cm` : "necompletată";
+  const c = n(p.creatinine) > 0 ? `${p.creatinine.replace(".", ",")} ${p.creatinineUnit}` : "necompletată";
+  return (
+    <ul className="list-disc pl-5 text-foreground">
+      <li>Greutate: {w}</li>
+      <li>Înălțime: {h}</li>
+      <li>Creatinină: {c}</li>
+    </ul>
+  );
+}
+
 function WizardContent() {
   const { t } = useTranslation();
   const { autoJumpEnabled } = useSmartNav();
   const { goTo } = useWizard();
-  const { state, setPatientData, setRegimenData } = usePersistence();
-  const [patient, setPatient] = useState<PatientChange | Record<string, any> | null>(state.patientData ?? null);
+  const { state, setRegimenData, loadCount } = usePersistence();
+  // O23: datele pacientului vin doar din formular (starea salvată); pagina nu le mai scrie înapoi.
   const [formKey, setFormKey] = useState(0);
   const [, setAddToScheduler] = useState(true);
   const [regimen, setRegimen] = useState<AnyRegimen | null>(state.regimenData?.selectedRegimen ?? null);
+  // O24: pacientul încărcat așteaptă confirmarea valorilor; până atunci schema nu se alege.
+  const [toConfirm, setToConfirm] = useState<SavedPatient | null>(null);
 
-  // Datele reluate din formularul salvat ajung în pagină.
-  useEffect(() => {
-    if (state.patientData && state.patientData !== patient) setPatient(state.patientData);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.patientData]);
   useEffect(() => {
     const r = state.regimenData?.selectedRegimen;
     if (r && r !== regimen) setRegimen(r);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.regimenData]);
   useEffect(() => {
-    if (patient) setPatientData(patient);
-  }, [patient, setPatientData]);
-  useEffect(() => {
     if (regimen) setRegimenData({ selectedRegimen: regimen });
   }, [regimen, setRegimenData]);
 
   /** Alegerea schemei: cere întâi greutatea, înălțimea, vârsta și sexul pacientului. */
   const selectRegimen = (r: AnyRegimen) => {
+    if (toConfirm) {
+      radixToast({ title: "Confirmați datele pacientului", description: "Răspundeți mai întâi dacă greutatea, înălțimea și creatinina sunt cele de azi.", variant: "destructive" });
+      return;
+    }
     const p = state.patientData;
     if (!(p && p.weight && p.height && p.age && p.sex)) {
       radixToast({
@@ -71,7 +96,7 @@ function WizardContent() {
   const regimenParam = params.get("regimen");
   const announced = useRef(false);
   useEffect(() => {
-    if (!regimenParam || regimen) return;
+    if (!regimenParam || regimen || toConfirm) return;
     const r = CANCER_TYPES.flatMap((c) => c.regimens).find((x) => x.id === regimenParam) as AnyRegimen | undefined;
     if (!r) return;
     const p = state.patientData;
@@ -89,7 +114,7 @@ function WizardContent() {
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [regimenParam, state.patientData, regimen]);
+  }, [regimenParam, state.patientData, regimen, toConfirm]);
 
   const savePatient = () => {
     const r = state.patientData && patientRecord(state.patientData, regimen ? { id: regimen.id, name: regimen.name } : undefined);
@@ -105,11 +130,12 @@ function WizardContent() {
             currentRegimen={regimen ? { id: regimen.id, name: regimen.name } : null}
             onPicked={(p) => {
               setFormKey((k) => k + 1);
+              setToConfirm(p);
               setAddToScheduler(true);
               if (p.lastRegimenId && !regimen) setParams({ regimen: p.lastRegimenId });
             }}
           />
-          <PatientForm key={formKey} onPatientDataChange={setPatient} />
+          <PatientForm key={`${formKey}-${loadCount}`} />
           <SaveButton testId="save-patient" onSaved={savePatient} />
         </div>
       </Section>
@@ -130,6 +156,37 @@ function WizardContent() {
           {regimen ? "Completați calculul dozelor pentru a genera fișa de tratament." : "Selectați un tip de cancer și un regim pentru a calcula dozele."}
         </div>
       </Section>
+      <AlertDialog open={!!toConfirm}>
+        <AlertDialogContent data-testid="confirm-patient-values">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirmați datele pacientului</AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div className="space-y-2">
+                <p>
+                  {toConfirm && patientName(toConfirm)}: valori salvate pe {toConfirm && new Date(toConfirm.savedAt).toLocaleDateString("ro-RO")}.
+                </p>
+                {toConfirm && <SavedValues p={toConfirm} />}
+                <p>Sunt valorile de azi?</p>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              data-testid="confirm-patient-edit"
+              onClick={() => {
+                setToConfirm(null);
+                goTo("patient");
+                setTimeout(() => document.getElementById("weight")?.focus(), 300);
+              }}
+            >
+              Le modific
+            </AlertDialogCancel>
+            <AlertDialogAction data-testid="confirm-patient-ok" onClick={() => setToConfirm(null)}>
+              Sunt actuale
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <div className="mt-8 p-4 bg-muted/30 rounded-lg border border-muted">
         <div className="flex items-start gap-3">
           <div className="p-1 bg-warning/20 rounded">
