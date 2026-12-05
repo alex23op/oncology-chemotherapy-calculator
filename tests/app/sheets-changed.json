@@ -59,7 +59,7 @@
     "premeds": [],
     "regimenId": "00418a",
     "regimenName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-11"
    },
    {
     "bsa": 1.98,
@@ -81,7 +81,7 @@
     "premeds": [],
     "regimenId": "00418a",
     "regimenName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-18"
    }
   ]
  },
@@ -127,7 +127,7 @@
     "premeds": [],
     "regimenId": "00417a",
     "regimenName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-11"
    },
    {
     "bsa": 1.98,
@@ -149,7 +149,7 @@
     "premeds": [],
     "regimenId": "00417a",
     "regimenName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-18"
    }
   ]
  },
@@ -209,7 +209,7 @@
     "premeds": [],
     "regimenId": "00696a",
     "regimenName": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-11"
    },
    {
     "bsa": 1.98,
@@ -242,7 +242,7 @@
     "premeds": [],
     "regimenId": "00696a",
     "regimenName": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-18"
    }
   ]
  },
@@ -307,7 +307,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-008",
     "regimenName": "FOLFOX + Cetuximab",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-11"
    }
   ]
  },
@@ -355,7 +355,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-011",
     "regimenName": "CAPEOX + Cetuximab",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-11"
    },
    {
     "bsa": 1.98,
@@ -377,7 +377,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-011",
     "regimenName": "CAPEOX + Cetuximab",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-18"
    }
   ]
  },
@@ -423,7 +423,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-014",
     "regimenName": "FOLFIRI + Cetuximab",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-11"
    }
   ]
  },
@@ -528,7 +528,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-046",
     "regimenName": "Irinotecan + Cetuximab",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-11"
    },
    {
     "bsa": 1.98,
@@ -550,7 +550,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-046",
     "regimenName": "Irinotecan + Cetuximab",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-18"
    }
   ]
  },
@@ -653,7 +653,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-058",
     "regimenName": "Encorafenib + FOLFOX + Cetuximab",
-    "treatmentDate": "2026-12-04"
+    "treatmentDate": "2026-12-11"
    }
   ]
  }

@@ -1,0 +1,186 @@
+{
+ "profile-vault-v2": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "profile-vault-v1-activate": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "profile-vault-v1-later": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "profile-plain-migrate": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "profile-original-migrate": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "form-restore-3h-vault-v2": [
+  "strict.form.doseScreen: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.",
+  "strict.form.doseScreen: + "
+ ],
+ "form-restore-3h-original": [
+  "strict.form.doseScreen: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.",
+  "strict.form.doseScreen: + "
+ ],
+ "profile-vault-v2-corrupt-entry": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "profile-vault-v2-injected-plaintext": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "profile-vault-v2-snapshot-restore": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "import-v2-export": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "import-v1-export": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "import-plain-export": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "import-original-export": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "import-v2-export-otherpw-recovery": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "import-v2-export-otherpw-oldpassword": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "import-v1-export-otherpw-oldpassword": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ],
+ "open-datafile-vault-v2": [
+  "strict.data.onco_programator_v1.22.id: \"1796368200000\" → \"1796368200000xmum\"",
+  "strict.data.onco_programator_v1_hist.7.id: \"1796368200000\" → \"1796368200000xmum\"",
+  "strict.reopenedElsewhere.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul.",
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul.",
+  "strict.writtenPayload.A.22.id: \"1796368200000\" → \"1796368200000xmum\"",
+  "strict.writtenPayload.H.7.id: \"1796368200000\" → \"1796368200000xmum\""
+ ],
+ "open-datafile-vault-v1": [
+  "strict.data.onco_programator_v1.22.id: \"1796368200000\" → \"1796368200000xmm5\"",
+  "strict.data.onco_programator_v1_hist.7.id: \"1796368200000\" → \"1796368200000xmm5\"",
+  "strict.reopenedElsewhere.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul.",
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul.",
+  "strict.writtenPayload.A.22.id: \"1796368200000\" → \"1796368200000xmm5\"",
+  "strict.writtenPayload.H.7.id: \"1796368200000\" → \"1796368200000xmm5\""
+ ],
+ "open-datafile-plain": [
+  "strict.data.onco_programator_v1.22.id: \"1796368200000\" → \"17963682000006gcl\"",
+  "strict.data.onco_programator_v1_hist.7.id: \"1796368200000\" → \"17963682000006gcl\"",
+  "strict.reopenedElsewhere.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul.",
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul.",
+  "strict.writtenPayload.A.22.id: \"1796368200000\" → \"17963682000006gcl\"",
+  "strict.writtenPayload.H.7.id: \"1796368200000\" → \"17963682000006gcl\""
+ ],
+ "open-datafile-original": [
+  "strict.data.onco_programator_v1.22.id: \"1796368200000\" → \"17963682000001iqt\"",
+  "strict.data.onco_programator_v1_hist.5.id: \"1796368200000\" → \"17963682000001iqt\"",
+  "strict.reopenedElsewhere.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.reopenedElsewhere.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul.",
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul.",
+  "strict.writtenPayload.A.22.id: \"1796368200000\" → \"17963682000001iqt\"",
+  "strict.writtenPayload.H.5.id: \"1796368200000\" → \"17963682000001iqt\""
+ ],
+ "export-roundtrip-vault-v2": [
+  "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",
+  "strict.scheduler.days.2026-12-10.cards.0: + Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 – ⚠ pe numele „Alt Nume” (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Fișă salvată: AC-T (Neoadjuvant) [Breast Cancer], ciclul 3 (24.11.2025, 18:00)",
+  "strict.scheduler.days.2026-12-10.cards.0: - Doză cumulată Doxorubicină: 60 planificat mg/m² (limita 400, 15%)",
+  "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
+ ]
+}

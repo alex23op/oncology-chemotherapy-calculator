@@ -15,11 +15,17 @@ const OUT = fs.mkdtempSync("/tmp/s3new-");
 execFileSync("node", [path.join(root, "tests/oracle/gen-golden-stage3.mjs")], { env: { ...process.env, TARGET: FILE, OUT, ONLY }, stdio: "inherit" });
 
 /** Id-urile programărilor (O8: sufix aleator) se compară doar după partea din ceas. */
-const ID = /^(\d{13})[a-z0-9]{4,}$/;
+const ID = /^(\d{13})([a-z0-9]{4})?$/;
+// O3: seria pornită dintr-o cură din trecut propune acum de azi (verificat în scheduler-stage3.mjs).
+const DECIDED = new Set(["pastPanel"]);
 function accepted(v, key = "") {
   if (typeof v === "string") {
     if ((key === "id" || key === "i") && ID.test(v)) return v.slice(0, 13) + "*";
     return v;
+  }
+  if (v && typeof v === "object" && !Array.isArray(v)) {
+    const o = Object.fromEntries(Object.keys(v).filter((k) => !DECIDED.has(k)).sort().map((k) => [k, accepted(v[k], k)]));
+    return o;
   }
   if (Array.isArray(v)) return v.map((e) => accepted(e, key));
   if (v && typeof v === "object") return Object.fromEntries(Object.keys(v).sort().map((k) => [k, accepted(v[k], k)]));

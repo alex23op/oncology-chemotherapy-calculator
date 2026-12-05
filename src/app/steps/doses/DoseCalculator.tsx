@@ -364,6 +364,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 {cumulative.homonym && (
                   <p className="text-xs mt-1 font-semibold">⚠ Există fișe cu CNP diferite pentru acest nume: totalul poate amesteca pacienți. Verificați.</p>
                 )}
+                {cumulative.priorByName && (
+                  <p className="text-xs mt-1 font-semibold">⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.</p>
+                )}
+                {cumulative.otherName && (
+                  <p className="text-xs mt-1 font-semibold">⚠ Fișe legate de programările pacientului sunt pe alt nume: dozele lor nu sunt adunate. Verificați.</p>
+                )}
                 {cumulative.missingSheets > 0 && <p className="text-xs mt-1">{cumulative.missingSheets} cure efectuate fără fișă salvată nu sunt incluse.</p>}
                 {cumulative.noBsa > 0 && <p className="text-xs mt-1">{cumulative.noBsa} fișe vechi nu au BSA salvat și nu sunt incluse.</p>}
                 <p className="text-xs mt-1">Limita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.</p>

@@ -29,3 +29,39 @@ export function diff(a: unknown, b: unknown, p = "", out: string[] = [], limit =
   if (a !== b) out.push(`${p}: ${JSON.stringify(a)?.slice(0, 200)} != ${JSON.stringify(b)?.slice(0, 200)}`);
   return out;
 }
+
+/**
+ * O2 (etapa 3, decizie din 04.12.2026): o fișă legată de programare, dar pe alt nume, e semnalată
+ * („mismatch”) și dozele ei nu se adună la cumulative. În versiunea actuală, un nume fără cifre și
+ * o fișă fără CNP treceau drept același pacient. Rezultatele de referință ale versiunii actuale se
+ * ajustează aici, explicit, pentru cazurile atinse (programarea c2 a Georgescu Ana, fișa „Alt Nume”).
+ */
+export function withO2(results: any): any {
+  const R = JSON.parse(JSON.stringify(results));
+  const sorted = (s: unknown) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().split(/\s+/).sort().join(" ");
+  for (const m of [...R.matchSheet, ...(R.calculator?.matchSheet || [])]) {
+    const o = m.out;
+    if (o && m.appt === "c2" && o.apptId === "c2" && sorted(o.fullName) !== sorted("Georgescu Ana")) o.mismatch = true;
+  }
+  for (const list of [R.cumulative, R.calculator?.cumulative || []])
+    for (const q of list) {
+      if (q.cod !== "Georgescu Ana" || q.o?.forAppt?.id !== "c2") continue;
+      const keep = q.out.rows.map((r: any, i: number) => [r, q.text[i]]).filter(([r]: any) => !(r.planned > 0 && !r.done && !r.prior));
+      q.out.rows = keep.map((x: any) => x[0]);
+      q.text = keep.map((x: any) => x[1]);
+      q.out.otherName = 1;
+    }
+  return R;
+}
+
+/**
+ * O4 (etapa 3): cumulativele au un câmp nou, `priorByName` (dozele anterioare găsite doar pe
+ * nume, deși pacientul are CNP). Versiunea actuală nu îl are; se scoate înainte de comparația cu
+ * ea și se verifică separat (cumulative-o4.test.ts).
+ */
+export function withoutO4<T>(r: T): T {
+  if (!r || typeof r !== "object") return r;
+  const { priorByName: _p, ...rest } = r as any;
+  void _p;
+  return rest as T;
+}

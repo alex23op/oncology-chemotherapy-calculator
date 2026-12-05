@@ -296,6 +296,35 @@ function accepted(x, side) {
   return walk(x, "");
 }
 
+// Diferențele decise în etapa 3 (O2, O4 și altele), fixate în tests/golden/compat-decided.json:
+// lista exactă a diferențelor rămase după `accepted`, revizuită o dată; orice altă diferență e eșec.
+// Refacere: DECIDED_WRITE=1 node tests/oracle/run-compat.mjs dist-single/oncologie.html
+const DECIDED_FILE = path.join(root, "tests/golden/compat-decided.json");
+const decided = fs.existsSync(DECIDED_FILE) ? JSON.parse(fs.readFileSync(DECIDED_FILE, "utf8")) : {};
+const decidedNew = {};
+function lineDiff(a, b) {
+  const x = a.split("\n"), y = b.split("\n");
+  const L = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < x.length || j < y.length) {
+    if (i < x.length && j < y.length && x[i] === y[j]) (i++, j++);
+    else if (j < y.length && (i === x.length || L[i][j + 1] >= L[i + 1][j])) out.push("+ " + y[j++]);
+    else out.push("- " + x[i++]);
+  }
+  return out;
+}
+function allDiffs(a, b, p = "", out = []) {
+  if (JSON.stringify(a) === JSON.stringify(b)) return out;
+  if (typeof a === "string" && typeof b === "string" && (a.includes("\n") || b.includes("\n"))) {
+    for (const l of lineDiff(a, b)) out.push(`${p}: ${l}`);
+  } else if (a && b && typeof a == "object" && typeof b == "object") {
+    for (const k of [...new Set([...Object.keys(a), ...Object.keys(b)])].sort()) allDiffs(a[k], b[k], `${p}.${k}`, out);
+  } else out.push(`${p}: ${JSON.stringify(a)} → ${JSON.stringify(b)}`);
+  return out;
+}
+
 let failed = 0;
 for (const [name, fn] of Object.entries(scenarios)) {
   if (ONLY && !ONLY.includes(name)) continue;
@@ -323,11 +352,19 @@ for (const [name, fn] of Object.entries(scenarios)) {
   if (!fs.existsSync(gfile)) { failed++; console.log("FAIL", name, "(no golden)"); continue; }
   const want = JSON.parse(fs.readFileSync(gfile, "utf8"));
   const norm = (x) => JSON.stringify(stable(JSON.parse(JSON.stringify(x ?? null))));
-  const okStrict = !out.exception && norm(accepted(want.strict, "oracle")) === norm(accepted(out.strict, "app"));
+  const A = JSON.parse(norm(accepted(want.strict, "oracle"))), B = JSON.parse(norm(accepted(out.strict, "app")));
+  const diffs = out.exception ? [] : allDiffs(A, B, "strict");
+  if (diffs.length) decidedNew[name] = diffs;
+  const sameAsDecided = diffs.length > 0 && JSON.stringify(decided[name] || null) === JSON.stringify(diffs);
+  const okStrict = !out.exception && (diffs.length === 0 || sameAsDecided || !!process.env.DECIDED_WRITE);
   const okInfo = norm(want.info) === norm(out.info);
   if (!okStrict) failed++;
-  console.log(okStrict ? (okInfo ? "ok  " : "ok* ") : "FAIL", name, okStrict && !okInfo ? "(info differs: dialogs/key names)" : out.exception ? out.exception : "");
+  console.log(okStrict ? (okInfo && !diffs.length ? "ok  " : "ok* ") : "FAIL", name, sameAsDecided ? "(diferențe decise)" : okStrict && !okInfo ? "(info differs: dialogs/key names)" : out.exception ? out.exception : diffs.slice(0, 4).join(" | "));
   if (!okStrict || !okInfo) fs.writeFileSync(path.join("/tmp", `compat-${name}.actual.json`), JSON.stringify(stable(out), null, 1));
+}
+if (process.env.DECIDED_WRITE) {
+  fs.writeFileSync(DECIDED_FILE, JSON.stringify(ONLY ? { ...decided, ...decidedNew } : decidedNew, null, 1) + "\n");
+  console.log("scris", DECIDED_FILE, Object.keys(decidedNew).length, "scenarii cu diferențe decise – revizuiește");
 }
 if (failed) {
   console.error(`${failed} scenario(s) failed (actual output in /tmp/compat-*.actual.json)`);

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { CANCER_TYPES } from "../data";
 import { calculateRegimen } from "../dose";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "../doseStep";
-import { diff, plain, readGolden } from "./golden";
+import { diff, plain, readGolden, withoutO4 } from "./golden";
 
 const g = readGolden("engine/dose-step.json");
 const reg = (id: string) => CANCER_TYPES.flatMap((t) => t.regimens).find((r) => r.id === id)!;
@@ -45,7 +45,7 @@ describe("dose step equals the oracle", () => {
       let X = lines(p.regimen, p.pt ?? { bsa: 1.98, w: 80, a: 60, c: 88.89 });
       if (p.pt) X = calculateRegimen(reg(p.regimen), { bsa: p.p, weight: p.pt.w, age: p.pt.a, crcl: p.pt.c }, {}, 1);
       if (p.edited) X = X.map((L) => ({ ...L, finalDose: Math.round(L.finalDose * 0.8 * 10) / 10 }));
-      const got = plain(plannedCumulative(p.d, p.p, X, p.I, reg(p.regimen).id, ctx));
+      const got = plain(withoutO4(plannedCumulative(p.d, p.p, X, p.I, reg(p.regimen).id, ctx)));
       let want = p.out ?? null;
       // D4: the oracle divided bleomycin by BSA; expected now = the oracle's row with planned in absolute units.
       if (want && want.rows.some((r: any) => r.key === "Bleomycin")) {

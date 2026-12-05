@@ -10,4 +10,7 @@ export {
   cumulativeFor,
   describeCumulativeRow as describeRow,
   loadCumulativeContext as loadCtx,
+  cnpsByName,
+  migratePrior,
+  priorCnpKey,
 } from "@/core/cumulative";

@@ -10,7 +10,7 @@ import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
 import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { IN_TO_CM, patientIdentity, weightKg } from "@/core/patient";
-import { apptDay, dmy, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
+import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
 import { Button } from "@/components/ui/button";
 import { doseWorkKey } from "@/core/doseStep";
@@ -280,7 +280,14 @@ function WizardContent() {
         // legătura cu vizita: cea nouă sau, altfel, cea pe care fișa zilei o avea deja
         const link = ids[es.day] ?? dayLink(loadSheets(), c.patient, c.regimen?.id || "", Number(c.patient?.cycleNumber) || 1, es.day);
         saveSheet(
-          { ...c, calculatedDrugs: es.calculatedDrugs, premedications: es.premedications, day: es.day } as SheetSource,
+          {
+            ...c,
+            // data fișei e ziua respectivă a ciclului (etapa 3), ca pe fișa tipărită
+            patient: isIsoDay(c.patient?.treatmentDate) ? { ...c.patient, treatmentDate: addDays(c.patient.treatmentDate, es.day - 1) } : c.patient,
+            calculatedDrugs: es.calculatedDrugs,
+            premedications: es.premedications,
+            day: es.day,
+          } as SheetSource,
           link,
           localStorage,
           (mainSavedAt.current || Date.now()) - es.day,

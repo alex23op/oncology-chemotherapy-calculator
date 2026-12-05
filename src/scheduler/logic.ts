@@ -63,10 +63,12 @@ function dueList(A2, t) {
   });
   Object.keys(m2).forEach((k0) => {
     const L = m2[k0].slice().sort(byDateTime), c = L[L.length - 1].cod;
-    L.filter(isProposed).forEach((a) => out.push({ t: "cf", c, i: a.id, d: a.da, x: "ciclul " + (a.cn || "?") + " propus din calculator pentru " + fmtY(a.da) + " \u2013 de confirmat", r: false }));
+    // zilele 8/15 (05.12.2026): vizita are ziua în text, ca să nu pară un ciclu nou
+    L.filter(isProposed).forEach((a) => out.push({ t: "cf", c, i: a.id, d: a.da, x: (a.zi > 1 ? "ziua " + a.zi + " a ciclului " + (a.cn || "?") + " propusă" : "ciclul " + (a.cn || "?") + " propus") + " din calculator pentru " + fmtY(a.da) + " \u2013 de confirmat", r: false }));
     const conf = L.filter((a) => a.st === "programat" && a.da < t && !a.pr);
     conf.forEach((a) => out.push({ t: "cf", c, i: a.id, d: a.da, x: "programare neconfirmat\u0103 (" + a.tip + " din " + fmtY(a.da) + ") \u2013 marcheaz\u0103 efectuat, am\xE2nat sau anulat", r: 1 }));
-    const cu = L.filter((a) => a.tip === "Cur\u0103" && a.st !== "anulat");
+    // scadența ciclului următor se socotește de la ziua 1 a ciclului, nu de la vizitele din zilele 8/15
+    const cu = L.filter((a) => a.tip === "Cur\u0103" && a.st !== "anulat" && !(a.zi > 1));
     const hasConf = conf.some((a) => a.tip === "Cur\u0103");
     if (cu.length && !hasConf) {
       const last = cu[cu.length - 1];
@@ -109,13 +111,17 @@ function planSeries(all, last, total, o) {
   const out = [];
   let prev = last;
   for (let cn = (last.cn || 0) + 1; cn <= total; cn++) {
-    const slot = findSlot(work, { target: nextTarget(prev), ti: last.ti, dur: last.dur, cod: last.cod, beds: o.beds, blocks: o.blocks, skipWeekends: o.skipWeekends });
+    // O3 (etapa 3): cu o.today, un ciclu nu se propune în trecut: cel mult devreme azi, iar
+    // următoarele se calculează de la el; întârzierea față de scadență se întoarce în `late`.
+    const due = nextTarget(prev);
+    const target = o.today && due < o.today ? o.today : due;
+    const slot = findSlot(work, { target, ti: last.ti, dur: last.dur, cod: last.cod, beds: o.beds, blocks: o.blocks, skipWeekends: o.skipWeekends });
     if (!slot) {
       out.push({ cn, appt: null, slot: null });
       break;
     }
     const appt = { ...last, id: o.newId(), da: slot.da, ti: slot.ti, loc: slot.loc, cn, st: "programat", mo: "", tox: void 0, cln: "", an: (last.an || []).map((x) => ({ n: x.n, d: false })), fin: cn === total };
-    out.push({ cn, appt, slot });
+    out.push(target !== due ? { cn, appt, slot, late: { due, days: daysFrom(target, due) } } : { cn, appt, slot });
     work.push(appt);
     prev = appt;
   }

@@ -244,7 +244,7 @@
       const prior = {}; if (chance(0.5)) prior[O.Tt(pick(names))] = { Doxorubicin: pick([0, 100, 300]), Oxaliplatin: pick([0, 200]), Bleomycin: pick([0, 50]) };
       const limits = chance(0.5) ? {} : { Doxorubicin: pick([0, 400, "abc", 550, -1]), Idarubicin: pick([100, undefined]) };
       // matchSheet
-      for (const a of appts) cmp("matchSheet", run(() => O.Rx(sheets, a)), run(() => C.sheets.matchSheet(sheets, a)), [a, sheets.length], stats, fails);
+      for (const a of appts) cmp("matchSheet", run(() => O.Rx(sheets, a)), run(() => C.sheets.matchSheet(sheets, a, { legacy: true })), [a, sheets.length], stats, fails);
       // sheetAmounts
       for (const s of sheets) cmp("sheetAmounts", run(() => O.Ix(s)), run(() => C.cumulative.sheetAmounts(s)), s, stats, fails);
       for (const n of drugNames.concat(["", null, "Mitoxantron", "LIPOSOMAL doxorubicin"])) cmp("cumulativeKey", run(() => O.C_(n)), run(() => C.cumulative.cumulativeKey(n)), n, stats, fails);
@@ -259,7 +259,7 @@
       const withForAppt = chance(0.4) && appts.length;
       if (withForAppt) o.forAppt = pick(appts);
       const cod = pick(names);
-      const ro = run(() => O.j$(ctx, cod, o)), rc = run(() => C.cumulative.cumulativeFor(ctx, cod, o));
+      const ro = run(() => O.j$(ctx, cod, o)), rc = run(() => C.cumulative.cumulativeFor(ctx, cod, { ...o, legacy: true }));
       cmp(withForAppt && !o.cnp ? "cumulativeFor(calc j$, forAppt no cnp: D3 zone)" : "cumulativeFor(calc j$)", ro, rc, { cod, o, appts, sheets, prior, limits }, stats, fails);
       if (ro.v && rc.v) for (let i = 0; i < Math.min(ro.v.rows.length, rc.v.rows.length); i++) cmp("describeRow(M$)", run(() => O.M$(ro.v.rows[i])), run(() => C.cumulative.describeCumulativeRow(rc.v.rows[i])), ro.v.rows[i], stats, fails);
       // upsert (A$) — D1 intended
@@ -299,7 +299,7 @@
       const vals = [undefined, "", "null", "[]", "{}", "garbage", "5", '"str"', JSON.stringify([{ id: "a1", tip: "Cură" }]), JSON.stringify({ a: 1 }), "true"];
       const m = { onco_programator_v1: pick(vals), onco_sheets_v1: pick(vals), onco_programator_v1_lim: pick(vals), onco_programator_v1_prior: pick(vals) };
       const st = { getItem: (k) => (m[k] === undefined ? null : m[k]), setItem: () => {} };
-      cmp("loadCumulativeContext", run(() => O.F$(st)), run(() => C.cumulative.loadCumulativeContext(st)), m, stats, fails);
+      cmp("loadCumulativeContext", run(() => O.F$(st)), run(() => C.cumulative.loadCumulativeContext(st, { legacy: true })), m, stats, fails);
     }
     return { stats, fails, d1 };
   };

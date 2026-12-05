@@ -2,7 +2,7 @@
 // Funcțiile programatorului (src/scheduler) față de versiunea actuală: aceleași apeluri ca în
 // tests/oracle/gen-golden-scheduler.mjs, cu rezultatele din tests/golden/scheduler.
 import { describe, expect, it } from "vitest";
-import { diff, plain, readGolden } from "../../core/__tests__/golden";
+import { diff, plain, readGolden, withO2, withoutO4 } from "../../core/__tests__/golden";
 import * as L from "../logic";
 import * as S from "../sheets";
 import * as C from "../cumulative";
@@ -11,7 +11,7 @@ import { DRUG_LIMITS } from "../../core/data";
 
 const G = readGolden("scheduler/scheduler-functions.json");
 const { appts, sheets, prior, limits } = G.inputs;
-const R = G.results;
+const R = withO2(G.results); // O2: diferența decisă, aplicată explicit (golden.ts)
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const check = (name: string, got: unknown, want: unknown) => {
   const e = diff(plain(got), want, name);
@@ -73,7 +73,7 @@ describe("programatorul: funcțiile, identice cu versiunea actuală", () => {
     for (const r of R.pharmacyRows) check(`pharmacyRows ${r.day}`, S.pharmacyRows(clone(appts), clone(sheets), r.day), r.out);
     const ctx = () => ({ appts: clone(appts), sheets: clone(sheets), prior, limits });
     for (const r of R.cumulative) {
-      const out = C.cumulativeFor(ctx(), r.cod, clone(r.o));
+      const out = withoutO4(C.cumulativeFor(ctx(), r.cod, clone(r.o)));
       check(`cumulative ${r.cod}`, { out, text: out.rows.map(C.describeRow) }, { out: r.out, text: r.text });
     }
     const h = R.cumulativeHelpers;
@@ -98,5 +98,35 @@ describe("programatorul: funcțiile, identice cu versiunea actuală", () => {
     check("overlaps", appts.filter((a: any) => a.da === "2026-12-07").map((a: any) => [a.id, L.overlaps(probe, a)]), more.overlaps);
     check("bedFree", [1, 2, 3].map((b) => [b, L.bedFree(clone(appts), probe, b)]), more.bedFree);
     check("catalogs", { TR: L.TR, ALL: L.ALL, LUNI: L.LUNI, ZILE: L.ZILE, FIELDS: L.FIELDS, TOX_LABEL: L.TOX_LABEL }, { TR: more.catalogs.TR, ALL: more.catalogs.ALL, LUNI: more.catalogs.LUNI, ZILE: more.catalogs.ZILE, FIELDS: more.catalogs.FIELDS, TOX_LABEL: more.catalogs.TOX_LABEL });
+  });
+});
+
+describe("deciziile etapei 3", () => {
+  it("O3: „Toate ciclurile” nu propune date din trecut; primul ciclu cel mai devreme azi, întârzierea afișată", () => {
+    const last = { id: "r1", cod: "Radu Cristian", tip: "Cură", da: "2026-10-01", ti: "08:00", dur: 180, st: "efectuat", cn: 1, iv: 21, loc: 1, an: [] };
+    let n = 0;
+    const plan = L.planSeries([last], last, 4, { beds: 2, blocks: [], today: "2026-12-04", newId: () => "n" + ++n });
+    expect(plan.map((x: any) => x.appt.da)).toEqual(["2026-12-04", "2026-12-25", "2027-01-15"]);
+    expect(plan[0].late).toEqual({ due: "2026-10-22", days: 43 });
+    expect(plan[1].late).toBeUndefined();
+    // fără întârziere: ca acum
+    const fresh = { ...last, da: "2026-12-01" };
+    const p2 = L.planSeries([fresh], fresh, 2, { beds: 2, blocks: [], today: "2026-12-04", newId: () => "m" });
+    expect(p2[0].appt.da).toBe("2026-12-22");
+    expect(p2[0].late).toBeUndefined();
+  });
+});
+
+describe("O2: fișă pe alt nume", () => {
+  const sheet = (id: string, apptId: string, fullName: string) => ({ id, apptId, fullName, cnp: "", cycle: 1, regimenId: "ac", regimenName: "AC", bsa: 2, savedAt: 1, drugs: [{ name: "Doxorubicin", dose: 120, unit: "mg" }] });
+  const appt = (id: string, st: string, da: string) => ({ id, cod: "Popescu Ion", tip: "Cură", st, da, ti: "08:00", dur: 60, cn: 1, pid: "ac" });
+  it("dozele dintr-o fișă legată de programare, dar pe alt nume, nu se adună; apare numărul lor", () => {
+    const ctx = { appts: [appt("a1", "efectuat", "2026-11-01"), appt("a2", "efectuat", "2026-11-22")], sheets: [sheet("s1", "a1", "Popescu Ion"), sheet("s2", "a2", "Alt Nume")], prior: {}, limits: {} };
+    const r = C.cumulativeFor(ctx, "Popescu Ion");
+    expect(r.rows[0].done).toBe(60);
+    expect(r.otherName).toBe(1);
+    const planned = C.cumulativeFor({ ...ctx, appts: [appt("a1", "efectuat", "2026-11-01")] }, "Popescu Ion", { forAppt: appt("a2", "programat", "2026-11-22") as any });
+    expect(planned.rows[0]).toMatchObject({ done: 60, planned: 0 });
+    expect(planned.otherName).toBe(1);
   });
 });

@@ -46,13 +46,20 @@ export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEET
  * name or CNP does not match the appointment), else, for a cure with a cycle number, the latest
  * sheet with the same name, cycle and regimen (flagged `weak`).
  */
-export function matchSheet(sheets: SheetRecord[], a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number }): (SheetRecord & { mismatch?: true; weak?: true }) | null {
+export function matchSheet(
+  sheets: SheetRecord[],
+  a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number },
+  o: { legacy?: boolean } = {},
+): (SheetRecord & { mismatch?: true; weak?: true }) | null {
   const latest = (l: SheetRecord[]) => l.slice().sort((x, y) => y.savedAt - x.savedAt)[0] || null;
   const byAppt = latest(sheets.filter((s) => s.apptId === a.id));
-  if (byAppt)
-    return nameKeySorted(byAppt.fullName) === nameKeySorted(a.cod) || String(a.cod || "").replace(/\D/g, "") === String(byAppt.cnp || "")
-      ? byAppt
-      : { ...byAppt, mismatch: true };
+  if (byAppt) {
+    // O2 (etapa 3): codul programării se compară cu CNP-ul fișei doar dacă are cifre; altfel un
+    // nume fără cifre și o fișă fără CNP păreau „același pacient” și fișa pe alt nume nu era semnalată.
+    // `legacy`: regula versiunii vechi, doar pentru comparația exactă din teste
+    const digits = String(a.cod || "").replace(/\D/g, "");
+    return nameKeySorted(byAppt.fullName) === nameKeySorted(a.cod) || ((!!digits || o.legacy) && digits === String(byAppt.cnp || "")) ? byAppt : { ...byAppt, mismatch: true };
+  }
   if (!a.cn) return null;
   const s = latest(
     sheets.filter(

@@ -49,7 +49,56 @@ export interface CumulativeContext {
   appts: Appointment[];
   sheets: SheetRecord[];
   limits: Record<string, unknown>;
-  prior: Record<string, Record<string, number>>; // keyed by patient name key (O4: to move to CNP in stage 3)
+  /** dozele anterioare: „cnp:<CNP>” (O4, etapa 3) sau, pentru pacienții fără CNP, cheia numelui */
+  prior: Record<string, Record<string, number>>;
+  /** CNP-urile cunoscute pentru fiecare nume (pacienți și fișe salvate), pentru dozele anterioare */
+  patientCnps?: Record<string, string[]>;
+}
+
+/** Cheia dozelor anterioare pentru un CNP (O4: dozele anterioare se leagă de CNP). */
+export const priorCnpKey = (cnp: string): string => "cnp:" + cnp;
+
+/** CNP-urile cunoscute pentru fiecare nume, din pacienții salvați și din fișe. */
+export function cnpsByName(patients: { fullName?: string; firstName?: string; lastName?: string; cnp?: string }[], sheets: Pick<SheetRecord, "fullName" | "cnp">[]): Record<string, string[]> {
+  const out: Record<string, Set<string>> = {};
+  const add = (name: unknown, cnp: unknown) => {
+    const k = nameKey(name);
+    const c = String(cnp || "").replace(/\D/g, "");
+    if (!k || c.length !== 13) return;
+    (out[k] = out[k] || new Set()).add(c);
+  };
+  for (const p of patients || []) add(p.fullName || [p.lastName, p.firstName].filter(Boolean).join(" "), p.cnp);
+  for (const s of sheets || []) add(s.fullName, s.cnp);
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, [...v].sort()]));
+}
+
+/**
+ * O4 (etapa 3): mută dozele anterioare introduse pe nume la CNP-ul pacientului. Un nume cu un
+ * singur CNP cunoscut se mută singur; la omonimi (mai multe CNP-uri) `choose` întoarce CNP-ul ales
+ * (sau null: rămân pe nume). Un nume fără CNP rămâne pe nume.
+ */
+export function migratePrior(
+  prior: Record<string, Record<string, number>>,
+  cnps: Record<string, string[]>,
+  choose: (name: string, cnps: string[]) => string | null = () => null,
+): { prior: Record<string, Record<string, number>>; moved: string[]; kept: string[] } {
+  const out: Record<string, Record<string, number>> = {};
+  const moved: string[] = [];
+  const kept: string[] = [];
+  const keys = Object.keys(prior || {});
+  for (const k of keys.filter((x) => x.startsWith("cnp:"))) out[k] = { ...prior[k] };
+  for (const k of keys.filter((x) => !x.startsWith("cnp:"))) {
+    const list = cnps[k] || [];
+    const c = list.length === 1 ? list[0] : list.length > 1 ? choose(k, list) : null;
+    if (c && list.includes(c)) {
+      out[priorCnpKey(c)] = { ...(out[priorCnpKey(c)] || {}), ...prior[k] };
+      moved.push(k);
+    } else {
+      out[k] = { ...prior[k] };
+      kept.push(k);
+    }
+  }
+  return { prior: out, moved, kept };
 }
 
 export interface CumulativeRow {
@@ -72,6 +121,8 @@ export interface CumulativeOptions {
   excludeCycle?: number;
   excludeRegimen?: string;
   excludeApptId?: string;
+  /** regulile versiunii vechi (fără O2 și O4), doar pentru comparația exactă din teste */
+  legacy?: boolean;
 }
 
 const isDone = (a: Pick<Appointment, "st">) => a.st === "efectuat" || a.st === "redus";
@@ -89,7 +140,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   const key = nameKey(cod);
   let cnp = o.cnp;
   if (!cnp && o.forAppt) {
-    const own = matchSheet(ctx.sheets, o.forAppt);
+    const own = matchSheet(ctx.sheets, o.forAppt, o);
     if (own && !own.mismatch && own.cnp) cnp = own.cnp;
   }
   const cnps = new Set<string>();
@@ -97,15 +148,22 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   const used = new Set<string>();
   let missingSheets = 0;
   let noBsa = 0;
+  // O2 (etapa 3): o fișă legată de programare, dar pe alt nume, nu se adună (nici efectuată, nici
+  // planificată); se numără, ca să apară un avertisment.
+  let otherName = 0;
   for (const a of ctx.appts) {
     if (a.tip !== "Cură" || !isDone(a) || a.id === o.excludeApptId) continue;
     const sameName = nameKey(a.cod) === key;
-    const s = matchSheet(ctx.sheets, a);
+    const s = matchSheet(ctx.sheets, a, o);
     if (!sameName) {
       if (!(cnp && s && !s.weak && s.cnp === cnp)) continue;
     } else {
       if (!s) {
         missingSheets++;
+        continue;
+      }
+      if (s.mismatch && !o.legacy) {
+        otherName++;
         continue;
       }
       if (s.cnp) cnps.add(s.cnp);
@@ -119,10 +177,16 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   }
   let planned = o.planned || {};
   if (!o.planned && o.forAppt && !isDone(o.forAppt)) {
-    const s = matchSheet(ctx.sheets, o.forAppt);
-    if (s) planned = sheetAmounts(s).amounts;
+    const s = matchSheet(ctx.sheets, o.forAppt, o);
+    if (s && s.mismatch && !o.legacy) otherName++;
+    else if (s) planned = sheetAmounts(s).amounts;
   }
-  const prior = ctx.prior[key] || {};
+  // O4: dozele anterioare după CNP (cel dat, cel al fișei, sau singurul CNP cunoscut pentru nume);
+  // dacă există doar pe nume (introduse înainte, la omonimi nealocate), se folosesc și se semnalează
+  const cnpForPrior = o.legacy ? undefined : cnp || ((ctx.patientCnps?.[key] || []).length === 1 ? ctx.patientCnps![key][0] : undefined);
+  const byCnp = cnpForPrior ? ctx.prior[priorCnpKey(cnpForPrior)] : undefined;
+  const prior = byCnp || ctx.prior[key] || {};
+  const priorByName = !byCnp && !!cnpForPrior && !!ctx.prior[key] && Object.keys(ctx.prior[key]).length > 0;
   const rows: CumulativeRow[] = [];
   for (const { key: k, label, abs } of CUMULATIVE_DRUGS) {
     const d = done[k] || 0;
@@ -144,7 +208,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       over: !!limit && total > limit,
     });
   }
-  return { rows, missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1 };
+  return { rows, missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}) };
 }
 
 /** One line of text for a cumulative row, as shown in the calculator and the scheduler. */
@@ -162,7 +226,7 @@ export function describeCumulativeRow(r: CumulativeRow): string {
 }
 
 /** Reads the cumulative context from storage (appointments, sheets, limits, prior doses). */
-export function loadCumulativeContext(storage: Pick<Storage, "getItem"> = localStorage): CumulativeContext {
+export function loadCumulativeContext(storage: Pick<Storage, "getItem"> = localStorage, o: { legacy?: boolean } = {}): CumulativeContext {
   const parse = <T,>(k: string, d: T): T => {
     try {
       const v = JSON.parse(storage.getItem(k) || "");
@@ -179,5 +243,12 @@ export function loadCumulativeContext(storage: Pick<Storage, "getItem"> = localS
   } catch {
     sheets = [];
   }
-  return { appts: Array.isArray(appts) ? (appts as Appointment[]) : [], sheets, limits: parse(LIMITS_KEY, {}), prior: parse(PRIOR_KEY, {}) };
+  const patients = parse<unknown>("onco_patients_v1", []);
+  return {
+    appts: Array.isArray(appts) ? (appts as Appointment[]) : [],
+    sheets,
+    limits: parse(LIMITS_KEY, {}),
+    prior: parse(PRIOR_KEY, {}),
+    ...(o.legacy ? {} : { patientCnps: cnpsByName(Array.isArray(patients) ? (patients as never[]) : [], sheets) }),
+  };
 }
