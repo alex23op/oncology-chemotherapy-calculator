@@ -1,12 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, LIMIT_CHANGES, withOriginalLimits } from "../data";
+import { CANCER_TYPES, LIMIT_CHANGES, originalCancerTypes, withOriginalLimits } from "../data";
 import { calculateRegimen, checkMaxDose, choiceSpecFor, finalDoseAlert, finalDoseChecks, isValidChoice, renalNotes, renalSuggestedDose, sheetNote } from "../dose";
 import { buildCatalog, cycleIntervalDays } from "../catalog";
 import { diff, plain, readGolden } from "./golden";
 
 const patients = readGolden("inputs/patients.json") as any[];
-const regimens = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
+// comparația cu versiunea veche se face pe schemele în forma veche (REGIMEN_CHANGES)
+const regimens = new Map(originalCancerTypes().flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
 
 const pick = (G: any) => ({
   name: G.drug.name, dosage: G.drug.dosage, unit: G.drug.unit, route: G.drug.route,
@@ -86,7 +87,9 @@ describe("limitele, regulile renale, intervalul ciclului și catalogul, identice
     }
   });
   it("catalogul programatorului", () => {
-    expect(diff(plain(buildCatalog(CANCER_TYPES)), g.catalog)).toEqual([]);
+    expect(diff(plain(buildCatalog(originalCancerTypes())), g.catalog)).toEqual([]);
+    // schema nouă (topotecan oral) intră în catalog cu intervalul de 21 de zile
+    expect(buildCatalog(CANCER_TYPES).find((e: any) => e.id === "nccn-sclc-2l-001-po")).toMatchObject({ iv: 21 });
   });
 });
 

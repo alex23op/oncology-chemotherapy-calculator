@@ -281,29 +281,63 @@ export function choiceSpecFor(d: Pick<Drug, "dosage">, cycle = 1): ChoiceSpec | 
 
 /** A chosen value is valid when finite, > 0, and inside the range / equal to an option. */
 export function isValidChoice(spec: ChoiceSpec, v: number): boolean {
+  if (spec.kind === "variant") return Number.isInteger(v) && spec.options.some((o) => o.value === v);
   if (!Number.isFinite(v) || v <= 0) return false;
   return spec.kind === "range" ? v >= spec.min && v <= spec.max : spec.options.some((o) => o.value === v);
 }
 
 /** Key of a dose choice in the stored choices map: "<regimenId>|<drugIndex>". */
 export const choiceKey = (regimenId: string, index: number): string => `${regimenId}|${index}`;
+/** Cheia alegerii variantei: "<regimenId>|<drugIndex>|v" (05.12.2026). */
+export const variantKey = (regimenId: string, index: number): string => `${regimenId}|${index}|v`;
+
+/** Alegerea variantei, dacă medicamentul are variante. */
+export function variantSpecFor(d: Pick<Drug, "variants">): ChoiceSpec | null {
+  return d.variants?.length ? { kind: "variant", options: d.variants.map((v, j) => ({ id: v.id, value: j, label: v.label })) } : null;
+}
+
+/** Intervalul ciclului ales prin variantă (pembrolizumab 400 mg → 42 de zile), sau null. */
+export function chosenIntervalDays(regimen: Pick<Regimen, "id" | "drugs"> | null | undefined, choices: Record<string, number> | undefined): number | null {
+  if (!regimen) return null;
+  for (const [i, d] of regimen.drugs.entries()) {
+    const v = d.variants?.[choices?.[variantKey(regimen.id, i)] ?? -1];
+    if (v?.intervalDays) return v.intervalDays;
+  }
+  return null;
+}
 
 /**
  * The dose step for a regimen: one line per drug. Drugs whose dosage needs a choice stay at 0
  * (pendingChoice) until a valid choice is made. `bsa` is the effective BSA (cap applied by the caller).
  */
+/** Dozele din zilele 8/15: doza de întreținere (din încărcare/întreținere sau doza schemei), pe m². */
+function extraAdministrations(G: Drug, spec: ChoiceSpec | null, bsa: number) {
+  const maint = spec?.kind === "loading" ? spec.options.find((x) => x.id === "maintenance")!.value : parseFloat(String(G.dosage));
+  return (G.extraDays || []).map((day) => ({ day, dosage: maint, finalDose: bsa > 0 ? Math.round(maint * bsa * 10) / 10 : 0 }));
+}
+
 export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Record<string, number>, cycle: number | string, o: AlertRules = {}): DrugCalculation[] {
-  return regimen.drugs.map((G, i) => {
+  return regimen.drugs.map((G0, i) => {
+    // Varianta (05.12.2026): până la alegere, medicamentul rămâne fără doză (ca o doză nealeasă).
+    const vSpec = variantSpecFor(G0);
+    const vChosen = vSpec ? choices[variantKey(regimen.id, i)] : undefined;
+    const variant = vSpec && vChosen !== undefined && isValidChoice(vSpec, vChosen) ? G0.variants![vChosen] : undefined;
+    const { variants: _variants, ...plain } = G0;
+    void _variants;
+    const G: Drug = variant ? { ...plain, dosage: variant.dosage, ...(variant.extraDays ? { extraDays: variant.extraDays } : {}) } : vSpec ? plain : G0;
     const spec = choiceSpecFor(G, cycle as number);
     const chosen = choices[choiceKey(regimen.id, i)];
     const ok = !!spec && chosen !== undefined && isValidChoice(spec, chosen);
     const drug: Drug = ok ? { ...G, dosage: String(chosen) } : G;
-    const pending = !!spec && !ok;
+    const pending = (!!vSpec && !variant) || (!!spec && !ok);
+    const extra = !pending && G.extraDays?.length ? extraAdministrations(G, spec, pt.bsa) : undefined;
     return {
       ...calculateDrugDose(drug, { ...pt, cycle: Number(cycle) || 1 }, regimen.schedule, o),
       ...(pending ? { calculatedDose: 0, finalDose: 0 } : {}),
       drug,
       choiceSpec: spec,
+      ...(vSpec ? { variantSpec: vSpec, ...(variant ? { variantId: variant.id } : {}) } : {}),
+      ...(extra ? { extraAdministrations: extra } : {}),
       pendingChoice: pending,
       originalDosage: G.dosage,
       selected: true,

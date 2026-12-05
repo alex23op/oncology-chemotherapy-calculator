@@ -1,0 +1,672 @@
+[
+  {
+    "id": "nccn-sclc-2l-001",
+    "date": "2026-12-05",
+    "reason": "Topotecan: două scheme separate, i.v. (aceasta) și oral (nccn-sclc-2l-001-po).",
+    "from": {
+      "id": "nccn-sclc-2l-001",
+      "name": "Topotecan",
+      "subtype": "SCLC",
+      "description": "Second-line relapsed SCLC (NCCN 3.2025/ESMO 2024)",
+      "category": "advanced",
+      "drugs": [
+        {
+          "name": "Topotecan",
+          "dosage": "1.5",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-5",
+          "administrationDuration": "30 min",
+          "dilution": "250 mL NaCl"
+        }
+      ],
+      "schedule": "Days 1-5 every 21 days or 2.3 mg/m² PO days 1-5",
+      "cycles": 6
+    }
+  },
+  {
+    "id": "nccn-sclc-2l-001-po",
+    "date": "2026-12-05",
+    "reason": "Topotecan oral 2,3 mg/m², zilele 1–5, la 21 de zile (schemă nouă).",
+    "from": null
+  },
+  {
+    "id": "nccn-lung-met-003",
+    "date": "2026-12-05",
+    "reason": "Pembrolizumab: alegere la „Calcul doze” între 200 mg la 21 de zile și 400 mg la 42 de zile.",
+    "from": {
+      "id": "nccn-lung-met-003",
+      "name": "Pembrolizumab Monotherapy",
+      "subtype": "NSCLC",
+      "description": "First-line PD-L1 ≥50%, KEYNOTE-042 (NCCN 3.2025)",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "100 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days or 400 mg every 42 days",
+      "cycles": 35
+    }
+  },
+  {
+    "id": "gi-colorectal-036",
+    "date": "2026-12-05",
+    "reason": "Trastuzumab: 8 mg/kg încărcare la ciclul 1, apoi 6 mg/kg (medicul poate alege altfel).",
+    "from": {
+      "id": "gi-colorectal-036",
+      "name": "Trastuzumab + Pertuzumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Trastuzumab with pertuzumab for HER2-amplified, RAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Trastuzumab",
+          "dosage": "8",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min",
+          "notes": "Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+        },
+        {
+          "name": "Pertuzumab",
+          "dosage": "840",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min",
+          "notes": "Doză inițială, apoi 420 mg la 3 săptămâni"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "HER2",
+          "status": "amplified",
+          "required": true,
+          "testingMethod": "IHC/FISH"
+        },
+        {
+          "name": "RAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-056",
+    "date": "2026-12-05",
+    "reason": "Trastuzumab: 8 mg/kg încărcare la ciclul 1, apoi 6 mg/kg (medicul poate alege altfel).",
+    "from": {
+      "id": "gi-colorectal-056",
+      "name": "Trastuzumab + Lapatinib",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Trastuzumab with lapatinib for HER2-amplified, RAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d + daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Trastuzumab",
+          "dosage": "8",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min",
+          "notes": "Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+        },
+        {
+          "name": "Lapatinib",
+          "dosage": "1250",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "drugClass": "targeted",
+          "notes": "1 hour before or after food"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "HER2",
+          "status": "amplified",
+          "required": true
+        },
+        {
+          "name": "RAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-057",
+    "date": "2026-12-05",
+    "reason": "Trastuzumab: 8 mg/kg încărcare la ciclul 1, apoi 6 mg/kg (medicul poate alege altfel).",
+    "from": {
+      "id": "gi-colorectal-057",
+      "name": "Trastuzumab + Tucatinib",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Trastuzumab with tucatinib for HER2-amplified, RAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d + daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Trastuzumab",
+          "dosage": "8",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min",
+          "notes": "Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+        },
+        {
+          "name": "Tucatinib",
+          "dosage": "300",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily",
+          "drugClass": "targeted",
+          "notes": "With or without food"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "HER2",
+          "status": "amplified",
+          "required": true
+        },
+        {
+          "name": "RAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-005",
+    "date": "2026-12-05",
+    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m².",
+    "from": {
+      "id": "gi-005",
+      "name": "Encorafenib + Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "description": "BRAF V600E metastatic colorectal cancer (BEACON CRC, NCCN 3.2025)",
+      "schedule": "Daily + weekly",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Encorafenib",
+          "dosage": "300",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily"
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "BRAF V600E",
+          "status": "mutated",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-039",
+    "date": "2026-12-05",
+    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m².",
+    "from": {
+      "id": "gi-colorectal-039",
+      "name": "Adagrasib + Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Adagrasib with cetuximab for KRAS G12C metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Daily + weekly",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Adagrasib",
+          "dosage": "600",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily",
+          "drugClass": "targeted",
+          "notes": "With food"
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS G12C",
+          "status": "mutated",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-040",
+    "date": "2026-12-05",
+    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m².",
+    "from": {
+      "id": "gi-colorectal-040",
+      "name": "Sotorasib + Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Sotorasib with cetuximab for KRAS G12C metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Daily + weekly",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Sotorasib",
+          "dosage": "960",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "drugClass": "targeted",
+          "notes": "Without food"
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS G12C",
+          "status": "mutated",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-051",
+    "date": "2026-12-05",
+    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m².",
+    "from": {
+      "id": "gi-colorectal-051",
+      "name": "Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Cetuximab monotherapy for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025, category 2B)",
+      "schedule": "Weekly",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "administrationDuration": "2 h",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-011",
+    "date": "2026-12-05",
+    "reason": "Cetuximab săptămânal în ciclul de 21 de zile: ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei.",
+    "from": {
+      "id": "gi-colorectal-011",
+      "name": "CAPEOX + Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "CAPEOX with cetuximab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "130",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Capecitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "PO",
+          "day": "Days 1-14",
+          "drugClass": "chemotherapy",
+          "notes": "Twice daily with food"
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-046",
+    "date": "2026-12-05",
+    "reason": "Cetuximab săptămânal în ciclul de 21 de zile: ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei.",
+    "from": {
+      "id": "gi-colorectal-046",
+      "name": "Irinotecan + Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Irinotecan with cetuximab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d + weekly",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "350",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-008",
+    "date": "2026-12-05",
+    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni.",
+    "from": {
+      "id": "gi-colorectal-008",
+      "name": "FOLFOX + Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "FOLFOX with cetuximab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "administrationDuration": "2 h",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-014",
+    "date": "2026-12-05",
+    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni.",
+    "from": {
+      "id": "gi-colorectal-014",
+      "name": "FOLFIRI + Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "FOLFIRI with cetuximab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-058",
+    "date": "2026-12-05",
+    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni.",
+    "from": {
+      "id": "gi-colorectal-058",
+      "name": "Encorafenib + FOLFOX + Cetuximab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Encorafenib with FOLFOX and cetuximab for BRAF V600E metastatic colorectal cancer (NCCN 3.2025, category 2B)",
+      "schedule": "Daily + q14d + weekly",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Encorafenib",
+          "dosage": "300",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "drugClass": "targeted"
+        },
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Cetuximab",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "drugClass": "targeted",
+          "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "BRAF V600E",
+          "status": "mutated",
+          "required": true
+        }
+      ]
+    }
+  }
+]

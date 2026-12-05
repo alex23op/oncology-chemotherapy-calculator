@@ -7,10 +7,30 @@ import renalJson from "./data/renal-rules.json";
 import validationLimitsJson from "./data/validation-limits.json";
 import validationMessagesJson from "./data/validation-messages.ro.json";
 import treatmentJson from "./data/treatment-catalog.json";
-import type { CancerType, LimitInfo } from "./types";
+import type { CancerType, LimitInfo, Regimen } from "./types";
 
 export const CANCER_TYPES = regimensJson as unknown as CancerType[];
 export const DRUG_LIMITS = limitsJson as unknown as Record<string, LimitInfo>;
+
+// Schemele schimbate prin decizia medicului (05.12.2026), cu forma lor de dinainte („from”; null
+// = schemă nouă). Folosit de teste: comparația exactă cu versiunea veche se face pe forma veche.
+import regimenChangesJson from "./data/regimen-changes.json";
+export interface RegimenChange {
+  id: string;
+  date: string;
+  reason: string;
+  from: Regimen | null;
+}
+export const REGIMEN_CHANGES = regimenChangesJson as unknown as RegimenChange[];
+
+/** Schemele în forma versiunii vechi (pentru teste): cele schimbate revin, cele noi lipsesc. */
+export function originalCancerTypes(): CancerType[] {
+  const byId = new Map(REGIMEN_CHANGES.map((c) => [c.id, c.from]));
+  return CANCER_TYPES.map((g) => ({
+    ...g,
+    regimens: g.regimens.flatMap((r) => (byId.has(r.id) ? (byId.get(r.id) ? [byId.get(r.id) as Regimen] : []) : [r])),
+  }));
+}
 
 // Valorile clinice schimbate față de versiunea actuală, cu data și decizia (vezi fișierul).
 import limitChangesJson from "./data/limit-changes.json";

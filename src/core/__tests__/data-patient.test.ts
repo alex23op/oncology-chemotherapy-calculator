@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, CUMULATIVE_DRUGS, DRUG_LIMITS, LIMIT_CHANGES, LIMIT_VALUES_AT_LOAD, VALIDATION_LIMITS, withOriginalLimits } from "../data";
+import { CANCER_TYPES, REGIMEN_CHANGES, originalCancerTypes, CUMULATIVE_DRUGS, DRUG_LIMITS, LIMIT_CHANGES, LIMIT_VALUES_AT_LOAD, VALIDATION_LIMITS, withOriginalLimits } from "../data";
 import supportive from "../data/supportive-catalog.json";
 import nameMap from "../data/supportive-name-map.json";
 import solvents from "../data/pev-solvents.json";
@@ -17,8 +17,14 @@ const pf = readGolden("engine/patient-functions.json");
 
 describe("datele de referință, identice cu versiunea actuală", () => {
   it("schemele (194)", () => {
-    expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(194);
-    expect(diff(plain(CANCER_TYPES), ref.regimens)).toEqual([]);
+    // forma veche: identică cu versiunea actuală; forma nouă: 194 + 1 (topotecan oral)
+    expect(diff(plain(originalCancerTypes()), ref.regimens)).toEqual([]);
+    expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(195);
+    // fiecare schemă schimbată are motivul și data deciziei; celelalte sunt neschimbate
+    const changed = new Set(REGIMEN_CHANGES.map((c) => c.id));
+    for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && c.date === "2026-12-05", c.id).toBe(true);
+    const now = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
+    for (const g of ref.regimens) for (const r of g.regimens) if (!changed.has(r.id)) expect(plain(now.get(r.id)), r.id).toEqual(r);
   });
   it("limitele de doză (33), plus schimbările decise", () => {
     expect(Object.keys(DRUG_LIMITS).length).toBe(33);
@@ -31,6 +37,8 @@ describe("datele de referință, identice cu versiunea actuală", () => {
       'Methotrexate.variantByProtocolDose=[{"unit":"mg/kg","key":"low"},{"below":100,"key":"low"},{"atMost":1000,"key":"intermediate"},{"key":"high"}]',
       "Carboplatin.maxTotalMg=1000",
       "Bevacizumab.maxTotalMg=1500",
+      'Cetuximab.maxPerCycle={"weekly":400,"q2w":500}',
+      'Cetuximab.variantByProtocolDose=[{"below":500,"key":"weekly"},{"key":"q2w"}]',
     ]);
     // drug-limits.json și limit-changes.json trebuie să spună același lucru (verificat pe
     // valorile de la încărcare, înaintea oricărui apel withOriginalLimits)

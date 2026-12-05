@@ -144,3 +144,70 @@ describe("limite (05.12.2026)", () => {
     expect(alert(d, 16 * 70, { bsa: BSA, weight: 70, crcl: 90, schedule: "q21d" })?.warning).toContain("limita recomandată de 15 mg/kg");
   });
 });
+
+import { CANCER_TYPES } from "../data";
+import { calculateRegimen, chosenIntervalDays, choiceKey, variantKey } from "../dose";
+const REG = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
+const PT = { bsa: BSA, weight: 70, age: 60, crcl: 90 };
+const line = (id: string, name: string, choices: Record<string, number> = {}, cycle = 1) => {
+  const r = REG.get(id)!;
+  const i = r.drugs.findIndex((d) => d.name === name);
+  return { r, i, q: calculateRegimen(r, PT, choices, cycle)[i] };
+};
+
+describe("schemele (05.12.2026)", () => {
+  it("topotecan: schema i.v. și schema orală separate", () => {
+    expect(REG.get("nccn-sclc-2l-001")!.drugs[0]).toMatchObject({ dosage: "1.5", route: "IV" });
+    expect(REG.get("nccn-sclc-2l-001-po")!).toMatchObject({ name: "Topotecan oral", schedule: "Days 1-5 every 21 days" });
+    expect(REG.get("nccn-sclc-2l-001-po")!.drugs[0]).toMatchObject({ dosage: "2.3", route: "PO" });
+  });
+  it("pembrolizumab: alegerea între 200 mg/21 de zile și 400 mg/42 de zile", () => {
+    const { r, i, q } = line("nccn-lung-met-003", "Pembrolizumab");
+    expect(q.pendingChoice).toBe(true);
+    expect(q.variantSpec?.kind).toBe("variant");
+    expect(chosenIntervalDays(r, {})).toBeNull();
+    const q400 = line("nccn-lung-met-003", "Pembrolizumab", { [variantKey(r.id, i)]: 1 }).q;
+    expect(q400).toMatchObject({ pendingChoice: false, finalDose: 400, variantId: "q6w" });
+    expect(chosenIntervalDays(r, { [variantKey(r.id, i)]: 1 })).toBe(42);
+    expect(chosenIntervalDays(r, { [variantKey(r.id, i)]: 0 })).toBe(21);
+  });
+  it("trastuzumab: 8 mg/kg încărcare la ciclul 1, 6 mg/kg apoi", () => {
+    for (const id of ["gi-colorectal-036", "gi-colorectal-056", "gi-colorectal-057"]) {
+      const { q } = line(id, "Trastuzumab", {}, 2);
+      expect(q.choiceSpec).toMatchObject({ kind: "loading", suggestedId: "maintenance" });
+      expect(q.choiceSpec?.options.map((o) => o.value)).toEqual([8, 6]);
+      expect(q.drug.notes).toBeUndefined();
+    }
+  });
+  it("cetuximab la 21 de zile (CAPEOX): zilele 8 și 15 cu 250 mg/m²", () => {
+    const { r, i } = line("gi-colorectal-011", "Cetuximab");
+    const q = line("gi-colorectal-011", "Cetuximab", { [choiceKey(r.id, i)]: 400 }).q;
+    expect(q.finalDose).toBe(720);
+    expect(q.extraAdministrations).toEqual([
+      { day: 8, dosage: 250, finalDose: 450 },
+      { day: 15, dosage: 250, finalDose: 450 },
+    ]);
+  });
+  it("cetuximab la 14 zile (FOLFOX): varianta săptămânală (zilele 1 și 8) sau 500 mg/m² la 2 săptămâni", () => {
+    const { r, i, q } = line("gi-colorectal-008", "Cetuximab");
+    expect(q.pendingChoice).toBe(true);
+    expect(q.variantSpec?.options.map((o) => o.id)).toEqual(["weekly", "q2w"]);
+    const weekly = line("gi-colorectal-008", "Cetuximab", { [variantKey(r.id, i)]: 0, [choiceKey(r.id, i)]: 250 }, 2).q;
+    expect(weekly).toMatchObject({ pendingChoice: false, finalDose: 450, variantId: "weekly" });
+    expect(weekly.extraAdministrations).toEqual([{ day: 8, dosage: 250, finalDose: 450 }]);
+    const q2w = line("gi-colorectal-008", "Cetuximab", { [variantKey(r.id, i)]: 1 }).q;
+    expect(q2w).toMatchObject({ pendingChoice: false, finalDose: 900, variantId: "q2w" });
+    expect(q2w.extraAdministrations).toBeUndefined();
+    expect(q2w.doseAlert).toBeUndefined();
+    const cx = { bsa: BSA, weight: 70, crcl: 90, schedule: "q14d" };
+    expect(finalDoseAlert({ ...q2w, finalDose: 501 * BSA }, cx)?.warning).toContain("limita recomandată de 500 mg/m²");
+    expect(finalDoseAlert({ ...weekly, drug: { ...weekly.drug, dosage: "400" }, finalDose: 401 * BSA }, cx)?.warning).toContain("limita recomandată de 400 mg/m²");
+  });
+  it("cetuximab săptămânal (cetuximab singur, encorafenib, sotorasib, adagrasib): încărcare, apoi întreținere", () => {
+    for (const id of ["gi-005", "gi-colorectal-039", "gi-colorectal-040", "gi-colorectal-051"]) {
+      const { q } = line(id, "Cetuximab");
+      expect(q.choiceSpec).toMatchObject({ kind: "loading", suggestedId: "loading" });
+      expect(q.extraAdministrations).toBeUndefined();
+    }
+  });
+});

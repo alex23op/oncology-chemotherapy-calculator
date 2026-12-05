@@ -333,6 +333,29 @@ function applyAccepted(name, lines) {
 function withoutVolumeChoice(lines) {
   return withoutBlock(lines, /^\s*div\.flex\.gap-2\.items-center\.mt-4\.text-sm/, '"Volum solvent"');
 }
+// Schemele schimbate prin decizia medicului (regimen-changes.json, 05.12.2026): cardurile lor din
+// lista de scheme se scot de pe ambele părți; conținutul nou e verificat în
+// src/core/__tests__/clinical-decisions.test.ts.
+const CHANGED_IDS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/regimen-changes.json"), "utf8")).map((c) => c.id));
+const CHANGED_NAMES = new Set(
+  JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/regimens.json"), "utf8"))
+    .flatMap((g) => g.regimens)
+    .filter((r) => CHANGED_IDS.has(r.id))
+    .map((r) => r.name),
+);
+function withoutChangedRegimens(lines) {
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/aria-label="Selectează schema (.*?)"/);
+    if (m && CHANGED_NAMES.has(m[1])) {
+      const ind = lines[i].match(/^\s*/)[0].length;
+      while (i + 1 < lines.length && lines[i + 1].match(/^\s*/)[0].length > ind) i++;
+      continue;
+    }
+    out.push(lines[i]);
+  }
+  return out;
+}
 // M2 (05.12.2026): la niraparib 300 mg ales din intervalul 200–300 nu mai apare mesajul
 // „diferă de doza din protocol (200 mg)”; blocul se scoate din ecranul versiunii actuale.
 function withoutM2(name, lines) {
@@ -355,7 +378,10 @@ function withoutBlock(lines, head, text) {
 
 let failed = 0;
 for (const name of ONLY.length ? ONLY : Object.keys(SCREENS)) {
-  const [a, b] = [applyAccepted(name, withoutM2(name, await capture(ORACLE, name))), withoutVolumeChoice(await capture(NEW, name))];
+  const [a, b] = [
+    withoutChangedRegimens(applyAccepted(name, withoutM2(name, await capture(ORACLE, name)))),
+    withoutChangedRegimens(withoutVolumeChoice(await capture(NEW, name))),
+  ];
   const outDir = path.join(ROOT, ".build/dom");
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, name + ".oracle.txt"), a.join("\n"));

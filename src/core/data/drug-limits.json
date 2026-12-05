@@ -187,11 +187,20 @@
   },
   "Cetuximab": {
     "maxPerCycle": {
-      "loading": 400,
-      "maintenance": 250
+      "weekly": 400,
+      "q2w": 500
     },
     "unit": "mg/m²",
-    "warnings": "Monitor for infusion reactions, skin toxicity. KRAS testing required."
+    "warnings": "Monitor for infusion reactions, skin toxicity. KRAS testing required.",
+    "variantByProtocolDose": [
+      {
+        "below": 500,
+        "key": "weekly"
+      },
+      {
+        "key": "q2w"
+      }
+    ]
   },
   "Trastuzumab": {
     "maxPerCycle": {

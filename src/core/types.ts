@@ -14,7 +14,29 @@ export interface Drug {
   availableVolumes?: number[];
   volume?: number;
   drugClass?: string;
+  /** variantele între care alege medicul la „Calcul doze” (cetuximab, pembrolizumab; 05.12.2026) */
+  variants?: DrugVariant[];
+  /** zilele în care se mai administrează doza de întreținere în ciclu (cetuximab săptămânal) */
+  extraDays?: number[];
   [k: string]: unknown;
+}
+
+/** O variantă de administrare a unui medicament din schemă. */
+export interface DrugVariant {
+  id: string;
+  /** textul butonului */
+  label: string;
+  dosage: string;
+  /** intervalul ciclului pentru această variantă (zile), dacă diferă de al schemei */
+  intervalDays?: number;
+  extraDays?: number[];
+}
+
+/** O administrare în afara zilei 1 (zilele 8, 15 de cetuximab), cu fișa ei. */
+export interface ExtraAdministration {
+  day: number;
+  dosage: number;
+  finalDose: number;
 }
 
 export interface Regimen {
@@ -60,7 +82,8 @@ export interface DoseAlert {
 
 export type ChoiceSpec =
   | { kind: "range"; min: number; max: number; options: { id: "lower" | "upper"; value: number }[] }
-  | { kind: "loading"; options: { id: "loading" | "maintenance"; value: number }[]; suggestedId: "loading" | "maintenance" };
+  | { kind: "loading"; options: { id: "loading" | "maintenance"; value: number }[]; suggestedId: "loading" | "maintenance" }
+  | { kind: "variant"; options: { id: string; value: number; label: string }[] };
 
 /** One drug line of the dose step, as the calculator computes and stores it (doseWork.saved). */
 export interface DrugCalculation {
@@ -72,6 +95,11 @@ export interface DrugCalculation {
   adjustments?: string[];
   drug: Drug;
   choiceSpec: ChoiceSpec | null;
+  /** alegerea variantei (cetuximab la 2 săptămâni, pembrolizumab 400 mg), dacă schema are variante */
+  variantSpec?: ChoiceSpec | null;
+  variantId?: string;
+  /** administrările din zilele 8/15 (doza de întreținere) */
+  extraAdministrations?: ExtraAdministration[];
   pendingChoice: boolean;
   originalDosage: string;
   selected: boolean;

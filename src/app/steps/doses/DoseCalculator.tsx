@@ -20,7 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
-import { calculateRegimen, choiceKey, finalDoseChecks, hasNoLimit, isValidChoice } from "@/core/dose";
+import { calculateRegimen, choiceKey, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
 import { describeCumulativeRow, loadCumulativeContext } from "@/core/cumulative";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
@@ -141,6 +141,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
 
   const pending = computed.filter((q) => q.pendingChoice);
   const choose = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [choiceKey(t.id, index)]: value })), [t]);
+  const chooseVariant = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [variantKey(t.id, index)]: value })), [t]);
 
   // Liniile afișate: în editare, ciorna; altfel cele salvate sau cele calculate. Volumul ales
   // (O15) se aplică peste ele.
@@ -394,7 +395,24 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     Fără verificare de doză maximă în aplicație pentru acest medicament.
                   </p>
                 )}
-                {spec && (
+                {q.variantSpec && (
+                  // Varianta de administrare (05.12.2026): cetuximab la 14 zile, pembrolizumab 200/400.
+                  <div className="mb-3 rounded-md border border-amber-400 bg-amber-50 p-3 text-sm text-amber-900" data-testid={`dose-variant-${k}`}>
+                    <p className="font-medium mb-1">Alegeți modul de administrare:</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {q.variantSpec.options.map((o) => {
+                        const on = q.variantId === o.id;
+                        return (
+                          <Button key={o.id} type="button" size="sm" variant={on ? "default" : "outline"} onClick={() => chooseVariant(k, o.value)} aria-pressed={on}>
+                            {"label" in o ? o.label : o.id}
+                          </Button>
+                        );
+                      })}
+                    </div>
+                    {!q.variantId && <p className="mt-1 text-xs font-medium">Mod de administrare nealeas</p>}
+                  </div>
+                )}
+                {spec && (!q.variantSpec || q.variantId) && (
                   <div className="mb-3 rounded-md border border-amber-400 bg-amber-50 p-3 text-sm text-amber-900" data-testid={`dose-choice-${k}`}>
                     <p className="font-medium mb-1">
                       {spec.kind === "range"
@@ -536,6 +554,16 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                   </div>
                 )}
                 <VolumeChoice q={q} onChange={(v) => chooseVolume(k, v)} />
+                {Array.isArray(q.extraAdministrations) && q.extraAdministrations.length > 0 && (
+                  // Zilele 8/15 de cetuximab: doza de întreținere, cu fișă separată (05.12.2026).
+                  <div className="mt-4 rounded-md border border-blue-300 bg-blue-50 p-3 text-sm text-blue-900" data-testid={`extra-days-${k}`}>
+                    {q.extraAdministrations.map((x) => (
+                      <p key={x.day}>
+                        Ziua {x.day}: {x.dosage} {q.drug.unit} = <strong>{x.finalDose.toFixed(1)} mg</strong> (fișă separată, vizită separată în programator)
+                      </p>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}

@@ -20,13 +20,15 @@ export interface SchedulerBoxProps {
   checked: boolean;
   onChange: (v: boolean) => void;
   onChooseDate?: () => void;
+  /** intervalul ales prin variantă, peste al schemei */
+  intervalDays?: number | null;
 }
 
-export default function SchedulerBox({ regimen, cycle, nextDate, treatmentDate, checked, onChange, onChooseDate }: SchedulerBoxProps) {
+export default function SchedulerBox({ regimen, cycle, nextDate, treatmentDate, checked, onChange, onChooseDate, intervalDays }: SchedulerBoxProps) {
   const { t } = useTranslation();
   const planned = plannedCycles({ cy: String(regimen?.cycles ?? "") });
   const last = planned > 0 && cycle >= planned;
-  const interval = regimen ? cycleIntervalDays({ cycleLength: regimen.cycleLength, schedule: regimen.schedule }) : 0;
+  const interval = regimen ? intervalDays || cycleIntervalDays({ cycleLength: regimen.cycleLength, schedule: regimen.schedule }) : 0;
   const from = treatmentDate || today();
   const date = nextDate && isIsoDay(nextDate) ? nextDate : interval && isIsoDay(from) ? addDays(from, interval) : "";
   const needDate = checked && !last && !date;

@@ -1490,7 +1490,21 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "30 min",
-            "dilution": "100 mL NaCl"
+            "dilution": "100 mL NaCl",
+            "variants": [
+              {
+                "id": "q3w",
+                "label": "200 mg la 21 de zile",
+                "dosage": "200",
+                "intervalDays": 21
+              },
+              {
+                "id": "q6w",
+                "label": "400 mg la 42 de zile",
+                "dosage": "400",
+                "intervalDays": 42
+              }
+            ]
           }
         ],
         "schedule": "Every 21 days or 400 mg every 42 days",
@@ -1631,7 +1645,25 @@
             "dilution": "250 mL NaCl"
           }
         ],
-        "schedule": "Days 1-5 every 21 days or 2.3 mg/m² PO days 1-5",
+        "schedule": "Days 1-5 every 21 days",
+        "cycles": 6
+      },
+      {
+        "id": "nccn-sclc-2l-001-po",
+        "name": "Topotecan oral",
+        "subtype": "SCLC",
+        "description": "Second-line relapsed SCLC (NCCN 3.2025/ESMO 2024)",
+        "category": "advanced",
+        "drugs": [
+          {
+            "name": "Topotecan",
+            "dosage": "2.3",
+            "unit": "mg/m²",
+            "route": "PO",
+            "day": "Days 1-5"
+          }
+        ],
+        "schedule": "Days 1-5 every 21 days",
         "cycles": 6
       },
       {
@@ -5908,11 +5940,10 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "day": "Day 1"
           }
         ],
         "biomarkerRequirements": [
@@ -6164,13 +6195,27 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
             "administrationDuration": "2 h",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "variants": [
+              {
+                "id": "weekly",
+                "label": "Săptămânal: 400 mg/m² încărcare, apoi 250 mg/m² (zilele 1 și 8)",
+                "dosage": "400/250",
+                "extraDays": [
+                  8
+                ]
+              },
+              {
+                "id": "q2w",
+                "label": "La 2 săptămâni: 500 mg/m² în ziua 1",
+                "dosage": "500"
+              }
+            ]
           }
         ],
         "biomarkerRequirements": [
@@ -6287,12 +6332,15 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "extraDays": [
+              8,
+              15
+            ]
           }
         ],
         "biomarkerRequirements": [
@@ -6457,12 +6505,26 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "variants": [
+              {
+                "id": "weekly",
+                "label": "Săptămânal: 400 mg/m² încărcare, apoi 250 mg/m² (zilele 1 și 8)",
+                "dosage": "400/250",
+                "extraDays": [
+                  8
+                ]
+              },
+              {
+                "id": "q2w",
+                "label": "La 2 săptămâni: 500 mg/m² în ziua 1",
+                "dosage": "500"
+              }
+            ]
           }
         ],
         "biomarkerRequirements": [
@@ -7837,13 +7899,12 @@
         "drugs": [
           {
             "name": "Trastuzumab",
-            "dosage": "8",
+            "dosage": "8/6",
             "unit": "mg/kg",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
-            "administrationDuration": "90 min",
-            "notes": "Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+            "administrationDuration": "90 min"
           },
           {
             "name": "Pertuzumab",
@@ -7958,12 +8019,11 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
-            "drugClass": "targeted",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "day": "Day 1",
+            "drugClass": "targeted"
           }
         ],
         "biomarkerRequirements": [
@@ -7995,12 +8055,11 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
-            "drugClass": "targeted",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "day": "Day 1",
+            "drugClass": "targeted"
           }
         ],
         "biomarkerRequirements": [
@@ -8180,12 +8239,15 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "extraDays": [
+              8,
+              15
+            ]
           }
         ],
         "biomarkerRequirements": [
@@ -8335,13 +8397,12 @@
         "drugs": [
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
-            "administrationDuration": "2 h",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "administrationDuration": "2 h"
           }
         ],
         "biomarkerRequirements": [
@@ -8476,13 +8537,12 @@
         "drugs": [
           {
             "name": "Trastuzumab",
-            "dosage": "8",
+            "dosage": "8/6",
             "unit": "mg/kg",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
-            "administrationDuration": "90 min",
-            "notes": "Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+            "administrationDuration": "90 min"
           },
           {
             "name": "Lapatinib",
@@ -8519,13 +8579,12 @@
         "drugs": [
           {
             "name": "Trastuzumab",
-            "dosage": "8",
+            "dosage": "8/6",
             "unit": "mg/kg",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
-            "administrationDuration": "90 min",
-            "notes": "Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+            "administrationDuration": "90 min"
           },
           {
             "name": "Tucatinib",
@@ -8607,12 +8666,26 @@
           },
           {
             "name": "Cetuximab",
-            "dosage": "400",
+            "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
-            "notes": "Doză inițială, apoi 250 mg/m² săptămânal"
+            "variants": [
+              {
+                "id": "weekly",
+                "label": "Săptămânal: 400 mg/m² încărcare, apoi 250 mg/m² (zilele 1 și 8)",
+                "dosage": "400/250",
+                "extraDays": [
+                  8
+                ]
+              },
+              {
+                "id": "q2w",
+                "label": "La 2 săptămâni: 500 mg/m² în ziua 1",
+                "dosage": "500"
+              }
+            ]
           }
         ],
         "biomarkerRequirements": [

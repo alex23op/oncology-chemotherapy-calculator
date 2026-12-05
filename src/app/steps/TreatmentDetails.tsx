@@ -42,9 +42,11 @@ export interface TreatmentDetailsProps {
   selectedRegimen: Regimen | null;
   addToScheduler?: boolean;
   onAddToSchedulerChange?: (v: boolean) => void;
+  /** intervalul ales prin variantă (pembrolizumab 400 mg → 42 de zile), peste al schemei */
+  intervalDays?: number | null;
 }
 
-export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = true, onAddToSchedulerChange }: TreatmentDetailsProps) {
+export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = true, onAddToSchedulerChange, intervalDays }: TreatmentDetailsProps) {
   const { t: tr } = useTranslation();
   const { state, setPatientData } = usePersistence();
   const [o, setO] = useState<Details>(() => {
@@ -74,7 +76,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
     },
     [o, setPatientData],
   );
-  const interval = t ? cycleIntervalDays({ cycleLength: t.cycleLength, schedule: t.schedule }) : 0;
+  const interval = t ? intervalDays || cycleIntervalDays({ cycleLength: t.cycleLength, schedule: t.schedule }) : 0;
   const nextFrom = useCallback(
     (day: string) => {
       const d = parseISO(day);
@@ -174,6 +176,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
           treatmentDate={o.treatmentDate}
           checked={addToScheduler}
           onChange={(v) => onAddToSchedulerChange?.(v)}
+          intervalDays={intervalDays}
         />
         {t && (
           <div className="mt-4 p-3 bg-muted/30 rounded-lg">

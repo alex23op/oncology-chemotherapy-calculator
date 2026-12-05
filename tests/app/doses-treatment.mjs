@@ -158,5 +158,45 @@ const BREAST = 0, LUNG = 1;
   await app.close();
 }
 
+// Decizii clinice (05.12.2026): pembrolizumab 400 mg → ciclul următor la 42 de zile;
+// cetuximab la 14 zile: varianta săptămânală (ziua 8) sau 500 mg/m² la 2 săptămâni.
+{
+  const app = await open("#/?regimen=nccn-lung-met-003");
+  const pg = app.page;
+  await fillPatient(pg);
+  await pg.waitForTimeout(800);
+  await step(pg, "4.");
+  check("pembrolizumab: modul de administrare se alege", (await pg.getByTestId("dose-variant-0").count()) === 1);
+  check("pembrolizumab: fișa nu se poate genera înainte de alegere", !(await pg.getByRole("button", { name: "Generează fișa tratament" }).isEnabled()));
+  await pg.getByRole("button", { name: "400 mg la 42 de zile" }).click();
+  await pg.waitForTimeout(500);
+  check("pembrolizumab 400 mg: doza 400.0 mg", (await pg.locator("main").innerText()).includes("400.0 mg"));
+  const info = await pg.getByTestId("scheduler-info").innerText();
+  const td = await pg.evaluate(() => JSON.parse(localStorage.getItem("clinical-treatment-data") || "{}").patientData?.treatmentDate);
+  check("pembrolizumab 400 mg: ciclul următor propus la 42 de zile", !!td && info.includes(new Date(new Date(td + "T00:00:00").getTime() + 42 * 864e5).toLocaleDateString("ro-RO", { day: "2-digit", month: "2-digit", year: "numeric" }).replace(/\./g, "/")), info + " / " + td);
+  check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
+{
+  const app = await open("#/?regimen=gi-colorectal-008");
+  const pg = app.page;
+  await fillPatient(pg);
+  await pg.waitForTimeout(800);
+  await step(pg, "4.");
+  const k = (await pg.locator("h4").allInnerTexts()).findIndex((x) => x === "Cetuximab");
+  await pg.getByTestId(`dose-variant-${k}`).getByRole("button").first().click();
+  await pg.waitForTimeout(400);
+  await pg.getByTestId(`dose-choice-${k}`).getByRole("button").first().click();
+  await pg.waitForTimeout(400);
+  const extra = await pg.getByTestId(`extra-days-${k}`).innerText();
+  check("cetuximab săptămânal: ziua 8 cu 250 mg/m², fișă separată", /Ziua 8: 250 mg\/m² = [\d.]+ mg/.test(extra), extra);
+  await pg.getByTestId(`dose-variant-${k}`).getByRole("button").nth(1).click();
+  await pg.waitForTimeout(400);
+  check("cetuximab la 2 săptămâni: fără ziua 8", (await pg.getByTestId(`extra-days-${k}`).count()) === 0);
+  check("cetuximab la 2 săptămâni: 500 mg/m² fără alarmă", !(await pg.locator(`[data-testid=dose-notice-${k}]`).count()));
+  check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
+
 console.log(failures ? `${failures} verificări eșuate` : "toate verificările au trecut");
 process.exit(failures ? 1 : 0);

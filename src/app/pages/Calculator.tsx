@@ -11,6 +11,8 @@ import { CANCER_TYPES } from "@/core/data";
 import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { IN_TO_CM, patientIdentity, weightKg } from "@/core/patient";
 import { dmy, proposeNextCycle, withdrawProposal } from "@/core/proposal";
+import { chosenIntervalDays } from "@/core/dose";
+import { doseWorkKey } from "@/core/doseStep";
 import { createSheetSaver, type SheetSource } from "@/core/sheets";
 import {
   AlertDialog,
@@ -393,6 +395,9 @@ function WizardContent() {
   };
 
   const pd = state.patientData;
+  // intervalul ales prin variantă (pembrolizumab 400 mg → 42 de zile), din dozele pacientului curent
+  const work = state.doseWork && regimen && state.doseWork.key === doseWorkKey(pd, regimen.id) ? state.doseWork : undefined;
+  const intervalDays = chosenIntervalDays(regimen, work?.choices);
   const pdWeight = pd ? weightKg(parseFloat(pd.weight), pd.weightUnit) : 0;
 
   return (
@@ -456,6 +461,7 @@ function WizardContent() {
                 checked={addToScheduler}
                 onChange={setAddToScheduler}
                 onChooseDate={() => goTo("treatment")}
+                intervalDays={intervalDays}
               />
             }
           />
@@ -469,7 +475,7 @@ function WizardContent() {
       >
         {/* O20: pasul 5 nu mai trece singur la pasul 6. */}
         <StepBoundary name="Detalii tratament">
-          <TreatmentDetails selectedRegimen={regimen} addToScheduler={addToScheduler} onAddToSchedulerChange={setAddToScheduler} />
+          <TreatmentDetails selectedRegimen={regimen} addToScheduler={addToScheduler} onAddToSchedulerChange={setAddToScheduler} intervalDays={intervalDays} />
         </StepBoundary>
       </Section>
       <Section id="review" title={t("wizard.steps.review", { defaultValue: "Review & Print" })}>

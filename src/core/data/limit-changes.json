@@ -81,5 +81,39 @@
     "to": 1500,
     "date": "2026-12-05",
     "reason": "Avertisment peste 1500 mg doză totală (pe lângă limita de 15 mg/kg)."
+  },
+  {
+    "drug": "Cetuximab",
+    "path": [
+      "maxPerCycle"
+    ],
+    "from": {
+      "loading": 400,
+      "maintenance": 250
+    },
+    "to": {
+      "weekly": 400,
+      "q2w": 500
+    },
+    "date": "2026-12-05",
+    "reason": "Varianta săptămânală: 400 mg/m²; varianta la 2 săptămâni: 500 mg/m²."
+  },
+  {
+    "drug": "Cetuximab",
+    "path": [
+      "variantByProtocolDose"
+    ],
+    "from": null,
+    "to": [
+      {
+        "below": 500,
+        "key": "weekly"
+      },
+      {
+        "key": "q2w"
+      }
+    ],
+    "date": "2026-12-05",
+    "reason": "Limita după doza din schemă: 500 mg/m² doar la varianta la 2 săptămâni."
   }
 ]
