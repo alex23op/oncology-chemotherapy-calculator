@@ -1,0 +1,75 @@
+# Decizii clinice – „Pas 3” (05.12.2026)
+
+Sursa: tabelul „Pas 3 – valori clinice de confirmat”, completat de medic, și discuția din 05.12.2026.
+Se aplică într-o etapă separată, înaintea etapei 2c. Fiecare valoare schimbată se trece în fișierele
+de date cu data deciziei (`src/core/data/limit-changes.json` pentru limite).
+
+**Principiu:** aplicația nu blochează nicio doză și nu modifică singură nicio doză. Reducerile de mai
+jos apar ca recomandări în avertismente; peste o limită apare avertismentul și confirmarea la
+generarea fișei, ca acum.
+
+## Reguli renale (clearance Cockcroft-Gault)
+
+| Medicament | Regula |
+|---|---|
+| Cisplatină | Contraindicată sub 60 mL/min (înlocuiește regula de acum). De la ciclul 2, când creatinina ≥ 1,5 mg/dL: „Pentru repetarea curei: creatinina < 1,5 mg/dL și BUN < 25 mg/dL. Verificați.” Fără câmp pentru BUN. |
+| Capecitabină | Contraindicată sub 30. La 30–50: schemele cu 1250 mg/m² – avertisment cu recomandarea de 75%; CAPEOX (1000 mg/m²) – avertisment de verificare, fără reducere recomandată. 51–80: fără ajustare. |
+| Pemetrexed | Sub 45: „nerecomandat”, fără doză sugerată 0. |
+| Topotecan i.v. | 20–39: 0,75 mg/m²/zi, 5 zile; sub 20: nerecomandat; de la 40 în sus: niciun avertisment renal. |
+| Topotecan oral | 30–49: 1,9 mg/m²/zi, 5 zile; sub 30: fără doză stabilită. |
+| Etopozid | Peste 50: 100%; 15–50: 75%; sub 15: verifică RCP. |
+| Metotrexat | Sub 100 mg/m² (inclusiv monoterapia în mg/kg): contraindicat sub 30. 100 mg/m² și peste: contraindicat sub 60. |
+| Bleomicină | 10–50: 75%; sub 10: 50%, la intervalele obișnuite. |
+| Ciclofosfamidă | Sub 10: 50%; 10–50: avertismentul general. |
+| Oxaliplatină | Contraindicată sub 30; 30–60: nimic (doza rămâne cea din schemă, de ex. 130 mg/m²). |
+| Carboplatină | Plafonul GFR rămâne 125 mL/min. Sub 60: „risc crescut de mielosupresie severă”; sub 30: „contraindicată, cu excepția cazului în care beneficiul depășește riscul”. |
+| Ifosfamidă, gemcitabină | Avertismentul general sub 50 mL/min. |
+| Avertismentul general | Rămâne la 50 mL/min, cu excepțiile „-mab/-cept” de acum. |
+
+## Limite de doză
+
+- Limitele de acum rămân praguri de avertisment pentru toate medicamentele (inclusiv cele 22 de
+  citostatice notate „fără limite impuse” și cele 61 fără limită, ca acum).
+- Paclitaxel 200 mg/m² la 3 săptămâni (decis anterior); irinotecan, pembrolizumab, gemcitabină: neschimbate.
+- Metotrexat: limita = plafonul categoriei dozei din schemă (monoterapia în mg/kg → 100 mg/m²;
+  EMA-CO, EMA/EP 300 mg/m² → 1000 mg/m²).
+- Ciclofosfamidă: 600 mg/m².
+- Topotecan: avertisment peste 4 mg/m², la ambele căi.
+- Cetuximab: 400 mg/m² (varianta săptămânală); 500 mg/m² pentru varianta la 2 săptămâni.
+- Carboplatină: avertisment și peste 1000 mg doză totală.
+- Bevacizumab: avertisment peste 15 mg/kg și peste 1500 mg doză totală.
+- Dozele cumulative și concentrația maximă de paclitaxel: neschimbate.
+
+## Scheme
+
+- **Topotecan:** două scheme separate, i.v. (1,5 mg/m², zilele 1–5, la 21 de zile; păstrează
+  identificatorul de acum) și oral (2,3 mg/m², zilele 1–5, la 21 de zile; identificator nou).
+- **Pembrolizumab:** la schema „200 mg la 21 de zile sau 400 mg la 42 de zile”, alegerea dozei la
+  „Calcul doze”; la 400 mg, ciclul următor se propune la 42 de zile.
+- **Trastuzumab:** la toate schemele, 8 mg/kg la ciclul 1, 6 mg/kg de la ciclul 2; medicul poate alege
+  altfel (de ex. încărcare făcută în alt centru).
+- **Cetuximab:** alegerea variantei la „Calcul doze”.
+  - Varianta săptămânală: ziua 1 – 400 mg/m² la ciclul 1, 250 mg/m² de la ciclul 2; zilele 8 (și 15 la
+    schemele de 21 de zile) – 250 mg/m². Schemele săptămânale (cetuximab singur, encorafenib, sotorasib,
+    adagrasib): 400 la ciclul 1, 250 de la ciclul 2.
+  - Varianta la 2 săptămâni (schemele la 14 zile): 500 mg/m² în ziua 1, fără zilele 8/15.
+  - Medicul poate schimba oricând încărcarea cu întreținerea.
+
+## Zilele 8 și 15 de cetuximab
+
+- **Fișa zilei 1** cuprinde doar dozele zilei 1.
+- **Fișele zilelor 8 și 15** se generează odată cu fișa zilei 1, fiecare pe pagina ei, în același Word.
+  Fiecare conține: antetul obișnuit (pacient, CNP, schema, „Ciclul X, ziua 8”, BSA, greutate),
+  cetuximab 250 mg/m² cu doza în mg, solventul și durata, premedicația zilei și semnăturile.
+- **Programatorul** propune vizitele din zilele 8 și 15, „de confirmat”, cu durata cetuximabului
+  (nu a ciclului). Lista pentru farmacie primește cetuximab 250 mg/m² (în mg) la aceste vizite.
+- **Premedicația** se alege la pasul 3, separat pentru ziua 1, ziua 8 și ziua 15:
+  - comutator „Ziua 1 · Ziua 8 · Ziua 15”, doar la schemele cu cetuximab săptămânal; ziua 15 doar la
+    schemele de 21 de zile;
+  - zilele 8 și 15 pornesc goale; butoane „Copiază de la ziua 1” și „Copiază de la ziua 8”;
+    nimic precompletat; ziua 15 se completează separat;
+  - riscul emetogen se calculează pe zi;
+  - o zi fără premedicație cere confirmare la generare.
+
+Varianta de generare (toate fișele odată, cu datele din ziua 1) e cea pentru versiunea alpha; se poate
+schimba după testare.
