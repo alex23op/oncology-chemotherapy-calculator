@@ -114,6 +114,32 @@ describe("cazurile limită sintetice, identice cu versiunea actuală", () => {
   });
 });
 
+/**
+ * Limitele decise pe 05.12.2026, scrise independent de cod (DECIZII-CLINICE.md): depășire reală,
+ * cu toleranța O1 de 0,05 mg. Diferențele față de versiunea veche trebuie să le respecte exact.
+ */
+function newLimitExceeded(G: any, fd: number, cx: { bsa: number; weight: number; crcl: number }): boolean {
+  const x = fd - 0.05;
+  const perM2 = x / cx.bsa;
+  const dose = parseFloat(String(G.drug.dosage));
+  switch (G.drug.name) {
+    case "Cyclophosphamide":
+      return perM2 > 600;
+    case "Topotecan":
+      return perM2 > 4;
+    case "Carboplatin":
+      return x / (Math.min(cx.crcl, 125) + 25) > 7 || x > 1000;
+    case "Bevacizumab":
+      return x / cx.weight > 15 || x > 1500;
+    case "Methotrexate":
+      return perM2 > (G.drug.unit === "mg/kg" || dose < 100 ? 100 : dose <= 1000 ? 1000 : 8000);
+    case "Cetuximab":
+      return perM2 > (dose >= 500 ? 500 : 400);
+    default:
+      throw new Error("limită nedecisă: " + G.drug.name);
+  }
+}
+
 // O1 și M2 (decizii din 04.12.2026): regulile noi diferă de cele vechi DOAR prin:
 // - O1: alerta „doza finală depășește limita” dispare când depășirea e de cel mult 0,05 mg;
 // - M2: la medicamentele orale cu doză aleasă din interval, „diferă de doza din protocol” dispare
@@ -138,7 +164,7 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
           const pacli = G.drug.name === "Paclitaxel" && perM2 > 175 && perM2 <= 200.05;
           const rounding = was && !now && !checkMaxDose(G.drug.name, (G.calculatedDose - 0.05) / (G.drug.unit === "mg/kg" ? cx.weight : cx.bsa), cx.schedule, G.drug).isExceeded;
           if (was && !now && (pacli || rounding)) o1calc++;
-          else if (LIMITS_CHANGED.has(G.drug.name)) lim++;
+          else if (LIMITS_CHANGED.has(G.drug.name) && now === newLimitExceeded(G, G.calculatedDose, cx)) lim++;
           else errors.push(`${c.regimen}/${G.drug.name}: alarma pe doza calculată ${was} -> ${now}`);
         });
         for (const G of items) {
@@ -155,7 +181,7 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
               if (oldA && !newA && pacli) pac++;
               else if (oldA && !newA && below) o1++;
               // celelalte limite schimbate prin decizie (limit-changes.json, 05.12.2026)
-              else if (LIMITS_CHANGED.has(G.drug.name) && G.drug.name !== "Paclitaxel") lim++;
+              else if (LIMITS_CHANGED.has(G.drug.name) && G.drug.name !== "Paclitaxel" && !!newA === newLimitExceeded(G, E.finalDose, cx)) lim++;
               else errors.push(`${c.regimen}/${G.drug.name}/${E.finalDose}: alertă ${!!oldA} -> ${!!newA}`);
             }
             const oc = finalDoseChecks(E, null, { legacy: true });

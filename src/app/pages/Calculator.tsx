@@ -10,11 +10,11 @@ import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
 import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { IN_TO_CM, patientIdentity, weightKg } from "@/core/patient";
-import { dmy, proposeExtraDays, proposeNextCycle, withdrawProposal } from "@/core/proposal";
+import { apptDay, dmy, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
 import { Button } from "@/components/ui/button";
 import { doseWorkKey } from "@/core/doseStep";
-import { createSheetSaver, type SheetSource } from "@/core/sheets";
+import { createSheetSaver, dayLink, loadSheets, removeStaleDaySheets, type SheetSource } from "@/core/sheets";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -110,7 +110,18 @@ function WizardContent() {
   const [grouping, setGrouping] = useState<Grouping>(sd?.groupedPremedications || { groups: [], individual: [] });
   // Zilele 8/15 (cetuximab săptămânal, 05.12.2026): premedicația fiecărei zile, aleasă separat.
   // Pornesc goale; „Copiază de la ziua 1/8” le completează; nimic precompletat.
-  const extraDayList = useMemo(() => possibleExtraDays(regimen), [regimen]);
+  const extraDayList = useMemo(() => {
+    const w = state.doseWork && regimen && state.doseWork.key === doseWorkKey(state.patientData, regimen.id) ? state.doseWork : undefined;
+    return possibleExtraDays(regimen, w?.choices);
+  }, [regimen, state.doseWork, state.patientData]);
+  // la altă schemă, premedicația zilelor 8/15 a schemei vechi nu se păstrează
+  const regimenIdRef = useRef(regimen?.id);
+  useEffect(() => {
+    if (regimenIdRef.current === regimen?.id) return;
+    const first = regimenIdRef.current === undefined;
+    regimenIdRef.current = regimen?.id;
+    if (!first) setExtraSupport({});
+  }, [regimen?.id]);
   const [supportDay, setSupportDay] = useState(1);
   const [extraSupport, setExtraSupport] = useState<Record<string, { selectedAntiemetics: any[]; groupedPremedications: Grouping; emetogenicRiskLevel?: string }>>(
     sd?.extraDays || {},
@@ -279,9 +290,11 @@ function WizardContent() {
     if (!Array.isArray(c?.extraSheets)) return;
     for (const es of c.extraSheets) {
       try {
+        // legătura cu vizita: cea nouă sau, altfel, cea pe care fișa zilei o avea deja
+        const link = ids[es.day] ?? dayLink(loadSheets(), c.patient, c.regimen?.id || "", Number(c.patient?.cycleNumber) || 1, es.day);
         saveSheet(
           { ...c, calculatedDrugs: es.calculatedDrugs, premedications: es.premedications, day: es.day } as SheetSource,
-          ids[es.day],
+          link,
           localStorage,
           (mainSavedAt.current || Date.now()) - es.day,
         );
@@ -302,6 +315,15 @@ function WizardContent() {
         const who = patientIdentity(c.patient);
         if (L.who === null || L.who === who) {
           L.who = who;
+          // o vizită din ziua 8/15 are fișa ei: fișa zilei 1 nu se leagă de ea (05.12.2026)
+          if (apptDay(L.id) > 1) {
+            radixToast({
+              variant: "destructive",
+              title: "Fișa zilei 1 NU a fost legată de programare",
+              description: "Programarea din care s-a deschis calculatorul este o vizită din ziua 8 sau 15; aceasta primește fișa ei separată.",
+            });
+            return undefined;
+          }
           return L.id;
         }
         apptRef.current = undefined;
@@ -336,17 +358,21 @@ function WizardContent() {
     if (proposal.current.src !== treatment) proposal.current = { src: treatment };
     if (!c || !Array.isArray(c.calculatedDrugs) || !c.calculatedDrugs.length || !c.patient?.fullName) return;
     if (!addToScheduler) {
-      // retrage și vizitele propuse pentru zilele 8/15
+      // retrage și vizitele propuse pentru zilele 8/15 (cele confirmate rămân, cu fișa lor)
       const extraIds = proposal.current.extraIds || {};
       proposal.current.extraIds = undefined;
-      for (const x of Object.values(extraIds)) {
+      const withdrawn: Record<number, string> = {};
+      for (const [day, x] of Object.entries(extraIds)) {
         try {
-          withdrawProposal(x);
+          if (withdrawProposal(x)) withdrawn[Number(day)] = x;
         } catch (e) {
           console.warn(e);
         }
       }
-      if (Object.keys(extraIds).length) saveExtraSheets(c, {});
+      // fișele zilelor retrase rămân salvate, fără legătură
+      for (const es of c.extraSheets || [])
+        if (Number(es.day) in withdrawn)
+          saveSheet({ ...c, calculatedDrugs: es.calculatedDrugs, premedications: es.premedications, day: es.day } as SheetSource, undefined, localStorage, (mainSavedAt.current || Date.now()) - es.day);
       const id = proposal.current.apptId;
       if (id) {
         proposal.current.apptId = undefined;
@@ -382,14 +408,31 @@ function WizardContent() {
         console.warn(e);
       }
     }
-    // Vizitele din zilele 8/15 (05.12.2026), cu fișele lor legate de ele.
+    // Vizitele din zilele 8/15 (05.12.2026), cu fișele lor legate de ele. Zilele care nu mai sunt
+    // pe fișa nouă (de ex. cetuximab trecut la 2 săptămâni): propunerile se retrag, fișele se scot;
+    // o vizită deja confirmată rămâne, cu un avertisment.
     let extraMsg = "";
+    try {
+      const keepDays = (Array.isArray(c.extraSheets) ? c.extraSheets : []).map((x: any) => Number(x.day));
+      const stale = staleExtraDays(c, keepDays);
+      const confirmedIds = new Set(stale.confirmed.map((a) => a.id));
+      removeStaleDaySheets(c.patient, c.regimen?.id || "", Number(c.patient?.cycleNumber) || 1, keepDays, (id) => confirmedIds.has(id));
+      if (stale.confirmed.length)
+        radixToast({
+          variant: "destructive",
+          title: "Vizite confirmate care nu mai sunt pe fișă",
+          description: `În programator sunt confirmate vizite pentru ${stale.confirmed.map((a) => `ziua ${a.zi} (${dmy(a.da)})`).join(", ")}, dar fișa nouă nu le mai are. Anulează-le în programator dacă nu mai sunt necesare.`,
+        });
+    } catch (e) {
+      console.warn(e);
+    }
     if (Array.isArray(c.extraSheets) && c.extraSheets.length) {
       try {
         const res = proposeExtraDays(c, localStorage, { replaceIds: proposal.current.extraIds });
         const ids: Record<number, string> = {};
-        for (const x of res) if (x.status === "ok" && x.appt) ids[x.day] = x.appt.id;
-        proposal.current.extraIds = ids;
+        // și vizitele deja confirmate („exists”): fișa zilei rămâne legată de ele
+        for (const x of res) if ((x.status === "ok" || x.status === "exists") && x.appt) ids[x.day] = x.appt.id;
+        proposal.current.extraIds = Object.fromEntries(res.filter((x) => x.status === "ok" && x.appt).map((x) => [x.day, x.appt!.id]));
         saveExtraSheets(c, ids);
         extraMsg = res
           .map((x) => (x.status === "ok" ? `ziua ${x.day}: ${dmy(x.appt!.da)}, ora ${x.appt!.ti}` : x.status === "noSlot" ? `ziua ${x.day}: nu s-a găsit loc` : x.status === "exists" ? `ziua ${x.day}: deja programată` : ""))

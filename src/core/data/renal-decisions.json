@@ -1,43 +1,152 @@
 {
   "_comment": "Regulile renale decise de medic (docs/pas5/DECIZII-CLINICE.md, 05.12.2026). Clearance-ul (Cockcroft-Gault) se compară rotunjit la mL/min întregi, ca în mesaje: o bandă se aplică pentru min <= ClCr < max. Prima bandă potrivită câștigă; deasupra tuturor benzilor nu apare nimic. kind: contraindicated, notRecommended, reduce (factor), dosePerM2 (doza recomandată pe m²/zi), check (text propriu), general (avertismentul general). when: doar pentru doza din schemă (protocolDoseAtLeast / protocolDoseBelow, în unitatea schemei; unit) sau pentru calea de administrare (route). Aplicația nu modifică niciodată singură doza: toate apar ca avertismente. renal-rules.json rămâne doar pentru comparația cu versiunea veche.",
   "rules": {
-    "Cisplatin": [{ "max": 60, "kind": "contraindicated" }],
-    "Capecitabine": [
-      { "max": 30, "kind": "contraindicated" },
-      { "min": 30, "max": 51, "kind": "reduce", "factor": 0.75, "when": { "protocolDoseAtLeast": 1250 } },
-      { "min": 30, "max": 51, "kind": "check", "text": "la doza de start de {dose} mg/m² nu se reduce doza; verifică funcția renală și RCP." }
+    "Cisplatin": [
+      {
+        "max": 60,
+        "kind": "contraindicated"
+      }
     ],
-    "Pemetrexed": [{ "max": 45, "kind": "notRecommended" }],
+    "Capecitabine": [
+      {
+        "max": 30,
+        "kind": "contraindicated"
+      },
+      {
+        "min": 30,
+        "max": 51,
+        "kind": "reduce",
+        "factor": 0.75,
+        "when": {
+          "protocolDoseAtLeast": 1250
+        }
+      },
+      {
+        "min": 30,
+        "max": 51,
+        "kind": "check",
+        "text": "la doza de start de {dose} mg/m² nu se reduce doza; verifică funcția renală și RCP."
+      }
+    ],
+    "Pemetrexed": [
+      {
+        "max": 45,
+        "kind": "notRecommended"
+      }
+    ],
     "Topotecan": [
-      { "max": 20, "kind": "notRecommended", "when": { "route": "IV" } },
-      { "min": 20, "max": 40, "kind": "dosePerM2", "value": 0.75, "when": { "route": "IV" } },
-      { "max": 30, "kind": "check", "text": "nu există doză stabilită pentru forma orală; verifică RCP.", "when": { "route": "PO" } },
-      { "min": 30, "max": 50, "kind": "dosePerM2", "value": 1.9, "when": { "route": "PO" } }
+      {
+        "max": 20,
+        "kind": "notRecommended",
+        "when": {
+          "route": "IV"
+        }
+      },
+      {
+        "min": 20,
+        "max": 40,
+        "kind": "dosePerM2",
+        "value": 0.75,
+        "when": {
+          "route": "IV"
+        }
+      },
+      {
+        "max": 30,
+        "kind": "check",
+        "text": "nu există doză stabilită pentru forma orală; verifică RCP.",
+        "when": {
+          "route": "PO"
+        }
+      },
+      {
+        "min": 30,
+        "max": 50,
+        "kind": "dosePerM2",
+        "value": 1.9,
+        "when": {
+          "route": "PO"
+        }
+      }
     ],
     "Etoposide": [
-      { "max": 15, "kind": "check", "text": "verifică RCP." },
-      { "min": 15, "max": 51, "kind": "reduce", "factor": 0.75 }
+      {
+        "max": 15,
+        "kind": "check",
+        "text": "verifică RCP."
+      },
+      {
+        "min": 15,
+        "max": 51,
+        "kind": "reduce",
+        "factor": 0.75
+      }
     ],
     "Methotrexate": [
-      { "max": 60, "kind": "contraindicated", "when": { "unit": "mg/m²", "protocolDoseAtLeast": 100 } },
-      { "max": 30, "kind": "contraindicated" }
+      {
+        "max": 60,
+        "kind": "contraindicated",
+        "when": {
+          "unit": "mg/m²",
+          "protocolDoseAtLeast": 100
+        }
+      },
+      {
+        "max": 30,
+        "kind": "contraindicated"
+      }
     ],
     "Bleomycin": [
-      { "max": 10, "kind": "reduce", "factor": 0.5 },
-      { "min": 10, "max": 51, "kind": "reduce", "factor": 0.75 }
+      {
+        "max": 10,
+        "kind": "reduce",
+        "factor": 0.5
+      },
+      {
+        "min": 10,
+        "max": 51,
+        "kind": "reduce",
+        "factor": 0.75
+      }
     ],
     "Cyclophosphamide": [
-      { "max": 10, "kind": "reduce", "factor": 0.5 },
-      { "min": 10, "max": 50, "kind": "general" }
+      {
+        "max": 10,
+        "kind": "reduce",
+        "factor": 0.5
+      },
+      {
+        "min": 10,
+        "max": 51,
+        "kind": "general"
+      }
     ],
-    "Oxaliplatin": [{ "max": 30, "kind": "contraindicated" }],
+    "Oxaliplatin": [
+      {
+        "max": 30,
+        "kind": "contraindicated"
+      }
+    ],
     "Carboplatin": [
-      { "max": 30, "kind": "check", "text": "contraindicată, cu excepția cazului în care beneficiul depășește riscul." },
-      { "min": 30, "max": 60, "kind": "check", "text": "risc crescut de mielosupresie severă." }
+      {
+        "max": 30,
+        "kind": "check",
+        "text": "contraindicată, cu excepția cazului în care beneficiul depășește riscul."
+      },
+      {
+        "min": 30,
+        "max": 60,
+        "kind": "check",
+        "text": "risc crescut de mielosupresie severă."
+      }
     ]
   },
   "creatinineForRepeat": {
-    "Cisplatin": { "fromCycle": 2, "atLeastMgDl": 1.5, "text": "Pentru repetarea curei: creatinina < 1,5 mg/dL și BUN < 25 mg/dL. Verificați." }
+    "Cisplatin": {
+      "fromCycle": 2,
+      "atLeastMgDl": 1.5,
+      "text": "Pentru repetarea curei: creatinina < 1,5 mg/dL și BUN < 25 mg/dL. Verificați."
+    }
   },
   "generalWarningBelow": 50,
   "generalExemptNamePattern": "(mab|cept)$"

@@ -78,13 +78,14 @@ describe("reguli renale (05.12.2026)", () => {
     expect(notes(d, 50)).toContain("reducere de 25%");
     expect(notes(d, 10)).toContain("reducere de 25%");
     expect(notes(d, 9)).toContain("reducere de 50%");
+    expect(notes(d, 40)).toContain("aprox. 22,5 unități"); // bleomicina e în unități, nu în mg
   });
-  it("ciclofosfamidă: sub 10 → 50%; 10–49 avertismentul general", () => {
+  it("ciclofosfamidă: sub 10 → 50%; 10–50 avertismentul general", () => {
     const d = drug("Cyclophosphamide", "600");
     expect(notes(d, 9)).toContain("reducere de 50%");
     expect(notes(d, 10)).toContain("Aplicația nu are regulă renală pentru Cyclophosphamide");
-    expect(notes(d, 49)).toContain("Aplicația nu are regulă renală");
-    expect(notes(d, 50)).toBe("");
+    expect(notes(d, 50)).toContain("Aplicația nu are regulă renală"); // „10–50” include 50
+    expect(notes(d, 51)).toBe("");
   });
   it("oxaliplatină: contraindicată sub 30; 30–60 nimic", () => {
     expect(notes(drug("Oxaliplatin", "130"), 29)).toContain(CONTRA);

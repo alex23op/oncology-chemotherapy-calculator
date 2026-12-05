@@ -22,7 +22,7 @@ export const RENAL_DECISIONS = decisions as unknown as {
   generalExemptNamePattern: string;
 };
 
-/** Are there rules for this drug (otherwise the general warning applies under 50 mL/min)? */
+/** Are reguli medicamentul? (altfel se aplică avertismentul general sub 50 mL/min) */
 export const hasRenalRule = (name: string): boolean => Object.prototype.hasOwnProperty.call(RENAL_DECISIONS.rules, name);
 
 const num = (x: number, digits = 1) => String(Math.round(x * 10 ** digits) / 10 ** digits).replace(".", ",");
@@ -39,7 +39,7 @@ function applies(b: RenalBand, d: Pick<Drug, "dosage" | "unit" | "route">, c: nu
   return true;
 }
 
-/** The band that applies, or null (no rule, clearance unknown or above all bands). */
+/** Banda care se aplică, sau null (fără regulă, clearance necunoscut sau peste toate benzile). */
 export function renalBand(d: Pick<Drug, "name" | "dosage" | "unit" | "route">, crcl: number): RenalBand | null {
   if (!(crcl > 0)) return null;
   const c = Math.round(crcl);
@@ -82,7 +82,7 @@ export function renalWarnings(d: Drug, calculated: number, p: RenalInput): strin
         case "reduce": {
           const f = b.factor ?? 1;
           w.push(
-            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică o reducere de ${Math.round((1 - f) * 100)}% (aprox. ${num(calculated * f)} mg). Doza NU a fost modificată; decide dacă o reduci.`,
+            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică o reducere de ${Math.round((1 - f) * 100)}% (aprox. ${num(calculated * f)} ${d.unit === "units" ? "unități" : "mg"}). Doza NU a fost modificată; decide dacă o reduci.`,
           );
           break;
         }

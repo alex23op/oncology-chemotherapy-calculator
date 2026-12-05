@@ -230,5 +230,69 @@ const BREAST = 0, LUNG = 1;
   await app.close();
 }
 
+// Ziua 8 la FOLFOX + cetuximab: regenerarea păstrează legătura fișei cu vizita confirmată; trecerea
+// la 500 mg/m² la 2 săptămâni retrage vizita neconfirmată și scoate fișa zilei 8.
+async function folfoxWeekly(pg) {
+  await fillPatient(pg);
+  await pg.waitForTimeout(800);
+  await step(pg, "4.");
+  const k = (await pg.locator("h4").allInnerTexts()).findIndex((x) => x === "Cetuximab");
+  await pg.getByTestId(`dose-variant-${k}`).getByRole("button").first().click();
+  await pg.waitForTimeout(300);
+  await pg.getByTestId(`dose-choice-${k}`).getByRole("button").first().click();
+  await pg.waitForTimeout(300);
+  return k;
+}
+const generate = async (pg) => {
+  await step(pg, "4.");
+  await pg.getByRole("button", { name: "Generează fișa tratament" }).click();
+  await pg.waitForTimeout(1500);
+};
+const stored = (pg) => pg.evaluate(() => ({ s: JSON.parse(localStorage.getItem("onco_sheets_v1") || "[]"), a: JSON.parse(localStorage.getItem("onco_programator_v1") || "[]") }));
+{
+  const app = await open("#/?regimen=gi-colorectal-008");
+  const pg = app.page;
+  const k = await folfoxWeekly(pg);
+  await generate(pg);
+  let st = await stored(pg);
+  check("FOLFOX săptămânal: vizita zilei 8 propusă", st.a.some((x) => x.zi === 8 && x.pr));
+  await step(pg, "4.");
+  await pg.getByTestId(`dose-variant-${k}`).getByRole("button").nth(1).click();
+  await pg.waitForTimeout(300);
+  await generate(pg);
+  st = await stored(pg);
+  check("după trecerea la 2 săptămâni: vizita neconfirmată a zilei 8 e retrasă", !st.a.some((x) => x.zi === 8), JSON.stringify(st.a.map((x) => [x.cn, x.zi, x.pr])));
+  check("după trecerea la 2 săptămâni: fișa zilei 8 e scoasă", !st.s.some((x) => x.day === 8), JSON.stringify(st.s.map((x) => x.day || 1)));
+  check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
+{
+  const app = await open("#/?regimen=gi-colorectal-008");
+  const pg = app.page;
+  await folfoxWeekly(pg);
+  await generate(pg);
+  // asistenta confirmă vizita din ziua 8 în programator
+  await pg.evaluate(() => {
+    const a = JSON.parse(localStorage.getItem("onco_programator_v1") || "[]").map((x) => (x.zi === 8 ? { ...x, pr: false } : x));
+    localStorage.setItem("onco_programator_v1", JSON.stringify(a));
+  });
+  const visit = (await stored(pg)).a.find((x) => x.zi === 8);
+  // medicul corectează ceva și regenerează fișa
+  await step(pg, "1.");
+  await pg.fill("#weight", "79");
+  await pg.waitForTimeout(800);
+  await step(pg, "4.");
+  const rc = pg.getByRole("button", { name: "Recalculează" });
+  if (await rc.count()) await rc.click();
+  await pg.waitForTimeout(400);
+  await generate(pg);
+  const st = await stored(pg);
+  const s8 = st.s.filter((x) => x.day === 8);
+  check("regenerare: fișa zilei 8 rămâne legată de vizita confirmată", s8.length === 1 && s8[0].apptId === visit.id, JSON.stringify(s8.map((x) => x.apptId)) + " / " + visit.id);
+  check("regenerare: nu apare a doua vizită pentru ziua 8", st.a.filter((x) => x.zi === 8).length === 1);
+  check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
+
 console.log(failures ? `${failures} verificări eșuate` : "toate verificările au trecut");
 process.exit(failures ? 1 : 0);

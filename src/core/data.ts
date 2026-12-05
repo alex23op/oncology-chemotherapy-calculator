@@ -47,7 +47,8 @@ export const LIMIT_CHANGES = limitChangesJson as LimitChange[];
 
 /**
  * Rulează `fn` cu limitele versiunii actuale (înainte de LIMIT_CHANGES), apoi pune la loc
- * limitele noi. Doar pentru teste: comparația exactă cu versiunea actuală.
+ * limitele noi. Doar pentru teste: comparația exactă cu versiunea actuală. Doar pentru cod
+ * sincron (nu pentru funcții async).
  */
 const limitSlot = (c: LimitChange) => {
   let o = DRUG_LIMITS[c.drug] as unknown as Record<string, unknown>;
@@ -66,7 +67,7 @@ export function withOriginalLimits<T>(fn: () => T): T {
       const { o, k } = limitSlot(c);
       const cur = k in o ? o[k] : ABSENT;
       if (c.from === null) delete o[k];
-      else o[k] = c.from;
+      else o[k] = structuredClone(c.from); // copie: o modificare nu atinge limit-changes.json
       return cur;
     });
   try {
@@ -74,11 +75,12 @@ export function withOriginalLimits<T>(fn: () => T): T {
   } finally {
     // se pun la loc valorile de dinainte de apel (nu cele din fișierul de schimbări)
     if (--originalDepth === 0)
-      LIMIT_CHANGES.forEach((c, i) => {
-        const { o, k } = limitSlot(c);
+      // în ordine inversă: două schimbări pe același câmp se desfac corect
+      for (let i = LIMIT_CHANGES.length - 1; i >= 0; i--) {
+        const { o, k } = limitSlot(LIMIT_CHANGES[i]);
         if (saved[i] === ABSENT) delete o[k];
         else o[k] = saved[i];
-      });
+      }
   }
 }
 let originalDepth = 0;

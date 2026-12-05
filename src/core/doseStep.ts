@@ -144,6 +144,8 @@ export interface GenerateInput {
   displayName?: (name: string) => string;
   /** Textul notelor de pe fișă, cu numele afișate (implicit, neschimbat). */
   displayText?: (text: string) => string;
+  /** intervalul ciclului ales prin variantă (pembrolizumab 400 mg → 42 de zile) */
+  intervalDays?: number | null;
 }
 
 export type GenerateResult = { ok: false; error: string } | { ok: false; cancelled: true } | { ok: true; sheet: Record<string, unknown> };
@@ -220,6 +222,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     bsaCapEnabled: d.bsaCapEnabled,
     effectiveBsa: g.bsa,
     ...(extra.length ? { extraSheets: extra } : {}),
+    ...(g.intervalDays ? { intervalDays: g.intervalDays } : {}),
   };
   return { ok: true, sheet };
 }

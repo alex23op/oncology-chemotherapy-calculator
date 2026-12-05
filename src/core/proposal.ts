@@ -243,7 +243,11 @@ export interface ProposalOptions {
  * programarea și o intrare în istoric; o propunere anterioară din aceeași sesiune
  * (`replaceId`) se înlocuiește dacă nu a fost confirmată între timp.
  */
-export function proposeNextCycle(treatment: { patient?: Record<string, any>; regimen?: { id?: string; name?: string } }, store: Store = localStorage, o: ProposalOptions = {}): ProposalResult {
+export function proposeNextCycle(
+  treatment: { patient?: Record<string, any>; regimen?: { id?: string; name?: string }; intervalDays?: number },
+  store: Store = localStorage,
+  o: ProposalOptions = {},
+): ProposalResult {
   const now = o.now ?? Date.now;
   const rand = o.rand ?? Math.random;
   const pt = treatment.patient;
@@ -268,7 +272,8 @@ export function proposeNextCycle(treatment: { patient?: Record<string, any>; reg
       cycle: Number(pt.cycleNumber),
       treatmentDate: String(pt.treatmentDate || ""),
       nextDate: pt.nextCycleDate,
-      entry: catalogEntry(reg.id),
+      // intervalul ales prin variantă (pembrolizumab 400 mg → 42 de zile, 05.12.2026)
+      entry: ((e) => (e && treatment.intervalDays ? { ...e, iv: treatment.intervalDays } : e))(catalogEntry(reg.id)),
     },
     { beds, blocks: Array.isArray(blocks) ? blocks : [], newId },
   );
@@ -373,4 +378,37 @@ export function proposeExtraDays(
     out.push({ day: x.day, status: "ok", appt, target });
   }
   return out;
+}
+
+/**
+ * Retrage propunerile încă neconfirmate pentru zilele 8/15 care nu mai sunt pe fișa nouă și spune
+ * care vizite din aceste zile sunt deja confirmate (rămân; medicul le anulează în programator).
+ */
+export function staleExtraDays(
+  treatment: { patient?: Record<string, any>; regimen?: { id?: string } },
+  keepDays: number[],
+  store: Store = localStorage,
+  now: () => number = Date.now,
+  rand: () => number = Math.random,
+): { withdrawn: number[]; confirmed: Appt[] } {
+  const pt = treatment.patient;
+  const rid = treatment.regimen?.id;
+  const cycle = Math.floor(Number(pt?.cycleNumber));
+  if (!pt || !rid || !(cycle >= 1)) return { withdrawn: [], confirmed: [] };
+  const cod = personName(pt);
+  const list = normalizeAppts(readJson(store, APPTS_KEY, []), rand, now).ok;
+  const old = list.filter((a) => nameKey(a.cod) === nameKey(cod) && a.pid === rid && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat" && a.zi > 1 && !keepDays.includes(a.zi));
+  const withdrawn: number[] = [];
+  const confirmed: Appt[] = [];
+  for (const a of old) {
+    if (isPendingProposal(a) && withdrawProposal(a.id, store, now, rand)) withdrawn.push(a.zi);
+    else confirmed.push(a);
+  }
+  return { withdrawn, confirmed };
+}
+
+/** Ziua din ciclu a unei programări (1 pentru ciclurile obișnuite). */
+export function apptDay(id: string, store: Store = localStorage): number {
+  const a = (readJson(store, APPTS_KEY, []) as Appt[]).find?.((x) => x && x.id === id);
+  return Number(a?.zi) > 1 ? Number(a.zi) : 1;
 }

@@ -48,12 +48,58 @@ Alegerea variantei se păstrează în `doseWork.choices` sub cheia `<schemă>|<m
   le retrage. Propunerea ciclului următor nu ia ora și durata de la aceste vizite.
 - **Fișa tipărită și Word-ul** pentru zilele 8/15 se fac în etapa 2c, pe pasul 6 rescris.
 
-## De făcut în etapa 3 (programatorul)
+## De făcut în etapa 3 (programatorul) – obligatoriu înainte de livrare
 
-- Programatorul vechi nu știe de câmpul `zi`: seriile, „Toate ciclurile” și alertele lui trebuie să
-  trateze vizitele din zilele 8/15 separat de cicluri.
-- Intervalul de 42 de zile la pembrolizumab 400 mg și schema „Topotecan oral” în logica programatorului.
+Programatorul vechi (`src/legacy/scheduler`, neschimbat până la etapa 3) nu știe de câmpul `zi`.
+Riscul principal e lista pentru farmacie: o vizită din ziua 8/15 trebuie să primească fișa ei,
+nu fișa zilei 1. Acum fișele zilelor 8/15 sunt legate direct de vizitele lor (și rămân legate la
+regenerare și la debifare), iar fișa zilei 1 nu se mai leagă de o vizită din ziua 8/15. Rămân:
 
-## Rezultate
+- **Editarea unei vizite din ziua 8/15** în programator o rescrie fără `zi` (și cu `iv` al schemei):
+  devine un ciclu obișnuit; calculatorul ar propune apoi încă o vizită pentru aceeași zi, iar
+  ciclul următor ar putea lua ora și durata ei.
+- **Butonul „Calculator”** de pe o vizită din ziua 8/15 deschide calculatorul pentru ciclul întreg
+  (fișa zilei 1 nu se mai leagă de vizită, cu un avertisment, dar butonul nu ar trebui să existe acolo).
+- **Potrivirea fișelor după nume** (`matchSheet`, fără legătură directă) nu ține cont de zi;
+  calculatorul salvează fișele zilelor 8/15 cu ora înaintea fișei zilei 1, ca potrivirea veche să
+  aleagă fișa zilei 1.
+- **`dueList`** calculează scadența de la ultima cură efectuată: dacă aceea e ziua 15, alerta
+  „următoarea cură de programat” vine cu ~14 zile mai târziu.
+- **„Toate ciclurile”** pornit dintr-o vizită din ziua 8 copiază `zi`, durata de 60 de minute și
+  nota, decalat cu 7 zile.
+- Alerta „ciclul X propus din calculator” apare și pentru vizitele din zilele 8/15.
+- **Pembrolizumab 400 mg:** propunerea ciclului următor are acum intervalul de 42 de zile, dar
+  logica programatorului (alerte, serii) folosește intervalul schemei din catalog (21).
+- Schema „Topotecan oral” în catalogul și seriile programatorului.
 
-Vezi mesajul de închidere a etapei și verificarea independentă (mai jos, după rulare).
+## Verificarea independentă (05.12.2026)
+
+Constatări rezolvate:
+- **Critică:** fișa zilei 1 putea ajunge legată de vizita din ziua 8 (legătura fișelor 8/15 se
+  pierdea la regenerare și la debifare; butonul „Calculator” din vizita zilei 8). Acum legătura se
+  păstrează, vizitele confirmate rămân legate, iar fișa zilei 1 nu se leagă de o vizită din ziua 8/15.
+- Vizitele și fișele zilelor 8/15 rămase dintr-o generare anterioară (de exemplu după trecerea la
+  500 mg/m² la 2 săptămâni): propunerile neconfirmate se retrag, fișele se scot; o vizită deja
+  confirmată rămâne, cu un avertisment.
+- Pembrolizumab 400 mg: intervalul de 42 de zile ajunge și în programarea propusă (`iv`).
+- Bleomicină: reducerea renală în „unități”, nu în mg. Ciclofosfamidă: „10–50” include 50.
+- Comutatorul de zile ține cont de varianta aleasă; premedicația zilelor 8/15 nu trece la altă schemă.
+- `withOriginalLimits` desface schimbările în ordine inversă și pe copii.
+- Testele: diferențele de limită se verifică față de limitele decise scrise independent de cod;
+  U03/U06/U10 verifică toate notele renale; teste noi pentru regenerare și schimbarea variantei.
+
+Rămase la decizia medicului: vezi mesajul din 05.12.2026 (dozele zilelor 8/15 după o modificare a
+dozei din ziua 1; metotrexat sub 100 mg/m² și pemetrexed la 45–49 mL/min fără avertisment;
+ziua 15 a schemei paclitaxel + cetuximab).
+
+Comparația DOM scoate cardurile schemelor schimbate după nume; „Pembrolizumab Monotherapy” are
+două scheme cu același nume, dar lista pulmonară nu e printre ecranele comparate.
+
+## Rezultate (05.12.2026, după corecturile verificării)
+
+- Teste core: 146/146.
+- Comparația diferențială (3000 de cazuri): fără diferențe neexplicate.
+- Comparația DOM: 17/17 ecrane identice.
+- U01–U11: toate verificările au trecut (notele renale verificate pentru toate medicamentele din U03, U06, U10).
+- Teste aplicație (formular, doze, zilele 8/15, regenerare, schimbarea variantei): toate au trecut.
+- Compatibilitate: 33/33 scenarii (13 identice, 20 cu diferențe explicate de deciziile clinice).

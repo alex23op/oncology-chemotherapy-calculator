@@ -296,12 +296,16 @@ export function variantSpecFor(d: Pick<Drug, "variants">): ChoiceSpec | null {
   return d.variants?.length ? { kind: "variant", options: d.variants.map((v, j) => ({ id: v.id, value: j, label: v.label })) } : null;
 }
 
-/** Zilele 8/15 posibile ale schemei (din medicamente și din variantele lor), sortate. */
-export function possibleExtraDays(regimen: Pick<Regimen, "drugs"> | null | undefined): number[] {
+/**
+ * Zilele 8/15 ale schemei, sortate: din medicamente și din variante. Cu `choices` (alegerile de la
+ * „Calcul doze”), la o variantă aleasă contează doar zilele ei (cetuximab la 2 săptămâni: niciuna).
+ */
+export function possibleExtraDays(regimen: Pick<Regimen, "drugs" | "id"> | null | undefined, choices?: Record<string, number>): number[] {
   const set = new Set<number>();
-  for (const d of regimen?.drugs || []) {
+  for (const [i, d] of (regimen?.drugs || []).entries()) {
     (d.extraDays || []).forEach((x) => set.add(x));
-    (d.variants || []).forEach((v) => (v.extraDays || []).forEach((x) => set.add(x)));
+    const chosen = regimen && choices ? d.variants?.[choices[variantKey(regimen.id, i)] ?? -1] : undefined;
+    (chosen ? [chosen] : d.variants || []).forEach((v) => (v.extraDays || []).forEach((x) => set.add(x)));
   }
   return [...set].sort((a, b) => a - b);
 }

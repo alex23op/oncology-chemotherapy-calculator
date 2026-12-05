@@ -152,3 +152,35 @@ export function createSheetSaver() {
     return rec;
   };
 }
+
+/** Programarea de care e legată acum fișa zilei `day` (8, 15) a pacientului, schemei și ciclului. */
+export function dayLink(sheets: SheetRecord[], p: { fullName?: string; cnp?: string }, regimenId: string, cycle: number, day: number): string | undefined {
+  const me = { fullName: String(p.fullName || ""), cnp: p.cnp };
+  return sheets
+    .filter((s) => samePatient(s, me) && s.regimenId === regimenId && s.cycle === cycle && (Number(s.day) || 1) === day && s.apptId)
+    .sort((a, b) => b.savedAt - a.savedAt)[0]?.apptId;
+}
+
+/**
+ * Scoate fișele zilelor 8/15 care nu mai sunt pe fișa nouă (de ex. cetuximab trecut la 2 săptămâni),
+ * în afara celor legate de o vizită care rămâne în programator (`keepAppt`). Întoarce zilele scoase.
+ */
+export function removeStaleDaySheets(
+  p: { fullName?: string; cnp?: string },
+  regimenId: string,
+  cycle: number,
+  keepDays: number[],
+  keepAppt: (id: string) => boolean,
+  storage: Store = localStorage,
+): number[] {
+  const me = { fullName: String(p.fullName || ""), cnp: p.cnp };
+  const removed: number[] = [];
+  const list = loadSheets(storage).filter((s) => {
+    const day = Number(s.day) || 1;
+    const stale = day > 1 && samePatient(s, me) && s.regimenId === regimenId && s.cycle === cycle && !keepDays.includes(day) && !(s.apptId && keepAppt(s.apptId));
+    if (stale) removed.push(day);
+    return !stale;
+  });
+  if (removed.length) storage.setItem(SHEETS_KEY, JSON.stringify(list));
+  return removed;
+}

@@ -20,7 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
-import { calculateRegimen, choiceKey, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
+import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
 import { describeCumulativeRow, loadCumulativeContext } from "@/core/cumulative";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
@@ -229,6 +229,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       confirm: (m) => window.confirm(m),
       displayName: drugDisplayName,
       displayText: drugNamesInText,
+      intervalDays: chosenIntervalDays(t, choices),
     });
     if (!res.ok) {
       if ("error" in res) toast.error(res.error);
