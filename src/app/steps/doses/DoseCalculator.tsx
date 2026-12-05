@@ -1,0 +1,573 @@
+// Pasul 4, „Calcul doze”, ca în versiunea actuală: dozele calculate pentru schema aleasă,
+// alegerea dozei din interval sau a dozei de încărcare, editarea dozelor (reducere %, doză
+// finală, timp de administrare), dozele cumulative, „Salvează dozele” și generarea fișei.
+//
+// Schimbări decise (docs/pas5/PLAN.md):
+// - O15: la medicamentele cu mai multe volume de solvent, volumul se alege aici; verificarea
+//   concentrației și fișa folosesc volumul ales. Implicit rămâne primul volum.
+// - O12: eticheta pentru cititorul de ecran a câmpului „Doză finală” conține numele medicamentului.
+// - Numele medicamentelor, zilele și duratele se afișează în română (doar afișare; datele rămân).
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { Calculator, FileText, Save, SquarePen, TriangleAlert } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+import { clinicalText, drugDisplayName } from "@/core/data";
+import { calculateRegimen, choiceKey, finalDoseChecks, hasNoLimit, isValidChoice } from "@/core/dose";
+import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
+import { describeCumulativeRow, loadCumulativeContext } from "@/core/cumulative";
+import { validatePatientSafe } from "@/core/patient";
+import type { DrugCalculation, Regimen } from "@/core/types";
+import { usePersistence } from "../../state/persistence";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type Line = DrugCalculation & { volumeChosen?: boolean };
+
+export interface DoseCalculatorProps {
+  regimen: Regimen | null;
+  bsa: number;
+  weight: number;
+  height: number;
+  age: number;
+  sex: string;
+  creatinineClearance: number;
+  onGenerateSheet?: (sheet: Record<string, unknown>) => void;
+  schedulerOption?: ReactNode;
+}
+
+const name = (q: { drug: { name: string } }) => drugDisplayName(q.drug.name);
+const duration = (q: Line) => clinicalText("durations", (q.administrationDuration || q.drug.administrationDuration || "") as string);
+
+/** Volumul de solvent (O15): doar la medicamentele cu mai multe volume posibile. */
+function VolumeChoice({ q, onChange }: { q: Line; onChange: (v: number) => void }) {
+  const vols = q.drug.availableVolumes;
+  if (!Array.isArray(vols) || vols.length < 2) return null;
+  return (
+    <div className="mt-4 flex items-center gap-2 text-sm">
+      <Label className="text-muted-foreground">Volum solvent</Label>
+      <Select value={String(q.selectedVolume)} onValueChange={(v) => onChange(Number(v))}>
+        <SelectTrigger className="h-8 w-32" aria-label={`Volumul de solvent pentru ${name(q)}`} data-testid="dose-volume">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {vols.map((v) => (
+            <SelectItem key={v} value={String(v)}>
+              {v} ml
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, age: i, sex: a, creatinineClearance: s, onGenerateSheet, schedulerOption }: DoseCalculatorProps) {
+  const { t: tr } = useTranslation();
+  const { state, setDoseWork, saveNow } = usePersistence();
+  const d = state.patientData;
+  const p = effectiveBsa(bsa, d?.bsaCapEnabled);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<Line[]>([]);
+  const cycle = d?.cycleNumber || 1;
+  const workKey = doseWorkKey(d, t?.id);
+  const inputsKey = doseInputsKey(p, n, i, s);
+  const stored = state.doseWork && state.doseWork.key === workKey ? state.doseWork : undefined;
+  const [saved, setSaved] = useState<Line[] | null>(stored?.saved ?? null);
+  const [choices, setChoices] = useState<Record<string, number>>(stored?.choices ?? {});
+  const [savedInputs, setSavedInputs] = useState<string>(stored?.inputsKey ?? inputsKey);
+  // O15: volumele alese, după poziția medicamentului în schemă
+  const [volumes, setVolumes] = useState<Record<string, number>>(stored?.volumes ?? {});
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const stale = !!saved && savedInputs !== inputsKey;
+  const keyRef = useRef(workKey);
+
+  const computed: Line[] = useMemo(
+    () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s }, choices, cycle) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [t, p, n, i, s, choices, cycle],
+  );
+
+  const savedRef = useRef(saved);
+  savedRef.current = saved;
+  const inputsRef = useRef(savedInputs);
+  inputsRef.current = savedInputs;
+  // Ca acum: la un calcul nou, liniile neschimbate (aceeași doză, aceeași alegere, aceeași doză
+  // calculată) își păstrează modificările; dozele salvate nu se înlocuiesc cât timp sunt vechi.
+  useEffect(() => {
+    if (computed.length === 0) return;
+    const keepStale = !!savedRef.current && inputsRef.current !== inputsKey;
+    const merge = (prev: Line[] | null | undefined) =>
+      computed.map((c, k) => {
+        const v = prev?.[k];
+        return v && v.drug.dosage === c.drug.dosage && !!v.pendingChoice === !!c.pendingChoice && v.calculatedDose === c.calculatedDose ? v : c;
+      });
+    setDraft((prev) => merge(prev));
+    if (!keepStale) setSaved((prev) => (prev ? merge(prev) : null));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [computed]);
+
+  // Alt pacient, altă schemă sau alt ciclu: se încarcă dozele salvate pentru acestea (sau nimic).
+  useEffect(() => {
+    if (keyRef.current === workKey) return;
+    keyRef.current = workKey;
+    const w = state.doseWork && state.doseWork.key === workKey ? state.doseWork : undefined;
+    setChoices(w?.choices ?? {});
+    setSaved(w?.saved ?? null);
+    setSavedInputs(w?.inputsKey ?? inputsKey);
+    setVolumes(w?.volumes ?? {});
+    setEditing(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workKey]);
+
+  const work = useCallback(
+    (sv: Line[] | null, ik: string) => ({ key: workKey, inputsKey: ik, choices, saved: sv, ...(Object.keys(volumes).length ? { volumes } : {}) }),
+    [workKey, choices, volumes],
+  );
+  useEffect(() => {
+    if (!t || keyRef.current !== workKey) return;
+    if (!(Object.keys(choices).length > 0 || saved || Object.keys(volumes).length > 0) && !state.doseWork) return;
+    setDoseWork(work(saved, savedInputs));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [choices, saved, savedInputs, workKey, volumes]);
+
+  const pending = computed.filter((q) => q.pendingChoice);
+  const choose = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [choiceKey(t.id, index)]: value })), [t]);
+
+  // Liniile afișate: în editare, ciorna; altfel cele salvate sau cele calculate. Volumul ales
+  // (O15) se aplică peste ele.
+  const base = editing ? draft : (saved ?? computed);
+  const shown: Line[] = useMemo(
+    () => base.map((q, k) => (volumes[k] !== undefined && volumes[k] !== q.selectedVolume ? { ...q, selectedVolume: volumes[k], volumeChosen: true } : volumes[k] !== undefined ? { ...q, volumeChosen: true } : q)),
+    [base, volumes],
+  );
+  const chooseVolume = (k: number, v: number) => setVolumes((m) => ({ ...m, [k]: v }));
+
+  const cumulative = useMemo(
+    () => plannedCumulative(d, p, shown, cycle, t?.id, loadCumulativeContext),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [shown, d?.fullName, p, cycle, t?.id],
+  );
+
+  const edit = useCallback(
+    (index: number, field: string, value: string) =>
+      setDraft((lines) => {
+        const res = applyDoseEdit(lines, index, field, value);
+        if (res.increaseWarning) {
+          const q = res.lines[index];
+          const pct = Math.round((q.finalDose / q.calculatedDose - 1) * 100);
+          toast.warning(
+            tr(
+              "doseCalculator.doseIncreaseWarning",
+              "Atenție! Doza pentru {{drug}} este cu {{percent}}% mai mare decât doza calculată. Verificați și confirmați dacă doza este corectă.",
+              { drug: name(q), percent: pct },
+            ),
+            { duration: 8000, action: { label: tr("doseCalculator.understood", "Am înțeles"), onClick: () => {} } },
+          );
+        }
+        return res.lines;
+      }),
+    [tr],
+  );
+
+  const saveEdits = () => {
+    setSaved(draft);
+    setSavedInputs(inputsKey);
+    setEditing(false);
+    toast.success(tr("doseCalculator.editsSaved", "Modificările au fost salvate cu succes"));
+  };
+  const saveDoses = () => {
+    const lines = editing ? draft : (saved ?? computed);
+    setSaved(lines);
+    setSavedInputs(inputsKey);
+    setEditing(false);
+    setSavedAt(saveNow({ doseWork: work(lines, inputsKey) }));
+    toast.success(tr("doseCalculator.dosesSaved", "Dozele au fost salvate"));
+  };
+  const recalculate = () => {
+    setSaved(null);
+    setSavedInputs(inputsKey);
+    setDraft(computed);
+    setEditing(false);
+  };
+  const startEdit = () => {
+    setDraft(saved ?? computed);
+    setEditing(true);
+  };
+  const cancelEdit = () => {
+    setDraft(saved ?? computed);
+    setEditing(false);
+  };
+
+  const validity = validatePatientSafe(d);
+  const cx = t ? { bsa: p, weight: n, crcl: s, schedule: t.schedule } : null;
+
+  const generate = () => {
+    if (!t) return;
+    const res = generateSheet({
+      patient: d,
+      computed,
+      shown,
+      stale,
+      regimen: t,
+      bsa: p,
+      weight: n,
+      crcl: s,
+      age: i,
+      height: r,
+      sex: a,
+      supportiveData: state.supportiveData,
+      confirm: (m) => window.confirm(m),
+      displayName: drugDisplayName,
+    });
+    if (!res.ok) {
+      if ("error" in res) toast.error(res.error);
+      return;
+    }
+    onGenerateSheet?.(res.sheet);
+    toast.success(tr("doseCalculator.sheetGenerated", "Fișa de tratament a fost generată cu succes"));
+  };
+
+  if (!t)
+    return (
+      <Card className="w-full">
+        <CardContent className="p-6 text-center text-muted-foreground">{tr("doseCalculator.noRegimenSelected", "Nu a fost selectat niciun regim")}</CardContent>
+      </Card>
+    );
+
+  const editButtons = (
+    <div className="flex items-center gap-2">
+      {editing && (
+        <Button variant="ghost" size="sm" onClick={cancelEdit} className="flex items-center gap-1">
+          {tr("doseCalculator.cancel", "Anulează")}
+        </Button>
+      )}
+      <Button variant={editing ? "default" : "outline"} size="sm" onClick={editing ? saveEdits : startEdit} className="flex items-center gap-1">
+        {editing ? <Save className="h-4 w-4" /> : <SquarePen className="h-4 w-4" />}
+        {editing ? tr("doseCalculator.save", "Salvează") : tr("doseCalculator.edit", "Editează")}
+      </Button>
+    </div>
+  );
+
+  const durationField = (q: Line, k: number) =>
+    editing ? (
+      <Input
+        value={clinicalText("durations", (q.administrationDuration ?? q.drug.administrationDuration ?? "") as string)}
+        onChange={(e) => edit(k, "administrationDuration", e.target.value)}
+        className="mt-1 h-8"
+        placeholder={tr("doseCalculator.administrationDurationPlaceholder", "ex: 30 minute, 1-2 ore")}
+        aria-label={tr("doseCalculator.administrationDurationAria", "Introduceți timpul de administrare pentru {{drug}}", { drug: name(q) })}
+      />
+    ) : (
+      <p className="font-medium">{duration(q) || "-"}</p>
+    );
+
+  return (
+    <Card className="w-full">
+      <CardHeader className="pb-4">
+        <CardTitle className="flex items-center gap-2 text-primary">
+          <Calculator className="h-5 w-5" />
+          {tr("doseCalculator.title", "Calcul Doze")}
+          {" - "}
+          {t.name}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-semibold">{tr("doseCalculator.drugCalculations", "Calculele de doze")}</h3>
+            {editButtons}
+          </div>
+          {stale && (
+            <Alert className="border-amber-500 bg-amber-50 text-amber-900" role="alert" data-testid="dose-stale">
+              <TriangleAlert className="h-4 w-4 !text-amber-700" />
+              <AlertDescription className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <span>
+                  {tr(
+                    "doseCalculator.staleSaved",
+                    "Datele pacientului (greutate, înălțime, vârstă sau creatinină) s-au schimbat după salvarea dozelor. Dozele afișate sunt cele salvate și pot fi vechi.",
+                  )}
+                </span>
+                <Button size="sm" variant="outline" onClick={recalculate}>
+                  {tr("doseCalculator.recalculate", "Recalculează")}
+                </Button>
+              </AlertDescription>
+            </Alert>
+          )}
+          {!validity.isValid && (
+            <Alert className="border-red-500 bg-red-50 text-red-900" role="alert" data-testid="patient-invalid">
+              <TriangleAlert className="h-4 w-4" />
+              <AlertDescription>
+                {"Datele pacientului au erori: " +
+                  validity.errors.join("; ") +
+                  ". Corectează-le în pasul „Date pacient”. Dozele de mai jos nu sunt valabile, iar fișa nu se poate genera până atunci."}
+              </AlertDescription>
+            </Alert>
+          )}
+          {pending.length > 0 && (
+            <Alert className="border-amber-500 bg-amber-50 text-amber-900" role="alert">
+              <TriangleAlert className="h-4 w-4 !text-amber-700" />
+              <AlertDescription>
+                {tr(
+                  "doseCalculator.choice.alert",
+                  "Doza următoarelor medicamente are interval sau doză de încărcare: {{drugs}}. Alegeți doza pentru pacient; fișa nu se poate genera până atunci.",
+                  { drugs: pending.map(name).join(", ") },
+                )}
+              </AlertDescription>
+            </Alert>
+          )}
+          {cumulative && cumulative.rows.length > 0 && (
+            <Alert
+              className={cn("border-blue-400 bg-blue-50 text-blue-900", cumulative.rows.some((g) => g.over) && "border-red-500 bg-red-50 text-red-900")}
+              role="status"
+              data-testid="cumulative-notice"
+            >
+              <AlertDescription>
+                <p className="font-medium mb-1">Doze cumulative (antracicline, oxaliplatin, bleomicină, mitomicină)</p>
+                {cumulative.rows.map((g) => (
+                  <p key={g.key}>
+                    {g.over ? "⚠ " : ""}
+                    {describeCumulativeRow(g)}
+                    {g.over ? " – depășește limita" : ""}
+                  </p>
+                ))}
+                {cumulative.homonym && (
+                  <p className="text-xs mt-1 font-semibold">⚠ Există fișe cu CNP diferite pentru acest nume: totalul poate amesteca pacienți. Verificați.</p>
+                )}
+                {cumulative.missingSheets > 0 && <p className="text-xs mt-1">{cumulative.missingSheets} cure efectuate fără fișă salvată nu sunt incluse.</p>}
+                {cumulative.noBsa > 0 && <p className="text-xs mt-1">{cumulative.noBsa} fișe vechi nu au BSA salvat și nu sunt incluse.</p>}
+                <p className="text-xs mt-1">Limita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.</p>
+              </AlertDescription>
+            </Alert>
+          )}
+          {shown.map((q, k) => {
+            const checks = finalDoseChecks(q, cx);
+            const spec = q.choiceSpec;
+            const onCustom = (raw: string) => {
+              if (!spec || spec.kind !== "range") return;
+              const v = parseFloat(raw);
+              if (isValidChoice(spec, v)) choose(k, v);
+              else toast.error(tr("doseCalculator.choice.outOfRange", "Valoarea trebuie să fie între {{min}} și {{max}}", { min: spec.min, max: spec.max }));
+            };
+            return (
+              <div key={`${q.drug.name}-${k}`} className={cn("border rounded-lg p-4", q.pendingChoice && "border-amber-500")}>
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <h4 className="font-medium">{name(q)}</h4>
+                    <p className="text-sm text-muted-foreground">
+                      {q.pendingChoice ? q.originalDosage : q.drug.dosage} {q.drug.unit}
+                      {" • "}
+                      {q.drug.route}
+                      {q.drug.day && ` • ${clinicalText("days", q.drug.day)}`}
+                    </p>
+                  </div>
+                </div>
+                {!q.pendingChoice && (q.adjustments?.length || q.doseAlert?.isExceeded) && (
+                  <div className="mb-3 rounded-md border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900" role="alert" data-testid={`dose-notice-${k}`}>
+                    {q.adjustments?.map((x, j) => <p key={j}>⚠ {x}</p>)}
+                    {q.doseAlert?.isExceeded && (
+                      <p>
+                        ⚠ {q.doseAlert.warning}
+                        {q.doseAlert.suggestedAction ? ` ${q.doseAlert.suggestedAction}` : ""}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {checks.length > 0 && (
+                  <div className="mb-3 rounded-md border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900" role="alert" data-testid={`dose-check-${k}`}>
+                    {checks.map((x, j) => (
+                      <p key={j}>⚠ {x}</p>
+                    ))}
+                  </div>
+                )}
+                {!q.pendingChoice && hasNoLimit(q.drug && q.drug.name) && (
+                  <p className="mb-3 text-xs text-muted-foreground" data-testid={`no-limit-${k}`}>
+                    Fără verificare de doză maximă în aplicație pentru acest medicament.
+                  </p>
+                )}
+                {spec && (
+                  <div className="mb-3 rounded-md border border-amber-400 bg-amber-50 p-3 text-sm text-amber-900" data-testid={`dose-choice-${k}`}>
+                    <p className="font-medium mb-1">
+                      {spec.kind === "range"
+                        ? tr("doseCalculator.choice.rangeHint", "Doza are interval ({{min}}–{{max}} {{unit}}). Alegeți doza pentru acest pacient.", {
+                            min: spec.min,
+                            max: spec.max,
+                            unit: q.drug.unit,
+                          })
+                        : tr("doseCalculator.choice.loadingHint", "Doză de încărcare și doză de întreținere. Alegeți doza pentru acest ciclu (ciclul {{cycle}}).", { cycle })}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {spec.options.map((o) => {
+                        const on = !q.pendingChoice && Number(q.drug.dosage) === o.value;
+                        return (
+                          <Button key={o.id} type="button" size="sm" variant={on ? "default" : "outline"} onClick={() => choose(k, o.value)} aria-pressed={on}>
+                            {tr(`doseCalculator.choice.${o.id}`, o.id)}
+                            {": "}
+                            {o.value} {q.drug.unit}
+                            {spec.kind === "loading" &&
+                              spec.suggestedId === o.id &&
+                              ` (${tr("doseCalculator.choice.recommended", "recomandat pentru ciclul {{cycle}}", { cycle })})`}
+                          </Button>
+                        );
+                      })}
+                      {spec.kind === "range" && (
+                        <span className="flex items-center gap-1">
+                          <Label className="text-xs">{tr("doseCalculator.choice.custom", "Altă valoare")}</Label>
+                          <Input
+                            type="number"
+                            step="any"
+                            className="h-8 w-24"
+                            aria-label={tr("doseCalculator.choice.custom", "Altă valoare")}
+                            defaultValue=""
+                            onKeyDown={(e) => e.key === "Enter" && onCustom((e.target as HTMLInputElement).value)}
+                            onBlur={(e) => e.target.value !== "" && onCustom(e.target.value)}
+                          />
+                        </span>
+                      )}
+                    </div>
+                    {q.pendingChoice ? (
+                      <p className="mt-1 text-xs font-medium">{tr("doseCalculator.choice.pending", "Doză nealeasă")}</p>
+                    ) : (
+                      <p className="mt-1 text-xs">{tr("doseCalculator.choice.chosen", "Doză aleasă: {{value}} {{unit}}", { value: q.drug.dosage, unit: q.drug.unit })}</p>
+                    )}
+                  </div>
+                )}
+                {q.drug.unit === "AUC" ? (
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div>
+                      <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză calculată (Calvert)")}</Label>
+                      <p className="font-medium text-lg text-accent">{q.finalDose.toFixed(1)} mg</p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {q.drug.dosage} × (GFR + 25) = {q.finalDose.toFixed(1)} mg
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-muted-foreground">Ajustare (%)</Label>
+                      {editing ? (
+                        <Input
+                          type="number"
+                          value={q.reductionPercentage || 0}
+                          onChange={(e) => edit(k, "reductionPercentage", e.target.value)}
+                          className="mt-1 h-8"
+                          step="0.1"
+                          placeholder="0, -10, 25"
+                          aria-label={tr("doseCalculator.adjustPercentAria", "Introduceți procentul de ajustare pentru {{drug}}", { drug: name(q) })}
+                        />
+                      ) : (
+                        <p className="font-medium">
+                          {q.reductionPercentage ? `${q.reductionPercentage > 0 ? "Reducere" : "Majorare"}: ${Math.abs(q.reductionPercentage)}%` : "0%"}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <Label className="text-muted-foreground">{tr("doseCalculator.adjustedDose", "Doză ajustată")}</Label>
+                      {editing && q.reductionPercentage !== 0 ? (
+                        <Input
+                          type="number"
+                          value={q.finalDose}
+                          onChange={(e) => edit(k, "finalDose", e.target.value)}
+                          className="mt-1 h-8"
+                          min="0"
+                          step="0.1"
+                          aria-label={tr("doseCalculator.finalDoseAria", "Introduceți doza finală pentru {{drug}}", { drug: name(q) })}
+                        />
+                      ) : (
+                        <p className="font-medium text-lg">{q.reductionPercentage !== 0 ? `${q.finalDose.toFixed(1)} mg` : "-"}</p>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                    <div>
+                      <Label className="text-muted-foreground">{tr("doseCalculator.calculatedDose", "Doză calculată")}</Label>
+                      <p className="font-medium text-lg">{(Math.round(q.calculatedDose * 10) / 10).toFixed(1)} mg</p>
+                    </div>
+                    <div>
+                      <Label className="text-muted-foreground">Reducere (%)</Label>
+                      {editing ? (
+                        <Input
+                          type="number"
+                          value={q.reductionPercentage || 0}
+                          onChange={(e) => edit(k, "reductionPercentage", e.target.value)}
+                          className="mt-1 h-8"
+                          step="0.1"
+                          placeholder="10, 25"
+                          aria-label={tr("doseCalculator.reductionPercentAria", "Introduceți procentul de reducere pentru {{drug}}", { drug: name(q) })}
+                        />
+                      ) : (
+                        <p className="font-medium">{q.reductionPercentage ? `Reducere: ${Math.abs(q.reductionPercentage)}%` : "0%"}</p>
+                      )}
+                    </div>
+                    <div>
+                      <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză finală")}</Label>
+                      {editing ? (
+                        <Input
+                          type="number"
+                          value={q.finalDose}
+                          onChange={(e) => edit(k, "finalDose", e.target.value)}
+                          className="mt-1 h-8"
+                          min="0"
+                          step="0.1"
+                          aria-label={tr("doseCalculator.finalDoseAria", "Introduceți doza finală pentru {{drug}}", { drug: name(q) })}
+                        />
+                      ) : (
+                        <p className="font-medium text-lg text-accent">{q.finalDose.toFixed(1)} mg</p>
+                      )}
+                    </div>
+                    <div>
+                      <Label className="text-muted-foreground">{tr("doseCalculator.administrationDuration", "Timp de administrare")}</Label>
+                      {durationField(q, k)}
+                    </div>
+                  </div>
+                )}
+                {q.drug.unit === "AUC" && (
+                  <div className="mt-4">
+                    <Label className="text-muted-foreground">{tr("doseCalculator.administrationDuration", "Timp de administrare")}</Label>
+                    {durationField(q, k)}
+                  </div>
+                )}
+                <VolumeChoice q={q} onChange={(v) => chooseVolume(k, v)} />
+              </div>
+            );
+          })}
+        </div>
+        {schedulerOption}
+        <div className="flex flex-col sm:flex-row gap-2 sm:justify-end pt-4 border-t">
+          {editButtons}
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" onClick={saveDoses} className="flex items-center gap-1" data-testid="save-doses">
+              <Save className="h-4 w-4" />
+              {tr("doseCalculator.saveDoses", "Salvează dozele")}
+            </Button>
+            {savedAt && (
+              <span className="text-xs text-muted-foreground" data-testid="doses-saved-at">
+                {tr("common.savedAt", "Salvat ✓ {{time}}", { time: savedAt })}
+              </span>
+            )}
+          </div>
+          <Button
+            onClick={generate}
+            className="flex items-center gap-2"
+            disabled={
+              !d?.cnp ||
+              !d?.fullName ||
+              !shown.length ||
+              pending.length > 0 ||
+              !validity.isValid ||
+              stale ||
+              shown.some((q) => q.selected !== false && !(Number(q.finalDose) > 0))
+            }
+          >
+            <FileText className="h-4 w-4" />
+            {tr("doseCalculator.generateSheet", "Generează fișa tratament")}
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

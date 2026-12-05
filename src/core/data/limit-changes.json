@@ -1,0 +1,13 @@
+[
+  {
+    "drug": "Paclitaxel",
+    "path": [
+      "maxPerCycle",
+      "q3w"
+    ],
+    "from": 175,
+    "to": 200,
+    "date": "2026-12-05",
+    "reason": "Schemele pulmonare cu paclitaxel 200 mg/m² la 21 de zile (Nivolumab + Carboplatin + Paclitaxel; Nivolumab + Ipilimumab + Carboplatin + Paclitaxel) dădeau alarmă la fiecare calcul (M2). Decizia utilizatorului (medic): limita crește la 200 mg/m² pentru toate schemele cu paclitaxel."
+  }
+]

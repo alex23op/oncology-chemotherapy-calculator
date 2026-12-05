@@ -12,6 +12,7 @@ Data: 2026-12-04. Inventarul de pornire este în [INVENTAR.md](INVENTAR.md).
 | Dozele anterioare | Legate de CNP |
 | M1 | Formularul se păstrează criptat la blocare |
 | M2 | Se elimină alarmele false (niraparib 300 mg, paclitaxel 200 mg/m², carboplatin) |
+| Limita paclitaxel la 3 săptămâni (M2) | Crește de la 175 la 200 mg/m², pentru toate schemele cu paclitaxel (decizia medicului, 05.12.2026). Niraparib: la doza aleasă din interval nu mai apare „diferă de doza din protocol”. Carboplatin: nicio alarmă falsă găsită în versiunea actuală. Schimbările de valori clinice sunt înregistrate în `src/core/data/limit-changes.json`. |
 | M5 | Exportul Word rămâne cu CNP și nume |
 | M8 | Greutate reală, cu avertisment la IMC > 30 |
 | Premedicația | Nu se adaugă automat pe fișă; medicul o alege de fiecare dată la „Îngrijiri suportive” (confirmat 04.12.2026) |

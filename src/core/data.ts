@@ -12,6 +12,37 @@ import type { CancerType, LimitInfo } from "./types";
 export const CANCER_TYPES = regimensJson as unknown as CancerType[];
 export const DRUG_LIMITS = limitsJson as unknown as Record<string, LimitInfo>;
 
+// Valorile clinice schimbate față de versiunea actuală, cu data și decizia (vezi fișierul).
+import limitChangesJson from "./data/limit-changes.json";
+export interface LimitChange {
+  drug: string;
+  path: string[];
+  from: number;
+  to: number;
+  date: string;
+  reason: string;
+}
+export const LIMIT_CHANGES = limitChangesJson as LimitChange[];
+
+/**
+ * Rulează `fn` cu limitele versiunii actuale (înainte de LIMIT_CHANGES), apoi pune la loc
+ * limitele noi. Doar pentru teste: comparația exactă cu versiunea actuală.
+ */
+export function withOriginalLimits<T>(fn: () => T): T {
+  const set = (c: LimitChange, v: number) => {
+    let o = DRUG_LIMITS[c.drug] as unknown as Record<string, unknown>;
+    for (const k of c.path.slice(0, -1)) o = o[k] as Record<string, unknown>;
+    o[c.path[c.path.length - 1]] = v;
+  };
+  if (originalDepth++ === 0) LIMIT_CHANGES.forEach((c) => set(c, c.from));
+  try {
+    return fn();
+  } finally {
+    if (--originalDepth === 0) LIMIT_CHANGES.forEach((c) => set(c, c.to));
+  }
+}
+let originalDepth = 0;
+
 export interface CumulativeDrug {
   key: string; // English drug name (lookup key)
   label: string; // Romanian label

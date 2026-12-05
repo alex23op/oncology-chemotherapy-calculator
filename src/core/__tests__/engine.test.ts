@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES } from "../data";
+import { CANCER_TYPES, withOriginalLimits } from "../data";
 import { calculateRegimen, checkMaxDose, choiceSpecFor, finalDoseAlert, finalDoseChecks, isValidChoice, renalNotes, renalSuggestedDose, sheetNote } from "../dose";
 import { buildCatalog, cycleIntervalDays } from "../catalog";
 import { diff, plain, readGolden } from "./golden";
@@ -18,7 +18,7 @@ const pick = (G: any) => ({
 
 describe("dose engine equals the oracle on every regimen × test patient × choice scenario", () => {
   for (const pt of patients) {
-    it(pt.id, () => {
+    it(pt.id, () => withOriginalLimits(() => {
       const g = readGolden(`engine/${pt.id}.json`);
       const p = g.effectiveBsa;
       const errors: string[] = [];
@@ -56,7 +56,7 @@ describe("dose engine equals the oracle on every regimen × test patient × choi
       }
       expect(cases).toBe(g.cases.length);
       expect(errors).toEqual([]);
-    });
+    }));
   }
 });
 
@@ -64,7 +64,9 @@ describe("limits, renal rules, schedule parser, catalog equal the oracle", () =>
   const g = readGolden("engine/limits-renal-schedule-catalog.json");
   it("max-dose check (all limit drugs × values × schedules × administration details)", () => {
     const errors: string[] = [];
-    for (const c of g.limits) diff(plain(checkMaxDose(c.name, c.value, c.schedule, c.D || undefined)), c.out, `${c.name}/${c.value}/${c.schedule}/${JSON.stringify(c.D)}`, errors);
+    withOriginalLimits(() => {
+      for (const c of g.limits) diff(plain(checkMaxDose(c.name, c.value, c.schedule, c.D || undefined)), c.out, `${c.name}/${c.value}/${c.schedule}/${JSON.stringify(c.D)}`, errors);
+    });
     expect(errors).toEqual([]);
   });
   it("renal suggested dose and renal notes", () => {
@@ -116,7 +118,7 @@ describe("synthetic boundaries equal the oracle", () => {
 describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise", () => {
   it("toate schemele × pacienții de test × dozele modificate", () => {
     const errors: string[] = [];
-    let o1 = 0, m2 = 0, same = 0;
+    let o1 = 0, m2 = 0, same = 0, pac = 0;
     for (const pt of patients) {
       const g = readGolden(`engine/${pt.id}.json`);
       for (const c of g.cases) {
@@ -129,9 +131,13 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
             const oldA = finalDoseAlert(E, cx, { legacy: true });
             const newA = finalDoseAlert(E, cx);
             if (!!oldA !== !!newA) {
-              // permis doar O1: alerta veche, fără depășire de peste 0,05 mg
+              // permis: O1 (alerta veche, fără depășire de peste 0,05 mg) și limita nouă de
+              // paclitaxel la 3 săptămâni (175 -> 200 mg/m², 05.12.2026)
               const below = !finalDoseAlert({ ...E, finalDose: E.finalDose - 0.05 }, cx, { legacy: true });
-              if (oldA && !newA && below) o1++;
+              const perM2 = E.finalDose / cx.bsa;
+              const pacli = G.drug.name === "Paclitaxel" && perM2 > 175 && perM2 <= 200.05;
+              if (oldA && !newA && pacli) pac++;
+              else if (oldA && !newA && below) o1++;
               else errors.push(`${c.regimen}/${G.drug.name}/${E.finalDose}: alertă ${!!oldA} -> ${!!newA}`);
             }
             const oc = finalDoseChecks(E, null, { legacy: true });
@@ -156,12 +162,17 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
     expect(errors.slice(0, 10)).toEqual([]);
     expect(o1).toBeGreaterThan(0);
     expect(m2).toBeGreaterThan(0);
+    expect(pac).toBeGreaterThan(0);
     expect(same).toBeGreaterThan(1000);
   });
   it("o depășire reală rămâne semnalată", () => {
-    const pac = { drug: { name: "Paclitaxel", unit: "mg/m²", dosage: "175" }, finalDose: 175 * 1.8 + 0.06, calculatedDose: 315 };
-    expect(finalDoseAlert(pac, { bsa: 1.8, weight: 70, crcl: 90, schedule: "q3w" })).not.toBeNull();
-    expect(finalDoseAlert({ ...pac, finalDose: 175 * 1.8 + 0.04 }, { bsa: 1.8, weight: 70, crcl: 90, schedule: "q3w" })).toBeNull();
-    expect(finalDoseAlert({ ...pac, finalDose: 175 * 1.8 + 0.04 }, { bsa: 1.8, weight: 70, crcl: 90, schedule: "q3w" }, { legacy: true })).not.toBeNull();
+    const cx = { bsa: 1.8, weight: 70, crcl: 90, schedule: "q3w" };
+    const pac = { drug: { name: "Paclitaxel", unit: "mg/m²", dosage: "200" }, finalDose: 200 * 1.8 + 0.06, calculatedDose: 360 };
+    expect(finalDoseAlert(pac, cx)).not.toBeNull();
+    expect(finalDoseAlert({ ...pac, finalDose: 200 * 1.8 + 0.04 }, cx)).toBeNull();
+    // limita nouă (200) față de cea veche (175), la 3 săptămâni
+    expect(finalDoseAlert({ ...pac, finalDose: 200 * 1.8 }, cx)).toBeNull();
+    expect(finalDoseAlert({ ...pac, finalDose: 200 * 1.8 }, cx, { legacy: true })).not.toBeNull();
+    expect(finalDoseAlert({ ...pac, finalDose: 175 * 1.8 + 0.04 }, cx, { legacy: true })).not.toBeNull();
   });
 });

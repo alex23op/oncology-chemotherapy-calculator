@@ -1,6 +1,7 @@
-// Pagina calculatorului: antetul și asistentul în 6 pași. Etapa 2a: pașii 1–2 (pacient,
-// schemă), legătura din programator (?regimen=&appt=) și cadrul celorlalți pași; pașii 3–6
-// se scriu în etapele 2b–2c.
+// Pagina calculatorului: antetul și asistentul în 6 pași, legătura din programator
+// (?regimen=&appt=&cycle=) și efectele generării fișei, ca în versiunea actuală: fișa se
+// salvează local (legată de programare, dacă e cazul), pacientul se salvează în listă și
+// ciclul următor se propune în programator. Pasul 6 se scrie în etapa 2c.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -8,7 +9,9 @@ import { Info } from "lucide-react";
 import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
 import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
-import { IN_TO_CM, weightKg } from "@/core/patient";
+import { IN_TO_CM, patientIdentity, weightKg } from "@/core/patient";
+import { dmy, proposeNextCycle, withdrawProposal } from "@/core/proposal";
+import { createSheetSaver, type SheetSource } from "@/core/sheets";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -29,7 +32,13 @@ import PatientSearch from "../steps/PatientSearch";
 import RegimenSelector from "../steps/RegimenSelector";
 import RiskCard from "../steps/support/RiskCard";
 import SupportiveSelection, { type Grouping } from "../steps/support/SupportiveSelection";
+import DoseCalculator from "../steps/doses/DoseCalculator";
+import SchedulerBox from "../steps/doses/SchedulerBox";
+import StepBoundary from "../components/StepBoundary";
 import { Section, Stepper, WizardProvider, useWizard } from "../wizard/Wizard";
+
+/** Un singur „salvator” de fișe pe aplicație: regenerarea aceleiași fișe o înlocuiește. */
+const saveSheet = createSheetSaver();
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyRegimen = Regimen & Record<string, any>;
@@ -56,10 +65,34 @@ function WizardContent() {
   const { t } = useTranslation();
   const { autoJumpEnabled } = useSmartNav();
   const { goTo, activeStepId } = useWizard();
-  const { state, setRegimenData, setSupportiveData, loadCount } = usePersistence();
+  const { state, setPatientData, setRegimenData, setSupportiveData, setDoseData, loadCount } = usePersistence();
   // O23: datele pacientului vin doar din formular (starea salvată); pagina nu le mai scrie înapoi.
   const [formKey, setFormKey] = useState(0);
-  const [, setAddToScheduler] = useState(true);
+  const [addToScheduler, setAddToScheduler] = useState(true);
+  // Fișa generată la pasul 4 (păstrată în stare, ca acum: doseData.treatmentData).
+  const [treatment, setTreatment] = useState<any>(state.doseData?.treatmentData || null);
+  const [orientation] = useState<string>(() => {
+    try {
+      return localStorage.getItem("pdfOrientation") || "portrait";
+    } catch {
+      return "portrait";
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem("pdfOrientation", orientation);
+    } catch {
+      /* stocarea locală poate lipsi */
+    }
+  }, [orientation]);
+  useEffect(() => {
+    const td = state.doseData?.treatmentData;
+    if (td && td !== treatment) setTreatment(td);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.doseData]);
+  useEffect(() => {
+    if (treatment) setDoseData({ calculations: treatment.calculatedDrugs || [], treatmentData: treatment });
+  }, [treatment, setDoseData]);
   const [regimen, setRegimen] = useState<AnyRegimen | null>(state.regimenData?.selectedRegimen ?? null);
   // Pasul 3: riscul emetogen, lista aleasă și gruparea PEV (ca acum, păstrate în stare).
   const sd = state.supportiveData;
@@ -161,7 +194,136 @@ function WizardContent() {
   // Legătura din programator: #/?regimen=<id>&appt=<id>&cycle=<n>. Schema se alege automat
   // după ce sunt completate datele pacientului. (Legarea fișei de programare și ciclul din
   // legătură – O19 – vin în etapa 2b.)
+  // Fișa cu datele din pasul 5 (ciclul și datele pot fi schimbate după generare).
+  const sheet = useMemo(() => {
+    if (!treatment) return treatment;
+    const pd = state.patientData;
+    if (!pd) return treatment;
+    return {
+      ...treatment,
+      patient: {
+        ...treatment.patient,
+        cycleNumber: pd.cycleNumber || treatment.patient?.cycleNumber || 1,
+        treatmentDate: pd.treatmentDate || treatment.patient?.treatmentDate,
+        nextCycleDate: pd.nextCycleDate ?? treatment.patient?.nextCycleDate,
+      },
+    };
+  }, [treatment, state.patientData]);
+
+  // La fiecare fișă: se salvează local (legată de programarea din legătură, doar pentru
+  // pacientul pentru care s-a deschis calculatorul) și pacientul intră în lista salvată.
+  useEffect(() => {
+    const c = sheet;
+    if (!c || !Array.isArray(c.calculatedDrugs) || !c.calculatedDrugs.length || !c.patient?.fullName) return;
+    try {
+      const link = (() => {
+        const L = apptRef.current;
+        if (!L) return undefined;
+        const who = patientIdentity(c.patient);
+        if (L.who === null || L.who === who) {
+          L.who = who;
+          return L.id;
+        }
+        apptRef.current = undefined;
+        radixToast({
+          variant: "destructive",
+          title: "Fișa NU a fost legată de programare",
+          description: "Pacientul diferă de cel pentru care calculatorul a fost deschis din Programări. Fișa e salvată fără legătură.",
+        });
+        return undefined;
+      })();
+      saveSheet(c as SheetSource, link);
+    } catch (e) {
+      console.warn("Fișa nu a putut fi salvată local", e);
+    }
+    try {
+      const rec = c.patient && patientRecord(c.patient, c.regimen?.id && c.regimen.name ? { id: c.regimen.id, name: c.regimen.name } : undefined);
+      if (rec) savePatients(upsertPatient(loadPatients(), rec));
+    } catch (e) {
+      console.warn("Pacientul nu a putut fi salvat local", e);
+    }
+  }, [sheet]);
+
+  // Ciclul următor se propune în programator („de confirmat”); debifarea retrage propunerea.
+  const lastToast = useRef("");
+  const proposal = useRef<{ src: unknown; apptId?: string }>({ src: null });
+  useEffect(() => {
+    const c = sheet;
+    if (proposal.current.src !== treatment) proposal.current = { src: treatment };
+    if (!c || !Array.isArray(c.calculatedDrugs) || !c.calculatedDrugs.length || !c.patient?.fullName) return;
+    if (!addToScheduler) {
+      const id = proposal.current.apptId;
+      if (id) {
+        proposal.current.apptId = undefined;
+        try {
+          if (withdrawProposal(id)) radixToast({ title: t("index.toasts.withdrawn", { defaultValue: "Propunerea din programator a fost retrasă" }) });
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+      return;
+    }
+    let k: ReturnType<typeof proposeNextCycle>;
+    try {
+      k = proposeNextCycle(c, localStorage, { replaceId: proposal.current.apptId });
+    } catch (e) {
+      console.warn("Ciclul următor nu a putut fi propus în programator", e);
+      return;
+    }
+    if (k.status === "ok") proposal.current.apptId = k.appt.id;
+    else if (proposal.current.apptId) {
+      const id = proposal.current.apptId;
+      proposal.current.apptId = undefined;
+      try {
+        withdrawProposal(id);
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+    const sig = `${c.patient.fullName}|${c.regimen?.id}|${c.patient.cycleNumber}|${k.status}|${k.status === "ok" ? k.appt.da + k.appt.ti : ""}`;
+    if (lastToast.current === sig) return;
+    lastToast.current = sig;
+    if (k.status === "ok")
+      radixToast({
+        title: t("index.toasts.scheduled.title", { defaultValue: "Ciclul următor a fost propus în programator" }),
+        description: t("index.toasts.scheduled.description", {
+          defaultValue: "Ciclul {{n}}: {{date}}, ora {{time}}, pat {{bed}}. Rămâne „de confirmat” până îl confirmi în programator.{{shift}}",
+          n: k.appt.cn,
+          date: dmy(k.appt.da),
+          time: k.appt.ti,
+          bed: k.appt.loc,
+          shift: k.appt.da !== k.target ? ` (la ${dmy(k.target)} nu era loc liber)` : "",
+        }),
+      });
+    else if (k.status === "needDate")
+      radixToast({
+        variant: "destructive",
+        title: t("index.toasts.needNextDate.title", { defaultValue: "Alege data următorului ciclu" }),
+        description: t("index.toasts.needNextDate.description", {
+          defaultValue: "Schema nu are un interval cunoscut. Alege data în pasul „Detalii tratament”, ca ciclul să fie propus în programator.",
+        }),
+      });
+    else if (k.status === "noSlot")
+      radixToast({
+        variant: "destructive",
+        title: t("index.toasts.noSlot.title", { defaultValue: "Nu s-a găsit loc în programator" }),
+        description: t("index.toasts.noSlot.description", { defaultValue: "Niciun loc liber în 14 zile după {{date}}. Programează manual.", date: dmy(k.target) }),
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sheet, addToScheduler, treatment]);
+
   const [params, setParams] = useSearchParams();
+  // Programarea din legătură: fișa se leagă de ea doar pentru primul pacient (vezi mai sus).
+  const apptRef = useRef<{ id: string; who: string | null } | undefined>(undefined);
+  const apptParam = params.get("appt");
+  useEffect(() => {
+    if (apptParam) apptRef.current = { id: apptParam, who: null };
+  }, [apptParam]);
+  // O19: ciclul din legătură completează numărul ciclului (modificabil în pasul 5).
+  const cycleParam = params.get("cycle");
+  useEffect(() => {
+    if (cycleParam && /^\d+$/.test(cycleParam) && +cycleParam > 0 && +cycleParam < 100) setPatientData({ cycleNumber: +cycleParam });
+  }, [cycleParam, setPatientData]);
   const regimenParam = params.get("regimen");
   const announced = useRef(false);
   useEffect(() => {
@@ -189,6 +351,9 @@ function WizardContent() {
     const r = state.patientData && patientRecord(state.patientData, regimen ? { id: regimen.id, name: regimen.name } : undefined);
     if (r) savePatients(upsertPatient(loadPatients(), r));
   };
+
+  const pd = state.patientData;
+  const pdWeight = pd ? weightKg(parseFloat(pd.weight), pd.weightUnit) : 0;
 
   return (
     <main className="container mx-auto px-4 py-6 space-y-6">
@@ -223,7 +388,32 @@ function WizardContent() {
         )}
       </Section>
       <Section id="doses" title={t("wizard.steps.doses", { defaultValue: "Dose calculation" })}>
-        <div className="text-sm text-muted-foreground">Pasul se construiește în etapa 2b.</div>
+        <StepBoundary name="Calcul doze">
+          <DoseCalculator
+            regimen={regimen}
+            bsa={pd?.bsa || 0}
+            weight={pdWeight}
+            height={parseFloat(pd?.height || "0")}
+            age={parseFloat(pd?.age || "0")}
+            sex={pd?.sex || ""}
+            creatinineClearance={pd?.creatinineClearance || 0}
+            onGenerateSheet={(c) => {
+              setTreatment(c);
+              goTo("treatment");
+            }}
+            schedulerOption={
+              <SchedulerBox
+                regimen={regimen}
+                cycle={Number(pd?.cycleNumber) || 1}
+                nextDate={pd?.nextCycleDate}
+                treatmentDate={pd?.treatmentDate}
+                checked={addToScheduler}
+                onChange={setAddToScheduler}
+                onChooseDate={() => goTo("treatment")}
+              />
+            }
+          />
+        </StepBoundary>
       </Section>
       <Section id="treatment" title={t("wizard.steps.treatment", { defaultValue: "Treatment details" })}>
         <div className="text-sm text-muted-foreground">Pasul se construiește în etapa 2b.</div>

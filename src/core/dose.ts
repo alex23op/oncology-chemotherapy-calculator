@@ -1,7 +1,7 @@
 // Dose engine: per-drug calculation (BSA / weight / Calvert), renal warnings, maximum-dose check,
 // dose choices (ranges, loading/maintenance), and checks on the final (possibly edited) dose.
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
-import { DRUG_LIMITS, RENAL_RULES } from "./data";
+import { DRUG_LIMITS, RENAL_RULES, withOriginalLimits } from "./data";
 import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, Regimen } from "./types";
 
 const GFR_CAP = 125; // Calvert: GFR capped at 125 mL/min
@@ -260,12 +260,16 @@ type Line = Partial<DrugCalculation> & { drug?: Partial<Drug> };
 export const ROUNDING_STEP_MG = 0.05;
 
 /** Maximum-dose check on the FINAL dose (after edits), in the limit's unit. */
-/** `legacy: true` reproduce regulile versiunii actuale, înainte de O1 și M2 (doar pentru teste). */
+/** `legacy: true` reproduce regulile versiunii actuale, înainte de O1, M2 și LIMIT_CHANGES (doar pentru teste). */
 export interface AlertRules {
   legacy?: boolean;
+  /** intern: limitele vechi sunt deja active */
+  inOriginalLimits?: boolean;
 }
 
 export function finalDoseAlert(q: Line | null | undefined, c: DoseContext | null | undefined, o: AlertRules = {}): DoseAlert | null {
+  if (o.legacy && !o.inOriginalLimits) return withOriginalLimits(() => finalDoseAlert(q, c, { ...o, inOriginalLimits: true }));
+
   if (!q || q.pendingChoice || !c) return null;
   const d = (q.drug || {}) as Partial<Drug>;
   const fd = Number(q.finalDose) || 0;

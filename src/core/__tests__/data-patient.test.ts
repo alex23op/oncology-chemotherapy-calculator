@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, CUMULATIVE_DRUGS, DRUG_LIMITS, VALIDATION_LIMITS } from "../data";
+import { CANCER_TYPES, CUMULATIVE_DRUGS, DRUG_LIMITS, LIMIT_CHANGES, VALIDATION_LIMITS, withOriginalLimits } from "../data";
 import supportive from "../data/supportive-catalog.json";
 import nameMap from "../data/supportive-name-map.json";
 import solvents from "../data/pev-solvents.json";
@@ -22,7 +22,10 @@ describe("reference data equals the oracle", () => {
   });
   it("drug limits (33)", () => {
     expect(Object.keys(DRUG_LIMITS).length).toBe(33);
-    expect(diff(plain(DRUG_LIMITS), ref.limits)).toEqual([]);
+    // valorile versiunii actuale, plus doar schimbările decise (limit-changes.json)
+    expect(withOriginalLimits(() => diff(plain(DRUG_LIMITS), ref.limits))).toEqual([]);
+    expect(LIMIT_CHANGES.map((c) => `${c.drug}.${c.path.join(".")}=${c.to}`)).toEqual(["Paclitaxel.maxPerCycle.q3w=200"]);
+    expect((DRUG_LIMITS.Paclitaxel.maxPerCycle as Record<string, number>).q3w).toBe(200);
   });
   it("cumulative drugs, validation limits, renal thresholds", () => {
     expect(diff(plain(CUMULATIVE_DRUGS), ref.cumulativeDrugs)).toEqual([]);

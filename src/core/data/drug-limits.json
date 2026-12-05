@@ -41,7 +41,7 @@
   "Paclitaxel": {
     "maxPerCycle": {
       "weekly": 80,
-      "q3w": 175,
+      "q3w": 200,
       "q14d": 80
     },
     "unit": "mg/m²",

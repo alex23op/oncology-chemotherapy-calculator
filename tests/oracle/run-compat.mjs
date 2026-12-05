@@ -263,6 +263,35 @@ scenarios["export-roundtrip-vault-v2"] = async () => {
   return [b, await outcome(b.page, b, { extra: { exportEncrypted: /^\{"onco_enc":2/.test(text), exportPayload: payload, oracleReadsExport: oracleRead } })];
 };
 
+// Diferențe acceptate (decise), aplicate înainte de comparația strictă:
+// - id-ul fișei salvate are un sufix aleator („<ms>-xxxxx”); sufixul depinde de câte numere
+//   aleatoare a consumat interfața înainte, deci se compară doar forma lui;
+// - ecranul „Calcul doze” (text): numele medicamentelor, zilele și duratele în română (tabelele
+//   verificate de utilizator), „deschis/închis” pentru cititorul de ecran, alegerea volumului (O15).
+const RO_DRUGS = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/drug-display-names.ro.json"), "utf8"));
+const RO_CLIN = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/clinical-text.ro.json"), "utf8"));
+const roLine = (l) => {
+  if (Object.prototype.hasOwnProperty.call(RO_DRUGS, l)) return RO_DRUGS[l];
+  if (Object.prototype.hasOwnProperty.call(RO_CLIN.durations || {}, l)) return RO_CLIN.durations[l];
+  const m = l.match(/^(.* • .*) • (.*)$/);
+  if (m && Object.prototype.hasOwnProperty.call(RO_CLIN.days || {}, m[2])) return `${m[1]} • ${RO_CLIN.days[m[2]]}`;
+  return l.replace(/ expanded$/, " deschis").replace(/ collapsed$/, " închis");
+};
+function accepted(x, side) {
+  const walk = (v, key) => {
+    if (typeof v === "string") {
+      if (/^\d{13}-[a-z0-9]{5}$/.test(v)) return v.slice(0, 14) + "*";
+      if (key === "doseScreen")
+        return side === "oracle" ? v.split("\n").map(roLine).join("\n") : v.replace(/Volum solvent\n\d+(\.\d+)? ml\n/g, "");
+      return v;
+    }
+    if (Array.isArray(v)) return v.map((e) => walk(e, key));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, e]) => [k, walk(e, k)]));
+    return v;
+  };
+  return walk(x, "");
+}
+
 let failed = 0;
 for (const [name, fn] of Object.entries(scenarios)) {
   if (ONLY && !ONLY.includes(name)) continue;
@@ -290,7 +319,7 @@ for (const [name, fn] of Object.entries(scenarios)) {
   if (!fs.existsSync(gfile)) { failed++; console.log("FAIL", name, "(no golden)"); continue; }
   const want = JSON.parse(fs.readFileSync(gfile, "utf8"));
   const norm = (x) => JSON.stringify(stable(JSON.parse(JSON.stringify(x ?? null))));
-  const okStrict = !out.exception && norm(want.strict) === norm(out.strict);
+  const okStrict = !out.exception && norm(accepted(want.strict, "oracle")) === norm(accepted(out.strict, "app"));
   const okInfo = norm(want.info) === norm(out.info);
   if (!okStrict) failed++;
   console.log(okStrict ? (okInfo ? "ok  " : "ok* ") : "FAIL", name, okStrict && !okInfo ? "(info differs: dialogs/key names)" : out.exception ? out.exception : "");

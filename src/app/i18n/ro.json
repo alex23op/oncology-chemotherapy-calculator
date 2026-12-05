@@ -334,7 +334,7 @@
     "reductionPercentage": "Reducere (%)",
     "reductionPlaceholder": "ex: 10, 25 (pentru reducere)",
     "finalDose": "Doză finală",
-    "finalDoseAria": "Introduceți doza finală pentru {drug}",
+    "finalDoseAria": "Introduceți doza finală pentru {{drug}}",
     "solvent": "Solvent",
     "solventAria": "Selectați solventul pentru {drug}",
     "solventGlucose100": "Soluție glucoză 5% 100ml",

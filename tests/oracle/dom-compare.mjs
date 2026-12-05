@@ -152,6 +152,42 @@ const SCREENS = {
   async header(pg) {
     return pg.evaluate(SERIALIZE, "header");
   },
+  // Pasul 4: AC-T (mai multe volume la doxorubicină), editarea, carboplatin (AUC), niraparib
+  // (doză de ales din interval).
+  async step4_act(pg) {
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Breast Cancer", "AC-T (Neoadjuvant)");
+    await step(pg, "4.");
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step4_act_edit(pg) {
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Breast Cancer", "AC-T (Neoadjuvant)");
+    await step(pg, "4.");
+    await pg.getByRole("button", { name: "Editează" }).first().click();
+    await pg.waitForTimeout(400);
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step4_carbo(pg) {
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Breast Cancer", "Carboplatin/Paclitaxel");
+    await step(pg, "4.");
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step4_niraparib(pg) {
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Gynaecological Cancers", "Niraparib maintenance");
+    await step(pg, "4.");
+    return pg.evaluate(SERIALIZE, "main");
+  },
+  async step4_niraparib_300(pg) {
+    await fillPatient(pg);
+    await chooseRegimen(pg, "Gynaecological Cancers", "Niraparib maintenance");
+    await step(pg, "4.");
+    await pg.locator("[data-testid=dose-choice-0] button").nth(1).click();
+    await pg.waitForTimeout(400);
+    return pg.evaluate(SERIALIZE, "main");
+  },
 };
 
 // Ecrane care au nevoie de ceas în mișcare: validarea din versiunea actuală folosește o
@@ -197,9 +233,19 @@ function translatedLine(line, ctx) {
     if (ctx.anyBadge && CLIN.linesOfTherapy[txt]) return `${ind}"${CLIN.linesOfTherapy[txt]}"`;
     // Pasul 3, riscul emetogen: numele medicamentului din rândul fiecărui medicament.
     if (ctx.riskDrug && DRUGS[txt]) return `${ind}"${DRUGS[txt]}"`;
+    // Pasul 4: numele medicamentului (titlul cardului), ziua și durata administrării.
+    if (ctx.doseDrug && DRUGS[txt]) return `${ind}"${DRUGS[txt]}"`;
+    const day = txt.match(/^• (.*)$/);
+    if (ctx.doseCard && day && CLIN.days[day[1]]) return `${ind}"• ${CLIN.days[day[1]]}"`;
+    if (ctx.doseCard && ctx.pMedium && CLIN.durations[txt]) return `${ind}"${CLIN.durations[txt]}"`;
     if (ctx.h3 && CLIN.cancerTypes[txt]) return `${ind}"${CLIN.cancerTypes[txt]}"`;
     if (ctx.trigger && CLIN.subtypes[txt]) return `${ind}"${CLIN.subtypes[txt]}"`;
     if (ctx.trigger && SUBCAT_DICT[txt]) return `${ind}"${CLIN.subtypes[SUBCAT_DICT[txt]]}"`;
+  }
+  if (ctx.doseCard) {
+    line = line.replace(/value="([^"]*)"/, (m0, v) => (CLIN.durations[v] ? `value="${CLIN.durations[v]}"` : m0));
+    // O12: „{drug}” netradus în eticheta câmpului „Doză finală”; numele în română peste tot.
+    line = line.replace(/aria-label="(Introduceți [^"]* pentru )([^"]*)"/, (_, a, d) => `aria-label="${a}${d === "{drug}" ? (DRUGS[ctx.drug] ?? ctx.drug) : (DRUGS[d] ?? d)}"`);
   }
   return line
     .replace(/aria-label="Select (.*) regimen"/, 'aria-label="Selectează schema $1"')
@@ -217,6 +263,7 @@ function applyAccepted(name, lines) {
   // Contextul fiecărei linii: în insignă (div rotunjit), în h3, în butonul de selecție.
   const out = [];
   const stack = [];
+  let lastDrug = "";
   for (const line of lines) {
     const ind = line.match(/^\s*/)[0].length;
     while (stack.length && stack[stack.length - 1].ind >= ind) stack.pop();
@@ -226,7 +273,15 @@ function applyAccepted(name, lines) {
       anyBadge: stack.some((e) => /^div\..*rounded-full/.test(e.tag)),
       h3: stack.some((e) => e.tag.startsWith("h3.font-semibold.text-foreground")),
       trigger: stack.some((e) => /role="combobox"/.test(e.tag)),
+      doseCard: stack.some((e) => /^div\.border(\.border-amber-500)?\.p-4\.rounded-lg/.test(e.tag)),
+      doseDrug: stack.length && /^h4\.font-medium$/.test(stack[stack.length - 1].tag),
+      pMedium: stack.length && /^p\.font-medium$/.test(stack[stack.length - 1].tag),
+      drug: lastDrug,
     };
+    if (ctx.doseDrug) {
+      const m = line.match(/^\s*"(.*)"$/);
+      if (m) lastDrug = m[1];
+    }
     out.push(translatedLine(line, ctx));
     if (!/^\s*"/.test(line)) stack.push({ ind, tag: line.trim() });
   }
@@ -235,9 +290,34 @@ function applyAccepted(name, lines) {
   return s.split("\n");
 }
 
+// O15: alegerea volumului de solvent (nouă) nu există în versiunea actuală; se scoate din
+// ecranul nou înainte de comparație (testată separat).
+function withoutVolumeChoice(lines) {
+  return withoutBlock(lines, /^\s*div\.flex\.gap-2\.items-center\.mt-4\.text-sm/, '"Volum solvent"');
+}
+// M2 (05.12.2026): la niraparib 300 mg ales din intervalul 200–300 nu mai apare mesajul
+// „diferă de doza din protocol (200 mg)”; blocul se scoate din ecranul versiunii actuale.
+function withoutM2(name, lines) {
+  return name === "step4_niraparib_300" ? withoutBlock(lines, /data-testid="dose-check-0"/, "diferă de doza din protocol (200 mg)") : lines;
+}
+function withoutBlock(lines, head, text) {
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const ind = lines[i].match(/^\s*/)[0].length;
+    const sub = [];
+    for (let j = i + 1; j < lines.length && lines[j].match(/^\s*/)[0].length > ind; j++) sub.push(lines[j]);
+    if (head.test(lines[i]) && sub.some((l) => l.includes(text))) {
+      i += sub.length;
+      continue;
+    }
+    out.push(lines[i]);
+  }
+  return out;
+}
+
 let failed = 0;
 for (const name of ONLY.length ? ONLY : Object.keys(SCREENS)) {
-  const [a, b] = [applyAccepted(name, await capture(ORACLE, name)), await capture(NEW, name)];
+  const [a, b] = [applyAccepted(name, withoutM2(name, await capture(ORACLE, name))), withoutVolumeChoice(await capture(NEW, name))];
   const outDir = path.join(ROOT, ".build/dom");
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, name + ".oracle.txt"), a.join("\n"));

@@ -43,8 +43,9 @@ await page.addScriptTag({ content: fs.readFileSync(path.join(dir, "fuzz-proposal
 const total = {}, fails = {};
 let d1 = 0;
 for (const seed of seeds) {
-  merge(total, fails, await page.evaluate(([s, n]) => window.__fuzz(s, n), [seed, N]));
-  const r2 = await page.evaluate(([s, n]) => window.__fuzzSheets(s, n), [seed, Math.floor(N / 4)]);
+  // Comparația exactă se face cu limitele versiunii actuale (vezi src/core/data/limit-changes.json).
+  merge(total, fails, await page.evaluate(([s, n]) => window.__core.data.withOriginalLimits(() => window.__fuzz(s, n)), [seed, N]));
+  const r2 = await page.evaluate(([s, n]) => window.__core.data.withOriginalLimits(() => window.__fuzzSheets(s, n)), [seed, Math.floor(N / 4)]);
   merge(total, fails, r2);
   d1 += r2.d1.count;
   merge(total, fails, await page.evaluate(([s, n]) => window.__fuzzProposal(s, n), [seed, Math.floor(N / 2)]));

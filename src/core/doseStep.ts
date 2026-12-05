@@ -134,6 +134,8 @@ export interface GenerateInput {
   supportiveData?: { selectedAntiemetics?: PremedItem[]; selectedPremedications?: PremedItem[]; groupedPremedications?: unknown } | null;
   /** Asked when a final dose is over the limit; return false to cancel. */
   confirm: (message: string) => boolean;
+  /** Numele afișat al medicamentului în mesaje (implicit, numele din date). */
+  displayName?: (name: string) => string;
 }
 
 export type GenerateResult = { ok: false; error: string } | { ok: false; cancelled: true } | { ok: true; sheet: Record<string, unknown> };
@@ -141,11 +143,12 @@ export type GenerateResult = { ok: false; error: string } | { ok: false; cancell
 /** Checks, in order, whether the sheet may be generated, and builds the sheet's data. */
 export function generateSheet(g: GenerateInput): GenerateResult {
   const d = g.patient;
+  const dn = g.displayName ?? ((x: string) => x);
   if (!d) return { ok: false, error: 'Vă rugăm să completați datele pacientului în secțiunea "Date pacient"' };
   if (!d.cnp) return { ok: false, error: "Vă rugăm să introduceți CNP-ul pacientului" };
   if (!d.fullName) return { ok: false, error: "Vă rugăm să introduceți numele pacientului" };
   if (!g.computed.length) return { ok: false, error: "Nu există calcule de doze disponibile" };
-  const pending = g.computed.filter((q) => q.pendingChoice).map((q) => q.drug.name);
+  const pending = g.computed.filter((q) => q.pendingChoice).map((q) => dn(q.drug.name));
   if (pending.length) return { ok: false, error: `Alegeți doza pentru: ${pending.join(", ")}, înainte de a genera fișa` };
   if (g.stale)
     return {
@@ -153,11 +156,11 @@ export function generateSheet(g: GenerateInput): GenerateResult {
       error: "Datele pacientului s-au schimbat după salvarea dozelor. Apasă „Recalculează” sau salvează din nou dozele înainte de a genera fișa.",
     };
   if (!validatePatientSafe(d).isValid) return { ok: false, error: "Datele pacientului au erori. Corectează-le în pasul „Date pacient”." };
-  const missing = (g.shown || []).filter((q) => q.selected !== false && !(Number(q.finalDose) > 0)).map((q) => q.drug.name);
+  const missing = (g.shown || []).filter((q) => q.selected !== false && !(Number(q.finalDose) > 0)).map((q) => dn(q.drug.name));
   if (missing.length)
     return { ok: false, error: `Doză lipsă sau 0 pentru: ${missing.join(", ")}. Completează datele pacientului (creatinină, greutate, înălțime).` };
   const cx = { bsa: g.bsa, weight: g.weight, crcl: g.crcl, schedule: g.regimen.schedule };
-  const over = (g.shown || []).filter((q) => finalDoseAlert(q, cx)).map((q) => q.drug.name);
+  const over = (g.shown || []).filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name));
   if (over.length && !g.confirm(`Doza finală depășește limita din aplicație pentru: ${over.join(", ")}. Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};
   const sheet = {
@@ -186,8 +189,15 @@ export function generateSheet(g: GenerateInput): GenerateResult {
           preparationInstructions: q.preparationInstructions,
           administrationDuration: q.administrationDuration || q.drug.administrationDuration,
           solvent: q.selectedSolventType || q.solvent || "Normal Saline 0.9%",
-          // a volume is printed only when the regimen offers exactly one (O15)
-          volume: Array.isArray(q.drug.availableVolumes) && q.drug.availableVolumes.length === 1 ? q.drug.availableVolumes[0] : undefined,
+          // Volumul pe fișă: singurul volum al schemei; la mai multe volume, doar cel ales explicit
+          // la „Calcul doze” (O15). Fără alegere, ca acum: nu se tipărește.
+          volume: Array.isArray(q.drug.availableVolumes)
+            ? q.drug.availableVolumes.length === 1
+              ? q.drug.availableVolumes[0]
+              : q.volumeChosen && q.drug.availableVolumes.length > 1
+                ? q.selectedVolume
+                : undefined
+            : undefined,
         }))
       : [],
     premedications: groupPremedications(sd.selectedAntiemetics || [], sd.selectedPremedications || []),
