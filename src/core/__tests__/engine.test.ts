@@ -16,7 +16,7 @@ const pick = (G: any) => ({
   solvent: G.solvent, administrationDuration: G.administrationDuration,
 });
 
-describe("dose engine equals the oracle on every regimen × test patient × choice scenario", () => {
+describe("motorul de doze dă exact ce dă versiunea actuală: toate schemele × pacienții de test × alegerile", () => {
   for (const pt of patients) {
     it(pt.id, () => withOriginalLimits(() => {
       const g = readGolden(`engine/${pt.id}.json`);
@@ -26,7 +26,7 @@ describe("dose engine equals the oracle on every regimen × test patient × choi
       for (const c of g.cases) {
         const t = regimens.get(c.regimen)!;
         const cx = { bsa: p, weight: pt.weight, crcl: g.crcl, schedule: t.schedule };
-        const items = calculateRegimen(t, { bsa: p, weight: pt.weight, age: pt.age, crcl: g.crcl }, c.choices, c.scenario.startsWith("c2") ? 2 : 1);
+        const items = calculateRegimen(t, { bsa: p, weight: pt.weight, age: pt.age, crcl: g.crcl }, c.choices, c.scenario.startsWith("c2") ? 2 : 1, { legacy: true });
         // Regulile versiunii actuale (legacy) trebuie să dea exact rezultatul salvat din oracol;
         // diferențele regulilor noi (O1, M2) sunt verificate separat, mai jos.
         const L = { legacy: true };
@@ -60,16 +60,16 @@ describe("dose engine equals the oracle on every regimen × test patient × choi
   }
 });
 
-describe("limits, renal rules, schedule parser, catalog equal the oracle", () => {
+describe("limitele, regulile renale, intervalul ciclului și catalogul, identice cu versiunea actuală", () => {
   const g = readGolden("engine/limits-renal-schedule-catalog.json");
-  it("max-dose check (all limit drugs × values × schedules × administration details)", () => {
+  it("doza maximă (toate medicamentele cu limită × valori × scheme × detalii de administrare)", () => {
     const errors: string[] = [];
     withOriginalLimits(() => {
       for (const c of g.limits) diff(plain(checkMaxDose(c.name, c.value, c.schedule, c.D || undefined)), c.out, `${c.name}/${c.value}/${c.schedule}/${JSON.stringify(c.D)}`, errors);
     });
     expect(errors).toEqual([]);
   });
-  it("renal suggested dose and renal notes", () => {
+  it("doza renală sugerată și notele renale", () => {
     const errors: string[] = [];
     for (const c of g.renal) {
       const drug = { name: c.name, unit: "mg/m²", dosage: "100" };
@@ -79,27 +79,27 @@ describe("limits, renal rules, schedule parser, catalog equal the oracle", () =>
     }
     expect(errors).toEqual([]);
   });
-  it("cycle interval parser", () => {
+  it("intervalul ciclului", () => {
     for (const c of g.schedules) {
       const out = c.regimen ? cycleIntervalDays(regimens.get(c.regimen)!) : (() => { try { return cycleIntervalDays({ schedule: c.schedule }); } catch (e) { return { error: String(e) }; } })();
       expect(out, JSON.stringify(c)).toEqual(c.out);
     }
   });
-  it("scheduler catalog", () => {
+  it("catalogul programatorului", () => {
     expect(diff(plain(buildCatalog(CANCER_TYPES)), g.catalog)).toEqual([]);
   });
 });
 
-describe("synthetic boundaries equal the oracle", () => {
+describe("cazurile limită sintetice, identice cu versiunea actuală", () => {
   const s = readGolden("engine/synthetic-boundaries.json");
-  it("dose choices: parsing and validity", () => {
+  it("alegerea dozei: citirea intervalului și validitatea", () => {
     for (const c of s.choice) expect(plain(choiceSpecFor({ dosage: c.dosage }, c.cycle)), JSON.stringify(c)).toEqual(c.out ?? null);
     for (const c of s.valid) {
       const v = c.v === "NaN" ? NaN : c.v === "Infinity" ? Infinity : c.v;
       expect(isValidChoice(c.spec, v), JSON.stringify(c)).toBe(c.out);
     }
   });
-  it("final-dose checks, alerts and sheet notes", () => {
+  it("verificările dozei finale, alarmele și notele de pe fișă", () => {
     const errors: string[] = [];
     s.checks.forEach((c: any, i: number) => {
       const L = { legacy: true };
@@ -118,13 +118,24 @@ describe("synthetic boundaries equal the oracle", () => {
 describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise", () => {
   it("toate schemele × pacienții de test × dozele modificate", () => {
     const errors: string[] = [];
-    let o1 = 0, m2 = 0, same = 0, pac = 0;
+    let o1 = 0, m2 = 0, same = 0, pac = 0, o1calc = 0;
     for (const pt of patients) {
       const g = readGolden(`engine/${pt.id}.json`);
       for (const c of g.cases) {
         const t = regimens.get(c.regimen)!;
         const cx = { bsa: g.effectiveBsa, weight: pt.weight, crcl: g.crcl, schedule: t.schedule };
         const items = calculateRegimen(t, { bsa: g.effectiveBsa, weight: pt.weight, age: pt.age, crcl: g.crcl }, c.choices, c.scenario.startsWith("c2") ? 2 : 1);
+        // alarma pe doza calculată: aceleași diferențe permise (O1 și limita nouă de paclitaxel)
+        const old = calculateRegimen(t, { bsa: g.effectiveBsa, weight: pt.weight, age: pt.age, crcl: g.crcl }, c.choices, c.scenario.startsWith("c2") ? 2 : 1, { legacy: true });
+        items.forEach((G, i) => {
+          const was = !!old[i].doseAlert, now = !!G.doseAlert;
+          if (was === now) return;
+          const perM2 = G.calculatedDose / cx.bsa;
+          const pacli = G.drug.name === "Paclitaxel" && perM2 > 175 && perM2 <= 200.05;
+          const rounding = was && !now && !checkMaxDose(G.drug.name, (G.calculatedDose - 0.05) / (G.drug.unit === "mg/kg" ? cx.weight : cx.bsa), cx.schedule, G.drug).isExceeded;
+          if (was && !now && (pacli || rounding)) o1calc++;
+          else errors.push(`${c.regimen}/${G.drug.name}: alarma pe doza calculată ${was} -> ${now}`);
+        });
         for (const G of items) {
           const variants = [G, ...(G.finalDose > 0 ? [1.25, 0.8, 1.1, 1.0003].map((f) => ({ ...G, finalDose: Math.round(G.calculatedDose * f * 100) / 100 })) : [])];
           for (const E of variants) {
@@ -163,6 +174,7 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
     expect(o1).toBeGreaterThan(0);
     expect(m2).toBeGreaterThan(0);
     expect(pac).toBeGreaterThan(0);
+    expect(o1calc).toBeGreaterThan(0);
     expect(same).toBeGreaterThan(1000);
   });
   it("o depășire reală rămâne semnalată", () => {

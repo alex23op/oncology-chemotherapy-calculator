@@ -92,7 +92,11 @@ function WizardContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.doseData]);
   useEffect(() => {
-    if (treatment) setDoseData({ calculations: treatment.calculatedDrugs || [], treatmentData: treatment });
+    if (treatment)
+      setDoseData({
+        calculations: treatment.calculatedDrugs || [],
+        treatmentData: treatment,
+      });
   }, [treatment, setDoseData]);
   const [regimen, setRegimen] = useState<AnyRegimen | null>(state.regimenData?.selectedRegimen ?? null);
   // Pasul 3: riscul emetogen, lista aleasă și gruparea PEV (ca acum, păstrate în stare).
@@ -112,7 +116,12 @@ function WizardContent() {
   }, [state.supportiveData]);
   // Ca acum: valorile pasului 3 se scriu în stare de la pornire (și la fiecare schimbare).
   useEffect(() => {
-    setSupportiveData({ emetogenicRiskLevel: risk, selectedPremedications: premeds, selectedAntiemetics: antiemetics, groupedPremedications: grouping });
+    setSupportiveData({
+      emetogenicRiskLevel: risk,
+      selectedPremedications: premeds,
+      selectedAntiemetics: antiemetics,
+      groupedPremedications: grouping,
+    });
   }, [risk, premeds, antiemetics, grouping, setSupportiveData]);
   const toAgents = (list: any[]) =>
     list.map((k) => ({
@@ -175,7 +184,11 @@ function WizardContent() {
   /** Alegerea schemei: cere întâi greutatea, înălțimea, vârsta și sexul pacientului. */
   const selectRegimen = (r: AnyRegimen) => {
     if (toConfirm) {
-      radixToast({ title: "Confirmați datele pacientului", description: "Răspundeți mai întâi dacă greutatea, înălțimea și creatinina sunt cele de azi.", variant: "destructive" });
+      radixToast({
+        title: "Confirmați datele pacientului",
+        description: "Răspundeți mai întâi dacă greutatea, înălțimea și creatinina sunt cele de azi.",
+        variant: "destructive",
+      });
       return;
     }
     const p = state.patientData;
@@ -188,13 +201,18 @@ function WizardContent() {
       return;
     }
     setRegimen(r);
-    radixToast({ title: t("index.toasts.regimenSelected.title"), description: t("index.toasts.regimenSelected.description", { name: r.name }) });
+    radixToast({
+      title: t("index.toasts.regimenSelected.title"),
+      description: t("index.toasts.regimenSelected.description", {
+        name: r.name,
+      }),
+    });
     if (autoJumpEnabled) goTo("support");
   };
 
   // Legătura din programator: #/?regimen=<id>&appt=<id>&cycle=<n>. Schema se alege automat
-  // după ce sunt completate datele pacientului. (Legarea fișei de programare și ciclul din
-  // legătură – O19 – vin în etapa 2b.)
+  // după ce sunt completate datele pacientului; fișa se leagă de programare, iar ciclul din
+  // legătură completează numărul ciclului (O19).
   // Fișa cu datele din pasul 5 (ciclul și datele pot fi schimbate după generare).
   const sheet = useMemo(() => {
     if (!treatment) return treatment;
@@ -204,7 +222,7 @@ function WizardContent() {
       ...treatment,
       patient: {
         ...treatment.patient,
-        cycleNumber: pd.cycleNumber || treatment.patient?.cycleNumber || 1,
+        cycleNumber: Number(pd.cycleNumber) || Number(treatment.patient?.cycleNumber) || 1, // O17
         treatmentDate: pd.treatmentDate || treatment.patient?.treatmentDate,
         nextCycleDate: pd.nextCycleDate ?? treatment.patient?.nextCycleDate,
       },
@@ -257,7 +275,12 @@ function WizardContent() {
       if (id) {
         proposal.current.apptId = undefined;
         try {
-          if (withdrawProposal(id)) radixToast({ title: t("index.toasts.withdrawn", { defaultValue: "Propunerea din programator a fost retrasă" }) });
+          if (withdrawProposal(id))
+            radixToast({
+              title: t("index.toasts.withdrawn", {
+                defaultValue: "Propunerea din programator a fost retrasă",
+              }),
+            });
         } catch (e) {
           console.warn(e);
         }
@@ -266,7 +289,9 @@ function WizardContent() {
     }
     let k: ReturnType<typeof proposeNextCycle>;
     try {
-      k = proposeNextCycle(c, localStorage, { replaceId: proposal.current.apptId });
+      k = proposeNextCycle(c, localStorage, {
+        replaceId: proposal.current.apptId,
+      });
     } catch (e) {
       console.warn("Ciclul următor nu a putut fi propus în programator", e);
       return;
@@ -286,7 +311,9 @@ function WizardContent() {
     lastToast.current = sig;
     if (k.status === "ok")
       radixToast({
-        title: t("index.toasts.scheduled.title", { defaultValue: "Ciclul următor a fost propus în programator" }),
+        title: t("index.toasts.scheduled.title", {
+          defaultValue: "Ciclul următor a fost propus în programator",
+        }),
         description: t("index.toasts.scheduled.description", {
           defaultValue: "Ciclul {{n}}: {{date}}, ora {{time}}, pat {{bed}}. Rămâne „de confirmat” până îl confirmi în programator.{{shift}}",
           n: k.appt.cn,
@@ -299,7 +326,9 @@ function WizardContent() {
     else if (k.status === "needDate")
       radixToast({
         variant: "destructive",
-        title: t("index.toasts.needNextDate.title", { defaultValue: "Alege data următorului ciclu" }),
+        title: t("index.toasts.needNextDate.title", {
+          defaultValue: "Alege data următorului ciclu",
+        }),
         description: t("index.toasts.needNextDate.description", {
           defaultValue: "Schema nu are un interval cunoscut. Alege data în pasul „Detalii tratament”, ca ciclul să fie propus în programator.",
         }),
@@ -307,8 +336,13 @@ function WizardContent() {
     else if (k.status === "noSlot")
       radixToast({
         variant: "destructive",
-        title: t("index.toasts.noSlot.title", { defaultValue: "Nu s-a găsit loc în programator" }),
-        description: t("index.toasts.noSlot.description", { defaultValue: "Niciun loc liber în 14 zile după {{date}}. Programează manual.", date: dmy(k.target) }),
+        title: t("index.toasts.noSlot.title", {
+          defaultValue: "Nu s-a găsit loc în programator",
+        }),
+        description: t("index.toasts.noSlot.description", {
+          defaultValue: "Niciun loc liber în 14 zile după {{date}}. Programează manual.",
+          date: dmy(k.target),
+        }),
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sheet, addToScheduler, treatment]);
@@ -321,10 +355,13 @@ function WizardContent() {
     if (apptParam) apptRef.current = { id: apptParam, who: null };
   }, [apptParam]);
   // O19: ciclul din legătură completează numărul ciclului (modificabil în pasul 5).
+  // Se aplică din nou după „Reia datele” (starea e înlocuită), cât timp legătura e activă.
   const cycleParam = params.get("cycle");
+  const linkCycle = useRef<number | null>(null);
+  if (linkCycle.current === null && cycleParam && /^\d+$/.test(cycleParam) && +cycleParam > 0 && +cycleParam < 100) linkCycle.current = +cycleParam;
   useEffect(() => {
-    if (cycleParam && /^\d+$/.test(cycleParam) && +cycleParam > 0 && +cycleParam < 100) setPatientData({ cycleNumber: +cycleParam });
-  }, [cycleParam, setPatientData]);
+    if (linkCycle.current) setPatientData({ cycleNumber: linkCycle.current });
+  }, [loadCount, setPatientData]);
   const regimenParam = params.get("regimen");
   const announced = useRef(false);
   useEffect(() => {
@@ -338,7 +375,9 @@ function WizardContent() {
     } else if (!announced.current) {
       announced.current = true;
       radixToast({
-        title: t("index.toasts.deepLinkPending.title", { defaultValue: "Schemă pregătită" }),
+        title: t("index.toasts.deepLinkPending.title", {
+          defaultValue: "Schemă pregătită",
+        }),
         description: t("index.toasts.deepLinkPending.description", {
           defaultValue: "Completează datele pacientului; schema {{name}} va fi selectată automat.",
           name: r.name,
@@ -360,33 +399,39 @@ function WizardContent() {
     <main className="container mx-auto px-4 py-6 space-y-6">
       <Stepper />
       <Section id="patient" title={t("wizard.steps.patient", { defaultValue: "Patient data" })}>
-        <div className="space-y-4">
-          <PatientSearch
-            currentRegimen={regimen ? { id: regimen.id, name: regimen.name } : null}
-            onPicked={(p) => {
-              setFormKey((k) => k + 1);
-              setToConfirm(p);
-              setAddToScheduler(true);
-              if (p.lastRegimenId && !regimen) setParams({ regimen: p.lastRegimenId });
-            }}
-          />
-          <PatientForm key={`${formKey}-${loadCount}`} />
-          <SaveButton testId="save-patient" onSaved={savePatient} />
-        </div>
+        <StepBoundary name="Date pacient">
+          <div className="space-y-4">
+            <PatientSearch
+              currentRegimen={regimen ? { id: regimen.id, name: regimen.name } : null}
+              onPicked={(p) => {
+                setFormKey((k) => k + 1);
+                setToConfirm(p);
+                setAddToScheduler(true);
+                if (p.lastRegimenId && !regimen) setParams({ regimen: p.lastRegimenId });
+              }}
+            />
+            <PatientForm key={`${formKey}-${loadCount}`} />
+            <SaveButton testId="save-patient" onSaved={savePatient} />
+          </div>
+        </StepBoundary>
       </Section>
       <Section id="regimen" title={t("wizard.steps.regimen", { defaultValue: "Regimen selection" })}>
-        <RegimenSelector onRegimenSelect={selectRegimen} />
+        <StepBoundary name="Selectare regim">
+          <RegimenSelector onRegimenSelect={selectRegimen} />
+        </StepBoundary>
       </Section>
       <Section id="support" title={t("wizard.steps.support", { defaultValue: "Supportive care" })}>
-        {regimen ? (
-          <div className="space-y-6">
-            <RiskCard drugs={regimen.drugs} onRiskLevelChange={setRisk} />
-            <SupportiveSelection selectedAgents={selectedAgents} onSelectionChange={onSelection} groupedPremedications={grouping} onGroupingChange={setGrouping} />
-            <SaveButton testId="save-support" />
-          </div>
-        ) : (
-          <div className="text-sm text-muted-foreground">{t("doseCalculator.emptyState")}</div>
-        )}
+        <StepBoundary name="Îngrijiri suportive">
+          {regimen ? (
+            <div className="space-y-6">
+              <RiskCard drugs={regimen.drugs} onRiskLevelChange={setRisk} />
+              <SupportiveSelection selectedAgents={selectedAgents} onSelectionChange={onSelection} groupedPremedications={grouping} onGroupingChange={setGrouping} />
+              <SaveButton testId="save-support" />
+            </div>
+          ) : (
+            <div className="text-sm text-muted-foreground">{t("doseCalculator.emptyState")}</div>
+          )}
+        </StepBoundary>
       </Section>
       <Section id="doses" title={t("wizard.steps.doses", { defaultValue: "Dose calculation" })}>
         <StepBoundary name="Calcul doze">
@@ -416,16 +461,23 @@ function WizardContent() {
           />
         </StepBoundary>
       </Section>
-      <Section id="treatment" title={t("wizard.steps.treatment", { defaultValue: "Treatment details" })}>
+      <Section
+        id="treatment"
+        title={t("wizard.steps.treatment", {
+          defaultValue: "Treatment details",
+        })}
+      >
         {/* O20: pasul 5 nu mai trece singur la pasul 6. */}
         <StepBoundary name="Detalii tratament">
           <TreatmentDetails selectedRegimen={regimen} addToScheduler={addToScheduler} onAddToSchedulerChange={setAddToScheduler} />
         </StepBoundary>
       </Section>
       <Section id="review" title={t("wizard.steps.review", { defaultValue: "Review & Print" })}>
-        <div className="text-sm text-muted-foreground">
-          {regimen ? "Completați calculul dozelor pentru a genera fișa de tratament." : "Selectați un tip de cancer și un regim pentru a calcula dozele."}
-        </div>
+        <StepBoundary name="Revizuire & Print">
+          <div className="text-sm text-muted-foreground">
+            {regimen ? "Completați calculul dozelor pentru a genera fișa de tratament." : "Selectați un tip de cancer și un regim pentru a calcula dozele."}
+          </div>
+        </StepBoundary>
       </Section>
       <AlertDialog open={!!toConfirm}>
         <AlertDialogContent data-testid="confirm-patient-values">
@@ -478,12 +530,30 @@ function WizardContent() {
 export default function Calculator() {
   const { t } = useTranslation();
   const steps = [
-    { id: "patient", title: t("wizard.steps.patient", { defaultValue: "Patient data" }) },
-    { id: "regimen", title: t("wizard.steps.regimen", { defaultValue: "Regimen selection" }) },
-    { id: "support", title: t("wizard.steps.support", { defaultValue: "Supportive care" }) },
-    { id: "doses", title: t("wizard.steps.doses", { defaultValue: "Dose calculation" }) },
-    { id: "treatment", title: t("wizard.steps.treatment", { defaultValue: "Treatment details" }) },
-    { id: "review", title: t("wizard.steps.review", { defaultValue: "Review & Print" }) },
+    {
+      id: "patient",
+      title: t("wizard.steps.patient", { defaultValue: "Patient data" }),
+    },
+    {
+      id: "regimen",
+      title: t("wizard.steps.regimen", { defaultValue: "Regimen selection" }),
+    },
+    {
+      id: "support",
+      title: t("wizard.steps.support", { defaultValue: "Supportive care" }),
+    },
+    {
+      id: "doses",
+      title: t("wizard.steps.doses", { defaultValue: "Dose calculation" }),
+    },
+    {
+      id: "treatment",
+      title: t("wizard.steps.treatment", { defaultValue: "Treatment details" }),
+    },
+    {
+      id: "review",
+      title: t("wizard.steps.review", { defaultValue: "Review & Print" }),
+    },
   ];
   return (
     <div className="min-h-screen bg-background">
@@ -494,4 +564,3 @@ export default function Calculator() {
     </div>
   );
 }
-

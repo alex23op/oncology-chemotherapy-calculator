@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, CUMULATIVE_DRUGS, DRUG_LIMITS, LIMIT_CHANGES, VALIDATION_LIMITS, withOriginalLimits } from "../data";
+import { CANCER_TYPES, CUMULATIVE_DRUGS, DRUG_LIMITS, LIMIT_CHANGES, LIMIT_VALUES_AT_LOAD, VALIDATION_LIMITS, withOriginalLimits } from "../data";
 import supportive from "../data/supportive-catalog.json";
 import nameMap from "../data/supportive-name-map.json";
 import solvents from "../data/pev-solvents.json";
@@ -15,24 +15,27 @@ import { diff, plain, readGolden } from "./golden";
 const ref = readGolden("engine/reference-data.json");
 const pf = readGolden("engine/patient-functions.json");
 
-describe("reference data equals the oracle", () => {
-  it("regimens (194)", () => {
+describe("datele de referință, identice cu versiunea actuală", () => {
+  it("schemele (194)", () => {
     expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(194);
     expect(diff(plain(CANCER_TYPES), ref.regimens)).toEqual([]);
   });
-  it("drug limits (33)", () => {
+  it("limitele de doză (33), plus schimbările decise", () => {
     expect(Object.keys(DRUG_LIMITS).length).toBe(33);
     // valorile versiunii actuale, plus doar schimbările decise (limit-changes.json)
     expect(withOriginalLimits(() => diff(plain(DRUG_LIMITS), ref.limits))).toEqual([]);
     expect(LIMIT_CHANGES.map((c) => `${c.drug}.${c.path.join(".")}=${c.to}`)).toEqual(["Paclitaxel.maxPerCycle.q3w=200"]);
+    // drug-limits.json și limit-changes.json trebuie să spună același lucru (verificat pe
+    // valorile de la încărcare, înaintea oricărui apel withOriginalLimits)
+    expect(LIMIT_VALUES_AT_LOAD).toEqual(LIMIT_CHANGES.map((c) => c.to));
     expect((DRUG_LIMITS.Paclitaxel.maxPerCycle as Record<string, number>).q3w).toBe(200);
   });
-  it("cumulative drugs, validation limits, renal thresholds", () => {
+  it("dozele cumulative, limitele de validare, pragurile renale", () => {
     expect(diff(plain(CUMULATIVE_DRUGS), ref.cumulativeDrugs)).toEqual([]);
     expect(diff(plain(VALIDATION_LIMITS), ref.validationLimits)).toEqual([]);
     expect(diff(renal.belowRuleRange, ref.renalLow)).toEqual([]);
   });
-  it("supportive catalog, name map, PEV solvents, toxicity items", () => {
+  it("catalogul suportiv, numele, solvenții PEV, toxicitățile", () => {
     expect(diff(plain(supportive), ref.supportiveCatalog)).toEqual([]);
     expect(diff(nameMap, ref.supportiveNameMapRoEn)).toEqual([]);
     expect(diff(solvents, ref.pevSolventOptions)).toEqual([]);
@@ -40,14 +43,14 @@ describe("reference data equals the oracle", () => {
   });
 });
 
-describe("patient functions equal the oracle", () => {
+describe("funcțiile pacientului, identice cu versiunea actuală", () => {
   it("BSA", () => {
     for (const c of pf.bsa) expect(bsaDuBois(...(c.args as [number, number, string, string])), JSON.stringify(c.args)).toBe(c.out);
   });
   it("CrCl", () => {
     for (const c of pf.crcl) expect(crclCockcroftGault(...(c.args as [number, number, number, string, string, string])), JSON.stringify(c.args)).toBe(c.out);
   });
-  it("validation", () => {
+  it("validarea", () => {
     for (const c of pf.validation) {
       expect(diff(plain(validatePatient(c.input)), c.out), JSON.stringify(c.input)).toEqual([]);
       expect(diff(plain(validatePatientSafe(c.input)), c.valid), JSON.stringify(c.input)).toEqual([]);
@@ -61,7 +64,7 @@ describe("patient functions equal the oracle", () => {
       expect(r.isValid === false ? cnpMessage(r.reason) : null).toBe(c.message);
     }
   });
-  it("names, identity, weight", () => {
+  it("numele, identitatea, greutatea", () => {
     for (const c of pf.names) {
       expect(sanitizeText(c.input)).toBe(c.o9);
       expect(sanitizeName(c.input)).toBe(c.s9);
@@ -70,7 +73,7 @@ describe("patient functions equal the oracle", () => {
     for (const c of pf.who) expect(patientIdentity(c.input)).toBe(c.out);
     for (const c of pf.nd) expect(weightKg(c.input[0], c.input[1])).toBe(c.out);
   });
-  it("per-patient BSA, CrCl and validation in the engine goldens", () => {
+  it("BSA, CrCl și validarea fiecărui pacient de test", () => {
     const patients = readGolden("inputs/patients.json") as any[];
     for (const pt of patients) {
       const g = readGolden(`engine/${pt.id}.json`);

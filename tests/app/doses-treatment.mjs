@@ -50,7 +50,8 @@ const BREAST = 0, LUNG = 1;
   await fillPatient(pg);
   await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
   await step(pg, "4.");
-  check("selectorul de volum apare doar la medicamentele cu mai multe volume", (await pg.getByTestId("dose-volume").count()) >= 1);
+  check("selectorul de volum apare doar la medicamentele cu mai multe volume", (await pg.getByTestId("dose-volume").count()) === 1);
+  check("O15: implicit, primul volum al schemei (50 ml la doxorubicină)", (await pg.getByTestId("dose-volume").innerText()).trim() === "50 ml");
   await pg.getByTestId("dose-volume").first().click();
   await pg.getByRole("option", { name: "250 ml" }).click();
   await pg.waitForTimeout(400);
@@ -63,7 +64,8 @@ const BREAST = 0, LUNG = 1;
   check("O15: volumul ales (250 ml) e pe fișă", dox && dox.volume === 250, JSON.stringify(dox && dox.volume));
   check("O15: fără alegere, volumul nu apare (ca acum)", cyc && cyc.volume === undefined, JSON.stringify(cyc && cyc.volume));
   const sh = (await sheets(pg)).at(-1);
-  check("fișa salvată local are volumul ales", !!sh && JSON.stringify(sh).includes("250"), JSON.stringify(sh && sh.drugs));
+  const shDox = sh && sh.drugs.find((d) => d.name === "Doxorubicin");
+  check("fișa salvată local are volumul ales", !!shDox && shDox.volume === 250, JSON.stringify(shDox));
   // după generare, asistentul e la pasul 5; o schimbare a ciclului nu mută la pasul 6 (O20)
   const open5 = await pg.locator("#cycle-number").isVisible();
   check("după generare, pasul 5 e deschis", open5);
@@ -107,6 +109,52 @@ const BREAST = 0, LUNG = 1;
   await pg.locator(`input[aria-label="Introduceți doza finală pentru Paclitaxel"]`).fill("420");
   await pg.waitForTimeout(400);
   check("M2: peste 200 mg/m², alarma apare", (await pg.locator("main").innerText()).includes("depășește limita recomandată de 200"), `card ${k}`);
+  await app.close();
+}
+
+// O19 după „Reia datele”: ciclul din legătură rămâne și când se reia o sesiune cu alt ciclu.
+{
+  const app = await open();
+  const pg = app.page;
+  await fillPatient(pg);
+  await pg.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem("clinical-treatment-data"));
+    s.patientData.cycleNumber = 2;
+    s.lastUpdated = new Date(Date.now() - 3 * 3600e3).toISOString();
+    localStorage.setItem("clinical-treatment-data", JSON.stringify(s));
+  });
+  await pg.evaluate(() => window.__ocVault.flush());
+  // replaceState: hash-ul se schimbă fără ca pagina deschisă să reacționeze (ca la o legătură nouă)
+  await pg.evaluate(() => history.replaceState(null, "", "#/?regimen=ac-t-neoadj&appt=a1&cycle=4"));
+  await pg.reload();
+  await vault(pg);
+  await pg.waitForTimeout(800);
+  await pg.getByText("Reia datele").click();
+  await pg.waitForTimeout(800);
+  // cu ceasul înghețat salvarea automată nu rulează; se citește din pasul 5
+  await step(pg, "5.");
+  const shown = await pg.inputValue("#cycle-number");
+  check("O19: după „Reia datele”, ciclul din legătură (4) rămâne", shown === "4", shown);
+  check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+  await app.close();
+}
+
+// O1 în interfață: pemetrexed 500 mg/m² (limită neschimbată), BSA rotunjit în sus – doza
+// depășește limita cu mai puțin de 0,05 mg, deci fără alarmă; o depășire reală, cu alarmă.
+{
+  const app = await open();
+  const pg = app.page;
+  P.weight = "51";
+  await fillPatient(pg);
+  P.weight = "80";
+  await chooseRegimen(pg, LUNG, "Pembrolizumab + Cisplatin + Pemetrexed");
+  await step(pg, "4.");
+  const text = await pg.locator("main").innerText();
+  check("O1: pemetrexed 820 mg (din rotunjire) fără alarmă", text.includes("820.0 mg") && !/Pemetrexed \([\d.]+ mg\/m²\) depășește/.test(text));
+  await pg.getByRole("button", { name: "Editează" }).first().click();
+  await pg.locator(`input[aria-label="Introduceți doza finală pentru Pemetrexed"]`).fill("821");
+  await pg.waitForTimeout(400);
+  check("O1: la 821 mg (depășire reală), alarma apare", (await pg.locator("main").innerText()).includes("depășește limita recomandată de 500"));
   await app.close();
 }
 

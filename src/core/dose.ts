@@ -139,7 +139,7 @@ export interface DosePatient {
 }
 
 /** Calculates one drug's dose for a patient. Warnings go to `adjustments`; the dose is never reduced. */
-export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string): DoseResult {
+export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o: AlertRules = {}): DoseResult {
   const { bsa, weight, crcl } = pt;
   let dose = 0;
   const notes: string[] = [];
@@ -174,8 +174,15 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string): 
   if (!(dose > 0)) dose = 0;
   renalNotes(d, crcl, calculated, suggested).forEach((q) => notes.push(q));
 
-  const v = inLimitUnit(d.name, dose, { bsa, weight, crcl });
-  const alert = checkMaxDose(d.name, v === null ? dose : v, schedule, d);
+  const lu = (x: number) => {
+    const v = inLimitUnit(d.name, x, { bsa, weight, crcl });
+    return v === null ? x : v;
+  };
+  const alert = o.legacy ? withOriginalLimits(() => checkMaxDose(d.name, lu(dose), schedule, d)) : checkMaxDose(d.name, lu(dose), schedule, d);
+  // O1: o depășire de cel mult pasul de rotunjire (0,05 mg), de exemplu din BSA-ul rotunjit, nu
+  // e o depășire reală (decizia din 04.12.2026).
+  if (alert.isExceeded && !o.legacy && !checkMaxDose(d.name, lu(dose - ROUNDING_STEP_MG), schedule, d).isExceeded)
+    return { calculatedDose: dose, finalDose: Math.round(dose * 10) / 10, reductionPercentage: 0, doseAlert: undefined, concentrationAlert: undefined, adjustments: notes.length ? notes : undefined };
   return {
     calculatedDose: dose,
     finalDose: Math.round(dose * 10) / 10,
@@ -228,7 +235,7 @@ export const choiceKey = (regimenId: string, index: number): string => `${regime
  * The dose step for a regimen: one line per drug. Drugs whose dosage needs a choice stay at 0
  * (pendingChoice) until a valid choice is made. `bsa` is the effective BSA (cap applied by the caller).
  */
-export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Record<string, number>, cycle: number | string): DrugCalculation[] {
+export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Record<string, number>, cycle: number | string, o: AlertRules = {}): DrugCalculation[] {
   return regimen.drugs.map((G, i) => {
     const spec = choiceSpecFor(G, cycle as number);
     const chosen = choices[choiceKey(regimen.id, i)];
@@ -236,7 +243,7 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
     const drug: Drug = ok ? { ...G, dosage: String(chosen) } : G;
     const pending = !!spec && !ok;
     return {
-      ...calculateDrugDose(drug, pt, regimen.schedule),
+      ...calculateDrugDose(drug, pt, regimen.schedule, o),
       ...(pending ? { calculatedDose: 0, finalDose: 0 } : {}),
       drug,
       choiceSpec: spec,
@@ -259,7 +266,6 @@ type Line = Partial<DrugCalculation> & { drug?: Partial<Drug> };
 /** Pasul de rotunjire al dozelor (mg), sub care o depășire a limitei nu e semnalată (O1). */
 export const ROUNDING_STEP_MG = 0.05;
 
-/** Maximum-dose check on the FINAL dose (after edits), in the limit's unit. */
 /** `legacy: true` reproduce regulile versiunii actuale, înainte de O1, M2 și LIMIT_CHANGES (doar pentru teste). */
 export interface AlertRules {
   legacy?: boolean;
@@ -267,6 +273,7 @@ export interface AlertRules {
   inOriginalLimits?: boolean;
 }
 
+/** Verificarea dozei maxime pe doza FINALĂ (după modificări), în unitatea limitei. */
 export function finalDoseAlert(q: Line | null | undefined, c: DoseContext | null | undefined, o: AlertRules = {}): DoseAlert | null {
   if (o.legacy && !o.inOriginalLimits) return withOriginalLimits(() => finalDoseAlert(q, c, { ...o, inOriginalLimits: true }));
 

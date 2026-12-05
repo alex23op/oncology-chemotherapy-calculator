@@ -1,22 +1,22 @@
-// Logic of the "Calcul doze" step that is not UI: effective BSA, keys that tie saved doses to the
-// patient and inputs, editing a dose line, the planned cumulative projection, and the checks plus
-// data for generating the treatment sheet.
+// Logica pasului „Calcul doze”, fără interfață: BSA-ul efectiv, cheile care leagă dozele salvate
+// de pacient și de datele de intrare, modificarea unei linii, proiecția dozelor cumulative și
+// verificările plus datele pentru generarea fișei de tratament.
 import { cumulativeFor, cumulativeKey, type CumulativeContext } from "./cumulative";
 import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { patientIdentity, validatePatientSafe } from "./patient";
 import type { DrugCalculation, Regimen } from "./types";
 
-/** BSA used for doses: capped at 2 m² when the cap is enabled. */
+/** BSA-ul folosit la doze: limitat la 2 m² când limita e activă. */
 export const effectiveBsa = (bsa: number, capEnabled?: boolean): number => (capEnabled ? Math.min(bsa, 2) : bsa);
 
-/** Saved doses belong to one patient, regimen and cycle (C1). */
+/** Dozele salvate aparțin unui pacient, unei scheme și unui ciclu (C1). */
 export function doseWorkKey(patient: { cnp?: string; fullName?: string; cycleNumber?: number | string } | null | undefined, regimenId: string | undefined): string {
   const cycle = (patient && patient.cycleNumber) || 1;
   return `${patientIdentity(patient)}|${regimenId ?? ""}|${cycle}`;
 }
 
-/** Inputs the saved doses were computed from; when they change, saved doses are stale. */
+/** Datele din care s-au calculat dozele salvate; când se schimbă, dozele salvate sunt vechi. */
 export function doseInputsKey(bsa: number, weight: unknown, age: unknown, crcl: unknown): string {
   return `${Math.round(bsa * 1e3)}|${weight}|${age}|${crcl ?? ""}`;
 }
@@ -24,9 +24,9 @@ export function doseInputsKey(bsa: number, weight: unknown, age: unknown, crcl: 
 export type EditableField = "finalDose" | "reductionPercentage" | "solvent" | "notes" | "administrationDuration";
 
 /**
- * Applies a user edit to one dose line. Editing the final dose updates the reduction %;
- * editing the reduction % recomputes the final dose. A final dose more than 10% above the
- * calculated one returns a warning text (the dose is kept: the physician decides).
+ * Aplică o modificare a utilizatorului pe o linie. Doza finală modificată actualizează
+ * reducerea %; reducerea % modificată recalculează doza finală. O doză finală cu peste 10% mai
+ * mare decât cea calculată întoarce un avertisment (doza rămâne: decide medicul).
  */
 export function applyDoseEdit(
   lines: DrugCalculation[],
@@ -59,10 +59,10 @@ export function applyDoseEdit(
 }
 
 /**
- * Cumulative doses including this sheet's planned doses (per m² of the effective BSA), excluding
- * the same cycle of the same regimen if it was already done. Null when there is nothing to show.
+ * Dozele cumulative, cu dozele planificate pe această fișă (pe m² din BSA-ul efectiv), fără
+ * același ciclu al aceleiași scheme, dacă a fost deja făcut. Null când nu e nimic de afișat.
  *
- * Bleomycin (absolute units) is not divided by BSA (D4; the old version divided it, O14).
+ * Bleomicina (unități absolute) nu se împarte la BSA (D4; versiunea veche o împărțea, O14).
  */
 export function plannedCumulative(
   patient: { fullName?: string; cnp?: string } | null | undefined,
@@ -101,7 +101,7 @@ export interface PremedItem {
   [k: string]: unknown;
 }
 
-/** Groups the selected premedications for the sheet, as the current version does. */
+/** Grupează premedicația aleasă pentru fișă, ca versiunea actuală. */
 export function groupPremedications(antiemetics: PremedItem[], selected: PremedItem[]) {
   const lc = (q: PremedItem) => q.name.toLowerCase();
   return {
@@ -119,9 +119,9 @@ export function groupPremedications(antiemetics: PremedItem[], selected: PremedI
 
 export interface GenerateInput {
   patient: Record<string, any> | null | undefined; // eslint-disable-line @typescript-eslint/no-explicit-any -- stored form data
-  /** Freshly computed lines (used for "no calculations" and pending choices). */
+  /** Liniile calculate acum (pentru „nu există calcule” și dozele nealese). */
   computed: DrugCalculation[];
-  /** Lines shown to the user (saved or being edited); these go on the sheet. */
+  /** Liniile afișate (salvate sau în editare); acestea ajung pe fișă. */
   shown: DrugCalculation[] | null | undefined;
   stale: boolean;
   regimen: Regimen;
@@ -132,7 +132,7 @@ export interface GenerateInput {
   height: unknown;
   sex: unknown;
   supportiveData?: { selectedAntiemetics?: PremedItem[]; selectedPremedications?: PremedItem[]; groupedPremedications?: unknown } | null;
-  /** Asked when a final dose is over the limit; return false to cancel. */
+  /** Întrebarea când o doză finală depășește limita; false anulează. */
   confirm: (message: string) => boolean;
   /** Numele afișat al medicamentului în mesaje (implicit, numele din date). */
   displayName?: (name: string) => string;
@@ -140,7 +140,7 @@ export interface GenerateInput {
 
 export type GenerateResult = { ok: false; error: string } | { ok: false; cancelled: true } | { ok: true; sheet: Record<string, unknown> };
 
-/** Checks, in order, whether the sheet may be generated, and builds the sheet's data. */
+/** Verifică, în ordine, dacă fișa se poate genera și construiește datele fișei. */
 export function generateSheet(g: GenerateInput): GenerateResult {
   const d = g.patient;
   const dn = g.displayName ?? ((x: string) => x);

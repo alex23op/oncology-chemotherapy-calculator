@@ -137,7 +137,7 @@
         const d = randDrug();
         const bsa = pick([num(), 1.7, 1.9, 2, R() * 2.5]), wt = pick([num(), 70, R() * 150]), age = pick([55, 80, 0, NaN]);
         const crcl = crclVal(), sc = schedules();
-        cmp("calculateDrugDose", run(() => O.W$(d, bsa, wt, age, crcl, sc)), run(() => C.dose.calculateDrugDose(d, { bsa, weight: wt, age, crcl }, sc)), [d, bsa, wt, crcl, sc], stats, fails);
+        cmp("calculateDrugDose", run(() => O.W$(d, bsa, wt, age, crcl, sc)), run(() => C.dose.calculateDrugDose(d, { bsa, weight: wt, age, crcl }, sc, { legacy: true })), [d, bsa, wt, crcl, sc], stats, fails);
         const dose = pick([num(), 100, R() * 2000]);
         cmp("renalSuggestedDose", run(() => O.H$(dose, crcl, d)), run(() => C.dose.renalSuggestedDose(dose, crcl, d)), [dose, crcl, d.name], stats, fails);
         const sug = run(() => O.H$(dose, crcl, d)).v;
@@ -168,7 +168,7 @@
           }
         });
         const ro = run(() => O.drugs(t, bsa, wt, age, crcl, H, cyc || 1)); // oracle: I = cycleNumber || 1
-        const rc = run(() => C.dose.calculateRegimen(t, { bsa, weight: wt, age, crcl }, H, cyc || 1));
+        const rc = run(() => C.dose.calculateRegimen(t, { bsa, weight: wt, age, crcl }, H, cyc || 1, { legacy: true }));
         cmp("calculateRegimen", ro, rc, { id: t.id, bsa, wt, crcl, H, cyc }, stats, fails);
         if (ro.v && rc.v) {
           const cxs = [{ bsa, weight: wt, crcl, schedule: t.schedule }, { bsa: pick([0, 1.5, 2.5]), weight: pick([0, 60]), crcl: pick([0, 30, 200]), schedule: schedules() }, null];

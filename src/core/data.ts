@@ -28,17 +28,34 @@ export const LIMIT_CHANGES = limitChangesJson as LimitChange[];
  * Rulează `fn` cu limitele versiunii actuale (înainte de LIMIT_CHANGES), apoi pune la loc
  * limitele noi. Doar pentru teste: comparația exactă cu versiunea actuală.
  */
+const limitSlot = (c: LimitChange) => {
+  let o = DRUG_LIMITS[c.drug] as unknown as Record<string, unknown>;
+  for (const k of c.path.slice(0, -1)) o = o[k] as Record<string, unknown>;
+  return { o, k: c.path[c.path.length - 1] };
+};
+/** Valorile din drug-limits.json la încărcare (înaintea oricărui apel withOriginalLimits). */
+export const LIMIT_VALUES_AT_LOAD = LIMIT_CHANGES.map((c) => {
+  const { o, k } = limitSlot(c);
+  return o[k];
+});
 export function withOriginalLimits<T>(fn: () => T): T {
-  const set = (c: LimitChange, v: number) => {
-    let o = DRUG_LIMITS[c.drug] as unknown as Record<string, unknown>;
-    for (const k of c.path.slice(0, -1)) o = o[k] as Record<string, unknown>;
-    o[c.path[c.path.length - 1]] = v;
-  };
-  if (originalDepth++ === 0) LIMIT_CHANGES.forEach((c) => set(c, c.from));
+  let saved: unknown[] = [];
+  if (originalDepth++ === 0)
+    saved = LIMIT_CHANGES.map((c) => {
+      const { o, k } = limitSlot(c);
+      const cur = o[k];
+      o[k] = c.from;
+      return cur;
+    });
   try {
     return fn();
   } finally {
-    if (--originalDepth === 0) LIMIT_CHANGES.forEach((c) => set(c, c.to));
+    // se pun la loc valorile de dinainte de apel (nu cele din fișierul de schimbări)
+    if (--originalDepth === 0)
+      LIMIT_CHANGES.forEach((c, i) => {
+        const { o, k } = limitSlot(c);
+        o[k] = saved[i];
+      });
   }
 }
 let originalDepth = 0;

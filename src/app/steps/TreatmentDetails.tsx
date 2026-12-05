@@ -60,11 +60,17 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
     if (c !== undefined && cycleOf(c) !== o.cycleNumber) setO((x) => ({ ...x, cycleNumber: cycleOf(c) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.patientData?.cycleNumber]);
+  const pdRef = useRef(state.patientData);
+  pdRef.current = state.patientData;
   const change = useCallback(
     (k: keyof Details, v: Details[keyof Details]) => {
       const p = { ...o, [k]: v };
       setO(p);
-      setPatientData(p);
+      // Ca acum se scriu toate trei, dar ciclul doar când e cel schimbat sau lipsește: altfel
+      // o valoare veche din acest pas ar rescrie ciclul din legătura programatorului (O19).
+      const { cycleNumber, ...rest } = p;
+      setPatientData(k === "cycleNumber" || pdRef.current?.cycleNumber === undefined ? p : rest);
+      void cycleNumber;
     },
     [o, setPatientData],
   );
