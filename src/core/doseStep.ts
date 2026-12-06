@@ -181,6 +181,8 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     ...(g.shown || []).filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name)),
     ...extraLines.filter(({ q }) => finalDoseAlert(q, cx)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`),
   ];
+  const wrongVariant = (g.shown || []).filter((q) => q.selected !== false && q.variantWarning).map((q) => `${dn(q.drug.name)}: ${q.variantWarning}`);
+  if (wrongVariant.length && !g.confirm(`${wrongVariant.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   if (over.length && !g.confirm(`Doza finală depășește limita din aplicație pentru: ${over.join(", ")}. Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};
   // Zilele 8/15 (05.12.2026): o fișă separată pe zi; o zi fără premedicație cere confirmare.
@@ -318,7 +320,8 @@ function extraLine(q: DrugCalculation, x: NonNullable<DrugCalculation["extraAdmi
  * 60 de minute (decizia medicului: 120 de minute la încărcare, 60 de la a doua administrare).
  * Altfel, durata din ziua 1 (de exemplu paclitaxel „60 minutes”).
  */
-export function extraDayDuration(q: DrugCalculation): string {
+export function extraDayDuration(q: DrugCalculation, x?: { duration?: string }): string {
+  if (x?.duration) return x.duration;
   const t = String(q.administrationDuration || q.drug.administrationDuration || "");
   const m = t.match(/(\d+)\s*(?:de\s+)?min\w*\s*\((maintenance|întreținere)\)/i);
   if (m) return `${m[1]} min`;
@@ -360,7 +363,7 @@ function extraSheetsFor(
       const { variants: _v, extraDays: _e, ...drug } = q.drug;
       void _v;
       void _e;
-      const duration = extraDayDuration(q);
+      const duration = extraDayDuration(q, x);
       e.calculatedDrugs.push({
         name: q.drug.name,
         ...drug,

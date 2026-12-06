@@ -3,7 +3,7 @@
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
 import { DRUG_LIMITS, RENAL_RULES, withOriginalLimits } from "./data";
 import { renalWarnings } from "./renal";
-import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, Regimen } from "./types";
+import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, DrugVariant, Regimen } from "./types";
 
 const GFR_CAP = 125; // Calvert: GFR capped at 125 mL/min
 
@@ -324,13 +324,35 @@ export function chosenIntervalDays(regimen: Pick<Regimen, "id" | "drugs"> | null
  * The dose step for a regimen: one line per drug. Drugs whose dosage needs a choice stay at 0
  * (pendingChoice) until a valid choice is made. `bsa` is the effective BSA (cap applied by the caller).
  */
-/** Dozele din zilele 8/15: doza de întreținere (din încărcare/întreținere sau doza schemei), pe m². */
-function extraAdministrations(G: Drug, spec: ChoiceSpec | null, bsa: number) {
+/**
+ * Dozele din zilele 8/15: doza de întreținere (din încărcare/întreținere sau doza schemei), în
+ * unitatea medicamentului: pe m² (cetuximab), pe kg sau fixă în mg (amivantamab, 06.12.2026).
+ */
+function extraAdministrations(G: Drug, spec: ChoiceSpec | null, bsa: number, weight: number, variant?: DrugVariant) {
   const maint = spec?.kind === "loading" ? spec.options.find((x) => x.id === "maintenance")!.value : parseFloat(String(G.dosage));
+  const unit = String(G.unit || "");
+  const per = /\/m²/.test(unit) ? bsa : /\/kg/.test(unit) ? weight : 1;
   return (G.extraDays || []).map((day) => {
-    const dose = bsa > 0 ? Math.round(maint * bsa * 10) / 10 : 0;
-    return { day, dosage: maint, calculatedDose: dose, finalDose: dose };
+    const own = variant?.extraDoses?.[String(day)];
+    const dosage = typeof own === "number" && own > 0 ? own : maint;
+    const dose = per > 0 ? Math.round(dosage * per * 10) / 10 : 0;
+    const duration = variant?.durations?.[String(day)];
+    return { day, dosage, calculatedDose: dose, finalDose: dose, ...(duration ? { duration } : {}) };
   });
+}
+
+/**
+ * Varianta aleasă nu se potrivește cu pacientul (greutatea sau ciclul): textul avertismentului,
+ * altfel null. Medicul decide (06.12.2026, amivantamab).
+ */
+export function variantMismatch(v: Pick<DrugVariant, "minWeight" | "maxWeight" | "cycleFrom" | "cycleTo"> | undefined, weight: number, cycle: number): string | null {
+  if (!v) return null;
+  const out: string[] = [];
+  if (weight > 0 && typeof v.minWeight === "number" && weight < v.minWeight) out.push(`greutatea ${weight} kg este sub ${v.minWeight} kg`);
+  if (weight > 0 && typeof v.maxWeight === "number" && weight >= v.maxWeight) out.push(`greutatea ${weight} kg este de cel puțin ${v.maxWeight} kg`);
+  if (cycle > 0 && typeof v.cycleFrom === "number" && cycle < v.cycleFrom) out.push(`ciclul ${cycle} este înainte de ciclul ${v.cycleFrom}`);
+  if (cycle > 0 && typeof v.cycleTo === "number" && cycle > v.cycleTo) out.push(`ciclul ${cycle} este după ciclul ${v.cycleTo}`);
+  return out.length ? `Varianta aleasă nu se potrivește: ${out.join("; ")}.` : null;
 }
 
 export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Record<string, number>, cycle: number | string, o: AlertRules = {}): DrugCalculation[] {
@@ -341,19 +363,24 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
     const variant = vSpec && vChosen !== undefined && isValidChoice(vSpec, vChosen) ? G0.variants![vChosen] : undefined;
     const { variants: _variants, ...plain } = G0;
     void _variants;
-    const G: Drug = variant ? { ...plain, dosage: variant.dosage, ...(variant.extraDays ? { extraDays: variant.extraDays } : {}) } : vSpec ? plain : G0;
+    const G: Drug = variant
+      ? { ...plain, dosage: variant.dosage, ...(variant.extraDays ? { extraDays: variant.extraDays } : {}), ...(variant.durations?.["1"] ? { administrationDuration: variant.durations["1"] } : {}) }
+      : vSpec
+        ? plain
+        : G0;
     const spec = choiceSpecFor(G, cycle as number);
     const chosen = choices[choiceKey(regimen.id, i)];
     const ok = !!spec && chosen !== undefined && isValidChoice(spec, chosen);
     const drug: Drug = ok ? { ...G, dosage: String(chosen) } : G;
     const pending = (!!vSpec && !variant) || (!!spec && !ok);
-    const extra = !pending && G.extraDays?.length ? extraAdministrations(G, spec, pt.bsa) : undefined;
+    const extra = !pending && G.extraDays?.length ? extraAdministrations(G, spec, pt.bsa, Number(pt.weight) || 0, variant) : undefined;
     return {
       ...calculateDrugDose(drug, { ...pt, cycle: Number(cycle) || 1 }, regimen.schedule, o),
       ...(pending ? { calculatedDose: 0, finalDose: 0 } : {}),
       drug,
       choiceSpec: spec,
       ...(vSpec ? { variantSpec: vSpec, ...(variant ? { variantId: variant.id } : {}) } : {}),
+      ...((w) => (w ? { variantWarning: w } : {}))(variantMismatch(variant, Number(pt.weight) || 0, Number(cycle) || 0)),
       ...(extra ? { extraAdministrations: extra } : {}),
       pendingChoice: pending,
       originalDosage: G.dosage,

@@ -1480,7 +1480,7 @@
         "id": "nccn-lung-met-003",
         "name": "Pembrolizumab Monotherapy",
         "subtype": "NSCLC",
-        "description": "First-line PD-L1 ≥50%, KEYNOTE-042 (NCCN 3.2025)",
+        "description": "First-line PD-L1 ≥50%, KEYNOTE-024/042 (NCCN 3.2025)",
         "category": "metastatic",
         "drugs": [
           {
@@ -1733,18 +1733,110 @@
         "id": "esmo-lung-001",
         "name": "Amivantamab + Carboplatin + Pemetrexed",
         "subtype": "NSCLC",
-        "description": "EGFR exon 20 insertion first-line, MARIPOSA-2 (ESMO 2024)",
+        "description": "EGFR exon 20 insertion first-line, PAPILLON (ESMO 2024)",
         "category": "metastatic",
         "drugs": [
           {
             "name": "Amivantamab",
-            "dosage": "1050-1400",
+            "dosage": "350",
             "unit": "mg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "240 min",
-            "dilution": "500 mL NaCl",
-            "notes": "Weight-based dosing"
+            "administrationDuration": "120 min",
+            "dilution": "250 mL NaCl",
+            "notes": "Ritmul perfuziei crește treptat, după prospect",
+            "variants": [
+              {
+                "id": "c1-u80",
+                "label": "Ciclul 1, sub 80 kg: 350 mg în ziua 1, 1050 mg în ziua 2, 1400 mg în zilele 8 și 15",
+                "dosage": "350",
+                "extraDays": [
+                  2,
+                  8,
+                  15
+                ],
+                "extraDoses": {
+                  "2": 1050,
+                  "8": 1400,
+                  "15": 1400
+                },
+                "durations": {
+                  "1": "240 min",
+                  "2": "340 min",
+                  "8": "230 min",
+                  "15": "175 min"
+                },
+                "cycleFrom": 1,
+                "cycleTo": 1,
+                "maxWeight": 80
+              },
+              {
+                "id": "c2-u80",
+                "label": "Ciclul 2, sub 80 kg: 1400 mg în ziua 1",
+                "dosage": "1400",
+                "durations": {
+                  "1": "120 min"
+                },
+                "cycleFrom": 2,
+                "maxWeight": 80,
+                "cycleTo": 2
+              },
+              {
+                "id": "c3-u80",
+                "label": "Din ciclul 3, sub 80 kg: 1750 mg la 3 săptămâni",
+                "dosage": "1750",
+                "durations": {
+                  "1": "120 min"
+                },
+                "cycleFrom": 3,
+                "maxWeight": 80
+              },
+              {
+                "id": "c1-o80",
+                "label": "Ciclul 1, de la 80 kg: 350 mg în ziua 1, 1400 mg în ziua 2, 1750 mg în zilele 8 și 15",
+                "dosage": "350",
+                "extraDays": [
+                  2,
+                  8,
+                  15
+                ],
+                "extraDoses": {
+                  "2": 1400,
+                  "8": 1750,
+                  "15": 1750
+                },
+                "durations": {
+                  "1": "240 min",
+                  "2": "360 min",
+                  "8": "230 min",
+                  "15": "175 min"
+                },
+                "cycleFrom": 1,
+                "cycleTo": 1,
+                "minWeight": 80
+              },
+              {
+                "id": "c2-o80",
+                "label": "Ciclul 2, de la 80 kg: 1750 mg în ziua 1",
+                "dosage": "1750",
+                "durations": {
+                  "1": "120 min"
+                },
+                "cycleFrom": 2,
+                "minWeight": 80,
+                "cycleTo": 2
+              },
+              {
+                "id": "c3-o80",
+                "label": "Din ciclul 3, de la 80 kg: 2100 mg la 3 săptămâni",
+                "dosage": "2100",
+                "durations": {
+                  "1": "120 min"
+                },
+                "cycleFrom": 3,
+                "minWeight": 80
+              }
+            ]
           },
           {
             "name": "Carboplatin",
@@ -1765,7 +1857,7 @@
             "dilution": "100 mL NaCl"
           }
         ],
-        "schedule": "Every 21 days x 4, then Amivantamab maintenance",
+        "schedule": "Every 21 days; carboplatin x 4, then Amivantamab + Pemetrexed maintenance",
         "cycles": 4
       },
       {
@@ -5092,7 +5184,7 @@
         "name": "Enfortumab vedotin + Pembrolizumab",
         "subtype": "Urothelial",
         "category": "metastatic",
-        "description": "Urothelial metastatic 1L, cisplatin-ineligible (EV-302, NCCN 3.2025/ESMO 2024 preferred)",
+        "description": "Urothelial metastatic 1L, regardless of cisplatin eligibility (EV-302, NCCN 3.2025/ESMO 2024 preferred)",
         "schedule": "Days 1,8 (EV) + Day 1 (Pembro) every 21 days",
         "cycles": 12,
         "drugs": [
@@ -5329,7 +5421,7 @@
         "name": "Darolutamide + Docetaxel + ADT",
         "subtype": "Prostate Cancer",
         "category": "metastatic",
-        "description": "mHSPC high-risk (ARASENS, NCCN 3.2025)",
+        "description": "mHSPC (ARASENS, NCCN 3.2025)",
         "schedule": "Docetaxel q21d × 6, Darolutamide daily",
         "cycles": 6,
         "drugs": [
@@ -6620,7 +6712,7 @@
         "name": "Nivolumab + mFOLFOX6",
         "subtype": "Esophageal/GEJ",
         "category": "advanced",
-        "description": "1L advanced esophageal/GEJ, PD-L1 CPS ≥5 (CheckMate 648, NCCN 3.2025/ESMO 2024)",
+        "description": "1L advanced gastric/GEJ/esophageal adenocarcinoma, PD-L1 CPS ≥5 (CheckMate 649, NCCN 3.2025/ESMO 2024)",
         "schedule": "q14d",
         "cycles": 12,
         "drugs": [

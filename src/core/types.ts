@@ -30,6 +30,15 @@ export interface DrugVariant {
   /** intervalul ciclului pentru această variantă (zile), dacă diferă de al schemei */
   intervalDays?: number;
   extraDays?: number[];
+  /** doza din fiecare zi suplimentară, când diferă de doza de întreținere (amivantamab, 06.12.2026) */
+  extraDoses?: Record<string, number>;
+  /** durata administrării pe zile („1”, „2”, „8”…), când diferă de cea a medicamentului */
+  durations?: Record<string, string>;
+  /** pentru ce pacienți e varianta: greutate (kg; minWeight inclus, maxWeight exclus) și ciclu */
+  minWeight?: number;
+  maxWeight?: number;
+  cycleFrom?: number;
+  cycleTo?: number;
 }
 
 /** O administrare în afara zilei 1 (zilele 8, 15 de cetuximab), cu fișa ei. */
@@ -40,6 +49,8 @@ export interface ExtraAdministration {
   calculatedDose: number;
   /** doza de pe fișă; medicul o poate modifica (05.12.2026) */
   finalDose: number;
+  /** durata administrării din această zi (din variantă), dacă diferă */
+  duration?: string;
 }
 
 export interface Regimen {
@@ -101,6 +112,8 @@ export interface DrugCalculation {
   /** alegerea variantei (cetuximab la 2 săptămâni, pembrolizumab 400 mg), dacă schema are variante */
   variantSpec?: ChoiceSpec | null;
   variantId?: string;
+  /** varianta aleasă nu se potrivește cu greutatea sau ciclul pacientului (06.12.2026) */
+  variantWarning?: string;
   /** administrările din zilele 8/15 (doza de întreținere) */
   extraAdministrations?: ExtraAdministration[];
   pendingChoice: boolean;

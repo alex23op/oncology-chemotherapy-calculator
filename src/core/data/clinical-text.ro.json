@@ -102,7 +102,8 @@
     "12 h infusion": "Perfuzie de 12 ore",
     "5 min": "5 min",
     "120 h": "120 de ore",
-    "24 h": "24 de ore"
+    "24 h": "24 de ore",
+    "120 min": "120 min"
   },
   "dilutions": {
     "NaCl 0,9% 500 mL": "NaCl 0,9% 500 mL",
@@ -262,7 +263,6 @@
     "Every 21 days or 400 mg every 42 days": "La 21 de zile sau 400 mg la 42 de zile",
     "Every 21 days x 2, then Nivolumab + Ipilimumab maintenance": "La 21 de zile × 2, apoi întreținere cu nivolumab + ipilimumab",
     "Every 21 days x 4 with concurrent RT": "La 21 de zile × 4, concomitent cu radioterapia",
-    "Every 21 days x 4, then Amivantamab maintenance": "La 21 de zile × 4, apoi întreținere cu amivantamab",
     "Every 21 days x 4, then Atezolizumab maintenance": "La 21 de zile × 4, apoi întreținere cu atezolizumab",
     "Every 21 days x 4, then Durvalumab 1500 mg every 28 days": "La 21 de zile × 4, apoi durvalumab 1500 mg la 28 de zile",
     "Every 21 days x 4, then Pembrolizumab + Pemetrexed maintenance": "La 21 de zile × 4, apoi întreținere cu pembrolizumab + pemetrexed",
@@ -299,7 +299,8 @@
     "q28d cycles": "Cicluri de 28 de zile",
     "q28d × 3 cycles": "La 28 de zile × 3 cicluri",
     "q3w": "La 3 săptămâni",
-    "q6w": "La 6 săptămâni"
+    "q6w": "La 6 săptămâni",
+    "Every 21 days; carboplatin x 4, then Amivantamab + Pemetrexed maintenance": "La 21 de zile; carboplatin × 4, apoi întreținere cu amivantamab + pemetrexed"
   },
   "drugNotes": {
     "1 hour before or after food": "Cu 1 oră înainte sau după masă",
@@ -364,18 +365,17 @@
     "UGT1A1*28 testing, atropine premedication": "Testarea UGT1A1*28; premedicație cu atropină",
     "Use only Glucose 5%": "Diluați doar în glucoză 5%",
     "Use only Glucose 5%, neurotoxicity monitoring": "Diluați doar în glucoză 5%; monitorizarea neurotoxicității",
-    "Weight-based dosing": "Doză după greutate",
     "With food": "Cu alimente",
     "With mesna protection": "Cu protecție cu mesna",
     "With or without food": "Cu sau fără alimente",
     "Without food": "Fără alimente",
-    "Without food (2h before or 1h after meals)": "Fără alimente (cu 2 ore înainte sau la 1 oră după masă)"
+    "Without food (2h before or 1h after meals)": "Fără alimente (cu 2 ore înainte sau la 1 oră după masă)",
+    "Ritmul perfuziei crește treptat, după prospect": "Ritmul perfuziei crește treptat, după prospect"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",
     "1L HNSCC metastatic/recurrent, PD-L1 CPS ≥ 1; q21d × 6, then pembrolizumab maintenance": "Linia 1, carcinom scuamos cap-gât metastatic/recidivat, PD-L1 CPS ≥ 1; la 21 de zile × 6, apoi întreținere cu pembrolizumab",
     "1L advanced biliary tract cancer (TOPAZ-1, NCCN 3.2025/ESMO 2024)": "Linia 1, cancer avansat de căi biliare (TOPAZ-1, NCCN 3.2025/ESMO 2024)",
-    "1L advanced esophageal/GEJ, PD-L1 CPS ≥5 (CheckMate 648, NCCN 3.2025/ESMO 2024)": "Linia 1, cancer esofagian/de joncțiune eso-gastrică avansat, PD-L1 CPS ≥5 (CheckMate 648, NCCN 3.2025/ESMO 2024)",
     "1L advanced hepatocellular carcinoma (HSE/NCCP, NCCN 3.2025)": "Linia 1, carcinom hepatocelular avansat (HSE/NCCP, NCCN 3.2025)",
     "1L metastatic pancreatic adenocarcinoma (NAPOLI-3, NCCN 3.2025)": "Linia 1, adenocarcinom pancreatic metastatic (NAPOLI-3, NCCN 3.2025)",
     "1L squamous esophageal cancer, PD-L1 CPS ≥10 (KEYNOTE-590, NCCN 3.2025)": "Linia 1, cancer esofagian scuamos, PD-L1 CPS ≥10 (KEYNOTE-590, NCCN 3.2025)",
@@ -433,7 +433,6 @@
     "Dostarlimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)": "Dostarlimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN 3.2025)",
     "Doxorubicin/Cyclophosphamide followed by Paclitaxel": "Doxorubicină/ciclofosfamidă, urmate de paclitaxel",
     "EGFR exon 19del/L858R first-line, FLAURA study (NCCN 3.2025)": "EGFR exon 19del/L858R, linia 1, studiul FLAURA (NCCN 3.2025)",
-    "EGFR exon 20 insertion first-line, MARIPOSA-2 (ESMO 2024)": "EGFR inserție exon 20, linia 1, MARIPOSA-2 (ESMO 2024)",
     "Encorafenib with FOLFOX and cetuximab for BRAF V600E metastatic colorectal cancer (NCCN 3.2025, category 2B)": "Encorafenib cu FOLFOX și cetuximab în cancer colorectal metastatic cu mutație BRAF V600E (NCCN 3.2025, categoria 2B)",
     "Encorafenib with FOLFOX and panitumumab for BRAF V600E metastatic colorectal cancer (NCCN 3.2025, category 2B)": "Encorafenib cu FOLFOX și panitumumab în cancer colorectal metastatic cu mutație BRAF V600E (NCCN 3.2025, categoria 2B)",
     "Encorafenib with panitumumab for BRAF V600E metastatic colorectal cancer (NCCN 3.2025)": "Encorafenib cu panitumumab în cancer colorectal metastatic cu mutație BRAF V600E (NCCN 3.2025)",
@@ -451,13 +450,12 @@
     "FOLFOX with cetuximab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)": "FOLFOX cu cetuximab în cancer colorectal metastatic KRAS/NRAS/BRAF wild-type (NCCN 3.2025)",
     "FOLFOX with panitumumab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)": "FOLFOX cu panitumumab în cancer colorectal metastatic KRAS/NRAS/BRAF wild-type (NCCN 3.2025)",
     "Fam-trastuzumab deruxtecan for HER2-amplified (IHC 3+) metastatic colorectal cancer (NCCN 3.2025)": "Trastuzumab deruxtecan în cancer colorectal metastatic cu amplificare HER2 (IHC 3+) (NCCN 3.2025)",
-    "First-line PD-L1 ≥50%, KEYNOTE-042 (NCCN 3.2025)": "Linia 1, PD-L1 ≥50%, KEYNOTE-042 (NCCN 3.2025)",
     "First-line advanced ovarian cancer (NCCN 3.2025/ESMO preferred front-line)": "Cancer ovarian avansat, linia 1 (NCCN 3.2025/ESMO, preferată)",
     "First-line extensive stage, CASPIAN study (NCCN 3.2025)": "Linia 1, stadiu extins, studiul CASPIAN (NCCN 3.2025)",
     "First-line extensive stage, IMpower133 (NCCN 3.2025/ESMO 2024)": "Linia 1, stadiu extins, IMpower133 (NCCN 3.2025/ESMO 2024)",
     "First-line non-squamous, PD-L1 <50%, KEYNOTE-189 (NCCN 3.2025/ESMO 2024)": "Linia 1, non-scuamos, PD-L1 <50%, KEYNOTE-189 (NCCN 3.2025/ESMO 2024)",
     "First-line squamous, PD-L1 any, CheckMate 9LA (NCCN 3.2025)": "Linia 1, scuamos, orice PD-L1, CheckMate 9LA (NCCN 3.2025)",
-    "For TNBC or BRCA-mutated metastatic breast cancer": "În cancerul mamar triplu negativ sau cancerul mamar metastatic cu mutație BRCA",
+    "For TNBC or BRCA-mutated metastatic breast cancer": "În cancerul mamar metastatic triplu negativ sau cu mutație BRCA",
     "Gemcitabine days 1&8 + Cisplatin day 1, q21d × 4-6 cycles": "Gemcitabină în zilele 1 și 8 + cisplatin în ziua 1, la 21 de zile × 4-6 cicluri",
     "Gemcitabine monotherapy for recurrent/metastatic NPC": "Gemcitabină în monoterapie în carcinomul nazofaringian recidivat/metastatic",
     "Germ cell tumour curative (HSE/NCCP, NCCN 2.2025)": "Tumoră cu celule germinale, intenție curativă (HSE/NCCP, NCCN 2.2025)",
@@ -545,7 +543,6 @@
     "Triple combination therapy for recurrent/metastatic HNSCC": "Terapie triplă în carcinomul scuamos cap-gât recidivat/metastatic",
     "Urothelial advanced, cisplatin-eligible (HSE/NCCP, NCCN 3.2025)": "Carcinom urotelial avansat, eligibil pentru cisplatin (HSE/NCCP, NCCN 3.2025)",
     "Urothelial advanced, cisplatin-ineligible (HSE/NCCP)": "Carcinom urotelial avansat, neeligibil pentru cisplatin (HSE/NCCP)",
-    "Urothelial metastatic 1L, cisplatin-ineligible (EV-302, NCCN 3.2025/ESMO 2024 preferred)": "Carcinom urotelial metastatic, linia 1, neeligibil pentru cisplatin (EV-302, NCCN 3.2025/ESMO 2024, preferată)",
     "Urothelial metastatic post-platinum/PD-1 (TROPHY-U-01, NCCN 3.2025)": "Carcinom urotelial metastatic, după platină/anti-PD-1 (TROPHY-U-01, NCCN 3.2025)",
     "Urothelial post-platinum, no progression (JAVELIN Bladder 100, NCCN 3.2025)": "Carcinom urotelial după platină, fără progresie (JAVELIN Bladder 100, NCCN 3.2025)",
     "VHL-associated RCC (NCCN 3.2025 update)": "Carcinom renal asociat sindromului VHL (actualizarea NCCN 3.2025)",
@@ -560,6 +557,10 @@
     "mCRPC HRR-mutated (TALAPRO-2, NCCN 3.2025)": "Cancer de prostată metastatic rezistent la castrare (mCRPC) cu mutații HRR (TALAPRO-2, NCCN 3.2025)",
     "mCRPC first-line (HSE/NCCP, NCCN 3.2025)": "Cancer de prostată metastatic rezistent la castrare (mCRPC), linia 1 (HSE/NCCP, NCCN 3.2025)",
     "mCRPC post-docetaxel (HSE/NCCP, NCCN 3.2025)": "Cancer de prostată metastatic rezistent la castrare (mCRPC), după docetaxel (HSE/NCCP, NCCN 3.2025)",
-    "mHSPC high-risk (ARASENS, NCCN 3.2025)": "Cancer de prostată metastatic hormonosensibil (mHSPC) cu risc înalt (ARASENS, NCCN 3.2025)"
+    "First-line PD-L1 ≥50%, KEYNOTE-024/042 (NCCN 3.2025)": "Linia 1, PD-L1 ≥50%, KEYNOTE-024/042 (NCCN 3.2025)",
+    "EGFR exon 20 insertion first-line, PAPILLON (ESMO 2024)": "EGFR inserție exon 20, linia 1, PAPILLON (ESMO 2024)",
+    "Urothelial metastatic 1L, regardless of cisplatin eligibility (EV-302, NCCN 3.2025/ESMO 2024 preferred)": "Carcinom urotelial metastatic, linia 1, indiferent de eligibilitatea pentru cisplatin (EV-302, NCCN 3.2025/ESMO 2024, preferată)",
+    "mHSPC (ARASENS, NCCN 3.2025)": "Cancer de prostată metastatic hormonosensibil (mHSPC) (ARASENS, NCCN 3.2025)",
+    "1L advanced gastric/GEJ/esophageal adenocarcinoma, PD-L1 CPS ≥5 (CheckMate 649, NCCN 3.2025/ESMO 2024)": "Linia 1, adenocarcinom gastric, de joncțiune eso-gastrică sau esofagian avansat, PD-L1 CPS ≥5 (CheckMate 649, NCCN 3.2025/ESMO 2024)"
   }
 }

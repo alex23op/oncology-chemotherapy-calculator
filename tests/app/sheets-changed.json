@@ -656,5 +656,131 @@
     "treatmentDate": "2026-12-11"
    }
   ]
+ },
+ "esmo-lung-001": {
+  "sheet": [
+   "+ Ritmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație",
+   "+ \t350 mg\t350 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……",
+   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
+   "- \t1050 mg\t1050 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Ritmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație",
+   "+ 350 mg",
+   "+ 350 mg",
+   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
+   "- 1050 mg",
+   "- 1050 mg"
+  ],
+  "record": [
+   ".drugs.0.dose: 1050 → 350",
+   ".drugs.0.schemeDose: \"1050 mg\" → \"350 mg\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t05.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1050 mg\t1050 mg\tNaCl 0,9%\t340 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t230 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t175 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n05.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1050 mg\n1050 mg\nNaCl 0,9%\n340 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n230 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n175 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 2",
+      "dose": 1050,
+      "duration": "340 min",
+      "name": "Amivantamab",
+      "route": "IV",
+      "schemeDose": "1050 mg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "esmo-lung-001",
+    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
+    "treatmentDate": "2026-12-05"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 1400,
+      "duration": "230 min",
+      "name": "Amivantamab",
+      "route": "IV",
+      "schemeDose": "1400 mg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "esmo-lung-001",
+    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
+    "treatmentDate": "2026-12-11"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 1400,
+      "duration": "175 min",
+      "name": "Amivantamab",
+      "route": "IV",
+      "schemeDose": "1400 mg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "esmo-lung-001",
+    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
+    "treatmentDate": "2026-12-18"
+   }
+  ]
+ },
+ "nccn-gu-001": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-201": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-006": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
  }
 }

@@ -106,3 +106,34 @@ schimba după testare.
 2. **O4 și versiunea actuală:** fișierele versiunii actuale nu se vor combina cu cele ale versiunii
    noi. Copia dozelor anterioare pe nume rămâne totuși, doar pentru o eventuală întoarcere la
    versiunea actuală (regula 6); versiunea nouă nu o folosește la calcul.
+
+## Etapa 5 (06.12.2026)
+
+1. **Traducerile, partea 2:** verificate de utilizator (14 corecturi), aceeași regulă aplicată la 11
+   descrieri asemănătoare; „În cancerul mamar metastatic triplu negativ sau cu mutație BRCA”
+   (observația verificării independente, aprobată). Detalii în ETAPA-5.md.
+2. **Studiile citate în descrierile schemelor** (verificate toate cele 34, în surse):
+   - `esmo-lung-001` (amivantamab + carboplatin + pemetrexed): MARIPOSA-2 → **PAPILLON**;
+   - `gi-006` (nivolumab + mFOLFOX6): CheckMate 648 → **CheckMate 649** (adenocarcinom gastric, de
+     joncțiune eso-gastrică sau esofagian);
+   - `nccn-gu-001` (enfortumab vedotin + pembrolizumab): EV-302 a inclus pacienți **indiferent de
+     eligibilitatea pentru cisplatin**;
+   - `nccn-lung-met-003` (pembrolizumab, PD-L1 ≥50%): **KEYNOTE-024/042**;
+   - `nccn-gu-201` (darolutamidă + docetaxel + ADT): ARASENS, **fără „risc înalt”**.
+3. **Amivantamab după PAPILLON și prospectul Rybrevant** (`esmo-lung-001`): doza „1050-1400 mg”
+   (monoterapie/MARIPOSA-2, la 2 săptămâni) înlocuită cu variante alese de medic:
+   - ciclul 1: **350 mg în ziua 1**, restul în **ziua 2, pe fișă separată** (1050 mg sub 80 kg,
+     1400 mg de la 80 kg), apoi 1400 mg (1750 mg de la 80 kg) în zilele 8 și 15, fiecare cu fișa ei;
+   - ciclul 2: 1400 mg (1750 mg) în ziua 1;
+   - din ciclul 3: 1750 mg (2100 mg) la 3 săptămâni.
+   **Durata pe zile**, din ritmurile prospectului pentru o pungă de 250 mL: ziua 1 – 240 min, ziua 2 –
+   340 min (sub 80 kg) / 360 min (de la 80 kg), ziua 8 – 230 min, ziua 15 – 175 min, apoi 120 min.
+   **Diluare 250 mL** (era 500 mL). **Avertisment** (pe ecran și confirmare la generarea fișei) când
+   varianta aleasă nu se potrivește cu greutatea (pragul de 80 kg intră în varianta „de la 80 kg”)
+   sau cu ciclul. Programul: carboplatin 4 cicluri, apoi întreținere cu amivantamab + pemetrexed.
+   Calculul zilelor suplimentare ține acum cont de unitate (pe m², pe kg sau fixă) și de doza
+   proprie a fiecărei zile. Forma veche e păstrată în `regimen-changes.json`.
+   Rămân de decis de medic (semnalate de verificare): premedicația pentru amivantamab (prospectul
+   cere antihistaminic și paracetamol înainte de fiecare doză, glucocorticoid la prima) – aplicația
+   o lasă la alegerea medicului, ca pentru toate schemele (decizia din 04.12.2026); ordinea pe fișă
+   (prospectul: pemetrexed, carboplatin, apoi amivantamab) – neschimbată, la cererea utilizatorului.

@@ -442,6 +442,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                       })}
                     </div>
                     {!q.variantId && <p className="mt-1 text-xs font-medium">Mod de administrare nealeas</p>}
+                    {q.variantWarning && (
+                      <p className="mt-1 text-xs font-semibold text-red-700" role="alert" data-testid={`variant-warning-${k}`}>
+                        ⚠ {q.variantWarning}
+                      </p>
+                    )}
                   </div>
                 )}
                 {spec && (!q.variantSpec || q.variantId) && (

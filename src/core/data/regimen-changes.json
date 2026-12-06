@@ -53,7 +53,13 @@
       ],
       "schedule": "Every 21 days or 400 mg every 42 days",
       "cycles": 35
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-06",
+        "reason": "Descriere: pentru PD-L1 ≥50% studiul de referință este KEYNOTE-024; KEYNOTE-042 a inclus PD-L1 ≥1% (decizia utilizatorului, 06.12.2026)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-036",
@@ -997,6 +1003,177 @@
           "Severe cardiac disease"
         ]
       }
+    }
+  },
+  {
+    "id": "esmo-lung-001",
+    "date": "2026-12-06",
+    "reason": "Amivantamab după studiul PAPILLON și prospectul Rybrevant (doza de 1050-1400 mg era cea din monoterapie/MARIPOSA-2): variante pe ciclu și greutate (cu avertisment la nepotrivire); ciclul 1 cu 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; durata pe zile după ritmurile din prospect; diluare 250 mL; studiul corectat din MARIPOSA-2 în PAPILLON; întreținerea cu amivantamab + pemetrexed (deciziile utilizatorului, 06.12.2026).",
+    "from": {
+      "id": "esmo-lung-001",
+      "name": "Amivantamab + Carboplatin + Pemetrexed",
+      "subtype": "NSCLC",
+      "description": "EGFR exon 20 insertion first-line, MARIPOSA-2 (ESMO 2024)",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Amivantamab",
+          "dosage": "1050-1400",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "240 min",
+          "dilution": "500 mL NaCl",
+          "notes": "Weight-based dosing"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Pemetrexed",
+          "dosage": "500",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "10 min",
+          "dilution": "100 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days x 4, then Amivantamab maintenance",
+      "cycles": 4
+    }
+  },
+  {
+    "id": "gi-006",
+    "date": "2026-12-06",
+    "reason": "Descriere: studiul corectat din CheckMate 648 (carcinom scuamos esofagian) în CheckMate 649 (adenocarcinom gastric, de joncțiune eso-gastrică sau esofagian, nivolumab + FOLFOX) (decizia utilizatorului, 06.12.2026).",
+    "from": {
+      "id": "gi-006",
+      "name": "Nivolumab + mFOLFOX6",
+      "subtype": "Esophageal/GEJ",
+      "category": "advanced",
+      "description": "1L advanced esophageal/GEJ, PD-L1 CPS ≥5 (CheckMate 648, NCCN 3.2025/ESMO 2024)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Nivolumab",
+          "dosage": "240",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "46 h"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "PD-L1 CPS",
+          "status": "high",
+          "threshold": "≥5",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-001",
+    "date": "2026-12-06",
+    "reason": "Descriere: EV-302 a inclus pacienți indiferent de eligibilitatea pentru cisplatin, nu doar neeligibili (decizia utilizatorului, 06.12.2026).",
+    "from": {
+      "id": "nccn-gu-001",
+      "name": "Enfortumab vedotin + Pembrolizumab",
+      "subtype": "Urothelial",
+      "category": "metastatic",
+      "description": "Urothelial metastatic 1L, cisplatin-ineligible (EV-302, NCCN 3.2025/ESMO 2024 preferred)",
+      "schedule": "Days 1,8 (EV) + Day 1 (Pembro) every 21 days",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Enfortumab vedotin",
+          "dosage": "1.25",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Days 1,8",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-201",
+    "date": "2026-12-06",
+    "reason": "Descriere: ARASENS a inclus toți pacienții cu mHSPC, nu doar riscul înalt (decizia utilizatorului, 06.12.2026).",
+    "from": {
+      "id": "nccn-gu-201",
+      "name": "Darolutamide + Docetaxel + ADT",
+      "subtype": "Prostate Cancer",
+      "category": "metastatic",
+      "description": "mHSPC high-risk (ARASENS, NCCN 3.2025)",
+      "schedule": "Docetaxel q21d × 6, Darolutamide daily",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Darolutamide",
+          "dosage": "600",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily",
+          "notes": "Continuous"
+        },
+        {
+          "name": "Docetaxel",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Goserelin",
+          "dosage": "10.8",
+          "unit": "mg",
+          "route": "SC",
+          "day": "Every 12 weeks",
+          "notes": "LHRH agonist"
+        }
+      ]
     }
   }
 ]

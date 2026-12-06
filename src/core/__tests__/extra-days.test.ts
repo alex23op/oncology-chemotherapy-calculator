@@ -221,3 +221,59 @@ describe("zilele 8/15 de cetuximab", () => {
     expect(matchSheet(list, { id: "b", cod: "Popescu Ion", cn: 2, pid: "r", prot: "", zi: 8 })?.id).toBe(s8.id);
   });
 });
+
+describe("Amivantamab + carboplatin + pemetrexed după PAPILLON (06.12.2026)", () => {
+  const t = REG.get("esmo-lung-001")!;
+  const ami = (variant: string) => {
+    const j = t.drugs[0].variants!.findIndex((v) => v.id === variant);
+    return calculateRegimen(t, PT, { [variantKey(t.id, 0)]: j }, 1)[0];
+  };
+  it("fără variantă aleasă: nicio doză (alegerea e obligatorie)", () => {
+    expect(calculateRegimen(t, PT, {}, 1)[0].pendingChoice).toBeTruthy();
+  });
+  it("ciclul 1: 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; doză fixă în mg", () => {
+    const c1 = ami("c1-u80");
+    expect([c1.calculatedDose, c1.finalDose]).toEqual([350, 350]);
+    expect(c1.extraAdministrations!.map((x) => [x.day, x.calculatedDose, x.duration])).toEqual([
+      [2, 1050, "340 min"],
+      [8, 1400, "230 min"],
+      [15, 1400, "175 min"],
+    ]);
+    expect(c1.drug.administrationDuration).toBe("240 min");
+    const c1o = ami("c1-o80");
+    expect(c1o.extraAdministrations!.map((x) => [x.day, x.calculatedDose, x.duration])).toEqual([
+      [2, 1400, "360 min"],
+      [8, 1750, "230 min"],
+      [15, 1750, "175 min"],
+    ]);
+  });
+  it("ciclul 2 și întreținerea: doar ziua 1, 2 ore", () => {
+    expect([ami("c2-u80").finalDose, ami("c2-u80").extraAdministrations, ami("c2-u80").drug.administrationDuration]).toEqual([1400, undefined, "120 min"]);
+    expect([ami("c3-u80").finalDose, ami("c3-o80").finalDose]).toEqual([1750, 2100]);
+  });
+  it("avertisment când varianta nu se potrivește cu greutatea (prag 80 kg inclus) sau ciclul", () => {
+    const at = (variant: string, weight: number, cycle: number) => {
+      const j = t.drugs[0].variants!.findIndex((v) => v.id === variant);
+      return calculateRegimen(t, { ...PT, weight }, { [variantKey(t.id, 0)]: j }, cycle)[0].variantWarning;
+    };
+    expect(at("c1-u80", 79.9, 1)).toBeUndefined();
+    expect(at("c1-u80", 80, 1)).toMatch(/80 kg/);
+    expect(at("c1-o80", 79, 1)).toMatch(/sub 80 kg/);
+    expect(at("c1-u80", 70, 3)).toMatch(/ciclul 3/);
+    expect(at("c3-u80", 70, 2)).toMatch(/ciclul 2/);
+    expect(at("c3-u80", 70, 7)).toBeUndefined();
+  });
+  it("fișa cere confirmare la variantă nepotrivită", () => {
+    const j = t.drugs[0].variants!.findIndex((v) => v.id === "c1-u80");
+    const msgs: string[] = [];
+    const r = gen("esmo-lung-001", { [variantKey(t.id, 0)]: j }, null, (m) => (msgs.push(m), false));
+    expect(r.ok).toBe(false);
+    expect(msgs[0]).toMatch(/Varianta aleasă nu se potrivește/);
+  });
+  it("cetuximab rămâne pe m²", () => {
+    const c = REG.get("gi-colorectal-008")!;
+    const i = c.drugs.findIndex((d) => d.name === "Cetuximab");
+    const x = calculateRegimen(c, PT, { [variantKey(c.id, i)]: 0, [choiceKey(c.id, i)]: 250 }, 2)[i];
+    expect(x.extraAdministrations![0].calculatedDose).toBe(Math.round(250 * 1.98 * 10) / 10);
+  });
+});

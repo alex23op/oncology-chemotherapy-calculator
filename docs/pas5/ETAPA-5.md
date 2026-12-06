@@ -35,6 +35,10 @@ Utilizatorul a corectat 14 descrieri („cu mutație BRAF V600E”, „cu dMMR/M
 
 Traducerile sunt doar la afișare (`src/core/data/clinical-text.ro.json`, secțiunile `limitWarnings`, `schedules`, `drugNotes`, `regimenDescriptions`): textul în engleză rămâne valoarea internă, citită de verificarea limitei de doză („weekly”, „q3w”) și de intervalul ciclului, și rămâne în fișele salvate. Testele unitare verifică acoperirea exactă a textelor din date; comparațiile cu versiunea actuală (ecrane, fișe, Word) aplică aceeași listă textului vechi, așa că orice altă diferență rămâne eșec.
 
+### Studiile citate și amivantamab (06.12.2026)
+
+La cererea utilizatorului s-au verificat toate cele 34 de studii citate în descrierile schemelor (publicațiile studiilor, rapoartele EMA): 29 se potrivesc cu schema. Cinci au fost corectate, iar doza de amivantamab a fost refăcută după PAPILLON și prospectul Rybrevant (vezi DECIZII-CLINICE.md, „Etapa 5”). O verificare independentă a schimbării a găsit că fișa zilei 1 arăta toată doza, fără fișă pentru ziua 2, că nimic nu verifica greutatea și ciclul față de varianta aleasă și că durata și diluția nu corespundeau prospectului; toate au fost corectate cu acordul utilizatorului (ziua 2 pe fișă separată, avertisment la nepotrivire, durata pe zile, 250 mL). Fișa de referință a testului folosește intenționat prima variantă (sub 80 kg) la un pacient de 80 kg, deci trece și prin avertisment. Schemele schimbate sunt în `regimen-changes.json` (o schemă schimbată de două ori păstrează forma inițială și are motivul nou în `also`). Teste: `extra-days.test.ts` (variantele, doza fixă în zilele 8 și 15, cetuximab neschimbat), `data-patient.test.ts` (forma veche identică cu versiunea actuală).
+
 ## Codul
 
 - Programatorul (`src/scheduler/*.ts`) nu mai are `@ts-nocheck`: e verificat de TypeScript, cu aceleași setări ca restul aplicației (nestricte). Funcțiile cu parametri opționali sunt marcate ca atare; elementele paginii, evenimentele, IndexedDB și seiful au tipuri.
@@ -43,7 +47,7 @@ Traducerile sunt doar la afișare (`src/core/data/clinical-text.ro.json`, secți
 
 ## Rezultate
 
-Pe varianta finală (cu traducerile partea 2): `test:core` 178 de teste; comparația diferențială fără diferențe neexplicate; `test:stage5` (testul cu două ferestre rulat de 10 ori la rând fără eșec), `test:vault`, `test:scheduler`, `test:compat`, `test:app`, U01–U11, `test:sheets` (194 de scheme), `test:dom`: toate trec.
+Pe varianta finală (cu traducerile partea 2): `test:core` 184 de teste; comparația diferențială fără diferențe neexplicate; `test:stage5` (testul cu două ferestre rulat de 10 ori la rând fără eșec), `test:vault`, `test:scheduler`, `test:compat`, `test:app`, U01–U11, `test:sheets` (194 de scheme), `test:dom`: toate trec.
 
 Înainte de traduceri:
 - `npm run typecheck` fără erori; `npm run test:core`: 175 de teste; comparația diferențială (3000 de cazuri): fără diferențe neexplicate;

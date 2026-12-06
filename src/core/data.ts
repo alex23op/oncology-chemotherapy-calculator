@@ -20,6 +20,8 @@ export interface RegimenChange {
   date: string;
   reason: string;
   from: Regimen | null;
+  /** schimbările ulterioare ale aceleiași scheme (de exemplu descrierea, 06.12.2026) */
+  also?: { date: string; reason: string }[];
 }
 export const REGIMEN_CHANGES = regimenChangesJson as unknown as RegimenChange[];
 
