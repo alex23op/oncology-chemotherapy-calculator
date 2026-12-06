@@ -1,0 +1,11 @@
+{
+ "after1min": {
+  "lastName": "",
+  "recoveryDialog": false,
+  "weight": ""
+ },
+ "after6min": {
+  "lastName": "",
+  "recoveryDialog": false
+ }
+}

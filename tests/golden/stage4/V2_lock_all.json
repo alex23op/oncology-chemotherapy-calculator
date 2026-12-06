@@ -1,0 +1,10 @@
+{
+ "after": {
+  "first": "Onco-Cal este blocat\n\nIntroduceți parola pentru a deschide datele.\n\nParolă\nDeblochează\n\nAm uitat parola",
+  "second": "Onco-Cal este blocat\n\nIntroduceți parola pentru a deschide datele.\n\nParolă\nDeblochează\n\nAm uitat parola"
+ },
+ "before": [
+  false,
+  false
+ ]
+}

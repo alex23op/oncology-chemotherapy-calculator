@@ -1,0 +1,27 @@
+{
+ "data": [
+  "Popescu Ion"
+ ],
+ "lockScreen": "Onco-Cal este blocat\n\nIntroduceți parola pentru a deschide datele.\n\nParolă\nDeblochează\n\nAm uitat parola",
+ "newPwAfterReload": {
+  "error": "",
+  "locked": false
+ },
+ "ok": {
+  "error": "",
+  "locked": false
+ },
+ "openOldFile": {
+  "ok": false,
+  "wrongPassword": true
+ },
+ "openOldFileWithCode": {
+  "n": 1,
+  "ok": true
+ },
+ "recoveryScreen": "Resetare parolă\n\nIntroduceți codul de recuperare primit la crearea parolei și alegeți o parolă nouă.\n\nCod de recuperare\nParolă nouă (minimum 10 caractere)\nRepetă parola\nResetează parola Înapoi\n\nFișierele salvate înainte se deschid în continuare: aplicația cere parola veche sau codul de recuperare. Pe celelalte calculatoare care folosesc același fișier de date folosiți parola nouă.",
+ "wrongCode": {
+  "error": "Cod de recuperare greșit.",
+  "locked": true
+ }
+}
