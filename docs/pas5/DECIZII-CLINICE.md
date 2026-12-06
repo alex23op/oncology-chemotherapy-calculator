@@ -138,3 +138,13 @@ schimba după testare.
    o lasă la alegerea medicului, ca pentru toate schemele (decizia din 04.12.2026).
    **Ordinea ca în RCP** (corectată la cererea utilizatorului, 06.12.2026, seara): pemetrexed,
    carboplatin, apoi amivantamab, ultimul pe listă și pe fișă.
+
+## Etapa 6 (06.12.2026, auditul final)
+
+1. **Dozele cumulative numără fiecare administrare din ciclu**: bleomicina din BEP (`gu-101`, 30 de
+   unități în zilele 2, 9 și 16) se adună de 3 ori pe ciclu (90 de unități; 4 cicluri = 360, nu 120,
+   față de limita de 400). Singura schemă cu un medicament cumulativ pe mai multe zile.
+2. **Unitățile pe fișă (tipărită și Word)**: bleomicina în „unități” (era „30 mg”); dozele pe zi
+   (5-FU în mg/m²/zi, 7 scheme) apar ca „mg/m²/zi” și „mg/zi”.
+3. **Avertismentele** „variantă nepotrivită cu greutatea sau ciclul” și „ziua 1 redusă, zilele 8/15
+   nu” rămân doar pe ecran și în confirmarea de la generare (nu și pe fișă).

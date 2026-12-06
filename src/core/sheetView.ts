@@ -46,6 +46,19 @@ export function durationText(v: unknown): string {
 const NOTE_TEXT: Record<string, string> = { "continuous infusion": "Perfuzie continuă", bolus: "Bolus" };
 const noteText = (v: unknown) => (v ? (NOTE_TEXT[String(v).trim().toLowerCase()] ?? clinicalText("drugNotes", String(v))) : "");
 
+/**
+ * Unitățile pe fișă, în română (etapa 6): „units” → „unități”, „/day” → „/zi”. Doza finală e în
+ * mg, în unități la bleomicină și pe zi la dozele pe zi (5-FU în mg/m²/zi).
+ */
+export function unitText(u: unknown): string {
+  const t = String(u ?? "");
+  return t === "units" ? "unități" : t.replace(/\/day$/, "/zi");
+}
+export function finalUnitText(u: unknown): string {
+  const t = String(u ?? "");
+  return t === "units" ? "unități" : /\/day$/.test(t) ? "mg/zi" : "mg";
+}
+
 /** Numărul cu `digits` zecimale; gol dacă nu e număr. */
 export function fixed(v: unknown, digits = 0): string {
   const n = typeof v === "number" ? v : parseFloat(String(v));
@@ -163,8 +176,8 @@ function drugRows(list: Any[]): DrugRow[] {
     name: drugDisplayName(String(n.name ?? "")),
     sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
     notes: [noteText(n.notes), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
-    schemeDose: `${n.dosage} ${n.unit}`,
-    finalDose: `${n.finalDose} mg`,
+    schemeDose: `${n.dosage} ${unitText(n.unit)}`,
+    finalDose: `${n.finalDose} ${finalUnitText(n.unit)}`,
     solvent: `${solventText(n.solvent)}${n.volume ? ` ${n.volume} mL` : ""}`,
     duration: durationText(n.administrationDuration) || "–",
   }));

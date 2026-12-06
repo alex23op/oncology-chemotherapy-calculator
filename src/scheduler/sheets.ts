@@ -3,7 +3,7 @@
 // vin din src/core/sheets (H9): aceeași implementare ca în calculator, care ține cont și de ziua
 // fișei (8/15). Limitele de doză (pentru cumulative) sunt cele din src/core/data.
 import { isProposed } from "./logic";
-import { MAX_SHEETS, SHEETS_KEY, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
+import { MAX_SHEETS, SHEETS_KEY, cleanSheet, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
 
 function pharmacyRows(A2, sheets, day) {
   return A2.filter((a) => a.da === day && a.tip === "Cur\u0103" && a.st !== "anulat" && a.st !== "amanat" && !isProposed(a)).sort((a, b) => a.ti.localeCompare(b.ti)).map((appt) => ({ appt, sheet: matchSheet(sheets, appt) }));
@@ -16,7 +16,7 @@ function mergeSheets(local, incoming) {
   local.forEach((s) => out.set(s.id, s));
   (Array.isArray(incoming) ? incoming : []).forEach((s) => {
     if (!s || typeof s !== "object" || !s.id || !Array.isArray(s.drugs) || !(Number(s.cycle) > 0)) return;
-    s = Object.assign({}, s, { id: String(s.id), cycle: Math.floor(Number(s.cycle)), premeds: Array.isArray(s.premeds) ? s.premeds.map(String) : [] });
+    s = Object.assign({}, cleanSheet(s), { id: String(s.id), cycle: Math.floor(Number(s.cycle)), premeds: Array.isArray(s.premeds) ? s.premeds.map(String) : [] });
     const cur = out.get(s.id);
     if (!cur || (Number(s.savedAt) || 0) > (Number(cur.savedAt) || 0)) out.set(s.id, s);
   });

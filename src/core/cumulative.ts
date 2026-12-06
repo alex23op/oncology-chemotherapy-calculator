@@ -1,8 +1,8 @@
 // Cumulative doses (anthracyclines, oxaliplatin, bleomycin, mitomycin): done + prior + planned,
 // against lifetime limits. One implementation for the calculator and the scheduler (H9).
 import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
-import { matchSheet } from "./sheets";
-import { nameKey, round1 } from "./text";
+import { cleanSheet, matchSheet } from "./sheets";
+import { administrationsPerCycle, nameKey, round1 } from "./text";
 import { validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
 
@@ -32,8 +32,10 @@ export function sheetAmounts(s: Pick<SheetRecord, "drugs" | "bsa">): { amounts: 
   let noBsa = false;
   for (const d of s.drugs || []) {
     const k = cumulativeKey(d.name);
+    // fiecare administrare din ciclu (bleomicina în zilele 2, 9, 16: de 3 ori)
+    const times = administrationsPerCycle((d as { day?: unknown }).day);
     if (k && d.dose > 0 && CUMULATIVE_DRUGS.find((a) => a.key === k)!.abs) {
-      amounts[k] = (amounts[k] || 0) + d.dose;
+      amounts[k] = (amounts[k] || 0) + d.dose * times;
       continue;
     }
     if (!k || !(d.dose > 0) || d.unit !== "mg") continue;
@@ -41,7 +43,7 @@ export function sheetAmounts(s: Pick<SheetRecord, "drugs" | "bsa">): { amounts: 
       noBsa = true;
       continue;
     }
-    amounts[k] = (amounts[k] || 0) + d.dose / Number(s.bsa);
+    amounts[k] = (amounts[k] || 0) + (d.dose * times) / Number(s.bsa);
   }
   return { amounts, noBsa };
 }
@@ -102,6 +104,9 @@ export function setPrior(prior: Prior, name: string, cnps: string[], cnp: string
   else delete out[k][drug];
   if (!Object.keys(out[k]).length) delete out[k];
   const key = nameKey(name);
+  // fără nume cunoscut (CNP scris direct, pacient încă fără fișă): nicio oglindă pe nume (etapa 6:
+  // apărea un rând fără nume, iar versiunea veche nu o găsea oricum)
+  if (!key) return out;
   const mirror = priorMirror(out, [...new Set([...cnps, cnp])]);
   if (Object.keys(mirror).length) out[key] = mirror;
   else delete out[key];
@@ -294,7 +299,7 @@ export function loadCumulativeContext(storage: Pick<Storage, "getItem"> = localS
   let sheets: SheetRecord[] = [];
   try {
     const v = JSON.parse(storage.getItem("onco_sheets_v1") || "[]");
-    sheets = Array.isArray(v) ? v : [];
+    sheets = Array.isArray(v) ? v.map(cleanSheet).filter((x): x is SheetRecord => !!x) : [];
   } catch {
     sheets = [];
   }

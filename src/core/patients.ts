@@ -74,10 +74,19 @@ export function patientRecord(d: Record<string, any>, regimen?: { id: string; na
   };
 }
 
+/** Etapa 6 (M3): câmpurile de text ale pacientului sunt text (un import cu un CNP numeric oprea căutarea). */
+const TEXT_FIELDS = ["firstName", "lastName", "cnp", "foNumber", "sex", "age", "weight", "weightUnit", "height"] as const;
+export function cleanPatient(p: SavedPatient): SavedPatient {
+  if (TEXT_FIELDS.every((k) => p[k] === undefined || typeof p[k] === "string")) return p;
+  const out = { ...p } as SavedPatient;
+  for (const k of TEXT_FIELDS) if (out[k] !== undefined && typeof out[k] !== "string") (out as unknown as Record<string, unknown>)[k] = out[k] === null ? "" : String(out[k]);
+  return out;
+}
+
 export function loadPatients(store: Pick<Storage, "getItem"> = localStorage): SavedPatient[] {
   try {
     const v = JSON.parse(store.getItem(PATIENTS_KEY) || "[]");
-    return Array.isArray(v) ? v.filter((p) => !!p && typeof p == "object" && typeof p.id == "string" && !!p.id) : [];
+    return Array.isArray(v) ? v.filter((p) => !!p && typeof p == "object" && typeof p.id == "string" && !!p.id).map(cleanPatient) : [];
   } catch {
     return [];
   }
@@ -105,7 +114,7 @@ export function searchPatients(list: SavedPatient[], query: string, max = 8): Sa
   const byCnp = digits.length >= 3 && digits.length >= q.replace(/\s/g, "").length - 1;
   const words = nameKey(q).split(" ").filter(Boolean);
   return list
-    .filter((p) => (byCnp ? p.cnp.includes(digits) : words.every((w) => nameKey(`${p.lastName} ${p.firstName}`).includes(w))))
+    .filter((p) => (byCnp ? String(p.cnp ?? "").includes(digits) : words.every((w) => nameKey(`${p.lastName} ${p.firstName}`).includes(w))))
     .sort((a, b) => b.savedAt - a.savedAt)
     .slice(0, max);
 }

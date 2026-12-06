@@ -19,8 +19,9 @@ Decizia clinică (doze, reduceri, premedicație) rămâne a medicului: verifica�
 - La prima pornire aplicația cere o parolă (minimum 10 caractere) și afișează un COD DE RECUPERARE.
   Notați-l sau tipăriți-l și păstrați-l separat de calculator. Fără parolă și fără cod, datele NU mai
   pot fi deschise de nimeni.
-- Tot ce conține date de pacienți este criptat: stocarea browserului, fișierul de date, copiile
-  zilnice, exportul și copiile automate.
+- Sunt criptate: stocarea browserului, fișierul de date, copiile zilnice, exportul și copiile
+  automate. NU sunt criptate: fișa exportată în Word (are numele și CNP-ul pacientului, inclusiv în
+  numele fișierului) și fișele tipărite. Păstrați-le ca pe orice document medical.
 - Aplicația se blochează la pornire, după 15 minute fără activitate și la butonul „Blochează”
   (stânga jos). Blocarea într-o fereastră le blochează pe toate.
 - „Schimbă parola” (stânga jos): codul de recuperare rămâne același.
@@ -55,6 +56,11 @@ Calcul doze și fișa
   21 de zile sau 400 mg la 42 de zile.
 - Zilele 8 și 15 (cetuximab; paclitaxel + cetuximab): fișe separate, doze modificabile, vizite
   propuse în programator.
+- Dozele cumulative numără fiecare administrare din ciclu (bleomicina din BEP, zilele 2, 9 și 16:
+  de trei ori pe ciclu). Pe fișă, bleomicina apare în unități, iar dozele pe zi (5-FU) în mg/zi.
+- După schimbarea datelor pacientului, dozele salvate nu se mai pot salva din nou fără
+  „Recalculează”. Dacă se schimbă ciclul după generare la o schemă cu doze pe cicluri, fișa se
+  generează din nou.
 - Amivantamab + carboplatin + pemetrexed: dozele după studiul PAPILLON și prospect (variante pe ciclu
   și greutate, cu avertisment la nepotrivire; ciclul 1 cu 350 mg în ziua 1 și restul în ziua 2, pe
   fișă separată, apoi zilele 8 și 15; durata pe zile; diluare 250 mL; amivantamab administrat ultimul).

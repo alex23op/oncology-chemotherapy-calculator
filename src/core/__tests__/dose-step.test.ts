@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CANCER_TYPES } from "../data";
 import { calculateRegimen } from "../dose";
+import { administrationsPerCycle } from "../text";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "../doseStep";
 import { diff, plain, readGolden, withoutO4 } from "./golden";
 
@@ -61,13 +62,14 @@ describe("dose step equals the oracle", () => {
       let want = p.out ?? null;
       // D4: the oracle divided bleomycin by BSA; expected now = the oracle's row with planned in absolute units.
       if (want && want.rows.some((r: any) => r.key === "Bleomycin")) {
-        const units = X.filter((L) => /bleomycin/i.test(L.drug.name) && !L.pendingChoice && L.finalDose > 0 && L.drug.unit !== "AUC").reduce((a, L) => a + L.finalDose, 0);
+        // etapa 6 (decizia utilizatorului): fiecare administrare din ciclu (BEP: zilele 2, 9, 16 → × 3)
+        const units = X.filter((L) => /bleomycin/i.test(L.drug.name) && !L.pendingChoice && L.finalDose > 0 && L.drug.unit !== "AUC").reduce((a, L) => a + L.finalDose * administrationsPerCycle(L.drug.day), 0);
         want = clone(want);
         const r = want.rows.find((x: any) => x.key === "Bleomycin");
         const total = r.done + r.prior + units;
         Object.assign(r, { planned: Math.round(units * 10) / 10, total: Math.round(total * 10) / 10 });
         if (r.limit) Object.assign(r, { pct: Math.round((total / r.limit) * 100), over: total > r.limit });
-        expect(r.planned, "bleomycin planned = units on the sheet (30; 24 when edited to 80%)").toBe(p.edited ? 24 : 30);
+        expect(r.planned, "bleomycin planned = units on the sheet (30; 24 when edited to 80%)").toBe(p.edited ? 72 : 90);
       }
       diff(got, want, `${p.regimen} ${JSON.stringify(p.d)} I=${p.I} p=${p.p}`, errors);
     }
@@ -89,7 +91,9 @@ describe("dose step equals the oracle", () => {
         confirm: (m) => (confirms.push(m), c.input.confirm !== false),
       });
       const messages = r.ok ? ["success: Fișa de tratament a fost generată cu succes"] : "error" in r ? ["error: " + r.error] : [];
-      diff(messages, c.messages, `${c.label} messages`, errors);
+      // etapa 6 (auditul final, C1): dozele vechi nu se mai pot „salva din nou”; doar „Recalculează”
+      const wantMsgs = (c.messages as string[]).map((m) => m.replace(" sau salvează din nou dozele înainte", " înainte"));
+      diff(messages, wantMsgs, `${c.label} messages`, errors);
       diff(confirms, c.confirms, `${c.label} confirms`, errors);
       diff(plain(r.ok ? r.sheet : null), c.sheet, `${c.label} sheet`, errors);
     }

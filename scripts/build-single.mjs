@@ -16,6 +16,23 @@ const vault = fs.readFileSync(path.join(root, "src/vault/vault.js"), "utf8");
 if (scriptClose.test(vault)) throw new Error("vault.js contains </script");
 html = html.replace("<!--VAULT-->", () => `<script>${vault}</script>`);
 
+// L3 (etapa 6): politica de conținut – fără rețea, fără scripturi sau stiluri din afară, fără eval.
+// Aplicația e un singur fișier: scripturile și stilurile sunt în pagină, imaginile ca data:/blob:.
+const CSP = [
+  "default-src 'none'",
+  "script-src 'unsafe-inline'",
+  "style-src 'unsafe-inline'",
+  "img-src data: blob:",
+  "font-src data:",
+  "connect-src 'none'",
+  "frame-src 'self' about: blob: data:",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+const CHARSET = /<meta charset="UTF-8" \/>/i;
+if (!CHARSET.test(html)) throw new Error("index.html fără <meta charset>");
+html = html.replace(CHARSET, (m) => `${m}\n    <meta http-equiv="Content-Security-Policy" content="${CSP}">`);
+
 html = html.replace(/<script type="module" crossorigin src="\.\/([^"]+)"><\/script>/g, (_, f) => {
   const js = fs.readFileSync(path.join(dir, f), "utf8");
   if (scriptClose.test(js)) throw new Error(`${f} contains </script`);

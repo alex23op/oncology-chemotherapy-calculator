@@ -33,3 +33,20 @@ export function toIsoDay(v: unknown): string {
   const d = v ? new Date(v as string | number) : null;
   return d && !isNaN(+d) ? isoDate(d.getFullYear(), d.getMonth(), d.getDate()) : "";
 }
+
+/**
+ * Câte administrări are un medicament într-un ciclu, după ziua din schemă: „Day 1” → 1,
+ * „Days 2,9,16” → 3, „Days 1-3” → 3. Altceva („Daily”, „Continuous”) → 1. Folosit la dozele
+ * cumulative (etapa 6: bleomicina din BEP, zilele 2, 9 și 16, se număra o singură dată).
+ */
+export function administrationsPerCycle(day: unknown): number {
+  const m = String(day ?? "").match(/^\s*Days?\s+([\d\s,–-]+)\s*$/i);
+  if (!m) return 1;
+  let n = 0;
+  for (const part of m[1].split(",")) {
+    const r = part.trim().match(/^(\d+)\s*[-–]\s*(\d+)$/);
+    if (r) n += Math.max(1, Number(r[2]) - Number(r[1]) + 1);
+    else if (/^\d+$/.test(part.trim())) n += 1;
+  }
+  return n || 1;
+}

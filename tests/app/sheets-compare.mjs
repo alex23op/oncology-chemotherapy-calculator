@@ -67,6 +67,16 @@ function goldenWithTranslations(text, reg) {
       const re = new RegExp(`(^|\t|\n)${esc(d.notes)}(?= · |\t|\n|$)`, "g");
       t = t.replace(re, (_, p) => p + CLIN.drugNotes[d.notes]);
     }
+    // etapa 6 (decizia utilizatorului): unitățile pe fișă – „unități” la bleomicină, „/zi” la dozele pe zi
+    if (d.unit === "units" || /\/day$/.test(String(d.unit || ""))) {
+      const oldU = String(d.unit), newU = d.unit === "units" ? "unități" : oldU.replace(/\/day$/, "/zi");
+      const finalU = d.unit === "units" ? "unități" : "mg/zi";
+      const head = `${d.dosage} ${oldU}`;
+      // fișa tipărită: „\tdoză schemă\tdoză finală mg\t” pe același rând
+      t = t.replace(new RegExp(`\\t${esc(head)}\\t(\\d+(?:\\.\\d+)?) mg\\t`, "g"), (_, x) => `\t${d.dosage} ${newU}\t${x} ${finalU}\t`);
+      // Word: doza schemei și doza finală pe rânduri separate
+      t = t.replace(new RegExp(`(^|\\n)${esc(head)}\\n(\\d+(?:\\.\\d+)?) mg(?=\\n|$)`, "g"), (_, p, x) => `${p}${d.dosage} ${newU}\n${x} ${finalU}`);
+    }
     if (d.administrationDuration) {
       const a = oldDur(d.administrationDuration), b = newDur(d.administrationDuration);
       if (a !== b) t = t.split(`\t${a}\t`).join(`\t${b}\t`).split(`\n${a}\n`).join(`\n${b}\n`);

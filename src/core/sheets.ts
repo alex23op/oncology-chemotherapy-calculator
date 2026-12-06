@@ -9,10 +9,23 @@ export const MAX_SHEETS = 500;
 
 type Store = Pick<Storage, "getItem" | "setItem">;
 
+/**
+ * O fișă citită din stocare sau dintr-un fișier importat (etapa 6, M3): fără fișele care nu sunt
+ * obiecte și fără medicamentele care nu au nume (un import greșit oprea programatorul și lista
+ * pentru farmacie). Fișele bune rămân neschimbate.
+ */
+export function cleanSheet(s: unknown): SheetRecord | null {
+  if (!s || typeof s !== "object" || Array.isArray(s)) return null;
+  const r = s as SheetRecord & Record<string, unknown>;
+  if (!Array.isArray(r.drugs)) return { ...r, drugs: [] } as SheetRecord;
+  const ok = r.drugs.every((d) => d && typeof d === "object" && typeof (d as { name?: unknown }).name === "string");
+  return ok ? r : ({ ...r, drugs: r.drugs.filter((d) => d && typeof d === "object" && typeof (d as { name?: unknown }).name === "string") } as SheetRecord);
+}
+
 export function loadSheets(storage: Store = localStorage): SheetRecord[] {
   try {
     const v = JSON.parse(storage.getItem(SHEETS_KEY) || "[]");
-    return Array.isArray(v) ? v : [];
+    return Array.isArray(v) ? v.map(cleanSheet).filter((s): s is SheetRecord => !!s) : [];
   } catch {
     return [];
   }

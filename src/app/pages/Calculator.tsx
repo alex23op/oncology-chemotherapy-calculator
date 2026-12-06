@@ -9,7 +9,7 @@ import { Info } from "lucide-react";
 import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
 import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
-import { IN_TO_CM, patientIdentity, weightKg } from "@/core/patient";
+import { IN_TO_CM, fullName, patientIdentity, weightKg } from "@/core/patient";
 import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
 import { Button } from "@/components/ui/button";
@@ -260,6 +260,15 @@ function WizardContent() {
     if (!treatment) return treatment;
     const pd = state.patientData;
     if (!pd) return treatment;
+    // Etapa 6 (auditul final): fișa e a pacientului pentru care a fost generată. Cu alt pacient în
+    // formular (de exemplu următorul, după „Gata”), nu se mai salvează și nu se mai propune nimic
+    // pentru pacientul anterior.
+    const who = patientIdentity({ cnp: pd.cnp, fullName: pd.fullName || fullName(pd.firstName || "", pd.lastName || "") });
+    if (who && who !== patientIdentity(treatment.patient)) return null;
+    // Ciclul schimbat după generare, la o schemă cu doze care depind de ciclu (încărcare/întreținere,
+    // variantele de amivantamab): fișa trebuie generată din nou la „Calcul doze”.
+    const newCycle = Number(pd.cycleNumber) || 0;
+    if (newCycle && newCycle !== (Number(treatment.patient?.cycleNumber) || 1) && cycleDependent(treatment.regimen)) return null;
     return {
       ...treatment,
       patient: {
@@ -270,6 +279,21 @@ function WizardContent() {
       },
     };
   }, [treatment, state.patientData]);
+
+  // Etapa 6: când fișa nu mai e valabilă pentru ciclul ales, medicul află de ce
+  const cycleBlocked = !!treatment && !sheet && !!state.patientData && (() => {
+    const pd = state.patientData;
+    const who = patientIdentity({ cnp: pd.cnp, fullName: pd.fullName || fullName(pd.firstName || "", pd.lastName || "") });
+    return (!who || who === patientIdentity(treatment.patient)) && Number(pd.cycleNumber) !== (Number(treatment.patient?.cycleNumber) || 1);
+  })();
+  useEffect(() => {
+    if (cycleBlocked)
+      radixToast({
+        variant: "destructive",
+        title: "Generați din nou fișa",
+        description: "Ciclul s-a schimbat după generarea fișei, iar dozele acestei scheme depind de ciclu. Fișa nu se salvează până nu o generați din nou la „Calcul doze”.",
+      });
+  }, [cycleBlocked]);
 
   const mainSavedAt = useRef(0);
   /** Salvează fișele zilelor 8/15, legate de vizitele lor (dacă sunt propuse). */
@@ -703,6 +727,13 @@ function WizardContent() {
         </div>
       </div>
     </main>
+  );
+}
+
+/** Schema are doze care depind de ciclu: încărcare/întreținere sau variante legate de ciclu. */
+function cycleDependent(regimen: { drugs?: { dosage?: unknown; variants?: { cycleFrom?: number; cycleTo?: number }[] }[] } | null | undefined): boolean {
+  return (regimen?.drugs || []).some(
+    (d) => choiceSpecFor({ dosage: String(d.dosage ?? "") })?.kind === "loading" || (d.variants || []).some((v) => v.cycleFrom !== undefined || v.cycleTo !== undefined),
   );
 }
 

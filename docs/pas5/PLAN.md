@@ -201,6 +201,7 @@ Punctele LOW rămase din audit (L2, L4, L5, L6, L7, L9, L11). M5 rămâne neschi
 - Lansatorul `.bat` și `CITESTE-MA.txt`.
 - Auditul independent final pe tot codul.
 - **Testele dumneavoastră, o singură dată, pe versiunea finală.** Apoi pull request-ul în `main`.
+- **Stare (06.12.2026):** pachetul final, testele și auditul final sunt gata ([ETAPA-6.md](ETAPA-6.md)); urmează testul utilizatorului.
 
 ## Estimare
 

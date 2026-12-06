@@ -26,6 +26,36 @@
     }
     if (a !== b) out.push(path + ": " + safe(a) + " != " + safe(b));
   }
+  // Etapa 6 (decizia utilizatorului): fiecare administrare din ciclu contează la dozele cumulative
+  // („Days 2,9,16” → de 3 ori). Versiunea veche număra o dată; pentru comparație, fișa dată versiunii
+  // vechi are câte un rând pentru fiecare zi (scris aici independent de implementare).
+  function timesOf(day) {
+    const m = String(day == null ? "" : day).match(/^\s*Days?\s+([\d\s,–-]+)\s*$/i);
+    if (!m) return 1;
+    let n = 0;
+    for (const part of m[1].split(",")) {
+      const p = part.trim(), r = p.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+      if (r) n += Math.max(1, +r[2] - +r[1] + 1); else if (/^\d+$/.test(p)) n += 1;
+    }
+    return n || 1;
+  }
+  // Tot din etapa 6: o doză scrisă ca text („50”, doar în date stricate) se adună ca număr; versiunea
+  // veche o lipea ca text („0” + „50” = „050”), deci versiunii vechi i se dă numărul.
+  const num = (d) => (d && typeof d.dose === "string" && d.dose.trim() !== "" && isFinite(+d.dose) ? Object.assign({}, d, { dose: +d.dose }) : d);
+  function perDay(s) {
+    if (!s || typeof s !== "object" || !Array.isArray(s.drugs)) return s;
+    if (!s.drugs.some((d) => (d && timesOf(d.day) > 1) || (d && typeof d.dose === "string"))) return s;
+    return Object.assign({}, s, { drugs: s.drugs.flatMap((d) => Array.from({ length: d ? timesOf(d.day) : 1 }, () => num(d))) });
+  }
+  // M3 (etapa 6): fișele citite din stocare se curăță: fără medicamente fără nume, „drugs” mereu listă.
+  const okDrug = (d) => !!d && typeof d === "object" && typeof d.name === "string";
+  function cleanCtx(ctx) {
+    if (!ctx || !Array.isArray(ctx.sheets)) return ctx;
+    const sheets = ctx.sheets
+      .filter((x) => x && typeof x === "object" && !Array.isArray(x))
+      .map((x) => (!Array.isArray(x.drugs) ? Object.assign({}, x, { drugs: [] }) : x.drugs.every(okDrug) ? x : Object.assign({}, x, { drugs: x.drugs.filter(okDrug) })));
+    return Object.assign({}, ctx, { sheets });
+  }
   function safe(v) { try { return typeof v === "function" ? "fn" : JSON.stringify(v)?.slice(0, 300); } catch { return String(v); } }
   function run(f) { try { return { v: f() }; } catch (e) { return { err: String(e && e.message || e).slice(0, 80) }; } }
   function cmp(name, o, c, input, stats, fails) {
@@ -246,7 +276,7 @@
       // matchSheet
       for (const a of appts) cmp("matchSheet", run(() => O.Rx(sheets, a)), run(() => C.sheets.matchSheet(sheets, a, { legacy: true })), [a, sheets.length], stats, fails);
       // sheetAmounts
-      for (const s of sheets) cmp("sheetAmounts", run(() => O.Ix(s)), run(() => C.cumulative.sheetAmounts(s)), s, stats, fails);
+      for (const s of sheets) cmp("sheetAmounts", run(() => O.Ix(perDay(s))), run(() => C.cumulative.sheetAmounts(s)), s, stats, fails);
       for (const n of drugNames.concat(["", null, "Mitoxantron", "LIPOSOMAL doxorubicin"])) cmp("cumulativeKey", run(() => O.C_(n)), run(() => C.cumulative.cumulativeKey(n)), n, stats, fails);
       for (const k of ["Doxorubicin", "Idarubicin", "Bleomycin", "Oxaliplatin", "Mitomycin C", "Cisplatin", "constructor"]) cmp("effectiveLimit", run(() => O.L$(k, limits)), run(() => C.cumulative.effectiveLimit(k, limits)), [k, limits], stats, fails);
       // cumulative (calculator copy j$)
@@ -259,7 +289,7 @@
       const withForAppt = chance(0.4) && appts.length;
       if (withForAppt) o.forAppt = pick(appts);
       const cod = pick(names);
-      const ro = run(() => O.j$(ctx, cod, o)), rc = run(() => C.cumulative.cumulativeFor(ctx, cod, { ...o, legacy: true }));
+      const ro = run(() => O.j$(Object.assign({}, ctx, { sheets: (ctx.sheets || []).map(perDay) }), cod, o)), rc = run(() => C.cumulative.cumulativeFor(ctx, cod, { ...o, legacy: true }));
       cmp(withForAppt && !o.cnp ? "cumulativeFor(calc j$, forAppt no cnp: D3 zone)" : "cumulativeFor(calc j$)", ro, rc, { cod, o, appts, sheets, prior, limits }, stats, fails);
       // calea folosită de aplicație (fără `legacy`): identică cu versiunea veche acolo unde O2 și O4 nu
       // intră în joc (nicio fișă pe alt nume, fără CNP dat; avertismentele O4 nu se compară)
@@ -303,7 +333,7 @@
       const vals = [undefined, "", "null", "[]", "{}", "garbage", "5", '"str"', JSON.stringify([{ id: "a1", tip: "Cură" }]), JSON.stringify({ a: 1 }), "true"];
       const m = { onco_programator_v1: pick(vals), onco_sheets_v1: pick(vals), onco_programator_v1_lim: pick(vals), onco_programator_v1_prior: pick(vals) };
       const st = { getItem: (k) => (m[k] === undefined ? null : m[k]), setItem: () => {} };
-      cmp("loadCumulativeContext", run(() => O.F$(st)), run(() => C.cumulative.loadCumulativeContext(st, { legacy: true })), m, stats, fails);
+      cmp("loadCumulativeContext", run(() => cleanCtx(O.F$(st))), run(() => C.cumulative.loadCumulativeContext(st, { legacy: true })), m, stats, fails);
     }
     return { stats, fails, d1 };
   };

@@ -196,13 +196,21 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     [],
   );
 
+  // Etapa 6 (auditul final, C1): cu datele pacientului schimbate după salvare, dozele salvate nu se
+  // mai pot salva din nou ca fiind la zi (ar fi primit noile date fără să fie recalculate); doar
+  // „Recalculează”.
+  const staleRefused = () => {
+    toast.error("Datele pacientului s-au schimbat după salvarea dozelor. Apasă întâi „Recalculează”.");
+  };
   const saveEdits = () => {
+    if (stale) return staleRefused();
     setSaved(draft);
     setSavedInputs(inputsKey);
     setEditing(false);
     toast.success(tr("doseCalculator.editsSaved", "Modificările au fost salvate cu succes"));
   };
   const saveDoses = () => {
+    if (stale) return staleRefused();
     const lines = editing ? draft : (saved ?? computed);
     setSaved(lines);
     setSavedInputs(inputsKey);
@@ -217,6 +225,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     setEditing(false);
   };
   const startEdit = () => {
+    if (stale) return staleRefused();
     setDraft(saved ?? computed);
     setEditing(true);
   };
@@ -270,7 +279,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           {tr("doseCalculator.cancel", "Anulează")}
         </Button>
       )}
-      <Button variant={editing ? "default" : "outline"} size="sm" onClick={editing ? saveEdits : startEdit} className="flex items-center gap-1">
+      <Button variant={editing ? "default" : "outline"} size="sm" onClick={editing ? saveEdits : startEdit} disabled={stale} className="flex items-center gap-1">
         {editing ? <Save className="h-4 w-4" /> : <SquarePen className="h-4 w-4" />}
         {editing ? tr("doseCalculator.save", "Salvează") : tr("doseCalculator.edit", "Editează")}
       </Button>
@@ -639,7 +648,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
         <div className="flex flex-col sm:flex-row gap-2 sm:justify-end pt-4 border-t">
           {editButtons}
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={saveDoses} className="flex items-center gap-1" data-testid="save-doses">
+            <Button variant="outline" size="sm" onClick={saveDoses} disabled={stale} className="flex items-center gap-1" data-testid="save-doses">
               <Save className="h-4 w-4" />
               {tr("doseCalculator.saveDoses", "Salvează dozele")}
             </Button>

@@ -4,6 +4,7 @@
 import { cumulativeFor, cumulativeKey, type CumulativeContext } from "./cumulative";
 import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
+import { administrationsPerCycle } from "./text";
 import { patientIdentity, validatePatientSafe } from "./patient";
 import type { DrugCalculation, Regimen } from "./types";
 
@@ -83,7 +84,9 @@ export function plannedCumulative(
     if (!k || S.pendingChoice || !(S.finalDose > 0) || S.drug.unit === "AUC") return;
     // D4 (O14, confirmed 04.12.2026): bleomycin counts in absolute units, as everywhere else.
     const abs = CUMULATIVE_DRUGS.find((c) => c.key === k)?.abs;
-    planned[k] = (planned[k] || 0) + (abs ? S.finalDose : S.finalDose / bsa);
+    // fiecare administrare din ciclu (etapa 6: bleomicina în zilele 2, 9, 16)
+    const times = administrationsPerCycle(S.drug.day);
+    planned[k] = (planned[k] || 0) + (abs ? S.finalDose : S.finalDose / bsa) * times;
   });
   if (!Object.keys(planned).length) return null;
   try {
@@ -166,7 +169,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   if (g.stale)
     return {
       ok: false,
-      error: "Datele pacientului s-au schimbat după salvarea dozelor. Apasă „Recalculează” sau salvează din nou dozele înainte de a genera fișa.",
+      error: "Datele pacientului s-au schimbat după salvarea dozelor. Apasă „Recalculează” înainte de a genera fișa.",
     };
   if (!validatePatientSafe(d).isValid) return { ok: false, error: "Datele pacientului au erori. Corectează-le în pasul „Date pacient”." };
   const missing = (g.shown || []).filter((q) => q.selected !== false && !(Number(q.finalDose) > 0)).map((q) => dn(q.drug.name));
