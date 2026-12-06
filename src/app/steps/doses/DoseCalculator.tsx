@@ -27,7 +27,6 @@ import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import type { DrugCalculation, Regimen } from "@/core/types";
 import { usePersistence } from "../../state/persistence";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 type Line = DrugCalculation & { volumeChosen?: boolean };
 
 export interface DoseCalculatorProps {
@@ -92,7 +91,6 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
 
   const computed: Line[] = useMemo(
     () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s, creatinineMgDl: crMgDl }, choices, cycle) : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [t, p, n, i, s, choices, cycle, crMgDl],
   );
 

@@ -15,8 +15,10 @@
     "test:dom": "node tests/oracle/dom-compare.mjs dist-single/oncologie.html",
     "test:app": "node tests/app/patient-form.mjs dist-single/oncologie.html && node tests/app/doses-treatment.mjs dist-single/oncologie.html",
     "test:sheets": "node tests/app/sheets-compare.mjs dist-single/oncologie.html",
+    "release": "npm run -s build && node scripts/release.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc -p tsconfig.vault.json",
     "test:vault": "node tests/app/stage4-compare.mjs dist-single/oncologie.html && node tests/app/vault-stage4.mjs dist-single/oncologie.html",
+    "test:rollback": "node tests/app/rollback.mjs dist-single/oncologie.html",
     "test:stage5": "node tests/app/stage5.mjs dist-single/oncologie.html",
     "test:scheduler": "node tests/app/stage3-compare.mjs dist-single/oncologie.html && node tests/app/scheduler-stage3.mjs dist-single/oncologie.html"
   },

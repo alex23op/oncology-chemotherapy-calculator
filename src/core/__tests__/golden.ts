@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 // Helpers to compare results with the oracle goldens (tests/golden).
 import fs from "node:fs";
 import path from "node:path";

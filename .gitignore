@@ -29,3 +29,6 @@ tests/oracle/.cache/
 # stage 2 build output
 .build/
 dist-single/
+
+# pachetul pentru utilizator (npm run release)
+release/

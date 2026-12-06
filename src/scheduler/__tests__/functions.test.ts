@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- datele de referință sunt JSON netipizat */
+ 
 // Funcțiile programatorului (src/scheduler) față de versiunea actuală: aceleași apeluri ca în
 // tests/oracle/gen-golden-scheduler.mjs, cu rezultatele din tests/golden/scheduler.
 import { describe, expect, it } from "vitest";

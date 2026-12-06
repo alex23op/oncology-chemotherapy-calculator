@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 import { describe, expect, it } from "vitest";
 import { CANCER_TYPES, REGIMEN_CHANGES, originalCancerTypes, CUMULATIVE_DRUGS, DRUG_LIMITS, LIMIT_CHANGES, LIMIT_VALUES_AT_LOAD, VALIDATION_LIMITS, withOriginalLimits } from "../data";
 import supportive from "../data/supportive-catalog.json";

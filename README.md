@@ -3,8 +3,9 @@
 Aplicație offline, într-un singur fișier HTML (`oncologie.html`), în limba română. Datele
 rămân pe calculatorul utilizatorului, criptate cu parolă.
 
-> Rescrierea este în curs (ramura `pas5-rescriere`). Planul și deciziile sunt în
-> [`docs/pas5/PLAN.md`](docs/pas5/PLAN.md). Până la etapa 6 se folosește versiunea actuală.
+> Versiunea rescrisă (pasul 5). Planul și deciziile sunt în [`docs/pas5/PLAN.md`](docs/pas5/PLAN.md)
+> și în documentele etapelor din `docs/pas5`; instrucțiunile pentru utilizator în
+> [`distrib/CITESTE-MA.txt`](distrib/CITESTE-MA.txt).
 
 ## Structura
 
@@ -13,7 +14,9 @@ rămân pe calculatorul utilizatorului, criptate cu parolă.
 | `src/core` | Nucleul clinic: calculul dozelor, BSA, clearance, limite, fișe, doze cumulate, pacienți salvați. Testat față de versiunea actuală. |
 | `src/core/data` | Datele clinice (scheme, limite, reguli renale, traduceri verificate) în fișiere JSON. |
 | `src/app` | Interfața (React): antetul, asistentul în 6 pași, pagina programatorului. |
-| `src/legacy` | Seiful și programatorul, copiate neschimbate din versiunea actuală (se rescriu în etapele 3 și 4). |
+| `src/scheduler` | Programatorul (TypeScript, în iframe), cu aceleași module de date ca restul aplicației. |
+| `src/vault` | Seiful: criptarea datelor cu parolă și cod de recuperare (JavaScript cu verificare de tipuri). |
+| `distrib` | Lansatorul `Porneste Onco-Cal.bat` și `CITESTE-MA.txt` pentru pachetul utilizatorului. |
 | `src/components/ui` | Componentele de bază ale interfeței (butoane, câmpuri, ferestre). |
 | `tests/oracle` | Versiunea actuală (oracolul) și testele care compară aplicația nouă cu ea. |
 | `docs/pas5` | Planul, deciziile și documentele fiecărei etape. |
@@ -27,6 +30,14 @@ npm run test:core:diff # nucleul comparat cu versiunea actuală pe cazuri aleato
 npm run build          # construiește dist-single/oncologie.html
 npm run test:dom       # ecranele comparate cu versiunea actuală (după build)
 npm run test:compat    # compatibilitatea datelor (seif, import, export)
+npm run test:app       # formularul, dozele, fișele (după build)
+npm run test:sheets    # fișa tipărită și Word, toate schemele, față de versiunea actuală
+npm run test:scheduler # programatorul (etapa 3)
+npm run test:vault     # seiful și fișierul de date (etapa 4)
+npm run test:stage5    # punctele minore din audit (etapa 5)
+npm run test:rollback  # versiunea actuală citește tot ce scrie versiunea nouă (regula 6)
+npm run typecheck      # verificarea tipurilor (aplicația și seiful)
+npm run release        # pachetul pentru utilizator: release/Onco-Cal.zip
 ```
 
 Testele care deschid aplicația în browser folosesc Chrome (`/usr/bin/google-chrome` sau

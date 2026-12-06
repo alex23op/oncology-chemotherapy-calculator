@@ -15,6 +15,7 @@ fs.symlinkSync(path.join(repo, "node_modules"), path.join(tmp, "node_modules"));
 const root = path.join(tmp, "src/core/");
 // Mutants known to be equivalent (no observable change with the current data), with the reason.
 const EQUIVALENT = {
+  "if (va && vb && va !== vb) return va > vb;": "only reached when va !== vb, where > and >= agree (the >= mutant); the deletion mutant is killed",
   "if (crcl < lim.renalAdjustment.crclThreshold) {": "every band's max equals or is below the threshold",
   "if (lo && crcl < lo && suggested === calculated)": "at CrCl = lo a band applies, so suggested != calculated",
   "sex <= 6 ? [2000 + yy] : [1900 + yy, 2000 + yy]": "for yy 01-99, 19yy and 20yy are both leap or both not; for 00 only 2000 is leap, so 1900 never adds a valid date",
@@ -118,6 +119,17 @@ const M = [
   ["sheetView.ts", "fixed(t.bsa, 2)", "fixed(t.bsa, 1)"],
   ["sheetView.ts", 'if (/^(no-solvent|no solvent|none)$/i.test(e)) return "fără solvent";', ""],
   ["sheetView.ts", '${v.day > 1 ? ` · Ziua ${v.day}` : ""}', ""],
+  // --- etapele 4-6: versiunea programărilor (M7), limitele dozei (L2), zilele suplimentare pe unități
+  ["appointments.ts", "if (va && vb && va !== vb) return va > vb;", ""],
+  ["appointments.ts", "if (v != null && +a.v > 0) return +a.v <= +v;", "if (v != null && +a.v > 0) return +a.v < +v;"],
+  ["appointments.ts", "return t >= (+a.upd || 0);", "return t > (+a.upd || 0);"],
+  ["doseStep.ts", "const q = Math.min(1e6, Math.max(0, parseFloat(value) || 0));", "const q = parseFloat(value) || 0;"],
+  ["doseStep.ts", "const q = Math.min(100, Math.max(-100, parseFloat(value) || 0));", "const q = Math.max(-100, parseFloat(value) || 0);"],
+  ["dose.ts", "const per = /\\/m²/.test(unit) ? bsa : /\\/kg/.test(unit) ? weight : 1;", "const per = bsa;"],
+  ["dose.ts", 'const dosage = typeof own === "number" && own > 0 ? own : maint;', "const dosage = maint;"],
+  ["dose.ts", 'if (weight > 0 && typeof v.maxWeight === "number" && weight >= v.maxWeight)', 'if (weight > 0 && typeof v.maxWeight === "number" && weight > v.maxWeight)'],
+  ["dose.ts", 'if (cycle > 0 && typeof v.cycleTo === "number" && cycle > v.cycleTo)', 'if (cycle > 0 && typeof v.cycleTo === "number" && cycle > v.cycleTo + 1)'],
+  ["dose.ts", '...(variant.durations?.["1"] ? { administrationDuration: variant.durations["1"] } : {})', ""],
 ];
 // Baseline: the unmutated copy must pass both, otherwise every mutant would look "killed".
 execSync("npx vitest run --config vitest.core.config.ts", { cwd: tmp, stdio: "pipe" });

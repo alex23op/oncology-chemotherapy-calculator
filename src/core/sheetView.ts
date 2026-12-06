@@ -94,6 +94,7 @@ function personName(first = "", last = ""): string {
   return !n && !r ? "" : n ? (r ? `${r} ${n}` : n) : r;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- fișele vechi salvate au forme diferite
 type Any = Record<string, any>;
 
 export interface PremedRow {

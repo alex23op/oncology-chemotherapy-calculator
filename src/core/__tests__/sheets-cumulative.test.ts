@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 import { describe, expect, it } from "vitest";
 import { cumulativeFor, cumulativeKey, describeCumulativeRow, effectiveLimit, sheetAmounts } from "../cumulative";
 import { buildSheetRecord, matchSheet, pruneSheets, upsertSheet } from "../sheets";

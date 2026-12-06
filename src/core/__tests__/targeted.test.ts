@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- golden JSON is untyped test data */
 // Boundary cases found by the mutation check (tests/oracle/mutants.mjs); expected values from the oracle.
 import { describe, expect, it } from "vitest";
 import { CANCER_TYPES } from "../data";

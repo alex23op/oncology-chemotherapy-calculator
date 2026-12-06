@@ -265,6 +265,8 @@ describe("Amivantamab + carboplatin + pemetrexed după PAPILLON (06.12.2026)", (
     expect(at("c1-u80", 80, 1)).toMatch(/80 kg/);
     expect(at("c1-o80", 79, 1)).toMatch(/sub 80 kg/);
     expect(at("c1-u80", 70, 3)).toMatch(/ciclul 3/);
+    expect(at("c1-u80", 70, 2)).toMatch(/ciclul 2 este după ciclul 1/);
+    expect(at("c2-u80", 70, 2)).toBeUndefined();
     expect(at("c3-u80", 70, 2)).toMatch(/ciclul 2/);
     expect(at("c3-u80", 70, 7)).toBeUndefined();
   });

@@ -25,5 +25,17 @@ export default tseslint.config(
       ],
       "@typescript-eslint/no-unused-vars": "off",
     },
-  }
+  },
+  // Programatorul: cod preluat din versiunea actuală (scheduler.js), verificat de TypeScript și de
+  // testele etapei 3; „var” și blocurile catch goale rămân așa (o schimbare automată ar muta
+  // vizibilitatea variabilelor într-un fișier de 1.900 de rânduri, fără câștig pentru utilizator).
+  {
+    files: ["src/scheduler/**/*.ts"],
+    rules: { "no-var": "off", "no-empty": ["error", { allowEmptyCatch: true }] },
+  },
+  // Testele: datele de referință au forme libere
+  {
+    files: ["src/**/__tests__/**/*.ts"],
+    rules: { "@typescript-eslint/no-explicit-any": "off" },
+  },
 );

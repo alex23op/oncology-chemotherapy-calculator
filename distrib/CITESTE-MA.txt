@@ -1,0 +1,99 @@
+Onco-Cal – calculator de doze și programator pentru oncologie (versiune alpha)
+==========================================================================
+
+Aplicația rulează doar pe calculatorul dumneavoastră, fără internet, și nu trimite nimic nicăieri.
+Decizia clinică (doze, reduceri, premedicație) rămâne a medicului: verificați fiecare fișă.
+
+
+1. Pornirea
+-----------
+- Păstrați în același folder: oncologie.html și „Porneste Onco-Cal.bat”.
+- Porniți aplicația cu dublu-click pe „Porneste Onco-Cal.bat”. Ea se deschide într-un profil de
+  browser separat (Chrome sau Edge), folosit doar pentru aplicație. Datele stau în acel profil.
+- Folosiți mereu lansatorul. Deschisă direct (dublu-click pe oncologie.html), aplicația pornește în
+  profilul obișnuit al browserului și NU vede datele salvate prin lansator.
+
+
+2. Parola și codul de recuperare
+--------------------------------
+- La prima pornire aplicația cere o parolă (minimum 10 caractere) și afișează un COD DE RECUPERARE.
+  Notați-l sau tipăriți-l și păstrați-l separat de calculator. Fără parolă și fără cod, datele NU mai
+  pot fi deschise de nimeni.
+- Tot ce conține date de pacienți este criptat: stocarea browserului, fișierul de date, copiile
+  zilnice, exportul și copiile automate.
+- Aplicația se blochează la pornire, după 15 minute fără activitate și la butonul „Blochează”
+  (stânga jos). Blocarea într-o fereastră le blochează pe toate.
+- „Schimbă parola” (stânga jos): codul de recuperare rămâne același.
+- „Am uitat parola” (pe ecranul de deblocare): codul de recuperare și o parolă nouă.
+- Mai multe calculatoare care folosesc același fișier de date trebuie să aibă ACEEAȘI parolă.
+
+
+3. Fișierul de date și copiile
+------------------------------
+- Programări -> „Fișier nou”: alegeți unde se salvează datele. De atunci, fiecare modificare se scrie
+  automat în fișier. După repornirea browserului apăsați „Reconectează fișierul”. Pe alt calculator:
+  „Deschide fișier”.
+- Dacă fișierul diferă de browser, alegeți: Combină (recomandat) / Folosește fișierul / Folosește
+  datele din browser.
+- Copii zilnice într-un folder (Programări -> Copii de siguranță): pe lângă copia zilei, prima copie
+  a zilei se păstrează separat (programari-AAAA-LL-ZZ-prima.json), ca o greșeală făcută peste zi să nu
+  șteargă și copia de dimineață.
+- Faceți periodic și un Export (Programări -> Export).
+
+
+4. Ce e nou în această versiune
+-------------------------------
+Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ecranele și pașii sunt
+aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
+nicio pregătire. Schimbările pe care le vedeți:
+
+Calcul doze și fișa
+- Aplicația este doar în română: numele medicamentelor, ziua și durata administrării, diluția,
+  riscul emetogen, avertismentele limitelor de doză, notele medicamentelor, programul schemei și
+  descrierile schemelor (traduceri verificate de medic). Selectorul de limbă a fost scos.
+- Cetuximab săptămânal sau la 2 săptămâni (alegere la „Calcul doze”); pembrolizumab 200 mg la
+  21 de zile sau 400 mg la 42 de zile.
+- Zilele 8 și 15 (cetuximab; paclitaxel + cetuximab): fișe separate, doze modificabile, vizite
+  propuse în programator.
+- Amivantamab + carboplatin + pemetrexed: dozele după studiul PAPILLON și prospect (variante pe ciclu
+  și greutate, cu avertisment la nepotrivire; ciclul 1 cu 350 mg în ziua 1 și restul în ziua 2, pe
+  fișă separată, apoi zilele 8 și 15; durata pe zile; diluare 250 mL; amivantamab administrat ultimul).
+- Studiile citate în descrierile schemelor au fost verificate; cinci au fost corectate.
+- Volumul de solvent se alege la „Calcul doze”; fișa și verificarea concentrației îl folosesc.
+- Limitele: paclitaxel la 3 săptămâni 200 mg/m²; fără alarme false la niraparib și la rotunjire.
+- Greutatea reală, cu avertisment la IMC peste 30.
+- Doza finală nu mai poate fi negativă, iar reducerea nu poate trece de 100%.
+- Formularul neterminat se reia singur după deblocare (înainte se pierdea dacă fusese modificat în
+  ultimele 5 minute).
+
+Dozele cumulative
+- Dozele anterioare (din afara aplicației) se leagă de CNP-ul pacientului. La pacienții cu același
+  nume, aplicația întreabă o singură dată cui aparțin.
+- O fișă pe alt nume nu se mai adună la dozele cumulative (cu excepția aceluiași CNP); apare un
+  avertisment.
+
+Programator
+- „Toate ciclurile” nu mai propune date din trecut; întârzierea apare în listă.
+- Sincronizarea între calculatoare nu mai depinde de ora calculatorului: la combinare câștigă
+  modificarea cea mai nouă. O programare adăugată de alt calculator nu mai este suprascrisă.
+- Un import cu date stricate nu mai strică programatorul.
+- Linkul „calculator.html” a fost scos; butonul „Calculator” deschide calculatorul din aplicație.
+
+
+5. Întoarcerea la versiunea anterioară
+--------------------------------------
+Păstrați versiunea anterioară într-un folder separat (de exemplu „Onco-Cal anterior”), cu
+oncologie.html anterior și o copie a lansatorului. Ambele lansatoare folosesc același profil de
+browser, deci aceleași date. Versiunea anterioară citește tot ce scrie versiunea
+nouă: pacienți, fișe, formular, programări, fișierul de date, exporturile. NU folosiți cele două
+versiuni în paralel pe calculatoare diferite cu același fișier de date: o programare modificată în
+același timp în ambele poate apărea diferit până la următoarea modificare.
+
+
+6. Ce NU face aplicația
+-----------------------
+- Nu verifică funcția hepatică, interacțiunile, contraindicațiile după biomarkeri și doza maximă
+  pentru medicamentele fără limită (mențiunea apare și pe fișă).
+- Nu adaugă singură premedicația: medicul o alege la „Îngrijiri suportive”.
+- Nu protejează împotriva cuiva care folosește calculatorul cât aplicația este deblocată: blocați
+  aplicația când plecați de la calculator.

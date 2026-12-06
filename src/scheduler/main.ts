@@ -72,11 +72,13 @@ function dd(k) {
 function dueList2() {
   return dueList(A, today());
 }
-var CAT = (window as any).__CAT__ || [];
+var CAT = (window as unknown as { __CAT__?: { l: string }[] }).__CAT__ || [];
 // File System Access API (Chrome, Edge): nu e încă în tipurile standard ale TypeScript.
+/* eslint-disable @typescript-eslint/no-explicit-any -- obiectele File System Access nu au tipuri standard */
 declare function showSaveFilePicker(o?: unknown): Promise<any>;
 declare function showOpenFilePicker(o?: unknown): Promise<any[]>;
 declare function showDirectoryPicker(o?: unknown): Promise<any>;
+/* eslint-enable @typescript-eslint/no-explicit-any */
 /** Un element al paginii programatorului: câmpurile de formular, panourile <details>, butoanele. */
 type El = HTMLInputElement & HTMLSelectElement & HTMLTextAreaElement & HTMLDetailsElement;
 function $(i: string): El {
@@ -1134,6 +1136,7 @@ function hput(h, k?) {
   }).catch(function() {
   });
 }
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- obiectul fișierului (File System Access)
 function hget(k?): Promise<any> {
   return dbp().then(function(d) {
     return new Promise(function(res) {
