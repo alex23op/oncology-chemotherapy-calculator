@@ -367,6 +367,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 {cumulative.priorByName && (
                   <p className="text-xs mt-1 font-semibold">⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.</p>
                 )}
+                {cumulative.priorOtherCnp && (
+                  <p className="text-xs mt-1 font-semibold">⚠ Există doze anterioare pentru alt pacient cu același nume (alt CNP); nu sunt adunate aici. Verificați pacientul.</p>
+                )}
+                {cumulative.priorDiffers && (
+                  <p className="text-xs mt-1 font-semibold">⚠ Dozele anterioare diferă între versiuni (modificate pe un calculator cu versiunea veche); s-a folosit valoarea mai mare. Verificați în Programări → Doze cumulative.</p>
+                )}
                 {cumulative.otherName && (
                   <p className="text-xs mt-1 font-semibold">⚠ Fișe legate de programările pacientului sunt pe alt nume: dozele lor nu sunt adunate. Verificați.</p>
                 )}

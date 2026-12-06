@@ -115,7 +115,19 @@ function planSeries(all, last, total, o) {
     // următoarele se calculează de la el; întârzierea față de scadență se întoarce în `late`.
     const due = nextTarget(prev);
     const target = o.today && due < o.today ? o.today : due;
-    const slot = findSlot(work, { target, ti: last.ti, dur: last.dur, cod: last.cod, beds: o.beds, blocks: o.blocks, skipWeekends: o.skipWeekends });
+    const q = { target, ti: last.ti, dur: last.dur, cod: last.cod, beds: o.beds, blocks: o.blocks, skipWeekends: o.skipWeekends };
+    // azi: doar ore care n-au trecut (o.nowMin, minutele de la miezul nopții); altfel de mâine
+    let slot = null;
+    if (o.today && target === o.today && o.nowMin != null) {
+      const from = Math.max(420, Math.ceil(o.nowMin / 30) * 30);
+      const ti = mins(q.ti) < from ? p2(Math.floor(from / 60)) + ":" + p2(from % 60) : q.ti;
+      slot = findSlot(work, { ...q, ti, openMin: from, maxShift: 0 });
+      if (slot && mins(slot.ti) + (+q.dur || 0) > 18 * 60) slot = null; // după program: de mâine
+      if (!slot) {
+        slot = findSlot(work, { ...q, target: addD(target, 1) });
+        if (slot) slot = { ...slot, shift: slot.shift + 1 };
+      }
+    } else slot = findSlot(work, q);
     if (!slot) {
       out.push({ cn, appt: null, slot: null });
       break;

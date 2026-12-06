@@ -109,6 +109,12 @@ describe("deciziile etapei 3", () => {
     expect(plan.map((x: any) => x.appt.da)).toEqual(["2026-12-04", "2026-12-25", "2027-01-15"]);
     expect(plan[0].late).toEqual({ due: "2026-10-22", days: 43 });
     expect(plan[1].late).toBeUndefined();
+    // azi, la 09:30: nu se propune o oră care a trecut
+    const p0 = L.planSeries([last], last, 2, { beds: 2, blocks: [], today: "2026-12-04", nowMin: 570, newId: () => "k" });
+    expect([p0[0].appt.da, p0[0].appt.ti]).toEqual(["2026-12-04", "09:30"]);
+    // seara: ziua următoare lucrătoare
+    const p1 = L.planSeries([last], last, 2, { beds: 2, blocks: [], today: "2026-12-04", nowMin: 1000, newId: () => "k" });
+    expect(p1[0].appt.da).toBe("2026-12-07");
     // fără întârziere: ca acum
     const fresh = { ...last, da: "2026-12-01" };
     const p2 = L.planSeries([fresh], fresh, 2, { beds: 2, blocks: [], today: "2026-12-04", newId: () => "m" });
@@ -128,5 +134,14 @@ describe("O2: fișă pe alt nume", () => {
     const planned = C.cumulativeFor({ ...ctx, appts: [appt("a1", "efectuat", "2026-11-01")] }, "Popescu Ion", { forAppt: appt("a2", "programat", "2026-11-22") as any });
     expect(planned.rows[0]).toMatchObject({ done: 60, planned: 0 });
     expect(planned.otherName).toBe(1);
+  });
+  it("același CNP pe fișă: același pacient (numele scris altfel), dozele se adună", () => {
+    const s2 = { ...sheet("s2", "a2", "Popescu Ion Vasile"), cnp: "1960515400012" };
+    const ctx = { appts: [appt("a1", "efectuat", "2026-11-01"), appt("a2", "efectuat", "2026-11-22")], sheets: [sheet("s1", "a1", "Popescu Ion"), s2], prior: {}, limits: {} };
+    const r = C.cumulativeFor(ctx, "Popescu Ion", { cnp: "1960515400012" });
+    expect(r.rows[0].done).toBe(120);
+    expect(r.otherName).toBeUndefined();
+    // fără CNP dat: nu se știe, deci avertisment
+    expect(C.cumulativeFor(ctx, "Popescu Ion").otherName).toBe(1);
   });
 });

@@ -3,7 +3,7 @@
 import { LUNI, ZILE, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, dueList, analysisAlerts, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, describeChange, pushUndo, backupStatus, dayAppts, RE_DATE, RE_TIME, normalizeAppts, TOX, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory } from "./logic";
 import { loadPatients, savePatients, mergePatients } from "./patients";
 import { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, saveSheets, mergeSheets } from "./sheets";
-import { ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey } from "./cumulative";
+import { ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp } from "./cumulative";
 
 var KEY = "onco_programator_v1";
 // O8 (etapa 3): id-ul unei programări sau al unei zile blocate = ceasul + un sufix aleator, ca două
@@ -190,7 +190,7 @@ function card(a) {
       return '<label class="ck"><input type="checkbox" data-i="' + a.id + '" data-j="' + j + '"' + (x.d ? " checked" : "") + "> " + esc(x.n) + "</label>";
     }).join("") + "</div>";
   }
-  return '<div class="card' + (!act(a) ? " x" : "") + '" style="margin:6px 0 0"><div class="top"><b>' + a.ti + "\u2013" + endT(a) + " \xB7 " + esc(a.cod) + " \xB7 " + a.dur + ' min</b><span class="pill" style="color:' + c + '">' + esc(a.tip) + '</span></div><div class="mu">' + stx + (a.trat ? " \xB7 " + esc(a.trat) : "") + (a.prot ? " \xB7 " + esc(a.prot) : "") + (a.cn ? " \xB7 ciclul " + a.cn + (a.cyn ? " din " + a.cyn : "") : "") + (a.zi > 1 ? " \xB7 ziua " + a.zi : "") + (a.mo ? " \xB7 " + esc(a.mo) : "") + (a.nt ? " \xB7 " + esc(a.nt) : "") + "</div>" + sheetLine(a) + cumLine(a) + toxLine(a) + an + '<div class="bar">' + (isProposed(a) ? '<button class="p" data-a="cfm" data-i="' + a.id + '">Confirm\u0103 programarea</button>' : "") + '<button data-a="ok" data-i="' + a.id + '">Efectuat</button><button data-a="no" data-i="' + a.id + '">Anulat</button>' + (a.pid && !(a.zi > 1) ? '<button data-a="calc" data-i="' + a.id + '">Calculator</button>' : "") + (a.tip === "Cur\u0103" && act(a) && !(a.zi > 1) ? '<button data-a="nx" data-i="' + a.id + '">Propune urm\u0103toarea</button><button data-a="se" data-i="' + a.id + '">Toate ciclurile</button>' : "") + '<button data-a="cp" data-i="' + a.id + '">Copiaz\u0103</button><button data-a="ed" data-i="' + a.id + '">Editeaz\u0103</button><button data-a="dl" data-i="' + a.id + '">\u0218terge</button></div>' + histBox(a) + "</div>";
+  return '<div class="card' + (!act(a) ? " x" : "") + '" style="margin:6px 0 0"><div class="top"><b>' + a.ti + "\u2013" + endT(a) + " \xB7 " + esc(a.cod) + " \xB7 " + a.dur + ' min</b><span class="pill" style="color:' + c + '">' + esc(a.tip) + '</span></div><div class="mu">' + stx + (a.trat ? " \xB7 " + esc(a.trat) : "") + (a.prot ? " \xB7 " + esc(a.prot) : "") + (a.cn ? " \xB7 ciclul " + a.cn + (a.cyn ? " din " + a.cyn : "") : "") + (a.zi > 1 ? " \xB7 ziua " + a.zi : "") + (a.mo ? " \xB7 " + esc(a.mo) : "") + (a.nt ? " \xB7 " + esc(a.nt) : "") + "</div>" + sheetLine(a) + cumLine(a) + toxLine(a) + an + '<div class="bar">' + (isProposed(a) ? '<button class="p" data-a="cfm" data-i="' + a.id + '">Confirm\u0103 programarea</button>' : "") + '<button data-a="ok" data-i="' + a.id + '">Efectuat</button><button data-a="no" data-i="' + a.id + '">Anulat</button>' + (a.pid && !(a.zi > 1) ? '<button data-a="calc" data-i="' + a.id + '">Calculator</button>' : "") + (a.tip === "Cur\u0103" && act(a) && !(a.zi > 1) ? '<button data-a="nx" data-i="' + a.id + '">Propune urm\u0103toarea</button><button data-a="se" data-i="' + a.id + '">Toate ciclurile</button>' : "") + (a.zi > 1 ? "" : '<button data-a="cp" data-i="' + a.id + '">Copiaz\u0103</button>') + '<button data-a="ed" data-i="' + a.id + '">Editeaz\u0103</button><button data-a="dl" data-i="' + a.id + '">\u0218terge</button></div>' + histBox(a) + "</div>";
 }
 function sheetLine(a) {
   if (a.tip !== "Cur\u0103") return "";
@@ -391,6 +391,8 @@ function cumLine(a) {
   r.rows.forEach(function(x) {
     h += '<div class="mu"><span class="pill ' + (x.over ? "rd" : x.pct && x.pct >= 80 ? "am" : "") + '">Doz\u0103 cumulat\u0103</span> ' + esc(describeRow(x)) + (x.over ? " \u2013 <b>dep\u0103\u0219e\u0219te limita</b>" : "") + "</div>";
   });
+  if (r.priorOtherCnp) h += '<div class="mu"><b>\u26A0 Există doze anterioare pentru alt pacient cu același nume (alt CNP); nu sunt adunate aici. Verifică pacientul.</b></div>';
+  if (r.priorDiffers) h += '<div class="mu"><b>\u26A0 Dozele anterioare diferă între versiuni (modificate pe un calculator cu versiunea veche); s-a folosit valoarea mai mare. Verifică în „Doze cumulative”.</b></div>';
   if (r.priorByName) h += '<div class="mu"><b>\u26A0 Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.</b></div>';
   if (r.homonym && r.rows.length) h += '<div class="mu"><b>\u26A0 Exist\u0103 fi\u0219e cu CNP diferite pentru acest nume: totalul poate amesteca pacien\u021Bi. Verific\u0103.</b></div>';
   if (r.otherName) h += '<div class="mu"><b>\u26A0 ' + (r.otherName === 1 ? "O fi\u0219\u0103 legat\u0103 de programare este" : r.otherName + " fi\u0219e legate de program\u0103ri sunt") + " pe alt nume: dozele nu sunt adunate la cumulative. Verific\u0103 pacientul.</b></div>";
@@ -434,8 +436,9 @@ function priorLabel(k) {
   return (nameOfCnp(c) || "pacient") + ", CNP " + c;
 }
 var PRIOR_MIG = KEY + "_prior_cnp";
-// La fiecare pornire: dozele anterioare pe nume ale unui pacient cu un singur CNP cunoscut se mută
-// la CNP; la omonimi se întreabă o singură dată pentru fiecare nume (numele întrebate se rețin).
+// La fiecare pornire: dozele anterioare pe nume ale unui pacient cu un singur CNP cunoscut se leagă
+// de CNP (cu un mesaj); la omonimi se întreabă o singură dată pentru fiecare nume. Intrarea pe nume
+// rămâne, pentru versiunea veche (regula 6).
 function migratePriorOnce() {
   try {
     var P = lsGet(PRIOR_KEY, {}), asked = [];
@@ -445,16 +448,16 @@ function migratePriorOnce() {
     } catch (e) {
       asked = [];
     }
-    if (!Object.keys(P).some(function(k) {
-      return k.indexOf("cnp:") !== 0;
-    })) return;
     var newly = [];
     var r = migratePrior(P, knownCnps(), function(n, list) {
       if (asked.indexOf(n) > -1) return null;
       newly.push(n);
       return chooseCnp("Dozele anterioare introduse pentru „" + n + "” trebuie legate de un pacient: există mai mulți pacienți cu acest nume.", list);
     });
-    if (r.moved.length) localStorage.setItem(PRIOR_KEY, JSON.stringify(r.prior));
+    if (r.moved.length) {
+      localStorage.setItem(PRIOR_KEY, JSON.stringify(r.prior));
+      alert("Dozele anterioare au fost legate de CNP-ul pacientului pentru: " + r.moved.join(", ") + ". Le poți verifica în „Doze cumulative”.");
+    }
     if (newly.length) localStorage.setItem(PRIOR_MIG, JSON.stringify(asked.concat(newly)));
   } catch (e) {
   }
@@ -479,8 +482,13 @@ function renderCum() {
   $("cpl").innerHTML = names.map(function(n) {
     return '<option value="' + esc(n) + '">';
   }).join("");
-  var rows = [];
-  Object.keys(P).forEach(function(pn) {
+  var rows = [], kc = knownCnps();
+  Object.keys(P).filter(function(pn) {
+    // intrarea pe nume a unui nume legat de CNP e doar oglinda pentru versiunea veche
+    return pn.indexOf("cnp:") === 0 || !(kc[pn] || []).some(function(c) {
+      return !!P[priorCnpKey(c)];
+    });
+  }).forEach(function(pn) {
     Object.keys(P[pn] || {}).forEach(function(k) {
       var lbl = ANTHRA.filter(function(x) {
         return x.key === k;
@@ -508,23 +516,34 @@ $("cpa").onclick = function() {
     alert("Completeaz\u0103 pacientul \u0219i doza anterioar\u0103 (mg/m\xB2; bleomicin\u0103: unit\u0103\u021Bi).");
     return;
   }
-  // O4: pe CNP (scris direct sau singurul cunoscut pentru nume; la omonimi, ales); altfel pe nume
-  var digits = raw.replace(/\D/g, "");
-  if (digits.length === 13) n = priorCnpKey(digits);
-  else {
-    var list = knownCnps()[n] || [];
-    if (list.length === 1) n = priorCnpKey(list[0]);
+  // O4: pe CNP (scris direct, singurul cunoscut pentru nume, sau ales la omonimi); altfel pe nume
+  var kc = knownCnps(), digits = raw.replace(/\D/g, ""), cnp = null, name = n;
+  if (/^\d{13}$/.test(raw.replace(/\s/g, ""))) {
+    if (!validateCnp(digits).isValid) {
+      alert("CNP-ul " + digits + " nu este valid. Verifică cifrele.");
+      return;
+    }
+    cnp = digits;
+    name = pk(nameOfCnp(cnp) || "");
+  } else {
+    var list = kc[n] || [];
+    if (list.length === 1) cnp = list[0];
     else if (list.length > 1) {
-      var c = chooseCnp("Există mai mulți pacienți cu numele „" + raw + "”. Pentru care este doza anterioară?", list);
-      if (!c) return;
-      n = priorCnpKey(c);
+      cnp = chooseCnp("Există mai mulți pacienți cu numele „" + raw + "”. Pentru care este doza anterioară?", list);
+      if (!cnp) {
+        alert("Doza anterioară nu a fost salvată: alege pacientul (numărul din listă).");
+        return;
+      }
     }
   }
   var P = lsGet(PRIOR_KEY, {});
-  P[n] = P[n] || {};
-  if (v > 0) P[n][$("cpk").value] = v;
-  else delete P[n][$("cpk").value];
-  if (!Object.keys(P[n]).length) delete P[n];
+  if (cnp) P = setPrior(P, name || "", name ? kc[name] || [] : [], cnp, $("cpk").value, v);
+  else {
+    P[n] = P[n] || {};
+    if (v > 0) P[n][$("cpk").value] = v;
+    else delete P[n][$("cpk").value];
+    if (!Object.keys(P[n]).length) delete P[n];
+  }
   try {
     localStorage.setItem(PRIOR_KEY, JSON.stringify(P));
   } catch (x) {
@@ -538,7 +557,10 @@ $("cpr").onclick = function(e) {
   var b = e.target.closest("button");
   if (!b) return;
   var P = lsGet(PRIOR_KEY, {});
-  if (P[b.dataset.p]) {
+  if (b.dataset.p.indexOf("cnp:") === 0) {
+    var c = b.dataset.p.slice(4), nm = pk(nameOfCnp(c) || "");
+    P = setPrior(P, nm, nm ? knownCnps()[nm] || [] : [], c, b.dataset.k, 0);
+  } else if (P[b.dataset.p]) {
     delete P[b.dataset.p][b.dataset.k];
     if (!Object.keys(P[b.dataset.p]).length) delete P[b.dataset.p];
   }
@@ -1019,7 +1041,6 @@ function setData(d) {
   }
   if (d && d.R && typeof d.R === "object" && !Array.isArray(d.R)) try {
     localStorage.setItem(PRIOR_KEY, JSON.stringify(cleanPrior(d.R)));
-    localStorage.removeItem(PRIOR_MIG); // O4: la omonimi, dozele anterioare importate se alocă din nou la pornire
   } catch (x) {
   }
   if (d && typeof d.U === "string" && d.U) {
@@ -1165,7 +1186,6 @@ function mergeAll(d, inc) {
   if (d && d.R && typeof d.R === "object") {
     var P = lsGet(PRIOR_KEY, {});
     var R0 = cleanPrior(d.R);
-    localStorage.removeItem(PRIOR_MIG);
     Object.keys(R0).forEach(function(pn) {
       P[pn] = Object.assign({}, P[pn] || {}, R0[pn]);
     });
@@ -1694,7 +1714,7 @@ function openSeries(a) {
 }
 function seriesPlan() {
   var tot = Math.max(SR.a.cn + 1, Math.min(60, +$("srt").value || SR.a.cn + 1)), iv = Math.max(1, +$("sri").value || 21);
-  return planSeries(A, Object.assign({}, SR.a, { iv }), tot, { beds: N(), blocks: BL, today: today(), newId: function() {
+  return planSeries(A, Object.assign({}, SR.a, { iv }), tot, { beds: N(), blocks: BL, today: today(), nowMin: (/* @__PURE__ */ new Date()).getHours() * 60 + (/* @__PURE__ */ new Date()).getMinutes(), newId: function() {
     return newId();
   } });
 }

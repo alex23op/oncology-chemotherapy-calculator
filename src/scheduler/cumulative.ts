@@ -13,4 +13,6 @@ export {
   cnpsByName,
   migratePrior,
   priorCnpKey,
+  setPrior,
 } from "@/core/cumulative";
+export { validateCnp } from "@/core/patient";

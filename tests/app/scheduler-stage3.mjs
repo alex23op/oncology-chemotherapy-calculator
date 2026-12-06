@@ -8,7 +8,9 @@
 import path from "node:path";
 import { openApp, vault } from "../oracle/runner.mjs";
 import { addAppt } from "../oracle/sched-ui.mjs";
-import { toScheduler } from "../oracle/probes.mjs";
+import { toScheduler, exportFile } from "../oracle/probes.mjs";
+import { fileURLToPath } from "node:url";
+const ORACLE = path.join(path.dirname(fileURLToPath(import.meta.url)), "../oracle/.cache/harness.html");
 
 const FILE = path.resolve(process.argv[2] || "dist-single/oncologie.html");
 let failures = 0;
@@ -17,7 +19,7 @@ const check = (name, ok, detail = "") => {
   if (!ok) failures++;
 };
 const POP = "1960515400012";
-const POP2 = "1960515400029";
+const POP2 = "2851231123454";
 const get = (f, k) => f.evaluate((k) => JSON.parse(localStorage.getItem(k) || "null"), k);
 /** Pornește programatorul cu datele date (scrise prin seif, apoi pagina reîncărcată). */
 async function start(data = {}, onDialog) {
@@ -110,18 +112,24 @@ const ap = (o) => ({ id: o.id, cod: "Popescu Ion", tip: "Cură", dur: 180, da: o
 // O4
 {
   const prompts = [];
+  const alerts = [];
   const patients = [
     { id: "p1", fullName: "Popescu Ion", firstName: "Ion", lastName: "Popescu", cnp: POP, savedAt: 1 },
     { id: "p2", fullName: "Popescu Ion", firstName: "Ion", lastName: "Popescu", cnp: POP2, savedAt: 2 },
-    { id: "p3", fullName: "Stan Elena", firstName: "Elena", lastName: "Stan", cnp: "2700101400014", savedAt: 3 },
+    { id: "p3", fullName: "Stan Elena", firstName: "Elena", lastName: "Stan", cnp: "2700101400011", savedAt: 3 },
   ];
   const { app, page, f } = await start(
     { onco_patients_v1: patients, onco_programator_v1_prior: { "popescu ion": { Doxorubicin: 120 }, "stan elena": { Epirubicin: 90 }, "fara cnp": { Doxorubicin: 50 } } },
-    (d) => (d.type() === "prompt" ? (prompts.push(d.message()), "2") : true),
+    (d) => (d.type() === "prompt" ? (prompts.push(d.message()), [POP, POP2].sort().indexOf(POP2) + 1 + "") : (d.type() === "alert" && alerts.push(d.message()), true)),
   );
   const P = await get(f, "onco_programator_v1_prior");
   check("O4: la pornire se întreabă pentru omonimi", prompts.length === 1 && prompts[0].includes("popescu ion") && prompts[0].includes(POP2), JSON.stringify(prompts));
-  check("O4: dozele mutate la CNP-ul ales și la singurul CNP; fără CNP rămân pe nume", JSON.stringify(P) === JSON.stringify({ [`cnp:${POP2}`]: { Doxorubicin: 120 }, "cnp:2700101400014": { Epirubicin: 90 }, "fara cnp": { Doxorubicin: 50 } }), JSON.stringify(P));
+  check(
+    "O4: dozele legate de CNP-ul ales și de singurul CNP; intrările pe nume rămân (pentru versiunea veche)",
+    JSON.stringify(P) === JSON.stringify({ "popescu ion": { Doxorubicin: 120 }, "stan elena": { Epirubicin: 90 }, "fara cnp": { Doxorubicin: 50 }, [`cnp:${POP2}`]: { Doxorubicin: 120 }, "cnp:2700101400011": { Epirubicin: 90 } }),
+    JSON.stringify(P),
+  );
+  check("O4: mesaj despre legarea automată", alerts.some((m) => m.includes("legate de CNP-ul pacientului pentru: popescu ion, stan elena")), JSON.stringify(alerts));
   // a doua pornire nu mai întreabă
   await page.reload();
   await vault(page);
@@ -135,11 +143,40 @@ const ap = (o) => ({ id: o.id, cod: "Popescu Ion", tip: "Cură", dur: 180, da: o
   await f2.click("#cpa");
   await page.waitForTimeout(400);
   const P2 = await get(f2, "onco_programator_v1_prior");
-  check("O4: doza nouă la CNP-ul ales", P2[`cnp:${POP2}`]?.Epirubicin === 45 && prompts.length === 2, JSON.stringify(P2));
+  check("O4: doza nouă la CNP-ul ales; oglinda pe nume refăcută", P2[`cnp:${POP2}`]?.Epirubicin === 45 && P2["popescu ion"]?.Epirubicin === 45 && P2["popescu ion"]?.Doxorubicin === 120 && prompts.length === 2, JSON.stringify(P2));
   const list = await f2.locator("#cpr").innerText();
-  check("O4: lista arată numele și CNP-ul", list.includes(`Popescu Ion, CNP ${POP2}`) && list.includes("fara cnp (pe nume)"), list);
+  check("O4: lista arată numele și CNP-ul; oglinzile pe nume nu apar", list.includes(`Popescu Ion, CNP ${POP2}`) && list.includes("fara cnp (pe nume)") && !list.includes("popescu ion (pe nume)"), list);
   check("fără erori", app.errors.length === 0, app.errors.join(" | "));
   await app.close();
+}
+// Regula 6 + O4: după legarea de CNP, versiunea veche (care citește dozele anterioare după nume)
+// le vede în continuare; „Copiază” lipsește la vizitele din zilele 8/15.
+{
+  const sheet = { id: "s1", apptId: "a1", fullName: "Popescu Ion", cnp: POP, cycle: 1, regimenId: "ac-t-neoadj", regimenName: "AC-T", bsa: 2, savedAt: 1764000000000, premeds: [], drugs: [{ name: "Doxorubicin", dose: 120, unit: "mg" }] };
+  const { app, page, f } = await start({
+    onco_programator_v1: [ap({ id: "a1", da: "2026-12-03", st: "efectuat" }), ap({ id: "z8", da: "2026-12-10", zi: 8, dur: 60 })],
+    onco_sheets_v1: [sheet],
+    onco_programator_v1_prior: { "popescu ion": { Doxorubicin: 400 } },
+  });
+  const P = await get(f, "onco_programator_v1_prior");
+  check("O4: legat automat (un singur CNP), numele păstrat", P[`cnp:${POP}`]?.Doxorubicin === 400 && P["popescu ion"]?.Doxorubicin === 400, JSON.stringify(P));
+  await open(page, f, "2026-12-10", "Popescu Ion");
+  check("8/15: fără „Copiază” la vizita zilei 8", !(await f.locator("#ls button").allInnerTexts()).some((b) => /Copiază/.test(b)));
+  await open(page, f, "2026-12-03", "Popescu Ion");
+  const card = await f.locator("#ls").innerText();
+  check("O4: cardul nou arată doza anterioară (pe CNP)", card.includes("60 efectuat + 400 anterior"), card);
+  const exported = await exportFile(page, f);
+  await app.close();
+  const o = await openApp(ORACLE, { fsMock: true });
+  o.vfile.data = exported;
+  await vault(o.page);
+  const g = await toScheduler(o.page);
+  await g.click("#fopen");
+  await o.page.waitForTimeout(3000);
+  await open(o.page, g, "2026-12-03", "Popescu Ion");
+  const old = await g.locator("#ls").innerText();
+  check("regula 6: versiunea veche vede doza anterioară după legarea de CNP", old.includes("60 efectuat + 400 anterior"), old);
+  await o.close();
 }
 // Auditul, pasul 2: sincronizarea cu fișierul de date (o scriere pe salvare; fără suprascrierea
 // modificărilor făcute în altă parte: se combină)

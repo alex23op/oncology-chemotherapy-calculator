@@ -3,6 +3,7 @@
 import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
 import { matchSheet } from "./sheets";
 import { nameKey, round1 } from "./text";
+import { validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
 
 export const LIMITS_KEY = "onco_programator_v1_lim";
@@ -58,13 +59,13 @@ export interface CumulativeContext {
 /** Cheia dozelor anterioare pentru un CNP (O4: dozele anterioare se leagă de CNP). */
 export const priorCnpKey = (cnp: string): string => "cnp:" + cnp;
 
-/** CNP-urile cunoscute pentru fiecare nume, din pacienții salvați și din fișe. */
+/** CNP-urile valide cunoscute pentru fiecare nume, din pacienții salvați și din fișe. */
 export function cnpsByName(patients: { fullName?: string; firstName?: string; lastName?: string; cnp?: string }[], sheets: Pick<SheetRecord, "fullName" | "cnp">[]): Record<string, string[]> {
   const out: Record<string, Set<string>> = {};
   const add = (name: unknown, cnp: unknown) => {
     const k = nameKey(name);
     const c = String(cnp || "").replace(/\D/g, "");
-    if (!k || c.length !== 13) return;
+    if (!k || !validateCnp(c).isValid) return;
     (out[k] = out[k] || new Set()).add(c);
   };
   for (const p of patients || []) add(p.fullName || [p.lastName, p.firstName].filter(Boolean).join(" "), p.cnp);
@@ -72,31 +73,61 @@ export function cnpsByName(patients: { fullName?: string; firstName?: string; la
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, [...v].sort()]));
 }
 
-/**
- * O4 (etapa 3): mută dozele anterioare introduse pe nume la CNP-ul pacientului. Un nume cu un
- * singur CNP cunoscut se mută singur; la omonimi (mai multe CNP-uri) `choose` întoarce CNP-ul ales
- * (sau null: rămân pe nume). Un nume fără CNP rămâne pe nume.
+/*
+ * O4 (etapa 3) – dozele anterioare pe CNP, compatibil cu versiunea veche:
+ * - fiecare pacient cu CNP are intrarea lui, „cnp:<CNP>”;
+ * - intrarea pe nume rămâne, ca „oglindă” pentru versiunea veche (care citește doar după nume):
+ *   pentru fiecare medicament, cea mai mare doză dintre pacienții cu acest nume (la omonimi,
+ *   versiunea veche nu-i poate deosebi; valoarea mai mare e cea prudentă pentru limită);
+ * - un nume „legat” (are măcar o intrare pe CNP pentru CNP-urile lui) folosește doar intrările pe
+ *   CNP; intrarea pe nume a unui nume nelegat se folosește ca până acum, cu avertisment când
+ *   pacientul are CNP.
  */
-export function migratePrior(
-  prior: Record<string, Record<string, number>>,
-  cnps: Record<string, string[]>,
-  choose: (name: string, cnps: string[]) => string | null = () => null,
-): { prior: Record<string, Record<string, number>>; moved: string[]; kept: string[] } {
-  const out: Record<string, Record<string, number>> = {};
+type Prior = Record<string, Record<string, number>>;
+
+/** Oglinda pe nume: maximul pe medicament din intrările pe CNP ale pacienților cu acest nume. */
+export function priorMirror(prior: Prior, cnps: string[]): Record<string, number> {
+  const m: Record<string, number> = {};
+  for (const c of cnps)
+    for (const [k, v] of Object.entries(prior[priorCnpKey(c)] || {})) if (Number(v) > 0) m[k] = Math.max(m[k] || 0, Number(v));
+  return m;
+}
+
+/** Scrie (v > 0) sau șterge (v = 0) doza anterioară a unui CNP și reface oglinda pe nume. */
+export function setPrior(prior: Prior, name: string, cnps: string[], cnp: string, drug: string, v: number): Prior {
+  const out: Prior = JSON.parse(JSON.stringify(prior || {}));
+  const k = priorCnpKey(cnp);
+  out[k] = { ...(out[k] || {}) };
+  if (v > 0) out[k][drug] = v;
+  else delete out[k][drug];
+  if (!Object.keys(out[k]).length) delete out[k];
+  const key = nameKey(name);
+  const mirror = priorMirror(out, [...new Set([...cnps, cnp])]);
+  if (Object.keys(mirror).length) out[key] = mirror;
+  else delete out[key];
+  return out;
+}
+
+/** Un nume e „legat” când are o intrare pe CNP pentru unul dintre CNP-urile lui. */
+const linked = (prior: Prior, cnps: string[]) => cnps.some((c) => !!prior[priorCnpKey(c)]);
+
+/**
+ * Leagă de CNP dozele anterioare introduse pe nume (o singură dată pentru fiecare nume nelegat):
+ * un singur CNP cunoscut se leagă singur; la omonimi `choose` întoarce CNP-ul ales (sau null: rămân
+ * pe nume). Intrarea pe nume rămâne (oglinda pentru versiunea veche).
+ */
+export function migratePrior(prior: Prior, cnps: Record<string, string[]>, choose: (name: string, cnps: string[]) => string | null = () => null): { prior: Prior; moved: string[]; kept: string[] } {
+  const out: Prior = JSON.parse(JSON.stringify(prior || {}));
   const moved: string[] = [];
   const kept: string[] = [];
-  const keys = Object.keys(prior || {});
-  for (const k of keys.filter((x) => x.startsWith("cnp:"))) out[k] = { ...prior[k] };
-  for (const k of keys.filter((x) => !x.startsWith("cnp:"))) {
+  for (const k of Object.keys(prior || {}).filter((x) => !x.startsWith("cnp:"))) {
     const list = cnps[k] || [];
-    const c = list.length === 1 ? list[0] : list.length > 1 ? choose(k, list) : null;
+    if (!list.length || linked(prior, list)) continue;
+    const c = list.length === 1 ? list[0] : choose(k, list);
     if (c && list.includes(c)) {
-      out[priorCnpKey(c)] = { ...(out[priorCnpKey(c)] || {}), ...prior[k] };
+      out[priorCnpKey(c)] = { ...prior[k] };
       moved.push(k);
-    } else {
-      out[k] = { ...prior[k] };
-      kept.push(k);
-    }
+    } else kept.push(k);
   }
   return { prior: out, moved, kept };
 }
@@ -124,6 +155,7 @@ export interface CumulativeOptions {
   /** regulile versiunii vechi (fără O2 și O4), doar pentru comparația exactă din teste */
   legacy?: boolean;
 }
+
 
 const isDone = (a: Pick<Appointment, "st">) => a.st === "efectuat" || a.st === "redus";
 
@@ -162,7 +194,8 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
         missingSheets++;
         continue;
       }
-      if (s.mismatch && !o.legacy) {
+      // același CNP pe fișă: același pacient, cu numele scris altfel – se adună
+      if (s.mismatch && !o.legacy && !(cnp && s.cnp && s.cnp === cnp)) {
         otherName++;
         continue;
       }
@@ -178,15 +211,37 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   let planned = o.planned || {};
   if (!o.planned && o.forAppt && !isDone(o.forAppt)) {
     const s = matchSheet(ctx.sheets, o.forAppt, o);
-    if (s && s.mismatch && !o.legacy) otherName++;
+    if (s && s.mismatch && !o.legacy && !(cnp && s.cnp && s.cnp === cnp)) otherName++;
     else if (s) planned = sheetAmounts(s).amounts;
   }
-  // O4: dozele anterioare după CNP (cel dat, cel al fișei, sau singurul CNP cunoscut pentru nume);
-  // dacă există doar pe nume (introduse înainte, la omonimi nealocate), se folosesc și se semnalează
-  const cnpForPrior = o.legacy ? undefined : cnp || ((ctx.patientCnps?.[key] || []).length === 1 ? ctx.patientCnps![key][0] : undefined);
-  const byCnp = cnpForPrior ? ctx.prior[priorCnpKey(cnpForPrior)] : undefined;
-  const prior = byCnp || ctx.prior[key] || {};
-  const priorByName = !byCnp && !!cnpForPrior && !!ctx.prior[key] && Object.keys(ctx.prior[key]).length > 0;
+  // O4: dozele anterioare după CNP (cel dat, cel al fișei, sau singurul CNP cunoscut pentru nume)
+  let prior: Record<string, number> = ctx.prior[key] || {};
+  let priorByName = false;
+  let priorOtherCnp = false;
+  let priorDiffers = false;
+  if (!o.legacy) {
+    const known = ctx.patientCnps?.[key] || [];
+    const own = cnp || (known.length === 1 ? known[0] : undefined);
+    const all = [...new Set([...known, ...(own ? [own] : [])])];
+    const nameVal = ctx.prior[key] || {};
+    if (linked(ctx.prior, all)) {
+      const byCnp = own ? ctx.prior[priorCnpKey(own)] : undefined;
+      prior = { ...(byCnp || {}) };
+      // altcineva cu același nume are doze anterioare, iar pacientul acesta nu (sau nu se știe cine e)
+      priorOtherCnp = !byCnp && all.some((c) => c !== own && !!ctx.prior[priorCnpKey(c)]);
+      // un singur pacient cu acest nume, dar oglinda pe nume diferă (schimbată pe un calculator cu
+      // versiunea veche): se folosește valoarea mai mare și se semnalează
+      if (byCnp && all.length === 1)
+        for (const [k, v] of Object.entries(nameVal))
+          if (Number(v) > 0 && Number(v) !== Number(prior[k] || 0)) {
+            priorDiffers = true;
+            prior[k] = Math.max(Number(v), Number(prior[k] || 0));
+          }
+    } else {
+      prior = nameVal;
+      priorByName = !!own && Object.keys(nameVal).length > 0;
+    }
+  }
   const rows: CumulativeRow[] = [];
   for (const { key: k, label, abs } of CUMULATIVE_DRUGS) {
     const d = done[k] || 0;
@@ -208,7 +263,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       over: !!limit && total > limit,
     });
   }
-  return { rows, missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}) };
+  return { rows, missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}), ...(priorOtherCnp ? { priorOtherCnp } : {}), ...(priorDiffers ? { priorDiffers } : {}) };
 }
 
 /** One line of text for a cumulative row, as shown in the calculator and the scheduler. */
