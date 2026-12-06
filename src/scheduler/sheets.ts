@@ -1,4 +1,4 @@
-// @ts-nocheck – cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
+// cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
 // Fișele salvate de calculator (onco_sheets_v1). Citirea, potrivirea cu programarea și ștergerea
 // vin din src/core/sheets (H9): aceeași implementare ca în calculator, care ține cont și de ziua
 // fișei (8/15). Limitele de doză (pentru cumulative) sunt cele din src/core/data.

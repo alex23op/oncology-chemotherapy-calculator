@@ -1,4 +1,4 @@
-// @ts-nocheck – cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
+// cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
 // Logica programărilor: date, locuri libere, scadențe, alerte, istoric, combinarea datelor.
 // Datele programărilor, locul liber și datele calendaristice vin din src/core/appointments (H9):
 // aceeași implementare ca în calculator.
@@ -186,9 +186,9 @@ var TOX = [
   ["alopecia", "Alopecie"]
 ];
 var TOX_LABEL = Object.fromEntries(TOX);
-function cleanTox(t) {
+function cleanTox(t): Record<string, number> | undefined {
   if (!t || typeof t !== "object") return void 0;
-  const out = {};
+  const out: Record<string, number> = {};
   for (const [k] of TOX) {
     const g = Math.round(Number(t[k]));
     if (g >= 1 && g <= 4) out[k] = g;

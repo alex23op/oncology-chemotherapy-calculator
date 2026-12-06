@@ -72,10 +72,10 @@ const RegimenCard = memo(function RegimenCard({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{regimen.description}</p>
+                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{clinicalText("regimenDescriptions", regimen.description)}</p>
               </TooltipTrigger>
               <TooltipContent side="bottom" className="max-w-xs">
-                <p>{regimen.description}</p>
+                <p>{clinicalText("regimenDescriptions", regimen.description)}</p>
                 {regimen.biomarkerRequirements && (
                   <div className="mt-2">
                     <p className="font-semibold text-xs">Biomarkeri necesari:</p>
@@ -174,6 +174,7 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
         (r) =>
           r.name.toLowerCase().includes(s) ||
           r.description.toLowerCase().includes(s) ||
+          clinicalText("regimenDescriptions", r.description).toLowerCase().includes(s) ||
           r.drugs.some((d) => d.name.toLowerCase().includes(s) || drugDisplayName(d.name).toLowerCase().includes(s)),
       );
     }

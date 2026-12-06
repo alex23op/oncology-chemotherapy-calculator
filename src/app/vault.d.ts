@@ -3,7 +3,14 @@ interface OcVault {
   ready: Promise<void>;
   storage: Storage;
   touch(): void;
-  openFile(text: string): Promise<string>;
+  openFile(text: string, o?: { secret?: string; requireEncrypted?: boolean }): Promise<string>;
+  sealFile(text: string): Promise<string>;
+  isPlainFile(text: string): boolean;
+  sealLocal(text: string): Promise<string>;
+  openLocal(text: string): Promise<string>;
+  lock(msg?: string): void;
+  flush(): Promise<unknown>;
+  isUnlocked(): boolean;
 }
 interface Window {
   __ocVault: OcVault;

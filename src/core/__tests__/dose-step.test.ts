@@ -37,6 +37,19 @@ describe("dose step equals the oracle", () => {
     expect(errors).toEqual([]);
   });
 
+  it("L2 (etapa 5): fără doză negativă și fără reducere peste 100%", () => {
+    const L = lines("ac-t-neoadj", { bsa: 1.8, w: 70, a: 50, c: 90 });
+    const calc = L[0].calculatedDose;
+    const neg = applyDoseEdit(clone(L), 0, "finalDose", "-50").lines[0];
+    expect([neg.finalDose, neg.reductionPercentage]).toEqual([0, 100]);
+    const over = applyDoseEdit(clone(L), 0, "reductionPercentage", "150").lines[0];
+    expect([over.finalDose, over.reductionPercentage]).toEqual([0, 100]);
+    const up = applyDoseEdit(clone(L), 0, "reductionPercentage", "-250").lines[0];
+    expect([up.finalDose, up.reductionPercentage]).toEqual([Math.round(calc * 2 * 10) / 10, -100]);
+    const ok = applyDoseEdit(clone(L), 0, "reductionPercentage", "20").lines[0];
+    expect(ok.finalDose).toBe(Math.round(calc * 0.8 * 10) / 10);
+  });
+
   it("planned cumulative projection; bleomycin in absolute units (D4)", () => {
     const sched = readGolden("scheduler/scheduler-functions.json").inputs;
     const ctx = () => clone({ appts: sched.appts, sheets: sched.sheets, limits: sched.limits, prior: sched.prior });

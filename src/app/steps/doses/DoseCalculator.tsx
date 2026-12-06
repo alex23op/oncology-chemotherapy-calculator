@@ -410,7 +410,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     {q.doseAlert?.isExceeded && (
                       <p>
                         ⚠ {drugNamesInText(q.doseAlert.warning)}
-                        {q.doseAlert.suggestedAction ? ` ${q.doseAlert.suggestedAction}` : ""}
+                        {q.doseAlert.suggestedAction ? ` ${clinicalText("limitWarnings", q.doseAlert.suggestedAction)}` : ""}
                       </p>
                     )}
                   </div>
@@ -507,6 +507,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           type="number"
                           value={q.reductionPercentage || 0}
                           onChange={(e) => edit(k, "reductionPercentage", e.target.value)}
+                          min="-100"
+                          max="100"
                           className="mt-1 h-8"
                           step="0.1"
                           placeholder="0, -10, 25"
@@ -548,6 +550,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           type="number"
                           value={q.reductionPercentage || 0}
                           onChange={(e) => edit(k, "reductionPercentage", e.target.value)}
+                          min="-100"
+                          max="100"
                           className="mt-1 h-8"
                           step="0.1"
                           placeholder="10, 25"

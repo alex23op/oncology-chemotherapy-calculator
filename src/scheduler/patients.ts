@@ -1,4 +1,4 @@
-// @ts-nocheck – cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
+// cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
 // Pacienții salvați (onco_patients_v1): citirea și salvarea din src/core/patients (H9), ca în
 // calculator; combinarea la importul unui fișier e a programatorului.
 

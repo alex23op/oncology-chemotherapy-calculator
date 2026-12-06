@@ -1,4 +1,4 @@
-<h1>Programator oncologie <a href="calculator.html" target="calculator" style="font-size:13px;font-weight:400;margin-left:8px">Calculator</a></h1>
+<h1>Programator oncologie</h1>
 <p class="note">Datele rămân doar pe acest calculator (în browser și în fișierul ales de tine) și nu sunt trimise nicăieri. Păstrează fișierul într-un loc protejat.</p>
 
 <div class="card bkn" id="bkn" hidden></div>
@@ -76,8 +76,8 @@
 <label>Salvare automată într-un fișier de pe calculator (Chrome/Edge)</label>
 <div class="bar" style="margin-top:0"><button id="fnew">Fișier nou</button><button id="fopen">Deschide fișier</button><button id="frec" hidden>Reconectează fișierul</button></div>
 <div class="mu" id="fst" style="margin-top:6px"></div>
-<div class="cuw"><label>Calculator: fișier sau adresă (implicit calculator.html, din același folder)</label>
-<input id="cu" placeholder="calculator.html" autocomplete="off"></div>
+<!-- L6 (etapa 5): adresa calculatorului nu se mai folosește; câmpul rămâne ascuns, ca valoarea să rămână în fișier pentru versiunea veche -->
+<input id="cu" type="hidden">
 <details style="margin-top:10px" id="cumd"><summary style="cursor:pointer;color:var(--ac);font-size:13px">Doze cumulative: antracicline, oxaliplatin, bleomicină, mitomicină (limite și doze anterioare)</summary>
 <div class="mu" style="margin-top:6px">Doza cumulativă se calculează din fișele curelor marcate „efectuat” (doza finală ÷ BSA). Fiecare medicament se adună separat, fără echivalări. Bleomicina se adună în unități (fără împărțire la BSA). Limita este cea din aplicația ta sau valoarea pe care o setezi aici; fără limită nu se face nicio comparație.</div>
 <div style="margin-top:8px"><b>Limite (mg/m²; bleomicină: unități)</b> – gol = valoarea din aplicație, 0 = fără limită</div>

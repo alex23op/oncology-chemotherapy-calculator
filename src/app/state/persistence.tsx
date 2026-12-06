@@ -163,8 +163,12 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // salvarea care așteaptă cele 500 ms; L4 (etapa 5): se face imediat când fereastra se ascunde sau
+  // se închide, ca ultimele modificări să ajungă în seif
+  const pendingSave = useRef<(() => void) | null>(null);
   useEffect(() => {
-    const t = setTimeout(() => {
+    const write = () => {
+      pendingSave.current = null;
       if (!worthSaving(state)) return;
       try {
         localStorage.setItem(FORM_KEY, JSON.stringify(state));
@@ -172,9 +176,23 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
       } catch {
         toast.error(SAVE_ERROR);
       }
-    }, 500);
+    };
+    pendingSave.current = write;
+    const t = setTimeout(write, 500);
     return () => clearTimeout(t);
   }, [state]);
+  useEffect(() => {
+    const now = () => pendingSave.current?.();
+    const onHidden = () => {
+      if (document.visibilityState === "hidden") now();
+    };
+    window.addEventListener("pagehide", now);
+    document.addEventListener("visibilitychange", onHidden);
+    return () => {
+      window.removeEventListener("pagehide", now);
+      document.removeEventListener("visibilitychange", onHidden);
+    };
+  }, []);
 
   const setPatientData = useCallback((payload: Record<string, any>) => dispatch({ type: "SET_PATIENT_DATA", payload }), []);
   const setRegimenData = useCallback((payload: Record<string, any>) => dispatch({ type: "SET_REGIMEN_DATA", payload }), []);

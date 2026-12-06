@@ -133,7 +133,10 @@
     var fr = document.querySelectorAll("iframe");
     for (var i = 0; i < fr.length; i++) if (fr[i].contentWindow) ev(fr[i].contentWindow);
   }
+  var onSetup = false;
   window.addEventListener("storage", function (e) {
+    // L9 (etapa 5): seiful creat în altă fereastră cât timp aceasta arată „Creează parola”
+    if (!unlocked && onSetup && e.key === "oc_vault" && e.newValue && readVault()) { onSetup = false; unlockScreen(); return; }
     if (!unlocked || !e.key || e.storageArea !== REAL) return;
     if (e.key === "oc_vault") { lock("Parola a fost schimbată în altă fereastră."); return; }
     if (e.key.indexOf(PFX) !== 0) {
@@ -287,6 +290,9 @@
       DEKRAW = raw;
       return addRecoveryFileKey(v, code);
     }).then(function () {
+      // L9 (etapa 5): seiful a fost creat între timp în altă fereastră (prima pornire în două file):
+      // nu se suprascrie, altfel datele criptate de cealaltă fereastră nu mai pot fi citite
+      if (readVault()) throw flagged("Parola a fost creată între timp în altă fereastră. Pagina se reîncarcă: deblocați cu parola creată acolo.", { otherWindow: true });
       writeVault(v);
       return openSession(raw, pass, v);
     }).then(function () { return loadAll(true); }).then(function () { return code; });
@@ -470,6 +476,7 @@
     return false;
   }
   function setupScreen() {
+    onSetup = true;
     screen('<h1>Protejează datele cu o parolă</h1><p>Datele pacienților (programări, fișe, CNP) vor fi păstrate criptat în browser, în fișierul de date și în copii. Fără parolă nu pot fi citite.</p>' +
       (hasLegacyData() ? '<p><b>Datele existente în acest browser vor fi criptate acum.</b></p>' : '') +
       '<label>Parolă nouă (minimum ' + MINLEN + ' caractere)</label><input type="password" id="p1" autocomplete="new-password"><label>Repetă parola</label><input type="password" id="p2" autocomplete="new-password"><div class="er" id="er"></div><button id="go">Creează parola</button>',
@@ -478,12 +485,17 @@
           var a = q(r, "#p1").value, b = q(r, "#p2").value, m = pwCheck(a, b);
           if (m) { q(r, "#er").textContent = m; return; }
           busy(r, true); q(r, "#er").textContent = "Se criptează datele…";
-          createVault(a).then(codeScreen).catch(function (e) { busy(r, false); q(r, "#er").textContent = "Eroare: " + (e && e.message || e); });
+          createVault(a).then(codeScreen).catch(function (e) {
+            busy(r, false);
+            q(r, "#er").textContent = (e && e.otherWindow ? "" : "Eroare: ") + (e && e.message || e);
+            if (e && e.otherWindow) setTimeout(function () { location.reload(); }, 2500);
+          });
         }
         q(r, "#go").onclick = go; onEnter(r, go);
       });
   }
   function codeScreen(code) {
+    onSetup = false;
     screen('<h1>Codul de recuperare</h1><p>Dacă uitați parola, <b>doar acest cod</b> mai poate debloca datele din acest browser și fișierele salvate de el. Notați-l sau tipăriți-l și păstrați-l separat de calculator (de exemplu la șeful de secție).</p><div class="code" id="cd"></div>' +
       '<label class="ck"><input type="checkbox" id="ok"> Am notat codul de recuperare într-un loc sigur.</label><div class="er" id="er"></div><button id="go">Continuă</button> <button class="s" id="pr">Tipărește codul</button>',
       function (r) {
@@ -507,6 +519,7 @@
     return "Eroare la citirea datelor: " + (e && e.message || e) + ". Contactați persoana care administrează aplicația; nu ștergeți datele browserului.";
   }
   function unlockScreen(msg) {
+    onSetup = false;
     screen('<h1>Onco-Cal este blocat</h1><p>' + (msg || "Introduceți parola pentru a deschide datele.") + '</p><label>Parolă</label><input type="password" id="p" autocomplete="current-password"><div class="er" id="er"></div><button id="go">Deblochează</button><p><a id="fg">Am uitat parola</a></p>',
       function (r) {
         function go() {

@@ -19,6 +19,7 @@ import { cycleIntervalDays } from "@/core/catalog";
 import type { Regimen } from "@/core/types";
 import { usePersistence } from "../state/persistence";
 import SchedulerBox from "./doses/SchedulerBox";
+import { clinicalText } from "@/core/data";
 
 type Details = { cycleNumber: number; treatmentDate: string; nextCycleDate?: string };
 const iso = (d: Date) => format(d, "yyyy-MM-dd");
@@ -186,7 +187,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
                 <strong>Regim:</strong> {t.name}
               </p>
               <p>
-                <strong>Program:</strong> {t.schedule}
+                <strong>Program:</strong> {clinicalText("schedules", t.schedule)}
               </p>
               {t.cycleLength && (
                 <p>

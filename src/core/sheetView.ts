@@ -44,7 +44,7 @@ export function durationText(v: unknown): string {
 }
 
 const NOTE_TEXT: Record<string, string> = { "continuous infusion": "Perfuzie continuă", bolus: "Bolus" };
-const noteText = (v: unknown) => (v ? (NOTE_TEXT[String(v).trim().toLowerCase()] ?? String(v)) : "");
+const noteText = (v: unknown) => (v ? (NOTE_TEXT[String(v).trim().toLowerCase()] ?? clinicalText("drugNotes", String(v))) : "");
 
 /** Numărul cu `digits` zecimale; gol dacă nu e număr. */
 export function fixed(v: unknown, digits = 0): string {

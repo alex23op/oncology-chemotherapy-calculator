@@ -1,7 +1,8 @@
-// @ts-nocheck – cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
+// cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
 // Pagina programatorului: interfața, salvarea, fișierul de date, copiile, sincronizarea.
 import { cleanHistory, LUNI, ZILE, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, dueList, analysisAlerts, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, describeChange, pushUndo, backupStatus, dayAppts, RE_DATE, RE_TIME, normalizeAppts, TOX, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory } from "./logic";
 import { loadPatients, savePatients, mergePatients } from "./patients";
+import type { Appt } from "@/core/appointments";
 import { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, saveSheets, mergeSheets } from "./sheets";
 import { ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp } from "./cumulative";
 
@@ -71,10 +72,18 @@ function dd(k) {
 function dueList2() {
   return dueList(A, today());
 }
-var CAT = window.__CAT__ || [];
-function $(i) {
-  return document.getElementById(i);
+var CAT = (window as any).__CAT__ || [];
+// File System Access API (Chrome, Edge): nu e încă în tipurile standard ale TypeScript.
+declare function showSaveFilePicker(o?: unknown): Promise<any>;
+declare function showOpenFilePicker(o?: unknown): Promise<any[]>;
+declare function showDirectoryPicker(o?: unknown): Promise<any>;
+/** Un element al paginii programatorului: câmpurile de formular, panourile <details>, butoanele. */
+type El = HTMLInputElement & HTMLSelectElement & HTMLTextAreaElement & HTMLDetailsElement;
+function $(i: string): El {
+  return document.getElementById(i) as El;
 }
+/** Elementul pe care s-a apăsat (sau care s-a schimbat) într-un eveniment. */
+const tgt = (e: Event): El => e.target as El;
 var CATL = {};
 CAT.forEach(function(r) {
   CATL[r.l] = r;
@@ -137,7 +146,7 @@ function addDead(list) {
   var m = deadMap();
   (Array.isArray(list) ? list : []).forEach(function(x) {
     if (x && typeof x.id === "string" && +x.t > (m[x.id] ? m[x.id].t : 0)) {
-      var o = { id: x.id.replace(/[^\w.-]/g, ""), t: +x.t };
+      var o: { id: string; t: number; v?: number } = { id: x.id.replace(/[^\w.-]/g, ""), t: +x.t };
       if (+x.v > 0) o.v = Math.floor(+x.v);
       DL.push(o);
       m[x.id] = { t: +x.t, v: o.v };
@@ -337,7 +346,7 @@ function toggleW() {
   $("iW").hidden = $("tip").value !== "Imagistic\u0103";
 }
 var cb = null;
-function copyForm(a, due) {
+function copyForm(a, due?) {
   openForm(null, { tip: a.tip, ti: a.ti, loc: 0 });
   $("cod").value = a.cod;
   $("dur").value = a.dur;
@@ -431,7 +440,8 @@ function nameOfCnp(c) {
   var p = loadPatients().filter(function(x) {
     return String(x.cnp || "") === c;
   })[0];
-  if (p) return p.fullName || [p.lastName, p.firstName].filter(Boolean).join(" ");
+  // fișele vechi de pacient pot avea „fullName”
+  if (p) return (p as typeof p & { fullName?: string }).fullName || [p.lastName, p.firstName].filter(Boolean).join(" ");
   var sh = loadSheets().filter(function(x) {
     return String(x.cnp || "") === c;
   })[0];
@@ -513,7 +523,7 @@ function renderCum() {
   $("cpr").innerHTML = rows.join("") || '<div class="mu">Nicio doz\u0103 anterioar\u0103 introdus\u0103.</div>';
 }
 $("cuml").onchange = function(e) {
-  var i = e.target;
+  var i = tgt(e);
   if (!i.dataset.lim) return;
   var L = lsGet(LIM_KEY, {});
   if (i.value === "") delete L[i.dataset.lim];
@@ -568,7 +578,7 @@ $("cpa").onclick = function() {
   render();
 };
 $("cpr").onclick = function(e) {
-  var b = e.target.closest("button");
+  var b = tgt(e).closest<HTMLElement>("button");
   if (!b) return;
   var P = lsGet(PRIOR_KEY, {});
   if (b.dataset.p.indexOf("cnp:") === 0) {
@@ -587,9 +597,9 @@ $("cpr").onclick = function(e) {
   render();
 };
 $("cumd").ontoggle = function() {
-  if (this.open) renderCum();
+  if ((this as El).open) renderCum();
 };
-function openForm(a, d) {
+function openForm(a, d?) {
   d = d || {};
   eid = a ? a.id : null;
   cb = null;
@@ -635,7 +645,7 @@ $("tr").onchange = function() {
   anBox(TR[$("tr").value]);
 };
 $("db").onclick = function(e) {
-  var b = e.target.closest("button");
+  var b = tgt(e).closest<HTMLElement>("button");
   if (b) $("dur").value = b.dataset.m;
 };
 $("lg").innerHTML = Object.keys(TC).map(function(k) {
@@ -669,15 +679,15 @@ $("td").onclick = function() {
   setSel(today());
 };
 $("gr").onclick = function(e) {
-  var d = e.target.closest(".d");
+  var d = tgt(e).closest<HTMLElement>(".d");
   if (d) setSel(d.dataset.k);
 };
 $("al").onclick = function(e) {
-  var d = e.target.closest(".ln");
+  var d = tgt(e).closest<HTMLElement>(".ln");
   if (d) setSel(d.dataset.k);
 };
 $("sc").onclick = function(e) {
-  var ev = e.target.closest(".ev");
+  var ev = tgt(e).closest<HTMLElement>(".ev");
   if (ev) {
     selId = ev.dataset.i;
     var q = A.filter(function(x) {
@@ -688,21 +698,21 @@ $("sc").onclick = function(e) {
     $("ls").scrollIntoView({ block: "nearest" });
     return;
   }
-  var wh = e.target.closest(".wh");
+  var wh = tgt(e).closest<HTMLElement>(".wh");
   if (wh) {
     VIEW = "d";
     saveView();
     setSel(wh.dataset.k);
     return;
   }
-  var wc = e.target.closest(".wc");
+  var wc = tgt(e).closest<HTMLElement>(".wc");
   if (wc) {
     var r2 = wc.getBoundingClientRect(), m2 = Math.min(1425, WLO + Math.floor((e.clientY - r2.top) / WH * 4) * 15);
     setSel(wc.dataset.k);
     openForm(null, { ti: p2(Math.floor(m2 / 60)) + ":" + p2(m2 % 60), tip: "Cur\u0103", loc: 0 });
     return;
   }
-  var co = e.target.closest(".co");
+  var co = tgt(e).closest<HTMLElement>(".co");
   if (!co) return;
   var r = co.getBoundingClientRect(), mn = Math.min(1425, LO + Math.floor((e.clientY - r.top) / HH * 4) * 15), ci = +co.dataset.c;
   openForm(null, { ti: p2(Math.floor(mn / 60)) + ":" + p2(mn % 60), tip: ci < N() ? "Cur\u0103" : "Consulta\u021Bie", loc: ci < N() ? ci + 1 : 0 });
@@ -731,7 +741,7 @@ $("sv").onclick = function() {
   var old = A.filter(function(a) {
     return a.id === eid;
   })[0];
-  var o = { id: eid || newId(), cod, tip, dur: durv, da: $("da").value, ti: $("ti").value, nt: $("nt").value.trim(), st: $("st").value, mo: $("mo").value.trim(), loc: 0, trat: "", prot: "", cn: 0, an: [], cln: $("cln").value.trim() };
+  var o: Appt = { id: eid || newId(), cod, tip, dur: durv, da: $("da").value, ti: $("ti").value, nt: $("nt").value.trim(), st: $("st").value, mo: $("mo").value.trim(), loc: 0, trat: "", prot: "", cn: 0, an: [], cln: $("cln").value.trim() };
   if (tip === "Cur\u0103" || tip === "Consulta\u021Bie") o.tox = getTox();
   var actv = o.st !== "anulat" && o.st !== "amanat";
   if (tip === "Cur\u0103") {
@@ -793,7 +803,7 @@ $("sv").onclick = function() {
   setSel(o.da);
 };
 $("ls").onclick = function(e) {
-  var b = e.target.closest("button");
+  var b = tgt(e).closest<HTMLElement>("button");
   if (!b) return;
   var id = b.dataset.i, a = A.filter(function(x) {
     return x.id === id;
@@ -834,8 +844,8 @@ $("ls").onclick = function(e) {
   else openForm(a);
 };
 $("ls").onchange = function(e) {
-  var c = e.target;
-  if (c.type !== "checkbox") return;
+  var c = tgt(e);
+  if ((c.type as string) !== "checkbox") return;
   var a = A.filter(function(x) {
     return x.id === c.dataset.i;
   })[0];
@@ -863,18 +873,19 @@ $("im").onclick = function() {
   $("fl").click();
 };
 $("fl").onchange = function() {
-  var f = this.files[0];
+  var f = (this as El).files[0];
   if (!f) return;
   var r = new FileReader();
   r.onload = function() {
     var V = window.__ocVault;
-    V.openFile(r.result).catch(function(e) {
+    var text = String(r.result);
+    V.openFile(text).catch(function(e) {
       if (!e || !e.wrongPassword) throw e;
       var sec = prompt("Fi\u0219ierul este criptat cu alt\u0103 parol\u0103. Introduce\u021Bi parola cu care a fost salvat sau codul de recuperare:");
       if (!sec) throw e;
-      return V.openFile(r.result, { secret: sec });
+      return V.openFile(text, { secret: sec });
     }).then(function(t) {
-      if (V.isPlainFile(r.result) && !confirm("Fi\u0219ierul NU este criptat (de exemplu un export dintr-o versiune veche). \xCEl importa\u021Bi?")) return;
+      if (V.isPlainFile(text) && !confirm("Fi\u0219ierul NU este criptat (de exemplu un export dintr-o versiune veche). \xCEl importa\u021Bi?")) return;
       var d = JSON.parse(t);
       snap(true);
       snapPush("import");
@@ -931,7 +942,7 @@ function protInfo() {
   }
 }
 $("pr").onchange = function() {
-  var r = CATL[this.value];
+  var r = CATL[(this as El).value];
   if (r) {
     $("tr").value = r.tr;
     if (r.iv) $("iv").value = r.iv;
@@ -939,7 +950,7 @@ $("pr").onchange = function() {
       return TR[r.tr].indexOf(x) < 0;
     })));
   } else {
-    var t = PRE[this.value];
+    var t = PRE[(this as El).value];
     if (t) {
       $("tr").value = t;
       if (!eid) anBox(TR[t]);
@@ -958,44 +969,34 @@ function saveCU() {
   } catch (e) {
   }
 }
-$("cu").onchange = function() {
-  saveCU();
-  save();
-};
-function openCalc(id, apptId, cn) {
+function openCalc(id, apptId?, cn?) {
   var qs = id ? "?regimen=" + encodeURIComponent(id) + (apptId ? "&appt=" + encodeURIComponent(apptId) : "") + (cn ? "&cycle=" + cn : "") : "";
-  if (window.parent !== window) {
-    try {
-      window.parent.location.hash = "#/" + qs;
-      return;
-    } catch (e) {
-    }
+  // L6 (etapa 5): programatorul rulează doar în aplicație; calculatorul se deschide în ea. Adresa
+  // dintr-un fișier importat („calculator.html” sau un link) nu se mai deschide.
+  try {
+    window.parent.location.hash = "#/" + qs;
+  } catch (e) {
+    alert("Nu s-a putut deschide calculatorul.");
   }
-  var u = ($("cu").value || "").trim() || "calculator.html";
-  var url;
-  if (/^https?:\/\//i.test(u)) url = u.replace(/\/+$/, "") + "/" + (id ? "?regimen=" + encodeURIComponent(id) : "");
-  else url = u + (id ? "#/?regimen=" + encodeURIComponent(id) : "");
-  var w = window.open(url, "calculator");
-  if (!w) alert("Nu s-a putut deschide calculatorul. Verific\u0103 dac\u0103 fi\u0219ierul calculator.html este \xEEn acela\u0219i folder cu programatorul.");
 }
 $("pi").onclick = function(e) {
-  if (e.target.closest("button")) {
+  if (tgt(e).closest<HTMLElement>("button")) {
     var r = CATL[$("pr").value];
     openCalc(r && r.id);
   }
 };
 $("gd").onchange = function() {
-  if (this.value) setSel(this.value);
+  if ((this as El).value) setSel((this as El).value);
 };
 $("qd").onclick = function(e) {
-  var b = e.target.closest("button");
+  var b = tgt(e).closest<HTMLElement>("button");
   if (!b) return;
   var base = cb || $("da").value || sel;
   $("da").value = addD(base, +b.dataset.d);
 };
 var FH = null;
 var FT = [{ description: "JSON", accept: { "application/json": [".json"] } }];
-function fs(t, bad) {
+function fs(t, bad?) {
   $("fst").textContent = t;
   $("fst").style.color = bad ? "var(--rd)" : "";
 }
@@ -1111,7 +1112,7 @@ function mergeExtras(d) {
   } catch (e) {
   }
 }
-function dbp() {
+function dbp(): Promise<IDBDatabase> {
   return new Promise(function(res, rej) {
     var r = indexedDB.open("onco_prog", 2);
     r.onupgradeneeded = function() {
@@ -1127,13 +1128,13 @@ function dbp() {
     };
   });
 }
-function hput(h, k) {
+function hput(h, k?) {
   return dbp().then(function(d) {
     d.transaction("h", "readwrite").objectStore("h").put(h, k || "fh");
   }).catch(function() {
   });
 }
-function hget(k) {
+function hget(k?): Promise<any> {
   return dbp().then(function(d) {
     return new Promise(function(res) {
       var q = d.transaction("h").objectStore("h").get(k || "fh");
@@ -1268,7 +1269,7 @@ function mergeAll(d, inc) {
   mergeExtras(d);
   baseline();
 }
-function fileLoad(auto) {
+function fileLoad(auto?) {
   FLOCK = false;
   return FH.getFile().then(function(f) {
     FLAST = f.lastModified;
@@ -1284,7 +1285,7 @@ function fileLoad(auto) {
       return V.openFile(t, { secret: sec });
     }).then(function(pt) {
       if (!auto && V.isPlainFile(t) && !confirm("Fi\u0219ierul de date NU este criptat. \xCEl folosi\u021Bi? La urm\u0103toarea salvare va fi rescris criptat.")) {
-        var c = new Error("renuntat");
+        var c: Error & { cancel?: boolean } = new Error("renuntat");
         c.cancel = true;
         throw c;
       }
@@ -1341,7 +1342,7 @@ function fileLoad(auto) {
     else fs("Fișierul nu a putut fi citit (e deteriorat, nu e fișier de date sau e criptat cu altă parolă). Nu l-am modificat. Alege alt fișier sau apasă „Reconectează fișierul”.", 1);
   });
 }
-if (window.showSaveFilePicker) {
+if ("showSaveFilePicker" in window) {
   $("fnew").onclick = function() {
     showSaveFilePicker({ suggestedName: "programari-oncologie.json", types: FT }).then(function(h) {
       FH = h;
@@ -1383,7 +1384,11 @@ if (window.showSaveFilePicker) {
         $("frec").hidden = false;
         fs("Fi\u0219ier asociat: " + h.name + ". Apas\u0103 \u201EReconecteaz\u0103 fi\u0219ierul\u201D.");
       }
+    }).catch(function() {
+      // L5 (etapa 5): permisiunea nu poate fi citită (de exemplu fișierul sau folderul a fost mutat)
+      $("frec").hidden = false;
     });
+  }).catch(function() {
   });
 } else {
   $("fnew").hidden = true;
@@ -1429,7 +1434,7 @@ $("bkb").onclick = function() {
   render();
 };
 $("bn").onclick = function(e) {
-  var b = e.target.closest("button");
+  var b = tgt(e).closest<HTMLElement>("button");
   if (!b) return;
   var r = BL.filter(function(x) {
     return x.id === b.dataset.i;
@@ -1460,7 +1465,7 @@ function renderMore() {
   }).join("");
 }
 $("al2").onclick = function(e) {
-  var d = e.target.closest(".ln");
+  var d = tgt(e).closest<HTMLElement>(".ln");
   if (!d) return;
   var src = A.filter(function(x) {
     return x.id === d.dataset.i;
@@ -1481,7 +1486,7 @@ $("al2").onclick = function(e) {
   }
 };
 $("q").oninput = function() {
-  var q = nz(this.value.trim());
+  var q = nz((this as El).value.trim());
   if (!q) {
     $("qr").innerHTML = "";
     return;
@@ -1526,7 +1531,7 @@ $("q").oninput = function() {
   }).join("");
 };
 $("qr").onclick = function(e) {
-  var d = e.target.closest(".ln");
+  var d = tgt(e).closest<HTMLElement>(".ln");
   if (!d) return;
   selId = d.dataset.i;
   setSel(d.dataset.k);
@@ -1561,11 +1566,11 @@ $("prtb").onclick = function() {
 };
 var DH = null;
 var lastSnap = 0;
-function bs(t, bad) {
+function bs(t, bad?) {
   $("bst").textContent = t;
   $("bst").style.color = bad ? "var(--rd)" : "";
 }
-function snap(force) {
+function snap(force?) {
   if (!window.indexedDB) return;
   var n = Date.now();
   if (!force && n - lastSnap < 30 * 6e4) return;
@@ -1578,10 +1583,28 @@ function snap(force) {
     var st = d.transaction("b", "readwrite").objectStore("b");
     st.put(body, n);
     st.getAllKeys().onsuccess = function(e) {
-      var ks = e.target.result;
+      var ks = (e.target as IDBRequest<IDBValidKey[]>).result;
       while (ks.length > 40) st.delete(ks.shift());
     };
   }).catch(function() {
+  });
+}
+// L11 (etapa 5): pe lângă copia zilei (rescrisă la fiecare salvare), prima copie a zilei se păstrează
+// separat și nu se mai rescrie: o greșeală de peste zi nu șterge și starea de dimineață.
+function dirFirstOfDay(nm, body) {
+  return DH.getFileHandle(nm, { create: false }).then(function() {
+    return false;
+  }, function(e) {
+    if (!e || e.name !== "NotFoundError") return false;
+    return DH.getFileHandle(nm, { create: true }).then(function(h) {
+      return h.createWritable();
+    }).then(function(w) {
+      return w.write(body).then(function() {
+        return w.close();
+      });
+    }).then(function() {
+      return true;
+    });
   });
 }
 function dirWrite() {
@@ -1590,6 +1613,8 @@ function dirWrite() {
   var body;
   window.__ocVault.sealFile(payload()).then(function(t) {
     body = t;
+    return dirFirstOfDay("programari-" + today() + "-prima.json", body);
+  }).then(function() {
     return DH.getFileHandle(nm, { create: true });
   }).then(function(h) {
     return h.createWritable();
@@ -1610,7 +1635,7 @@ function listSnaps() {
   dbp().then(function(d) {
     var st = d.transaction("b").objectStore("b"), items = [];
     st.openCursor(null, "prev").onsuccess = function(e) {
-      var c = e.target.result;
+      var c = (e.target as IDBRequest<IDBCursorWithValue | null>).result;
       if (c) {
         items.push({ k: c.key, v: c.value });
         c.continue();
@@ -1633,12 +1658,12 @@ function listSnaps() {
   });
 }
 $("bl").onclick = function(e) {
-  var b = e.target.closest("button");
+  var b = tgt(e).closest<HTMLElement>("button");
   if (!b) return;
   if (!confirm("Restaurezi aceast\u0103 copie? Starea curent\u0103 se salveaz\u0103 mai \xEEnt\xE2i ca o copie nou\u0103.")) return;
   dbp().then(function(d) {
     d.transaction("b").objectStore("b").get(+b.dataset.k).onsuccess = function(ev) {
-      window.__ocVault.openLocal(ev.target.result).then(function(t) {
+      window.__ocVault.openLocal((ev.target as IDBRequest).result).then(function(t) {
         var dd = JSON.parse(t);
         snap(true);
         setData(dd);
@@ -1649,9 +1674,12 @@ $("bl").onclick = function(e) {
         alert("Copia nu a putut fi citit\u0103.");
       });
     };
+  }).catch(function() {
+    // L5 (etapa 5)
+    alert("Copia nu a putut fi citit\u0103.");
   });
 };
-if (window.showDirectoryPicker) {
+if ("showDirectoryPicker" in window) {
   $("dnew").onclick = function() {
     showDirectoryPicker({ mode: "readwrite" }).then(function(h) {
       DH = h;
@@ -1679,17 +1707,21 @@ if (window.showDirectoryPicker) {
         $("drec").hidden = false;
         bs("Folder asociat: " + h.name + ". Apas\u0103 \u201EReconecteaz\u0103 folderul\u201D.");
       }
+    }).catch(function() {
+      // L5 (etapa 5): permisiunea nu poate fi citită (de exemplu fișierul sau folderul a fost mutat)
+      $("drec").hidden = false;
     });
+  }).catch(function() {
   });
 } else {
   $("dnew").hidden = true;
   bs("Copiile \xEEn folder func\u021Bioneaz\u0103 \xEEn Chrome sau Edge pe calculator.");
 }
 $("blk").ontoggle = function() {
-  if (this.open && !$("ba").value) $("ba").value = sel;
+  if ((this as El).open && !$("ba").value) $("ba").value = sel;
 };
 $("bkd").ontoggle = function() {
-  if (this.open) {
+  if ((this as El).open) {
     listSnaps();
     shUpd();
   }
@@ -1754,7 +1786,7 @@ function renderWeek() {
   });
   $("sc").innerHTML = g + "</div>";
 }
-function proposeNext(a, target) {
+function proposeNext(a, target?) {
   var t = target || nextTarget(a), sl = findSlot(A, { target: t, ti: a.ti, dur: +a.dur || 120, cod: a.cod, beds: N(), blocks: BL });
   copyForm(a, sl ? sl.da : t);
   if (sl) {
@@ -1819,7 +1851,7 @@ function renderBackup() {
   if (b.due) $("bkn").innerHTML = "<b>Copie de siguran\u021B\u0103</b><div>" + (b.never ? "Datele nu au fost salvate \xEEnc\u0103 \xEEn afara browserului." : "Ultima copie \xEEn afara browserului: acum " + b.days + " zile.") + ' Export\u0103 un fi\u0219ier sau asociaz\u0103 un fi\u0219ier/folder din \u201ECopii de siguran\u021B\u0103\u201D.</div><div class="bar"><button class="p" id="bkx">Export\u0103 acum</button></div>';
 }
 $("bkn").onclick = function(e) {
-  if (e.target.id === "bkx") $("ex").click();
+  if (tgt(e).id === "bkx") $("ex").click();
 };
 function listHist() {
   var L = HL.slice().reverse().slice(0, 60);
@@ -1828,7 +1860,7 @@ function listHist() {
   }).join("") : '<div class="mu">Nicio modificare \xEEnregistrat\u0103 \xEEnc\u0103.</div>';
 }
 $("hsd").ontoggle = function() {
-  if (this.open) listHist();
+  if ((this as El).open) listHist();
 };
 $("prf").onclick = function() {
   var rows = pharmacyRows(A, loadSheets(), sel), h = "<h2>List\u0103 pentru farmacie \u2013 " + ZILE[((/* @__PURE__ */ new Date(sel + "T00:00:00")).getDay() + 6) % 7] + ", " + fmtY(sel) + "</h2>";

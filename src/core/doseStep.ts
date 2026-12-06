@@ -27,6 +27,8 @@ export type EditableField = "finalDose" | "reductionPercentage" | "solvent" | "n
  * Aplică o modificare a utilizatorului pe o linie. Doza finală modificată actualizează
  * reducerea %; reducerea % modificată recalculează doza finală. O doză finală cu peste 10% mai
  * mare decât cea calculată întoarce un avertisment (doza rămâne: decide medicul).
+ * L2 (etapa 5): doza finală nu poate fi negativă, iar reducerea nu poate trece de 100%
+ * (o valoare negativă rămâne majorare, ca până acum, dar nu sub -100%).
  */
 export function applyDoseEdit(
   lines: DrugCalculation[],
@@ -38,7 +40,7 @@ export function applyDoseEdit(
   const V = { ...out[index] };
   let increaseWarning: string | undefined;
   if (field === "finalDose") {
-    const q = parseFloat(value) || 0;
+    const q = Math.max(0, parseFloat(value) || 0);
     V.finalDose = q;
     if (V.calculatedDose > 0) V.reductionPercentage = Math.round((1 - q / V.calculatedDose) * 100 * 10) / 10;
     if (q > V.calculatedDose * 1.1) {
@@ -46,7 +48,7 @@ export function applyDoseEdit(
       increaseWarning = `Atenție! Doza pentru ${V.drug.name} este cu ${pct}% mai mare decât doza calculată. Verificați și confirmați dacă doza este corectă.`;
     }
   } else if (field === "reductionPercentage") {
-    const q = parseFloat(value) || 0;
+    const q = Math.min(100, Math.max(-100, parseFloat(value) || 0));
     V.reductionPercentage = q;
     V.finalDose = Math.round(V.calculatedDose * (1 - q / 100) * 10) / 10;
   } else if (field === "solvent") {

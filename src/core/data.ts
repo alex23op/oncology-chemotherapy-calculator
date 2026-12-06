@@ -166,7 +166,13 @@ export type ClinicalTextKind =
   | "biomarkerStatus"
   | "biomarkerNames"
   | "riskLevels"
-  | "riskTexts";
+  | "riskTexts"
+  // traducerile, partea 2 (etapa 5, L7): doar la afișare; originalul în engleză rămâne valoarea
+  // internă (limita de doză și intervalul ciclului citesc „schedule”)
+  | "limitWarnings"
+  | "schedules"
+  | "drugNotes"
+  | "regimenDescriptions";
 export const CLINICAL_TEXT_RO = clinicalTextJson as unknown as Partial<Record<ClinicalTextKind, Record<string, string>>> & Record<"cancerTypes" | "subtypes" | "days" | "durations" | "dilutions" | "categories" | "linesOfTherapy" | "biomarkerStatus" | "biomarkerNames", Record<string, string>>;
 export function clinicalText(kind: ClinicalTextKind, original: string | undefined | null): string {
   const v = String(original ?? "");
