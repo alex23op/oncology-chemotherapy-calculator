@@ -171,7 +171,8 @@ export function generateSheet(g: GenerateInput): GenerateResult {
       ok: false,
       error: "Datele pacientului s-au schimbat după salvarea dozelor. Apasă „Recalculează” înainte de a genera fișa.",
     };
-  if (!validatePatientSafe(d).isValid) return { ok: false, error: "Datele pacientului au erori. Corectează-le în pasul „Date pacient”." };
+  const pv = validatePatientSafe(d);
+  if (!pv.isValid) return { ok: false, error: "Datele pacientului au erori. Corectează-le în pasul „Date pacient”." };
   const missing = (g.shown || []).filter((q) => q.selected !== false && !(Number(q.finalDose) > 0)).map((q) => dn(q.drug.name));
   if (missing.length)
     return { ok: false, error: `Doză lipsă sau 0 pentru: ${missing.join(", ")}. Completează datele pacientului (creatinină, greutate, înălțime).` };
@@ -184,6 +185,8 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     ...(g.shown || []).filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name)),
     ...extraLines.filter(({ q }) => finalDoseAlert(q, cx)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`),
   ];
+  // H1, H3, H5 (auditul terț, 06.12.2026): avertismentele grave ale datelor pacientului cer confirmare
+  if (pv.critical?.length && !g.confirm(`${pv.critical.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const wrongVariant = (g.shown || []).filter((q) => q.selected !== false && q.variantWarning).map((q) => `${dn(q.drug.name)}: ${q.variantWarning}`);
   if (wrongVariant.length && !g.confirm(`${wrongVariant.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   if (over.length && !g.confirm(`Doza finală depășește limita din aplicație pentru: ${over.join(", ")}. Generezi totuși fișa?`)) return { ok: false, cancelled: true };
@@ -204,6 +207,8 @@ export function generateSheet(g: GenerateInput): GenerateResult {
       weight: g.weight,
       height: g.height,
       bsa: g.bsa,
+      // H3: cu plafonul activ, fișa arată și suprafața calculată
+      ...(d.bsaCapEnabled && Number(d.bsa) > g.bsa ? { calculatedBsa: Number(d.bsa) } : {}),
       creatinineClearance: g.crcl,
       sex: g.sex,
     },

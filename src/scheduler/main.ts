@@ -4,7 +4,7 @@ import { cleanHistory, LUNI, ZILE, ALL, TR, p2, iso, todayIso, daysFrom, addD, f
 import { loadPatients, savePatients, mergePatients } from "./patients";
 import type { Appt } from "@/core/appointments";
 import { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, saveSheets, mergeSheets } from "./sheets";
-import { ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp } from "./cumulative";
+import { ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp, multiAnthraText } from "./cumulative";
 
 var KEY = "onco_programator_v1";
 // O8 (etapa 3): id-ul unei programări sau al unei zile blocate = ceasul + un sufix aleator, ca două
@@ -229,11 +229,29 @@ function histBox(a) {
     return "<div>" + fmtTs(e.t) + " \xB7 " + esc(e.a) + "</div>";
   }).join("") + "</details>";
 }
-function render() {
+// H5 (auditul terț, 06.12.2026): o eroare în lista „De programat / de verificat” nu mai e ascunsă
+function renderMoreSafe() {
+  var w = document.getElementById("rmerr");
   try {
     renderMore();
+    if (w) w.remove();
   } catch (e) {
+    try {
+      console.error("renderMore", e);
+    } catch (x) {
+    }
+    if (!w) {
+      w = document.createElement("div");
+      w.id = "rmerr";
+      w.className = "bnr";
+      w.setAttribute("role", "alert");
+      w.textContent = "\u26A0 Lista \u201EDe programat / de verificat\u201D \u0219i starea copiilor de siguran\u021B\u0103 nu au putut fi afi\u0219ate (eroare nea\u0219teptat\u0103). Program\u0103rile sunt salvate. Re\xEEnc\u0103rca\u021Bi pagina; dac\u0103 mesajul r\u0103m\xE2ne, verifica\u021Bi manual program\u0103rile care urmeaz\u0103 \u0219i anun\u021Ba\u021Bi pe cine \xEEntre\u021Bine aplica\u021Bia.";
+      document.body.insertBefore(w, document.body.firstChild);
+    }
   }
+}
+function render() {
+  renderMoreSafe();
   $("mt").textContent = LUNI[m] + " " + y;
   var h = ZILE.map(function(z) {
     return '<div class="dh">' + z.slice(0, 2) + "</div>";
@@ -416,12 +434,13 @@ function cumLine(a) {
   r.rows.forEach(function(x) {
     h += '<div class="mu"><span class="pill ' + (x.over ? "rd" : x.pct && x.pct >= 80 ? "am" : "") + '">Doz\u0103 cumulat\u0103</span> ' + esc(describeRow(x)) + (x.over ? " \u2013 <b>dep\u0103\u0219e\u0219te limita</b>" : "") + "</div>";
   });
+  if (r.multiAnthra) h += '<div class="mu"><b>\u26A0 ' + esc(multiAnthraText(r.multiAnthra)) + "</b></div>";
   if (r.priorOtherCnp) h += '<div class="mu"><b>\u26A0 Există doze anterioare pentru alt pacient cu același nume (alt CNP); nu sunt adunate aici. Verifică pacientul.</b></div>';
   if (r.priorDiffers) h += '<div class="mu"><b>\u26A0 Dozele anterioare diferă între versiuni (modificate pe un calculator cu versiunea veche); s-a folosit valoarea mai mare. Verifică în „Doze cumulative”.</b></div>';
   if (r.priorByName) h += '<div class="mu"><b>\u26A0 Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.</b></div>';
   if (r.homonym && r.rows.length) h += '<div class="mu"><b>\u26A0 Exist\u0103 fi\u0219e cu CNP diferite pentru acest nume: totalul poate amesteca pacien\u021Bi. Verific\u0103.</b></div>';
   if (r.otherName) h += '<div class="mu"><b>\u26A0 ' + (r.otherName === 1 ? "O fi\u0219\u0103 legat\u0103 de programare este" : r.otherName + " fi\u0219e legate de program\u0103ri sunt") + " pe alt nume: dozele nu sunt adunate la cumulative. Verific\u0103 pacientul.</b></div>";
-  if (r.missingSheets) h += '<div class="mu">' + r.missingSheets + " cure efectuate f\u0103r\u0103 fi\u0219\u0103 salvat\u0103 nu sunt incluse \xEEn total.</div>";
+  if (r.missingSheets) h += '<div class="mu"><span class="pill am">Total incomplet</span> <b>\u26A0 ' + (r.missingSheets === 1 ? "O cur\u0103 efectuat\u0103 nu are fi\u0219\u0103 salvat\u0103: dozele ei nu sunt incluse \xEEn total. Dac\u0103 a con\u021Binut" : r.missingSheets + " cure efectuate nu au fi\u0219\u0103 salvat\u0103: dozele lor nu sunt incluse \xEEn total. Dac\u0103 au con\u021Binut") + " aceste medicamente, adaug\u0103 dozele ca \u201Eanterioare\u201D (\u201EDoze cumulative\u201D).</b></div>";
   if (r.noBsa) h += '<div class="mu">' + r.noBsa + " fi\u0219e vechi nu au BSA salvat \u0219i nu sunt incluse; regenereaz\u0103 fi\u0219a sau adaug\u0103 doza ca \u201Eanterioar\u0103\u201D.</div>";
   return h;
 }
@@ -1106,7 +1125,7 @@ function setData(d) {
 }
 function mergeExtras(d) {
   try {
-    if (d && Array.isArray(d.S)) saveSheets(mergeSheets(loadSheets(), d.S));
+    if (d && Array.isArray(d.S)) saveSheets(mergeSheets(loadSheets(), d.S), localStorage, void 0, A);
   } catch (e) {
   }
   try {
@@ -1905,19 +1924,18 @@ $("prf").onclick = function() {
 function shUpd() {
   $("shs").textContent = loadSheets().length + " fi\u0219e";
 }
+// C1 (06.12.2026): fișele curelor efectuate rămân (din ele se adună dozele cumulative)
+function shPrune(days) {
+  var before = loadSheets().length, kept = pruneSheets(days, localStorage, Date.now(), A);
+  shUpd();
+  render();
+  alert("Au fost \u0219terse " + (before - kept) + " fi\u0219e. Au r\u0103mas " + kept + " (fi\u0219ele curelor efectuate se p\u0103streaz\u0103 mereu, pentru dozele cumulative).");
+}
 $("shp").onclick = function() {
-  if (confirm("\u0218tergi fi\u0219ele salvate mai vechi de 30 de zile?")) {
-    pruneSheets(30);
-    shUpd();
-    render();
-  }
+  if (confirm("\u0218tergi fi\u0219ele salvate mai vechi de 30 de zile? Fi\u0219ele curelor efectuate se p\u0103streaz\u0103 (pentru dozele cumulative).")) shPrune(30);
 };
 $("sha").onclick = function() {
-  if (confirm("\u0218tergi toate fi\u0219ele salvate local? Program\u0103rile nu se \u0219terg.")) {
-    pruneSheets(0);
-    shUpd();
-    render();
-  }
+  if (confirm("\u0218tergi toate fi\u0219ele salvate local, \xEEn afar\u0103 de cele ale curelor efectuate (care se p\u0103streaz\u0103 pentru dozele cumulative)? Program\u0103rile nu se \u0219terg.")) shPrune(0);
 };
 window.addEventListener("storage", function(e) {
   if (!e.key) return;

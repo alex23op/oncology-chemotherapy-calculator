@@ -148,3 +148,35 @@ schimba după testare.
    (5-FU în mg/m²/zi, 7 scheme) apar ca „mg/m²/zi” și „mg/zi”.
 3. **Avertismentele** „variantă nepotrivită cu greutatea sau ciclul” și „ziua 1 redusă, zilele 8/15
    nu” rămân doar pe ecran și în confirmarea de la generare (nu și pe fișă).
+
+## Auditul terț (06.12.2026)
+
+Principiul utilizatorului: medicul are decizia finală și controlul asupra dozelor; aplicația doar
+sugerează și avertizează (avertismente și confirmări, nu blocări). Fiecare punct a fost decis separat.
+
+1. **C1 – fișele curelor efectuate nu se mai șterg**: nici prin limita de 500 de fișe, nici prin
+   butoanele „Șterge fișele mai vechi de 30 de zile” și „Șterge toate celelalte fișe”, nici la
+   import, nici la regenerarea unui ciclu (fișele zilelor 8/15). Din ele se adună dozele cumulative.
+   Versiunea veche, dacă e folosită la întoarcere, păstrează doar ultimele 500 de fișe (regula ei).
+   O cură efectuată fără fișă apare marcat: „⚠ Total incomplet” (în calculator și în programator).
+   Istoricul crește: la 70% din spațiul browserului aplicația afișează un avertisment, o dată pe
+   sesiune (Export și curățenie planificată, estimat peste 1–3 ani).
+2. **H1 – unitatea creatininei**: peste 20 mg/dL (probabil µmol/L) sau sub 15 µmol/L (probabil
+   mg/dL): avertisment roșu în „Date pacient” (și la deschiderea unui pacient salvat) și confirmare
+   la generarea fișei.
+3. **H2 – mai multe antracicline diferite** la același pacient: mesaj („toxicitatea cardiacă se
+   adună; evaluați doza cumulată totală”); mitoxantrona e numărată în grup. Limitele rămân
+   separate, fără factori de echivalență.
+4. **H3 – suprafața corporală**: nu mai e tăiată la 0,3–3,5 m² (tăierea schimba doza fără să se
+   vadă). În afara intervalului: avertisment roșu și confirmare la generare. Plafonul este 2,0 m²
+   peste tot: comutatorul, mesajele (înainte spuneau 2,2) și fișa, care arată și suprafața calculată
+   („2.00 m² (plafon 2.0 m²; calculată 2.30 m²)”).
+5. **H4 – stocarea în localStorage**: rămâne; se revine dacă apare avertismentul de spațiu sau dacă
+   aplicația devine lentă.
+6. **H5 – erorile neașteptate nu mai sunt ascunse**: lista „De programat / de verificat” din
+   programator arată un mesaj roșu dacă nu poate fi afișată; o eroare la verificarea datelor
+   pacientului apare ca mesaj în română (înlocuiește „Validation error occurred”, L4) și cere
+   confirmare la generare, fără blocare.
+7. **Rămân neschimbate** (decizia utilizatorului): M1, M2, M3, M4, M6 (fișa are deja semnăturile
+   medicului, asistentului și farmacistului; fără versiune pe fișă), L1, L3 (CNP-ul complet în
+   numele fișierului Word), L5. M5 și L2: doar documentate (ETAPA-6.md).

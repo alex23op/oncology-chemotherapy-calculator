@@ -200,7 +200,7 @@ function patientRows(t: Any, treatmentDate: unknown): [string, string][][] {
       ["Greutate · înălțime", wh],
     ],
     [
-      ["Suprafață corporală", t.bsa ? `${fixed(t.bsa, 2)} m²` : ""],
+      ["Suprafață corporală", t.bsa ? `${fixed(t.bsa, 2)} m²${Number(t.calculatedBsa) > Number(t.bsa) ? ` (plafon 2.0 m²; calculată ${fixed(t.calculatedBsa, 2)} m²)` : ""}` : ""],
       ["Clearance creatinină", t.creatinineClearance ? `${fixed(t.creatinineClearance)} mL/min` : ""],
     ],
     [

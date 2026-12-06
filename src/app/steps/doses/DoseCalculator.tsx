@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
-import { describeCumulativeRow, loadCumulativeContext } from "@/core/cumulative";
+import { describeCumulativeRow, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import type { DrugCalculation, Regimen } from "@/core/types";
 import { usePersistence } from "../../state/persistence";
@@ -355,7 +355,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           )}
           {cumulative && cumulative.rows.length > 0 && (
             <Alert
-              className={cn("border-blue-400 bg-blue-50 text-blue-900", cumulative.rows.some((g) => g.over) && "border-red-500 bg-red-50 text-red-900")}
+              className={cn(
+                "border-blue-400 bg-blue-50 text-blue-900",
+                cumulative.missingSheets > 0 && "border-amber-500 bg-amber-50 text-amber-900",
+                cumulative.rows.some((g) => g.over) && "border-red-500 bg-red-50 text-red-900",
+              )}
               role="status"
               data-testid="cumulative-notice"
             >
@@ -368,6 +372,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     {g.over ? " – depășește limita" : ""}
                   </p>
                 ))}
+                {cumulative.multiAnthra && (
+                  <p className="text-sm mt-1 font-semibold" data-testid="cumulative-multi-anthra">
+                    ⚠ {multiAnthraText(cumulative.multiAnthra)}
+                  </p>
+                )}
                 {cumulative.homonym && (
                   <p className="text-xs mt-1 font-semibold">⚠ Există fișe cu CNP diferite pentru acest nume: totalul poate amesteca pacienți. Verificați.</p>
                 )}
@@ -383,7 +392,15 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 {cumulative.otherName && (
                   <p className="text-xs mt-1 font-semibold">⚠ Fișe legate de programările pacientului sunt pe alt nume: dozele lor nu sunt adunate. Verificați.</p>
                 )}
-                {cumulative.missingSheets > 0 && <p className="text-xs mt-1">{cumulative.missingSheets} cure efectuate fără fișă salvată nu sunt incluse.</p>}
+                {cumulative.missingSheets > 0 && (
+                  <p className="text-sm mt-1 font-semibold text-amber-800" data-testid="cumulative-incomplete">
+                    ⚠ Total incomplet:{" "}
+                    {cumulative.missingSheets === 1
+                      ? "o cură efectuată nu are fișă salvată, iar dozele ei nu sunt incluse. Dacă a conținut aceste medicamente"
+                      : cumulative.missingSheets + " cure efectuate nu au fișă salvată, iar dozele lor nu sunt incluse. Dacă au conținut aceste medicamente"}
+                    , adăugați dozele ca „anterioare” (Programări → Doze cumulative).
+                  </p>
+                )}
                 {cumulative.noBsa > 0 && <p className="text-xs mt-1">{cumulative.noBsa} fișe vechi nu au BSA salvat și nu sunt incluse.</p>}
                 <p className="text-xs mt-1">Limita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.</p>
               </AlertDescription>

@@ -106,7 +106,7 @@
       {
         const w = pick([num(), R() * 300, 0, -1, NaN]), h = pick([num(), R() * 250, 150, 170]);
         const wu = pick(["kg", "lbs", undefined, "LBS"]), hu = pick(["cm", "inches", undefined]);
-        cmp("bsa", run(() => O.bsa(w, h, wu, hu)), run(() => C.patient.bsaDuBois(w, h, wu, hu)), [w, h, wu, hu], stats, fails);
+        cmp("bsa", run(() => O.bsa(w, h, wu, hu)), run(() => C.patient.bsaDuBois(w, h, wu, hu, { legacy: true })), [w, h, wu, hu], stats, fails);
         const a = pick([num(), R() * 120, 140, 141, 18]), cr = pick([num(), R() * 3, R() * 300, 88.4]);
         const sx = pick(["male", "female", "", undefined, "other"]), cu = pick(["mg/dL", "μmol/L", "umol/L", undefined]);
         cmp("crcl", run(() => O.crcl(a, w, cr, sx, wu, cu)), run(() => C.patient.crclCockcroftGault(a, w, cr, sx, wu, cu)), [a, w, cr, sx, wu, cu], stats, fails);
@@ -119,9 +119,9 @@
         if (chance(0.5)) pin.creatinineUnit = pick(["mg/dL", "μmol/L"]);
         if (chance(0.6)) pin.bsa = pick([0, 0.49, 0.5, 3.5, 3.51, NaN, R() * 4, "1.2"]);
         if (chance(0.6)) pin.creatinineClearance = pick([0, 4.99, 5, 29.99, 30, 59.99, 60, NaN, R() * 120, "45"]);
-        cmp("validatePatient", run(() => O.a9(pin)), run(() => C.patient.validatePatient(pin)), pin, stats, fails);
+        cmp("validatePatient", run(() => O.a9(pin)), run(() => C.patient.validatePatient(pin, { legacy: true })), pin, stats, fails);
         const pin2 = chance(0.1) ? pick([null, undefined, 0, "", "x"]) : pin;
-        cmp("validatePatientSafe", run(() => O.__ocValid(pin2)), run(() => C.patient.validatePatientSafe(pin2)), pin2, stats, fails);
+        cmp("validatePatientSafe", run(() => O.__ocValid(pin2)), run(() => C.patient.validatePatientSafe(pin2, { legacy: true })), pin2, stats, fails);
       }
       // ---- CNP & names ----
       {
@@ -294,7 +294,7 @@
       // calea folosită de aplicație (fără `legacy`): identică cu versiunea veche acolo unde O2 și O4 nu
       // intră în joc (nicio fișă pe alt nume, fără CNP dat; avertismentele O4 nu se compară)
       const mism = (a) => { const m = C.sheets.matchSheet(sheets, a); return !!(m && m.mismatch); };
-      if (!o.cnp && !appts.some(mism) && !(o.forAppt && mism(o.forAppt))) cmp("cumulativeFor(nou, fără O2/O4)", ro, run(() => { const r = C.cumulative.cumulativeFor(ctx, cod, o); delete r.priorByName; delete r.priorOtherCnp; delete r.priorDiffers; return r; }), { cod, o, appts, sheets, prior, limits }, stats, fails);
+      if (!o.cnp && !appts.some(mism) && !(o.forAppt && mism(o.forAppt))) cmp("cumulativeFor(nou, fără O2/O4)", ro, run(() => { const r = C.cumulative.cumulativeFor(ctx, cod, o); delete r.priorByName; delete r.priorOtherCnp; delete r.priorDiffers; delete r.multiAnthra; return r; }), { cod, o, appts, sheets, prior, limits }, stats, fails);
       if (ro.v && rc.v) for (let i = 0; i < Math.min(ro.v.rows.length, rc.v.rows.length); i++) cmp("describeRow(M$)", run(() => O.M$(ro.v.rows[i])), run(() => C.cumulative.describeCumulativeRow(rc.v.rows[i])), ro.v.rows[i], stats, fails);
       // upsert (A$) — D1 intended
       const s = mkSheet(100); s.id = "new";

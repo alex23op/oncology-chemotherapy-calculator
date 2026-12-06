@@ -87,8 +87,26 @@
   function quota() {
     if (quotaWarned) return;
     quotaWarned = true;
-    alert("Spațiul de stocare al browserului este plin: ultimele modificări NU au putut fi salvate. Exportă datele și șterge fișele vechi (Programări → Copii de siguranță).");
+    // C1 (06.12.2026): fișele curelor efectuate nu se mai pot șterge din aplicație
+    alert("Spațiul de stocare al browserului este plin: ultimele modificări NU au putut fi salvate. Faceți imediat un Export (Programări → Export) și ștergeți fișele care nu sunt ale curelor efectuate (Programări → Copii de siguranță). Fișele curelor efectuate se păstrează pentru dozele cumulative: dacă spațiul nu ajunge, istoricul trebuie curățat de cine întreține aplicația.");
   }
+  // C1 (06.12.2026): istoricul crește (fișele curelor efectuate nu se mai șterg), deci aplicația
+  // anunță din timp, la 70% din spațiul browserului (~5 milioane de caractere pe origine).
+  var STORE_LIMIT = 5e6, WARN_AT = 0.7, usageWarned = false, usageTimer = 0;
+  function usage() {
+    var n = 0;
+    for (var i = 0; i < REAL.length; i++) { var k = REAL.key(i); n += k.length + (REAL.getItem(k) || "").length; }
+    return n / STORE_LIMIT;
+  }
+  function checkUsage() {
+    usageTimer = 0;
+    if (usageWarned || !unlocked) return;
+    var u = usage();
+    if (u < WARN_AT) return;
+    usageWarned = true;
+    showUsageWarning(Math.round(u * 100));
+  }
+  function scheduleUsage() { if (!usageWarned && !usageTimer) usageTimer = Number(setTimeout(checkUsage, 2000)) || 1; }
   function persist(k) {
     if (!unlocked) return;
     var prev = chains[k] || Promise.resolve();
@@ -97,7 +115,7 @@
       var v = mem.get(k);
       return encText(DEK, v, PFX + k).then(function (o) {
         if (mem.get(k) !== v) return;
-        try { REAL.setItem(PFX + k, JSON.stringify(o)); } catch (e) { quota(); }
+        try { REAL.setItem(PFX + k, JSON.stringify(o)); scheduleUsage(); } catch (e) { quota(); }
       });
     }).catch(function () {}));
   }
@@ -257,6 +275,7 @@
       }
       return Promise.all(jobs).then(function () {
         unlocked = true;
+        scheduleUsage();
         bad.forEach(function (k) {
           try { REAL.setItem("ocbad:" + Date.now() + ":" + k.slice(PFX.length), REAL.getItem(k)); } catch (e) {}
           REAL.removeItem(k);
@@ -465,12 +484,24 @@
     "#oc-lock .er{color:hsl(0 72% 45%);font-size:13px;min-height:18px;margin-top:8px}#oc-lock .code{font-family:ui-monospace,Consolas,monospace;font-size:20px;letter-spacing:1px;background:hsl(217 20% 96%);padding:12px;border-radius:8px;text-align:center;margin:10px 0;user-select:all}" +
     "#oc-lock a{color:hsl(217 89% 42%);font-size:13px;cursor:pointer}#oc-lock .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}" +
     "#oc-bar{position:fixed;left:10px;bottom:10px;z-index:2147482000;display:flex;gap:6px;font-family:system-ui,Arial,sans-serif}#oc-bar button{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid hsl(217 20% 80%);background:#fff;cursor:pointer;color:hsl(215 25% 25%)}" +
-    "@media print{#oc-bar,#oc-lock{display:none!important}}";
+    "#oc-warn{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147482500;width:min(640px,94vw);box-sizing:border-box;background:hsl(45 100% 94%);border:2px solid hsl(32 95% 44%);border-radius:10px;padding:12px 14px;font:14px/1.45 system-ui,Arial,sans-serif;color:hsl(25 80% 20%);box-shadow:0 6px 20px rgba(0,0,0,.12)}#oc-warn button{margin-top:8px;padding:6px 12px;border-radius:8px;border:1px solid hsl(32 95% 44%);background:#fff;cursor:pointer}" +
+    "@media print{#oc-bar,#oc-lock,#oc-warn{display:none!important}}";
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
-  var box;
+  function showUsageWarning(pct) {
+    if (document.getElementById("oc-warn")) return;
+    ensureCss();
+    var w = el('<div id="oc-warn" role="alert"><b>Spațiul de stocare este ocupat în proporție de ' + pct + '%.</b> ' +
+      "Fișele curelor efectuate se păstrează pentru dozele cumulative, așa că spațiul va continua să crească. " +
+      "Faceți un Export (Programări → Export) și planificați o curățenie a istoricului cu cine întreține aplicația, înainte ca spațiul să se umple." +
+      '<br><button type="button">Am înțeles</button></div>');
+    w.querySelector("button").onclick = function () { w.remove(); };
+    document.body.appendChild(w);
+  }
+  var box, cssDone = false;
+  function ensureCss() { if (cssDone) return; cssDone = true; var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); }
   function screen(html, bind) {
     if (!box) {
-      var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+      ensureCss();
       box = el('<div id="oc-lock"><div class="bx"></div></div>');
       document.body.appendChild(box);
     }
@@ -652,7 +683,8 @@
   /** @type {any} */ (window).__ocVault = {
     storage: shim, ready: ready, touch: touch, lock: lock, flush: flush,
     sealFile: sealFile, openFile: openFile, isPlainFile: isPlainFile, sealLocal: sealLocal, openLocal: openLocal,
-    isUnlocked: function () { return unlocked; }
+    isUnlocked: function () { return unlocked; },
+    usage: usage, checkUsage: function () { usageWarned = false; checkUsage(); }
   };
 
   function start() {

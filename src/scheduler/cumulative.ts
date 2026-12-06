@@ -14,5 +14,6 @@ export {
   migratePrior,
   priorCnpKey,
   setPrior,
+  multiAnthraText,
 } from "@/core/cumulative";
 export { validateCnp } from "@/core/patient";

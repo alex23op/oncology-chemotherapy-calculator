@@ -13,14 +13,26 @@ export function weightKg(value: number, unit?: string): number {
   return unit === "lbs" ? n * LB_TO_KG : n;
 }
 
-/** DuBois BSA in m², clamped to 0.3–3.5 and rounded to 2 decimals; 0 when inputs are missing. */
-export function bsaDuBois(weight: number, height: number, weightUnit?: string, heightUnit?: string): number {
+/** Intervalul obișnuit al suprafeței corporale; în afara lui, avertisment și confirmare (H3). */
+export const BSA_RANGE = { min: 0.3, max: 3.5 } as const;
+/** Plafonul suprafeței corporale (comutatorul „Aplică prag BSA”), același în toate mesajele (H3). */
+export const BSA_CAP = 2;
+
+/**
+ * DuBois BSA in m², rounded to 2 decimals; 0 when inputs are missing.
+ *
+ * Intentional change (H3, auditul terț, 06.12.2026): the value is no longer clamped to 0.3–3.5
+ * (a clamped BSA silently changed the dose). Outside that range the patient validation raises a
+ * critical warning and the sheet asks for confirmation. `{ legacy: true }`: the old clamped value.
+ */
+export function bsaDuBois(weight: number, height: number, weightUnit?: string, heightUnit?: string, o: { legacy?: boolean } = {}): number {
   if (!weight || !height || weight <= 0 || height <= 0) return 0;
   const kg = weightUnit === "lbs" ? weight * LB_TO_KG : weight;
   const cm = heightUnit === "inches" ? height * IN_TO_CM : height;
   if (kg <= 0 || cm <= 0) return 0;
   const bsa = 0.007184 * Math.pow(cm, 0.725) * Math.pow(kg, 0.425);
-  return Math.round(Math.max(0.3, Math.min(3.5, bsa)) * 100) / 100;
+  if (!o.legacy && !Number.isFinite(bsa)) return 0;
+  return Math.round((o.legacy ? Math.max(BSA_RANGE.min, Math.min(BSA_RANGE.max, bsa)) : bsa) * 100) / 100;
 }
 
 /**
@@ -46,7 +58,7 @@ export function crclCockcroftGault(
 
 // ---- validation -------------------------------------------------------------------------
 
-function msg(key: string, vars: Record<string, number> = {}): string {
+function baseMsg(key: string, vars: Record<string, number> = {}): string {
   const t = VALIDATION_MESSAGES[key];
   const s = typeof t === "string" ? t : key;
   return s.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
@@ -68,10 +80,49 @@ export interface ValidationResult {
   isValid: boolean;
   errors: string[];
   warnings: string[];
+  /** avertismentele grave (H1, H3, H5): apar cu roșu și cer confirmare la generarea fișei */
+  critical?: string[];
 }
 
-/** Validates patient inputs. Errors block; warnings inform. Empty fields are not checked. */
-export function validatePatient(t: PatientInput): ValidationResult {
+// Texte ale versiunii vechi, doar pentru comparația exactă din teste (`legacy`).
+const LEGACY_TEXT: Record<string, string> = {
+  highWeight: "Greutate mare - luați în considerare limitarea dozei pentru ASC > 2.2 m²",
+  bsaHigh: "ASC ridicată - luați în considerare limitarea dozei la 2.2 m² pentru unele medicamente",
+};
+
+const fmt2 = (x: number) => String(Math.round(x * 100) / 100).replace(".", ",");
+
+/**
+ * Avertismentele grave ale datelor pacientului; fiecare cere confirmare la generarea fișei.
+ * - H1: unitatea creatininei pare greșită (peste 20 mg/dL – probabil µmol/L; sub 15 µmol/L – probabil mg/dL);
+ * - H3: suprafața corporală în afara intervalului 0,3–3,5 m².
+ * Medicul decide: nimic nu se blochează.
+ */
+export function criticalPatientWarnings(t: PatientInput | null | undefined): string[] {
+  if (!t) return [];
+  const out: string[] = [];
+  const cr = parseFloat(String(t.creatinine ?? ""));
+  if (Number.isFinite(cr) && cr > 0) {
+    if (t.creatinineUnit === "μmol/L") {
+      if (cr < 15) out.push(`Creatinina ${fmt2(cr)} µmol/L este neobișnuit de mică: verificați unitatea (valoarea pare a fi în mg/dL).`);
+    } else if (cr > 20) out.push(`Creatinina ${fmt2(cr)} mg/dL este neobișnuit de mare: verificați unitatea (valoarea pare a fi în µmol/L).`);
+  }
+  let b = Number(t.bsa);
+  if (!(b > 0)) {
+    const w = parseFloat(String(t.weight ?? "")), h = parseFloat(String(t.height ?? ""));
+    b = w > 0 && h > 0 ? bsaDuBois(w, h, t.weightUnit, t.heightUnit) : 0;
+  }
+  if (b > 0 && (b < BSA_RANGE.min || b > BSA_RANGE.max))
+    out.push(`Suprafața corporală calculată (${fmt2(b)} m²) este în afara intervalului 0,3–3,5 m²: verificați greutatea și înălțimea.`);
+  return out;
+}
+
+/**
+ * Validates patient inputs. Errors block; warnings inform. Empty fields are not checked.
+ * Non-legacy: adds the critical warnings (also listed in `critical`), and the BSA cap texts say 2,0 m² (H3).
+ */
+export function validatePatient(t: PatientInput, o: { legacy?: boolean } = {}): ValidationResult {
+  const msg = (key: string, vars: Record<string, number> = {}) => (o.legacy && LEGACY_TEXT[key]) || baseMsg(key, vars);
   const errors: string[] = [];
   const warnings: string[] = [];
   if (t.weight) {
@@ -82,7 +133,7 @@ export function validatePatient(t: PatientInput): ValidationResult {
       if (kg < L.weight.min) errors.push(msg("weightMin", { min: L.weight.min }));
       else if (kg > L.weight.max) errors.push(msg("weightMax", { max: L.weight.max }));
       if (kg < 10) warnings.push(msg("pediatricWeight"));
-      else if (kg > 150) warnings.push(msg("highWeight", { bsaCap: 2.2 }));
+      else if (kg > 150) warnings.push(msg("highWeight", { bsaCap: BSA_CAP }));
     }
   }
   if (t.height) {
@@ -122,15 +173,29 @@ export function validatePatient(t: PatientInput): ValidationResult {
       else if (mgdl > L.creatinine.max) warnings.push(msg("creatinineHigh"));
     }
   }
-  return { isValid: errors.length === 0, errors, warnings };
+  if (o.legacy) return { isValid: errors.length === 0, errors, warnings };
+  const critical = criticalPatientWarnings(t);
+  return { isValid: errors.length === 0, errors, warnings: [...critical, ...warnings], ...(critical.length ? { critical } : {}) };
 }
 
-/** validatePatient that never throws (a missing object counts as valid). */
-export function validatePatientSafe(t: PatientInput | null | undefined): { isValid: boolean; errors: string[]; warnings?: string[] } {
+/** H5: mesajul când verificarea datelor pacientului eșuează neașteptat. */
+export const VALIDATION_FAILED =
+  "Verificarea automată a datelor pacientului nu a putut fi făcută (eroare neașteptată). Verificați manual greutatea, înălțimea, vârsta și creatinina.";
+
+/**
+ * validatePatient that never throws (a missing object counts as valid).
+ * Intentional change (H5, auditul terț): an unexpected error is no longer silent: the result stays
+ * valid (the doctor decides), but carries `failed` and a critical warning, so the form shows it and
+ * the sheet asks for confirmation. `legacy`: the old silent result, only for the oracle comparison.
+ */
+export function validatePatientSafe(
+  t: PatientInput | null | undefined,
+  o: { legacy?: boolean } = {},
+): { isValid: boolean; errors: string[]; warnings?: string[]; critical?: string[]; failed?: true } {
   try {
-    return t ? validatePatient(t) : { isValid: true, errors: [] };
+    return t ? validatePatient(t, o) : { isValid: true, errors: [] };
   } catch {
-    return { isValid: true, errors: [] };
+    return o.legacy ? { isValid: true, errors: [] } : { isValid: true, errors: [], warnings: [VALIDATION_FAILED], critical: [VALIDATION_FAILED], failed: true };
   }
 }
 

@@ -56,3 +56,59 @@ complet e în raportul auditului final.
 Fără erori. „var” și blocurile catch goale rămân permise doar în programator (cod preluat,
 verificat de TypeScript și de testele etapei 3); `any` permis în teste. 9 avertismente rămase
 privesc doar reîncărcarea în timpul dezvoltării.
+
+## Auditul terț (06.12.2026)
+
+Auditul a primit doar fișierul construit. Fiecare constatare a fost discutată cu utilizatorul;
+deciziile clinice sunt în DECIZII-CLINICE.md („Auditul terț”).
+
+| Punct | Decizia | Ce s-a făcut | Test |
+|---|---|---|---|
+| C1 – fișele curelor efectuate se puteau șterge (limita de 500, butoanele), iar totalul cumulativ scădea fără semn | Fișele nu se mai șterg; totalul incomplet marcat; avertisment la 70% | `doneSheetIds`, `capSheets`, `pruneSheets(…, appts)`, `saveSheets(…, appts)`, `removeStaleDaySheets`; „⚠ Total incomplet”; `vault.js`: `usage()`, `checkUsage()`, bannerul `#oc-warn`; mesajul de spațiu plin revizuit | `audit-tert.test.ts`, `audit-tert.mjs` |
+| H1 – creatinina în unitate greșită | Avertisment roșu + confirmare | `criticalPatientWarnings`, `ValidationResult.critical`, confirmarea în `generateSheet` | ambele |
+| H2 – mai multe antracicline | Mesaj | `cumulativeFor(…).multiAnthra`, `multiAnthraText` | ambele |
+| H3 – suprafața tăiată la 0,3–3,5; plafon 2,2 în mesaje | Fără tăiere; avertisment + confirmare; plafon 2,0 peste tot | `bsaDuBois` (cu `legacy` pentru comparația cu versiunea veche), `BSA_CAP`, mesajele, `calculatedBsa` pe fișă | ambele |
+| H4 – localStorage | Rămâne | — | — |
+| H5 – erori ascunse (`renderMore`, `validatePatientSafe`) | Mesaj vizibil, confirmare, fără blocare | `renderMoreSafe` (`#rmerr`), `validatePatientSafe` cu `failed`/`critical`, `VALIDATION_FAILED` | ambele |
+| M1, M2, M3 | Rămân | — | — |
+| M4 – stocarea crește | Rămâne; revenim la avertismentul de spațiu | — | — |
+| M5 – codul livrat greu de verificat | Doar notă | Vezi mai jos | — |
+| M6 – versiunea pe fișă, a doua semnătură | Rămâne (fișa are trei semnături) | — | — |
+| L1 – `esc()` fără apostrof | Rămâne (toate atributele folosesc `"`) | — | — |
+| L2 – CSP cu `unsafe-inline` | Rămâne | Vezi mai jos | — |
+| L3 – CNP în numele fișierului Word | Rămâne (decizie anterioară) | — | — |
+| L4 – texte în engleză | Doar ce ține de H5 | „Validation error occurred” înlocuit | — |
+| L5 – `normCode` | Rămâne | — | — |
+
+Comparația cu versiunea veche: `bsaDuBois`, `validatePatient` și `validatePatientSafe` primesc
+`{ legacy: true }` în comparația exactă (teste și comparația diferențială), ca la O2/O4; câmpul nou
+`multiAnthra` e scos din comparația „nou, fără O2/O4”. Fără programări efectuate, ștergerea fișelor
+e identică cu versiunea veche. Versiunea veche, la întoarcere, șterge în continuare după regulile ei.
+
+Verificatorul independent a găsit: o cale rămasă prin care fișa zilei 8/15 a unei cure efectuate
+se putea șterge (`removeStaleDaySheets`, la regenerarea ciclului) – corectată; avertismentul roșu
+nu apărea la redeschiderea unui pacient salvat – corectat; teste lipsă pentru salvarea la limită și
+la import, pentru 14,5 µmol/L și pentru suprafața sub 0,3 – adăugate; acordul la plural în „Total
+incomplet”, separatorul zecimal pe fișă și mitoxantrona în textul H2 – corectate. Rămân: alerta de
+spațiu plin și avertismentul de 70% apar o dată pe sesiune.
+
+Rezultatele pe versiunea finală (`oncologie.html` sha256
+`129598340b8e2b587af4671333d2b33eecc00c1280677ea62b67d2d7fc07aec2`): `test:core` 211 de teste;
+comparația diferențială fără diferențe neexplicate; mutațiile noi: 12, toate prinse; `test:dom`
+(cu diferențele H3 acceptate în `dom-accepted.json`), U01–U11, `test:app`, `test:sheets`,
+`test:compat`, `test:scheduler`, `test:vault`, `test:stage5`, `test:stage6`, `test:rollback`,
+`test:audit-tert` (nou): toate trec. `npm run typecheck` și ESLint fără erori.
+
+**Pentru un audit viitor (M5).** Fișierul `oncologie.html` e construit automat și comprimat; nu e
+scris de mână în acea formă. Sursele sunt pe ramura `pas5-rescriere`: nucleul clinic în
+`src/core` (TypeScript), interfața în `src/app`, programatorul în `src/scheduler` (inclus în fișier
+ca text, pentru cadrul lui separat; de aici repetițiile din fișierul construit), seiful în
+`src/vault/vault.js`. Construire: `npm ci`, apoi `npm run build` (sau `npm run release` pentru
+pachet). Teste: `npm run test:core`, `npm run typecheck`, `npm run lint` și scripturile `test:*`
+din `package.json` (descrise mai sus). Auditorul ar trebui să primească și sursele.
+
+**Politica de conținut (L2).** `script-src 'unsafe-inline'` rămâne: toată aplicația e scrisă în
+fișier, inclusiv programatorul din cadrul lui și butoanele cu cod atașat; amprentele (hash) ar
+putea lăsa o pagină goală la o nepotrivire, fără eroare vizibilă. Riscul e redus de restul
+politicii: `connect-src 'none'`, fără scripturi din afară, `base-uri 'none'` – un cod strecurat nu
+ar putea trimite date în afară.

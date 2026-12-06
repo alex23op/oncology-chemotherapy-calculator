@@ -24,6 +24,30 @@
   "M8: avertismentul de IMC peste 30"
  ],
  [
+  "step1_invalid",
+  "ASC > 2\\.2 m²;",
+  "ASC > 2,0 m² (opțiunea „Aplică prag BSA 2.0 m²”);",
+  "H3 (auditul terț): plafonul de 2,0 m² în toate mesajele"
+ ],
+ [
+  "step1_invalid",
+  "\\n( +)(div\\.\\[&>svg\\+div\\]:translate-y-\\[-3px\\][^\\n]*bg-warning/10[^\\n]*\\[role=\"alert\"\\]\\n)",
+  "\n$1div.[&>svg+div]:translate-y-[-3px].[&>svg]:absolute.[&>svg]:left-4.[&>svg]:text-foreground.[&>svg]:top-4.[&>svg~*]:pl-7.bg-red-50.border.border-red-600.mt-2.p-4.relative.rounded-lg.text-red-900.w-full [role=\"alert\" data-testid=\"patient-critical\"]\n$1  svg.h-4.lucide.lucide-triangle-alert.w-4\n$1  div.[&_p]:leading-relaxed.font-semibold.text-sm\n$1    \"⚠\"\n$1    \"Suprafața corporală calculată (4,32 m²) este în afara intervalului 0,3–3,5 m²: verificați greutatea și înălțimea.\"\n$1$2",
+  "H3 (auditul terț): suprafața în afara intervalului 0,3–3,5 m², avertisment roșu"
+ ],
+ [
+  "step1_invalid",
+  "\"3\\.50\"",
+  "\"4.32\"",
+  "H3 (auditul terț): suprafața corporală nu mai e tăiată la 3,5 m² (500 kg)"
+ ],
+ [
+  "step1_invalid",
+  "\\n( +)\"3\\.5\"\\n",
+  "\n$1\"4.32\"\n",
+  "H3 (auditul terț): suprafața corporală nu mai e tăiată la 3,5 m² (500 kg)"
+ ],
+ [
   "*",
   "\"Căutare în \\{subcategory\\}\"",
   "\"Căutare în Cancer colorectal\"",

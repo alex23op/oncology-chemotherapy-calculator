@@ -40,6 +40,10 @@ Decizia clinică (doze, reduceri, premedicație) rămâne a medicului: verifica�
   a zilei se păstrează separat (programari-AAAA-LL-ZZ-prima.json), ca o greșeală făcută peste zi să nu
   șteargă și copia de dimineață.
 - Faceți periodic și un Export (Programări -> Export).
+- Fișele curelor efectuate nu se șterg niciodată din aplicație: din ele se adună dozele cumulative.
+  De aceea spațiul folosit crește. Când ajunge la 70% din spațiul browserului (estimat peste 1–3
+  ani), aplicația afișează un avertisment: faceți un Export și planificați o curățenie a istoricului
+  cu cine întreține aplicația.
 
 
 4. Ce e nou în această versiune
@@ -72,6 +76,18 @@ Calcul doze și fișa
 - Formularul neterminat se reia singur după deblocare (înainte se pierdea dacă fusese modificat în
   ultimele 5 minute).
 
+Avertismente noi (aplicația avertizează și cere confirmare; decizia rămâne a medicului)
+- Creatinina care pare introdusă în altă unitate (peste 20 mg/dL sau sub 15 µmol/L): avertisment
+  roșu și confirmare la generarea fișei.
+- Suprafața corporală nu mai este tăiată la 0,3–3,5 m²; în afara intervalului: avertisment roșu și
+  confirmare. Plafonul este 2,0 m² în toate mesajele; cu plafonul activ, fișa arată și suprafața
+  calculată.
+- Mai multe antracicline diferite la același pacient: mesaj la dozele cumulative (limitele rămân
+  separate, pe fiecare medicament).
+- O cură efectuată fără fișă salvată: „⚠ Total incomplet” la dozele cumulative.
+- O eroare neașteptată la verificarea datelor sau în lista „De programat / de verificat” apare ca
+  mesaj, nu mai este ascunsă.
+
 Dozele cumulative
 - Dozele anterioare (din afara aplicației) se leagă de CNP-ul pacientului. La pacienții cu același
   nume, aplicația întreabă o singură dată cui aparțin.
@@ -93,7 +109,8 @@ oncologie.html anterior și o copie a lansatorului. Ambele lansatoare folosesc a
 browser, deci aceleași date. Versiunea anterioară citește tot ce scrie versiunea
 nouă: pacienți, fișe, formular, programări, fișierul de date, exporturile. NU folosiți cele două
 versiuni în paralel pe calculatoare diferite cu același fișier de date: o programare modificată în
-același timp în ambele poate apărea diferit până la următoarea modificare.
+același timp în ambele poate apărea diferit până la următoarea modificare. Versiunea anterioară
+păstrează doar ultimele 500 de fișe și le poate șterge pe cele vechi ale curelor efectuate.
 
 
 6. Ce NU face aplicația
@@ -103,3 +120,11 @@ același timp în ambele poate apărea diferit până la următoarea modificare.
 - Nu adaugă singură premedicația: medicul o alege la „Îngrijiri suportive”.
 - Nu protejează împotriva cuiva care folosește calculatorul cât aplicația este deblocată: blocați
   aplicația când plecați de la calculator.
+
+
+7. Pentru verificare (audit)
+----------------------------
+oncologie.html este construit automat din surse și comprimat; nu se citește ușor. Sursele (cod
+TypeScript, programatorul, seiful) și testele automate sunt în depozitul proiectului, ramura
+pas5-rescriere; documentul docs/pas5/ETAPA-6.md explică construirea și rularea testelor. Pentru un
+audit, trimiteți și sursele, nu doar acest fișier.

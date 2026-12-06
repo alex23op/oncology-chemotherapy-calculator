@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(dir, "../..");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "onco-mut-"));
-for (const p of ["src/core", "tests/golden", "tests/oracle", "vitest.core.config.ts", "package.json", "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json"]) fs.cpSync(path.join(repo, p), path.join(tmp, p), { recursive: true });
+for (const p of ["src/core", "src/scheduler", "tests/golden", "tests/oracle", "vitest.core.config.ts", "package.json", "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json"]) fs.cpSync(path.join(repo, p), path.join(tmp, p), { recursive: true });
 fs.symlinkSync(path.join(repo, "node_modules"), path.join(tmp, "node_modules"));
 const root = path.join(tmp, "src/core/");
 // Mutants known to be equivalent (no observable change with the current data), with the reason.
@@ -130,6 +130,19 @@ const M = [
   ["dose.ts", 'if (weight > 0 && typeof v.maxWeight === "number" && weight >= v.maxWeight)', 'if (weight > 0 && typeof v.maxWeight === "number" && weight > v.maxWeight)'],
   ["dose.ts", 'if (cycle > 0 && typeof v.cycleTo === "number" && cycle > v.cycleTo)', 'if (cycle > 0 && typeof v.cycleTo === "number" && cycle > v.cycleTo + 1)'],
   ["dose.ts", '...(variant.durations?.["1"] ? { administrationDuration: variant.durations["1"] } : {})', ""],
+  // auditul terț (06.12.2026)
+  ["sheets.ts", "if (extra > 0 && !keep.has(s.id) && i < list.length - 1) {", "if (extra > 0 && i < list.length - 1) {"],
+  ["sheets.ts", "if (extra > 0 && !keep.has(s.id) && i < list.length - 1) {", "if (extra > 0 && !keep.has(s.id)) {"],
+  ["sheets.ts", "const keep = all.filter((s) => done.has(s.id) || (days > 0 && now - s.savedAt < days * 864e5));", "const keep = all.filter((s) => days > 0 && now - s.savedAt < days * 864e5);"],
+  ["sheets.ts", 'const isDoneCure = (a: Pick<Appointment, "tip" | "st">) => a.tip === "Cură" && (a.st === "efectuat" || a.st === "redus");', 'const isDoneCure = (a: Pick<Appointment, "tip" | "st">) => a.tip === "Cură" && a.st === "efectuat";'],
+  ["patient.ts", "if (cr < 15) out.push(", "if (cr < 14) out.push("],
+  ["patient.ts", "} else if (cr > 20) out.push(", "} else if (cr >= 20) out.push("],
+  ["patient.ts", "if (b > 0 && (b < BSA_RANGE.min || b > BSA_RANGE.max))", "if (b > 0 && b > BSA_RANGE.max)"],
+  ["patient.ts", "return Math.round((o.legacy ? Math.max(BSA_RANGE.min, Math.min(BSA_RANGE.max, bsa)) : bsa) * 100) / 100;", "return Math.round(Math.max(BSA_RANGE.min, Math.min(BSA_RANGE.max, bsa)) * 100) / 100;"],
+  ["patient.ts", "return o.legacy ? { isValid: true, errors: [] } : {", "return true ? { isValid: true, errors: [] } : {"],
+  ["cumulative.ts", "const multiAnthra = !o.legacy && anthra.length > 1 ? anthra : undefined;", "const multiAnthra = !o.legacy && anthra.length > 2 ? anthra : undefined;"],
+  ["doseStep.ts", "if (pv.critical?.length && !g.confirm(", "if (false && !g.confirm("],
+  ["doseStep.ts", "...(d.bsaCapEnabled && Number(d.bsa) > g.bsa ? { calculatedBsa: Number(d.bsa) } : {}),", ""],
 ];
 // Baseline: the unmutated copy must pass both, otherwise every mutant would look "killed".
 execSync("npx vitest run --config vitest.core.config.ts", { cwd: tmp, stdio: "pipe" });

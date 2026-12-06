@@ -115,7 +115,7 @@
       // calea folosită de aplicație (fără `legacy`): identică cu versiunea veche acolo unde O2 și O4 nu
       // intră în joc (nicio fișă pe alt nume, fără CNP dat; avertismentele O4 nu se compară)
       const mism = (a) => { const m = C.sheets.matchSheet(sheets, a); return !!(m && m.mismatch); };
-      if (!o.cnp && !appts.some(mism) && !(o.forAppt && mism(o.forAppt))) cmp("cumulativeFor(nou, fără O2/O4)", ro, run(() => { const r = C.cumulative.cumulativeFor(ctx, cod, o); delete r.priorByName; delete r.priorOtherCnp; delete r.priorDiffers; return r; }), { cod, o, appts, sheets, prior, limits }, stats, fails);
+      if (!o.cnp && !appts.some(mism) && !(o.forAppt && mism(o.forAppt))) cmp("cumulativeFor(nou, fără O2/O4)", ro, run(() => { const r = C.cumulative.cumulativeFor(ctx, cod, o); delete r.priorByName; delete r.priorOtherCnp; delete r.priorDiffers; delete r.multiAnthra; return r; }), { cod, o, appts, sheets, prior, limits }, stats, fails);
       if (ro.v && rc.v) for (let i = 0; i < Math.min(ro.v.rows.length, rc.v.rows.length); i++) cmp("describeRow(M$)", run(() => O.M$(ro.v.rows[i])), run(() => C.cumulative.describeCumulativeRow(rc.v.rows[i])), ro.v.rows[i], stats, fails);
     }
     return { stats, fails, d1 };

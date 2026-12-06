@@ -62,15 +62,16 @@ describe("datele de referință, identice cu versiunea actuală", () => {
 
 describe("funcțiile pacientului, identice cu versiunea actuală", () => {
   it("BSA", () => {
-    for (const c of pf.bsa) expect(bsaDuBois(...(c.args as [number, number, string, string])), JSON.stringify(c.args)).toBe(c.out);
+    // H3: valoarea netăiată e o schimbare intenționată; versiunea veche = `legacy`
+    for (const c of pf.bsa) expect(bsaDuBois(...(c.args as [number, number, string, string]), { legacy: true }), JSON.stringify(c.args)).toBe(c.out);
   });
   it("CrCl", () => {
     for (const c of pf.crcl) expect(crclCockcroftGault(...(c.args as [number, number, number, string, string, string])), JSON.stringify(c.args)).toBe(c.out);
   });
   it("validarea", () => {
     for (const c of pf.validation) {
-      expect(diff(plain(validatePatient(c.input)), c.out), JSON.stringify(c.input)).toEqual([]);
-      expect(diff(plain(validatePatientSafe(c.input)), c.valid), JSON.stringify(c.input)).toEqual([]);
+      expect(diff(plain(validatePatient(c.input, { legacy: true })), c.out), JSON.stringify(c.input)).toEqual([]);
+      expect(diff(plain(validatePatientSafe(c.input, { legacy: true })), c.valid), JSON.stringify(c.input)).toEqual([]);
     }
   });
   it("CNP", () => {
@@ -94,7 +95,7 @@ describe("funcțiile pacientului, identice cu versiunea actuală", () => {
     const patients = readGolden("inputs/patients.json") as any[];
     for (const pt of patients) {
       const g = readGolden(`engine/${pt.id}.json`);
-      const bsa = bsaDuBois(pt.weight, pt.height, "kg", "cm");
+      const bsa = bsaDuBois(pt.weight, pt.height, "kg", "cm", { legacy: true });
       const has = (v: unknown) => v !== null && v !== undefined && v !== "";
       const crcl = has(pt.creatinine) ? crclCockcroftGault(pt.age, pt.weight, pt.creatinine, pt.sex, "kg", "mg/dL") : 0;
       expect(bsa).toBe(g.bsa);
@@ -102,7 +103,7 @@ describe("funcțiile pacientului, identice cu versiunea actuală", () => {
       const v = validatePatient({
         weight: String(pt.weight), height: String(pt.height), age: String(pt.age), creatinine: has(pt.creatinine) ? String(pt.creatinine) : "",
         weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL", bsa, creatinineClearance: crcl,
-      });
+      }, { legacy: true });
       expect(diff(plain(v), g.validation)).toEqual([]);
     }
   });

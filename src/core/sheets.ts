@@ -5,6 +5,7 @@ import { nameKey, nameKeySorted, toIsoDay } from "./text";
 import type { Appointment, SheetRecord } from "./types";
 
 export const SHEETS_KEY = "onco_sheets_v1";
+/** Limita de fișe păstrate automat; fișele curelor efectuate nu intră la socoteală (C1). */
 export const MAX_SHEETS = 500;
 
 type Store = Pick<Storage, "getItem" | "setItem">;
@@ -46,12 +47,56 @@ function samePatient(a: Pick<SheetRecord, "fullName" | "cnp">, b: Pick<SheetReco
  * Intentional change (O6, docs/pas5/ETAPA-0B.md): the patient comparison also requires compatible
  * CNPs, so saving a sheet no longer deletes the sheet of a namesake with another CNP.
  */
-export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEETS): SheetRecord[] {
+export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEETS, keep: ReadonlySet<string> = new Set()): SheetRecord[] {
   const replaces = (i: SheetRecord) =>
     (!!s.apptId && i.apptId === s.apptId && samePatient(i, s)) ||
     // fișele zilelor 8/15 (day > 1, 05.12.2026) nu înlocuiesc fișa zilei 1 a aceluiași ciclu
     (samePatient(i, s) && i.regimenId === s.regimenId && i.cycle === s.cycle && (Number(i.day) || 1) === (Number(s.day) || 1));
-  return list.filter((i) => !replaces(i)).concat(s).slice(-max);
+  return capSheets(list.filter((i) => !replaces(i)).concat(s), max, keep);
+}
+
+const isDoneCure = (a: Pick<Appointment, "tip" | "st">) => a.tip === "Cură" && (a.st === "efectuat" || a.st === "redus");
+
+/**
+ * C1 (auditul terț, 06.12.2026): fișele curelor efectuate (sau reduse) – cele din care se adună
+ * dozele cumulative – nu se mai șterg automat: nici prin limita de fișe, nici prin butoanele de
+ * ștergere din programator. Întoarce id-urile lor (fișa găsită pentru fiecare cură efectuată).
+ */
+export function doneSheetIds(sheets: SheetRecord[], appts: unknown): Set<string> {
+  const out = new Set<string>();
+  if (!Array.isArray(appts)) return out;
+  for (const a of appts as Appointment[]) {
+    if (!a || typeof a !== "object" || !isDoneCure(a)) continue;
+    const s = matchSheet(sheets, a);
+    if (s) out.add(s.id);
+  }
+  return out;
+}
+
+/** Programările din stocare (pentru `doneSheetIds`), sau listă goală. */
+export function storedAppts(storage: Pick<Storage, "getItem">): unknown[] {
+  try {
+    const v = JSON.parse(storage.getItem("onco_programator_v1") || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Păstrează cel mult `max` fișe, scoțând întâi cele mai vechi din listă; fișele din `keep` nu se
+ * scot niciodată (C1), chiar dacă totalul rămâne peste `max`. Ultima fișă (cea abia salvată) rămâne.
+ */
+export function capSheets(list: SheetRecord[], max: number, keep: ReadonlySet<string> = new Set()): SheetRecord[] {
+  let extra = list.length - max;
+  if (extra <= 0) return list;
+  return list.filter((s, i) => {
+    if (extra > 0 && !keep.has(s.id) && i < list.length - 1) {
+      extra--;
+      return false;
+    }
+    return true;
+  });
 }
 
 /**
@@ -86,9 +131,14 @@ export function matchSheet(
   return s ? { ...s, weak: true } : null;
 }
 
-/** Keeps sheets younger than `days` days (0 deletes all). Returns how many were kept. */
-export function pruneSheets(days: number, storage: Store = localStorage, now = Date.now()): number {
-  const keep = days > 0 ? loadSheets(storage).filter((s) => now - s.savedAt < days * 864e5) : [];
+/**
+ * Keeps sheets younger than `days` days (0 deletes all), except the sheets of done cures (C1), which
+ * are always kept. `appts`: the appointments (default: those in storage). Returns how many were kept.
+ */
+export function pruneSheets(days: number, storage: Store = localStorage, now = Date.now(), appts: unknown = storedAppts(storage)): number {
+  const all = loadSheets(storage);
+  const done = doneSheetIds(all, appts);
+  const keep = all.filter((s) => done.has(s.id) || (days > 0 && now - s.savedAt < days * 864e5));
   storage.setItem(SHEETS_KEY, JSON.stringify(keep));
   return keep.length;
 }
@@ -168,7 +218,7 @@ export function createSheetSaver() {
     if (!l || l.key !== key) last.set(day, { key, id: rec.id });
     rec.id = last.get(day)!.id;
     const others = loadSheets(storage).filter((l) => l.id !== rec.id);
-    storage.setItem(SHEETS_KEY, JSON.stringify(upsertSheet(others, rec)));
+    storage.setItem(SHEETS_KEY, JSON.stringify(upsertSheet(others, rec, MAX_SHEETS, doneSheetIds(others, storedAppts(storage)))));
     return rec;
   };
 }
@@ -195,9 +245,12 @@ export function removeStaleDaySheets(
 ): number[] {
   const me = { fullName: String(p.fullName || ""), cnp: p.cnp };
   const removed: number[] = [];
-  const list = loadSheets(storage).filter((s) => {
+  const all = loadSheets(storage);
+  // C1: fișa unei cure efectuate (zilele 8/15 incluse) nu se scoate
+  const done = doneSheetIds(all, storedAppts(storage));
+  const list = all.filter((s) => {
     const day = Number(s.day) || 1;
-    const stale = day > 1 && samePatient(s, me) && s.regimenId === regimenId && s.cycle === cycle && !keepDays.includes(day) && !(s.apptId && keepAppt(s.apptId));
+    const stale = day > 1 && !done.has(s.id) && samePatient(s, me) && s.regimenId === regimenId && s.cycle === cycle && !keepDays.includes(day) && !(s.apptId && keepAppt(s.apptId));
     if (stale) removed.push(day);
     return !stale;
   });

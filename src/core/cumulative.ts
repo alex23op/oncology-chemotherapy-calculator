@@ -7,6 +7,11 @@ import { validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
 
 export const LIMITS_KEY = "onco_programator_v1_lim";
+/** Antraciclinele (și mitoxantrona), pentru semnalarea H2. */
+export const ANTHRACYCLINES = new Set(["Doxorubicin", "Epirubicin", "Daunorubicin", "Idarubicin", "Mitoxantrone"]);
+/** H2: textul semnalării, același în calculator și în programator. */
+export const multiAnthraText = (labels: string[]) =>
+  `Pacientul are mai multe antracicline diferite${labels.includes("Mitoxantronă") ? " (sau mitoxantronă)" : ""}: ${labels.join(", ")}. Limitele de mai sus sunt separate, pe fiecare medicament; toxicitatea cardiacă se adună. Evaluați doza cumulată totală.`;
 export const PRIOR_KEY = "onco_programator_v1_prior";
 
 /** Cumulative-dose key of a drug name (English names), or null. Liposomal/pegylated forms are excluded. */
@@ -268,7 +273,11 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       over: !!limit && total > limit,
     });
   }
-  return { rows, missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}), ...(priorOtherCnp ? { priorOtherCnp } : {}), ...(priorDiffers ? { priorDiffers } : {}) };
+  // H2 (auditul terț, 06.12.2026): mai multe antracicline diferite la același pacient. Fiecare are
+  // limita ei, fără factori de echivalență (decizia medicului); aplicația doar semnalează.
+  const anthra = rows.filter((r) => ANTHRACYCLINES.has(r.key)).map((r) => r.label);
+  const multiAnthra = !o.legacy && anthra.length > 1 ? anthra : undefined;
+  return { rows, ...(multiAnthra ? { multiAnthra } : {}), missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}), ...(priorOtherCnp ? { priorOtherCnp } : {}), ...(priorDiffers ? { priorDiffers } : {}) };
 }
 
 /** One line of text for a cumulative row, as shown in the calculator and the scheduler. */

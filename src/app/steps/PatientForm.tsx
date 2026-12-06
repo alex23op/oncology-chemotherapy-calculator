@@ -29,6 +29,8 @@ import {
   sanitizeText,
   validateCnp,
   validatePatient,
+  criticalPatientWarnings,
+  VALIDATION_FAILED,
   IN_TO_CM,
   weightKg,
 } from "@/core/patient";
@@ -38,7 +40,7 @@ import i18n from "../i18n";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Form = Record<string, any>;
-type Validation = { isValid: boolean; errors: string[]; warnings: string[] };
+type Validation = { isValid: boolean; errors: string[]; warnings: string[]; critical?: string[] };
 
 /** Greutate în lbs / înălțime în inch (date vechi) -> kg / cm, rotunjite la o zecimală. */
 function toMetric(f: Form): Form {
@@ -123,7 +125,7 @@ function validate(f: Form): Validation {
   const warnings = [...(r.warnings || [])];
   const b = bmiWarning(parseFloat(f.weight), parseFloat(f.height), f.weightUnit, f.heightUnit);
   if (b) warnings.push(b);
-  return { isValid: r.isValid, errors: r.errors, warnings };
+  return { isValid: r.isValid, errors: r.errors, warnings, critical: r.critical || [] };
 }
 
 function showValidation(v: Validation, context: string) {
@@ -173,7 +175,8 @@ export default function PatientForm() {
         try {
           setValidation(validate(withName));
         } catch {
-          setValidation({ isValid: false, errors: ["Validation error occurred"], warnings: [] });
+          // H5 (auditul terț): eroarea neașteptată e arătată, nu ascunsă; medicul decide
+          setValidation({ isValid: true, errors: [], warnings: [VALIDATION_FAILED], critical: [VALIDATION_FAILED] });
         }
       }, 300);
     },
@@ -192,6 +195,13 @@ export default function PatientForm() {
     const bsa = form.weight && form.height ? bsaOf(form) : 0;
     const crcl = crclOf(form);
     setPatientData({ ...form, bsa, creatinineClearance: crcl, effectiveBsa: form.bsaCapEnabled ? Math.min(bsa, 2) : bsa });
+    // H1/H3: avertismentele grave se văd și la deschiderea unui pacient salvat
+    try {
+      const crit = criticalPatientWarnings(form as any);
+      if (crit.length) setValidation({ isValid: true, errors: [], warnings: crit, critical: crit });
+    } catch {
+      setValidation({ isValid: true, errors: [], warnings: [VALIDATION_FAILED], critical: [VALIDATION_FAILED] });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -226,10 +236,16 @@ export default function PatientForm() {
             <AlertDescription>{validation.errors.join("; ")}</AlertDescription>
           </Alert>
         )}
-        {validation.warnings.length > 0 && (
+        {(validation.critical || []).length > 0 && (
+          <Alert className="mt-2 border-red-600 bg-red-50 text-red-900" role="alert" data-testid="patient-critical">
+            <TriangleAlert className="h-4 w-4" />
+            <AlertDescription className="font-semibold">⚠ {(validation.critical || []).join(" ")}</AlertDescription>
+          </Alert>
+        )}
+        {validation.warnings.some((w) => !(validation.critical || []).includes(w)) && (
           <Alert className="mt-2 border-warning bg-warning/10">
             <TriangleAlert className="h-4 w-4" />
-            <AlertDescription>{validation.warnings.join("; ")}</AlertDescription>
+            <AlertDescription>{validation.warnings.filter((w) => !(validation.critical || []).includes(w)).join("; ")}</AlertDescription>
           </Alert>
         )}
       </CardHeader>

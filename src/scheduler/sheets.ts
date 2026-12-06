@@ -3,13 +3,15 @@
 // vin din src/core/sheets (H9): aceeași implementare ca în calculator, care ține cont și de ziua
 // fișei (8/15). Limitele de doză (pentru cumulative) sunt cele din src/core/data.
 import { isProposed } from "./logic";
-import { MAX_SHEETS, SHEETS_KEY, cleanSheet, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
+import { MAX_SHEETS, SHEETS_KEY, capSheets, cleanSheet, doneSheetIds, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
 
 function pharmacyRows(A2, sheets, day) {
   return A2.filter((a) => a.da === day && a.tip === "Cur\u0103" && a.st !== "anulat" && a.st !== "amanat" && !isProposed(a)).sort((a, b) => a.ti.localeCompare(b.ti)).map((appt) => ({ appt, sheet: matchSheet(sheets, appt) }));
 }
-function saveSheets(list, storage = localStorage, max = MAX_SHEETS) {
-  storage.setItem(SHEETS_KEY, JSON.stringify(list.slice().sort((a, b) => a.savedAt - b.savedAt).slice(-max)));
+// C1 (06.12.2026): fișele curelor efectuate din `appts` nu se scot la depășirea limitei
+function saveSheets(list, storage = localStorage, max = MAX_SHEETS, appts = []) {
+  const sorted = list.slice().sort((a, b) => a.savedAt - b.savedAt);
+  storage.setItem(SHEETS_KEY, JSON.stringify(capSheets(sorted, max, doneSheetIds(sorted, appts))));
 }
 function mergeSheets(local, incoming) {
   const out = /* @__PURE__ */ new Map();
