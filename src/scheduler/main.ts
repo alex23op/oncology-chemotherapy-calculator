@@ -93,7 +93,7 @@ function bgc(a) {
   return a.tip === "Cur\u0103" ? TC[a.trat] || TC["Alt tratament"] : TC[a.tip] || TC["Analize"];
 }
 function N() {
-  return Math.max(1, +$("cap").value || 4);
+  return Math.min(50, Math.max(1, Math.floor(+$("cap").value) || 4));
 }
 function load() {
   try {
@@ -147,11 +147,15 @@ function addDead(list) {
 }
 var BASE = {}, BASEV = {};
 function baseline() {
+  // M7: versiunea cunoscută nu scade niciodată în această fereastră (de exemplu după un import sau
+  // o restaurare cu date mai vechi): următoarea modificare primește o versiune mai mare decât orice
+  // variantă văzută deja
+  var prev = BASEV;
   BASE = {};
   BASEV = {};
   A.forEach(function(a) {
     BASE[a.id] = stable(a);
-    BASEV[a.id] = +a.v || 0;
+    BASEV[a.id] = Math.max(+a.v || 0, prev[a.id] || 0);
   });
 }
 // M7 (etapa 4): fiecare modificare crește versiunea programării (`v`); la combinare câștigă versiunea
@@ -1061,7 +1065,11 @@ function setData(d) {
   if (nr.skipped) setTimeout(function() {
     alert("Aten\u021Bie: " + nr.skipped + " program\u0103ri din fi\u0219ier au fost ignorate (dat\u0103 sau or\u0103 invalide).");
   }, 0);
-  if (d && d.cap) $("cap").value = d.cap;
+  // M3: numărul de paturi din fișier, doar întreg 1–50 (o valoare uriașă bloca desenarea)
+  if (d && d.cap) {
+    var cp = Math.floor(+d.cap);
+    if (cp >= 1 && cp <= 50) $("cap").value = String(cp);
+  }
   if (d && Array.isArray(d.P)) {
     UP = d.P.filter(function(x) {
       return typeof x === "string";

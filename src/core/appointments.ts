@@ -89,7 +89,7 @@ export function normalizeAppts(list: unknown, rand: () => number = Math.random, 
       cln: typeof a.cln == "string" ? a.cln : "",
       pr: a.pr === true ? true : undefined,
       // M7 (etapa 4): versiunea programării (crește la fiecare modificare)
-      v: Number.isInteger(+a.v) && +a.v > 0 ? +a.v : undefined,
+      v: Number.isSafeInteger(+a.v) && +a.v > 0 && +a.v < 1e12 ? +a.v : undefined,
       an: Array.isArray(a.an) ? a.an.filter((o: any) => o && typeof o.n == "string").map((o: any) => ({ n: o.n, d: !!o.d })) : [],
     });
   }

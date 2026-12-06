@@ -76,6 +76,62 @@ const checks = {
     check("M1: altă fereastră nu reia singură formularul", v === "", String(v));
     await p2.close();
   },
+  // M1: ferestrele deschise în timpul blocării (blocate și ele) nu primesc formularul altei ferestre.
+  async M1_open_windows(app) {
+    const { page, ctx } = app;
+    await page.evaluate(() => (location.hash = "#/"));
+    const p2 = await ctx.newPage();
+    await p2.clock.install({ time: FIXED_NOW });
+    await p2.goto(page.url());
+    await unlock(p2);
+    await p2.waitForTimeout(1000);
+    await p2.fill("#lastName", "Popescu");
+    await p2.fill("#weight", "80");
+    await p2.waitForTimeout(1500);
+    await page.waitForTimeout(500);
+    await page.fill("#lastName", "Ionescu");
+    await page.fill("#weight", "55");
+    await page.waitForTimeout(1500);
+    await page.click("#oc-lk");
+    await page.waitForTimeout(3000);
+    await unlock(page);
+    await page.waitForTimeout(1500);
+    await unlock(p2);
+    await p2.waitForTimeout(1500);
+    const w1 = { lastName: await page.inputValue("#lastName").catch(() => null), weight: await page.inputValue("#weight").catch(() => null) };
+    const w2 = { lastName: await p2.inputValue("#lastName").catch(() => null), weight: await p2.inputValue("#weight").catch(() => null) };
+    check("M1: fereastra care a blocat își reia formularul", w1.lastName === "Ionescu" && w1.weight === "55", JSON.stringify(w1));
+    check("M1: cealaltă fereastră NU primește pacientul altei ferestre", w2.lastName !== "Ionescu" && w2.weight !== "55", JSON.stringify(w2));
+    await p2.close();
+  },
+  // M7: după un import (sau o restaurare) cu date mai vechi, o modificare nouă câștigă în fața unei
+  // variante vechi venite din fișier.
+  async M7_edit_after_import(app) {
+    const { page } = app;
+    const f = await toScheduler(page);
+    await addAppt(page, f, ap({ cod: "Pacient X", da: "2026-12-04", ti: "11:00", nt: "e1" }));
+    const v1 = (await appts(f)).find((a) => a.cod === "Pacient X");
+    const editNote = async (t) => {
+      await f.locator("#sc .ev", { hasText: "Pacient X" }).first().click();
+      await page.waitForTimeout(300);
+      await f.locator('#ls button[data-a="ed"]').click();
+      await page.waitForTimeout(300);
+      await f.fill("#nt", t);
+      await f.click("#sv");
+      await page.waitForTimeout(800);
+    };
+    await editNote("e2");
+    await editNote("e3");
+    const v3 = (await appts(f)).find((a) => a.cod === "Pacient X");
+    const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "m7i-")), "import.json");
+    fs.writeFileSync(tmp, JSON.stringify({ v: 1, A: [v1] }));
+    await f.click("#im");
+    await f.setInputFiles("#fl", tmp);
+    await page.waitForTimeout(2500);
+    await editNote("FINAL");
+    const fin = (await appts(f)).find((a) => a.cod === "Pacient X");
+    check("M7: după import, modificarea nouă are versiune peste cea văzută", fin && fin.nt === "FINAL" && fin.v > v3.v, JSON.stringify({ v3: v3.v, fin: fin && [fin.nt, fin.v] }));
+  },
   // M3: un fișier importat cu istoric, zile blocate, ștergeri, protocoale stricate nu mai strică
   // programatorul (cardurile și istoricul merg, și după reîncărcare).
   async M3_bad_import(app) {

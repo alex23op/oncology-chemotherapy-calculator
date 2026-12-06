@@ -211,6 +211,7 @@ export function proposeExtraDays(
       continue;
     }
     const replaceId = existing?.id ?? o.replaceIds?.[x.day];
+    const prevV = replaceId ? list.find((a) => a.id === replaceId && isPendingProposal(a))?.v : undefined;
     if (replaceId) list = list.filter((a) => !(a.id === replaceId && isPendingProposal(a)));
     const day1 = list.find((a) => mine(a) && !(a.zi > 1));
     const target = addDays(start, x.day - 1);
@@ -240,6 +241,8 @@ export function proposeExtraDays(
       pr: true,
       upd: now(),
     };
+    // M7: versiunea, ca la ciclul următor: 1 la o propunere nouă, peste cea înlocuită la actualizare
+    appt.v = (+(prevV || 0) || 0) + 1;
     store.setItem(APPTS_KEY, JSON.stringify(list.concat(appt)));
     const hist = readJson(store, APPTS_KEY + "_hist", []);
     const what = `${replaceId ? "propunere actualizată" : "propusă din calculator"} (${dmy(appt.da)} ${appt.ti}, ziua ${x.day} a ciclului ${cycle}, de confirmat)`;

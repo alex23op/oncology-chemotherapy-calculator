@@ -24,6 +24,16 @@ export const FORM_KEY = "clinical-treatment-data";
 const RECOVERY_AFTER_MIN = 5;
 /** Semnalul pus de seif la blocare (sessionStorage, doar în fereastra blocată). */
 const RESUME_AFTER_LOCK = "oc_resume_form";
+/** Momentul ultimei salvări a formularului făcute de această fereastră (sessionStorage): după blocare se
+ * reia doar formularul ei, nu al altei ferestre deschise (care poate fi alt pacient). */
+const MINE = "oc_form_mine";
+const markMine = (t?: string) => {
+  try {
+    if (t) sessionStorage.setItem(MINE, t);
+  } catch {
+    /* fără sessionStorage: nu se reia singur */
+  }
+};
 const EXPIRE_AFTER_H = 24;
 const SAVE_ERROR = "Nu s-au putut salva datele local. Vă rugăm să nu închideți aplicația.";
 
@@ -117,6 +127,16 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
   const [loadCount, setLoadCount] = useState(0);
 
   useEffect(() => {
+    // M1 (etapa 4): semnalul pus de seif la blocare se consumă întotdeauna, înainte de orice altă regulă
+    let afterLock = false;
+    let mine: string | null = null;
+    try {
+      afterLock = sessionStorage.getItem(RESUME_AFTER_LOCK) === "1";
+      mine = sessionStorage.getItem(MINE);
+      sessionStorage.removeItem(RESUME_AFTER_LOCK);
+    } catch {
+      afterLock = false;
+    }
     try {
       const raw = localStorage.getItem(FORM_KEY);
       if (!raw) return;
@@ -125,16 +145,9 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
         localStorage.removeItem(FORM_KEY);
         return;
       }
-      // M1 (etapa 4): după blocarea aplicației (inclusiv după inactivitate), formularul neterminat
-      // se reia singur în aceeași fereastră, oricât de recent a fost salvat
-      let afterLock = false;
-      try {
-        afterLock = sessionStorage.getItem(RESUME_AFTER_LOCK) === "1";
-        sessionStorage.removeItem(RESUME_AFTER_LOCK);
-      } catch {
-        afterLock = false;
-      }
-      if (afterLock && hasContent(s) && !s.isSessionComplete) {
+      // M1: după blocarea aplicației (inclusiv după inactivitate), formularul neterminat se reia singur,
+      // oricât de recent a fost salvat, dar doar dacă ultima salvare e a acestei ferestre
+      if (afterLock && hasContent(s) && !s.isSessionComplete && !!s.lastUpdated && s.lastUpdated === mine) {
         dispatch({ type: "LOAD_FROM_STORAGE", payload: s });
         setLoadCount((n) => n + 1);
         toast.success("Formularul a fost reluat după deblocare.");
@@ -155,6 +168,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
       if (!worthSaving(state)) return;
       try {
         localStorage.setItem(FORM_KEY, JSON.stringify(state));
+        markMine(state.lastUpdated);
       } catch {
         toast.error(SAVE_ERROR);
       }
@@ -172,7 +186,10 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
   const saveNow = useCallback((extra?: Partial<FormState>) => {
     const now = new Date();
     try {
-      if (worthSaving(current.current)) localStorage.setItem(FORM_KEY, JSON.stringify({ ...current.current, ...extra, lastUpdated: now.toISOString() }));
+      if (worthSaving(current.current)) {
+        localStorage.setItem(FORM_KEY, JSON.stringify({ ...current.current, ...extra, lastUpdated: now.toISOString() }));
+        markMine(now.toISOString());
+      }
     } catch {
       toast.error(SAVE_ERROR);
     }

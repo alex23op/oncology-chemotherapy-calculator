@@ -184,6 +184,7 @@
   "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
  ],
  "import-evil-xss": [
+  "strict.data.onco_programator_cap: \"\" → 4",
   "strict.data.onco_programator_v1_hist.0.a: undefined → \"\"",
   "strict.data.onco_programator_v1_hist.0.c: \"<img src=x onerror=\\\"window.__xss=(window.__xss||0)+1\\\">\" → undefined",
   "strict.data.onco_programator_v1_hist.0.cod: undefined → \"\""

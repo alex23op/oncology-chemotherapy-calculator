@@ -195,6 +195,11 @@ describe("zilele 8/15 de cetuximab", () => {
     // a doua generare înlocuiește propunerile, nu le dublează
     const again = proposeExtraDays(tr, store as any, { newId: () => "y" + ++n, now: () => 2 });
     expect(again.map((x) => x.appt?.id)).toEqual(["x1", "x2"]);
+    // M7: versiunea 1 la propunere; la înlocuire, peste versiunea celei înlocuite (aici editată în programator, v 5)
+    expect(res.map((x) => x.appt?.v)).toEqual([1, 1]);
+    expect(again.map((x) => x.appt?.v)).toEqual([2, 2]);
+    store.setItem(APPTS_KEY, JSON.stringify(JSON.parse(store.getItem(APPTS_KEY)!).map((a: any) => (a.id === "x1" ? { ...a, v: 5 } : a))));
+    expect(proposeExtraDays(tr, store as any, { now: () => 2.5 }).map((x) => x.appt?.v)).toEqual([6, 3]);
     expect(JSON.parse(store.getItem(APPTS_KEY)!).filter((a: any) => a.zi).length).toBe(2);
     // o vizită confirmată nu se mai schimbă
     const list = JSON.parse(store.getItem(APPTS_KEY)!).map((a: any) => (a.id === "x1" ? { ...a, pr: false } : a));
