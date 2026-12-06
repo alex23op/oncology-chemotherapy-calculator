@@ -27,12 +27,19 @@ const RESUME_AFTER_LOCK = "oc_resume_form";
 /** Momentul ultimei salvări a formularului făcute de această fereastră (sessionStorage): după blocare se
  * reia doar formularul ei, nu al altei ferestre deschise (care poate fi alt pacient). */
 const MINE = "oc_form_mine";
-const markMine = (t?: string) => {
+const markMineNow = (t?: string) => {
   try {
     if (t) sessionStorage.setItem(MINE, t);
   } catch {
     /* fără sessionStorage: nu se reia singur */
   }
+};
+/** Marcajul se pune doar după ce scrierea criptată a ajuns în stocare: la o închidere sau o
+ * reîncărcare în timpul criptării, marcajul rămâne la salvarea anterioară, care e și cea păstrată. */
+const markMine = (t?: string) => {
+  const v = (window as unknown as { __ocVault?: { flush?: () => Promise<unknown> } }).__ocVault;
+  if (v && typeof v.flush === "function") v.flush().then(() => markMineNow(t), () => undefined);
+  else markMineNow(t);
 };
 const EXPIRE_AFTER_H = 24;
 const SAVE_ERROR = "Nu s-au putut salva datele local. Vă rugăm să nu închideți aplicația.";
@@ -167,7 +174,9 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
   // se închide, ca ultimele modificări să ajungă în seif
   const pendingSave = useRef<(() => void) | null>(null);
   useEffect(() => {
+    let t = 0 as unknown as ReturnType<typeof setTimeout>;
     const write = () => {
+      clearTimeout(t);
       pendingSave.current = null;
       if (!worthSaving(state)) return;
       try {
@@ -178,7 +187,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
       }
     };
     pendingSave.current = write;
-    const t = setTimeout(write, 500);
+    t = setTimeout(write, 500);
     return () => clearTimeout(t);
   }, [state]);
   useEffect(() => {

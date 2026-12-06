@@ -1591,11 +1591,18 @@ function snap(force?) {
 }
 // L11 (etapa 5): pe lângă copia zilei (rescrisă la fiecare salvare), prima copie a zilei se păstrează
 // separat și nu se mai rescrie: o greșeală de peste zi nu șterge și starea de dimineață.
+// Un fișier gol (scrierea întreruptă după creare) se socotește lipsă și se rescrie. O eroare aici nu
+// oprește copia zilei.
 function dirFirstOfDay(nm, body) {
-  return DH.getFileHandle(nm, { create: false }).then(function() {
-    return false;
+  return DH.getFileHandle(nm, { create: false }).then(function(h) {
+    return h.getFile().then(function(f) {
+      return f.size > 0;
+    });
   }, function(e) {
-    if (!e || e.name !== "NotFoundError") return false;
+    if (!e || e.name !== "NotFoundError") return true;
+    return false;
+  }).then(function(has) {
+    if (has) return false;
     return DH.getFileHandle(nm, { create: true }).then(function(h) {
       return h.createWritable();
     }).then(function(w) {
@@ -1605,6 +1612,8 @@ function dirFirstOfDay(nm, body) {
     }).then(function() {
       return true;
     });
+  }).catch(function() {
+    return false;
   });
 }
 function dirWrite() {
@@ -1648,7 +1657,9 @@ function listSnaps() {
         }).catch(function() {
           return 0;
         });
-      })).then(function(ns) {
+      })).catch(function() {
+        return [];
+      }).then(function(ns) {
         $("bl").innerHTML = items.map(function(it, i) {
           return '<div class="ln">' + new Date(it.k).toLocaleString("ro-RO", { dateStyle: "short", timeStyle: "short" }) + " \xB7 " + ns[i] + ' program\u0103ri <button data-k="' + esc(it.k) + '">Restaureaz\u0103</button></div>';
         }).join("") || '<div class="mu">Nicio copie \xEEnc\u0103.</div>';
@@ -1662,7 +1673,11 @@ $("bl").onclick = function(e) {
   if (!b) return;
   if (!confirm("Restaurezi aceast\u0103 copie? Starea curent\u0103 se salveaz\u0103 mai \xEEnt\xE2i ca o copie nou\u0103.")) return;
   dbp().then(function(d) {
-    d.transaction("b").objectStore("b").get(+b.dataset.k).onsuccess = function(ev) {
+    var rq = d.transaction("b").objectStore("b").get(+b.dataset.k);
+    rq.onerror = function() {
+      alert("Copia nu a putut fi citit\u0103.");
+    };
+    rq.onsuccess = function(ev) {
       window.__ocVault.openLocal((ev.target as IDBRequest).result).then(function(t) {
         var dd = JSON.parse(t);
         snap(true);

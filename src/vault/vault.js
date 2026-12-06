@@ -217,6 +217,7 @@
     }).then(function (k) { RFK = k; return v; });
   }
   function openSession(raw, pass, v) {
+    RFK = null;
     DEKRAW = raw; PASS = pass; FILESALT = v.fsalt; FILEITER = v.fiter || ITER_OLD; VAULT = v;
     return Promise.all([importRaw(raw), deriveKey(pass, ub64(v.fsalt), FILEITER)]).then(function (ks) {
       DEK = ks[0]; FILEKEY = ks[1]; keyCache[v.fsalt + "|" + FILEITER] = FILEKEY;
@@ -292,7 +293,7 @@
     }).then(function () {
       // L9 (etapa 5): seiful a fost creat între timp în altă fereastră (prima pornire în două file):
       // nu se suprascrie, altfel datele criptate de cealaltă fereastră nu mai pot fi citite
-      if (readVault()) throw flagged("Parola a fost creată între timp în altă fereastră. Pagina se reîncarcă: deblocați cu parola creată acolo.", { otherWindow: true });
+      if (readVault()) { DEKRAW = null; RFK = null; throw flagged("Parola a fost creată între timp în altă fereastră. Pagina se reîncarcă: deblocați cu parola creată acolo.", { otherWindow: true }); }
       writeVault(v);
       return openSession(raw, pass, v);
     }).then(function () { return loadAll(true); }).then(function () { return code; });
@@ -488,7 +489,8 @@
           createVault(a).then(codeScreen).catch(function (e) {
             busy(r, false);
             q(r, "#er").textContent = (e && e.otherWindow ? "" : "Eroare: ") + (e && e.message || e);
-            if (e && e.otherWindow) setTimeout(function () { location.reload(); }, 2500);
+            // reîncărcarea nu întrerupe o deblocare făcută între timp pe ecranul de deblocare
+            if (e && e.otherWindow) setTimeout(function () { if (!unlocked) location.reload(); }, 2500);
           });
         }
         q(r, "#go").onclick = go; onEnter(r, go);

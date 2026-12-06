@@ -30,12 +30,29 @@ const checks = {
       Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
       document.dispatchEvent(new Event("visibilitychange"));
     });
-    await page.waitForTimeout(150);
-    const saved = await page.evaluate(() => localStorage.getItem("clinical-treatment-data"));
-    check("L4: formularul salvat la ascunderea ferestrei", !!saved && saved.includes("Ionescu"), String(saved).slice(0, 120));
-    await page.waitForTimeout(800);
+    // înainte de cele 500 ms: scrierea criptată trebuie să fie deja în stocare
+    await page.waitForTimeout(200);
     const raw = await dumpRaw(page);
-    check("L4: salvarea e criptată", !!raw.ls["ocenc:clinical-treatment-data"] && !raw.ls["clinical-treatment-data"]);
+    check("L4: formularul criptat în stocare la ascunderea ferestrei (înainte de 500 ms)", !!raw.ls["ocenc:clinical-treatment-data"] && !raw.ls["clinical-treatment-data"], JSON.stringify(Object.keys(raw.ls)));
+  },
+  // L4 + M1: o tastă apăsată în timpul blocării nu face formularul să dispară după deblocare.
+  async L4_lock_keystroke(app) {
+    const { page } = app;
+    await vault(page);
+    await page.evaluate(() => (location.hash = "#/"));
+    await page.waitForTimeout(1200);
+    await page.fill("#lastName", "Ionescu");
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => window.__ocVault.lock());
+    await page.waitForTimeout(350);
+    await page.keyboard.type("x");
+    await page.waitForSelector("#oc-lock #p", { timeout: 20000 });
+    await page.fill("#oc-lock #p", TEST_PASSWORD);
+    await page.click("#oc-lock #go");
+    await page.waitForSelector("#oc-lock", { state: "hidden", timeout: 20000 });
+    await page.waitForTimeout(1500);
+    const v = await page.inputValue("#lastName").catch(() => null);
+    check("L4/M1: formularul e reluat după blocare, chiar cu o tastă apăsată în timpul blocării", !!v && v.startsWith("Ionescu"), String(v));
   },
   // L6: adresa calculatorului venită dintr-un fișier importat nu se mai deschide; butonul
   // „Calculator” al programării deschide calculatorul din aplicație.
@@ -122,6 +139,12 @@ const checks = {
     check("L11: copia zilei și prima copie a zilei", JSON.stringify(names) === JSON.stringify(["programari-2026-12-04-prima.json", "programari-2026-12-04.json"]), JSON.stringify(names));
     const open = (t) => page.evaluate(async (t) => JSON.parse(await window.__ocVault.openFile(t)).A.map((a) => a.cod).sort(), t);
     const first = await open(files["programari-2026-12-04-prima.json"]);
+    // o primă copie goală (scriere întreruptă) se rescrie
+    await page.evaluate(() => window.__dirPut("programari-2026-12-04-prima.json", ""));
+    await addAppt(page, f, ap({ cod: "Pacient Trei", ti: "12:00" }));
+    await page.waitForTimeout(1500);
+    const files2 = await page.evaluate(() => window.__dirFiles());
+    check("L11: prima copie goală se rescrie", (files2["programari-2026-12-04-prima.json"] || "").length > 0);
     const day = await open(files["programari-2026-12-04.json"]);
     check("L11: prima copie nu se rescrie", !first.includes("Pacient Doi"), JSON.stringify(first));
     check("L11: copia zilei are ultima stare", day.includes("Pacient Unu") && day.includes("Pacient Doi"), JSON.stringify(day));
@@ -130,7 +153,8 @@ const checks = {
 
 for (const [name, fn] of Object.entries(checks)) {
   if (ONLY && !ONLY.some((o) => name.startsWith(o))) continue;
-  const app = await openApp(FILE, { fsMock: true, onDialog: () => true });
+  // L4: ceasul curge (cu ceasul înghețat toate salvările au același moment și problema nu apare)
+  const app = await openApp(FILE, { fsMock: true, onDialog: () => true, frozen: !name.startsWith("L4") });
   if (name.startsWith("L11")) {
     // folder simulat, cu „NotFoundError” pentru fișierele care lipsesc (ca în Chrome)
     const files = {};
@@ -142,7 +166,9 @@ for (const [name, fn] of Object.entries(checks)) {
         name: "copii", kind: "directory",
         getFileHandle: async (n, o) => {
           if (!(o && o.create) && !(await window.__dirHas(n))) throw new DOMException("lipsă", "NotFoundError");
-          return { name: n, createWritable: async () => { let buf = ""; return { write: async (d) => void (buf = String(d)), close: async () => window.__dirPut(n, buf) }; } };
+          // ca în Chrome: fișierul (gol) apare imediat la creare, conținutul la închidere
+          if (o && o.create && !(await window.__dirHas(n))) await window.__dirPut(n, "");
+          return { name: n, getFile: async () => { const t = (await window.__dirFiles())[n] || ""; return { size: t.length, text: async () => t }; }, createWritable: async () => { let buf = ""; return { write: async (d) => void (buf = String(d)), close: async () => window.__dirPut(n, buf) }; } };
         },
         queryPermission: async () => "granted", requestPermission: async () => "granted",
       });

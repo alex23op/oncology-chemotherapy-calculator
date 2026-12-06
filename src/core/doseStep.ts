@@ -40,7 +40,8 @@ export function applyDoseEdit(
   const V = { ...out[index] };
   let increaseWarning: string | undefined;
   if (field === "finalDose") {
-    const q = Math.max(0, parseFloat(value) || 0);
+    // nici valori absurde (de exemplu 1e300, pe care câmpul numeric le lasă să treacă)
+    const q = Math.min(1e6, Math.max(0, parseFloat(value) || 0));
     V.finalDose = q;
     if (V.calculatedDose > 0) V.reductionPercentage = Math.round((1 - q / V.calculatedDose) * 100 * 10) / 10;
     if (q > V.calculatedDose * 1.1) {
