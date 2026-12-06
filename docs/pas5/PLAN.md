@@ -182,12 +182,13 @@ Revizuită pe 04.12.2026, după recenzia independentă a planului: [RECENZIE-PLA
 ### Etapa 4 – Seiful și fișierul de date
 
 - **Întâi referințele lipsă:** blocarea după inactivitate, blocarea în toate ferestrele, schimbarea parolei, „Am uitat parola”.
-- **Seiful rămâne JavaScript** (`vault2.js`, deja verificat în audit), cu verificare de tipuri și cu teste în jurul lui. Nu se rescrie codul de criptare.
+- **Seiful rămâne JavaScript** (`vault2.js`, acum `src/vault/vault.js`, deja verificat în audit), cu verificare de tipuri și cu teste în jurul lui. Nu se rescrie codul de criptare.
 - **Modificări:**
   - **M7:** sincronizarea nu mai depinde de ceasul calculatorului (număr de versiune pe intrare, verificarea fișierului înainte de scriere);
   - **M1:** formularul se păstrează criptat la blocare;
   - **M3:** un import greșit nu mai blochează aplicația.
 - **Testele:** atacurile auditorului (H5–H8), deblocarea, recuperarea, seif vechi, mai multe ferestre, fișierele de test din etapa 0b.
+- **Stare (06.12.2026):** făcută; detalii și felul în care au fost înțelese M1, M3, M7 în [ETAPA-4.md](ETAPA-4.md).
 
 ### Etapa 5 – Punctele minore rămase
 

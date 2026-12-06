@@ -88,6 +88,8 @@ export function normalizeAppts(list: unknown, rand: () => number = Math.random, 
       tox: cleanTox(a.tox),
       cln: typeof a.cln == "string" ? a.cln : "",
       pr: a.pr === true ? true : undefined,
+      // M7 (etapa 4): versiunea programării (crește la fiecare modificare)
+      v: Number.isInteger(+a.v) && +a.v > 0 ? +a.v : undefined,
       an: Array.isArray(a.an) ? a.an.filter((o: any) => o && typeof o.n == "string").map((o: any) => ({ n: o.n, d: !!o.d })) : [],
     });
   }
@@ -144,3 +146,26 @@ export function findSlot(list: Appt[], q: SlotQuery): { da: string; ti: string; 
   return null;
 }
 
+
+/**
+ * M7 (etapa 4): care variantă a aceleiași programări e mai nouă. Fiecare modificare crește
+ * versiunea (`v`), deci câștigă cea cu versiunea mai mare, indiferent de ceasul calculatoarelor.
+ * La versiuni egale (două modificări pornite din aceeași variantă) sau fără versiune (date vechi)
+ * decide momentul modificării (`upd`), ca până acum.
+ */
+export function isNewer(a: Appt, b: Appt): boolean {
+  const va = +a.v || 0;
+  const vb = +b.v || 0;
+  if (va && vb && va !== vb) return va > vb;
+  return (+a.upd || 0) >= (+b.upd || 0);
+}
+
+/** O ștergere marcată (id, momentul, versiunea ștearsă) se aplică acestei variante? */
+export function isDeleted(a: Appt, mark: number | { t?: number; v?: number } | undefined): boolean {
+  if (!mark) return false;
+  const t = typeof mark === "object" ? +(mark.t || 0) : +mark;
+  const v = typeof mark === "object" ? mark.v : undefined;
+  // modificată după ștergere (versiune mai mare decât cea ștearsă): rămâne
+  if (v != null && +a.v > 0) return +a.v <= +v;
+  return t >= (+a.upd || 0);
+}

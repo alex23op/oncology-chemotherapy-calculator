@@ -3,6 +3,7 @@
 // - salvare automată la 500 ms după fiecare schimbare;
 // - la pornire: datele mai vechi de 24 de ore se șterg; un formular neterminat, nemodificat
 //   de cel puțin 5 minute, se oferă spre reluare („Reia datele”);
+// - M1 (etapa 4): după blocarea aplicației, formularul neterminat se reia singur;
 // - o sesiune marcată ca terminată se șterge.
 import { createContext, useCallback, useContext, useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -21,6 +22,8 @@ export type FormState = {
 
 export const FORM_KEY = "clinical-treatment-data";
 const RECOVERY_AFTER_MIN = 5;
+/** Semnalul pus de seif la blocare (sessionStorage, doar în fereastra blocată). */
+const RESUME_AFTER_LOCK = "oc_resume_form";
 const EXPIRE_AFTER_H = 24;
 const SAVE_ERROR = "Nu s-au putut salva datele local. Vă rugăm să nu închideți aplicația.";
 
@@ -120,6 +123,21 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
       const s = parseStored(raw);
       if (s.lastUpdated && minutesSince(s.lastUpdated) >= EXPIRE_AFTER_H * 60) {
         localStorage.removeItem(FORM_KEY);
+        return;
+      }
+      // M1 (etapa 4): după blocarea aplicației (inclusiv după inactivitate), formularul neterminat
+      // se reia singur în aceeași fereastră, oricât de recent a fost salvat
+      let afterLock = false;
+      try {
+        afterLock = sessionStorage.getItem(RESUME_AFTER_LOCK) === "1";
+        sessionStorage.removeItem(RESUME_AFTER_LOCK);
+      } catch {
+        afterLock = false;
+      }
+      if (afterLock && hasContent(s) && !s.isSessionComplete) {
+        dispatch({ type: "LOAD_FROM_STORAGE", payload: s });
+        setLoadCount((n) => n + 1);
+        toast.success("Formularul a fost reluat după deblocare.");
         return;
       }
       if (s.lastUpdated && hasContent(s) && !s.isSessionComplete && minutesSince(s.lastUpdated) >= RECOVERY_AFTER_MIN) {

@@ -1,3 +1,4 @@
+// @ts-check – seiful (vault2.js din audit): verificat cu tsconfig.vault.json (etapa 4).
 (function () {
   "use strict";
   // ---------------------------------------------------------------------------
@@ -189,7 +190,9 @@
   function normCode(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/O/g, "0").replace(/I/g, "1"); }
   function readVault() { try { var v = JSON.parse(REAL.getItem("oc_vault") || "null"); return v && v.v === 1 ? v : null; } catch (e) { return null; } }
   function writeVault(v) { REAL.setItem("oc_vault", JSON.stringify(v)); VAULT = v; }
-  function wrongPw() { var e = new Error("Parolă greșită."); e.wrongPassword = true; return e; }
+  /** Eroare cu indicatori (wrongPassword, wrongCode, plain) citiți de interfață. */
+  function flagged(msg, flags) { return /** @type {Error & Record<string, boolean>} */ (Object.assign(new Error(msg), flags)); }
+  function wrongPw() { return flagged("Parolă greșită.", { wrongPassword: true }); }
 
   function setPasswordOnVault(v, pass, raw) {
     var salt = rnd(16), fsalt = rnd(16);
@@ -300,7 +303,7 @@
     var v = JSON.parse(JSON.stringify(readVault())), raw;
     return deriveKey(normCode(code), ub64(v.rsalt), v.riter || ITER_OLD).then(function (rk) {
       return decBytes(rk, v.rwrap);
-    }).catch(function () { var e = new Error("Cod de recuperare greșit."); e.wrongCode = true; throw e; }).then(function (r) {
+    }).catch(function () { throw flagged("Cod de recuperare greșit.", { wrongCode: true }); }).then(function (r) {
       raw = r; DEKRAW = r;
       return setPasswordOnVault(v, newPass, raw);
     }).then(function () {
@@ -332,7 +335,7 @@
     var v = JSON.parse(JSON.stringify(readVault()));
     return deriveKey(normCode(code), ub64(v.rsalt), v.riter || ITER_OLD).then(function (rk) {
       return decBytes(rk, v.rwrap);
-    }).catch(function () { var e = new Error("Cod de recuperare greșit."); e.wrongCode = true; throw e; }).then(function () {
+    }).catch(function () { throw flagged("Cod de recuperare greșit.", { wrongCode: true }); }).then(function () {
       return addRecoveryFileKey(v, code);
     }).then(function () { writeVault(v); });
   }
@@ -393,13 +396,11 @@
     var d = null;
     try { d = JSON.parse(text); } catch (e) { d = null; }
     if (!d || (d.onco_enc !== 1 && d.onco_enc !== 2)) {
-      if (opts.requireEncrypted) { var pe = new Error("Fișierul nu este criptat."); pe.plain = true; return Promise.reject(pe); }
+      if (opts.requireEncrypted) { return Promise.reject(flagged("Fișierul nu este criptat.", { plain: true })); }
       return Promise.resolve(text);
     }
     return (d.onco_enc === 2 ? openV2(d, opts.secret) : openV1(d, opts.secret)).catch(function () {
-      var e = new Error("Fișierul este criptat cu altă parolă.");
-      e.wrongPassword = true;
-      throw e;
+      throw flagged("Fișierul este criptat cu altă parolă.", { wrongPassword: true });
     });
   }
   function isPlainFile(text) {
@@ -576,6 +577,8 @@
     locking = true;
     if (!fromOther && bc) try { bc.postMessage("lock"); } catch (e) {}
     screen("<h1>Se blochează…</h1><p>" + (msg || "Se salvează ultimele modificări.") + "</p>");
+    // M1 (etapa 4): formularul (păstrat criptat) se reia după deblocare, în această fereastră
+    try { sessionStorage.setItem("oc_resume_form", "1"); } catch (e) {}
     // salvarea întârziată a formularului (500 ms) apucă să ajungă în stocare
     setTimeout(function () {
       flush().then(function () { location.reload(); }, function () { location.reload(); });
@@ -595,7 +598,7 @@
     setInterval(function () { if (unlocked && Date.now() - lastActivity > idleMinutes() * 60000) lock(); }, 5000);
   }
 
-  window.__ocVault = {
+  /** @type {any} */ (window).__ocVault = {
     storage: shim, ready: ready, touch: touch, lock: lock, flush: flush,
     sealFile: sealFile, openFile: openFile, isPlainFile: isPlainFile, sealLocal: sealLocal, openLocal: openLocal,
     isUnlocked: function () { return unlocked; }

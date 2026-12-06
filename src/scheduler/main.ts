@@ -1,6 +1,6 @@
 // @ts-nocheck – cod preluat din versiunea actuală (scheduler.js), împărțit în modulele lui originale (etapa 3).
 // Pagina programatorului: interfața, salvarea, fișierul de date, copiile, sincronizarea.
-import { LUNI, ZILE, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, dueList, analysisAlerts, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, describeChange, pushUndo, backupStatus, dayAppts, RE_DATE, RE_TIME, normalizeAppts, TOX, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory } from "./logic";
+import { cleanHistory, LUNI, ZILE, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, dueList, analysisAlerts, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, describeChange, pushUndo, backupStatus, dayAppts, RE_DATE, RE_TIME, normalizeAppts, TOX, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory } from "./logic";
 import { loadPatients, savePatients, mergePatients } from "./patients";
 import { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, saveSheets, mergeSheets } from "./sheets";
 import { ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp } from "./cumulative";
@@ -17,7 +17,7 @@ function today() {
 }
 var HL = [];
 try {
-  HL = JSON.parse(localStorage.getItem(KEY + "_hist") || "[]");
+  HL = cleanHistory(JSON.parse(localStorage.getItem(KEY + "_hist") || "[]"));
 } catch (e) {
 }
 function saveHL() {
@@ -128,36 +128,46 @@ function saveDL() {
 function deadMap() {
   var m = {};
   DL.forEach(function(x) {
-    m[x.id] = Math.max(m[x.id] || 0, +x.t || 0);
+    var c = m[x.id];
+    if (!c || (+x.t || 0) > c.t) m[x.id] = { t: +x.t || 0, v: +x.v > 0 ? +x.v : void 0 };
   });
   return m;
 }
 function addDead(list) {
   var m = deadMap();
   (Array.isArray(list) ? list : []).forEach(function(x) {
-    if (x && typeof x.id === "string" && +x.t > (m[x.id] || 0)) {
-      DL.push({ id: x.id.replace(/[^\w.-]/g, ""), t: +x.t });
-      m[x.id] = +x.t;
+    if (x && typeof x.id === "string" && +x.t > (m[x.id] ? m[x.id].t : 0)) {
+      var o = { id: x.id.replace(/[^\w.-]/g, ""), t: +x.t };
+      if (+x.v > 0) o.v = Math.floor(+x.v);
+      DL.push(o);
+      m[x.id] = { t: +x.t, v: o.v };
     }
   });
   saveDL();
 }
-var BASE = {};
+var BASE = {}, BASEV = {};
 function baseline() {
   BASE = {};
+  BASEV = {};
   A.forEach(function(a) {
     BASE[a.id] = stable(a);
+    BASEV[a.id] = +a.v || 0;
   });
 }
+// M7 (etapa 4): fiecare modificare crește versiunea programării (`v`); la combinare câștigă versiunea
+// mai mare, nu ceasul calculatorului. Momentul (`upd`) rămâne pentru datele vechi și la egalitate.
 function stamp() {
   var now = Date.now(), seen = {}, changed = false;
   A.forEach(function(a) {
     seen[a.id] = 1;
-    if (BASE[a.id] === void 0 || BASE[a.id] !== stable(a)) a.upd = now;
+    if (BASE[a.id] === void 0 || BASE[a.id] !== stable(a)) {
+      a.upd = now;
+      a.v = Math.max(+a.v || 0, BASEV[a.id] || 0) + 1;
+    }
   });
   Object.keys(BASE).forEach(function(id) {
     if (!seen[id]) {
-      DL.push({ id, t: now });
+      DL.push(BASEV[id] ? { id, t: now, v: BASEV[id] } : { id, t: now });
       changed = true;
     }
   });
@@ -864,7 +874,14 @@ $("fl").onchange = function() {
       var d = JSON.parse(t);
       snap(true);
       snapPush("import");
-      setData(d);
+      // M3 (etapa 4): dacă importul eșuează la jumătate, datele revin la cele dinainte
+      var before = backupState();
+      try {
+        setData(d);
+      } catch (x) {
+        restoreState(before);
+        throw x;
+      }
       save();
       render();
     }).catch(function(e) {
@@ -1010,6 +1027,31 @@ function cleanPrior(R) {
   });
   return o;
 }
+// Starea programatorului (pentru importul care eșuează la jumătate: M3).
+function backupState() {
+  var o = {};
+  [KEY, KEY + "_hist", KEY + "_b", KEY + "_del", KEY + "_p", CK, LIM_KEY, PRIOR_KEY].forEach(function(k) {
+    o[k] = localStorage.getItem(k);
+  });
+  return { ls: o, A: A.slice(), HL: HL.slice(), BL: BL.slice(), UP: UP.slice(), DL: DL.slice(), cap: $("cap").value };
+}
+function restoreState(b) {
+  Object.keys(b.ls).forEach(function(k) {
+    try {
+      if (b.ls[k] === null) localStorage.removeItem(k);
+      else localStorage.setItem(k, b.ls[k]);
+    } catch (e) {
+    }
+  });
+  A = b.A;
+  HL = b.HL;
+  BL = b.BL;
+  UP = b.UP;
+  DL = b.DL;
+  $("cap").value = b.cap;
+  fillPl();
+  baseline();
+}
 function setData(d) {
   var arr = Array.isArray(d) ? d : d && d.A;
   if (!Array.isArray(arr)) throw 1;
@@ -1032,7 +1074,7 @@ function setData(d) {
     saveBL();
   }
   if (d && Array.isArray(d.H)) {
-    HL = d.H;
+    HL = cleanHistory(d.H);
     saveHL();
   }
   if (d && d.L && typeof d.L === "object" && !Array.isArray(d.L)) try {
@@ -1101,11 +1143,18 @@ function hget(k) {
 var FQ = Promise.resolve();
 var FLOCK = false;
 var FLAST = 0;
+// M7 (etapa 4): conținutul fișierului la ultima citire sau scriere; înainte de scriere se compară
+// conținutul (nu doar data modificării, care depinde de ceas și de sistemul de fișiere).
+var FTEXT = null;
 function fileWrite() {
   if (!FH || FLOCK) return Promise.resolve(void 0);
   FQ = FQ.then(function() {
     return FH.getFile().then(function(f) {
-      if (FLAST && f.lastModified !== FLAST) {
+      return (FTEXT !== null ? f.text() : Promise.resolve(null)).then(function(cur) {
+        return { f, changed: FTEXT !== null ? cur !== FTEXT : !!FLAST && f.lastModified !== FLAST };
+      });
+    }).then(function(st) {
+      if (st.changed) {
         setTimeout(function() {
           fileLoad(true);
         }, 0);
@@ -1123,6 +1172,7 @@ function fileWrite() {
         return FH.getFile();
       }).then(function(f2) {
         FLAST = f2.lastModified;
+        FTEXT = body;
         markBackup();
         fs("Salvat în " + FH.name + " la " + (/* @__PURE__ */ new Date()).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" }));
       });
@@ -1136,7 +1186,13 @@ function fileWrite() {
 function fileCheck() {
   if (!FH || FLOCK || !FLAST) return;
   FH.getFile().then(function(f) {
-    if (f.lastModified !== FLAST) fileLoad(true);
+    if (FTEXT === null) {
+      if (f.lastModified !== FLAST) fileLoad(true);
+      return;
+    }
+    return f.text().then(function(t) {
+      if (t !== FTEXT) fileLoad(true);
+    });
   }).catch(function() {
   });
 }
@@ -1180,7 +1236,7 @@ function mergeAll(d, inc) {
     saveBL();
   }
   if (d && Array.isArray(d.H)) {
-    HL = mergeHistory(HL, d.H);
+    HL = mergeHistory(HL, cleanHistory(d.H));
     saveHL();
   }
   if (d && d.R && typeof d.R === "object") {
@@ -1210,6 +1266,7 @@ function fileLoad(auto) {
     FLAST = f.lastModified;
     return f.text();
   }).then(function(t) {
+    FTEXT = t;
     var V = window.__ocVault;
     if (!t.trim()) return t;
     return V.openFile(t, { requireEncrypted: !!auto }).catch(function(e) {
@@ -1282,6 +1339,7 @@ if (window.showSaveFilePicker) {
       FH = h;
       FLOCK = false;
       FLAST = 0;
+      FTEXT = null;
       hput(h);
       $("frec").hidden = true;
       return fileWrite();
@@ -1757,7 +1815,7 @@ $("bkn").onclick = function(e) {
 };
 function listHist() {
   var L = HL.slice().reverse().slice(0, 60);
-  $("hl").innerHTML = L.length ? L.map(function(e) {
+  $("hl").innerHTML = L.length ? L.filter(Boolean).map(function(e) {
     return '<div class="ln mu">' + fmtTs(e.t) + " \xB7 " + esc(e.cod) + " \xB7 " + esc(e.a) + "</div>";
   }).join("") : '<div class="mu">Nicio modificare \xEEnregistrat\u0103 \xEEnc\u0103.</div>';
 }
@@ -1809,7 +1867,7 @@ window.addEventListener("storage", function(e) {
     if (e.key === KEY) {
       A = normalizeAppts(JSON.parse(e.newValue || "[]")).ok;
       baseline();
-    } else if (e.key === KEY + "_hist") HL = JSON.parse(e.newValue || "[]");
+    } else if (e.key === KEY + "_hist") HL = cleanHistory(JSON.parse(e.newValue || "[]"));
     else if (e.key === KEY + "_b") BL = cleanBlocks(JSON.parse(e.newValue || "[]"));
     else if (e.key === KEY + "_del") DL = JSON.parse(e.newValue || "[]") || [];
     else if (e.key === KEY + "_lb") LB = +e.newValue || LB;

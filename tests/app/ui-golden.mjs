@@ -190,6 +190,10 @@ for (const f of files) {
   check(`${c.id}: butonul „Generează fișa” (${g.generateEnabled ? "activ" : "inactiv"})`, g.generateEnabled === generateEnabled);
   check(`${c.id}: ferestrele de confirmare`, JSON.stringify(g.dialogs.map((d) => roToast(d.message))) === JSON.stringify(app.dialogs.map((d) => d.message)), JSON.stringify(app.dialogs));
   check(`${c.id}: mesajele`, JSON.stringify(g.toasts.map(roToast).sort()) === JSON.stringify([...toasts].sort()), JSON.stringify({ acum: g.toasts, nou: toasts }));
+  // M7 (etapa 4): programările au acum versiunea „v” (1 la o programare nouă); se verifică și se scoate
+  const vOk = (store.appts || []).every((a) => !a || a.v === 1);
+  check(`${c.id}: versiunea programărilor (M7)`, vOk, JSON.stringify((store.appts || []).map((a) => a && a.v)));
+  if (vOk && Array.isArray(store.appts)) store.appts = store.appts.map((a) => (a ? (({ v, ...r }) => (void v, r))(a) : a));
   for (const k of ["sheets", "patients", "appts", "hist"]) check(`${c.id}: stocarea ${k}`, !firstDiff(N(g.storage[k]), N(store[k])), firstDiff(N(g.storage[k]), N(store[k])));
   const gf = g.storage.form || {}, nf = store.form || {};
   for (const k of ["patientData", "regimenData", "supportiveData", "doseWork", "doseData"])

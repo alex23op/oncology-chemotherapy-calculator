@@ -2,7 +2,7 @@
 // Logica programărilor: date, locuri libere, scadențe, alerte, istoric, combinarea datelor.
 // Datele programărilor, locul liber și datele calendaristice vin din src/core/appointments (H9):
 // aceeași implementare ca în calculator.
-import { active as act, addDays as addD, blocked as blockAt, bedFree, findSlot, isPendingProposal as isProposed, normalizeAppts as normalizeCore, overlaps, STATUSES, weekend as isWeekend } from "@/core/appointments";
+import { isDeleted, isNewer, active as act, addDays as addD, blocked as blockAt, bedFree, findSlot, isPendingProposal as isProposed, normalizeAppts as normalizeCore, overlaps, STATUSES, weekend as isWeekend } from "@/core/appointments";
 import { nameKey as pk } from "@/core/text";
 /** Lista curățată (id unic, câmpuri cu tipul corect). */
 const normalizeAppts = (raw) => normalizeCore(raw);
@@ -140,7 +140,15 @@ function planSeries(all, last, total, o) {
   return out;
 }
 var addHistory = (log, e, max = 1e3) => log.concat(e).slice(-max);
-var historyFor = (log, id) => log.filter((e) => e.id === id);
+var historyFor = (log, id) => log.filter((e) => e && e.id === id);
+// M3 (etapa 4): istoricul venit dintr-un fișier sau din stocare se curăță: doar intrări cu dată
+// (număr) și texte; altfel o intrare greșită strica afișarea cardurilor și a istoricului.
+function cleanHistory(list, max = 1e3) {
+  return (Array.isArray(list) ? list : [])
+    .filter((e) => e && typeof e === "object" && !Array.isArray(e) && Number.isFinite(+e.t))
+    .map((e) => ({ t: +e.t, id: String(e.id ?? "").replace(/[^\w.-]/g, ""), cod: String(e.cod ?? ""), a: String(e.a ?? "") }))
+    .slice(-max);
+}
 var FIELDS = [["cod", "pacient"], ["tip", "tip"], ["da", "data"], ["ti", "ora"], ["dur", "durata"], ["st", "status"], ["loc", "patul"], ["prot", "protocol"], ["cn", "ciclul"], ["mo", "motiv"]];
 function describeChange(a, b) {
   const show = (k, v) => k === "da" ? fmt(String(v)) : String(v != null ? v : "") || "\u2013";
@@ -223,9 +231,9 @@ function mergeAppts(local, incoming, prefer = "incoming", dead = {}) {
   (prefer === "incoming" ? local : incoming).forEach((a) => out.set(a.id, a));
   (prefer === "incoming" ? incoming : local).forEach((a) => {
     const cur = out.get(a.id);
-    if (!cur || (+a.upd || 0) >= (+cur.upd || 0)) out.set(a.id, a);
+    if (!cur || isNewer(a, cur)) out.set(a.id, a);
   });
-  return [...out.values()].filter((a) => !(dead[a.id] && dead[a.id] >= (+a.upd || 0))).sort(byDateTime);
+  return [...out.values()].filter((a) => !isDeleted(a, dead[a.id])).sort(byDateTime);
 }
 function mergeHistory(a, b, max = 1e3) {
   const seen = /* @__PURE__ */ new Set(), out = [];
@@ -239,4 +247,4 @@ function mergeHistory(a, b, max = 1e3) {
   return out.sort((x, y2) => (x.t || 0) - (y2.t || 0)).slice(-max);
 }
 
-export { LUNI, ZILE, BASE, IMUN, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, isFinal, dueList, analysisAlerts, blockAt, isWeekend, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, FIELDS, describeChange, pushUndo, backupStatus, dayAppts, STATUSES, RE_DATE, RE_TIME, normalizeAppts, TOX, TOX_LABEL, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory };
+export { LUNI, ZILE, BASE, IMUN, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, isFinal, dueList, analysisAlerts, blockAt, isWeekend, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, cleanHistory, FIELDS, describeChange, pushUndo, backupStatus, dayAppts, STATUSES, RE_DATE, RE_TIME, normalizeAppts, TOX, TOX_LABEL, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory };

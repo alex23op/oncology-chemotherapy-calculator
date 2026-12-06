@@ -1,6 +1,9 @@
 // Comparație pe cazuri aleatoare: propunerea și retragerea ciclului următor
 // (versiunea actuală: N7, zx, S$, v_; nucleul nou: src/core/proposal.ts).
 (function () {
+  // M7 (etapa 4): versiunea programării („v”) e nouă; se scoate înainte de comparația cu versiunea
+  // veche și se verifică separat.
+  const noV = (t) => (typeof t === "string" ? t.replace(/,"v":\d+/g, "").replace(/"v":\d+,?/g, "") : t);
   function mkRng(seed) {
     let x = seed >>> 0 || 1;
     return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
@@ -69,8 +72,14 @@
       const diff = [];
       if (eo || ec) { if (!(eo && ec)) diff.push("throw " + eo + " / " + ec); }
       else {
-        if (JSON.stringify(ro) !== JSON.stringify(rc)) diff.push("result: " + JSON.stringify(ro).slice(0, 400) + " != " + JSON.stringify(rc).slice(0, 400));
-        for (const key of new Set([...Object.keys(a.m), ...Object.keys(b.m)])) if (a.m[key] !== b.m[key]) diff.push("storage " + key);
+        if (noV(JSON.stringify(ro)) !== noV(JSON.stringify(rc))) diff.push("result: " + JSON.stringify(ro).slice(0, 400) + " != " + JSON.stringify(rc).slice(0, 400));
+        for (const key of new Set([...Object.keys(a.m), ...Object.keys(b.m)])) if (noV(a.m[key]) !== noV(b.m[key])) diff.push("storage " + key);
+        // M7: versiunea propunerii: 1 la o propunere nouă, +1 la una actualizată
+        if (rc && rc.status === "ok") {
+          const before = (JSON.parse(init.onco_programator_v1 || "[]") || []).find((x) => x && x.id === rc.appt.id);
+          const want = rc.update ? (+(before && before.v) || 0) + 1 : 1;
+          if (rc.appt.v !== want) diff.push("M7 v " + rc.appt.v + " != " + want);
+        }
       }
       note("proposeNextCycle", diff.length ? diff : null, { t, appts, init, replaceId });
       // retragerea
@@ -82,7 +91,7 @@
       wc = C.withdrawProposal(id, b2, now, rand);
       const d2 = [];
       if (wo !== wc) d2.push("result " + wo + " / " + wc);
-      for (const key of new Set([...Object.keys(a2.m), ...Object.keys(b2.m)])) if (a2.m[key] !== b2.m[key]) d2.push("storage " + key);
+      for (const key of new Set([...Object.keys(a2.m), ...Object.keys(b2.m)])) if (noV(a2.m[key]) !== noV(b2.m[key])) d2.push("storage " + key);
       note("withdrawProposal", d2.length ? d2 : null, { id, store: b.m });
     }
     return { stats, fails };

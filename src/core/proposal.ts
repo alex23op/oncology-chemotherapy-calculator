@@ -146,6 +146,8 @@ export function proposeNextCycle(
   );
   if (r.status !== "ok") return r;
   r.appt.upd = now();
+  // M7: o propunere actualizată primește versiunea următoare
+  r.appt.v = (+(r.update ? list.find((a) => a.id === r.appt.id)?.v : 0) || 0) + 1;
   const next = r.update ? list.map((a) => (a.id === r.appt.id ? r.appt : a)) : list.concat(r.appt);
   store.setItem(APPTS_KEY, JSON.stringify(next));
   const hist = readJson(store, APPTS_KEY + "_hist", []);
@@ -161,7 +163,7 @@ export function withdrawProposal(id: string, store: Store = localStorage, now: (
   if (!a || !isPendingProposal(a)) return false;
   store.setItem(APPTS_KEY, JSON.stringify(list.filter((x) => x.id !== id)));
   const del = readJson(store, APPTS_KEY + "_del", []);
-  store.setItem(APPTS_KEY + "_del", JSON.stringify((Array.isArray(del) ? del : []).concat({ id, t: now() }).slice(-5000)));
+  store.setItem(APPTS_KEY + "_del", JSON.stringify((Array.isArray(del) ? del : []).concat({ id, t: now(), ...(+a.v > 0 ? { v: +a.v } : {}) }).slice(-5000)));
   const hist = readJson(store, APPTS_KEY + "_hist", []);
   store.setItem(APPTS_KEY + "_hist", JSON.stringify(appendHistory(Array.isArray(hist) ? hist : [], { t: now(), id, cod: a.cod, a: `propunere retrasă (${dmy(a.da)}, ciclul ${a.cn})` })));
   return true;

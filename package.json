@@ -9,12 +9,14 @@
     "oracle:harness": "node tests/oracle/build-harness.mjs",
     "oracle:golden": "node tests/oracle/build-harness.mjs && node tests/oracle/gen-golden-engine.mjs && node tests/oracle/gen-golden-scheduler.mjs && node tests/oracle/gen-golden-ui.mjs",
     "oracle:fixtures": "node tests/oracle/gen-fixtures.mjs",
-    "test:compat": "node tests/oracle/run-compat.mjs",
+    "test:compat": "node tests/oracle/run-compat.mjs dist-single/oncologie.html",
     "test:core": "vitest run --config vitest.core.config.ts",
     "test:core:diff": "node tests/oracle/build-harness.mjs && node tests/oracle/diff/run-diff.mjs",
     "test:dom": "node tests/oracle/dom-compare.mjs dist-single/oncologie.html",
     "test:app": "node tests/app/patient-form.mjs dist-single/oncologie.html && node tests/app/doses-treatment.mjs dist-single/oncologie.html",
     "test:sheets": "node tests/app/sheets-compare.mjs dist-single/oncologie.html",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc -p tsconfig.vault.json",
+    "test:vault": "node tests/app/stage4-compare.mjs dist-single/oncologie.html && node tests/app/vault-stage4.mjs dist-single/oncologie.html",
     "test:scheduler": "node tests/app/stage3-compare.mjs dist-single/oncologie.html && node tests/app/scheduler-stage3.mjs dist-single/oncologie.html"
   },
   "dependencies": {

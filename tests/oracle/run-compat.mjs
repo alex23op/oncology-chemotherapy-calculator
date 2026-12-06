@@ -290,7 +290,10 @@ function accepted(x, side) {
       return v;
     }
     if (Array.isArray(v)) return v.map((e) => walk(e, key));
-    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, e]) => [k, walk(e, k)]));
+    // M7 (etapa 4): versiunea programării / a marcajului de ștergere („v”, întreg pozitiv) e nouă;
+    // o valoare greșită rămâne și apare ca diferență.
+    if (v && typeof v === "object")
+      return Object.fromEntries(Object.entries(v).filter(([k, e]) => !(side === "app" && k === "v" && ("id" in v || "t" in v) && Number.isInteger(e) && e > 0)).map(([k, e]) => [k, walk(e, k)]));
     return v;
   };
   return walk(x, "");

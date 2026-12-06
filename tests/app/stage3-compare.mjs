@@ -24,8 +24,10 @@ function accepted(v, key = "") {
     return v;
   }
   if (v && typeof v === "object" && !Array.isArray(v)) {
-    const o = Object.fromEntries(Object.keys(v).filter((k) => !DECIDED.has(k)).sort().map((k) => [k, accepted(v[k], k)]));
-    return o;
+    // M7 (etapa 4): programările și marcajele de ștergere au acum versiunea „v” (număr întreg pozitiv);
+    // versiunea veche nu o are. O valoare greșită rămâne în comparație și apare ca diferență.
+    const keys = Object.keys(v).filter((k) => !DECIDED.has(k) && !(k === "v" && ("id" in v || "t" in v) && Number.isInteger(v.v) && v.v > 0));
+    return Object.fromEntries(keys.sort().map((k) => [k, accepted(v[k], k)]));
   }
   if (Array.isArray(v)) return v.map((e) => accepted(e, key));
   if (v && typeof v === "object") return Object.fromEntries(Object.keys(v).sort().map((k) => [k, accepted(v[k], k)]));

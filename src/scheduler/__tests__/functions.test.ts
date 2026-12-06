@@ -145,3 +145,35 @@ describe("O2: fișă pe alt nume", () => {
     expect(C.cumulativeFor(ctx, "Popescu Ion").otherName).toBe(1);
   });
 });
+
+describe("etapa 4", () => {
+  const ap = (id: string, o: Record<string, unknown> = {}) => ({ id, cod: "M", tip: "Cură", da: "2026-12-10", ti: "08:00", dur: 60, st: "programat", ...o });
+  it("M7: la combinare câștigă versiunea mai mare, chiar dacă ceasul calculatorului e în urmă", () => {
+    // calculatorul B are ceasul cu o oră în urmă, dar a modificat după A (versiunea 3 față de 2)
+    const local = [ap("a", { v: 2, upd: 2000, nt: "A" })];
+    const incoming = [ap("a", { v: 3, upd: 1000, nt: "B" })];
+    expect(L.mergeAppts(local, incoming)[0].nt).toBe("B");
+    expect(L.mergeAppts(incoming, local)[0].nt).toBe("B");
+    // versiuni egale (modificări pornite din aceeași variantă): momentul modificării, ca până acum
+    expect(L.mergeAppts([ap("a", { v: 2, upd: 2000, nt: "A" })], [ap("a", { v: 2, upd: 1000, nt: "B" })])[0].nt).toBe("A");
+    // date vechi, fără versiune: ca până acum
+    expect(L.mergeAppts([ap("a", { upd: 2000, nt: "A" })], [ap("a", { upd: 1000, nt: "B" })])[0].nt).toBe("A");
+  });
+  it("M7: ștergerea marcată cu versiunea ștearsă; modificată după ștergere, programarea rămâne", () => {
+    const list = [ap("a", { v: 2, upd: 5000 }), ap("b", { v: 4, upd: 100 })];
+    // ștearsă la versiunea 2 pe un calculator cu ceasul în urmă (t mic): tot ștearsă
+    expect(L.mergeAppts(list, [], "incoming", { a: { t: 10, v: 2 } }).map((x: any) => x.id)).toEqual(["b"]);
+    // b a fost modificată (v 4) după ștergerea versiunii 3: rămâne
+    expect(L.mergeAppts(list, [], "incoming", { b: { t: 99999, v: 3 } }).map((x: any) => x.id)).toEqual(["a", "b"]);
+    // marcaj vechi (doar momentul): ca până acum
+    expect(L.mergeAppts(list, [], "incoming", { a: 6000 }).map((x: any) => x.id)).toEqual(["b"]);
+  });
+  it("M3: istoricul dintr-un fișier greșit se curăță", () => {
+    expect(L.cleanHistory([null, 5, "x", [], { t: "bad" }, { t: 3, id: "a<1>", cod: 7, a: null }, { t: "4", id: "b", cod: "P", a: "creată" }])).toEqual([
+      { t: 3, id: "a1", cod: "7", a: "" },
+      { t: 4, id: "b", cod: "P", a: "creată" },
+    ]);
+    expect(L.cleanHistory("nu")).toEqual([]);
+    expect(L.historyFor([null, { id: "a" }] as any, "a")).toEqual([{ id: "a" }]);
+  });
+});
