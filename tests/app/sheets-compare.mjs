@@ -62,6 +62,11 @@ function goldenWithTranslations(text, reg) {
       const a = oldDay(d.day), b = newDay(d.day);
       if (a !== b) t = t.split(` · ${a}\n`).join(` · ${b}\n`).split(` · ${a}\t`).join(` · ${b}\t`);
     }
+    // partea 2 (etapa 5, L7): nota medicamentului, ca celulă întreagă (urmată de „ · ”, tab sau rând nou)
+    if (d.notes && Object.hasOwn(CLIN.drugNotes || {}, d.notes) && !["continuous infusion", "bolus"].includes(d.notes.trim().toLowerCase())) {
+      const re = new RegExp(`(^|\t|\n)${esc(d.notes)}(?= · |\t|\n|$)`, "g");
+      t = t.replace(re, (_, p) => p + CLIN.drugNotes[d.notes]);
+    }
     if (d.administrationDuration) {
       const a = oldDur(d.administrationDuration), b = newDur(d.administrationDuration);
       if (a !== b) t = t.split(`\t${a}\t`).join(`\t${b}\t`).split(`\n${a}\n`).join(`\n${b}\n`);

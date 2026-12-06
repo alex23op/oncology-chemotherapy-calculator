@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, CLINICAL_TEXT_RO, REGIMEN_CHANGES, clinicalText } from "../data";
+import { CANCER_TYPES, CLINICAL_TEXT_RO, DRUG_LIMITS, REGIMEN_CHANGES, clinicalText } from "../data";
 import { checkMaxDose, isContinuousAdministration } from "../dose";
 
 const regimens = CANCER_TYPES.flatMap((c) => c.regimens);
@@ -66,5 +66,28 @@ describe("Textele clinice în română (partea 1)", () => {
         for (const v of [500, 1000, 2400, 3000])
           expect(checkMaxDose(d.name, v, r.schedule, ro), r.name).toEqual(checkMaxDose(d.name, v, r.schedule, d));
       }
+  });
+});
+
+describe("Textele clinice în română (partea 2, etapa 5, L7)", () => {
+  it("acoperă exact avertismentele, programul, notele și descrierile din date", () => {
+    const set = (xs: unknown[]) => new Set(xs.filter((x): x is string => typeof x === "string" && !!x));
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.schedules!))).toEqual(set(regimens.map((r) => r.schedule)));
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.regimenDescriptions!))).toEqual(set(regimens.map((r) => r.description)));
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.drugNotes!))).toEqual(set(regimens.flatMap((r) => r.drugs).map((d) => d.notes)));
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.limitWarnings!))).toEqual(set(Object.values(DRUG_LIMITS).map((l) => (l as { warnings?: string }).warnings)));
+  });
+  it("păstrează corecturile utilizatorului (06.12.2026) și regula aplicată uniform", () => {
+    expect(clinicalText("regimenDescriptions", "Germ cell tumour good risk (HSE/NCCP, NCCN 2.2025)")).toBe("Tumoră cu celule germinale, risc favorabil (HSE/NCCP, NCCN 2.2025)");
+    expect(clinicalText("regimenDescriptions", "BRAF V600E metastatic colorectal cancer (BEACON CRC, NCCN 3.2025)")).toBe("Cancer colorectal metastatic cu mutație BRAF V600E (BEACON CRC, NCCN 3.2025)");
+    expect(clinicalText("regimenDescriptions", "Cemiplimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)")).toBe("Cemiplimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN 3.2025)");
+    expect(Object.values(CLINICAL_TEXT_RO.regimenDescriptions!).some((v) => v.includes("platino-sensibil"))).toBe(false);
+  });
+  it("traducerea e doar pentru afișare: textul tradus nu mai conține cuvintele citite de limita de doză", () => {
+    // verificarea limitei citește „weekly” / „q3w” din programul original; de aceea programul
+    // tradus nu e folosit niciodată în calcule
+    expect(clinicalText("schedules", "Weekly").toLowerCase()).not.toContain("weekly");
+    expect(clinicalText("schedules", "Weekly")).toBe("Săptămânal");
+    expect(clinicalText("limitWarnings", "Monitor myelosuppression.")).toBe("Monitorizați mielosupresia.");
   });
 });

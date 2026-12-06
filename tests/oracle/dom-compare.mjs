@@ -231,7 +231,7 @@ async function capture(file, name) {
 const ACCEPTED = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/oracle/dom-accepted.json"), "utf8"));
 // Traducerile verificate (O16 și textele clinice, partea 1), aplicate doar în locurile unde
 // aplicația nouă le afișează: insignele medicamentelor din cardurile schemelor, numele
-// tipurilor de cancer, subcategoriile. Descrierile schemelor rămân în engleză (partea 2).
+// tipurilor de cancer, subcategoriile; din etapa 5 și textele din partea 2.
 const DRUGS = JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/drug-display-names.ro.json"), "utf8"));
 const CLIN = JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/clinical-text.ro.json"), "utf8"));
 // Numele medicamentelor din mesajele alarmelor și notele renale, în română (05.12.2026).
@@ -268,6 +268,12 @@ function translatedLine(line, ctx) {
       return `${ind}"${CLIN.riskTexts[dose[1]]} ${suffix}"`;
     }
     if (CLIN.riskLevels?.[txt]) return `${ind}"${CLIN.riskLevels[txt]}"`;
+    // Partea 2 (etapa 5, L7, verificată 06.12.2026): descrierea schemei (pasul 2), programul
+    // (pasul 5), avertismentul limitei de doză și nota medicamentului – textul întreg, exact.
+    if (CLIN.regimenDescriptions?.[txt]) return `${ind}"${CLIN.regimenDescriptions[txt]}"`;
+    if (CLIN.schedules?.[txt]) return `${ind}"${CLIN.schedules[txt]}"`;
+    if (CLIN.limitWarnings?.[txt]) return `${ind}"${CLIN.limitWarnings[txt]}"`;
+    if (CLIN.drugNotes?.[txt]) return `${ind}"${CLIN.drugNotes[txt]}"`;
     // Pasul 4: mesajele alarmelor și notele renale, cu numele românești.
     if (ctx.notice) return `${ind}"${namesInText(txt)}"`;
     // Pasul 4: numele medicamentului (titlul cardului), ziua și durata administrării.

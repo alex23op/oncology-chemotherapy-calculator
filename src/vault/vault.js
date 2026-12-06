@@ -279,6 +279,35 @@
   }
   function flush() { return Promise.all(Array.from(pending)).then(function () { return Promise.all(Array.from(pending)); }); }
 
+  // L9 (etapa 5): dreptul de a crea seiful se ia printr-o tranzacție IndexedDB, pe care browserul le
+  // aplică pe rând între ferestre (localStorage anunță scrierile celorlalte ferestre cu întârziere).
+  // Un drept luat de o creare care n-a reușit expiră după un minut.
+  var claimId = Math.random().toString(36).slice(2);
+  function claimCreation() {
+    if (!window.indexedDB) return Promise.resolve(true);
+    return new Promise(function (res) {
+      // fără răspuns de la IndexedDB în 3 s: se continuă ca înainte (fără blocare)
+      var tm = setTimeout(function () { res(true); }, 3000);
+      var q;
+      try { q = indexedDB.open("oc_vault_claim", 1); } catch (e) { res(true); return; }
+      q.onupgradeneeded = function () { q.result.createObjectStore("c"); };
+      q.onerror = function () { res(true); };
+      q.onsuccess = function () {
+        var db = q.result, won = false;
+        try {
+          var tx = db.transaction("c", "readwrite"), st = tx.objectStore("c"), g = st.get("created");
+          g.onsuccess = function () {
+            var c = g.result && typeof g.result === "object" ? g.result : { t: +g.result || 0 }, now = Date.now();
+            // același drept al acestei ferestre (o creare reluată), un drept expirat (ceasul întors
+            // înapoi inclus) sau niciunul
+            if (!c.t || c.id === claimId || ((now - c.t > 60000 || now < c.t) && !readVault())) { st.put({ t: now, id: claimId }, "created"); won = true; }
+          };
+          tx.oncomplete = function () { clearTimeout(tm); db.close(); res(won); };
+          tx.onerror = tx.onabort = function () { clearTimeout(tm); db.close(); res(true); };
+        } catch (e) { clearTimeout(tm); db.close(); res(true); }
+      };
+    });
+  }
   function createVault(pass) {
     var raw = rnd(32), code = newRecoveryCode(), rsalt = rnd(16);
     var v = { v: 1 };
@@ -293,7 +322,14 @@
     }).then(function () {
       // L9 (etapa 5): seiful a fost creat între timp în altă fereastră (prima pornire în două file):
       // nu se suprascrie, altfel datele criptate de cealaltă fereastră nu mai pot fi citite
-      if (readVault()) { DEKRAW = null; RFK = null; throw flagged("Parola a fost creată între timp în altă fereastră. Pagina se reîncarcă: deblocați cu parola creată acolo.", { otherWindow: true }); }
+      return claimCreation().then(function (won) {
+        if (!won || readVault()) {
+          // o deblocare făcută între timp pe ecranul de deblocare își păstrează cheile
+          if (!unlocked) { DEKRAW = null; RFK = null; }
+          throw flagged("Parola a fost creată între timp în altă fereastră. Pagina se reîncarcă: deblocați cu parola creată acolo.", { otherWindow: true });
+        }
+      });
+    }).then(function () {
       writeVault(v);
       return openSession(raw, pass, v);
     }).then(function () { return loadAll(true); }).then(function () { return code; });
