@@ -97,3 +97,12 @@ schimba după testare.
    diferite, și vizite propuse „de confirmat” în programator. Fișa zilei 1 are doar ziua 1.
    Durata vizitei: suma administrărilor zilei (ziua 8: 60 de minute; ziua 15: 60 + 60 = 120).
    Premedicația zilelor 8/15 pornește goală, ca la celelalte scheme.
+
+## Etapa 3 (06.12.2026)
+
+1. **O2:** dozele dintr-o fișă legată de programare, dar pe alt nume, nu se adună (nici la curele
+   efectuate, nici la cele planificate). Excepție confirmată: dacă fișa are același CNP ca
+   pacientul, se adună („probabil e greșeală la scrierea numelui”).
+2. **O4 și versiunea actuală:** fișierele versiunii actuale nu se vor combina cu cele ale versiunii
+   noi. Copia dozelor anterioare pe nume rămâne totuși, doar pentru o eventuală întoarcere la
+   versiunea actuală (regula 6); versiunea nouă nu o folosește la calcul.
