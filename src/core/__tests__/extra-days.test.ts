@@ -224,12 +224,17 @@ describe("zilele 8/15 de cetuximab", () => {
 
 describe("Amivantamab + carboplatin + pemetrexed după PAPILLON (06.12.2026)", () => {
   const t = REG.get("esmo-lung-001")!;
+  // ordinea din RCP: pemetrexed, carboplatin, apoi amivantamab (ultimul)
+  const A = t.drugs.length - 1;
+  it("amivantamab se administrează ultimul", () => {
+    expect(t.drugs.map((d) => d.name)).toEqual(["Pemetrexed", "Carboplatin", "Amivantamab"]);
+  });
   const ami = (variant: string) => {
-    const j = t.drugs[0].variants!.findIndex((v) => v.id === variant);
-    return calculateRegimen(t, PT, { [variantKey(t.id, 0)]: j }, 1)[0];
+    const j = t.drugs[A].variants!.findIndex((v) => v.id === variant);
+    return calculateRegimen(t, PT, { [variantKey(t.id, A)]: j }, 1)[A];
   };
   it("fără variantă aleasă: nicio doză (alegerea e obligatorie)", () => {
-    expect(calculateRegimen(t, PT, {}, 1)[0].pendingChoice).toBeTruthy();
+    expect(calculateRegimen(t, PT, {}, 1)[A].pendingChoice).toBeTruthy();
   });
   it("ciclul 1: 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; doză fixă în mg", () => {
     const c1 = ami("c1-u80");
@@ -253,8 +258,8 @@ describe("Amivantamab + carboplatin + pemetrexed după PAPILLON (06.12.2026)", (
   });
   it("avertisment când varianta nu se potrivește cu greutatea (prag 80 kg inclus) sau ciclul", () => {
     const at = (variant: string, weight: number, cycle: number) => {
-      const j = t.drugs[0].variants!.findIndex((v) => v.id === variant);
-      return calculateRegimen(t, { ...PT, weight }, { [variantKey(t.id, 0)]: j }, cycle)[0].variantWarning;
+      const j = t.drugs[A].variants!.findIndex((v) => v.id === variant);
+      return calculateRegimen(t, { ...PT, weight }, { [variantKey(t.id, A)]: j }, cycle)[A].variantWarning;
     };
     expect(at("c1-u80", 79.9, 1)).toBeUndefined();
     expect(at("c1-u80", 80, 1)).toMatch(/80 kg/);
@@ -264,9 +269,9 @@ describe("Amivantamab + carboplatin + pemetrexed după PAPILLON (06.12.2026)", (
     expect(at("c3-u80", 70, 7)).toBeUndefined();
   });
   it("fișa cere confirmare la variantă nepotrivită", () => {
-    const j = t.drugs[0].variants!.findIndex((v) => v.id === "c1-u80");
+    const j = t.drugs[A].variants!.findIndex((v) => v.id === "c1-u80");
     const msgs: string[] = [];
-    const r = gen("esmo-lung-001", { [variantKey(t.id, 0)]: j }, null, (m) => (msgs.push(m), false));
+    const r = gen("esmo-lung-001", { [variantKey(t.id, A)]: j }, null, (m) => (msgs.push(m), false));
     expect(r.ok).toBe(false);
     expect(msgs[0]).toMatch(/Varianta aleasă nu se potrivește/);
   });

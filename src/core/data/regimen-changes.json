@@ -1008,7 +1008,7 @@
   {
     "id": "esmo-lung-001",
     "date": "2026-12-06",
-    "reason": "Amivantamab după studiul PAPILLON și prospectul Rybrevant (doza de 1050-1400 mg era cea din monoterapie/MARIPOSA-2): variante pe ciclu și greutate (cu avertisment la nepotrivire); ciclul 1 cu 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; durata pe zile după ritmurile din prospect; diluare 250 mL; studiul corectat din MARIPOSA-2 în PAPILLON; întreținerea cu amivantamab + pemetrexed (deciziile utilizatorului, 06.12.2026).",
+    "reason": "Amivantamab după studiul PAPILLON și prospectul Rybrevant (doza de 1050-1400 mg era cea din monoterapie/MARIPOSA-2): variante pe ciclu și greutate (cu avertisment la nepotrivire); ciclul 1 cu 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; durata pe zile după ritmurile din prospect; diluare 250 mL; studiul corectat din MARIPOSA-2 în PAPILLON; întreținerea cu amivantamab + pemetrexed; ordinea ca în RCP: pemetrexed, carboplatin, apoi amivantamab (deciziile utilizatorului, 06.12.2026).",
     "from": {
       "id": "esmo-lung-001",
       "name": "Amivantamab + Carboplatin + Pemetrexed",

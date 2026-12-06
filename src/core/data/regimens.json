@@ -1737,6 +1737,24 @@
         "category": "metastatic",
         "drugs": [
           {
+            "name": "Pemetrexed",
+            "dosage": "500",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "10 min",
+            "dilution": "100 mL NaCl"
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "30 min",
+            "dilution": "500 mL Glu 5%"
+          },
+          {
             "name": "Amivantamab",
             "dosage": "350",
             "unit": "mg",
@@ -1837,24 +1855,6 @@
                 "minWeight": 80
               }
             ]
-          },
-          {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "30 min",
-            "dilution": "500 mL Glu 5%"
-          },
-          {
-            "name": "Pemetrexed",
-            "dosage": "500",
-            "unit": "mg/m²",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "10 min",
-            "dilution": "100 mL NaCl"
           }
         ],
         "schedule": "Every 21 days; carboplatin x 4, then Amivantamab + Pemetrexed maintenance",

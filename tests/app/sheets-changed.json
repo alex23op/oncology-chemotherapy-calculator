@@ -659,22 +659,46 @@
  },
  "esmo-lung-001": {
   "sheet": [
+   "+ 1\tPemetrexed",
+   "- 1\tAmivantamab",
+   "+ \t500 mg/m²\t990 mg\tNaCl 0,9%\t10 min\t☐\t…… / ……",
+   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
+   "- \t1050 mg\t1050 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……",
+   "+ 3\tAmivantamab",
+   "- 3\tPemetrexed",
    "+ Ritmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație",
    "+ \t350 mg\t350 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……",
-   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
-   "- \t1050 mg\t1050 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……"
+   "- \t500 mg/m²\t990 mg\tNaCl 0,9%\t10 min\t☐\t…… / ……"
   ],
   "word": [
+   "+ Pemetrexed",
+   "- Amivantamab",
+   "+ 500 mg/m²",
+   "+ 990 mg",
+   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
+   "- 1050 mg",
+   "- 1050 mg",
+   "+ 10 min",
+   "- 240 min",
+   "+ Amivantamab",
+   "- Pemetrexed",
    "+ Ritmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație",
    "+ 350 mg",
    "+ 350 mg",
-   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
-   "- 1050 mg",
-   "- 1050 mg"
+   "- 500 mg/m²",
+   "- 990 mg",
+   "+ 240 min",
+   "- 10 min"
   ],
   "record": [
-   ".drugs.0.dose: 1050 → 350",
-   ".drugs.0.schemeDose: \"1050 mg\" → \"350 mg\""
+   ".drugs.0.dose: 1050 → 990",
+   ".drugs.0.duration: \"240 min\" → \"10 min\"",
+   ".drugs.0.name: \"Amivantamab\" → \"Pemetrexed\"",
+   ".drugs.0.schemeDose: \"1050 mg\" → \"500 mg/m²\"",
+   ".drugs.2.dose: 990 → 350",
+   ".drugs.2.duration: \"10 min\" → \"240 min\"",
+   ".drugs.2.name: \"Pemetrexed\" → \"Amivantamab\"",
+   ".drugs.2.schemeDose: \"500 mg/m²\" → \"350 mg\""
   ],
   "fileName": [],
   "extraSheets": [

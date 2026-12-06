@@ -135,5 +135,6 @@ schimba după testare.
    proprie a fiecărei zile. Forma veche e păstrată în `regimen-changes.json`.
    Rămân de decis de medic (semnalate de verificare): premedicația pentru amivantamab (prospectul
    cere antihistaminic și paracetamol înainte de fiecare doză, glucocorticoid la prima) – aplicația
-   o lasă la alegerea medicului, ca pentru toate schemele (decizia din 04.12.2026); ordinea pe fișă
-   (prospectul: pemetrexed, carboplatin, apoi amivantamab) – neschimbată, la cererea utilizatorului.
+   o lasă la alegerea medicului, ca pentru toate schemele (decizia din 04.12.2026).
+   **Ordinea ca în RCP** (corectată la cererea utilizatorului, 06.12.2026, seara): pemetrexed,
+   carboplatin, apoi amivantamab, ultimul pe listă și pe fișă.
