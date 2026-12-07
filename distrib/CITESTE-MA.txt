@@ -52,6 +52,18 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Verificarea schemelor (07.12.2026, partea 1)
+- 117 scheme corectate după verificarea medicului: doze, unități, intervale, diluții, durate,
+  note, descrieri și ordinea medicamentelor pe fișă. Carboplatina în 60 de minute peste tot; la 5-FU
+  în 46 de ore fișa scrie „doza totală, infuzor”.
+- Buton „Fișă nouă” (sus și la „Revizuire & Print”): după confirmare golește pacientul, schema,
+  premedicația și dozele fișei curente. Pacienții salvați, fișele salvate și programările rămân.
+- „Nu se administrează” la fiecare medicament de la „Calcul doze”: după confirmare, medicamentul
+  nu mai apare pe fișă (nici pe fișele zilelor 8/15) și nu oprește generarea fișei.
+- Avertismente noi: doza maximă din prospect (tisotumab 200 mg, enfortumab 125 mg, dactinomicină
+  2 mg, trifluridină/tipiracil 80 mg pe priză); capecitabina comparată pe zi (doza pe priză × 2 față
+  de 2500 mg/m²/zi); 5-FU bolus din schema Mayo comparat cu limita de bolus.
+
 Calcul doze și fișa
 - Aplicația este doar în română: numele medicamentelor, ziua și durata administrării, diluția,
   riscul emetogen, avertismentele limitelor de doză, notele medicamentelor, programul schemei și

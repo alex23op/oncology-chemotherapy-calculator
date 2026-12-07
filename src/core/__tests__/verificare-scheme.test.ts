@@ -1,0 +1,96 @@
+// Release 1 al verificării schemelor (07.12.2026): doza maximă din RCP pe medicament și limita
+// pe zi a capecitabinei comparată cu doza pe priză × 2. Doar avertismente, doza nu se schimbă.
+import { describe, expect, it } from "vitest";
+import { CANCER_TYPES } from "../data";
+import { calculateRegimen, finalDoseAlert, isContinuousAdministration, limitAlert } from "../dose";
+import { withOriginalLimits } from "../data";
+import type { Drug } from "../types";
+
+const reg = (id: string) => CANCER_TYPES.flatMap((t) => t.regimens).find((r) => r.id === id)!;
+const pt = (bsa: number, weight: number) => ({ bsa, weight, age: 60, crcl: 90 });
+
+describe("doza maximă din RCP (maxDoseMg)", () => {
+  it("tisotumab: 2 mg/kg, maximum 200 mg", () => {
+    const [q] = calculateRegimen(reg("esmo-cervical-002"), pt(2, 110), {}, 1);
+    expect(q.finalDose).toBe(220);
+    expect(q.doseAlert?.warning).toMatch(/doza maximă de 200 mg din RCP/);
+    const [ok] = calculateRegimen(reg("esmo-cervical-002"), pt(2, 100), {}, 1);
+    expect(ok.doseAlert).toBeUndefined();
+    expect(ok.finalDose).toBe(200);
+  });
+  it("enfortumab 125 mg, dactinomicină 2 mg, trifluridină/tipiracil 80 mg pe priză", () => {
+    expect(calculateRegimen(reg("nccn-gu-001"), pt(2, 120), {}, 1)[0].doseAlert?.warning).toMatch(/125 mg/);
+    expect(calculateRegimen(reg("esmo-gtn-004"), pt(1.7, 70), {}, 1)[0].doseAlert?.warning).toMatch(/2 mg din RCP/);
+    expect(calculateRegimen(reg("esmo-gtn-004"), pt(1.6, 70), {}, 1)[0].doseAlert).toBeUndefined();
+    expect(calculateRegimen(reg("gi-colorectal-030"), pt(2.4, 90), {}, 1)[0].doseAlert?.warning).toMatch(/80 mg/);
+    expect(calculateRegimen(reg("gi-colorectal-030"), pt(2.2, 90), {}, 1)[0].doseAlert).toBeUndefined();
+  });
+  it("doza finală modificată peste plafon dă avertisment pe fișă; o depășire din rotunjire nu", () => {
+    const d = reg("esmo-cervical-002").drugs[0] as Drug;
+    const c = { bsa: 2, weight: 100, crcl: 90, schedule: "q21d" } as never;
+    expect(finalDoseAlert({ drug: d, finalDose: 210 }, c)?.warning).toMatch(/200 mg/);
+    expect(finalDoseAlert({ drug: d, finalDose: 200.04 }, c)).toBeNull();
+    expect(limitAlert({ ...d, maxDoseMg: undefined } as Drug, 500, { bsa: 2, weight: 100, crcl: 90 })).toBeNull();
+  });
+});
+
+describe("capecitabină: limita de 2500 mg/m²/zi pe doza pe priză × 2", () => {
+  it("1250 mg/m² × 2 nu depășește; 1300 mg/m² × 2 depășește", () => {
+    const [q] = calculateRegimen(reg("capecitabine-met"), pt(2, 80), {}, 1);
+    expect(q.finalDose).toBe(2500);
+    expect(q.doseAlert).toBeUndefined();
+    const d = reg("capecitabine-met").drugs[0] as Drug;
+    const a = limitAlert(d, 2600, { bsa: 2, weight: 80, crcl: 90 });
+    expect(a?.warning).toMatch(/2 prize pe zi/);
+  });
+  it("și cu oxaliplatină (1000 mg/m² × 2)", () => {
+    const d = reg("gi-colorectal-009").drugs.find((x) => x.name === "Capecitabine") as Drug;
+    expect(limitAlert(d, 2000, { bsa: 2, weight: 80, crcl: 90 })).toBeNull();
+    expect(limitAlert(d, 2600, { bsa: 2, weight: 80, crcl: 90 })).not.toBeNull();
+  });
+});
+
+describe("Mayo (zilele 1-5, bolus): limita de bolus a 5-FU", () => {
+  it("bolusul zilnic se compară cu limita de bolus, nu cu cea de perfuzie continuă", () => {
+    const d = reg("gi-colorectal-025").drugs.find((x) => x.name === "5-Fluorouracil") as Drug;
+    expect(limitAlert(d, 425 * 2, { bsa: 2, weight: 80, crcl: 90 }, reg("gi-colorectal-025").schedule)).toBeNull();
+    expect(limitAlert(d, 700 * 2, { bsa: 2, weight: 80, crcl: 90 }, reg("gi-colorectal-025").schedule)).not.toBeNull();
+  });
+  it("clasificarea: bolus/push în zilele 1-5 nu e perfuzie continuă; „no bolus” rămâne continuă; regula veche neschimbată", () => {
+    expect(isContinuousAdministration("bolus mg/m² days 1-5")).toBe(false);
+    expect(isContinuousAdministration("iv push days 1-5")).toBe(false);
+    expect(isContinuousAdministration("no bolus days 1-3")).toBe(true);
+    expect(isContinuousAdministration("mg/m² days 1-4")).toBe(true);
+    expect(withOriginalLimits(() => isContinuousAdministration("bolus mg/m² days 1-5"))).toBe(true);
+  });
+});
+
+describe("datele corectate (eșantion)", () => {
+  const drug = (id: string, n: string, i = 0) => reg(id).drugs.filter((d) => d.name === n)[i];
+  it("dozele și unitățile decise", () => {
+    expect(drug("00723a", "Carboplatin").dosage).toBe("AUC4");
+    expect(drug("nccn-endometrial-002", "Carboplatin").dosage).toBe("AUC5");
+    expect(drug("00718a", "Cisplatin").dosage).toBe("50");
+    expect(drug("gi-colorectal-037", "Trastuzumab deruxtecan").dosage).toBe("5.4");
+    expect(drug("gi-colorectal-056", "Lapatinib").dosage).toBe("1000");
+    expect(drug("lung-tepotinib-met-ex14", "Tepotinib").dosage).toBe("450");
+    expect(drug("nccn-gu-002", "Avelumab")).toMatchObject({ dosage: "800", unit: "mg" });
+    expect(drug("gi-007", "5-Fluorouracil").unit).toBe("mg/m²/day");
+    expect(drug("00419a", "Carboplatin").dosage).toBe("AUC2");
+  });
+  it("carboplatina în 60 de minute peste tot", () => {
+    for (const r of CANCER_TYPES.flatMap((t) => t.regimens))
+      for (const d of r.drugs.filter((x) => x.name === "Carboplatin")) expect(d.administrationDuration, r.id).toBe("60 min");
+  });
+  it("ordinea: imunoterapia, paclitaxel, carboplatină, bevacizumab", () => {
+    expect(reg("nccn-cervical-004").drugs.map((d) => d.name)).toEqual(["Atezolizumab", "Paclitaxel", "Carboplatin", "Bevacizumab"]);
+    expect(reg("00716a").drugs.map((d) => d.name)).toEqual(["Paclitaxel", "Carboplatin", "Bevacizumab"]);
+    expect(reg("breast-tcph-adj").drugs.map((d) => d.name)).toEqual(["Pertuzumab", "Trastuzumab", "Docetaxel", "Carboplatin"]);
+    expect(reg("nccn-lung-met-004").drugs.map((d) => d.name)).toEqual(["Ramucirumab", "Docetaxel"]);
+  });
+  it("zolbetuximab: încărcare 800, apoi 400 mg/m² (ciclul 2 propune întreținerea)", () => {
+    const [q1] = calculateRegimen(reg("gi-009"), pt(2, 80), {}, 1);
+    expect(q1.choiceSpec?.kind).toBe("loading");
+    expect(q1.choiceSpec?.options.map((o) => o.value)).toEqual([800, 400]);
+  });
+});

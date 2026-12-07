@@ -1,7 +1,7 @@
 // Dose engine: per-drug calculation (BSA / weight / Calvert), renal warnings, maximum-dose check,
 // dose choices (ranges, loading/maintenance), and checks on the final (possibly edited) dose.
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
-import { DRUG_LIMITS, RENAL_RULES, withOriginalLimits } from "./data";
+import { DRUG_LIMITS, RENAL_RULES, inOriginalLimits, withOriginalLimits } from "./data";
 import { renalWarnings } from "./renal";
 import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, DrugVariant, Regimen } from "./types";
 
@@ -64,7 +64,10 @@ function pickByProtocolDose(rules: NonNullable<import("./types").LimitInfo["vari
 export function isContinuousAdministration(details: string): boolean {
   const d = details.toLowerCase();
   return (
-    /continu|\/day|\b\d{2,}\s*h\b|days?\s*\d+\s*[-–]\s*\d+/.test(d) ||
+    /continu|\/day|\b\d{2,}\s*h\b/.test(d) ||
+    // zilele 1-5 înseamnă perfuzie continuă doar dacă administrarea nu e bolus (Mayo: bolus zilnic,
+    // limita de bolus; decizia din 07.12.2026)
+    (/days?\s*\d+\s*[-–]\s*\d+/.test(d) && (inOriginalLimits() || !/(?<!no )bolus|push/.test(d))) ||
     /pe zi|\b\d{2,}\s*(de\s+)?ore\b/.test(d)
   );
 }
@@ -233,11 +236,15 @@ function withLimitAlert(d: Drug, dose: number, pt: DosePatient, schedule: string
  */
 export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | "weight" | "crcl">, schedule?: string): DoseAlert | null {
   // fără BSA, greutate sau clearance, limita în unitatea ei nu se poate verifica (ca înainte)
-  const v = inLimitUnit(d.name, dose, pt);
+  // Limita pe zi (capecitabină, 2500 mg/m²/zi) și doza din schemă pe priză, de două ori pe zi:
+  // se compară doza pe priză × 2 (decizia din 07.12.2026).
+  const perDay = /\/day$/.test(DRUG_LIMITS[d.name]?.unit || "") && TWICE_DAILY.test([d.day, d.notes].map((x) => String(x || "")).join(" ")) ? 2 : 1;
+  const v = inLimitUnit(d.name, dose * perDay, pt);
   if (v !== null) {
     const a = checkMaxDose(d.name, v, schedule, d);
-    const vr = inLimitUnit(d.name, dose - ROUNDING_STEP_MG, pt) as number;
-    if (a.isExceeded && checkMaxDose(d.name, vr, schedule, d).isExceeded) return a as DoseAlert;
+    const vr = inLimitUnit(d.name, (dose - ROUNDING_STEP_MG) * perDay, pt) as number;
+    if (a.isExceeded && checkMaxDose(d.name, vr, schedule, d).isExceeded)
+      return perDay === 2 ? { ...(a as DoseAlert), warning: (a as DoseAlert).warning.replace(/\)/, "; 2 prize pe zi)") } : (a as DoseAlert);
   }
   const lim = DRUG_LIMITS[d.name];
   const total = lim?.maxTotalMg;
@@ -247,8 +254,19 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
       warning: `Doza calculată de ${d.name} (${dose.toFixed(1)} mg) depășește doza totală maximă recomandată de ${total} mg`,
       suggestedAction: lim.warnings || "Verificați doza și considerați reducerea sau consultați ghidurile locale",
     };
+  // Doza maximă din RCP, pe medicamentul din schemă (tisotumab 200 mg, enfortumab 125 mg,
+  // dactinomicină 2 mg, trifluridină/tipiracil 80 mg pe priză; decizia din 07.12.2026). Doar avertisment.
+  const cap = Number((d as { maxDoseMg?: unknown }).maxDoseMg);
+  if (cap > 0 && dose - ROUNDING_STEP_MG > cap)
+    return {
+      isExceeded: true,
+      warning: `Doza calculată de ${d.name} (${dose.toFixed(1)} mg) depășește doza maximă de ${cap} mg din RCP`,
+      suggestedAction: `RCP-ul plafonează doza la ${cap} mg. Verificați doza.`,
+    };
   return null;
 }
+
+const TWICE_DAILY = /twice daily|\bbid\b|de două ori pe zi/i;
 
 // ---- dose choices ----------------------------------------------------------------------------
 

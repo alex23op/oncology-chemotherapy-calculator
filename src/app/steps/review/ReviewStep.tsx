@@ -1,7 +1,7 @@
 // Pasul 6, „Revizuire & Print”: fișa de tratament (cu fișele zilelor 8/15), orientarea Word-ului,
 // exportul Word și tipărirea. Ca acum: după export sau tipărire sesiunea se încheie (formularul
 // salvat se șterge) și aplicația revine la pasul 1.
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -14,9 +14,10 @@ interface Props {
   sheet: any;
   hasRegimen: boolean;
   onDone: () => void;
+  newSheetButton?: ReactNode;
 }
 
-export default function ReviewStep({ sheet, hasRegimen, onDone }: Props) {
+export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton }: Props) {
   const { t } = useTranslation();
   const [orientation, setOrientation] = useState<string>(() => {
     try {
@@ -73,6 +74,7 @@ export default function ReviewStep({ sheet, hasRegimen, onDone }: Props) {
         <TreatmentSheet treatmentData={sheet} />
       </div>
       <div className="flex flex-col sm:flex-row gap-2 sm:justify-end">
+        {newSheetButton}
         <Select value={orientation} onValueChange={setOrientation}>
           <SelectTrigger className="w-[140px]">
             <SelectValue placeholder={t("doseCalculator.orientation", { defaultValue: "Orientation" })} />

@@ -1,4 +1,342 @@
 {
+ "tcap-neoadj": {
+  "sheet": [
+   "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30–60 min"
+  ],
+  "record": [
+   ".drugs.1.duration: \"30-60 minutes\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "paclitaxel-weekly-met": {
+  "sheet": [
+   "+ \t80 mg/m²\t158.4 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
+   "- \t80 mg/m²\t158.4 mg\tNaCl 0,9% 500 mL\t1 oră\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ NaCl 0,9%",
+   "- NaCl 0,9% 500 mL"
+  ],
+  "record": [
+   ".drugs.0.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "docetaxel-met": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "carboplatin-paclitaxel-met": {
+  "sheet": [
+   "+ 1\tPaclitaxel",
+   "- 1\tCarboplatin",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 2\tCarboplatin",
+   "- \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……",
+   "- 2\tPaclitaxel",
+   "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "- Carboplatin",
+   "- IV · Ziua 1",
+   "- AUC6 AUC",
+   "- 683.3 mg",
+   "- NaCl 0,9%",
+   "- 30–60 min",
+   "- ☐",
+   "- …… / ……",
+   "- 2",
+   "+ 2",
+   "+ Carboplatin",
+   "+ IV · Ziua 1",
+   "+ AUC6 AUC",
+   "+ 683.3 mg",
+   "+ NaCl 0,9%",
+   "+ 60 min",
+   "+ ☐",
+   "+ …… / ……"
+  ],
+  "record": [
+   ".drugs.0.dose: 683.3 → 346.5",
+   ".drugs.0.duration: \"30-60 minutes\" → \"3 hours\"",
+   ".drugs.0.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.0.schemeDose: \"AUC6 AUC\" → \"175 mg/m²\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.0.volume: undefined → 500",
+   ".drugs.1.dose: 346.5 → 683.3",
+   ".drugs.1.duration: \"3 hours\" → \"60 min\"",
+   ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC6 AUC\"",
+   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gemcitabine-carboplatin-met": {
+  "sheet": [
+   "+ \tAUC2 AUC\t227.8 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC2 AUC\t227.8 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30–60 min"
+  ],
+  "record": [
+   ".drugs.1.duration: \"30-60 minutes\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "breast-ribociclib-ai-adj": {
+  "sheet": [
+   "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
+   "- Take with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
+   "- Take with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "breast-trastuzumab-deruxtecan-her2low": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "breast-tcph-adj": {
+  "sheet": [
+   "+ TCPH (Neoadjuvant HER2+)",
+   "- TCPH (Adjuvant HER2+)",
+   "+ 1\tPertuzumab",
+   "- 1\tDocetaxel",
+   "+ După chirurgie, trastuzumab (± pertuzumab) până la 1 an în total. · fără verificare de doză maximă în aplicație",
+   "+ \t840 mg\t840 mg\tNaCl 0,9%\t60 de minute la prima doză, apoi 30 de minute\t☐\t…… / ……",
+   "+ 2\tTrastuzumab",
+   "- \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t60 de minute\t☐\t…… / ……",
+   "- 2\tCarboplatin",
+   "+ \t8 mg/kg\t640 mg\tNaCl 0,9%\t90 de minute la prima doză, apoi 30 de minute\t☐\t…… / ……",
+   "+ 3\tDocetaxel",
+   "- \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……",
+   "- 3\tTrastuzumab",
+   "+ \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t60 de minute\t☐\t…… / ……",
+   "+ 4\tCarboplatin",
+   "- \t8 mg/kg\t640 mg\tNaCl 0,9%\t90 de minute la prima doză, apoi 30 de minute\t☐\t…… / ……",
+   "- 4\tPertuzumab",
+   "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- fără verificare de doză maximă în aplicație",
+   "- \t840 mg\t840 mg\tNaCl 0,9%\t60 de minute la prima doză, apoi 30 de minute\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · TCPH (Neoadjuvant HER2+) · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · TCPH (Adjuvant HER2+) · Ciclul 1 · Următorul ciclu 25.12.2026"
+  ],
+  "word": [
+   "+ TCPH (Neoadjuvant HER2+)      Ciclul 1 din 6",
+   "- TCPH (Adjuvant HER2+)      Ciclul 1 din 6",
+   "+ Pertuzumab",
+   "- Docetaxel",
+   "+ După chirurgie, trastuzumab (± pertuzumab) până la 1 an în total. · fără verificare de doză maximă în aplicație",
+   "+ 840 mg",
+   "+ 840 mg",
+   "- 75 mg/m²",
+   "- 148.5 mg",
+   "+ 60 de minute la prima doză, apoi 30 de minute",
+   "- 60 de minute",
+   "+ Trastuzumab",
+   "- Carboplatin",
+   "+ 8 mg/kg",
+   "+ 640 mg",
+   "- AUC6 AUC",
+   "- 683.3 mg",
+   "+ 90 de minute la prima doză, apoi 30 de minute",
+   "- 30–60 min",
+   "+ Docetaxel",
+   "- Trastuzumab",
+   "+ 75 mg/m²",
+   "+ 148.5 mg",
+   "- 8 mg/kg",
+   "- 640 mg",
+   "+ 60 de minute",
+   "- 90 de minute la prima doză, apoi 30 de minute",
+   "+ Carboplatin",
+   "- Pertuzumab",
+   "+ AUC6 AUC",
+   "+ 683.3 mg",
+   "- fără verificare de doză maximă în aplicație",
+   "- 840 mg",
+   "- 840 mg",
+   "+ 60 min",
+   "- 60 de minute la prima doză, apoi 30 de minute",
+   "+ Generat 04.12.2026 · TCPH (Neoadjuvant HER2+) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · TCPH (Adjuvant HER2+) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.dose: 148.5 → 840",
+   ".drugs.0.duration: \"60 minutes\" → \"60 minutes first dose, then 30 minutes\"",
+   ".drugs.0.name: \"Docetaxel\" → \"Pertuzumab\"",
+   ".drugs.0.schemeDose: \"75 mg/m²\" → \"840 mg\"",
+   ".drugs.1.dose: 683.3 → 640",
+   ".drugs.1.duration: \"30-60 minutes\" → \"90 minutes first dose, then 30 minutes\"",
+   ".drugs.1.name: \"Carboplatin\" → \"Trastuzumab\"",
+   ".drugs.1.schemeDose: \"AUC6 AUC\" → \"8 mg/kg\"",
+   ".drugs.2.dose: 640 → 148.5",
+   ".drugs.2.duration: \"90 minutes first dose, then 30 minutes\" → \"60 minutes\"",
+   ".drugs.2.name: \"Trastuzumab\" → \"Docetaxel\"",
+   ".drugs.2.schemeDose: \"8 mg/kg\" → \"75 mg/m²\"",
+   ".drugs.3.dose: 840 → 683.3",
+   ".drugs.3.duration: \"60 minutes first dose, then 30 minutes\" → \"60 min\"",
+   ".drugs.3.name: \"Pertuzumab\" → \"Carboplatin\"",
+   ".drugs.3.schemeDose: \"840 mg\" → \"AUC6 AUC\"",
+   ".regimenName: \"TCPH (Adjuvant HER2+)\" → \"TCPH (Neoadjuvant HER2+)\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400012-tcph-neoadjuvant-her2--ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "breast-tdm1-met": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00271a": {
+  "sheet": [
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30 min"
+  ],
+  "record": [
+   ".drugs.0.duration: \"30 min\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00689a": {
+  "sheet": [
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30 min"
+  ],
+  "record": [
+   ".drugs.1.duration: \"30 min\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-lung-neo-001": {
+  "sheet": [
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30 min"
+  ],
+  "record": [
+   ".drugs.1.duration: \"30 min\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-lung-adj-002": {
+  "sheet": [
+   "+ Durata: 1 an (18 cicluri)"
+  ],
+  "word": [
+   "+ Durata: 1 an (18 cicluri)"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-lung-met-001": {
+  "sheet": [
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30 min"
+  ],
+  "record": [
+   ".drugs.1.duration: \"30 min\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-lung-met-002": {
+  "sheet": [
+   "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ AUC6 AUC",
+   "+ 683.3 mg",
+   "- AUC5 AUC",
+   "- 569.5 mg",
+   "+ 60 min",
+   "- 30 min"
+  ],
+  "record": [
+   ".drugs.2.dose: 569.5 → 683.3",
+   ".drugs.2.duration: \"30 min\" → \"60 min\"",
+   ".drugs.2.schemeDose: \"AUC5 AUC\" → \"AUC6 AUC\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "nccn-lung-met-003": {
   "sheet": [],
   "word": [],
@@ -8,10 +346,486 @@
   "extraWord": [],
   "extraRecords": []
  },
+ "nccn-lung-met-004": {
+  "sheet": [
+   "+ 1\tRamucirumab",
+   "- 1\tDocetaxel",
+   "- \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
+   "- 2\tRamucirumab",
+   "- IV · Ziua 1",
+   "+ 2\tDocetaxel",
+   "+ IV · Ziua 1",
+   "+ \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Ramucirumab",
+   "- Docetaxel",
+   "+ fără verificare de doză maximă în aplicație",
+   "+ 10 mg/kg",
+   "+ 800 mg",
+   "- 75 mg/m²",
+   "- 148.5 mg",
+   "+ 60 min",
+   "- 1 oră",
+   "+ Docetaxel",
+   "- Ramucirumab",
+   "+ 75 mg/m²",
+   "+ 148.5 mg",
+   "- fără verificare de doză maximă în aplicație",
+   "- 10 mg/kg",
+   "- 800 mg",
+   "+ 1 oră",
+   "- 60 min"
+  ],
+  "record": [
+   ".drugs.0.dose: 148.5 → 800",
+   ".drugs.0.duration: \"1 hour\" → \"60 min\"",
+   ".drugs.0.name: \"Docetaxel\" → \"Ramucirumab\"",
+   ".drugs.0.schemeDose: \"75 mg/m²\" → \"10 mg/kg\"",
+   ".drugs.1.dose: 800 → 148.5",
+   ".drugs.1.duration: \"60 min\" → \"1 hour\"",
+   ".drugs.1.name: \"Ramucirumab\" → \"Docetaxel\"",
+   ".drugs.1.schemeDose: \"10 mg/kg\" → \"75 mg/m²\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-sclc-ext-001": {
+  "sheet": [
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30 min"
+  ],
+  "record": [
+   ".drugs.1.duration: \"30 min\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-sclc-ext-002": {
+  "sheet": [
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30 min"
+  ],
+  "record": [
+   ".drugs.1.duration: \"30 min\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "nccn-sclc-2l-001": {
   "sheet": [],
   "word": [],
   "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "esmo-lung-001": {
+  "sheet": [
+   "+ 1\tPemetrexed",
+   "- 1\tAmivantamab",
+   "+ \t500 mg/m²\t990 mg\tNaCl 0,9%\t10 min\t☐\t…… / ……",
+   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
+   "- \t1050 mg\t1050 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ 3\tAmivantamab",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "- 3\tPemetrexed",
+   "+ Ritmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație",
+   "+ \t350 mg\t350 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……",
+   "- \t500 mg/m²\t990 mg\tNaCl 0,9%\t10 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Pemetrexed",
+   "- Amivantamab",
+   "+ 500 mg/m²",
+   "+ 990 mg",
+   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
+   "- 1050 mg",
+   "- 1050 mg",
+   "+ 10 min",
+   "- 240 min",
+   "+ 60 min",
+   "- 30 min",
+   "+ Amivantamab",
+   "- Pemetrexed",
+   "+ Ritmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație",
+   "+ 350 mg",
+   "+ 350 mg",
+   "- 500 mg/m²",
+   "- 990 mg",
+   "+ 240 min",
+   "- 10 min"
+  ],
+  "record": [
+   ".drugs.0.dose: 1050 → 990",
+   ".drugs.0.duration: \"240 min\" → \"10 min\"",
+   ".drugs.0.name: \"Amivantamab\" → \"Pemetrexed\"",
+   ".drugs.0.schemeDose: \"1050 mg\" → \"500 mg/m²\"",
+   ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.2.dose: 990 → 350",
+   ".drugs.2.duration: \"10 min\" → \"240 min\"",
+   ".drugs.2.name: \"Pemetrexed\" → \"Amivantamab\"",
+   ".drugs.2.schemeDose: \"500 mg/m²\" → \"350 mg\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t05.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1050 mg\t1050 mg\tNaCl 0,9%\t340 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t230 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t175 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n05.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1050 mg\n1050 mg\nNaCl 0,9%\n340 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n230 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n175 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 2",
+      "dose": 1050,
+      "duration": "340 min",
+      "name": "Amivantamab",
+      "route": "IV",
+      "schemeDose": "1050 mg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "esmo-lung-001",
+    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
+    "treatmentDate": "2026-12-05"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 1400,
+      "duration": "230 min",
+      "name": "Amivantamab",
+      "route": "IV",
+      "schemeDose": "1400 mg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "esmo-lung-001",
+    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
+    "treatmentDate": "2026-12-11"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 1400,
+      "duration": "175 min",
+      "name": "Amivantamab",
+      "route": "IV",
+      "schemeDose": "1400 mg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "esmo-lung-001",
+    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
+    "treatmentDate": "2026-12-18"
+   }
+  ]
+ },
+ "nccn-repotrectinib": {
+  "sheet": [
+   "+ PO · Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
+   "+ 160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- PO · Daily",
+   "- Once daily with food · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ PO · Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
+   "+ 160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- PO · Daily",
+   "- Once daily with food · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [
+   ".drugs.0.day: \"Daily\" → \"Zilele 1–14 o dată pe zi, apoi de două ori pe zi\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "lung-adagrasib-kras-g12c": {
+  "sheet": [
+   "+ De două ori pe zi, cu sau fără alimente; inhibitor puternic al CYP3A · fără verificare de doză maximă în aplicație",
+   "- Twice daily with food, strong CYP3A inhibitor · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ De două ori pe zi, cu sau fără alimente; inhibitor puternic al CYP3A · fără verificare de doză maximă în aplicație",
+   "- Twice daily with food, strong CYP3A inhibitor · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "lung-sotorasib-kras-g12c": {
+  "sheet": [
+   "+ O dată pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Once daily without food (1 hour before or 2 hours after meals) · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ O dată pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Once daily without food (1 hour before or 2 hours after meals) · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "lung-tepotinib-met-ex14": {
+  "sheet": [
+   "+ O dată pe zi, cu alimente (450 mg tepotinib = 2 comprimate de 225 mg) · fără verificare de doză maximă în aplicație",
+   "+ \t450 mg\t450 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "- Once daily with food · fără verificare de doză maximă în aplicație",
+   "- \t500 mg\t500 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ O dată pe zi, cu alimente (450 mg tepotinib = 2 comprimate de 225 mg) · fără verificare de doză maximă în aplicație",
+   "+ 450 mg",
+   "+ 450 mg",
+   "- Once daily with food · fără verificare de doză maximă în aplicație",
+   "- 500 mg",
+   "- 500 mg"
+  ],
+  "record": [
+   ".drugs.0.dose: 500 → 450",
+   ".drugs.0.schemeDose: \"500 mg\" → \"450 mg\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "lung-capmatinib-met-ex14": {
+  "sheet": [
+   "+ De două ori pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Twice daily with food · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ De două ori pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Twice daily with food · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "lung-capmatinib-met": {
+  "sheet": [
+   "+ De două ori pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Twice daily with food · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ De două ori pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Twice daily with food · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00332a": {
+  "sheet": [
+   "+ \tAUC1.5 AUC\t170.8 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC1.5 AUC\t170.8 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- 30 min"
+  ],
+  "record": [
+   ".drugs.0.duration: \"30 minutes\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00419a": {
+  "sheet": [
+   "+ Carboplatin AUC2 weekly + RT",
+   "- Cisplatin weekly (AUC2) + RT",
+   "+ din 6",
+   "- din 7",
+   "+ 1\tCarboplatin",
+   "- 1\tCisplatin",
+   "+ \tAUC2 AUC\t227.8 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t40 mg/m²\t79.2 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Carboplatin AUC2 weekly + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Cisplatin weekly (AUC2) + RT · Ciclul 1 · Următorul ciclu 11.12.2026"
+  ],
+  "word": [
+   "+ Carboplatin AUC2 weekly + RT      Ciclul 1 din 6",
+   "- Cisplatin weekly (AUC2) + RT      Ciclul 1 din 7",
+   "+ Carboplatin",
+   "- Cisplatin",
+   "+ AUC2 AUC",
+   "+ 227.8 mg",
+   "- 40 mg/m²",
+   "- 79.2 mg",
+   "+ Generat 04.12.2026 · Carboplatin AUC2 weekly + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cisplatin weekly (AUC2) + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.dose: 79.2 → 227.8",
+   ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
+   ".drugs.0.name: \"Cisplatin\" → \"Carboplatin\"",
+   ".drugs.0.schemeDose: \"40 mg/m²\" → \"AUC2 AUC\"",
+   ".regimenName: \"Cisplatin weekly (AUC2) + RT\" → \"Carboplatin AUC2 weekly + RT\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400012-carboplatin-auc2-weekly-rt-ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00591a": {
+  "sheet": [
+   "+ \t600 mg/m²/zi\t1188 mg/zi\tNaCl 0,9%\t96 de ore, perfuzie continuă\t☐\t…… / ……",
+   "- \t600 mg/m²\t1188 mg\tNaCl 0,9%\t96 de ore, perfuzie continuă\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 600 mg/m²/zi",
+   "+ 1188 mg/zi",
+   "- 600 mg/m²",
+   "- 1188 mg"
+  ],
+  "record": [
+   ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
+   ".drugs.1.schemeDose: \"600 mg/m²\" → \"600 mg/m²/day\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00552a": {
+  "sheet": [],
+  "word": [],
+  "record": [
+   ".drugs.0.duration: \"60 minutes\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00589a": {
+  "sheet": [
+   "+ IV · Zilele 1–4",
+   "+ \t70 mg/m²/zi\t138.6 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- IV · Ziua 1",
+   "- \t70 mg/m²\t138.6 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \t600 mg/m²/zi\t1188 mg/zi\tNaCl 0,9%\t96 de ore\t☐\t…… / ……",
+   "- \t600 mg/m²\t1188 mg\tNaCl 0,9%\t96 de ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ IV · Zilele 1–4",
+   "+ 70 mg/m²/zi",
+   "+ 138.6 mg/zi",
+   "- IV · Ziua 1",
+   "- 70 mg/m²",
+   "- 138.6 mg",
+   "+ 600 mg/m²/zi",
+   "+ 1188 mg/zi",
+   "- 600 mg/m²",
+   "- 1188 mg"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1\" → \"Days 1-4\"",
+   ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
+   ".drugs.0.schemeDose: \"70 mg/m²\" → \"70 mg/m²/day\"",
+   ".drugs.1.schemeDose: \"600 mg/m²\" → \"600 mg/m²/day\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00314a": {
+  "sheet": [
+   "+ IV · Zilele 1–4",
+   "+ \t25 mg/m²/zi\t49.5 mg/zi\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- IV · Ziua 1",
+   "- \t25 mg/m²\t49.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ IV · Zilele 1–4",
+   "+ 25 mg/m²/zi",
+   "+ 49.5 mg/zi",
+   "- IV · Ziua 1",
+   "- 25 mg/m²",
+   "- 49.5 mg",
+   "+ 2 ore",
+   "- 60 min"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1\" → \"Days 1-4\"",
+   ".drugs.0.duration: \"60 minutes\" → \"2 ore\"",
+   ".drugs.0.schemeDose: \"25 mg/m²\" → \"25 mg/m²/day\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00315a": {
+  "sheet": [
+   "+ \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t60 de minute\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 2 ore",
+   "- 60 de minute"
+  ],
+  "record": [
+   ".drugs.1.duration: \"60 minutes\" → \"2 ore\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -27,7 +841,8 @@
    "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)"
   ],
   "record": [
-   ".drugs.0.day: \"Day 1 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\""
+   ".drugs.0.day: \"Day 1 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\"",
+   ".drugs.1.duration: \"60 minutes\" → \"60 min\""
   ],
   "fileName": [],
   "extraSheets": [
@@ -153,6 +968,15 @@
    }
   ]
  },
+ "00615a": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "00696a": {
   "sheet": [
    "+ IV · Ziua 1",
@@ -246,19 +1070,1204 @@
    }
   ]
  },
- "gi-005": {
+ "00705a": {
+  "sheet": [],
+  "word": [],
+  "record": [
+   ".drugs.1.duration: \"60 minutes\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00716a": {
+  "sheet": [
+   "+ 1\tPaclitaxel",
+   "- 1\tBevacizumab",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "- \t15 mg/kg\t1200 mg\tNaCl 0,9%\t90 min (prima doză), apoi 60 min, apoi 30 min\t☐\t…… / ……",
+   "+ 3\tBevacizumab",
+   "- 3\tPaclitaxel",
+   "+ \t15 mg/kg\t1200 mg\tNaCl 0,9%\t90 min (prima doză), apoi 60 min, apoi 30 min\t☐\t…… / ……",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Paclitaxel",
+   "- Bevacizumab",
+   "+ 175 mg/m²",
+   "+ 346.5 mg",
+   "+ NaCl 0,9% 500 mL",
+   "+ 3 ore",
+   "- 15 mg/kg",
+   "- 1200 mg",
+   "- NaCl 0,9%",
+   "- 90 min (prima doză), apoi 60 min, apoi 30 min",
+   "+ Bevacizumab",
+   "- Paclitaxel",
+   "+ 15 mg/kg",
+   "+ 1200 mg",
+   "+ NaCl 0,9%",
+   "+ 90 min (prima doză), apoi 60 min, apoi 30 min",
+   "- 175 mg/m²",
+   "- 346.5 mg",
+   "- NaCl 0,9% 500 mL",
+   "- 3 ore"
+  ],
+  "record": [
+   ".drugs.0.dose: 1200 → 346.5",
+   ".drugs.0.duration: \"90 min (first dose), then 60 min, then 30 min\" → \"3 h\"",
+   ".drugs.0.name: \"Bevacizumab\" → \"Paclitaxel\"",
+   ".drugs.0.schemeDose: \"15 mg/kg\" → \"175 mg/m²\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.0.volume: undefined → 500",
+   ".drugs.2.dose: 346.5 → 1200",
+   ".drugs.2.duration: \"3 h\" → \"90 min (first dose), then 60 min, then 30 min\"",
+   ".drugs.2.name: \"Paclitaxel\" → \"Bevacizumab\"",
+   ".drugs.2.schemeDose: \"175 mg/m²\" → \"15 mg/kg\"",
+   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00717a": {
+  "sheet": [
+   "+ 1\tPaclitaxel",
+   "+ IV · Ziua 1",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 2\tCarboplatin",
+   "- 1\tCarboplatin",
+   "- 2\tPaclitaxel",
+   "- IV · Ziua 1",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Paclitaxel",
+   "+ IV · Ziua 1",
+   "+ 175 mg/m²",
+   "+ 346.5 mg",
+   "+ NaCl 0,9% 500 mL",
+   "+ 3 ore",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 2",
+   "- 2",
+   "- Paclitaxel",
+   "- IV · Ziua 1",
+   "- 175 mg/m²",
+   "- 346.5 mg",
+   "- NaCl 0,9% 500 mL",
+   "- 3 ore",
+   "- ☐",
+   "- …… / ……"
+  ],
+  "record": [
+   ".drugs.0.dose: 569.5 → 346.5",
+   ".drugs.0.duration: \"60 min\" → \"3 h\"",
+   ".drugs.0.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.0.schemeDose: \"AUC5 AUC\" → \"175 mg/m²\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.0.volume: undefined → 500",
+   ".drugs.1.dose: 346.5 → 569.5",
+   ".drugs.1.duration: \"3 h\" → \"60 min\"",
+   ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
+   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00718a": {
+  "sheet": [
+   "+ Cisplatin 50 mg/m² + Paclitaxel 175 mg/m²",
+   "- Cisplatin 75 mg/m² + Paclitaxel 175 mg/m²",
+   "+ \t50 mg/m²\t99 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Cisplatin 50 mg/m² + Paclitaxel 175 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Cisplatin 75 mg/m² + Paclitaxel 175 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026"
+  ],
+  "word": [
+   "+ Cisplatin 50 mg/m² + Paclitaxel 175 mg/m²      Ciclul 1 din 6",
+   "- Cisplatin 75 mg/m² + Paclitaxel 175 mg/m²      Ciclul 1 din 6",
+   "+ 50 mg/m²",
+   "+ 99 mg",
+   "- 75 mg/m²",
+   "- 148.5 mg",
+   "+ Generat 04.12.2026 · Cisplatin 50 mg/m² + Paclitaxel 175 mg/m² · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cisplatin 75 mg/m² + Paclitaxel 175 mg/m² · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.dose: 148.5 → 99",
+   ".drugs.0.schemeDose: \"75 mg/m²\" → \"50 mg/m²\"",
+   ".regimenName: \"Cisplatin 75 mg/m² + Paclitaxel 175 mg/m²\" → \"Cisplatin 50 mg/m² + Paclitaxel 175 mg/m²\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400012-cisplatin-50-mg-m-paclitaxel-175-mg-m--ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00719a": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "esmo-cervical-002": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-cervical-004": {
+  "sheet": [
+   "+ 2\tPaclitaxel",
+   "- 2\tBevacizumab",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "- \t15 mg/kg\t1200 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ 4\tBevacizumab",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "- 4\tPaclitaxel",
+   "+ \t15 mg/kg\t1200 mg\tNaCl 0,9%\t90 min (prima doză), apoi 60 min, apoi 30 min\t☐\t…… / ……",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Paclitaxel",
+   "- Bevacizumab",
+   "+ 175 mg/m²",
+   "+ 346.5 mg",
+   "+ NaCl 0,9% 500 mL",
+   "+ 3 ore",
+   "- 15 mg/kg",
+   "- 1200 mg",
+   "- NaCl 0,9%",
+   "- –",
+   "+ 60 min",
+   "- –",
+   "+ Bevacizumab",
+   "- Paclitaxel",
+   "+ 15 mg/kg",
+   "+ 1200 mg",
+   "+ NaCl 0,9%",
+   "+ 90 min (prima doză), apoi 60 min, apoi 30 min",
+   "- 175 mg/m²",
+   "- 346.5 mg",
+   "- NaCl 0,9% 500 mL",
+   "- –"
+  ],
+  "record": [
+   ".drugs.1.dose: 1200 → 346.5",
+   ".drugs.1.duration: \"\" → \"3 h\"",
+   ".drugs.1.name: \"Bevacizumab\" → \"Paclitaxel\"",
+   ".drugs.1.schemeDose: \"15 mg/kg\" → \"175 mg/m²\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.1.volume: undefined → 500",
+   ".drugs.2.duration: \"\" → \"60 min\"",
+   ".drugs.3.dose: 346.5 → 1200",
+   ".drugs.3.duration: \"\" → \"90 min (first dose), then 60 min, then 30 min\"",
+   ".drugs.3.name: \"Paclitaxel\" → \"Bevacizumab\"",
+   ".drugs.3.schemeDose: \"175 mg/m²\" → \"15 mg/kg\"",
+   ".drugs.3.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.3.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00720a": {
+  "sheet": [
+   "+ 1\tPaclitaxel",
+   "+ IV · Ziua 1",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 2\tCarboplatin",
+   "- 1\tCarboplatin",
+   "- 2\tPaclitaxel",
+   "- IV · Ziua 1",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Paclitaxel",
+   "+ IV · Ziua 1",
+   "+ 175 mg/m²",
+   "+ 346.5 mg",
+   "+ NaCl 0,9% 500 mL",
+   "+ 3 ore",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 2",
+   "- 2",
+   "- Paclitaxel",
+   "- IV · Ziua 1",
+   "- 175 mg/m²",
+   "- 346.5 mg",
+   "- NaCl 0,9% 500 mL",
+   "- 3 ore",
+   "- ☐",
+   "- …… / ……"
+  ],
+  "record": [
+   ".drugs.0.dose: 569.5 → 346.5",
+   ".drugs.0.duration: \"60 min\" → \"3 h\"",
+   ".drugs.0.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.0.schemeDose: \"AUC5 AUC\" → \"175 mg/m²\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.0.volume: undefined → 500",
+   ".drugs.1.dose: 346.5 → 569.5",
+   ".drugs.1.duration: \"3 h\" → \"60 min\"",
+   ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
+   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00721a": {
+  "sheet": [
+   "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026",
+   "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027",
+   "+ Generat 04.12.2026, 09:00:00 · Doxorubicin 60 mg/m² + Cisplatin 50 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Doxorubicin 60 mg/m² + Cisplatin 50 mg/m² · Ciclul 1 · Următorul ciclu 01.01.2027"
+  ],
+  "word": [
+   "+ 25.12.2026",
+   "- 01.01.2027"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-endometrial-001": {
+  "sheet": [
+   "+ 500 mg la 3 săptămâni × 6 cicluri, apoi 1000 mg la 6 săptămâni, până la 3 ani (RUBY) · fără verificare de doză maximă în aplicație",
+   "- 500 mg q3w x4 cycles, then 1000 mg q6w · fără verificare de doză maximă în aplicație",
+   "+ 2\tPaclitaxel",
+   "+ IV · Ziua 1",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 3\tCarboplatin",
+   "- 2\tCarboplatin",
+   "- 3\tPaclitaxel",
+   "- IV · Ziua 1",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 500 mg la 3 săptămâni × 6 cicluri, apoi 1000 mg la 6 săptămâni, până la 3 ani (RUBY) · fără verificare de doză maximă în aplicație",
+   "- 500 mg q3w x4 cycles, then 1000 mg q6w · fără verificare de doză maximă în aplicație",
+   "+ Paclitaxel",
+   "+ IV · Ziua 1",
+   "+ 175 mg/m²",
+   "+ 346.5 mg",
+   "+ NaCl 0,9% 500 mL",
+   "+ 3 ore",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 3",
+   "- 3",
+   "- Paclitaxel",
+   "- IV · Ziua 1",
+   "- 175 mg/m²",
+   "- 346.5 mg",
+   "- NaCl 0,9% 500 mL",
+   "- 3 ore",
+   "- ☐",
+   "- …… / ……"
+  ],
+  "record": [
+   ".drugs.1.dose: 569.5 → 346.5",
+   ".drugs.1.duration: \"60 min\" → \"3 h\"",
+   ".drugs.1.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.1.schemeDose: \"AUC5 AUC\" → \"175 mg/m²\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.1.volume: undefined → 500",
+   ".drugs.2.dose: 346.5 → 569.5",
+   ".drugs.2.duration: \"3 h\" → \"60 min\"",
+   ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.2.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
+   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-endometrial-002": {
+  "sheet": [
+   "+ 2\tPaclitaxel",
+   "- 2\tCarboplatin",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 3\tCarboplatin",
+   "- \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- 3\tPaclitaxel",
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "- Carboplatin",
+   "- IV · Ziua 1",
+   "- AUC6 AUC",
+   "- 683.3 mg",
+   "- NaCl 0,9%",
+   "- 60 min",
+   "- ☐",
+   "- …… / ……",
+   "- 3",
+   "+ 3",
+   "+ Carboplatin",
+   "+ IV · Ziua 1",
+   "+ AUC5 AUC",
+   "+ 569.5 mg",
+   "+ NaCl 0,9%",
+   "+ 60 min",
+   "+ ☐",
+   "+ …… / ……"
+  ],
+  "record": [
+   ".drugs.1.dose: 683.3 → 346.5",
+   ".drugs.1.duration: \"60 min\" → \"3 h\"",
+   ".drugs.1.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.1.schemeDose: \"AUC6 AUC\" → \"175 mg/m²\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.1.volume: undefined → 500",
+   ".drugs.2.dose: 346.5 → 569.5",
+   ".drugs.2.duration: \"3 h\" → \"60 min\"",
+   ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.2.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
+   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "esmo-endometrial-003": {
+  "sheet": [
+   "+ Pembrolizumab maximum 35 de cicluri; lenvatinibul poate continua (KEYNOTE-775)"
+  ],
+  "word": [
+   "+ Pembrolizumab maximum 35 de cicluri; lenvatinibul poate continua (KEYNOTE-775)"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gtn-001": {
+  "sheet": [
+   "+ Methotrexate 8-day (Charing Cross)",
+   "- Methotrexate (single-agent)",
+   "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026",
+   "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
+   "+ IM · Zilele 1, 3, 5, 7",
+   "+ \t50 mg\t50 mg\tNaCl 0,9%\tInjecție i.m.\t☐\t…… / ……",
+   "+ 2\tLeucovorin",
+   "+ PO · Zilele 2, 4, 6, 8",
+   "+ La 24 de ore după fiecare doză de metotrexat (antidot) · fără verificare de doză maximă în aplicație",
+   "+ \t15 mg\t15 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "- IM/IV · Zilele 1, 3, 5, 7",
+   "- \t0.4 mg/kg\t32 mg\tNaCl 0,9%\tPush\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Următorul ciclu 18.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Methotrexate (single-agent) · Ciclul 1"
+  ],
+  "word": [
+   "+ Methotrexate 8-day (Charing Cross)      Ciclul 1 din 12",
+   "- Methotrexate (single-agent)      Ciclul 1 din 12",
+   "+ 18.12.2026",
+   "+ IM · Zilele 1, 3, 5, 7",
+   "+ 50 mg",
+   "+ 50 mg",
+   "+ NaCl 0,9%",
+   "+ Injecție i.m.",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 2",
+   "+ Leucovorin",
+   "+ PO · Zilele 2, 4, 6, 8",
+   "+ La 24 de ore după fiecare doză de metotrexat (antidot) · fără verificare de doză maximă în aplicație",
+   "+ 15 mg",
+   "+ 15 mg",
+   "- IM/IV · Zilele 1, 3, 5, 7",
+   "- 0.4 mg/kg",
+   "- 32 mg",
+   "+ –",
+   "- Push",
+   "+ Generat 04.12.2026 · Methotrexate 8-day (Charing Cross) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Methotrexate (single-agent) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.dose: 32 → 50",
+   ".drugs.0.duration: \"Push\" → \"IM injection\"",
+   ".drugs.0.route: \"IM/IV\" → \"IM\"",
+   ".drugs.0.schemeDose: \"0.4 mg/kg\" → \"50 mg\"",
+   ".drugs.1: undefined → {\"day\":\"Zilele 2, 4, 6, 8\",\"dose\":15,\"duration\":\"\",\"name\":\"Leucovorin\",\"route\":\"PO\",\"schemeDose\":\"15 mg\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}",
+   ".regimenName: \"Methotrexate (single-agent)\" → \"Methotrexate 8-day (Charing Cross)\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400012-methotrexate-8-day-charing-cross--ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gtn-002": {
+  "sheet": [
+   "+ 3\tLeucovorin",
+   "+ PO · Zilele 2–3",
+   "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
+   "+ \t15 mg\t15 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ 4\tActinomycin D",
+   "- 3\tActinomycin D",
+   "+ 5\tCyclophosphamide",
+   "- 4\tCyclophosphamide",
+   "+ 6\tVincristine",
+   "- 5\tVincristine",
+   "+ \t0.8 mg/m²\t1.6 mg\tNaCl 0,9%\t15 min\t☐\t…… / ……",
+   "- \t1 mg/m²\t2 mg\tNaCl 0,9%\tBolus i.v.\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Leucovorin",
+   "+ PO · Zilele 2–3",
+   "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
+   "+ 15 mg",
+   "+ 15 mg",
+   "+ NaCl 0,9%",
+   "+ –",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 4",
+   "+ 5",
+   "- 4",
+   "+ 6",
+   "- 5",
+   "+ 0.8 mg/m²",
+   "+ 1.6 mg",
+   "- 1 mg/m²",
+   "- 2 mg",
+   "+ 15 min",
+   "- Bolus i.v."
+  ],
+  "record": [
+   ".drugs.2.day: \"Days 1-2\" → \"Zilele 2–3\"",
+   ".drugs.2.dose: 0.5 → 15",
+   ".drugs.2.duration: \"Push\" → \"\"",
+   ".drugs.2.name: \"Actinomycin D\" → \"Leucovorin\"",
+   ".drugs.2.route: \"IV\" → \"PO\"",
+   ".drugs.2.schemeDose: \"0.5 mg\" → \"15 mg\"",
+   ".drugs.3.day: \"Day 8\" → \"Days 1-2\"",
+   ".drugs.3.dose: 1188 → 0.5",
+   ".drugs.3.duration: \"1 h\" → \"Push\"",
+   ".drugs.3.name: \"Cyclophosphamide\" → \"Actinomycin D\"",
+   ".drugs.3.schemeDose: \"600 mg/m²\" → \"0.5 mg\"",
+   ".drugs.4.dose: 2 → 1188",
+   ".drugs.4.duration: \"Push\" → \"1 h\"",
+   ".drugs.4.name: \"Vincristine\" → \"Cyclophosphamide\"",
+   ".drugs.4.schemeDose: \"1 mg/m²\" → \"600 mg/m²\"",
+   ".drugs.5: undefined → {\"day\":\"Day 8\",\"dose\":1.6,\"duration\":\"15 min\",\"name\":\"Vincristine\",\"route\":\"IV\",\"schemeDose\":\"0.8 mg/m²\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gtn-003": {
+  "sheet": [
+   "+ 1\tActinomycin D",
+   "+ IV · Ziua 1",
+   "+ fără verificare de doză maximă în aplicație",
+   "+ \t0.5 mg\t0.5 mg\tNaCl 0,9%\tBolus i.v.\t☐\t…… / ……",
+   "+ 2\tEtoposide",
+   "+ IV · Ziua 1",
+   "- 1\tEtoposide",
+   "- IV · Zilele 1–2",
+   "+ 3\tMethotrexate",
+   "- 2\tMethotrexate",
+   "+ \t300 mg/m²\t594 mg\tNaCl 0,9%\tPerfuzie de 12 ore\t☐\t…… / ……",
+   "+ 4\tLeucovorin",
+   "+ PO · Zilele 2–3",
+   "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
+   "+ \t15 mg\t15 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ 5\tEtoposide",
+   "+ IV · Ziua 8",
+   "+ \t150 mg/m²\t297 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
+   "+ 6\tCisplatin",
+   "- \t300 mg/m²\t594 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "- 3\tActinomycin D",
+   "- IV · Zilele 1–2",
+   "- fără verificare de doză maximă în aplicație",
+   "- \t0.5 mg\t0.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "- 4\tCisplatin",
+   "+ Necesită hidratare înainte și după",
+   "- 5\tEtoposide",
+   "- IV · Ziua 8",
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Actinomycin D",
+   "+ IV · Ziua 1",
+   "+ fără verificare de doză maximă în aplicație",
+   "+ 0.5 mg",
+   "+ 0.5 mg",
+   "+ NaCl 0,9%",
+   "+ Bolus i.v.",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 2",
+   "+ IV · Ziua 1",
+   "- IV · Zilele 1–2",
+   "+ 3",
+   "- 2",
+   "+ Perfuzie de 12 ore",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 4",
+   "+ Leucovorin",
+   "+ PO · Zilele 2–3",
+   "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
+   "+ 15 mg",
+   "+ 15 mg",
+   "+ NaCl 0,9%",
+   "+ 5",
+   "+ Etoposide",
+   "+ IV · Ziua 8",
+   "+ 150 mg/m²",
+   "+ 297 mg",
+   "- 3",
+   "- Actinomycin D",
+   "- IV · Zilele 1–2",
+   "- fără verificare de doză maximă în aplicație",
+   "- 0.5 mg",
+   "- 0.5 mg",
+   "+ 1 oră",
+   "- –",
+   "+ 6",
+   "- 4",
+   "+ Necesită hidratare înainte și după",
+   "- 5",
+   "- Etoposide",
+   "- IV · Ziua 8",
+   "- 100 mg/m²",
+   "- 198 mg",
+   "- NaCl 0,9%",
+   "- –",
+   "- ☐",
+   "- …… / ……"
+  ],
+  "record": [
+   ".drugs.0.day: \"Days 1-2\" → \"Day 1\"",
+   ".drugs.0.dose: 198 → 0.5",
+   ".drugs.0.duration: \"1 h\" → \"Push\"",
+   ".drugs.0.name: \"Etoposide\" → \"Actinomycin D\"",
+   ".drugs.0.schemeDose: \"100 mg/m²\" → \"0.5 mg\"",
+   ".drugs.1.dose: 594 → 198",
+   ".drugs.1.duration: \"\" → \"1 h\"",
+   ".drugs.1.name: \"Methotrexate\" → \"Etoposide\"",
+   ".drugs.1.schemeDose: \"300 mg/m²\" → \"100 mg/m²\"",
+   ".drugs.2.day: \"Days 1-2\" → \"Day 1\"",
+   ".drugs.2.dose: 0.5 → 594",
+   ".drugs.2.duration: \"\" → \"12 h infusion\"",
+   ".drugs.2.name: \"Actinomycin D\" → \"Methotrexate\"",
+   ".drugs.2.schemeDose: \"0.5 mg\" → \"300 mg/m²\"",
+   ".drugs.3.day: \"Day 8\" → \"Zilele 2–3\"",
+   ".drugs.3.dose: 148.5 → 15",
+   ".drugs.3.duration: \"2 h\" → \"\"",
+   ".drugs.3.name: \"Cisplatin\" → \"Leucovorin\"",
+   ".drugs.3.route: \"IV\" → \"PO\"",
+   ".drugs.3.schemeDose: \"75 mg/m²\" → \"15 mg\"",
+   ".drugs.4.dose: 198 → 297",
+   ".drugs.4.duration: \"\" → \"1 h\"",
+   ".drugs.4.schemeDose: \"100 mg/m²\" → \"150 mg/m²\"",
+   ".drugs.5: undefined → {\"day\":\"Day 8\",\"dose\":148.5,\"duration\":\"2 h\",\"name\":\"Cisplatin\",\"route\":\"IV\",\"schemeDose\":\"75 mg/m²\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "esmo-gtn-004": {
+  "sheet": [
+   "+ Doză puls la 2 săptămâni; maximum 2 mg · ⚠ Doza finală de Actinomycin D (2.5 mg) depășește doza maximă de 2 mg din RCP · fără verificare de doză maximă în aplicație",
+   "- Pulse dose every 2 weeks · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Doză puls la 2 săptămâni; maximum 2 mg · ⚠ Doza finală de Actinomycin D (2.5 mg) depășește doza maximă de 2 mg din RCP · fără verificare de doză maximă în aplicație",
+   "- Pulse dose every 2 weeks · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00722a": {
+  "sheet": [
+   "+ 1\tPaclitaxel",
+   "+ IV · Ziua 1",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 2\tCarboplatin",
+   "- 1\tCarboplatin",
+   "- 2\tPaclitaxel",
+   "- IV · Ziua 1",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Paclitaxel",
+   "+ IV · Ziua 1",
+   "+ 175 mg/m²",
+   "+ 346.5 mg",
+   "+ NaCl 0,9% 500 mL",
+   "+ 3 ore",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 2",
+   "- 2",
+   "- Paclitaxel",
+   "- IV · Ziua 1",
+   "- 175 mg/m²",
+   "- 346.5 mg",
+   "- NaCl 0,9% 500 mL",
+   "- 3 ore",
+   "- ☐",
+   "- …… / ……"
+  ],
+  "record": [
+   ".drugs.0.dose: 569.5 → 346.5",
+   ".drugs.0.duration: \"60 min\" → \"3 h\"",
+   ".drugs.0.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.0.schemeDose: \"AUC5 AUC\" → \"175 mg/m²\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.0.volume: undefined → 500",
+   ".drugs.1.dose: 346.5 → 569.5",
+   ".drugs.1.duration: \"3 h\" → \"60 min\"",
+   ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
+   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00723a": {
+  "sheet": [
+   "+ \tAUC4 AUC\t455.6 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ AUC4 AUC",
+   "+ 455.6 mg",
+   "- AUC5 AUC",
+   "- 569.5 mg"
+  ],
+  "record": [
+   ".drugs.0.dose: 569.5 → 455.6",
+   ".drugs.0.schemeDose: \"AUC5 AUC\" → \"AUC4 AUC\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-ovarian-001": {
+  "sheet": [
+   "+ 1\tPaclitaxel",
+   "+ IV · Ziua 1",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 2\tCarboplatin",
+   "- 1\tCarboplatin",
+   "- 2\tPaclitaxel",
+   "- IV · Ziua 1",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Paclitaxel",
+   "+ IV · Ziua 1",
+   "+ 175 mg/m²",
+   "+ 346.5 mg",
+   "+ NaCl 0,9% 500 mL",
+   "+ 3 ore",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 2",
+   "- 2",
+   "- Paclitaxel",
+   "- IV · Ziua 1",
+   "- 175 mg/m²",
+   "- 346.5 mg",
+   "- NaCl 0,9% 500 mL",
+   "- 3 ore",
+   "- ☐",
+   "- …… / ……"
+  ],
+  "record": [
+   ".drugs.0.dose: 569.5 → 346.5",
+   ".drugs.0.duration: \"60 min\" → \"3 h\"",
+   ".drugs.0.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.0.schemeDose: \"AUC5 AUC\" → \"175 mg/m²\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.0.volume: undefined → 500",
+   ".drugs.1.dose: 346.5 → 569.5",
+   ".drugs.1.duration: \"3 h\" → \"60 min\"",
+   ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
+   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-ovarian-003": {
+  "sheet": [
+   "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
+   "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
+   "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "esmo-ovarian-004": {
+  "sheet": [
+   "+ 2\tPaclitaxel",
+   "- 2\tCarboplatin",
+   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t–\t☐\t…… / ……",
+   "+ 3\tCarboplatin",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "- 3\tPaclitaxel",
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Paclitaxel",
+   "- Carboplatin",
+   "+ 175 mg/m²",
+   "+ 346.5 mg",
+   "+ NaCl 0,9% 500 mL",
+   "- AUC5 AUC",
+   "- 569.5 mg",
+   "- NaCl 0,9%",
+   "+ Carboplatin",
+   "- Paclitaxel",
+   "+ AUC5 AUC",
+   "+ 569.5 mg",
+   "+ NaCl 0,9%",
+   "+ 60 min",
+   "- 175 mg/m²",
+   "- 346.5 mg",
+   "- NaCl 0,9% 500 mL",
+   "- –"
+  ],
+  "record": [
+   ".drugs.1.dose: 569.5 → 346.5",
+   ".drugs.1.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.1.schemeDose: \"AUC5 AUC\" → \"175 mg/m²\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.1.volume: undefined → 500",
+   ".drugs.2.dose: 346.5 → 569.5",
+   ".drugs.2.duration: \"\" → \"60 min\"",
+   ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.2.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
+   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gu-001": {
   "sheet": [
    "+ IV · Ziua 1",
-   "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 250 mg/m² săptămânal"
+   "- IV · Ziua 2"
   ],
   "word": [
    "+ IV · Ziua 1",
-   "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 250 mg/m² săptămânal"
+   "- IV · Ziua 2"
   ],
   "record": [
-   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\""
+   ".drugs.1.day: \"Day 2\" → \"Day 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-001": {
+  "sheet": [
+   "+ din 999",
+   "- din 12",
+   "+ După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri"
+  ],
+  "word": [
+   "+ Enfortumab vedotin + Pembrolizumab      Ciclul 1 din 999",
+   "- Enfortumab vedotin + Pembrolizumab      Ciclul 1 din 12",
+   "+ După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-002": {
+  "sheet": [
+   "+ \t800 mg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t10 mg/kg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 800 mg",
+   "- 10 mg/kg"
+  ],
+  "record": [
+   ".drugs.0.schemeDose: \"10 mg/kg\" → \"800 mg\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gu-101": {
+  "sheet": [
+   "+ IV · Zilele 1, 8, 15",
+   "+ 30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități",
+   "- IV · Zilele 2,9,16",
+   "- Maximum cumulative dose: 270 units"
+  ],
+  "word": [
+   "+ IV · Zilele 1, 8, 15",
+   "+ 30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități",
+   "- IV · Zilele 2,9,16",
+   "- Maximum cumulative dose: 270 units"
+  ],
+  "record": [
+   ".drugs.0.day: \"Days 2,9,16\" → \"Days 1, 8, 15\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gu-102": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-101": {
+  "sheet": [
+   "+ VeIP (Vinblastine + Ifosfamide + Cisplatin)",
+   "- VIP (Vinblastine + Ifosfamide + Cisplatin)",
+   "+ 2\tMesna",
+   "+ IV · Zilele 1–5",
+   "+ Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore) · fără verificare de doză maximă în aplicație",
+   "+ \t240 mg/m²\t475.2 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ 3\tIfosfamide",
+   "- 2\tIfosfamide",
+   "+ Cu mesna (vezi rândul de mai jos)",
+   "- With mesna protection",
+   "+ 4\tCisplatin",
+   "- 3\tCisplatin",
+   "+ Necesită hidratare înainte și după",
+   "+ Generat 04.12.2026, 09:00:00 · VeIP (Vinblastine + Ifosfamide + Cisplatin) · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · VIP (Vinblastine + Ifosfamide + Cisplatin) · Ciclul 1 · Următorul ciclu 25.12.2026"
+  ],
+  "word": [
+   "+ VeIP (Vinblastine + Ifosfamide + Cisplatin)      Ciclul 1 din 4",
+   "- VIP (Vinblastine + Ifosfamide + Cisplatin)      Ciclul 1 din 4",
+   "+ Mesna",
+   "+ IV · Zilele 1–5",
+   "+ Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore) · fără verificare de doză maximă în aplicație",
+   "+ 240 mg/m²",
+   "+ 475.2 mg",
+   "+ NaCl 0,9%",
+   "+ –",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 3",
+   "+ Cu mesna (vezi rândul de mai jos)",
+   "- With mesna protection",
+   "+ 4",
+   "- 3",
+   "+ Necesită hidratare înainte și după",
+   "+ Generat 04.12.2026 · VeIP (Vinblastine + Ifosfamide + Cisplatin) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · VIP (Vinblastine + Ifosfamide + Cisplatin) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.1.dose: 2376 → 475.2",
+   ".drugs.1.duration: \"2 h\" → \"\"",
+   ".drugs.1.name: \"Ifosfamide\" → \"Mesna\"",
+   ".drugs.1.schemeDose: \"1200 mg/m²\" → \"240 mg/m²\"",
+   ".drugs.2.dose: 39.6 → 2376",
+   ".drugs.2.name: \"Cisplatin\" → \"Ifosfamide\"",
+   ".drugs.2.schemeDose: \"20 mg/m²\" → \"1200 mg/m²\"",
+   ".drugs.3: undefined → {\"day\":\"Days 1-5\",\"dose\":39.6,\"duration\":\"2 h\",\"name\":\"Cisplatin\",\"route\":\"IV\",\"schemeDose\":\"20 mg/m²\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}",
+   ".regimenName: \"VIP (Vinblastine + Ifosfamide + Cisplatin)\" → \"VeIP (Vinblastine + Ifosfamide + Cisplatin)\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400012-veip-vinblastine-ifosfamide-cisplatin--ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gu-201": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-201": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-202": {
+  "sheet": [
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Take with food · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Take with food · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-203": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-301": {
+  "sheet": [
+   "+ Pembrolizumab maximum 35 de cicluri (CLEAR)"
+  ],
+  "word": [
+   "+ Pembrolizumab maximum 35 de cicluri (CLEAR)"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-302": {
+  "sheet": [
+   "+ \t800 mg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t10 mg/kg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 800 mg",
+   "- 10 mg/kg"
+  ],
+  "record": [
+   ".drugs.0.schemeDose: \"10 mg/kg\" → \"800 mg\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-303": {
+  "sheet": [
+   "+ Nivolumab maximum 2 ani (CheckMate 9ER)"
+  ],
+  "word": [
+   "+ Nivolumab maximum 2 ani (CheckMate 9ER)"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-001": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-002": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-003": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-004": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-005": {
+  "sheet": [
+   "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
+   "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
+   "+ IV · Ziua 1",
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal",
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Encorafenib + Cetuximab · Ciclul 1 · Următorul ciclu 11.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Encorafenib + Cetuximab · Ciclul 1"
+  ],
+  "word": [
+   "+ 11.12.2026",
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal",
+   "+ 2 ore",
+   "- –"
+  ],
+  "record": [
+   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\"",
+   ".drugs.1.duration: \"\" → \"2 h\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-005": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.2.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-006": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-007": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -267,16 +2276,21 @@
  },
  "gi-colorectal-008": {
   "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\"",
    ".drugs.4.day: \"Day 1 cycle 1\" → \"Day 1\""
   ],
   "fileName": [],
@@ -381,18 +2395,60 @@
    }
   ]
  },
+ "gi-colorectal-012": {
+  "sheet": [
+   "+ \t9 mg/kg\t720 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 9 mg/kg",
+   "+ 720 mg",
+   "- 6 mg/kg",
+   "- 480 mg"
+  ],
+  "record": [
+   ".drugs.2.dose: 480 → 720",
+   ".drugs.2.schemeDose: \"6 mg/kg\" → \"9 mg/kg\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-013": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "gi-colorectal-014": {
   "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\"",
    ".drugs.4.day: \"Day 1 cycle 1\" → \"Day 1\""
   ],
   "fileName": [],
@@ -427,6 +2483,535 @@
    }
   ]
  },
+ "gi-colorectal-015": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-006": {
+  "sheet": [
+   "+ Nivolumab maximum 2 ani",
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ IV · Ziua 1",
+   "+ Bolus",
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 minute\t☐\t…… / ……",
+   "+ 5\t5-Fluorouracil",
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Nivolumab maximum 2 ani",
+   "+ 2 ore",
+   "- –",
+   "+ IV · Ziua 1",
+   "+ Bolus",
+   "+ 400 mg/m²",
+   "+ 792 mg",
+   "+ NaCl 0,9%",
+   "+ 2–5 minute",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 5",
+   "+ 5-Fluorouracil",
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.2.duration: \"\" → \"2 h\"",
+   ".drugs.3.day: \"Days 1-3\" → \"Day 1\"",
+   ".drugs.3.dose: 4752 → 792",
+   ".drugs.3.duration: \"46 h\" → \"2-5 minutes\"",
+   ".drugs.3.schemeDose: \"2400 mg/m²\" → \"400 mg/m²\"",
+   ".drugs.4: undefined → {\"day\":\"Days 1-3\",\"dose\":4752,\"duration\":\"46 h (doza totală, infuzor)\",\"name\":\"5-Fluorouracil\",\"route\":\"IV\",\"schemeDose\":\"2400 mg/m²\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-007": {
+  "sheet": [
+   "+ \t200 mg\t200 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "- \t200 mg\t200 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t80 mg/m²\t158.4 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t80 mg/m²\t158.4 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t800 mg/m²/zi\t1584 mg/zi\tNaCl 0,9%\t120 de ore\t☐\t…… / ……",
+   "- \t800 mg/m²\t1584 mg\tNaCl 0,9%\t120 de ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 30 min",
+   "- –",
+   "+ 2 ore",
+   "- –",
+   "+ 800 mg/m²/zi",
+   "+ 1584 mg/zi",
+   "- 800 mg/m²",
+   "- 1584 mg"
+  ],
+  "record": [
+   ".drugs.0.duration: \"\" → \"30 min\"",
+   ".drugs.1.duration: \"\" → \"2 h\"",
+   ".drugs.2.schemeDose: \"800 mg/m²\" → \"800 mg/m²/day\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-008": {
+  "sheet": [
+   "+ \t200 mg/m²\t396 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t200 mg/m²\t396 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t2600 mg/m²\t5148 mg\tNaCl 0,9%\t24 h, din ziua 1\t☐\t…… / ……",
+   "- \t2600 mg/m²\t5148 mg\tNaCl 0,9%\t24 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 2 ore",
+   "- –",
+   "+ 24 h, din ziua 1",
+   "- 24 h"
+  ],
+  "record": [
+   ".drugs.2.duration: \"\" → \"2 h\"",
+   ".drugs.3.duration: \"24 h\" → \"24 h, din ziua 1\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-009": {
+  "sheet": [
+   "+ IV · Ziua 1",
+   "+ 800 mg/m² în ciclul 1, apoi 400 mg/m² la 14 zile (cu mFOLFOX6; RCP Vyloy) · fără verificare de doză maximă în aplicație",
+   "+ \t800 mg/m²\t1584 mg\tNaCl 0,9%\t≥ 2 h (ritm crescut treptat)\t☐\t…… / ……",
+   "- IV · Ziua 1 cycle 1",
+   "- Then 600 mg/m² subsequent cycles · fără verificare de doză maximă în aplicație",
+   "- \t800 mg/m²\t1584 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t85 mg/m²\t168.3 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ IV · Ziua 1",
+   "+ Bolus",
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 minute\t☐\t…… / ……",
+   "+ 5\t5-Fluorouracil",
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ IV · Ziua 1",
+   "+ 800 mg/m² în ciclul 1, apoi 400 mg/m² la 14 zile (cu mFOLFOX6; RCP Vyloy) · fără verificare de doză maximă în aplicație",
+   "- IV · Ziua 1 cycle 1",
+   "- Then 600 mg/m² subsequent cycles · fără verificare de doză maximă în aplicație",
+   "+ ≥ 2 h (ritm crescut treptat)",
+   "- –",
+   "+ 2 ore",
+   "- –",
+   "+ 2 ore",
+   "- –",
+   "+ IV · Ziua 1",
+   "+ Bolus",
+   "+ 400 mg/m²",
+   "+ 792 mg",
+   "+ NaCl 0,9%",
+   "+ 2–5 minute",
+   "+ ☐",
+   "+ …… / ……",
+   "+ 5",
+   "+ 5-Fluorouracil",
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\"",
+   ".drugs.0.duration: \"\" → \"≥ 2 h (ritm crescut treptat)\"",
+   ".drugs.1.duration: \"\" → \"2 h\"",
+   ".drugs.2.duration: \"\" → \"2 h\"",
+   ".drugs.3.day: \"Days 1-3\" → \"Day 1\"",
+   ".drugs.3.dose: 4752 → 792",
+   ".drugs.3.duration: \"46 h\" → \"2-5 minutes\"",
+   ".drugs.3.schemeDose: \"2400 mg/m²\" → \"400 mg/m²\"",
+   ".drugs.4: undefined → {\"day\":\"Days 1-3\",\"dose\":4752,\"duration\":\"46 h (doza totală, infuzor)\",\"name\":\"5-Fluorouracil\",\"route\":\"IV\",\"schemeDose\":\"2400 mg/m²\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-010": {
+  "sheet": [
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 2 ore",
+   "- –",
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.2.duration: \"\" → \"2 h\"",
+   ".drugs.4.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-011": {
+  "sheet": [
+   "+ Doza e exprimată ca irinotecan bază liberă; nu se înlocuiește cu irinotecan clasic",
+   "+ \t60 mg/m²\t118.8 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t60 mg/m²\t118.8 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Doza e exprimată ca irinotecan bază liberă; nu se înlocuiește cu irinotecan clasic",
+   "+ 2 ore",
+   "- –",
+   "+ 30 min",
+   "- –",
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.1.duration: \"\" → \"2 h\"",
+   ".drugs.2.duration: \"\" → \"30 min\"",
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-014": {
+  "sheet": [
+   "+ \t25 mg/m²\t49.5 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
+   "- \t25 mg/m²\t49.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 1 oră",
+   "- –"
+  ],
+  "record": [
+   ".drugs.2.duration: \"\" → \"1 h\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-018": {
+  "sheet": [
+   "+ \t300 mg\t300 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t1500 mg\t1500 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t1500 mg\t1500 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 60 min",
+   "- –",
+   "+ 60 min",
+   "- –"
+  ],
+  "record": [
+   ".drugs.0.duration: \"\" → \"60 min\"",
+   ".drugs.1.duration: \"\" → \"60 min\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-019": {
+  "sheet": [
+   "+ Fără alimente sau cu o masă cu conținut scăzut/moderat de grăsimi · fără verificare de doză maximă în aplicație",
+   "- Take on empty stomach · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Fără alimente sau cu o masă cu conținut scăzut/moderat de grăsimi · fără verificare de doză maximă în aplicație",
+   "- Take on empty stomach · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-016": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-017": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-018": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.4.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-019": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-020": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.4.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-023": {
+  "sheet": [
+   "+ Bolus la 1 oră de la începerea leucovorinului",
+   "+ \t500 mg/m²\t990 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……",
+   "- Start 1 hour after leucovorin",
+   "- \t500 mg/m²\t990 mg\tNaCl 0,9%\t1 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Bolus la 1 oră de la începerea leucovorinului",
+   "- Start 1 hour after leucovorin",
+   "+ Bolus",
+   "- 1 h"
+  ],
+  "record": [
+   ".drugs.1.duration: \"1 h\" → \"Bolus\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-024": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.2.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-025": {
+  "sheet": [
+   "+ 5-FU/Leucovorin (Mayo)",
+   "- 5-FU/Leucovorin (Weekly)",
+   "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027",
+   "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
+   "+ IV · Zilele 1–5",
+   "- IV · Ziua 1",
+   "+ \t20 mg/m²\t39.6 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……",
+   "- \t20 mg/m²\t39.6 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……",
+   "+ IV · Zilele 1–5",
+   "+ Bolus, imediat după leucovorin",
+   "+ \t425 mg/m²\t841.5 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……",
+   "- IV · Ziua 1",
+   "- Daily x 5, repeat weekly",
+   "- \t425 mg/m²\t841.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · 5-FU/Leucovorin (Mayo) · Ciclul 1 · Următorul ciclu 01.01.2027",
+   "- Generat 04.12.2026, 09:00:00 · 5-FU/Leucovorin (Weekly) · Ciclul 1 · Următorul ciclu 11.12.2026"
+  ],
+  "word": [
+   "+ 5-FU/Leucovorin (Mayo)      Ciclul 1 din 24",
+   "- 5-FU/Leucovorin (Weekly)      Ciclul 1 din 24",
+   "+ 01.01.2027",
+   "- 11.12.2026",
+   "+ IV · Zilele 1–5",
+   "- IV · Ziua 1",
+   "+ Bolus",
+   "- 2 h",
+   "+ IV · Zilele 1–5",
+   "+ Bolus, imediat după leucovorin",
+   "- IV · Ziua 1",
+   "- Daily x 5, repeat weekly",
+   "+ Bolus",
+   "- –",
+   "+ Generat 04.12.2026 · 5-FU/Leucovorin (Mayo) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · 5-FU/Leucovorin (Weekly) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.day: \"Day 1\" → \"Days 1-5\"",
+   ".drugs.0.duration: \"2 h\" → \"Bolus\"",
+   ".drugs.1.day: \"Day 1\" → \"Days 1-5\"",
+   ".drugs.1.duration: \"\" → \"Bolus\"",
+   ".regimenName: \"5-FU/Leucovorin (Weekly)\" → \"5-FU/Leucovorin (Mayo)\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400012-5-fu-leucovorin-mayo--ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-026": {
+  "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
+  ],
+  "record": [
+   ".drugs.2.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-030": {
+  "sheet": [
+   "+ De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză · fără verificare de doză maximă în aplicație",
+   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză · fără verificare de doză maximă în aplicație",
+   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-031": {
+  "sheet": [
+   "+ De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză · fără verificare de doză maximă în aplicație",
+   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză · fără verificare de doză maximă în aplicație",
+   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-032": {
+  "sheet": [
+   "+ După 6 doze se poate trece la 480 mg la 4 săptămâni"
+  ],
+  "word": [
+   "+ După 6 doze se poate trece la 480 mg la 4 săptămâni"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-033": {
+  "sheet": [
+   "+ \t240 mg\t240 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "- \t3 mg/kg\t240 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "+ Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni · fără verificare de doză maximă în aplicație",
+   "- For first 4 cycles only · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ 240 mg",
+   "- 3 mg/kg",
+   "+ Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni · fără verificare de doză maximă în aplicație",
+   "- For first 4 cycles only · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [
+   ".drugs.0.schemeDose: \"3 mg/kg\" → \"240 mg\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "gi-colorectal-036": {
   "sheet": [
    "+ IV · Ziua 1",
@@ -446,19 +3031,53 @@
   "extraWord": [],
   "extraRecords": []
  },
- "gi-colorectal-039": {
+ "gi-colorectal-037": {
   "sheet": [
-   "+ IV · Ziua 1",
-   "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 250 mg/m² săptămânal"
+   "+ \t5.4 mg/kg\t432 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……",
+   "- \t6.4 mg/kg\t512 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……"
   ],
   "word": [
-   "+ IV · Ziua 1",
-   "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 250 mg/m² săptămânal"
+   "+ 5.4 mg/kg",
+   "+ 432 mg",
+   "- 6.4 mg/kg",
+   "- 512 mg"
   ],
   "record": [
-   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\""
+   ".drugs.0.dose: 512 → 432",
+   ".drugs.0.schemeDose: \"6.4 mg/kg\" → \"5.4 mg/kg\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-039": {
+  "sheet": [
+   "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
+   "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- With food · fără verificare de doză maximă în aplicație",
+   "+ IV · Ziua 1",
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal",
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Adagrasib + Cetuximab · Ciclul 1 · Următorul ciclu 11.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Adagrasib + Cetuximab · Ciclul 1"
+  ],
+  "word": [
+   "+ 11.12.2026",
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- With food · fără verificare de doză maximă în aplicație",
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 250 mg/m² săptămânal",
+   "+ 2 ore",
+   "- –"
+  ],
+  "record": [
+   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\"",
+   ".drugs.1.duration: \"\" → \"2 h\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -467,18 +3086,83 @@
  },
  "gi-colorectal-040": {
   "sheet": [
+   "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
+   "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
+   "+ Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date · fără verificare de doză maximă în aplicație",
+   "- Without food · fără verificare de doză maximă în aplicație",
    "+ IV · Ziua 1",
+   "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
    "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 250 mg/m² săptămânal"
+   "- Doză inițială, apoi 250 mg/m² săptămânal",
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Sotorasib + Cetuximab · Ciclul 1 · Următorul ciclu 11.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Sotorasib + Cetuximab · Ciclul 1"
   ],
   "word": [
+   "+ 11.12.2026",
+   "+ Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date · fără verificare de doză maximă în aplicație",
+   "- Without food · fără verificare de doză maximă în aplicație",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 250 mg/m² săptămânal"
+   "- Doză inițială, apoi 250 mg/m² săptămânal",
+   "+ 2 ore",
+   "- –"
   ],
   "record": [
-   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\""
+   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\"",
+   ".drugs.1.duration: \"\" → \"2 h\""
   ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-042": {
+  "sheet": [
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- With food · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- With food · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-043": {
+  "sheet": [
+   "+ PO · Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
+   "+ 160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- PO · Daily",
+   "- With food · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ PO · Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
+   "+ 160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- PO · Daily",
+   "- With food · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [
+   ".drugs.0.day: \"Daily\" → \"Zilele 1–14 o dată pe zi, apoi de două ori pe zi\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-044": {
+  "sheet": [
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Without food (2h before or 1h after meals) · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Without food (2h before or 1h after meals) · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -554,6 +3238,52 @@
    }
   ]
  },
+ "gi-colorectal-047": {
+  "sheet": [
+   "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026",
+   "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026",
+   "+ \t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……",
+   "- \t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Irinotecan + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Irinotecan + Panitumumab · Ciclul 1 · Următorul ciclu 25.12.2026"
+  ],
+  "word": [
+   "+ 18.12.2026",
+   "- 25.12.2026",
+   "+ 180 mg/m²",
+   "+ 356.4 mg",
+   "- 350 mg/m²",
+   "- 693 mg"
+  ],
+  "record": [
+   ".drugs.0.dose: 693 → 356.4",
+   ".drugs.0.schemeDose: \"350 mg/m²\" → \"180 mg/m²\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-048": {
+  "sheet": [
+   "+ \t7.5 mg/kg\t600 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……",
+   "- \t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 7.5 mg/kg",
+   "+ 600 mg",
+   "- 5 mg/kg",
+   "- 400 mg"
+  ],
+  "record": [
+   ".drugs.1.dose: 400 → 600",
+   ".drugs.1.schemeDose: \"5 mg/kg\" → \"7.5 mg/kg\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "gi-colorectal-051": {
   "sheet": [
    "+ IV · Ziua 1",
@@ -577,15 +3307,23 @@
   "sheet": [
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni",
+   "+ \t1000 mg\t1000 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "- \t1250 mg\t1250 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni",
+   "+ 1000 mg",
+   "+ 1000 mg",
+   "- 1250 mg",
+   "- 1250 mg"
   ],
   "record": [
-   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\""
+   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\"",
+   ".drugs.1.dose: 1250 → 1000",
+   ".drugs.1.schemeDose: \"1250 mg\" → \"1000 mg\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -613,16 +3351,21 @@
  },
  "gi-colorectal-058": {
   "sheet": [
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "word": [
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "record": [
+   ".drugs.4.duration: \"46 h\" → \"46 h (doza totală, infuzor)\"",
    ".drugs.5.day: \"Day 1 cycle 1\" → \"Day 1\""
   ],
   "fileName": [],
@@ -657,150 +3400,47 @@
    }
   ]
  },
- "esmo-lung-001": {
+ "gi-colorectal-059": {
   "sheet": [
-   "+ 1\tPemetrexed",
-   "- 1\tAmivantamab",
-   "+ \t500 mg/m²\t990 mg\tNaCl 0,9%\t10 min\t☐\t…… / ……",
-   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
-   "- \t1050 mg\t1050 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……",
-   "+ 3\tAmivantamab",
-   "- 3\tPemetrexed",
-   "+ Ritmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație",
-   "+ \t350 mg\t350 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……",
-   "- \t500 mg/m²\t990 mg\tNaCl 0,9%\t10 min\t☐\t…… / ……"
+   "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
   ],
   "word": [
-   "+ Pemetrexed",
-   "- Amivantamab",
-   "+ 500 mg/m²",
-   "+ 990 mg",
-   "- Weight-based dosing · fără verificare de doză maximă în aplicație",
-   "- 1050 mg",
-   "- 1050 mg",
-   "+ 10 min",
-   "- 240 min",
-   "+ Amivantamab",
-   "- Pemetrexed",
-   "+ Ritmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație",
-   "+ 350 mg",
-   "+ 350 mg",
-   "- 500 mg/m²",
-   "- 990 mg",
-   "+ 240 min",
-   "- 10 min"
+   "+ 46 h (doza totală, infuzor)",
+   "- 46 h"
   ],
   "record": [
-   ".drugs.0.dose: 1050 → 990",
-   ".drugs.0.duration: \"240 min\" → \"10 min\"",
-   ".drugs.0.name: \"Amivantamab\" → \"Pemetrexed\"",
-   ".drugs.0.schemeDose: \"1050 mg\" → \"500 mg/m²\"",
-   ".drugs.2.dose: 990 → 350",
-   ".drugs.2.duration: \"10 min\" → \"240 min\"",
-   ".drugs.2.name: \"Pemetrexed\" → \"Amivantamab\"",
-   ".drugs.2.schemeDose: \"500 mg/m²\" → \"350 mg\""
+   ".drugs.4.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
   ],
   "fileName": [],
-  "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t05.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1050 mg\t1050 mg\tNaCl 0,9%\t340 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t230 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t175 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
-  ],
-  "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n05.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1050 mg\n1050 mg\nNaCl 0,9%\n340 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n230 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n175 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
-  ],
-  "extraRecords": [
-   {
-    "bsa": 1.98,
-    "cnp": "1960515400012",
-    "cycle": 1,
-    "drugs": [
-     {
-      "day": "Day 2",
-      "dose": 1050,
-      "duration": "340 min",
-      "name": "Amivantamab",
-      "route": "IV",
-      "schemeDose": "1050 mg",
-      "solvent": "Normal Saline 0.9%",
-      "unit": "mg"
-     }
-    ],
-    "fullName": "Popescu Ion",
-    "premeds": [],
-    "regimenId": "esmo-lung-001",
-    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
-    "treatmentDate": "2026-12-05"
-   },
-   {
-    "bsa": 1.98,
-    "cnp": "1960515400012",
-    "cycle": 1,
-    "drugs": [
-     {
-      "day": "Day 8",
-      "dose": 1400,
-      "duration": "230 min",
-      "name": "Amivantamab",
-      "route": "IV",
-      "schemeDose": "1400 mg",
-      "solvent": "Normal Saline 0.9%",
-      "unit": "mg"
-     }
-    ],
-    "fullName": "Popescu Ion",
-    "premeds": [],
-    "regimenId": "esmo-lung-001",
-    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
-    "treatmentDate": "2026-12-11"
-   },
-   {
-    "bsa": 1.98,
-    "cnp": "1960515400012",
-    "cycle": 1,
-    "drugs": [
-     {
-      "day": "Day 15",
-      "dose": 1400,
-      "duration": "175 min",
-      "name": "Amivantamab",
-      "route": "IV",
-      "schemeDose": "1400 mg",
-      "solvent": "Normal Saline 0.9%",
-      "unit": "mg"
-     }
-    ],
-    "fullName": "Popescu Ion",
-    "premeds": [],
-    "regimenId": "esmo-lung-001",
-    "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
-    "treatmentDate": "2026-12-18"
-   }
-  ]
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
  },
- "nccn-gu-001": {
-  "sheet": [],
-  "word": [],
+ "gi-colorectal-060": {
+  "sheet": [
+   "+ Cu sau fără alimente. Perechea din studiu este adagrasib + cetuximab (KRYSTAL-1); pentru adagrasib + panitumumab nu există date · fără verificare de doză maximă în aplicație",
+   "- With food · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Cu sau fără alimente. Perechea din studiu este adagrasib + cetuximab (KRYSTAL-1); pentru adagrasib + panitumumab nu există date · fără verificare de doză maximă în aplicație",
+   "- With food · fără verificare de doză maximă în aplicație"
+  ],
   "record": [],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
- "nccn-gu-201": {
-  "sheet": [],
-  "word": [],
-  "record": [],
-  "fileName": [],
-  "extraSheets": [],
-  "extraWord": [],
-  "extraRecords": []
- },
- "gi-006": {
-  "sheet": [],
-  "word": [],
+ "gi-colorectal-061": {
+  "sheet": [
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Without food · fără verificare de doză maximă în aplicație"
+  ],
+  "word": [
+   "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "- Without food · fără verificare de doză maximă în aplicație"
+  ],
   "record": [],
   "fileName": [],
   "extraSheets": [],

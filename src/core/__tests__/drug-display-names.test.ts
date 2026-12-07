@@ -21,9 +21,9 @@ describe("Romanian display names (O16)", () => {
       expect(drugDisplayName(n)).toBe(n);
     expect(drugDisplayName("toString")).toBe("toString");
   });
-  it("covers all 90 regimen drug names (25 renamed, 65 unchanged)", () => {
-    expect(regimenDrugNames.size).toBe(90);
+  it("covers all 91 regimen drug names (25 renamed, 66 unchanged; mesna added 07.12.2026)", () => {
+    expect(regimenDrugNames.size).toBe(91);
     const unchanged = [...regimenDrugNames].filter((n) => drugDisplayName(n) === n);
-    expect(unchanged.length).toBe(65);
+    expect(unchanged.length).toBe(66);
   });
 });

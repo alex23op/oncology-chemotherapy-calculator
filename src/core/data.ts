@@ -86,6 +86,8 @@ export function withOriginalLimits<T>(fn: () => T): T {
   }
 }
 let originalDepth = 0;
+/** Adevărat în interiorul withOriginalLimits (regulile versiunii vechi, doar pentru teste). */
+export const inOriginalLimits = (): boolean => originalDepth > 0;
 const ABSENT = Symbol("absent");
 
 export interface CumulativeDrug {

@@ -139,6 +139,17 @@ function newLimitExceeded(G: any, fd: number, cx: { bsa: number; weight: number;
   }
 }
 
+/**
+ * Release 1 al verificării schemelor (07.12.2026), scris independent de cod: capecitabina de două ori
+ * pe zi se compară cu 2500 mg/m²/zi ca doză pe priză × 2; doza maximă din RCP pe medicament (maxDoseMg).
+ */
+function release1Exceeded(G: any, fd: number, cx: { bsa: number }): boolean | null {
+  const x = fd - 0.05;
+  if (G.drug.maxDoseMg) return x > G.drug.maxDoseMg;
+  if (G.drug.name === "Capecitabine" && /twice daily|bid|de două ori/i.test(`${G.drug.day} ${G.drug.notes || ""}`)) return (2 * x) / cx.bsa > 2500;
+  return null;
+}
+
 // O1 și M2 (decizii din 04.12.2026): regulile noi diferă de cele vechi DOAR prin:
 // - O1: alerta „doza finală depășește limita” dispare când depășirea e de cel mult 0,05 mg;
 // - M2: la medicamentele orale cu doză aleasă din interval, „diferă de doza din protocol” dispare
@@ -146,7 +157,7 @@ function newLimitExceeded(G: any, fd: number, cx: { bsa: number; weight: number;
 describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise", () => {
   it("toate schemele × pacienții de test × dozele modificate", () => {
     const errors: string[] = [];
-    let o1 = 0, m2 = 0, same = 0, pac = 0, o1calc = 0, lim = 0;
+    let o1 = 0, m2 = 0, same = 0, pac = 0, o1calc = 0, lim = 0, r1 = 0;
     const LIMITS_CHANGED = new Set(LIMIT_CHANGES.map((c) => c.drug));
     for (const pt of patients) {
       const g = readGolden(`engine/${pt.id}.json`);
@@ -164,6 +175,7 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
           const rounding = was && !now && !checkMaxDose(G.drug.name, (G.calculatedDose - 0.05) / (G.drug.unit === "mg/kg" ? cx.weight : cx.bsa), cx.schedule, G.drug).isExceeded;
           if (was && !now && (pacli || rounding)) o1calc++;
           else if (LIMITS_CHANGED.has(G.drug.name) && now === newLimitExceeded(G, G.calculatedDose, cx)) lim++;
+          else if (release1Exceeded(G, G.calculatedDose, cx) === now) r1++;
           else errors.push(`${c.regimen}/${G.drug.name}: alarma pe doza calculată ${was} -> ${now}`);
         });
         for (const G of items) {
@@ -181,6 +193,7 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
               else if (oldA && !newA && below) o1++;
               // celelalte limite schimbate prin decizie (limit-changes.json, 05.12.2026)
               else if (LIMITS_CHANGED.has(G.drug.name) && G.drug.name !== "Paclitaxel" && !!newA === newLimitExceeded(G, E.finalDose, cx)) lim++;
+              else if (release1Exceeded(G, E.finalDose, cx) === !!newA) r1++;
               else errors.push(`${c.regimen}/${G.drug.name}/${E.finalDose}: alertă ${!!oldA} -> ${!!newA}`);
             }
             const oc = finalDoseChecks(E, null, { legacy: true });
@@ -208,6 +221,7 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
     expect(pac).toBeGreaterThan(0);
     expect(o1calc).toBeGreaterThan(0);
     expect(lim).toBeGreaterThan(0);
+    expect(r1).toBeGreaterThan(0);
     expect(same).toBeGreaterThan(1000);
   });
   it("o depășire reală rămâne semnalată", () => {

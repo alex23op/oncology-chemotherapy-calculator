@@ -202,6 +202,7 @@ Punctele LOW rămase din audit (L2, L4, L5, L6, L7, L9, L11). M5 rămâne neschi
 - Auditul independent final pe tot codul.
 - **Testele dumneavoastră, o singură dată, pe versiunea finală.** Apoi pull request-ul în `main`.
 - **Stare (06.12.2026):** pachetul final, testele și auditul final sunt gata ([ETAPA-6.md](ETAPA-6.md)); urmează testul utilizatorului.
+- **Stare (07.12.2026):** verificarea schemelor, release 1 ([ETAPA-VERIFICARE-SCHEME.md](ETAPA-VERIFICARE-SCHEME.md)): 117 scheme corectate, „Fișă nouă”, „Nu se administrează”; release 2 (structural) urmează.
 
 ## Estimare
 

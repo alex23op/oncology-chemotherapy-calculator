@@ -140,7 +140,7 @@
       {
         "id": "tcap-neoadj",
         "name": "TCAP (Neoadjuvant)",
-        "description": "Paclitaxel/Carboplatin with optional bevacizumab",
+        "description": "Paclitaxel săptămânal + carboplatină (CALGB 40603), urmat de AC dose-dense; fără bevacizumab",
         "category": "neoadjuvant",
         "drugs": [
           {
@@ -165,7 +165,7 @@
             "route": "IV",
             "day": "Day 1",
             "dilution": "5% Dextrose or Normal saline 250-500mL",
-            "administrationDuration": "30-60 minutes"
+            "administrationDuration": "60 min"
           }
         ],
         "schedule": "Weekly paclitaxel x 12 weeks, carboplatin q3wk x 4 cycles",
@@ -321,7 +321,8 @@
               "NS"
             ],
             "availableVolumes": [
-              500
+              500,
+              250
             ]
           }
         ],
@@ -340,7 +341,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "dilution": "Normal saline 250mL",
+            "dilution": "NaCl 0,9% 500 mL",
             "administrationDuration": "1 hour"
           }
         ],
@@ -353,15 +354,6 @@
         "description": "Combination therapy for metastatic breast cancer",
         "category": "metastatic",
         "drugs": [
-          {
-            "name": "Carboplatin",
-            "dosage": "AUC6",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "dilution": "5% Dextrose or Normal saline 250-500mL",
-            "administrationDuration": "30-60 minutes"
-          },
           {
             "name": "Paclitaxel",
             "dosage": "175",
@@ -376,6 +368,15 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC6",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "dilution": "5% Dextrose or Normal saline 250-500mL",
+            "administrationDuration": "60 min"
           }
         ],
         "schedule": "Every 3 weeks",
@@ -403,7 +404,7 @@
             "route": "IV",
             "day": "Days 1, 8",
             "dilution": "5% Dextrose or Normal saline 250-500mL",
-            "administrationDuration": "30-60 minutes"
+            "administrationDuration": "60 min"
           }
         ],
         "schedule": "Days 1, 8 q3wk",
@@ -491,7 +492,7 @@
               "ECG for QTc",
               "Pregnancy test"
             ],
-            "notes": "Take with food, 21 days on/7 days off"
+            "notes": "Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP)."
           },
           {
             "name": "Anastrozole",
@@ -668,7 +669,7 @@
             "drugClass": "targeted",
             "mechanismOfAction": "Anti-HER2 antibody-drug conjugate",
             "administrationDuration": "90 minutes first infusion, then 30 minutes",
-            "dilution": "250 mL D5W",
+            "dilution": "Glucoză 5% 100 mL (fără NaCl)",
             "monitoring": [
               "Pulmonary function",
               "CBC",
@@ -688,7 +689,7 @@
       },
       {
         "id": "breast-tcph-adj",
-        "name": "TCPH (Adjuvant HER2+)",
+        "name": "TCPH (Neoadjuvant HER2+)",
         "description": "Docetaxel, Carboplatin, Trastuzumab, Pertuzumab for adjuvant HER2+ breast cancer",
         "category": "adjuvant",
         "lineOfTherapy": "first-line",
@@ -717,6 +718,37 @@
         },
         "drugs": [
           {
+            "name": "Pertuzumab",
+            "dosage": "840 mg loading, then 420 mg",
+            "unit": "mg",
+            "route": "IV",
+            "day": "1",
+            "drugClass": "targeted",
+            "mechanismOfAction": "HER2 dimerization inhibitor",
+            "administrationDuration": "60 minutes first dose, then 30 minutes",
+            "monitoring": [
+              "LVEF",
+              "Diarrhea"
+            ],
+            "dilution": "NaCl 0,9% 250 mL (fără glucoză)",
+            "notes": "După chirurgie, trastuzumab (± pertuzumab) până la 1 an în total."
+          },
+          {
+            "name": "Trastuzumab",
+            "dosage": "8 mg/kg loading, then 6 mg/kg",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "1",
+            "drugClass": "targeted",
+            "mechanismOfAction": "HER2 receptor antagonist",
+            "administrationDuration": "90 minutes first dose, then 30 minutes",
+            "monitoring": [
+              "LVEF",
+              "Infusion reactions"
+            ],
+            "dilution": "NaCl 0,9% 250 mL"
+          },
+          {
             "name": "Docetaxel",
             "dosage": "75",
             "unit": "mg/m²",
@@ -735,36 +767,8 @@
             "day": "1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "DNA crosslinking agent",
-            "administrationDuration": "30-60 minutes",
+            "administrationDuration": "60 min",
             "dilution": "250-500 mL D5W"
-          },
-          {
-            "name": "Trastuzumab",
-            "dosage": "8 mg/kg loading, then 6 mg/kg",
-            "unit": "mg/kg",
-            "route": "IV",
-            "day": "1",
-            "drugClass": "targeted",
-            "mechanismOfAction": "HER2 receptor antagonist",
-            "administrationDuration": "90 minutes first dose, then 30 minutes",
-            "monitoring": [
-              "LVEF",
-              "Infusion reactions"
-            ]
-          },
-          {
-            "name": "Pertuzumab",
-            "dosage": "840 mg loading, then 420 mg",
-            "unit": "mg",
-            "route": "IV",
-            "day": "1",
-            "drugClass": "targeted",
-            "mechanismOfAction": "HER2 dimerization inhibitor",
-            "administrationDuration": "60 minutes first dose, then 30 minutes",
-            "monitoring": [
-              "LVEF",
-              "Diarrhea"
-            ]
           }
         ],
         "premedications": [
@@ -833,7 +837,8 @@
               "LFTs",
               "Platelet count",
               "Peripheral neuropathy"
-            ]
+            ],
+            "dilution": "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)"
           }
         ],
         "schedule": "Every 21 days",
@@ -1083,7 +1088,7 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glu 5%"
           },
           {
@@ -1199,7 +1204,7 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glu 5%"
           },
           {
@@ -1237,7 +1242,7 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glu 5%"
           },
           {
@@ -1355,7 +1360,8 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "30 min",
-            "dilution": "100 mL NaCl"
+            "dilution": "100 mL NaCl",
+            "notes": "Durata: 1 an (18 cicluri)"
           }
         ],
         "schedule": "Every 21 days",
@@ -1383,7 +1389,7 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glu 5%"
           },
           {
@@ -1450,11 +1456,11 @@
           },
           {
             "name": "Carboplatin",
-            "dosage": "AUC5",
+            "dosage": "AUC6",
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glu 5%"
           },
           {
@@ -1518,21 +1524,21 @@
         "category": "metastatic",
         "drugs": [
           {
-            "name": "Docetaxel",
-            "dosage": "75",
-            "unit": "mg/m²",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "1 hour",
-            "dilution": "250 mL NaCl"
-          },
-          {
             "name": "Ramucirumab",
             "dosage": "10",
             "unit": "mg/kg",
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
+            "dilution": "250 mL NaCl"
+          },
+          {
+            "name": "Docetaxel",
+            "dosage": "75",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "1 hour",
             "dilution": "250 mL NaCl"
           }
         ],
@@ -1574,7 +1580,7 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glu 5%"
           },
           {
@@ -1612,7 +1618,7 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glu 5%"
           },
           {
@@ -1751,7 +1757,7 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glu 5%"
           },
           {
@@ -2011,7 +2017,7 @@
             "dosage": "160",
             "unit": "mg",
             "route": "PO",
-            "day": "Daily",
+            "day": "Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
             "drugClass": "targeted",
             "mechanismOfAction": "Multi-kinase inhibitor (ROS1, TRK, ALK)",
             "monitoring": [
@@ -2019,7 +2025,7 @@
               "CNS effects",
               "Dizziness"
             ],
-            "notes": "Once daily with food"
+            "notes": "160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente"
           }
         ],
         "schedule": "Continuous daily dosing",
@@ -2078,7 +2084,7 @@
               "Electrolytes",
               "Drug interactions"
             ],
-            "notes": "Twice daily with food, strong CYP3A inhibitor"
+            "notes": "De două ori pe zi, cu sau fără alimente; inhibitor puternic al CYP3A"
           }
         ],
         "schedule": "Continuous 28-day cycles",
@@ -2149,7 +2155,7 @@
               "Electrolytes",
               "Drug interactions"
             ],
-            "notes": "Once daily without food (1 hour before or 2 hours after meals)"
+            "notes": "O dată pe zi, cu sau fără alimente"
           }
         ],
         "schedule": "Continuous 28-day cycles",
@@ -2194,7 +2200,7 @@
         "drugs": [
           {
             "name": "Tepotinib",
-            "dosage": "500",
+            "dosage": "450",
             "unit": "mg",
             "route": "PO",
             "day": "1-28",
@@ -2207,7 +2213,7 @@
               "Pulmonary symptoms",
               "Renal function"
             ],
-            "notes": "Once daily with food"
+            "notes": "O dată pe zi, cu alimente (450 mg tepotinib = 2 comprimate de 225 mg)"
           }
         ],
         "schedule": "Continuous 28-day cycles",
@@ -2263,7 +2269,7 @@
               "Pulmonary symptoms",
               "Renal function"
             ],
-            "notes": "Twice daily with food"
+            "notes": "De două ori pe zi, cu sau fără alimente"
           }
         ],
         "schedule": "Continuous 28-day cycles",
@@ -2612,7 +2618,7 @@
               "Pulmonary symptoms",
               "Peripheral edema"
             ],
-            "notes": "Twice daily with food"
+            "notes": "De două ori pe zi, cu sau fără alimente"
           }
         ],
         "schedule": "Continuous 28-day cycles",
@@ -2647,7 +2653,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "30 minutes",
+            "administrationDuration": "60 min",
             "dilution": "250 mL Glucose 5%",
             "monitoring": [
               "CBC",
@@ -2701,29 +2707,21 @@
       },
       {
         "id": "00419a",
-        "name": "Cisplatin weekly (AUC2) + RT",
+        "name": "Carboplatin AUC2 weekly + RT",
         "description": "Nasopharyngeal III-IV when standard cisplatin contraindicated",
         "category": "advanced",
         "lineOfTherapy": "first-line",
         "schedule": "Weekly with concurrent RT",
-        "cycles": 7,
+        "cycles": 6,
         "drugs": [
           {
-            "name": "Cisplatin",
-            "dosage": "40",
-            "unit": "mg/m²",
+            "name": "Carboplatin",
+            "dosage": "AUC2",
+            "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
-            "dilution": "250 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "administrationDuration": "60 min",
+            "dilution": "250 mL Glucose 5%"
           }
         ],
         "premedications": [
@@ -2782,7 +2780,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glucose 5%",
             "monitoring": [
               "CBC",
@@ -2792,7 +2790,7 @@
           {
             "name": "5-Fluorouracil",
             "dosage": "600",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
@@ -2861,7 +2859,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glucose 5%",
             "monitoring": [
               "CBC",
@@ -2935,12 +2933,12 @@
           {
             "name": "Carboplatin",
             "dosage": "70",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
-            "day": "Day 1",
+            "day": "Days 1-4",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "60 min",
             "dilution": "250 mL Glucose 5%",
             "monitoring": [
               "CBC",
@@ -2950,7 +2948,7 @@
           {
             "name": "5-Fluorouracil",
             "dosage": "600",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
@@ -3014,13 +3012,13 @@
           {
             "name": "Cisplatin",
             "dosage": "25",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
-            "day": "Day 1",
+            "day": "Days 1-4",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
-            "dilution": "250 mL Normal saline 0.9%",
+            "administrationDuration": "2 ore",
+            "dilution": "1000 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
               "Renal function",
@@ -3102,7 +3100,7 @@
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Taxane (microtubule stabilizer)",
             "administrationDuration": "60 minutes",
-            "dilution": "250 mL Normal saline 0.9%",
+            "dilution": "NaCl 0,9% 500 mL",
             "monitoring": [
               "CBC",
               "LFTs",
@@ -3117,8 +3115,8 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
-            "dilution": "500 mL Normal saline 0.9%",
+            "administrationDuration": "2 ore",
+            "dilution": "1000 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
               "Renal function",
@@ -3269,7 +3267,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glucose 5%",
             "monitoring": [
               "CBC",
@@ -3589,7 +3587,7 @@
       {
         "id": "00615a",
         "name": "Cisplatin monotherapy q21d",
-        "description": "Cisplatin monotherapy for advanced salivary gland tumors",
+        "description": "Cisplatin monotherapy for advanced salivary gland tumors (local regimen, no NCCP protocol)",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
         "schedule": "q21d × 6 cycles",
@@ -4014,7 +4012,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "60 min",
             "dilution": "500 mL Glucose 5%",
             "monitoring": [
               "CBC",
@@ -4325,22 +4323,6 @@
         "cycles": 6,
         "drugs": [
           {
-            "name": "Bevacizumab",
-            "dosage": "15",
-            "unit": "mg/kg",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "90 min (first dose), then 60 min, then 30 min"
-          },
-          {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min"
-          },
-          {
             "name": "Paclitaxel",
             "dosage": "175",
             "unit": "mg/m²",
@@ -4353,6 +4335,27 @@
             ],
             "availableVolumes": [
               500
+            ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min"
+          },
+          {
+            "name": "Bevacizumab",
+            "dosage": "15",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "90 min (first dose), then 60 min, then 30 min",
+            "dilution": "100 mL NaCl",
+            "availableVolumes": [
+              100,
+              250
             ]
           }
         ],
@@ -4367,14 +4370,6 @@
         "cycles": 6,
         "drugs": [
           {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min"
-          },
-          {
             "name": "Paclitaxel",
             "dosage": "175",
             "unit": "mg/m²",
@@ -4388,21 +4383,29 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min"
           }
         ],
         "subtype": "Cervical Cancer"
       },
       {
         "id": "00718a",
-        "name": "Cisplatin 75 mg/m² + Paclitaxel 175 mg/m²",
+        "name": "Cisplatin 50 mg/m² + Paclitaxel 175 mg/m²",
         "category": "advanced",
-        "description": "Cervical recurrent/metastatic",
+        "description": "Cervical recurrent/metastatic (local regimen, no NCCP protocol)",
         "schedule": "Day 1 every 21 days",
         "cycles": 6,
         "drugs": [
           {
             "name": "Cisplatin",
-            "dosage": "75",
+            "dosage": "50",
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
@@ -4430,7 +4433,7 @@
         "id": "00719a",
         "name": "Cemiplimab 350 mg",
         "category": "advanced",
-        "description": "Cervical recurrent/metastatic post-platinum (PD-L1 ≥1%)",
+        "description": "Cervical recurrent/metastatic post-platinum (EU: irrespective of PD-L1)",
         "schedule": "Day 1 every 21 days",
         "cycles": 999,
         "drugs": [
@@ -4509,7 +4512,8 @@
             "unit": "mg/kg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min"
+            "administrationDuration": "30 min",
+            "maxDoseMg": 200
           }
         ],
         "subtype": "Cervical Cancer"
@@ -4550,20 +4554,6 @@
             "administrationDuration": "60 min"
           },
           {
-            "name": "Bevacizumab",
-            "dosage": "15",
-            "unit": "mg/kg",
-            "route": "IV",
-            "day": "Day 1"
-          },
-          {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1"
-          },
-          {
             "name": "Paclitaxel",
             "dosage": "175",
             "unit": "mg/m²",
@@ -4575,7 +4565,25 @@
             ],
             "availableVolumes": [
               500
-            ]
+            ],
+            "administrationDuration": "3 h"
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "500 mL Glu 5%"
+          },
+          {
+            "name": "Bevacizumab",
+            "dosage": "15",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "90 min (first dose), then 60 min, then 30 min"
           }
         ],
         "subtype": "Cervical Cancer"
@@ -4588,14 +4596,6 @@
         "schedule": "Day 1 every 21 days",
         "cycles": 6,
         "drugs": [
-          {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min"
-          },
           {
             "name": "Paclitaxel",
             "dosage": "175",
@@ -4610,6 +4610,14 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min"
           }
         ],
         "subtype": "Endometrial Cancer"
@@ -4618,8 +4626,8 @@
         "id": "00721a",
         "name": "Doxorubicin 60 mg/m² + Cisplatin 50 mg/m²",
         "category": "advanced",
-        "description": "Endometrial carcinoma advanced/recurrent",
-        "schedule": "Day 1 every 28 days",
+        "description": "Endometrial carcinoma advanced/recurrent (local regimen, no NCCP protocol)",
+        "schedule": "Day 1 every 21 days",
         "cycles": 6,
         "drugs": [
           {
@@ -4656,15 +4664,7 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "30 min",
-            "notes": "500 mg q3w x4 cycles, then 1000 mg q6w"
-          },
-          {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min"
+            "notes": "500 mg la 3 săptămâni × 6 cicluri, apoi 1000 mg la 6 săptămâni, până la 3 ani (RUBY)"
           },
           {
             "name": "Paclitaxel",
@@ -4680,6 +4680,14 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min"
           }
         ],
         "subtype": "Endometrial Cancer"
@@ -4701,14 +4709,6 @@
             "administrationDuration": "30 min"
           },
           {
-            "name": "Carboplatin",
-            "dosage": "AUC6",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min"
-          },
-          {
             "name": "Paclitaxel",
             "dosage": "175",
             "unit": "mg/m²",
@@ -4722,6 +4722,14 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min"
           }
         ],
         "subtype": "Endometrial Cancer"
@@ -4747,26 +4755,35 @@
             "unit": "mg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min"
+            "administrationDuration": "30 min",
+            "notes": "Pembrolizumab maximum 35 de cicluri; lenvatinibul poate continua (KEYNOTE-775)"
           }
         ],
         "subtype": "Endometrial Cancer"
       },
       {
         "id": "nccn-gtn-001",
-        "name": "Methotrexate (single-agent)",
+        "name": "Methotrexate 8-day (Charing Cross)",
         "category": "adjuvant",
         "description": "Low-risk GTN, WHO score ≤6 (NCCN 3.2025/ESMO preferred low-risk)",
-        "schedule": "8-day or 5-day regimen",
+        "schedule": "Every 14 days",
         "cycles": 12,
         "drugs": [
           {
             "name": "Methotrexate",
-            "dosage": "0.4-1.0",
-            "unit": "mg/kg",
-            "route": "IM/IV",
+            "dosage": "50",
+            "unit": "mg",
+            "route": "IM",
             "day": "Days 1, 3, 5, 7",
-            "administrationDuration": "Push"
+            "administrationDuration": "IM injection"
+          },
+          {
+            "name": "Leucovorin",
+            "dosage": "15",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Zilele 2, 4, 6, 8",
+            "notes": "La 24 de ore după fiecare doză de metotrexat (antidot)"
           }
         ],
         "subtype": "GTN"
@@ -4785,7 +4802,8 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-2",
-            "administrationDuration": "1 h"
+            "administrationDuration": "1 h",
+            "dilution": "1000 mL NaCl"
           },
           {
             "name": "Methotrexate",
@@ -4793,7 +4811,16 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "12 h infusion"
+            "administrationDuration": "12 h infusion",
+            "dilution": "1000 mL NaCl"
+          },
+          {
+            "name": "Leucovorin",
+            "dosage": "15",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Zilele 2–3",
+            "notes": "La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot)"
           },
           {
             "name": "Actinomycin D",
@@ -4813,12 +4840,13 @@
           },
           {
             "name": "Vincristine",
-            "dosage": "1",
+            "dosage": "0.8",
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 8",
-            "administrationDuration": "Push",
-            "notes": "Max 2 mg"
+            "administrationDuration": "15 min",
+            "notes": "Max 2 mg",
+            "dilution": "50 mL NaCl"
           }
         ],
         "subtype": "GTN"
@@ -4832,26 +4860,47 @@
         "cycles": 6,
         "drugs": [
           {
+            "name": "Actinomycin D",
+            "dosage": "0.5",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "Push"
+          },
+          {
             "name": "Etoposide",
             "dosage": "100",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Days 1-2",
-            "administrationDuration": "1 h"
+            "day": "Day 1",
+            "administrationDuration": "1 h",
+            "dilution": "1000 mL NaCl"
           },
           {
             "name": "Methotrexate",
             "dosage": "300",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "12 h infusion",
+            "dilution": "1000 mL NaCl"
           },
           {
-            "name": "Actinomycin D",
-            "dosage": "0.5",
+            "name": "Leucovorin",
+            "dosage": "15",
             "unit": "mg",
+            "route": "PO",
+            "day": "Zilele 2–3",
+            "notes": "La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot)"
+          },
+          {
+            "name": "Etoposide",
+            "dosage": "150",
+            "unit": "mg/m²",
             "route": "IV",
-            "day": "Days 1-2"
+            "day": "Day 8",
+            "administrationDuration": "1 h",
+            "dilution": "1000 mL NaCl"
           },
           {
             "name": "Cisplatin",
@@ -4859,14 +4908,9 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 8",
-            "administrationDuration": "2 h"
-          },
-          {
-            "name": "Etoposide",
-            "dosage": "100",
-            "unit": "mg/m²",
-            "route": "IV",
-            "day": "Day 8"
+            "administrationDuration": "2 h",
+            "dilution": "1000 mL NaCl",
+            "notes": "Pre/post-hydration required"
           }
         ],
         "subtype": "GTN"
@@ -4886,7 +4930,8 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "Push",
-            "notes": "Pulse dose every 2 weeks"
+            "notes": "Pulse dose every 2 weeks; maximum 2 mg",
+            "maxDoseMg": 2
           }
         ],
         "subtype": "GTN"
@@ -4899,14 +4944,6 @@
         "schedule": "Day 1 every 21 days",
         "cycles": 6,
         "drugs": [
-          {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min"
-          },
           {
             "name": "Paclitaxel",
             "dosage": "175",
@@ -4921,6 +4958,14 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min"
           }
         ],
         "subtype": "Ovarian Cancer"
@@ -4935,7 +4980,7 @@
         "drugs": [
           {
             "name": "Carboplatin",
-            "dosage": "AUC5",
+            "dosage": "AUC4",
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
@@ -4961,14 +5006,6 @@
         "cycles": 6,
         "drugs": [
           {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min"
-          },
-          {
             "name": "Paclitaxel",
             "dosage": "175",
             "unit": "mg/m²",
@@ -4982,6 +5019,14 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min"
           },
           {
             "name": "Bevacizumab",
@@ -5026,7 +5071,7 @@
             "unit": "mg",
             "route": "PO",
             "day": "Daily",
-            "notes": "Dose based on baseline weight/platelet count"
+            "notes": "Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula)"
           }
         ],
         "subtype": "Ovarian Cancer"
@@ -5048,13 +5093,6 @@
             "administrationDuration": "30 min"
           },
           {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1"
-          },
-          {
             "name": "Paclitaxel",
             "dosage": "175",
             "unit": "mg/m²",
@@ -5067,6 +5105,15 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "500 mL Glu 5%"
           }
         ],
         "subtype": "Ovarian Cancer"
@@ -5102,7 +5149,7 @@
         "subtype": "Urothelial",
         "category": "advanced",
         "description": "Urothelial advanced, cisplatin-eligible (HSE/NCCP, NCCN 3.2025)",
-        "schedule": "Days 1,8 (Gem) + Day 2 (Cis) every 21 days",
+        "schedule": "Days 1,8 (Gem) + Day 1 (Cis) every 21 days",
         "cycles": 6,
         "drugs": [
           {
@@ -5119,7 +5166,7 @@
             "dosage": "70",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 2",
+            "day": "Day 1",
             "administrationDuration": "2 h",
             "dilution": "1000 mL NaCl",
             "notes": "Pre/post-hydration required"
@@ -5186,7 +5233,7 @@
         "category": "metastatic",
         "description": "Urothelial metastatic 1L, regardless of cisplatin eligibility (EV-302, NCCN 3.2025/ESMO 2024 preferred)",
         "schedule": "Days 1,8 (EV) + Day 1 (Pembro) every 21 days",
-        "cycles": 12,
+        "cycles": 999,
         "drugs": [
           {
             "name": "Enfortumab vedotin",
@@ -5194,7 +5241,8 @@
             "unit": "mg/kg",
             "route": "IV",
             "day": "Days 1,8",
-            "administrationDuration": "30 min"
+            "administrationDuration": "30 min",
+            "maxDoseMg": 125
           },
           {
             "name": "Pembrolizumab",
@@ -5202,7 +5250,8 @@
             "unit": "mg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min"
+            "administrationDuration": "30 min",
+            "notes": "După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri"
           }
         ]
       },
@@ -5217,8 +5266,8 @@
         "drugs": [
           {
             "name": "Avelumab",
-            "dosage": "10",
-            "unit": "mg/kg",
+            "dosage": "800",
+            "unit": "mg",
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min"
@@ -5258,9 +5307,9 @@
             "dosage": "30",
             "unit": "units",
             "route": "IV",
-            "day": "Days 2,9,16",
+            "day": "Days 1, 8, 15",
             "administrationDuration": "10 min",
-            "notes": "Maximum cumulative dose: 270 units"
+            "notes": "30 unități = 30.000 UI (30 mg). Maximum cumulative dose: 270 units"
           },
           {
             "name": "Etoposide",
@@ -5269,7 +5318,7 @@
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "60 min",
-            "dilution": "500 mL NaCl"
+            "dilution": "1000 mL NaCl"
           },
           {
             "name": "Cisplatin",
@@ -5299,7 +5348,7 @@
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "60 min",
-            "dilution": "500 mL NaCl"
+            "dilution": "1000 mL NaCl"
           },
           {
             "name": "Cisplatin",
@@ -5314,10 +5363,10 @@
       },
       {
         "id": "nccn-gu-101",
-        "name": "VIP (Vinblastine + Ifosfamide + Cisplatin)",
+        "name": "VeIP (Vinblastine + Ifosfamide + Cisplatin)",
         "subtype": "Germ Cell Tumours",
         "category": "advanced",
-        "description": "Germ cell tumour poor-risk/salvage (NCCN 2.2025, ESMO 2024)",
+        "description": "Germ cell tumour salvage after BEP/EP (VeIP)",
         "schedule": "Days 1-5 every 21 days",
         "cycles": 4,
         "drugs": [
@@ -5330,13 +5379,22 @@
             "administrationDuration": "5 min"
           },
           {
+            "name": "Mesna",
+            "dosage": "240",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1-5",
+            "notes": "Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore)"
+          },
+          {
             "name": "Ifosfamide",
             "dosage": "1200",
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "2 h",
-            "notes": "With mesna protection"
+            "notes": "Cu mesna (vezi rândul de mai jos)",
+            "dilution": "1000 mL NaCl"
           },
           {
             "name": "Cisplatin",
@@ -5344,7 +5402,9 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-5",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "dilution": "1000 mL NaCl",
+            "notes": "Pre/post-hydration required"
           }
         ]
       },
@@ -5364,7 +5424,7 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "250 mL NaCl"
+            "dilution": "NaCl 0,9% 500 mL"
           },
           {
             "name": "Prednisone",
@@ -5439,7 +5499,8 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "dilution": "NaCl 0,9% 500 mL"
           },
           {
             "name": "Goserelin",
@@ -5466,7 +5527,7 @@
             "unit": "mg",
             "route": "PO",
             "day": "Twice daily",
-            "notes": "Take with food"
+            "notes": "Cu sau fără alimente"
           }
         ]
       },
@@ -5475,7 +5536,7 @@
         "name": "Talazoparib + Enzalutamide",
         "subtype": "Prostate Cancer",
         "category": "metastatic",
-        "description": "mCRPC HRR-mutated (TALAPRO-2, NCCN 3.2025)",
+        "description": "mCRPC when chemotherapy is not clinically indicated (TALAPRO-2; EU: no mutation testing required)",
         "schedule": "Continuous",
         "cycles": 999,
         "drugs": [
@@ -5548,7 +5609,8 @@
             "unit": "mg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min"
+            "administrationDuration": "30 min",
+            "notes": "Pembrolizumab maximum 35 de cicluri (CLEAR)"
           },
           {
             "name": "Lenvatinib",
@@ -5570,8 +5632,8 @@
         "drugs": [
           {
             "name": "Avelumab",
-            "dosage": "10",
-            "unit": "mg/kg",
+            "dosage": "800",
+            "unit": "mg",
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min"
@@ -5600,7 +5662,8 @@
             "unit": "mg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min"
+            "administrationDuration": "30 min",
+            "notes": "Nivolumab maximum 2 ani (CheckMate 9ER)"
           },
           {
             "name": "Cabozantinib",
@@ -5706,7 +5769,7 @@
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Antimetabolite",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "Continuous infusion, DPD testing recommended"
           }
         ],
@@ -5810,7 +5873,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "Continuous infusion"
           }
         ],
@@ -5885,7 +5948,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "Continuous infusion, DPD testing recommended"
           }
         ],
@@ -5965,7 +6028,7 @@
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Antimetabolite",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "Continuous infusion"
           }
         ],
@@ -6050,7 +6113,22 @@
             "dosage": "400/250",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "variants": [
+              {
+                "id": "weekly",
+                "label": "Săptămânal: 400 mg/m² încărcare, apoi 250 mg/m²",
+                "dosage": "400/250",
+                "intervalDays": 7
+              },
+              {
+                "id": "q2w",
+                "label": "La 2 săptămâni: 500 mg/m²",
+                "dosage": "500",
+                "intervalDays": 14
+              }
+            ],
+            "administrationDuration": "2 h"
           }
         ],
         "biomarkerRequirements": [
@@ -6114,7 +6192,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "Continuous infusion, no bolus"
           }
         ]
@@ -6171,7 +6249,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "Continuous infusion"
           },
           {
@@ -6231,7 +6309,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Panitumumab",
@@ -6298,7 +6376,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Cetuximab",
@@ -6488,7 +6566,7 @@
           },
           {
             "name": "Panitumumab",
-            "dosage": "6",
+            "dosage": "9",
             "unit": "mg/kg",
             "route": "IV",
             "day": "Day 1",
@@ -6550,7 +6628,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Bevacizumab",
@@ -6608,7 +6686,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Cetuximab",
@@ -6687,7 +6765,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Panitumumab",
@@ -6722,7 +6800,8 @@
             "unit": "mg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "30 min"
+            "administrationDuration": "30 min",
+            "notes": "Nivolumab maximum 2 ani"
           },
           {
             "name": "Oxaliplatin",
@@ -6737,7 +6816,17 @@
             "dosage": "400",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "2 h"
+          },
+          {
+            "name": "5-Fluorouracil",
+            "dosage": "400",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "2-5 minutes",
+            "notes": "Bolus"
           },
           {
             "name": "5-Fluorouracil",
@@ -6745,7 +6834,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           }
         ],
         "biomarkerRequirements": [
@@ -6771,7 +6860,8 @@
             "dosage": "200",
             "unit": "mg",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "30 min"
           },
           {
             "name": "Cisplatin",
@@ -6779,12 +6869,14 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "notes": "Pre/post-hydration required"
+            "notes": "Pre/post-hydration required",
+            "administrationDuration": "2 h",
+            "dilution": "1000 mL NaCl"
           },
           {
             "name": "5-Fluorouracil",
             "dosage": "800",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "120 h"
@@ -6806,7 +6898,8 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "1 h"
+            "administrationDuration": "1 h",
+            "dilution": "NaCl 0,9% 500 mL"
           },
           {
             "name": "Oxaliplatin",
@@ -6821,7 +6914,8 @@
             "dosage": "200",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "2 h"
           },
           {
             "name": "5-Fluorouracil",
@@ -6829,7 +6923,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-2",
-            "administrationDuration": "24 h"
+            "administrationDuration": "24 h, din ziua 1"
           }
         ],
         "premedications": [
@@ -6857,25 +6951,37 @@
         "drugs": [
           {
             "name": "Zolbetuximab",
-            "dosage": "800",
+            "dosage": "800 mg/m² loading, then 400",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1 cycle 1",
-            "notes": "Then 600 mg/m² subsequent cycles"
+            "day": "Day 1",
+            "notes": "800 mg/m² în ciclul 1, apoi 400 mg/m² la 14 zile (cu mFOLFOX6; RCP Vyloy)",
+            "administrationDuration": "≥ 2 h (ritm crescut treptat)"
           },
           {
             "name": "Oxaliplatin",
             "dosage": "85",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "2 h"
           },
           {
             "name": "Leucovorin",
             "dosage": "400",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "2 h"
+          },
+          {
+            "name": "5-Fluorouracil",
+            "dosage": "400",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "2-5 minutes",
+            "notes": "Bolus"
           },
           {
             "name": "5-Fluorouracil",
@@ -6883,7 +6989,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "Perfuzie continuă"
           }
         ],
@@ -6930,7 +7036,8 @@
             "dosage": "400",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "2 h"
           },
           {
             "name": "5-Fluorouracil",
@@ -6947,7 +7054,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           }
         ]
       },
@@ -6966,21 +7073,24 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "90 min"
+            "administrationDuration": "90 min",
+            "notes": "Doza e exprimată ca irinotecan bază liberă; nu se înlocuiește cu irinotecan clasic"
           },
           {
             "name": "Oxaliplatin",
             "dosage": "60",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "2 h"
           },
           {
             "name": "Leucovorin",
             "dosage": "400",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1"
+            "day": "Day 1",
+            "administrationDuration": "30 min"
           },
           {
             "name": "5-Fluorouracil",
@@ -6988,7 +7098,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "Perfuzie continuă"
           }
         ]
@@ -7077,7 +7187,8 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1,8",
-            "notes": "Pre/post-hydration required"
+            "notes": "Pre/post-hydration required",
+            "administrationDuration": "1 h"
           }
         ]
       },
@@ -7176,7 +7287,8 @@
             "unit": "mg",
             "route": "IV",
             "day": "Day 1 cycle 1 only",
-            "notes": "Single dose"
+            "notes": "Single dose",
+            "administrationDuration": "60 min"
           },
           {
             "name": "Durvalumab",
@@ -7184,9 +7296,11 @@
             "unit": "mg",
             "route": "IV",
             "day": "Day 1",
-            "notes": "Every 4 weeks"
+            "notes": "Every 4 weeks",
+            "administrationDuration": "60 min"
           }
-        ]
+        ],
+        "cycleLength": 28
       },
       {
         "id": "gi-019",
@@ -7203,7 +7317,7 @@
             "unit": "mg",
             "route": "PO",
             "day": "Twice daily",
-            "notes": "Take on empty stomach"
+            "notes": "Fără alimente sau cu o masă cu conținut scăzut/moderat de grăsimi"
           }
         ]
       },
@@ -7271,7 +7385,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Ziv-aflibercept",
@@ -7330,7 +7444,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Ramucirumab",
@@ -7397,7 +7511,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           }
         ],
         "eligibilityCriteria": {
@@ -7456,7 +7570,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h",
+            "administrationDuration": "46 h (doza totală, infuzor)",
             "notes": "No bolus"
           }
         ]
@@ -7515,7 +7629,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Bevacizumab",
@@ -7623,8 +7737,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "1 h",
-            "notes": "Start 1 hour after leucovorin"
+            "administrationDuration": "Bolus",
+            "notes": "Bolus la 1 oră de la începerea leucovorinului"
           }
         ]
       },
@@ -7664,18 +7778,18 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           }
         ]
       },
       {
         "id": "gi-colorectal-025",
-        "name": "5-FU/Leucovorin (Weekly)",
+        "name": "5-FU/Leucovorin (Mayo)",
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
-        "description": "Weekly 5-FU/Leucovorin for metastatic colorectal cancer (NCCN 3.2025)",
-        "schedule": "Weekly",
+        "description": "Mayo Clinic 5-FU/Leucovorin regimen for metastatic colorectal cancer",
+        "schedule": "Days 1-5 every 28 days",
         "cycles": 24,
         "drugs": [
           {
@@ -7683,18 +7797,19 @@
             "dosage": "20",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1",
+            "day": "Days 1-5",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "Bolus"
           },
           {
             "name": "5-Fluorouracil",
             "dosage": "425",
             "unit": "mg/m²",
             "route": "IV",
-            "day": "Day 1",
+            "day": "Days 1-5",
             "drugClass": "chemotherapy",
-            "notes": "Daily x 5, repeat weekly"
+            "notes": "Bolus, imediat după leucovorin",
+            "administrationDuration": "Bolus"
           }
         ]
       },
@@ -7734,7 +7849,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Bevacizumab",
@@ -7836,7 +7951,8 @@
             "route": "PO",
             "day": "Days 1-5, 8-12",
             "drugClass": "chemotherapy",
-            "notes": "Twice daily within 1 hour of eating"
+            "notes": "De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză",
+            "maxDoseMg": 80
           }
         ]
       },
@@ -7857,7 +7973,8 @@
             "route": "PO",
             "day": "Days 1-5, 8-12",
             "drugClass": "chemotherapy",
-            "notes": "Twice daily within 1 hour of eating"
+            "notes": "De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză",
+            "maxDoseMg": 80
           },
           {
             "name": "Bevacizumab",
@@ -7887,7 +8004,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "immunotherapy",
-            "administrationDuration": "30 min"
+            "administrationDuration": "30 min",
+            "notes": "După 6 doze se poate trece la 480 mg la 4 săptămâni"
           }
         ],
         "biomarkerRequirements": [
@@ -7906,13 +8024,13 @@
         "category": "metastatic",
         "lineOfTherapy": "second-line",
         "description": "Nivolumab with ipilimumab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
-        "schedule": "q21d for 4 cycles, then nivolumab q14d",
+        "schedule": "q21d for 4 cycles, then nivolumab 480 mg q4w",
         "cycles": 999,
         "drugs": [
           {
             "name": "Nivolumab",
-            "dosage": "3",
-            "unit": "mg/kg",
+            "dosage": "240",
+            "unit": "mg",
             "route": "IV",
             "day": "Day 1",
             "drugClass": "immunotherapy",
@@ -7926,7 +8044,7 @@
             "day": "Day 1",
             "drugClass": "immunotherapy",
             "administrationDuration": "90 min",
-            "notes": "For first 4 cycles only"
+            "notes": "Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni"
           }
         ],
         "biomarkerRequirements": [
@@ -8050,7 +8168,7 @@
         "drugs": [
           {
             "name": "Trastuzumab deruxtecan",
-            "dosage": "6.4",
+            "dosage": "5.4",
             "unit": "mg/kg",
             "route": "IV",
             "day": "Day 1",
@@ -8122,7 +8240,7 @@
             "route": "PO",
             "day": "Twice daily",
             "drugClass": "targeted",
-            "notes": "With food"
+            "notes": "Cu sau fără alimente"
           },
           {
             "name": "Cetuximab",
@@ -8130,7 +8248,22 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "drugClass": "targeted"
+            "drugClass": "targeted",
+            "variants": [
+              {
+                "id": "weekly",
+                "label": "Săptămânal: 400 mg/m² încărcare, apoi 250 mg/m²",
+                "dosage": "400/250",
+                "intervalDays": 7
+              },
+              {
+                "id": "q2w",
+                "label": "La 2 săptămâni: 500 mg/m²",
+                "dosage": "500",
+                "intervalDays": 14
+              }
+            ],
+            "administrationDuration": "2 h"
           }
         ],
         "biomarkerRequirements": [
@@ -8158,7 +8291,7 @@
             "route": "PO",
             "day": "Daily",
             "drugClass": "targeted",
-            "notes": "Without food"
+            "notes": "Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date"
           },
           {
             "name": "Cetuximab",
@@ -8166,7 +8299,22 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "drugClass": "targeted"
+            "drugClass": "targeted",
+            "variants": [
+              {
+                "id": "weekly",
+                "label": "Săptămânal: 400 mg/m² încărcare, apoi 250 mg/m²",
+                "dosage": "400/250",
+                "intervalDays": 7
+              },
+              {
+                "id": "q2w",
+                "label": "La 2 săptămâni: 500 mg/m²",
+                "dosage": "500",
+                "intervalDays": 14
+              }
+            ],
+            "administrationDuration": "2 h"
           }
         ],
         "biomarkerRequirements": [
@@ -8223,7 +8371,7 @@
             "route": "PO",
             "day": "Daily",
             "drugClass": "targeted",
-            "notes": "With food"
+            "notes": "Cu sau fără alimente"
           }
         ],
         "biomarkerRequirements": [
@@ -8249,9 +8397,9 @@
             "dosage": "160",
             "unit": "mg",
             "route": "PO",
-            "day": "Daily",
+            "day": "Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
             "drugClass": "targeted",
-            "notes": "With food"
+            "notes": "160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente"
           }
         ],
         "biomarkerRequirements": [
@@ -8279,7 +8427,7 @@
             "route": "PO",
             "day": "Twice daily",
             "drugClass": "targeted",
-            "notes": "Without food (2h before or 1h after meals)"
+            "notes": "Cu sau fără alimente"
           }
         ],
         "biomarkerRequirements": [
@@ -8372,12 +8520,12 @@
         "category": "metastatic",
         "lineOfTherapy": "second-line",
         "description": "Irinotecan with panitumumab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
-        "schedule": "q21d",
+        "schedule": "q14d",
         "cycles": 12,
         "drugs": [
           {
             "name": "Irinotecan",
-            "dosage": "350",
+            "dosage": "180",
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
@@ -8423,7 +8571,7 @@
           },
           {
             "name": "Bevacizumab",
-            "dosage": "5",
+            "dosage": "7.5",
             "unit": "mg/kg",
             "route": "IV",
             "day": "Day 1",
@@ -8509,7 +8657,21 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "targeted",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "variants": [
+              {
+                "id": "weekly",
+                "label": "Săptămânal: 400 mg/m² încărcare, apoi 250 mg/m²",
+                "dosage": "400/250",
+                "intervalDays": 7
+              },
+              {
+                "id": "q2w",
+                "label": "La 2 săptămâni: 500 mg/m²",
+                "dosage": "500",
+                "intervalDays": 14
+              }
+            ]
           }
         ],
         "biomarkerRequirements": [
@@ -8653,7 +8815,7 @@
           },
           {
             "name": "Lapatinib",
-            "dosage": "1250",
+            "dosage": "1000",
             "unit": "mg",
             "route": "PO",
             "day": "Daily",
@@ -8769,7 +8931,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Cetuximab",
@@ -8856,7 +9018,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h"
+            "administrationDuration": "46 h (doza totală, infuzor)"
           },
           {
             "name": "Panitumumab",
@@ -8893,7 +9055,7 @@
             "route": "PO",
             "day": "Twice daily",
             "drugClass": "targeted",
-            "notes": "With food"
+            "notes": "Cu sau fără alimente. Perechea din studiu este adagrasib + cetuximab (KRYSTAL-1); pentru adagrasib + panitumumab nu există date"
           },
           {
             "name": "Panitumumab",
@@ -8930,7 +9092,7 @@
             "route": "PO",
             "day": "Daily",
             "drugClass": "targeted",
-            "notes": "Without food"
+            "notes": "Cu sau fără alimente"
           },
           {
             "name": "Panitumumab",

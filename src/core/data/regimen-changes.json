@@ -157,7 +157,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "HERACLES: lapatinib 1000 mg/zi."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-057",
@@ -243,7 +249,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "Cetuximab: alegere între săptămânal (400/250) și 500 mg/m² la 2 săptămâni."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-039",
@@ -285,7 +297,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "Cetuximab: alegere între săptămânal (400/250) și 500 mg/m² la 2 săptămâni. Adagrasib: cu sau fără alimente."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-040",
@@ -327,7 +345,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "Cetuximab: alegere între săptămânal (400/250) și 500 mg/m² la 2 săptămâni. Sotorasib + cetuximab: notă despre perechea din studiu."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-051",
@@ -361,7 +385,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "Cetuximab: alegere între săptămânal (400/250) și 500 mg/m² la 2 săptămâni."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-011",
@@ -525,7 +555,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-014",
@@ -595,7 +631,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-058",
@@ -673,7 +715,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi."
+      }
+    ]
   },
   {
     "id": "00418a",
@@ -785,7 +833,13 @@
           "Severe renal impairment"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele)."
+      }
+    ]
   },
   {
     "id": "00417a",
@@ -1047,7 +1101,13 @@
       ],
       "schedule": "Every 21 days x 4, then Amivantamab maintenance",
       "cycles": 4
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele)."
+      }
+    ]
   },
   {
     "id": "gi-006",
@@ -1102,7 +1162,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în 2 h. CheckMate 649: 5-FU 400 mg/m² bolus adăugat. Notă: nivolumab maximum 2 ani."
+      }
+    ]
   },
   {
     "id": "nccn-gu-001",
@@ -1134,7 +1200,13 @@
           "administrationDuration": "30 min"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "Enfortumab vedotin: maximum 125 mg (RCP Padcev). Pembrolizumab după enfortumab; maximum 35 de cicluri. EV-302: tratament până la progresie (fără limita de 12 cicluri)."
+      }
+    ]
   },
   {
     "id": "nccn-gu-201",
@@ -1172,6 +1244,5380 @@
           "route": "SC",
           "day": "Every 12 weeks",
           "notes": "LHRH agonist"
+        }
+      ]
+    },
+    "also": [
+      {
+        "date": "2026-12-07",
+        "reason": "Docetaxel în 500 mL."
+      }
+    ]
+  },
+  {
+    "id": "docetaxel-met",
+    "date": "2026-12-07",
+    "reason": "Docetaxel în 500 mL ser fiziologic.",
+    "from": {
+      "id": "docetaxel-met",
+      "name": "Docetaxel",
+      "description": "Single-agent docetaxel for metastatic disease",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Docetaxel",
+          "dosage": "75-100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 250mL",
+          "administrationDuration": "1 hour"
+        }
+      ],
+      "schedule": "Every 3 weeks",
+      "cycles": 6
+    }
+  },
+  {
+    "id": "paclitaxel-weekly-met",
+    "date": "2026-12-07",
+    "reason": "Paclitaxel săptămânal: 250 sau 500 mL, preselectat 500 mL.",
+    "from": {
+      "id": "paclitaxel-weekly-met",
+      "name": "Paclitaxel Weekly",
+      "description": "Weekly paclitaxel for metastatic breast cancer",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Paclitaxel",
+          "dosage": "80",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1, 8, 15",
+          "administrationDuration": "1 hour",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "schedule": "Weekly x 3 weeks, 1 week break",
+      "cycles": 6
+    }
+  },
+  {
+    "id": "carboplatin-paclitaxel-met",
+    "date": "2026-12-07",
+    "reason": "Paclitaxelul înaintea carboplatinei (studiul HeCOG). Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "carboplatin-paclitaxel-met",
+      "name": "Carboplatin/Paclitaxel",
+      "description": "Combination therapy for metastatic breast cancer",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC6",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "5% Dextrose or Normal saline 250-500mL",
+          "administrationDuration": "30-60 minutes"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 hours",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "schedule": "Every 3 weeks",
+      "cycles": 6
+    }
+  },
+  {
+    "id": "breast-ribociclib-ai-adj",
+    "date": "2026-12-07",
+    "reason": "Nota ribociclibului ca în RCP.",
+    "from": {
+      "id": "breast-ribociclib-ai-adj",
+      "name": "Ribociclib + AI (Adjuvant)",
+      "description": "Ribociclib with aromatase inhibitor for high-risk HR+/HER2- early breast cancer",
+      "category": "adjuvant",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "ER",
+          "status": "positive",
+          "testingMethod": "IHC",
+          "threshold": "≥1%",
+          "required": true,
+          "turnaroundTime": "24-48 hours"
+        },
+        {
+          "name": "HER2",
+          "status": "negative",
+          "testingMethod": "IHC/FISH",
+          "threshold": "IHC 0-1+ or FISH not amplified",
+          "required": true,
+          "turnaroundTime": "48-72 hours"
+        },
+        {
+          "name": "Ki-67",
+          "status": "high",
+          "testingMethod": "IHC",
+          "threshold": "≥20%",
+          "required": false,
+          "turnaroundTime": "24-48 hours"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "biomarkers": [
+          "ER+",
+          "HER2-",
+          "High-risk features (≥4 nodes or 1-3 nodes with high-risk features)"
+        ],
+        "contraindications": [
+          "QTc >450ms",
+          "Severe hepatic impairment",
+          "Pregnancy"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Ribociclib",
+          "dosage": "400",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-21",
+          "drugClass": "targeted",
+          "mechanismOfAction": "CDK4/6 inhibitor",
+          "monitoring": [
+            "CBC with differential",
+            "LFTs",
+            "ECG for QTc",
+            "Pregnancy test"
+          ],
+          "notes": "Take with food, 21 days on/7 days off"
+        },
+        {
+          "name": "Anastrozole",
+          "dosage": "1",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "hormone",
+          "mechanismOfAction": "Aromatase inhibitor",
+          "monitoring": [
+            "Bone density",
+            "Lipid profile"
+          ],
+          "notes": "Daily, can be taken with or without food"
+        }
+      ],
+      "schedule": "28-day cycles",
+      "cycles": 36,
+      "mechanismOfAction": "CDK4/6 inhibition combined with estrogen suppression",
+      "responseRates": {
+        "overall": 85,
+        "progressionFreeSurvival": "Not reached (3-year iDFS: 90.4%)"
+      }
+    }
+  },
+  {
+    "id": "breast-trastuzumab-deruxtecan-her2low",
+    "date": "2026-12-07",
+    "reason": "Trastuzumab deruxtecan în 100 mL glucoză 5% (RCP).",
+    "from": {
+      "id": "breast-trastuzumab-deruxtecan-her2low",
+      "name": "Trastuzumab Deruxtecan (HER2-low)",
+      "description": "Anti-HER2 antibody-drug conjugate for HER2-low metastatic breast cancer",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "HER2",
+          "status": "low",
+          "testingMethod": "IHC/FISH",
+          "threshold": "IHC 1+ or 2+/FISH not amplified",
+          "required": true,
+          "turnaroundTime": "48-72 hours"
+        },
+        {
+          "name": "Hormone Receptor",
+          "status": "positive",
+          "testingMethod": "IHC",
+          "threshold": "ER and/or PR ≥1%",
+          "required": false,
+          "turnaroundTime": "24-48 hours"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "biomarkers": [
+          "HER2-low (IHC 1+ or 2+/FISH-)",
+          "Prior chemotherapy in metastatic setting"
+        ],
+        "contraindications": [
+          "History of ILD/pneumonitis",
+          "Severe pulmonary disease"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Trastuzumab deruxtecan",
+          "dosage": "5.4",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "1",
+          "drugClass": "targeted",
+          "mechanismOfAction": "Anti-HER2 antibody-drug conjugate",
+          "administrationDuration": "90 minutes first infusion, then 30 minutes",
+          "dilution": "250 mL D5W",
+          "monitoring": [
+            "Pulmonary function",
+            "CBC",
+            "LFTs",
+            "LVEF",
+            "Symptoms of ILD"
+          ]
+        }
+      ],
+      "schedule": "21-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "HER2 targeting with deruxtecan topoisomerase I inhibitor payload",
+      "responseRates": {
+        "overall": 52,
+        "progressionFreeSurvival": "10.1 months"
+      }
+    }
+  },
+  {
+    "id": "breast-tcph-adj",
+    "date": "2026-12-07",
+    "reason": "Redenumită „Neoadjuvant” (NCCP 00722). Diluția trastuzumabului ca în RCP. Diluția pertuzumabului ca în RCP; notă despre continuarea anti-HER2. Pertuzumab și trastuzumab înaintea docetaxelului și carboplatinei (RCP pertuzumab). Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "breast-tcph-adj",
+      "name": "TCPH (Adjuvant HER2+)",
+      "description": "Docetaxel, Carboplatin, Trastuzumab, Pertuzumab for adjuvant HER2+ breast cancer",
+      "category": "adjuvant",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "HER2",
+          "status": "positive",
+          "testingMethod": "IHC/FISH",
+          "threshold": "IHC 3+ or FISH amplified",
+          "required": true,
+          "turnaroundTime": "48-72 hours"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "biomarkers": [
+          "HER2 positive"
+        ],
+        "contraindications": [
+          "LVEF <50%",
+          "Severe hearing impairment"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Docetaxel",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Microtubule stabilizer",
+          "administrationDuration": "60 minutes",
+          "dilution": "250-500 mL NS or D5W"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC6",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "DNA crosslinking agent",
+          "administrationDuration": "30-60 minutes",
+          "dilution": "250-500 mL D5W"
+        },
+        {
+          "name": "Trastuzumab",
+          "dosage": "8 mg/kg loading, then 6 mg/kg",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "1",
+          "drugClass": "targeted",
+          "mechanismOfAction": "HER2 receptor antagonist",
+          "administrationDuration": "90 minutes first dose, then 30 minutes",
+          "monitoring": [
+            "LVEF",
+            "Infusion reactions"
+          ]
+        },
+        {
+          "name": "Pertuzumab",
+          "dosage": "840 mg loading, then 420 mg",
+          "unit": "mg",
+          "route": "IV",
+          "day": "1",
+          "drugClass": "targeted",
+          "mechanismOfAction": "HER2 dimerization inhibitor",
+          "administrationDuration": "60 minutes first dose, then 30 minutes",
+          "monitoring": [
+            "LVEF",
+            "Diarrhea"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "PO",
+          "timing": "12h and 6h before, then day of treatment",
+          "category": "corticosteroid",
+          "indication": "Hypersensitivity prevention",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 6,
+      "mechanismOfAction": "Dual HER2 blockade with chemotherapy backbone",
+      "responseRates": {
+        "overall": 85,
+        "progressionFreeSurvival": "Not reached at 5 years"
+      }
+    }
+  },
+  {
+    "id": "breast-tdm1-met",
+    "date": "2026-12-07",
+    "reason": "Diluția T-DM1 ca în RCP.",
+    "from": {
+      "id": "breast-tdm1-met",
+      "name": "T-DM1 (Metastatic HER2+)",
+      "description": "Trastuzumab emtansine for HER2+ metastatic breast cancer",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "HER2",
+          "status": "positive",
+          "testingMethod": "IHC/FISH",
+          "threshold": "IHC 3+ or FISH amplified",
+          "required": true,
+          "turnaroundTime": "48-72 hours"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "HER2 positive"
+        ],
+        "contraindications": [
+          "LVEF <50%",
+          "Severe peripheral neuropathy"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Trastuzumab emtansine (T-DM1)",
+          "dosage": "3.6",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "1",
+          "drugClass": "targeted",
+          "mechanismOfAction": "HER2-targeted antibody-drug conjugate",
+          "administrationDuration": "90 minutes first dose, then 30 minutes",
+          "monitoring": [
+            "LVEF",
+            "LFTs",
+            "Platelet count",
+            "Peripheral neuropathy"
+          ]
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 999,
+      "mechanismOfAction": "HER2-targeted delivery of cytotoxic DM1",
+      "responseRates": {
+        "overall": 44,
+        "progressionFreeSurvival": "9.6 months"
+      }
+    }
+  },
+  {
+    "id": "tcap-neoadj",
+    "date": "2026-12-07",
+    "reason": "Descrierea TCAP corectată: fără bevacizumab, urmează AC dose-dense. Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "tcap-neoadj",
+      "name": "TCAP (Neoadjuvant)",
+      "description": "Paclitaxel/Carboplatin with optional bevacizumab",
+      "category": "neoadjuvant",
+      "drugs": [
+        {
+          "name": "Paclitaxel",
+          "dosage": "80",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Weekly",
+          "administrationDuration": "1 hour",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC6",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "5% Dextrose or Normal saline 250-500mL",
+          "administrationDuration": "30-60 minutes"
+        }
+      ],
+      "schedule": "Weekly paclitaxel x 12 weeks, carboplatin q3wk x 4 cycles",
+      "cycles": 4
+    }
+  },
+  {
+    "id": "gemcitabine-carboplatin-met",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "gemcitabine-carboplatin-met",
+      "name": "Gemcitabine/Carboplatin",
+      "description": "For TNBC or BRCA-mutated metastatic breast cancer",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Gemcitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1, 8",
+          "dilution": "Normal saline 100-250mL",
+          "administrationDuration": "30 minutes"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC2",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Days 1, 8",
+          "dilution": "5% Dextrose or Normal saline 250-500mL",
+          "administrationDuration": "30-60 minutes"
+        }
+      ],
+      "schedule": "Days 1, 8 q3wk",
+      "cycles": 6
+    }
+  },
+  {
+    "id": "00271a",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "00271a",
+      "name": "Carboplatin AUC5 + Etoposide 100 mg/m²",
+      "subtype": "SCLC",
+      "description": "SCLC extensive stage (HSE/NCCP 00271)",
+      "category": "advanced",
+      "cycleLength": 21,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "60 min",
+          "dilution": "1000 mL NaCl"
+        }
+      ],
+      "schedule": "Day 1-3 every 21 days",
+      "cycles": 4,
+      "premedications": [
+        {
+          "name": "5-HT3 antagonist",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before",
+          "category": "antiemetic",
+          "indication": "High emetogenic risk",
+          "isRequired": true,
+          "isStandard": true
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before",
+          "category": "corticosteroid",
+          "indication": "Antiemetic",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "00689a",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "00689a",
+      "name": "Atezolizumab + Carboplatin + Etoposide",
+      "subtype": "SCLC",
+      "description": "SCLC extensive stage with immunotherapy (HSE/NCCP 00689)",
+      "category": "advanced",
+      "drugs": [
+        {
+          "name": "Atezolizumab",
+          "dosage": "1200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min",
+          "dilution": "250 mL NaCl"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "60 min",
+          "dilution": "1000 mL NaCl"
+        }
+      ],
+      "schedule": "Day 1-3 every 21 days x 4, then Atezolizumab maintenance",
+      "cycles": 4
+    }
+  },
+  {
+    "id": "nccn-lung-neo-001",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "nccn-lung-neo-001",
+      "name": "Nivolumab + Carboplatin + Paclitaxel",
+      "subtype": "NSCLC",
+      "description": "Neoadjuvant for resectable NSCLC, CheckMate 816 (NCCN 3.2025)",
+      "category": "neoadjuvant",
+      "drugs": [
+        {
+          "name": "Nivolumab",
+          "dosage": "360",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "100 mL NaCl"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "200",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 hours",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 3
+    }
+  },
+  {
+    "id": "nccn-lung-met-001",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "nccn-lung-met-001",
+      "name": "Pembrolizumab + Carboplatin + Pemetrexed",
+      "subtype": "NSCLC",
+      "description": "First-line non-squamous, PD-L1 <50%, KEYNOTE-189 (NCCN 3.2025/ESMO 2024)",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "100 mL NaCl"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Pemetrexed",
+          "dosage": "500",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "10 min",
+          "dilution": "100 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days x 4, then Pembrolizumab + Pemetrexed maintenance",
+      "cycles": 4,
+      "premedications": [
+        {
+          "name": "Folic Acid",
+          "dosage": "400-1000",
+          "unit": "mcg",
+          "route": "PO",
+          "timing": "Daily starting 7 days before",
+          "category": "other",
+          "indication": "Pemetrexed premedication",
+          "isRequired": true,
+          "isStandard": true
+        },
+        {
+          "name": "Vitamin B12",
+          "dosage": "1000",
+          "unit": "mcg",
+          "route": "IM",
+          "timing": "7-14 days before first dose",
+          "category": "other",
+          "indication": "Pemetrexed premedication",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-lung-met-002",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). CheckMate 9LA, histologie scuamoasă: carboplatină AUC 6.",
+    "from": {
+      "id": "nccn-lung-met-002",
+      "name": "Nivolumab + Ipilimumab + Carboplatin + Paclitaxel",
+      "subtype": "NSCLC",
+      "description": "First-line squamous, PD-L1 any, CheckMate 9LA (NCCN 3.2025)",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Nivolumab",
+          "dosage": "360",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "100 mL NaCl"
+        },
+        {
+          "name": "Ipilimumab",
+          "dosage": "1",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "90 min",
+          "dilution": "250 mL NaCl"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "200",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 hours",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "schedule": "Every 21 days x 2, then Nivolumab + Ipilimumab maintenance",
+      "cycles": 2
+    }
+  },
+  {
+    "id": "nccn-sclc-ext-001",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "nccn-sclc-ext-001",
+      "name": "Atezolizumab + Carboplatin + Etoposide",
+      "subtype": "SCLC",
+      "description": "First-line extensive stage, IMpower133 (NCCN 3.2025/ESMO 2024)",
+      "category": "advanced",
+      "drugs": [
+        {
+          "name": "Atezolizumab",
+          "dosage": "1200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min",
+          "dilution": "250 mL NaCl"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "60 min",
+          "dilution": "1000 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days x 4, then Atezolizumab maintenance",
+      "cycles": 4
+    }
+  },
+  {
+    "id": "nccn-sclc-ext-002",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "nccn-sclc-ext-002",
+      "name": "Durvalumab + Carboplatin + Etoposide",
+      "subtype": "SCLC",
+      "description": "First-line extensive stage, CASPIAN study (NCCN 3.2025)",
+      "category": "advanced",
+      "drugs": [
+        {
+          "name": "Durvalumab",
+          "dosage": "1500",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min",
+          "dilution": "250 mL NaCl"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "60 min",
+          "dilution": "1000 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days x 4, then Durvalumab 1500 mg every 28 days",
+      "cycles": 4
+    }
+  },
+  {
+    "id": "00332a",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "00332a",
+      "name": "Carboplatin AUC1.5 weekly + RT (7 cycles)",
+      "description": "Post-induction TCF for locally advanced HNC (Stage III-IV SCC)",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "schedule": "Weekly × 7 with concurrent RT",
+      "cycles": 7,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC1.5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "30 minutes",
+          "dilution": "250 mL Glucose 5%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing assessment"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Granisetron",
+          "dosage": "1",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "Severe renal impairment",
+          "Hearing loss"
+        ]
+      },
+      "mechanismOfAction": "Platinum-based radiosensitization",
+      "responseRates": {
+        "overall": 70,
+        "progressionFreeSurvival": "18-24 months"
+      }
+    }
+  },
+  {
+    "id": "00591a",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). 5-FU în mg/m²/zi (600 mg/m²/zi × 4 zile, 96 h; auditul C-2).",
+    "from": {
+      "id": "00591a",
+      "name": "Carboplatin AUC4 + 5-FU 600 mg/m² with RT",
+      "description": "Concurrent chemoradiation for locally advanced head and neck cancer",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 3 with concurrent RT",
+      "cycles": 3,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC4",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "500 mL Glucose 5%",
+          "monitoring": [
+            "CBC",
+            "Renal function"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-4",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "96 hours CI",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Granisetron",
+          "dosage": "1",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00552a",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "00552a",
+      "name": "Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)",
+      "description": "Adjuvant post-chemoradiation for NPC III-IV",
+      "category": "adjuvant",
+      "lineOfTherapy": "first-line",
+      "schedule": "q28d × 3 cycles",
+      "cycles": 3,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "500 mL Glucose 5%",
+          "monitoring": [
+            "CBC",
+            "Renal function"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "1000",
+          "unit": "mg/m²/day",
+          "route": "IV",
+          "day": "Days 1-4",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "22 hours/day",
+          "dilution": "500 mL Glucose 5% + 1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00589a",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). 5-FU în mg/m²/zi (600 mg/m²/zi × 4 zile, 96 h; auditul C-2). Carboplatină 70 mg/m²/zi în zilele 1–4 (GORTEC 94-01, NCCP 00589).",
+    "from": {
+      "id": "00589a",
+      "name": "Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT",
+      "description": "Concurrent chemoradiation q21d × 3",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 3 with concurrent RT",
+      "cycles": 3,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "70",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "250 mL Glucose 5%",
+          "monitoring": [
+            "CBC",
+            "Renal function"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-4",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "96 hours",
+          "dilution": "Infusion pump over 96h",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Granisetron",
+          "dosage": "1",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00705a",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "from": {
+      "id": "00705a",
+      "name": "Pembrolizumab + Carboplatin (AUC5) + 5-Fluorouracil",
+      "description": "1L HNSCC metastatic/recurrent, PD-L1 CPS ≥ 1; q21d × 6, then pembrolizumab maintenance",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 6 cycles, then pembrolizumab maintenance q3w/q6w",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "mechanismOfAction": "PD-1 inhibitor",
+          "administrationDuration": "30 minutes",
+          "dilution": "100 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "LFTs",
+            "Endocrine panel",
+            "Immune-related AEs"
+          ]
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "500 mL Glucose 5%",
+          "monitoring": [
+            "CBC",
+            "Renal function"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "1000",
+          "unit": "mg/m²/day",
+          "route": "IV",
+          "day": "Days 1-4 (CI)",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "22 hours/day (CI)",
+          "dilution": "1000 mL Normal saline 0.9% (infusion pump)",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of nausea and hypersensitivity reactions",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        },
+        {
+          "name": "Granisetron",
+          "dosage": "1",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "PD-L1 CPS ≥ 1"
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment",
+          "Active autoimmune disease"
+        ]
+      },
+      "mechanismOfAction": "Combination immunotherapy with platinum-based chemotherapy",
+      "responseRates": {
+        "overall": 36,
+        "progressionFreeSurvival": "13.0 months"
+      }
+    }
+  },
+  {
+    "id": "nccn-cervical-004",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Diluția carboplatinei completată (500 mL glucoză 5%). Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). BEATcc: duratele completate.",
+    "from": {
+      "id": "nccn-cervical-004",
+      "name": "Atezolizumab + Bevacizumab + Chemotherapy",
+      "category": "metastatic",
+      "description": "Metastatic cervical cancer (NCCN update 2025 first-line)",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Atezolizumab",
+          "dosage": "1200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "15",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Cervical Cancer"
+    }
+  },
+  {
+    "id": "esmo-ovarian-004",
+    "date": "2026-12-07",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Diluția carboplatinei completată (500 mL glucoză 5%). Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "from": {
+      "id": "esmo-ovarian-004",
+      "name": "Pembrolizumab + Chemotherapy",
+      "category": "advanced",
+      "description": "dMMR advanced ovarian cancer (ESMO 2024 first-line)",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Ovarian Cancer"
+    }
+  },
+  {
+    "id": "nccn-lung-adj-002",
+    "date": "2026-12-07",
+    "reason": "Notă: pembrolizumab adjuvant 1 an (18 cicluri).",
+    "from": {
+      "id": "nccn-lung-adj-002",
+      "name": "Pembrolizumab (Adjuvant)",
+      "subtype": "NSCLC",
+      "description": "Post-surgery adjuvant for stage IB-IIIA, PEARLS/KEYNOTE-091 (NCCN 3.2025)",
+      "category": "adjuvant",
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "100 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 18
+    }
+  },
+  {
+    "id": "nccn-lung-met-004",
+    "date": "2026-12-07",
+    "reason": "Ramucirumab înaintea docetaxelului (RCP Cyramza).",
+    "from": {
+      "id": "nccn-lung-met-004",
+      "name": "Docetaxel ± Ramucirumab",
+      "subtype": "NSCLC",
+      "description": "Second-line post-platinum, REVEL study (NCCN 3.2025)",
+      "category": "metastatic",
+      "drugs": [
+        {
+          "name": "Docetaxel",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "1 hour",
+          "dilution": "250 mL NaCl"
+        },
+        {
+          "name": "Ramucirumab",
+          "dosage": "10",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min",
+          "dilution": "250 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 6,
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "PO",
+          "timing": "12h, 3h, 1h before",
+          "category": "corticosteroid",
+          "indication": "Docetaxel premedication",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-repotrectinib",
+    "date": "2026-12-07",
+    "reason": "Repotrectinib: 160 mg/zi 14 zile, apoi de două ori pe zi; cu sau fără alimente (RCP).",
+    "from": {
+      "id": "nccn-repotrectinib",
+      "name": "Repotrectinib",
+      "subtype": "NSCLC",
+      "description": "ROS1-positive post-entrectinib/crizotinib, NCCN 2.2024 update",
+      "category": "advanced",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "ROS1",
+          "status": "positive",
+          "testingMethod": "FISH/NGS",
+          "threshold": "ROS1 rearrangement detected",
+          "required": true,
+          "turnaroundTime": "7-14 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "ROS1 rearrangement",
+          "Prior entrectinib or crizotinib"
+        ],
+        "contraindications": [
+          "Severe hepatic impairment"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Repotrectinib",
+          "dosage": "160",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "drugClass": "targeted",
+          "mechanismOfAction": "Multi-kinase inhibitor (ROS1, TRK, ALK)",
+          "monitoring": [
+            "LFTs",
+            "CNS effects",
+            "Dizziness"
+          ],
+          "notes": "Once daily with food"
+        }
+      ],
+      "schedule": "Continuous daily dosing",
+      "cycles": 999,
+      "mechanismOfAction": "ROS1/TRK/ALK kinase inhibition",
+      "responseRates": {
+        "overall": 79,
+        "progressionFreeSurvival": "14.8 months"
+      }
+    }
+  },
+  {
+    "id": "lung-adagrasib-kras-g12c",
+    "date": "2026-12-07",
+    "reason": "Adagrasib: cu sau fără alimente.",
+    "from": {
+      "id": "lung-adagrasib-kras-g12c",
+      "name": "Adagrasib (KRAS G12C)",
+      "subtype": "NSCLC",
+      "description": "KRAS G12C inhibitor for KRAS G12C-mutated NSCLC",
+      "category": "advanced",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS G12C",
+          "status": "mutated",
+          "testingMethod": "NGS",
+          "threshold": "G12C mutation detected",
+          "required": true,
+          "turnaroundTime": "7-14 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "KRAS G12C mutation",
+          "Prior platinum-based chemotherapy"
+        ],
+        "contraindications": [
+          "Severe hepatic impairment",
+          "QTc >470ms"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Adagrasib",
+          "dosage": "600",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "KRAS G12C inhibitor",
+          "monitoring": [
+            "LFTs",
+            "ECG",
+            "CBC",
+            "Electrolytes",
+            "Drug interactions"
+          ],
+          "notes": "Twice daily with food, strong CYP3A inhibitor"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Covalent KRAS G12C inhibition",
+      "responseRates": {
+        "overall": 43,
+        "progressionFreeSurvival": "8.5 months"
+      },
+      "drugInteractions": [
+        {
+          "drug": "Strong CYP3A inhibitors",
+          "severity": "major",
+          "effect": "Increased adagrasib exposure",
+          "management": "Avoid or reduce dose to 300mg BID"
+        },
+        {
+          "drug": "Strong CYP3A inducers",
+          "severity": "major",
+          "effect": "Decreased adagrasib exposure",
+          "management": "Avoid concurrent use"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lung-sotorasib-kras-g12c",
+    "date": "2026-12-07",
+    "reason": "Sotorasib: cu sau fără alimente.",
+    "from": {
+      "id": "lung-sotorasib-kras-g12c",
+      "name": "Sotorasib (KRAS G12C)",
+      "subtype": "NSCLC",
+      "description": "KRAS G12C inhibitor for KRAS G12C-mutated NSCLC",
+      "category": "advanced",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS G12C",
+          "status": "mutated",
+          "testingMethod": "NGS",
+          "threshold": "G12C mutation detected",
+          "required": true,
+          "turnaroundTime": "7-14 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "KRAS G12C mutation",
+          "Prior platinum-based chemotherapy"
+        ],
+        "contraindications": [
+          "Severe hepatic impairment"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Sotorasib",
+          "dosage": "960",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "KRAS G12C inhibitor",
+          "monitoring": [
+            "LFTs",
+            "CBC",
+            "Electrolytes",
+            "Drug interactions"
+          ],
+          "notes": "Once daily without food (1 hour before or 2 hours after meals)"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Covalent KRAS G12C inhibition",
+      "responseRates": {
+        "overall": 37,
+        "progressionFreeSurvival": "6.8 months"
+      }
+    }
+  },
+  {
+    "id": "lung-tepotinib-met-ex14",
+    "date": "2026-12-07",
+    "reason": "Tepotinib 450 mg (500 mg era greutatea sării).",
+    "from": {
+      "id": "lung-tepotinib-met-ex14",
+      "name": "Tepotinib (MET exon 14)",
+      "subtype": "NSCLC",
+      "description": "MET inhibitor for MET exon 14 skipping NSCLC",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "MET exon 14 skipping",
+          "status": "positive",
+          "testingMethod": "NGS/RT-PCR",
+          "threshold": "Exon 14 skipping mutation detected",
+          "required": true,
+          "turnaroundTime": "7-14 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "MET exon 14 skipping mutation"
+        ],
+        "contraindications": [
+          "Severe hepatic impairment",
+          "QTc >470ms"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Tepotinib",
+          "dosage": "500",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "Selective MET inhibitor",
+          "monitoring": [
+            "LFTs",
+            "ECG",
+            "CBC",
+            "Pulmonary symptoms",
+            "Renal function"
+          ],
+          "notes": "Once daily with food"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Selective MET kinase inhibition",
+      "responseRates": {
+        "overall": 46,
+        "progressionFreeSurvival": "11.5 months"
+      }
+    }
+  },
+  {
+    "id": "lung-capmatinib-met-ex14",
+    "date": "2026-12-07",
+    "reason": "Capmatinib: cu sau fără alimente.",
+    "from": {
+      "id": "lung-capmatinib-met-ex14",
+      "name": "Capmatinib (MET exon 14)",
+      "subtype": "NSCLC",
+      "description": "MET inhibitor for MET exon 14 skipping NSCLC",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "MET exon 14 skipping",
+          "status": "positive",
+          "testingMethod": "NGS/RT-PCR",
+          "threshold": "Exon 14 skipping mutation detected",
+          "required": true,
+          "turnaroundTime": "7-14 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "MET exon 14 skipping mutation"
+        ],
+        "contraindications": [
+          "Severe hepatic impairment"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Capmatinib",
+          "dosage": "400",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "Selective MET inhibitor",
+          "monitoring": [
+            "LFTs",
+            "CBC",
+            "Pulmonary symptoms",
+            "Renal function"
+          ],
+          "notes": "Twice daily with food"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Selective MET kinase inhibition",
+      "responseRates": {
+        "overall": 68,
+        "progressionFreeSurvival": "12.4 months"
+      }
+    }
+  },
+  {
+    "id": "lung-capmatinib-met",
+    "date": "2026-12-07",
+    "reason": "Capmatinib: cu sau fără alimente.",
+    "from": {
+      "id": "lung-capmatinib-met",
+      "name": "Capmatinib (MET Exon 14)",
+      "subtype": "NSCLC",
+      "description": "MET inhibitor for MET exon 14 skipping mutations",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "MET",
+          "status": "mutated",
+          "testingMethod": "NGS",
+          "threshold": "Exon 14 skipping mutation",
+          "required": true,
+          "turnaroundTime": "7-14 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "MET exon 14 skipping mutation"
+        ],
+        "contraindications": [
+          "Severe hepatic impairment"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Capmatinib",
+          "dosage": "400",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "Selective MET inhibitor",
+          "monitoring": [
+            "LFTs",
+            "Pulmonary symptoms",
+            "Peripheral edema"
+          ],
+          "notes": "Twice daily with food"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "MET kinase domain inhibition",
+      "responseRates": {
+        "overall": 68,
+        "progressionFreeSurvival": "12.4 months"
+      }
+    }
+  },
+  {
+    "id": "00419a",
+    "date": "2026-12-07",
+    "reason": "NCCP 00419: carboplatină AUC 2 săptămânal × 6 cu radioterapie (nu cisplatină).",
+    "from": {
+      "id": "00419a",
+      "name": "Cisplatin weekly (AUC2) + RT",
+      "description": "Nasopharyngeal III-IV when standard cisplatin contraindicated",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "schedule": "Weekly with concurrent RT",
+      "cycles": 7,
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "40",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "250 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "Severe renal impairment",
+          "Hearing loss",
+          "Severe neuropathy"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00314a",
+    "date": "2026-12-07",
+    "reason": "NCCP 00314: cisplatină 25 mg/m²/zi în zilele 1–4, 1000 mL în 2 ore.",
+    "from": {
+      "id": "00314a",
+      "name": "Cisplatin + 5-FU (28d)",
+      "description": "Cisplatin 25 mg/m² + 5-FU 1000 mg/m²/day q28d",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "schedule": "q28d",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "25",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "250 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "1000",
+          "unit": "mg/m²/day",
+          "route": "IV",
+          "day": "Days 1-4",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "24 hours CI",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment",
+          "Hearing loss"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00315a",
+    "date": "2026-12-07",
+    "reason": "NCCP 00315: cisplatină în 1000 mL în 2 ore. Docetaxel în 500 mL.",
+    "from": {
+      "id": "00315a",
+      "name": "TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT",
+      "description": "Docetaxel 75 mg/m² + Cisplatin 75 mg/m² + 5-FU 1000 mg/m²/day × 4, then RT + Carboplatin AUC1.5 weekly × 7",
+      "category": "neoadjuvant",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 3 cycles, then concurrent RT + Carboplatin",
+      "cycles": 3,
+      "drugs": [
+        {
+          "name": "Docetaxel",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Taxane (microtubule stabilizer)",
+          "administrationDuration": "60 minutes",
+          "dilution": "250 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "LFTs",
+            "Fluid retention"
+          ]
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "500 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "1000",
+          "unit": "mg/m²/day",
+          "route": "IV",
+          "day": "Days 1-4",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "24 hours CI",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "PO",
+          "timing": "12h, 3h, and 1h before docetaxel",
+          "category": "corticosteroid",
+          "indication": "Prevention of hypersensitivity and fluid retention",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "PO"
+        },
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment",
+          "Severe hepatic impairment"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00615a",
+    "date": "2026-12-07",
+    "reason": "Cisplatină în monoterapie: schemă locală, fără protocol NCCP.",
+    "from": {
+      "id": "00615a",
+      "name": "Cisplatin monotherapy q21d",
+      "description": "Cisplatin monotherapy for advanced salivary gland tumors",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 6 cycles",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "80",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "500 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "Severe renal impairment",
+          "Hearing loss"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00716a",
+    "date": "2026-12-07",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Bevacizumab în 100 sau 250 mL NaCl 0,9%.",
+    "from": {
+      "id": "00716a",
+      "name": "Bevacizumab + Carboplatin (AUC5) + Paclitaxel 175 mg/m²",
+      "category": "advanced",
+      "description": "Cervical persistent/recurrent/metastatic, inoperable/refractory",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Bevacizumab",
+          "dosage": "15",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "90 min (first dose), then 60 min, then 30 min"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Cervical Cancer"
+    }
+  },
+  {
+    "id": "00717a",
+    "date": "2026-12-07",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "from": {
+      "id": "00717a",
+      "name": "Carboplatin (AUC5) + Paclitaxel 175 mg/m²",
+      "category": "advanced",
+      "description": "Cervical recurrent/metastatic",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Cervical Cancer"
+    }
+  },
+  {
+    "id": "00720a",
+    "date": "2026-12-07",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "from": {
+      "id": "00720a",
+      "name": "Carboplatin (AUC5) + Paclitaxel 175 mg/m²",
+      "category": "adjuvant",
+      "description": "Endometrial carcinoma adjuvant treatment",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Endometrial Cancer"
+    }
+  },
+  {
+    "id": "00722a",
+    "date": "2026-12-07",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "from": {
+      "id": "00722a",
+      "name": "Carboplatin (AUC5) + Paclitaxel 175 mg/m²",
+      "category": "adjuvant",
+      "description": "Ovarian carcinoma first-line treatment",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Ovarian Cancer"
+    }
+  },
+  {
+    "id": "nccn-ovarian-001",
+    "date": "2026-12-07",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "from": {
+      "id": "nccn-ovarian-001",
+      "name": "Carboplatin + Paclitaxel + Bevacizumab",
+      "category": "advanced",
+      "description": "First-line advanced ovarian cancer (NCCN 3.2025/ESMO preferred front-line)",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "15",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "90 min (first dose)"
+        }
+      ],
+      "subtype": "Ovarian Cancer"
+    }
+  },
+  {
+    "id": "nccn-endometrial-001",
+    "date": "2026-12-07",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Nota dostarlimab ca în RUBY (× 6 cicluri).",
+    "from": {
+      "id": "nccn-endometrial-001",
+      "name": "Dostarlimab + Carboplatin + Paclitaxel",
+      "category": "advanced",
+      "description": "Advanced/recurrent dMMR/MSI-H endometrial cancer (NCCN 1.2023/ESMO 2024 preferred first-line)",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Dostarlimab",
+          "dosage": "500",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "notes": "500 mg q3w x4 cycles, then 1000 mg q6w"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Endometrial Cancer"
+    }
+  },
+  {
+    "id": "nccn-endometrial-002",
+    "date": "2026-12-07",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). NRG-GY018: carboplatină AUC 5.",
+    "from": {
+      "id": "nccn-endometrial-002",
+      "name": "Pembrolizumab + Carboplatin + Paclitaxel",
+      "category": "advanced",
+      "description": "Stage III/IV or recurrent endometrial cancer (NCCN 2025 category 1)",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC6",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Endometrial Cancer"
+    }
+  },
+  {
+    "id": "00718a",
+    "date": "2026-12-07",
+    "reason": "Cisplatină 50 mg/m² (GOG 240, NCCP 00799). Cisplatină 50 mg/m²; schemă locală.",
+    "from": {
+      "id": "00718a",
+      "name": "Cisplatin 75 mg/m² + Paclitaxel 175 mg/m²",
+      "category": "advanced",
+      "description": "Cervical recurrent/metastatic",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "subtype": "Cervical Cancer"
+    }
+  },
+  {
+    "id": "00719a",
+    "date": "2026-12-07",
+    "reason": "Cemiplimab: indicația UE nu cere PD-L1.",
+    "from": {
+      "id": "00719a",
+      "name": "Cemiplimab 350 mg",
+      "category": "advanced",
+      "description": "Cervical recurrent/metastatic post-platinum (PD-L1 ≥1%)",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Cemiplimab",
+          "dosage": "350",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        }
+      ],
+      "subtype": "Cervical Cancer"
+    }
+  },
+  {
+    "id": "esmo-cervical-002",
+    "date": "2026-12-07",
+    "reason": "Tisotumab vedotin: maximum 200 mg (RCP Tivdak).",
+    "from": {
+      "id": "esmo-cervical-002",
+      "name": "Tisotumab vedotin",
+      "category": "advanced",
+      "description": "Recurrent/metastatic post-chemotherapy (ESMO 2024 second-line)",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Tisotumab vedotin",
+          "dosage": "2",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        }
+      ],
+      "subtype": "Cervical Cancer"
+    }
+  },
+  {
+    "id": "00721a",
+    "date": "2026-12-07",
+    "reason": "Doxorubicină + cisplatină la 21 de zile (GOG 122, JGOG 2043).",
+    "from": {
+      "id": "00721a",
+      "name": "Doxorubicin 60 mg/m² + Cisplatin 50 mg/m²",
+      "category": "advanced",
+      "description": "Endometrial carcinoma advanced/recurrent",
+      "schedule": "Day 1 every 28 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Doxorubicin",
+          "dosage": "60",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "15 min"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "50",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "2 h"
+        }
+      ],
+      "subtype": "Endometrial Cancer"
+    }
+  },
+  {
+    "id": "esmo-endometrial-003",
+    "date": "2026-12-07",
+    "reason": "Notă: pembrolizumab maximum 35 de cicluri.",
+    "from": {
+      "id": "esmo-endometrial-003",
+      "name": "Lenvatinib + Pembrolizumab",
+      "category": "advanced",
+      "description": "Advanced non-MSI-H/pMMR endometrial cancer (ESMO 2024 second-line)",
+      "schedule": "Lenvatinib daily + Pembrolizumab every 21 days",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Lenvatinib",
+          "dosage": "20",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily"
+        },
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        }
+      ],
+      "subtype": "Endometrial Cancer"
+    }
+  },
+  {
+    "id": "nccn-gtn-001",
+    "date": "2026-12-07",
+    "reason": "NCCP 00246: metotrexat 50 mg IM zilele 1, 3, 5, 7 + acid folinic 15 mg PO zilele 2, 4, 6, 8, la 14 zile.",
+    "from": {
+      "id": "nccn-gtn-001",
+      "name": "Methotrexate (single-agent)",
+      "category": "adjuvant",
+      "description": "Low-risk GTN, WHO score ≤6 (NCCN 3.2025/ESMO preferred low-risk)",
+      "schedule": "8-day or 5-day regimen",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Methotrexate",
+          "dosage": "0.4-1.0",
+          "unit": "mg/kg",
+          "route": "IM/IV",
+          "day": "Days 1, 3, 5, 7",
+          "administrationDuration": "Push"
+        }
+      ],
+      "subtype": "GTN"
+    }
+  },
+  {
+    "id": "nccn-gtn-002",
+    "date": "2026-12-07",
+    "reason": "NCCP 00248: vincristină 0,8 mg/m², maximum 2 mg, 50 mL în 15 min. NCCP 00248: etoposid în 1000 mL. NCCP 00248: metotrexat în 1000 mL în 12 h. Acid folinic 15 mg la 12 ore × 4 (NCCP 00248).",
+    "from": {
+      "id": "nccn-gtn-002",
+      "name": "EMA-CO",
+      "category": "advanced",
+      "description": "High-risk GTN, WHO score ≥7 (NCCN/ESMO standard high-risk)",
+      "schedule": "Weekly alternating EMA/CO",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-2",
+          "administrationDuration": "1 h"
+        },
+        {
+          "name": "Methotrexate",
+          "dosage": "300",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "12 h infusion"
+        },
+        {
+          "name": "Actinomycin D",
+          "dosage": "0.5",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Days 1-2",
+          "administrationDuration": "Push"
+        },
+        {
+          "name": "Cyclophosphamide",
+          "dosage": "600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 8",
+          "administrationDuration": "1 h"
+        },
+        {
+          "name": "Vincristine",
+          "dosage": "1",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 8",
+          "administrationDuration": "Push",
+          "notes": "Max 2 mg"
+        }
+      ],
+      "subtype": "GTN"
+    }
+  },
+  {
+    "id": "nccn-gtn-003",
+    "date": "2026-12-07",
+    "reason": "NCCP 00264: EMA într-o singură zi, EP cu etoposid 150 mg/m², durate și acid folinic.",
+    "from": {
+      "id": "nccn-gtn-003",
+      "name": "EMA/EP",
+      "category": "advanced",
+      "description": "Refractory high-risk GTN (NCCN 2025 for resistant disease)",
+      "schedule": "Alternating weekly",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-2",
+          "administrationDuration": "1 h"
+        },
+        {
+          "name": "Methotrexate",
+          "dosage": "300",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "Actinomycin D",
+          "dosage": "0.5",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Days 1-2"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 8",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 8"
+        }
+      ],
+      "subtype": "GTN"
+    }
+  },
+  {
+    "id": "esmo-gtn-004",
+    "date": "2026-12-07",
+    "reason": "Dactinomicină în puls: maximum 2 mg (GOG 174).",
+    "from": {
+      "id": "esmo-gtn-004",
+      "name": "Actinomycin D (single-agent)",
+      "category": "adjuvant",
+      "description": "Low-risk GTN, methotrexate resistance (ESMO 2024 alternative)",
+      "schedule": "Pulse or 5-day regimen",
+      "cycles": 10,
+      "drugs": [
+        {
+          "name": "Actinomycin D",
+          "dosage": "1.25",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "Push",
+          "notes": "Pulse dose every 2 weeks"
+        }
+      ],
+      "subtype": "GTN"
+    }
+  },
+  {
+    "id": "00723a",
+    "date": "2026-12-07",
+    "reason": "Gemcitabină + carboplatină: carboplatină AUC 4 (NCCP 00306, AGO-OVAR).",
+    "from": {
+      "id": "00723a",
+      "name": "Carboplatin (AUC5) + Gemcitabine 1000 mg/m²",
+      "category": "advanced",
+      "description": "Ovarian carcinoma recurrent platinum-sensitive",
+      "schedule": "Days 1, 8 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Gemcitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1, 8",
+          "administrationDuration": "30 min"
+        }
+      ],
+      "subtype": "Ovarian Cancer"
+    }
+  },
+  {
+    "id": "nccn-ovarian-003",
+    "date": "2026-12-07",
+    "reason": "Niraparib: nota cu criteriile din RCP.",
+    "from": {
+      "id": "nccn-ovarian-003",
+      "name": "Niraparib maintenance",
+      "category": "adjuvant",
+      "description": "HRD+ or all ovarian cancer post-platinum (NCCN 2025 post-platinum maintenance)",
+      "schedule": "Continuous daily",
+      "cycles": 36,
+      "drugs": [
+        {
+          "name": "Niraparib",
+          "dosage": "200-300",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "notes": "Dose based on baseline weight/platelet count"
+        }
+      ],
+      "subtype": "Ovarian Cancer"
+    }
+  },
+  {
+    "id": "gu-001",
+    "date": "2026-12-07",
+    "reason": "NCCP 00628: cisplatină în ziua 1, după gemcitabină. NCCP 00628: cisplatină în ziua 1.",
+    "from": {
+      "id": "gu-001",
+      "name": "Gemcitabine 1000 mg/m² + Cisplatin 70 mg/m²",
+      "subtype": "Urothelial",
+      "category": "advanced",
+      "description": "Urothelial advanced, cisplatin-eligible (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "Days 1,8 (Gem) + Day 2 (Cis) every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Gemcitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1,8",
+          "administrationDuration": "30 min",
+          "dilution": "250 mL NaCl"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "70",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 2",
+          "administrationDuration": "2 h",
+          "dilution": "1000 mL NaCl",
+          "notes": "Pre/post-hydration required"
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before cisplatin",
+          "category": "antiemetic",
+          "indication": "Nausea/vomiting prevention",
+          "isRequired": true,
+          "isStandard": true
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before cisplatin",
+          "category": "corticosteroid",
+          "indication": "Antiemetic and anti-inflammatory",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-002",
+    "date": "2026-12-07",
+    "reason": "Avelumab 800 mg doză fixă (RCP Bavencio).",
+    "from": {
+      "id": "nccn-gu-002",
+      "name": "Avelumab maintenance",
+      "subtype": "Urothelial",
+      "category": "maintenance",
+      "description": "Urothelial post-platinum, no progression (JAVELIN Bladder 100, NCCN 3.2025)",
+      "schedule": "Every 14 days",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Avelumab",
+          "dosage": "10",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-302",
+    "date": "2026-12-07",
+    "reason": "Avelumab 800 mg doză fixă (RCP Bavencio).",
+    "from": {
+      "id": "nccn-gu-302",
+      "name": "Avelumab + Axitinib",
+      "subtype": "Renal Cell Carcinoma",
+      "category": "advanced",
+      "description": "Advanced RCC 1L (JAVELIN Renal 101, NCCN 3.2025)",
+      "schedule": "Avelumab q14d, Axitinib daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Avelumab",
+          "dosage": "10",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Axitinib",
+          "dosage": "5",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-101",
+    "date": "2026-12-07",
+    "reason": "BEP: bleomicină în zilele 1, 8, 15; unitatea explicată (30.000 UI). Etoposid în 1000 mL (NCCP 00300).",
+    "from": {
+      "id": "gu-101",
+      "name": "BEP (Bleomycin + Etoposide + Cisplatin)",
+      "subtype": "Germ Cell Tumours",
+      "category": "adjuvant",
+      "description": "Germ cell tumour curative (HSE/NCCP, NCCN 2.2025)",
+      "schedule": "Days 1-5 every 21 days",
+      "cycles": 3,
+      "drugs": [
+        {
+          "name": "Bleomycin",
+          "dosage": "30",
+          "unit": "units",
+          "route": "IV",
+          "day": "Days 2,9,16",
+          "administrationDuration": "10 min",
+          "notes": "Maximum cumulative dose: 270 units"
+        },
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-5",
+          "administrationDuration": "60 min",
+          "dilution": "500 mL NaCl"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "20",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-5",
+          "administrationDuration": "2 h",
+          "dilution": "1000 mL NaCl",
+          "notes": "Pre/post-hydration required"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-102",
+    "date": "2026-12-07",
+    "reason": "Etoposid în 1000 mL (NCCP 00300).",
+    "from": {
+      "id": "gu-102",
+      "name": "EP (Etoposide + Cisplatin)",
+      "subtype": "Germ Cell Tumours",
+      "category": "adjuvant",
+      "description": "Germ cell tumour good risk (HSE/NCCP, NCCN 2.2025)",
+      "schedule": "Days 1-5 every 21 days",
+      "cycles": 4,
+      "drugs": [
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-5",
+          "administrationDuration": "60 min",
+          "dilution": "500 mL NaCl"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "20",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-5",
+          "administrationDuration": "2 h",
+          "dilution": "1000 mL NaCl"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-101",
+    "date": "2026-12-07",
+    "reason": "Schema e VeIP, de salvare. Mesna ca medicament în schemă; diluții. Diluția cisplatinei. Mesna 240 mg/m² (CCO VeIP).",
+    "from": {
+      "id": "nccn-gu-101",
+      "name": "VIP (Vinblastine + Ifosfamide + Cisplatin)",
+      "subtype": "Germ Cell Tumours",
+      "category": "advanced",
+      "description": "Germ cell tumour poor-risk/salvage (NCCN 2.2025, ESMO 2024)",
+      "schedule": "Days 1-5 every 21 days",
+      "cycles": 4,
+      "drugs": [
+        {
+          "name": "Vinblastine",
+          "dosage": "0.11",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Days 1-2",
+          "administrationDuration": "5 min"
+        },
+        {
+          "name": "Ifosfamide",
+          "dosage": "1200",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-5",
+          "administrationDuration": "2 h",
+          "notes": "With mesna protection"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "20",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-5",
+          "administrationDuration": "2 h"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-201",
+    "date": "2026-12-07",
+    "reason": "Docetaxel în 500 mL.",
+    "from": {
+      "id": "gu-201",
+      "name": "Docetaxel 75 mg/m² + Prednisone",
+      "subtype": "Prostate Cancer",
+      "category": "metastatic",
+      "description": "mCRPC first-line (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "Every 21 days",
+      "cycles": 10,
+      "drugs": [
+        {
+          "name": "Docetaxel",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min",
+          "dilution": "250 mL NaCl"
+        },
+        {
+          "name": "Prednisone",
+          "dosage": "5",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily",
+          "notes": "Continuous"
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "PO",
+          "timing": "12, 3, and 1 hour before docetaxel",
+          "category": "corticosteroid",
+          "indication": "Hypersensitivity prevention",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-202",
+    "date": "2026-12-07",
+    "reason": "Olaparib: cu sau fără alimente.",
+    "from": {
+      "id": "nccn-gu-202",
+      "name": "Olaparib",
+      "subtype": "Prostate Cancer",
+      "category": "metastatic",
+      "description": "mCRPC BRCA-mutated post-ARPI (PROfound, NCCN 3.2025)",
+      "schedule": "Continuous",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Olaparib",
+          "dosage": "300",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily",
+          "notes": "Take with food"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-203",
+    "date": "2026-12-07",
+    "reason": "Talazoparib: indicația UE fără testare de mutații.",
+    "from": {
+      "id": "nccn-gu-203",
+      "name": "Talazoparib + Enzalutamide",
+      "subtype": "Prostate Cancer",
+      "category": "metastatic",
+      "description": "mCRPC HRR-mutated (TALAPRO-2, NCCN 3.2025)",
+      "schedule": "Continuous",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Talazoparib",
+          "dosage": "0.5",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily"
+        },
+        {
+          "name": "Enzalutamide",
+          "dosage": "160",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-301",
+    "date": "2026-12-07",
+    "reason": "Notă: pembrolizumab maximum 35 de cicluri.",
+    "from": {
+      "id": "nccn-gu-301",
+      "name": "Pembrolizumab + Lenvatinib",
+      "subtype": "Renal Cell Carcinoma",
+      "category": "advanced",
+      "description": "Advanced clear-cell RCC 1L (CLEAR, NCCN 3.2025/ESMO 2024 preferred)",
+      "schedule": "Pembrolizumab q21d, Lenvatinib daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Lenvatinib",
+          "dosage": "20",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-303",
+    "date": "2026-12-07",
+    "reason": "Notă: nivolumab maximum 2 ani.",
+    "from": {
+      "id": "nccn-gu-303",
+      "name": "Nivolumab + Cabozantinib",
+      "subtype": "Renal Cell Carcinoma",
+      "category": "advanced",
+      "description": "Advanced RCC 1L (CheckMate 9ER, NCCN 3.2025)",
+      "schedule": "Nivolumab q14d, Cabozantinib daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Nivolumab",
+          "dosage": "240",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Cabozantinib",
+          "dosage": "40",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-001",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-001",
+      "name": "FOLFOX (Neoadjuvant)",
+      "subtype": "Colorectal",
+      "category": "neoadjuvant",
+      "lineOfTherapy": "first-line",
+      "description": "Neoadjuvant FOLFOX for locally advanced rectal cancer (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum alkylating agent",
+          "administrationDuration": "2 h",
+          "dilution": "250-500 mL D5W",
+          "availableSolvents": [
+            "D5W"
+          ],
+          "availableVolumes": [
+            250,
+            500
+          ],
+          "notes": "Neurotoxicity monitoring, use only Glucose 5%"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Folate analog",
+          "administrationDuration": "2 h",
+          "dilution": "250 mL NS",
+          "availableSolvents": [
+            "NS",
+            "D5W"
+          ],
+          "availableVolumes": [
+            100,
+            250,
+            500
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Antimetabolite",
+          "administrationDuration": "2-5 minutes",
+          "dilution": "10-20 mL NS",
+          "notes": "Bolus, omit if hematologic toxicity"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Antimetabolite",
+          "administrationDuration": "46 h",
+          "notes": "Continuous infusion, DPD testing recommended"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "Severe neuropathy",
+          "Renal impairment CrCl <30"
+        ]
+      },
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before",
+          "category": "antiemetic",
+          "indication": "CINV prevention",
+          "isRequired": true,
+          "isStandard": true
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before",
+          "category": "corticosteroid",
+          "indication": "CINV prevention",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-002",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-002",
+      "name": "FOLFOX (Adjuvant)",
+      "subtype": "Colorectal",
+      "category": "adjuvant",
+      "lineOfTherapy": "first-line",
+      "description": "Standard adjuvant therapy for stage III colon cancer (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum alkylating agent",
+          "administrationDuration": "2 h",
+          "dilution": "250-500 mL D5W",
+          "availableSolvents": [
+            "D5W"
+          ],
+          "availableVolumes": [
+            250,
+            500
+          ],
+          "notes": "Neurotoxicity monitoring"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h",
+          "availableSolvents": [
+            "NS",
+            "D5W"
+          ],
+          "availableVolumes": [
+            100,
+            250,
+            500
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h",
+          "notes": "Continuous infusion"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "id": "gi-colorectal-003",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-003",
+      "name": "mFOLFOX6",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Colorectal metastatic first-line (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h",
+          "dilution": "250-500 mL D5W",
+          "availableSolvents": [
+            "D5W"
+          ],
+          "availableVolumes": [
+            250,
+            500
+          ],
+          "notes": "Use only Glucose 5%, neurotoxicity monitoring"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h",
+          "availableSolvents": [
+            "NS",
+            "D5W"
+          ],
+          "availableVolumes": [
+            100,
+            250,
+            500
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus, omit if hematologic toxicity"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h",
+          "notes": "Continuous infusion, DPD testing recommended"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "id": "gi-colorectal-004",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-004",
+      "name": "FOLFIRI",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Colorectal metastatic 1L or 2L (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Topoisomerase I inhibitor",
+          "administrationDuration": "90 min",
+          "dilution": "250-500 mL D5W or NS",
+          "availableSolvents": [
+            "NS",
+            "D5W"
+          ],
+          "availableVolumes": [
+            250,
+            500
+          ],
+          "notes": "UGT1A1*28 testing, atropine premedication"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Folate analog",
+          "administrationDuration": "2 h",
+          "availableSolvents": [
+            "NS",
+            "D5W"
+          ],
+          "availableVolumes": [
+            100,
+            250,
+            500
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Antimetabolite",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Antimetabolite",
+          "administrationDuration": "46 h",
+          "notes": "Continuous infusion"
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Atropine",
+          "dosage": "0.25",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before",
+          "category": "other",
+          "indication": "Prevent cholinergic symptoms",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-005",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-005",
+      "name": "mFOLFOX7",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Modified FOLFOX7 for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h",
+          "dilution": "250-500 mL D5W",
+          "availableSolvents": [
+            "D5W"
+          ],
+          "availableVolumes": [
+            250,
+            500
+          ],
+          "notes": "Use only Glucose 5%"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h",
+          "availableSolvents": [
+            "NS",
+            "D5W"
+          ],
+          "availableVolumes": [
+            100,
+            250,
+            500
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h",
+          "notes": "Continuous infusion, no bolus"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-006",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-006",
+      "name": "FOLFOX + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "FOLFOX with bevacizumab for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h",
+          "availableSolvents": [
+            "D5W"
+          ],
+          "availableVolumes": [
+            250,
+            500
+          ]
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h",
+          "notes": "Continuous infusion"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min",
+          "notes": "Monitor for hypertension, proteinuria, bleeding"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-007",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-007",
+      "name": "FOLFOX + Panitumumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "FOLFOX with panitumumab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Panitumumab",
+          "dosage": "6",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min",
+          "notes": "KRAS/NRAS/BRAF WT required, left-sided preferred"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true,
+          "testingMethod": "NGS/PCR"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-013",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-013",
+      "name": "FOLFIRI + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "FOLFIRI with bevacizumab for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min",
+          "notes": "UGT1A1*28 testing recommended"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-015",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-015",
+      "name": "FOLFIRI + Panitumumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "FOLFIRI with panitumumab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Panitumumab",
+          "dosage": "6",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-009",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Zolbetuximab 800 mg/m² încărcare, apoi 400 mg/m² la 14 zile (RCP). Duratele completate. SPOTLIGHT: 5-FU 400 mg/m² bolus adăugat.",
+    "from": {
+      "id": "gi-009",
+      "name": "Zolbetuximab + mFOLFOX6",
+      "subtype": "Gastric",
+      "category": "advanced",
+      "description": "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Zolbetuximab",
+          "dosage": "800",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1 cycle 1",
+          "notes": "Then 600 mg/m² subsequent cycles"
+        },
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "46 h",
+          "notes": "Perfuzie continuă"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "CLDN18.2",
+          "status": "positive",
+          "required": true
+        },
+        {
+          "name": "HER2",
+          "status": "negative",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-010",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în 2 h.",
+    "from": {
+      "id": "gi-010",
+      "name": "FOLFIRINOX",
+      "subtype": "Pancreatic",
+      "category": "advanced",
+      "description": "Metastatic pancreatic adenocarcinoma (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "46 h"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-011",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. NALIRIFOX: notă despre irinotecanul lipozomal. NALIRIFOX: duratele.",
+    "from": {
+      "id": "gi-011",
+      "name": "NALIRIFOX",
+      "subtype": "Pancreatic",
+      "category": "advanced",
+      "description": "1L metastatic pancreatic adenocarcinoma (NAPOLI-3, NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Liposomal Irinotecan",
+          "dosage": "50",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Oxaliplatin",
+          "dosage": "60",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "46 h",
+          "notes": "Perfuzie continuă"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-016",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-016",
+      "name": "FOLFIRI + Ziv-aflibercept",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "FOLFIRI with ziv-aflibercept for second-line metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Ziv-aflibercept",
+          "dosage": "4",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min",
+          "notes": "Monitor for hypertension, proteinuria"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-017",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-017",
+      "name": "FOLFIRI + Ramucirumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "FOLFIRI with ramucirumab for second-line metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Ramucirumab",
+          "dosage": "8",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-018",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-018",
+      "name": "FOLFIRINOX",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "FOLFIRINOX for fit patients with metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "contraindications": [
+          "Age >75",
+          "Significant comorbidities"
+        ]
+      }
+    }
+  },
+  {
+    "id": "gi-colorectal-019",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-019",
+      "name": "Modified FOLFIRINOX",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Modified FOLFIRINOX with reduced toxicity for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Irinotecan",
+          "dosage": "150",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min",
+          "notes": "Reduced dose"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h",
+          "notes": "No bolus"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-020",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-020",
+      "name": "FOLFIRINOX + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "FOLFIRINOX with bevacizumab for fit patients with metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Irinotecan",
+          "dosage": "180",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-024",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-024",
+      "name": "5-FU/Leucovorin (sLV5FU2)",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Simplified LV5FU2 regimen for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-026",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-026",
+      "name": "5-FU + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "5-FU with bevacizumab for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-059",
+    "date": "2026-12-07",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "from": {
+      "id": "gi-colorectal-059",
+      "name": "Encorafenib + FOLFOX + Panitumumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Encorafenib with FOLFOX and panitumumab for BRAF V600E metastatic colorectal cancer (NCCN 3.2025, category 2B)",
+      "schedule": "Daily + q14d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Encorafenib",
+          "dosage": "300",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "drugClass": "targeted"
+        },
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2-5 minutes",
+          "notes": "Bolus"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2400",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "46 h"
+        },
+        {
+          "name": "Panitumumab",
+          "dosage": "6",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "BRAF V600E",
+          "status": "mutated",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-047",
+    "date": "2026-12-07",
+    "reason": "Irinotecan 180 mg/m² + panitumumab 6 mg/kg la 14 zile. Irinotecan + panitumumab la 14 zile (panitumumab se dă la 2 săptămâni).",
+    "from": {
+      "id": "gi-colorectal-047",
+      "name": "Irinotecan + Panitumumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Irinotecan with panitumumab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "350",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Panitumumab",
+          "dosage": "6",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-012",
+    "date": "2026-12-07",
+    "reason": "CAPOX + panitumumab: panitumumab 9 mg/kg la 21 de zile.",
+    "from": {
+      "id": "gi-colorectal-012",
+      "name": "CAPEOX + Panitumumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "CAPEOX with panitumumab for KRAS/NRAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "130",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Capecitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "PO",
+          "day": "Days 1-14",
+          "drugClass": "chemotherapy",
+          "notes": "Twice daily with food"
+        },
+        {
+          "name": "Panitumumab",
+          "dosage": "6",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS/NRAS/BRAF",
+          "status": "wild-type",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-048",
+    "date": "2026-12-07",
+    "reason": "Bevacizumab 7,5 mg/kg la 21 de zile (RCP Avastin).",
+    "from": {
+      "id": "gi-colorectal-048",
+      "name": "Irinotecan + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Irinotecan with bevacizumab for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 12,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "350",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-023",
+    "date": "2026-12-07",
+    "reason": "Roswell Park: 5-FU bolus la 1 h de la începerea leucovorinului.",
+    "from": {
+      "id": "gi-colorectal-023",
+      "name": "5-FU/Leucovorin (Roswell Park)",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "5-FU/Leucovorin Roswell Park regimen for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Weekly x 6, then 2 weeks off",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Leucovorin",
+          "dosage": "500",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "500",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "1 h",
+          "notes": "Start 1 hour after leucovorin"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-025",
+    "date": "2026-12-07",
+    "reason": "Schema Mayo: zilele 1–5 la 28 de zile. Schema Mayo: zilele 1–5.",
+    "from": {
+      "id": "gi-colorectal-025",
+      "name": "5-FU/Leucovorin (Weekly)",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Weekly 5-FU/Leucovorin for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Weekly",
+      "cycles": 24,
+      "drugs": [
+        {
+          "name": "Leucovorin",
+          "dosage": "20",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "425",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "notes": "Daily x 5, repeat weekly"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-030",
+    "date": "2026-12-07",
+    "reason": "Trifluridină/tipiracil: maximum 80 mg pe priză (RCP Lonsurf).",
+    "from": {
+      "id": "gi-colorectal-030",
+      "name": "Trifluridine + Tipiracil",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "third-line",
+      "description": "Trifluridine/tipiracil for refractory metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q28d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Trifluridine + Tipiracil",
+          "dosage": "35",
+          "unit": "mg/m²",
+          "route": "PO",
+          "day": "Days 1-5, 8-12",
+          "drugClass": "chemotherapy",
+          "notes": "Twice daily within 1 hour of eating"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-031",
+    "date": "2026-12-07",
+    "reason": "Trifluridină/tipiracil: maximum 80 mg pe priză (RCP Lonsurf).",
+    "from": {
+      "id": "gi-colorectal-031",
+      "name": "Trifluridine + Tipiracil + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "third-line",
+      "description": "Trifluridine/tipiracil with bevacizumab for refractory metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q28d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Trifluridine + Tipiracil",
+          "dosage": "35",
+          "unit": "mg/m²",
+          "route": "PO",
+          "day": "Days 1-5, 8-12",
+          "drugClass": "chemotherapy",
+          "notes": "Twice daily within 1 hour of eating"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Days 1, 15",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-033",
+    "date": "2026-12-07",
+    "reason": "CheckMate 8HW: nivolumab 240 mg doză fixă. CheckMate 8HW: întreținerea în notă. CheckMate 8HW.",
+    "from": {
+      "id": "gi-colorectal-033",
+      "name": "Nivolumab + Ipilimumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Nivolumab with ipilimumab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d for 4 cycles, then nivolumab q14d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Nivolumab",
+          "dosage": "3",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Ipilimumab",
+          "dosage": "1",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "administrationDuration": "90 min",
+          "notes": "For first 4 cycles only"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "MSI/MMR Status",
+          "status": "high",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-032",
+    "date": "2026-12-07",
+    "reason": "Notă nivolumab (CheckMate 8HW).",
+    "from": {
+      "id": "gi-colorectal-032",
+      "name": "Nivolumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Nivolumab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Nivolumab",
+          "dosage": "240",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "administrationDuration": "30 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "MSI/MMR Status",
+          "status": "high",
+          "required": true,
+          "testingMethod": "IHC/PCR"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-037",
+    "date": "2026-12-07",
+    "reason": "DESTINY-CRC02: 5,4 mg/kg.",
+    "from": {
+      "id": "gi-colorectal-037",
+      "name": "Fam-trastuzumab deruxtecan",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "third-line",
+      "description": "Fam-trastuzumab deruxtecan for HER2-amplified (IHC 3+) metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Trastuzumab deruxtecan",
+          "dosage": "6.4",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min",
+          "notes": "Monitor for ILD/pneumonitis"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "HER2",
+          "status": "amplified",
+          "required": true,
+          "testingMethod": "IHC 3+"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-060",
+    "date": "2026-12-07",
+    "reason": "Adagrasib + panitumumab: notă despre perechea din studiu.",
+    "from": {
+      "id": "gi-colorectal-060",
+      "name": "Adagrasib + Panitumumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Adagrasib with panitumumab for KRAS G12C metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Daily + q14d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Adagrasib",
+          "dosage": "600",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily",
+          "drugClass": "targeted",
+          "notes": "With food"
+        },
+        {
+          "name": "Panitumumab",
+          "dosage": "6",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS G12C",
+          "status": "mutated",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-061",
+    "date": "2026-12-07",
+    "reason": "Sotorasib: cu sau fără alimente.",
+    "from": {
+      "id": "gi-colorectal-061",
+      "name": "Sotorasib + Panitumumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Sotorasib with panitumumab for KRAS G12C metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Daily + q14d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Sotorasib",
+          "dosage": "960",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "drugClass": "targeted",
+          "notes": "Without food"
+        },
+        {
+          "name": "Panitumumab",
+          "dosage": "6",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "60 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS G12C",
+          "status": "mutated",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-042",
+    "date": "2026-12-07",
+    "reason": "Entrectinib: cu sau fără alimente.",
+    "from": {
+      "id": "gi-colorectal-042",
+      "name": "Entrectinib",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Entrectinib for NTRK gene fusion-positive metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Entrectinib",
+          "dosage": "600",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "drugClass": "targeted",
+          "notes": "With food"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "NTRK gene fusion",
+          "status": "positive",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-044",
+    "date": "2026-12-07",
+    "reason": "Selpercatinib: cu sau fără alimente.",
+    "from": {
+      "id": "gi-colorectal-044",
+      "name": "Selpercatinib",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Selpercatinib for RET gene fusion-positive metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Selpercatinib",
+          "dosage": "160",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily",
+          "drugClass": "targeted",
+          "notes": "Without food (2h before or 1h after meals)"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "RET gene fusion",
+          "status": "positive",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-043",
+    "date": "2026-12-07",
+    "reason": "Repotrectinib ca la plămân (RCP).",
+    "from": {
+      "id": "gi-colorectal-043",
+      "name": "Repotrectinib",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "description": "Repotrectinib for NTRK gene fusion-positive metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "Daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Repotrectinib",
+          "dosage": "160",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Daily",
+          "drugClass": "targeted",
+          "notes": "With food"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "NTRK gene fusion",
+          "status": "positive",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-007",
+    "date": "2026-12-07",
+    "reason": "KEYNOTE-590: 5-FU 800 mg/m²/zi × 5 zile. Duratele completate. Cisplatină 2 h în 1000 mL.",
+    "from": {
+      "id": "gi-007",
+      "name": "Pembrolizumab + Cisplatin + 5-FU",
+      "subtype": "Esophageal/GEJ",
+      "category": "advanced",
+      "description": "1L squamous esophageal cancer, PD-L1 CPS ≥10 (KEYNOTE-590, NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "80",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "notes": "Pre/post-hydration required"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "800",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-5",
+          "administrationDuration": "120 h"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-008",
+    "date": "2026-12-07",
+    "reason": "FLOT: 5-FU 2600 mg/m² în 24 h din ziua 1. Leucovorin în 2 h. Docetaxel în 500 mL.",
+    "from": {
+      "id": "gi-008",
+      "name": "FLOT",
+      "subtype": "Gastric",
+      "category": "neoadjuvant",
+      "description": "Perioperative gastric/GEJ adenocarcinoma (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "q14d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Docetaxel",
+          "dosage": "50",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "1 h"
+        },
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Leucovorin",
+          "dosage": "200",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1"
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "2600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-2",
+          "administrationDuration": "24 h"
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "PO",
+          "timing": "12, 3, 1 hours prior",
+          "category": "corticosteroid",
+          "indication": "Docetaxel premedication",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-014",
+    "date": "2026-12-07",
+    "reason": "Cisplatină în 1 h.",
+    "from": {
+      "id": "gi-014",
+      "name": "Durvalumab + Gemcitabine + Cisplatin",
+      "subtype": "Biliary",
+      "category": "advanced",
+      "description": "1L advanced biliary tract cancer (TOPAZ-1, NCCN 3.2025/ESMO 2024)",
+      "schedule": "q21d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Durvalumab",
+          "dosage": "1500",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Gemcitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1,8",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "25",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1,8",
+          "notes": "Pre/post-hydration required"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-018",
+    "date": "2026-12-07",
+    "reason": "STRIDE: ciclu de 28 de zile. STRIDE: tremelimumab 60 min, înaintea durvalumabului. STRIDE: durvalumab 60 min.",
+    "from": {
+      "id": "gi-018",
+      "name": "Durvalumab + Tremelimumab",
+      "subtype": "HCC",
+      "category": "advanced",
+      "description": "1L unresectable hepatocellular carcinoma (HIMALAYA, NCCN 3.2025)",
+      "schedule": "Single dose + q4w",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Tremelimumab",
+          "dosage": "300",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1 cycle 1 only",
+          "notes": "Single dose"
+        },
+        {
+          "name": "Durvalumab",
+          "dosage": "1500",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "notes": "Every 4 weeks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-019",
+    "date": "2026-12-07",
+    "reason": "Sorafenib: nota ca în RCP.",
+    "from": {
+      "id": "gi-019",
+      "name": "Sorafenib",
+      "subtype": "HCC",
+      "category": "advanced",
+      "description": "1L advanced hepatocellular carcinoma (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "Daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Sorafenib",
+          "dosage": "400",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily",
+          "notes": "Take on empty stomach"
         }
       ]
     }

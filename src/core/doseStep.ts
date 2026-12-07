@@ -81,7 +81,7 @@ export function plannedCumulative(
   const planned: Record<string, number> = {};
   (lines || []).forEach((S) => {
     const k = cumulativeKey(S.drug.name);
-    if (!k || S.pendingChoice || !(S.finalDose > 0) || S.drug.unit === "AUC") return;
+    if (!k || S.selected === false || S.pendingChoice || !(S.finalDose > 0) || S.drug.unit === "AUC") return;
     // D4 (O14, confirmed 04.12.2026): bleomycin counts in absolute units, as everywhere else.
     const abs = CUMULATIVE_DRUGS.find((c) => c.key === k)?.abs;
     // fiecare administrare din ciclu (etapa 6: bleomicina în zilele 2, 9, 16)
@@ -164,7 +164,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   if (!d.cnp) return { ok: false, error: "Vă rugăm să introduceți CNP-ul pacientului" };
   if (!d.fullName) return { ok: false, error: "Vă rugăm să introduceți numele pacientului" };
   if (!g.computed.length) return { ok: false, error: "Nu există calcule de doze disponibile" };
-  const pending = g.computed.filter((q) => q.pendingChoice).map((q) => dn(q.drug.name));
+  const pending = g.computed.filter((q, k) => q.pendingChoice && g.shown?.[k]?.selected !== false).map((q) => dn(q.drug.name));
   if (pending.length) return { ok: false, error: `Alegeți doza pentru: ${pending.join(", ")}, înainte de a genera fișa` };
   if (g.stale)
     return {
@@ -173,7 +173,11 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     };
   const pv = validatePatientSafe(d);
   if (!pv.isValid) return { ok: false, error: "Datele pacientului au erori. Corectează-le în pasul „Date pacient”." };
-  const missing = (g.shown || []).filter((q) => q.selected !== false && !(Number(q.finalDose) > 0)).map((q) => dn(q.drug.name));
+  // „Nu se administrează” (07.12.2026): medicamentul omis de medic nu se verifică și nu apare pe fișă.
+  const given = (g.shown || []).filter((q) => q.selected !== false);
+  if (Array.isArray(g.shown) && g.shown.length && !given.length)
+    return { ok: false, error: "Toate medicamentele sunt marcate „Nu se administrează”. Debifați cel puțin un medicament pentru a genera fișa." };
+  const missing = given.filter((q) => !(Number(q.finalDose) > 0)).map((q) => dn(q.drug.name));
   if (missing.length)
     return { ok: false, error: `Doză lipsă sau 0 pentru: ${missing.join(", ")}. Completează datele pacientului (creatinină, greutate, înălțime).` };
   // zilele 8/15: doza lipsă sau 0 oprește generarea, ca la ziua 1
@@ -182,7 +186,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   if (missingExtra.length) return { ok: false, error: `Doză lipsă sau 0 pentru: ${missingExtra.join(", ")}. Completează doza în pasul dozelor.` };
   const cx = { bsa: g.bsa, weight: g.weight, crcl: g.crcl, schedule: g.regimen.schedule };
   const over = [
-    ...(g.shown || []).filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name)),
+    ...given.filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name)),
     ...extraLines.filter(({ q }) => finalDoseAlert(q, cx)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`),
   ];
   // H1, H3, H5 (auditul terț, 06.12.2026): avertismentele grave ale datelor pacientului cer confirmare
@@ -214,7 +218,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     },
     regimen: g.regimen,
     calculatedDrugs: Array.isArray(g.shown)
-      ? g.shown.map((q) => ({
+      ? given.map((q) => ({
           name: q.drug.name,
           ...q.drug,
           calculatedDose: q.calculatedDose,

@@ -13,7 +13,11 @@
     const O = window.__oracle, C = window.__core.proposal;
     const R = mkRng(seed * 7919 + 13);
     const pick = (a) => a[Math.floor(R() * a.length)];
-    const regs = window.__oracle.Ln.flatMap((c) => c.regimens).filter((_, i) => i % 9 === 0);
+    // Schemele al căror interval s-a schimbat prin decizia medicului (regimen-changes.json; ex. 00721a,
+    // 28 → 21 de zile, 07.12.2026) propun altă dată, intenționat: nu intră în comparația exactă.
+    const now = new Map(window.__core.data.CANCER_TYPES.flatMap((c) => c.regimens).map((r) => [r.id, r]));
+    const sameInterval = (r) => now.has(r.id) && now.get(r.id).schedule === r.schedule && now.get(r.id).cycleLength === r.cycleLength;
+    const regs = window.__oracle.Ln.flatMap((c) => c.regimens).filter((r, i) => i % 9 === 0 && sameInterval(r));
     const people = ["Popescu Ion", "popescu  ion", "Ionescu Maria", "Stan Ana", "Ștefan Pop"];
     const days = ["2026-12-04", "2026-12-05", "2026-12-07", "2026-12-25", "2026-12-28", "2027-01-02", "2026-02-30", "x"];
     const stats = {}, fails = {};

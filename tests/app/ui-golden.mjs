@@ -51,6 +51,12 @@ const RENAL_EXPECT = {
     1: [/^Atenție: la clearance-ul creatininei de 49,3 mL\/min datele din aplicație indică o reducere de 25%/],
   },
 };
+// Schemele redenumite prin decizie (regimen-changes.json, de ex. „TCPH (Adjuvant HER2+)” →
+// „TCPH (Neoadjuvant HER2+)”, 07.12.2026): în protocolul programării apare numele nou.
+const CUR_NAMES = new Map(JSON.parse(fs.readFileSync(path.join(root, "src/core/data/regimens.json"), "utf8")).flatMap((g) => g.regimens.map((r) => [r.id, r.name])));
+const RENAMES = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/regimen-changes.json"), "utf8"))
+  .filter((c) => c.from && CUR_NAMES.get(c.id) && c.from.name !== CUR_NAMES.get(c.id))
+  .map((c) => [c.from.name + " [", CUR_NAMES.get(c.id) + " ["]);
 /** Diferențele decise, aplicate pe ambele părți. */
 function accepted(x, renal = false) {
   const walk = (v, key) => {
@@ -64,6 +70,7 @@ function accepted(x, renal = false) {
       if (/^\d{13}-[a-z0-9]{5}$/.test(v)) return v.slice(0, 14) + "*";
       // id-ul programării propuse: „c” + ceas + 4 caractere aleatoare
       if (/^c[a-z0-9]{8}[a-z0-9]{4}$/.test(v) && key === "id") return v.slice(0, 9) + "*";
+      if (key === "prot") return RENAMES.reduce((t, [a, b]) => (t.startsWith(a) ? b + t.slice(a.length) : t), v);
       return v;
     }
     if (Array.isArray(v)) return v.map((e) => walk(e, key));

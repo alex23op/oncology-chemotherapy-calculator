@@ -72,9 +72,11 @@ describe("Textele clinice în română (partea 1)", () => {
 describe("Textele clinice în română (partea 2, etapa 5, L7)", () => {
   it("acoperă exact avertismentele, programul, notele și descrierile din date", () => {
     const set = (xs: unknown[]) => new Set(xs.filter((x): x is string => typeof x === "string" && !!x));
-    expect(new Set(Object.keys(CLINICAL_TEXT_RO.schedules!))).toEqual(set(regimens.map((r) => r.schedule)));
-    expect(new Set(Object.keys(CLINICAL_TEXT_RO.regimenDescriptions!))).toEqual(set(regimens.map((r) => r.description)));
-    expect(new Set(Object.keys(CLINICAL_TEXT_RO.drugNotes!))).toEqual(set(regimens.flatMap((r) => r.drugs).map((d) => d.notes)));
+    // și formele vechi ale schemelor schimbate (07.12.2026): fișele salvate înainte se retipăresc în română
+    const all = [...regimens, ...REGIMEN_CHANGES.flatMap((c) => (c.from ? [c.from] : []))];
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.schedules!))).toEqual(set(all.map((r) => r.schedule)));
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.regimenDescriptions!))).toEqual(set(all.map((r) => r.description)));
+    expect(new Set(Object.keys(CLINICAL_TEXT_RO.drugNotes!))).toEqual(set(all.flatMap((r) => r.drugs).map((d) => d.notes)));
     expect(new Set(Object.keys(CLINICAL_TEXT_RO.limitWarnings!))).toEqual(set(Object.values(DRUG_LIMITS).map((l) => (l as { warnings?: string }).warnings)));
   });
   it("păstrează corecturile utilizatorului (06.12.2026) și regula aplicată uniform", () => {

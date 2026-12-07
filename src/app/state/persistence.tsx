@@ -227,7 +227,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
     setLoadCount((n) => n + 1);
     localStorage.removeItem(FORM_KEY);
     setHasPersistedData(false);
-    toast.success("Toate datele au fost șterse. Puteți începe un nou caz.");
+    toast.success("Fișă nouă: datele fișei curente au fost șterse. Pacienții salvați și programările rămân.");
   };
   const markSessionComplete = () => {
     dispatch({ type: "MARK_SESSION_COMPLETE" });

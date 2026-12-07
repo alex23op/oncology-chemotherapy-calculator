@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Info } from "lucide-react";
+import { FilePlus2, Info } from "lucide-react";
 import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
 import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
@@ -66,11 +66,49 @@ function SavedValues({ p }: { p: SavedPatient }) {
   );
 }
 
-function WizardContent() {
+/**
+ * „Fișă nouă” (decizia din 07.12.2026): după confirmare se șterg datele pacientului, schema, premedicația
+ * și dozele fișei curente; pacienții salvați, fișele salvate și programările rămân.
+ */
+function NewSheetButton({ onConfirm, testId }: { onConfirm: () => void; testId: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)} data-testid={testId}>
+        <FilePlus2 className="h-4 w-4 mr-1" aria-hidden="true" />
+        Fișă nouă
+      </Button>
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogContent data-testid="confirm-new-sheet">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Începeți o fișă nouă?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Se șterg datele pacientului, schema, premedicația și dozele din fișa curentă. Pacienții salvați și programările rămân.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="new-sheet-cancel">Renunț</AlertDialogCancel>
+            <AlertDialogAction
+              data-testid="new-sheet-ok"
+              onClick={() => {
+                setOpen(false);
+                onConfirm();
+              }}
+            >
+              Fișă nouă
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  );
+}
+
+function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
   const { t } = useTranslation();
   const { autoJumpEnabled } = useSmartNav();
   const { goTo, activeStepId } = useWizard();
-  const { state, setPatientData, setRegimenData, setSupportiveData, setDoseData, loadCount, markSessionComplete } = usePersistence();
+  const { state, setPatientData, setRegimenData, setSupportiveData, setDoseData, loadCount, markSessionComplete, resetAllData } = usePersistence();
   // O23: datele pacientului vin doar din formular (starea salvată); pagina nu le mai scrie înapoi.
   const [formKey, setFormKey] = useState(0);
   const [addToScheduler, setAddToScheduler] = useState(true);
@@ -551,6 +589,14 @@ function WizardContent() {
     if (r) savePatients(upsertPatient(loadPatients(), r));
   };
 
+  const newSheet = () => {
+    resetAllData();
+    apptRef.current = undefined;
+    linkCycle.current = null;
+    setParams({}, { replace: true });
+    onNewSheet();
+  };
+
   const pd = state.patientData;
   // intervalul ales prin variantă (pembrolizumab 400 mg → 42 de zile), din dozele pacientului curent
   const work = state.doseWork && regimen && state.doseWork.key === doseWorkKey(pd, regimen.id) ? state.doseWork : undefined;
@@ -559,6 +605,9 @@ function WizardContent() {
 
   return (
     <main className="container mx-auto px-4 py-6 space-y-6">
+      <div className="flex justify-end">
+        <NewSheetButton testId="new-sheet" onConfirm={newSheet} />
+      </div>
       <Stepper />
       <Section id="patient" title={t("wizard.steps.patient", { defaultValue: "Patient data" })}>
         <StepBoundary name="Date pacient">
@@ -675,6 +724,7 @@ function WizardContent() {
           <ReviewStep
             sheet={sheet}
             hasRegimen={!!regimen}
+            newSheetButton={<NewSheetButton testId="new-sheet-review" onConfirm={newSheet} />}
             onDone={() => {
               markSessionComplete();
               setTimeout(() => goTo("patient"), 100);
@@ -739,6 +789,7 @@ function cycleDependent(regimen: { drugs?: { dosage?: unknown; variants?: { cycl
 
 export default function Calculator() {
   const { t } = useTranslation();
+  const [session, setSession] = useState(0);
   const steps = [
     {
       id: "patient",
@@ -768,8 +819,9 @@ export default function Calculator() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <WizardProvider steps={steps} initialStepId="patient">
-        <WizardContent />
+      {/* „Fișă nouă”: pagina pornește din nou de la pasul 1, cu formularul gol */}
+      <WizardProvider key={session} steps={steps} initialStepId="patient">
+        <WizardContent onNewSheet={() => setSession((n) => n + 1)} />
       </WizardProvider>
     </div>
   );

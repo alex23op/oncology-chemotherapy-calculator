@@ -180,3 +180,17 @@ sugerează și avertizează (avertismente și confirmări, nu blocări). Fiecare
 7. **Rămân neschimbate** (decizia utilizatorului): M1, M2, M3, M4, M6 (fișa are deja semnăturile
    medicului, asistentului și farmacistului; fără versiune pe fișă), L1, L3 (CNP-ul complet în
    numele fișierului Word), L5. M5 și L2: doar documentate (ETAPA-6.md).
+
+## Verificarea schemelor, release 1 (07.12.2026)
+
+Detaliile, schemă cu schemă: [ETAPA-VERIFICARE-SCHEME.md](ETAPA-VERIFICARE-SCHEME.md).
+
+1. **117 scheme corectate** după tabelul „Verificare scheme” (doze, unități, intervale, diluții,
+   durate, note, descrieri, ordinea pe fișă). Carboplatina în 60 de minute peste tot.
+2. **Doza maximă din RCP** (tisotumab 200 mg, enfortumab 125 mg, dactinomicină 2 mg,
+   trifluridină/tipiracil 80 mg) și **capecitabina** (doza pe priză × 2 față de 2500 mg/m²/zi):
+   avertismente, ca celelalte limite.
+3. **„Fișă nouă”**: șterge tot ce ține de fișa curentă (pacient, schemă, premedicație, doze), după
+   confirmare; pacienții salvați și programările rămân.
+4. **„Nu se administrează”**: medicamentul omis, după confirmare, nu apare deloc pe fișă și nu
+   blochează generarea.

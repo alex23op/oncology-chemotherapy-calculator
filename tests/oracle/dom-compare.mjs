@@ -347,7 +347,9 @@ const CHANGED_NAMES = new Set(
   JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/regimens.json"), "utf8"))
     .flatMap((g) => g.regimens)
     .filter((r) => CHANGED_IDS.has(r.id))
-    .map((r) => r.name),
+    .map((r) => r.name)
+    // și numele vechi ale schemelor redenumite prin decizie (07.12.2026)
+    .concat(JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/regimen-changes.json"), "utf8")).map((c) => c.from?.name).filter(Boolean)),
 );
 function withoutChangedRegimens(lines) {
   const out = [];
@@ -382,17 +384,48 @@ function withoutBlock(lines, head, text) {
   return out;
 }
 
+// Release 1 (07.12.2026): butoanele noi „Fișă nouă” și bifele „Nu se administrează” (verificate în
+// tests/app/release1.mjs) se scot din ecranul nou; antetul cardului de doză are un spațiu în plus (gap-3).
+function withoutRelease1(lines) {
+  let out = withoutBlock(lines, /^\s*div\.flex\.justify-end$/, 'data-testid="new-sheet"');
+  out = withoutBlock(out, /data-testid="new-sheet-review"/, '"Fișă nouă"').filter((l) => !/data-testid="new-sheet-review"/.test(l));
+  out = withoutBlock(out, /^\s*label\.cursor-pointer/, '"Nu se administrează"');
+  return out.map((l) => l.replace(/^(\s*div\.flex)\.gap-3(\.items-center\.justify-between\.mb-3)$/, "$1$2"));
+}
+
+// Ecranele cu scheme schimbate prin decizie (de ex. step4_carbo: paclitaxel înaintea carboplatinei,
+// carboplatina în 60 min, 07.12.2026): lista exactă a diferențelor, revizuită, în dom-decided.json.
+// Orice altă diferență rămâne eșec. Refacere: DOM_DECIDED_WRITE=1 npm run test:dom
+const DECIDED_FILE = path.join(ROOT, "tests/oracle/dom-decided.json");
+const DECIDED = fs.existsSync(DECIDED_FILE) ? JSON.parse(fs.readFileSync(DECIDED_FILE, "utf8")) : {};
+const decidedNew = {};
+function lineDiff(x, y) {
+  const L = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < x.length || j < y.length) {
+    if (i < x.length && j < y.length && x[i] === y[j]) (i++, j++);
+    else if (j < y.length && (i === x.length || L[i][j + 1] >= L[i + 1][j])) out.push(`+${j} ${y[j++]}`);
+    else out.push(`-${i} ${x[i++]}`);
+  }
+  return out;
+}
+
 let failed = 0;
 for (const name of ONLY.length ? ONLY : Object.keys(SCREENS)) {
   const [a, b] = [
     withoutChangedRegimens(applyAccepted(name, withoutM2(name, await capture(ORACLE, name)))),
-    withoutChangedRegimens(withoutVolumeChoice(await capture(NEW, name))),
+    withoutChangedRegimens(withoutRelease1(withoutVolumeChoice(await capture(NEW, name)))),
   ];
   const outDir = path.join(ROOT, ".build/dom");
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, name + ".oracle.txt"), a.join("\n"));
   fs.writeFileSync(path.join(outDir, name + ".new.txt"), b.join("\n"));
-  if (a.join("\n") === b.join("\n")) console.log("identic   ", name, `(${a.length} linii)`);
+  const dd = a.join("\n") === b.join("\n") ? null : lineDiff(a, b);
+  if (dd) decidedNew[name] = dd;
+  if (!dd) console.log("identic   ", name, `(${a.length} linii)`);
+  else if (JSON.stringify(DECIDED[name] || null) === JSON.stringify(dd) || process.env.DOM_DECIDED_WRITE) console.log("decis     ", name, `(${dd.length} linii diferite, dom-decided.json)`);
   else {
     failed++;
     let i = 0;
@@ -402,4 +435,5 @@ for (const name of ONLY.length ? ONLY : Object.keys(SCREENS)) {
       console.log(`  ${a[k] === b[k] ? " " : "≠"} acum:  ${a[k] ?? "—"}\n  ${a[k] === b[k] ? " " : "≠"} nou:   ${b[k] ?? "—"}`);
   }
 }
+if (process.env.DOM_DECIDED_WRITE) fs.writeFileSync(DECIDED_FILE, JSON.stringify(decidedNew, null, 1) + "\n");
 process.exit(failed ? 1 : 0);

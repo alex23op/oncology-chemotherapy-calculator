@@ -35,12 +35,20 @@
   "strict.scheduler.days.2026-12-10.cards.0: + ⚠ O fișă legată de programare este pe alt nume: dozele nu sunt adunate la cumulative. Verifică pacientul."
  ],
  "form-restore-3h-vault-v2": [
+  "strict.form.doseScreen: + Fișă nouă",
   "strict.form.doseScreen: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.",
-  "strict.form.doseScreen: + "
+  "strict.form.doseScreen: + ",
+  "strict.form.doseScreen: + Nu se administrează",
+  "strict.form.doseScreen: + Nu se administrează",
+  "strict.form.doseScreen: + Nu se administrează"
  ],
  "form-restore-3h-original": [
+  "strict.form.doseScreen: + Fișă nouă",
   "strict.form.doseScreen: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.",
-  "strict.form.doseScreen: + "
+  "strict.form.doseScreen: + ",
+  "strict.form.doseScreen: + Nu se administrează",
+  "strict.form.doseScreen: + Nu se administrează",
+  "strict.form.doseScreen: + Nu se administrează"
  ],
  "profile-vault-v2-corrupt-entry": [
   "strict.scheduler.days.2026-11-06.cards.0: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.",

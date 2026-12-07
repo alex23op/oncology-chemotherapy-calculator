@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES } from "../data";
+import { originalCancerTypes } from "../data";
 import { calculateRegimen } from "../dose";
 import { administrationsPerCycle } from "../text";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "../doseStep";
 import { diff, plain, readGolden, withoutO4 } from "./golden";
 
 const g = readGolden("engine/dose-step.json");
-const reg = (id: string) => CANCER_TYPES.flatMap((t) => t.regimens).find((r) => r.id === id)!;
+// comparația cu versiunea veche: schemele în forma veche (cele schimbate prin decizie revin la „from”)
+const ORIG = originalCancerTypes();
+const reg = (id: string) => ORIG.flatMap((t) => t.regimens).find((r) => r.id === id)!;
 const lines = (rid: string, pt: any, choices = {}) => calculateRegimen(reg(rid), { bsa: pt.bsa, weight: pt.w, age: pt.a, crcl: pt.c }, choices, 1);
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 // Same inputs as tests/oracle/gen-golden-dosestep.mjs
@@ -78,6 +80,7 @@ describe("dose step equals the oracle", () => {
 
   it("generate-sheet checks (in order) and sheet data", () => {
     const errors: string[] = [];
+    let omitted = 0;
     for (const c of g.gen) {
       const t = reg(c.input.t);
       const X = c.X ?? calculateRegimen(t, { bsa: 1.98, weight: 80, age: 60, crcl: 88.89 }, c.input.choices || {}, 1);
@@ -95,9 +98,17 @@ describe("dose step equals the oracle", () => {
       const wantMsgs = (c.messages as string[]).map((m) => m.replace(" sau salvează din nou dozele înainte", " înainte"));
       diff(messages, wantMsgs, `${c.label} messages`, errors);
       diff(confirms, c.confirms, `${c.label} confirms`, errors);
-      diff(plain(r.ok ? r.sheet : null), c.sheet, `${c.label} sheet`, errors);
+      // „Nu se administrează” (decizia din 07.12.2026): medicamentul debifat nu mai apare pe fișă
+      let want = c.sheet;
+      if (want && Array.isArray(shown) && shown.some((q: any) => q.selected === false)) {
+        want = clone(want);
+        want.calculatedDrugs = want.calculatedDrugs.filter((_: unknown, k: number) => shown[k].selected !== false);
+        omitted++;
+      }
+      diff(plain(r.ok ? r.sheet : null), want, `${c.label} sheet`, errors);
     }
     expect(errors).toEqual([]);
+    expect(omitted).toBeGreaterThan(0);
   });
 
   it("keys and effective BSA", () => {
