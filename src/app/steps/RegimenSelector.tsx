@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { CANCER_TYPES, clinicalText, drugDisplayName } from "@/core/data";
+import { unitText } from "@/core/sheetView";
 import type { Regimen } from "@/core/types";
 
 const FAVORITES_KEY = "chemo-app-favorite-regimens";
@@ -123,7 +124,7 @@ const RegimenCard = memo(function RegimenCard({
         <div className="flex flex-wrap gap-1">
           {regimen.drugs.slice(0, 3).map((d, i) => (
             <Badge key={i} variant="outline" className="text-xs">
-              {drugDisplayName(d.name)} {d.dosage} {d.unit}
+              {drugDisplayName(d.name)} {d.dosage} {unitText(d.unit)}
               {d.day && ` (${clinicalText("days", d.day)})`}
             </Badge>
           ))}

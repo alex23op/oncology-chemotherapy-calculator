@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { clinicalText, drugDisplayName } from "@/core/data";
+import { unitText } from "@/core/sheetView";
 import { classifyEmetogenicRisk, RISK_LEVELS, type RiskLevel } from "@/core/emetogenic";
 import type { Drug } from "@/core/types";
 
@@ -92,7 +93,7 @@ export default function RiskCard({ drugs, onRiskLevelChange }: { drugs: Drug[]; 
                   <div className="flex items-center gap-2 mb-1">
                     <span className="font-medium">{drugDisplayName(d.drug.name)}</span>
                     <span className="text-sm text-muted-foreground">
-                      {d.drug.dosage} {d.drug.unit}
+                      {d.drug.dosage} {unitText(d.drug.unit)}
                     </span>
                   </div>
                   {d.notes && <p className="text-xs text-muted-foreground">{riskNote(d)}</p>}

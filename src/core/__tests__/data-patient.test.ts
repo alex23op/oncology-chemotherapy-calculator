@@ -38,6 +38,8 @@ describe("datele de referință, identice cu versiunea actuală", () => {
       "Bevacizumab.maxTotalMg=1500",
       'Cetuximab.maxPerCycle={"weekly":400,"q2w":500}',
       'Cetuximab.variantByProtocolDose=[{"below":500,"key":"weekly"},{"key":"q2w"}]',
+      "Cisplatin.perCycleTotal=true",
+      "Etoposide.perCycleTotal=true",
     ]);
     // drug-limits.json și limit-changes.json trebuie să spună același lucru (verificat pe
     // valorile de la încărcare, înaintea oricărui apel withOriginalLimits)

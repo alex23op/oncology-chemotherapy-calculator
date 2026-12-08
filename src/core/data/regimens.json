@@ -5314,7 +5314,7 @@
           {
             "name": "Etoposide",
             "dosage": "100",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "60 min",
@@ -5344,7 +5344,7 @@
           {
             "name": "Etoposide",
             "dosage": "100",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "60 min",
@@ -5389,7 +5389,7 @@
           {
             "name": "Ifosfamide",
             "dosage": "1200",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "2 h",

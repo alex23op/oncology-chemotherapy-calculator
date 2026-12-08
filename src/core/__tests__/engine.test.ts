@@ -147,6 +147,17 @@ function release1Exceeded(G: any, fd: number, cx: { bsa: number }): boolean | nu
   const x = fd - 0.05;
   if (G.drug.maxDoseMg) return x > G.drug.maxDoseMg;
   if (G.drug.name === "Capecitabine" && /twice daily|bid|de două ori/i.test(`${G.drug.day} ${G.drug.notes || ""}`)) return (2 * x) / cx.bsa > 2500;
+  // 08.12.2026: cisplatina și etopozidul, pe totalul ciclului (doza × zilele de administrare)
+  const cap = ({ Cisplatin: 100, Etoposide: 500 } as Record<string, number>)[G.drug.name];
+  if (cap && cx.bsa > 0) {
+    const m = /^\s*days?\s+(.+)$/i.exec(String(G.drug.day || ""));
+    let n = 0;
+    for (const p of m ? m[1].split(",") : []) {
+      const [a, b] = p.split(/[-–]/).map((t) => parseInt(t, 10));
+      n += b ? b - a + 1 : a ? 1 : 0;
+    }
+    return ((n || 1) * x) / cx.bsa > cap;
+  }
   return null;
 }
 
@@ -158,7 +169,8 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
   it("toate schemele × pacienții de test × dozele modificate", () => {
     const errors: string[] = [];
     let o1 = 0, m2 = 0, same = 0, pac = 0, o1calc = 0, lim = 0, r1 = 0;
-    const LIMITS_CHANGED = new Set(LIMIT_CHANGES.map((c) => c.drug));
+    // limitele schimbate la 05.12.2026 (newLimitExceeded); totalul pe ciclu din 08.12.2026 e în release1Exceeded
+    const LIMITS_CHANGED = new Set(LIMIT_CHANGES.filter((c) => c.date === "2026-12-05").map((c) => c.drug));
     for (const pt of patients) {
       const g = readGolden(`engine/${pt.id}.json`);
       for (const c of g.cases) {

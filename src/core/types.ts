@@ -86,6 +86,8 @@ export interface LimitInfo {
   maxTotalMg?: number;
   /** alegerea variantei de limită după doza din schemă (metotrexat, 05.12.2026) */
   variantByProtocolDose?: { unit?: string; below?: number; atMost?: number; key: string }[];
+  /** limita e pe totalul ciclului: doza × administrările din ciclu (cisplatină, etopozid; 08.12.2026) */
+  perCycleTotal?: boolean;
 }
 
 export interface DoseAlert {

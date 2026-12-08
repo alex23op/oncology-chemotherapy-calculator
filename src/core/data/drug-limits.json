@@ -24,7 +24,8 @@
     "renalAdjustment": {
       "crclThreshold": 60,
       "adjustment": "Reduce dose by 50% if CrCl 30-60 mL/min, avoid if <30 mL/min"
-    }
+    },
+    "perCycleTotal": true
   },
   "Carboplatin": {
     "maxPerCycle": 7,
@@ -147,7 +148,8 @@
   "Etoposide": {
     "maxPerCycle": 500,
     "unit": "mg/m²",
-    "warnings": "Monitor for secondary leukemia with prolonged use."
+    "warnings": "Monitor for secondary leukemia with prolonged use.",
+    "perCycleTotal": true
   },
   "Cyclophosphamide": {
     "maxPerCycle": 600,

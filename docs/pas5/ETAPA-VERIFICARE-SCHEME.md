@@ -215,6 +215,14 @@ data 2026-12-08):
 
 Numărul de cicluri din Mayo (24, la 28 de zile) a rămas neschimbat.
 
+A doua parte a răspunsurilor (08.12.2026):
+
+| Ce | Detalii |
+|---|---|
+| **Limita pe totalul ciclului** la cisplatină (100 mg/m²) și etopozid (500 mg/m²) | Doza pe administrare × numărul de administrări din ziua schemei („Days 1-5” → 5, „Days 1,8” → 2). BEP/EP standard (20 × 5 = 100; 100 × 5 = 500) nu avertizează; 25 mg/m²/zi × 5 = 125 avertizează, cu totalul în mesaj. `perCycleTotal` în `drug-limits.json` și `limit-changes.json`; `src/core/dose.ts` (`limitAlert`). Celelalte limite rămân pe administrare (gemcitabină, paclitaxel săptămânal, 5-FU în 46 h etc.: valorile lor sunt pe doză). |
+| Etopozidul din BEP/EP și ifosfamida din VeIP în mg/m²/zi | Ca cisplatina. **Mesna nu**: 240 mg/m² e doza pe priză (imediat înainte de ifosfamidă și la 4 și 8 ore), adică 720 mg/m² pe zi; „240 mg/m²/zi” ar fi greșit. |
+| Unitățile traduse în interfață | La „Calcul doze”, în lista de scheme și la riscul emetogen: „mg/m²/zi”, „unități” (ca pe fișă). |
+
 ## Teste
 
 - `src/core/__tests__/verificare-scheme.test.ts`: doza maximă din RCP, capecitabina × 2, eșantion din

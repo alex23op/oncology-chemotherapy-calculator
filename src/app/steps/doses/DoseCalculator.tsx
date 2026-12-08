@@ -31,6 +31,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
+import { unitText } from "@/core/sheetView";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
 import { describeCumulativeRow, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
@@ -461,7 +462,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 <div>
                   <h4 className={cn("font-medium", omitted && "line-through text-muted-foreground")}>{name(q)}</h4>
                   <p className="text-sm text-muted-foreground">
-                    {q.pendingChoice ? q.originalDosage : q.drug.dosage} {q.drug.unit}
+                    {q.pendingChoice ? q.originalDosage : q.drug.dosage} {unitText(q.drug.unit)}
                     {" • "}
                     {q.drug.route}
                     {q.drug.day && ` • ${clinicalText("days", q.drug.day)}`}
@@ -540,7 +541,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                         ? tr("doseCalculator.choice.rangeHint", "Doza are interval ({{min}}–{{max}} {{unit}}). Alegeți doza pentru acest pacient.", {
                             min: spec.min,
                             max: spec.max,
-                            unit: q.drug.unit,
+                            unit: unitText(q.drug.unit),
                           })
                         : tr("doseCalculator.choice.loadingHint", "Doză de încărcare și doză de întreținere. Alegeți doza pentru acest ciclu (ciclul {{cycle}}).", { cycle })}
                     </p>
@@ -551,7 +552,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           <Button key={o.id} type="button" size="sm" variant={on ? "default" : "outline"} onClick={() => choose(k, o.value)} aria-pressed={on}>
                             {tr(`doseCalculator.choice.${o.id}`, o.id)}
                             {": "}
-                            {o.value} {q.drug.unit}
+                            {o.value} {unitText(q.drug.unit)}
                             {spec.kind === "loading" &&
                               spec.suggestedId === o.id &&
                               ` (${tr("doseCalculator.choice.recommended", "recomandat pentru ciclul {{cycle}}", { cycle })})`}
@@ -576,7 +577,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     {q.pendingChoice ? (
                       <p className="mt-1 text-xs font-medium">{tr("doseCalculator.choice.pending", "Doză nealeasă")}</p>
                     ) : (
-                      <p className="mt-1 text-xs">{tr("doseCalculator.choice.chosen", "Doză aleasă: {{value}} {{unit}}", { value: q.drug.dosage, unit: q.drug.unit })}</p>
+                      <p className="mt-1 text-xs">{tr("doseCalculator.choice.chosen", "Doză aleasă: {{value}} {{unit}}", { value: q.drug.dosage, unit: unitText(q.drug.unit) })}</p>
                     )}
                   </div>
                 )}
@@ -685,7 +686,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     {q.extraAdministrations.map((x) => (
                       <div key={x.day} className="flex flex-wrap items-center gap-2 py-0.5">
                         <span>
-                          Ziua {x.day}: {x.dosage} {q.drug.unit} = {(x.calculatedDose ?? x.finalDose).toFixed(1)} mg calculat
+                          Ziua {x.day}: {x.dosage} {unitText(q.drug.unit)} = {(x.calculatedDose ?? x.finalDose).toFixed(1)} mg calculat
                         </span>
                         {editing ? (
                           <Input

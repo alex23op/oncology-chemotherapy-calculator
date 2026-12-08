@@ -115,5 +115,25 @@
     ],
     "date": "2026-12-05",
     "reason": "Limita după doza din schemă: 500 mg/m² doar la varianta la 2 săptămâni."
+  },
+  {
+    "drug": "Cisplatin",
+    "path": [
+      "perCycleTotal"
+    ],
+    "from": null,
+    "to": true,
+    "date": "2026-12-08",
+    "reason": "Limita pe ciclu se compară cu totalul ciclului (doza pe administrare × numărul de administrări din ziua schemei), nu cu o singură administrare. Decizia medicului din 08.12.2026. BEP/EP: 20 mg/m²/zi × 5 zile = 100 mg/m²; o doză de 25 mg/m²/zi × 5 = 125 mg/m² avertizează."
+  },
+  {
+    "drug": "Etoposide",
+    "path": [
+      "perCycleTotal"
+    ],
+    "from": null,
+    "to": true,
+    "date": "2026-12-08",
+    "reason": "Limita pe ciclu se compară cu totalul ciclului (doza pe administrare × numărul de administrări din ziua schemei), nu cu o singură administrare. Decizia medicului din 08.12.2026. BEP/EP: 100 mg/m²/zi × 5 zile = 500 mg/m²; 110 × 5 = 550 mg/m² avertizează."
   }
 ]

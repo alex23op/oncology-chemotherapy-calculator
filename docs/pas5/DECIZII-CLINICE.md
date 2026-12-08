@@ -196,3 +196,6 @@ Detaliile, schemă cu schemă: [ETAPA-VERIFICARE-SCHEME.md](ETAPA-VERIFICARE-SCH
    blochează generarea.
 5. **Completare (08.12.2026)**: Mayo (5-FU, leucovorin) și cisplatina din BEP/EP/VeIP în mg/m²/zi;
    paclitaxelul înaintea carboplatinei în cele două scheme de plămân cu nivolumab.
+6. **Limita pe totalul ciclului (08.12.2026)** la cisplatină și etopozid: doza × administrările din
+   ciclu („Days 1-5” → 5). Etopozidul din BEP/EP și ifosfamida din VeIP în mg/m²/zi (mesna rămâne pe
+   priză). Unitățile apar în română și în interfață („mg/m²/zi”, „unități”).

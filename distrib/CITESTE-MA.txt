@@ -55,8 +55,8 @@ nicio pregătire. Schimbările pe care le vedeți:
 Verificarea schemelor (07.12.2026, partea 1)
 - 117 scheme corectate după verificarea medicului: doze, unități, intervale, diluții, durate,
   note, descrieri și ordinea medicamentelor pe fișă. Carboplatina în 60 de minute peste tot; la 5-FU
-  în 46 de ore fișa scrie „doza totală, infuzor”. Dozele zilnice (cisplatina din BEP/EP/VeIP, 5-FU
-  și leucovorinul din schema Mayo) apar pe fișă în mg/m²/zi.
+  în 46 de ore fișa scrie „doza totală, infuzor”. Dozele zilnice (cisplatina și etopozidul din BEP/EP,
+  ifosfamida din VeIP, 5-FU și leucovorinul din schema Mayo) apar în mg/m²/zi.
 - Buton „Fișă nouă” (sus și la „Revizuire & Print”): după confirmare golește pacientul, schema,
   premedicația și dozele fișei curente. Pacienții salvați, fișele salvate și programările rămân.
 - „Nu se administrează” la fiecare medicament de la „Calcul doze”: după confirmare, medicamentul
@@ -64,6 +64,8 @@ Verificarea schemelor (07.12.2026, partea 1)
 - Avertismente noi: doza maximă din prospect (tisotumab 200 mg, enfortumab 125 mg, dactinomicină
   2 mg, trifluridină/tipiracil 80 mg pe priză); capecitabina comparată pe zi (doza pe priză × 2 față
   de 2500 mg/m²/zi); 5-FU bolus din schema Mayo comparat cu limita de bolus.
+- Cisplatina și etopozidul se compară cu limita pe ciclu pe totalul ciclului (doza pe zi × zilele de
+  administrare: BEP 20 mg/m²/zi × 5 = 100 mg/m²). Unitățile apar în română și la „Calcul doze”.
 
 Calcul doze și fișa
 - Aplicația este doar în română: numele medicamentelor, ziua și durata administrării, diluția,

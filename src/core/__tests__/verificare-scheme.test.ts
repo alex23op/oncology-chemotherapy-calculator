@@ -67,6 +67,33 @@ describe("Mayo (zilele 1-5, bolus): limita de bolus a 5-FU", () => {
   });
 });
 
+describe("cisplatină și etopozid: limita pe totalul ciclului (08.12.2026)", () => {
+  const P = { bsa: 2, weight: 80, crcl: 90 };
+  const drug = (id: string, n: string) => reg(id).drugs.find((x) => x.name === n) as Drug;
+  it("BEP: 20 mg/m²/zi × 5 = 100 nu depășește; 25 × 5 = 125 depășește, cu totalul în mesaj", () => {
+    expect(limitAlert(drug("gu-101", "Cisplatin"), 40, P)).toBeNull();
+    const a = limitAlert(drug("gu-101", "Cisplatin"), 50, P);
+    expect(a?.warning).toMatch(/^Doza calculată de Cisplatin pe ciclu \(5 administrări × 50\.0 mg = 250\.0 mg, adică 125\.0 mg\/m²\) depășește limita recomandată de 100 mg\/m²/);
+    expect(limitAlert(drug("gu-101", "Etoposide"), 200, P)).toBeNull();
+    expect(limitAlert(drug("gu-101", "Etoposide"), 220, P)).not.toBeNull();
+  });
+  it("cu doza finală modificată la generarea fișei; rotunjirea nu e depășire", () => {
+    const c = { ...P, schedule: reg("gu-101").schedule } as never;
+    expect(finalDoseAlert({ drug: drug("gu-101", "Cisplatin"), finalDose: 44 }, c)?.warning).toMatch(/^Doza calculată de Cisplatin pe ciclu \(5 administrări × 44\.0 mg = 220\.0 mg, adică 110\.0 mg\/m²\)/);
+    expect(finalDoseAlert({ drug: drug("gu-101", "Cisplatin"), finalDose: 40.04 }, c)).toBeNull();
+  });
+  it("zilele 1 și 8 se adună; o singură zi rămâne ca înainte", () => {
+    expect(limitAlert(drug("gi-014", "Cisplatin"), 100, P)).toBeNull();
+    expect(limitAlert(drug("gi-014", "Cisplatin"), 102, P)).not.toBeNull();
+    const single = CANCER_TYPES.flatMap((t) => t.regimens).flatMap((r) => r.drugs).find((d) => d.name === "Cisplatin" && /^Day 1$/.test(d.day))!;
+    expect(limitAlert(single, 200, P)).toBeNull();
+    expect(limitAlert(single, 202, P)).not.toBeNull();
+  });
+  it("regulile vechi (withOriginalLimits) nu cunosc totalul pe ciclu", () => {
+    expect(withOriginalLimits(() => limitAlert(drug("gu-101", "Cisplatin"), 50, P))).toBeNull();
+  });
+});
+
 describe("datele corectate (eșantion)", () => {
   const drug = (id: string, n: string, i = 0) => reg(id).drugs.filter((d) => d.name === n)[i];
   it("dozele și unitățile decise", () => {
@@ -80,8 +107,10 @@ describe("datele corectate (eșantion)", () => {
     expect(drug("gi-007", "5-Fluorouracil").unit).toBe("mg/m²/day");
     expect(drug("00419a", "Carboplatin").dosage).toBe("AUC2");
     // 08.12.2026: dozele zilnice din Mayo, BEP, EP, VeIP în mg/m²/zi
-    for (const [id, n] of [["gi-colorectal-025", "5-Fluorouracil"], ["gi-colorectal-025", "Leucovorin"], ["gu-101", "Cisplatin"], ["gu-102", "Cisplatin"], ["nccn-gu-101", "Cisplatin"]])
+    for (const [id, n] of [["gi-colorectal-025", "5-Fluorouracil"], ["gi-colorectal-025", "Leucovorin"], ["gu-101", "Cisplatin"], ["gu-102", "Cisplatin"], ["nccn-gu-101", "Cisplatin"], ["gu-101", "Etoposide"], ["gu-102", "Etoposide"], ["nccn-gu-101", "Ifosfamide"]])
       expect(drug(id, n).unit, id).toBe("mg/m²/day");
+    // mesna: 240 mg/m² e doza pe priză (de 3 ori pe zi), rămâne mg/m²
+    expect(drug("nccn-gu-101", "Mesna").unit).toBe("mg/m²");
   });
   it("carboplatina în 60 de minute peste tot", () => {
     for (const r of CANCER_TYPES.flatMap((t) => t.regimens))

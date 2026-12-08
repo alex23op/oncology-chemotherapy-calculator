@@ -3,6 +3,7 @@
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
 import { DRUG_LIMITS, RENAL_RULES, inOriginalLimits, withOriginalLimits } from "./data";
 import { renalWarnings } from "./renal";
+import { administrationsPerCycle } from "./text";
 import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, DrugVariant, Regimen } from "./types";
 
 const GFR_CAP = 125; // Calvert: GFR capped at 125 mL/min
@@ -240,12 +241,24 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
   // Limita pe zi (capecitabină, 2500 mg/m²/zi) și doza din schemă pe priză, de două ori pe zi:
   // se compară doza pe priză × 2 (decizia din 07.12.2026).
   const perDay = /\/day$/.test(DRUG_LIMITS[d.name]?.unit || "") && TWICE_DAILY.test([d.day, d.notes].map((x) => String(x || "")).join(" ")) ? 2 : 1;
-  const v = inLimitUnit(d.name, dose * perDay, pt);
+  // Limita pe totalul ciclului (cisplatină, etopozid): doza × administrările din ciclu, după ziua din
+  // schemă („Days 1-5” → 5; decizia din 08.12.2026).
+  const times = DRUG_LIMITS[d.name]?.perCycleTotal ? administrationsPerCycle(d.day) : 1;
+  const k = perDay * times;
+  const v = inLimitUnit(d.name, dose * k, pt);
   if (v !== null) {
     const a = checkMaxDose(d.name, v, schedule, d);
-    const vr = inLimitUnit(d.name, (dose - ROUNDING_STEP_MG) * perDay, pt) as number;
-    if (a.isExceeded && checkMaxDose(d.name, vr, schedule, d).isExceeded)
-      return perDay === 2 ? { ...(a as DoseAlert), warning: (a as DoseAlert).warning.replace(/\)/, "; 2 prize pe zi)") } : (a as DoseAlert);
+    const vr = inLimitUnit(d.name, (dose - ROUNDING_STEP_MG) * k, pt) as number;
+    if (a.isExceeded && checkMaxDose(d.name, vr, schedule, d).isExceeded) {
+      const A = a as DoseAlert;
+      if (perDay === 2) return { ...A, warning: A.warning.replace(/\)/, "; 2 prize pe zi)") };
+      if (times > 1)
+        return {
+          ...A,
+          warning: A.warning.replace(/^Doza calculată de (.+?) \(/, `Doza calculată de $1 pe ciclu (${times} administrări × ${dose.toFixed(1)} mg = ${(dose * times).toFixed(1)} mg, adică `),
+        };
+      return A;
+    }
   }
   const lim = DRUG_LIMITS[d.name];
   const total = lim?.maxTotalMg;

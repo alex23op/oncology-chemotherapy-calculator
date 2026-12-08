@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { PEV_SOLVENTS, SUPPORTIVE_CATALOG, SUPPORTIVE_NAME_MAP } from "@/core/data";
+import { unitText } from "@/core/sheetView";
 import { tSafe as r } from "../../i18n";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -137,7 +138,7 @@ function MedicationPicker({ selected, onChange, placeholder }: { selected: Med[]
                               )}
                             </div>
                             <div className="text-xs text-muted-foreground">
-                              {m.dosage} {m.unit} • {m.route} • {m.category}
+                              {m.dosage} {unitText(m.unit)} • {m.route} • {m.category}
                             </div>
                           </div>
                         </div>
