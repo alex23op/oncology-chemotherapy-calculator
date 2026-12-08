@@ -111,7 +111,7 @@ describe("datele corectate (eșantion)", () => {
     expect(drug("gi-007", "5-Fluorouracil").unit).toBe("mg/m²/day");
     expect(drug("00419a", "Carboplatin").dosage).toBe("AUC2");
     // 08.12.2026: dozele zilnice din Mayo, BEP, EP, VeIP în mg/m²/zi
-    for (const [id, n] of [["gi-colorectal-025", "5-Fluorouracil"], ["gi-colorectal-025", "Leucovorin"], ["gu-101", "Cisplatin"], ["gu-102", "Cisplatin"], ["nccn-gu-101", "Cisplatin"], ["gu-101", "Etoposide"], ["gu-102", "Etoposide"], ["nccn-gu-101", "Ifosfamide"], ...["00271a", "00280a", "00689a", "nccn-sclc-ext-001", "nccn-sclc-ext-002", "nccn-sclc-lim-001"].map((id) => [id, "Etoposide"])])
+    for (const [id, n] of [["gi-colorectal-025", "5-Fluorouracil"], ["gi-colorectal-025", "Leucovorin"], ["gu-101", "Cisplatin"], ["gu-102", "Cisplatin"], ["nccn-gu-101", "Cisplatin"], ["gu-101", "Etoposide"], ["gu-102", "Etoposide"], ["nccn-gu-101", "Ifosfamide"], ...["00271a", "00280a", "00689a", "nccn-sclc-ext-001", "nccn-sclc-ext-002", "nccn-sclc-lim-001", "nccn-gtn-002"].map((id) => [id, "Etoposide"])])
       expect(drug(id, n).unit, id).toBe("mg/m²/day");
     // mesna: 240 mg/m² e doza pe priză (de 3 ori pe zi), rămâne mg/m²
     expect(drug("nccn-gu-101", "Mesna").unit).toBe("mg/m²");

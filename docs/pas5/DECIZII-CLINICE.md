@@ -200,4 +200,4 @@ Detaliile, schemă cu schemă: [ETAPA-VERIFICARE-SCHEME.md](ETAPA-VERIFICARE-SCH
    ciclu („Days 1-5” → 5). Etopozidul din BEP/EP și ifosfamida din VeIP în mg/m²/zi (mesna rămâne pe
    priză). Unitățile apar în română și în interfață („mg/m²/zi”, „unități”).
 7. **Ifosfamidă (08.12.2026)**: limita 6000 mg/m² pe ciclu (de la 5000), comparată cu totalul
-   ciclului. Etopozidul din schemele SCLC (zilele 1–3) în mg/m²/zi.
+   ciclului. Etopozidul din schemele SCLC (zilele 1–3) și din EMA-CO (zilele 1–2) în mg/m²/zi.

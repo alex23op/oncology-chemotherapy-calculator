@@ -215,14 +215,14 @@ data 2026-12-08):
 
 Numărul de cicluri din Mayo (24, la 28 de zile) a rămas neschimbat.
 
-A doua și a treia parte a răspunsurilor (08.12.2026):
+A doua, a treia și a patra parte a răspunsurilor (08.12.2026):
 
 | Ce | Detalii |
 |---|---|
 | **Limita pe totalul ciclului** la cisplatină (100 mg/m²) și etopozid (500 mg/m²) | Doza pe administrare × numărul de administrări din ziua schemei („Days 1-5” → 5, „Days 1,8” → 2). BEP/EP standard (20 × 5 = 100; 100 × 5 = 500) nu avertizează; 25 mg/m²/zi × 5 = 125 avertizează, cu totalul în mesaj. `perCycleTotal` în `drug-limits.json` și `limit-changes.json`; `src/core/dose.ts` (`limitAlert`). Celelalte limite rămân pe administrare (gemcitabină, paclitaxel săptămânal, 5-FU în 46 h etc.: valorile lor sunt pe doză). |
 | Etopozidul din BEP/EP și ifosfamida din VeIP în mg/m²/zi | Ca cisplatina. **Mesna nu**: 240 mg/m² e doza pe priză (imediat înainte de ifosfamidă și la 4 și 8 ore), adică 720 mg/m² pe zi; „240 mg/m²/zi” ar fi greșit. |
 | Ifosfamidă (a treia parte, 08.12.2026) | Limita ridicată de la 5000 la 6000 mg/m² pe ciclu și comparată cu totalul ciclului: VeIP 1200 × 5 = 6000 nu avertizează; 1300 × 5 = 6500 avertizează. |
-| Etopozidul din schemele SCLC în mg/m²/zi (a treia parte) | `00271a`, `00280a`, `00689a`, `nccn-sclc-ext-001`, `nccn-sclc-ext-002`, `nccn-sclc-lim-001` (100 mg/m²/zi, zilele 1–3). EMA-CO (zilele 1–2) a rămas în mg/m². |
+| Etopozidul din schemele SCLC în mg/m²/zi (a treia parte) | `00271a`, `00280a`, `00689a`, `nccn-sclc-ext-001`, `nccn-sclc-ext-002`, `nccn-sclc-lim-001` (100 mg/m²/zi, zilele 1–3). Tot la 08.12.2026 și EMA-CO (`nccn-gtn-002`, zilele 1–2). EMA/EP are etopozidul în câte o singură zi (1 și 8), deci rămâne în mg/m². |
 | Unitățile traduse în interfață | La „Calcul doze”, în lista de scheme și la riscul emetogen: „mg/m²/zi”, „unități” (ca pe fișă). |
 
 ## Teste

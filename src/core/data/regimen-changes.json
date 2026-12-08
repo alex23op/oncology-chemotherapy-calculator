@@ -4004,7 +4004,13 @@
         }
       ],
       "subtype": "GTN"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Etopozid 100 mg/m²/zi, zilele 1-2 (doză zilnică)."
+      }
+    ]
   },
   {
     "id": "nccn-gtn-003",

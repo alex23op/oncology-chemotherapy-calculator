@@ -4799,7 +4799,7 @@
           {
             "name": "Etoposide",
             "dosage": "100",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-2",
             "administrationDuration": "1 h",

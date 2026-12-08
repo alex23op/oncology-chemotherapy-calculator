@@ -1658,6 +1658,8 @@
  },
  "nccn-gtn-002": {
   "sheet": [
+   "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
    "+ 3\tLeucovorin",
    "+ PO · Zilele 2–3",
    "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
@@ -1672,6 +1674,10 @@
    "- \t1 mg/m²\t2 mg\tNaCl 0,9%\tBolus i.v.\t☐\t…… / ……"
   ],
   "word": [
+   "+ 100 mg/m²/zi",
+   "+ 198 mg/zi",
+   "- 100 mg/m²",
+   "- 198 mg",
    "+ Leucovorin",
    "+ PO · Zilele 2–3",
    "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
@@ -1694,6 +1700,7 @@
    "- Bolus i.v."
   ],
   "record": [
+   ".drugs.0.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\"",
    ".drugs.2.day: \"Days 1-2\" → \"Zilele 2–3\"",
    ".drugs.2.dose: 0.5 → 15",
    ".drugs.2.duration: \"Push\" → \"\"",

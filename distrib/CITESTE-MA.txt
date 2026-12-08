@@ -56,7 +56,7 @@ Verificarea schemelor (07.12.2026, partea 1)
 - 117 scheme corectate după verificarea medicului: doze, unități, intervale, diluții, durate,
   note, descrieri și ordinea medicamentelor pe fișă. Carboplatina în 60 de minute peste tot; la 5-FU
   în 46 de ore fișa scrie „doza totală, infuzor”. Dozele zilnice (cisplatina și etopozidul din BEP/EP,
-  etopozidul din schemele de cancer pulmonar cu celule mici, ifosfamida din VeIP, 5-FU și
+  etopozidul din schemele de cancer pulmonar cu celule mici și din EMA-CO, ifosfamida din VeIP, 5-FU și
   leucovorinul din schema Mayo) apar în mg/m²/zi.
 - Buton „Fișă nouă” (sus și la „Revizuire & Print”): după confirmare golește pacientul, schema,
   premedicația și dozele fișei curente. Pacienții salvați, fișele salvate și programările rămân.
