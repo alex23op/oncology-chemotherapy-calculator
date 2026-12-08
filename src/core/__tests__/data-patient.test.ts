@@ -40,6 +40,8 @@ describe("datele de referință, identice cu versiunea actuală", () => {
       'Cetuximab.variantByProtocolDose=[{"below":500,"key":"weekly"},{"key":"q2w"}]',
       "Cisplatin.perCycleTotal=true",
       "Etoposide.perCycleTotal=true",
+      "Ifosfamide.maxPerCycle=6000",
+      "Ifosfamide.perCycleTotal=true",
     ]);
     // drug-limits.json și limit-changes.json trebuie să spună același lucru (verificat pe
     // valorile de la încărcare, înaintea oricărui apel withOriginalLimits)

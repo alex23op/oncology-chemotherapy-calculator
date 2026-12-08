@@ -1808,7 +1808,13 @@
           "isStandard": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică)."
+      }
+    ]
   },
   {
     "id": "00689a",
@@ -1851,7 +1857,13 @@
       ],
       "schedule": "Day 1-3 every 21 days x 4, then Atezolizumab maintenance",
       "cycles": 4
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică)."
+      }
+    ]
   },
   {
     "id": "nccn-lung-neo-001",
@@ -2080,7 +2092,13 @@
       ],
       "schedule": "Every 21 days x 4, then Atezolizumab maintenance",
       "cycles": 4
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică)."
+      }
+    ]
   },
   {
     "id": "nccn-sclc-ext-002",
@@ -2123,7 +2141,13 @@
       ],
       "schedule": "Every 21 days x 4, then Durvalumab 1500 mg every 28 days",
       "cycles": 4
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică)."
+      }
+    ]
   },
   {
     "id": "00332a",
@@ -6668,6 +6692,100 @@
           "notes": "Take on empty stomach"
         }
       ]
+    }
+  },
+  {
+    "id": "00280a",
+    "date": "2026-12-08",
+    "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică).",
+    "from": {
+      "id": "00280a",
+      "name": "Cisplatin 75 mg/m² + Etoposide 100 mg/m²",
+      "subtype": "SCLC",
+      "description": "SCLC extensive stage, alternative to carboplatin (HSE/NCCP 00280)",
+      "category": "advanced",
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "1-2 hours",
+          "dilution": "1000 mL NaCl",
+          "notes": "Pre and post hydration required"
+        },
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "60 min",
+          "dilution": "1000 mL NaCl"
+        }
+      ],
+      "schedule": "Day 1-3 every 21 days",
+      "cycles": 4,
+      "premedications": [
+        {
+          "name": "5-HT3 antagonist",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before",
+          "category": "antiemetic",
+          "indication": "High emetogenic risk",
+          "isRequired": true,
+          "isStandard": true
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before",
+          "category": "corticosteroid",
+          "indication": "Antiemetic",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-sclc-lim-001",
+    "date": "2026-12-08",
+    "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică).",
+    "from": {
+      "id": "nccn-sclc-lim-001",
+      "name": "Cisplatin + Etoposide + RT",
+      "subtype": "SCLC",
+      "description": "Limited-stage standard chemoradiation (NCCN 3.2025)",
+      "category": "advanced",
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "60-80",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "1-2 hours",
+          "dilution": "1000 mL NaCl",
+          "notes": "Concurrent with radiation therapy"
+        },
+        {
+          "name": "Etoposide",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1-3",
+          "administrationDuration": "60 min",
+          "dilution": "1000 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days x 4 with concurrent RT",
+      "cycles": 4
     }
   }
 ]

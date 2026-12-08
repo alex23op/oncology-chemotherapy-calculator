@@ -135,5 +135,25 @@
     "to": true,
     "date": "2026-12-08",
     "reason": "Limita pe ciclu se compară cu totalul ciclului (doza pe administrare × numărul de administrări din ziua schemei), nu cu o singură administrare. Decizia medicului din 08.12.2026. BEP/EP: 100 mg/m²/zi × 5 zile = 500 mg/m²; 110 × 5 = 550 mg/m² avertizează."
+  },
+  {
+    "drug": "Ifosfamide",
+    "path": [
+      "maxPerCycle"
+    ],
+    "from": 5000,
+    "to": 6000,
+    "date": "2026-12-08",
+    "reason": "VeIP standard: 1200 mg/m²/zi × 5 zile = 6000 mg/m² pe ciclu. Limita ridicată la 6000 mg/m² pe ciclu, comparată cu totalul ciclului. Decizia medicului din 08.12.2026."
+  },
+  {
+    "drug": "Ifosfamide",
+    "path": [
+      "perCycleTotal"
+    ],
+    "from": null,
+    "to": true,
+    "date": "2026-12-08",
+    "reason": "Limita pe ciclu se compară cu totalul ciclului (doza pe administrare × numărul de administrări). Decizia medicului din 08.12.2026. VeIP: 1200 × 5 = 6000 mg/m² nu avertizează; 1300 × 5 = 6500 avertizează."
   }
 ]

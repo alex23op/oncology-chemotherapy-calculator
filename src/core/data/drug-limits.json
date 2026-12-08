@@ -157,9 +157,10 @@
     "warnings": "Monitor for hemorrhagic cystitis. Mesna may be required for high doses."
   },
   "Ifosfamide": {
-    "maxPerCycle": 5000,
+    "maxPerCycle": 6000,
     "unit": "mg/m²",
-    "warnings": "Mesna required. Monitor renal function, CNS toxicity."
+    "warnings": "Mesna required. Monitor renal function, CNS toxicity.",
+    "perCycleTotal": true
   },
   "Pembrolizumab": {
     "maxPerCycle": 400,

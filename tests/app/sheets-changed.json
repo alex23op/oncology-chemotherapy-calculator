@@ -236,14 +236,40 @@
  "00271a": {
   "sheet": [
    "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ 60 min",
-   "- 30 min"
+   "- 30 min",
+   "+ 100 mg/m²/zi",
+   "+ 198 mg/zi",
+   "- 100 mg/m²",
+   "- 198 mg"
   ],
   "record": [
-   ".drugs.0.duration: \"30 min\" → \"60 min\""
+   ".drugs.0.duration: \"30 min\" → \"60 min\"",
+   ".drugs.1.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00280a": {
+  "sheet": [
+   "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 100 mg/m²/zi",
+   "+ 198 mg/zi",
+   "- 100 mg/m²",
+   "- 198 mg"
+  ],
+  "record": [
+   ".drugs.1.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -253,14 +279,21 @@
  "00689a": {
   "sheet": [
    "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ 60 min",
-   "- 30 min"
+   "- 30 min",
+   "+ 100 mg/m²/zi",
+   "+ 198 mg/zi",
+   "- 100 mg/m²",
+   "- 198 mg"
   ],
   "record": [
-   ".drugs.1.duration: \"30 min\" → \"60 min\""
+   ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.2.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -455,14 +488,21 @@
  "nccn-sclc-ext-001": {
   "sheet": [
    "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ 60 min",
-   "- 30 min"
+   "- 30 min",
+   "+ 100 mg/m²/zi",
+   "+ 198 mg/zi",
+   "- 100 mg/m²",
+   "- 198 mg"
   ],
   "record": [
-   ".drugs.1.duration: \"30 min\" → \"60 min\""
+   ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.2.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -472,14 +512,21 @@
  "nccn-sclc-ext-002": {
   "sheet": [
    "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ 60 min",
-   "- 30 min"
+   "- 30 min",
+   "+ 100 mg/m²/zi",
+   "+ 198 mg/zi",
+   "- 100 mg/m²",
+   "- 198 mg"
   ],
   "record": [
-   ".drugs.1.duration: \"30 min\" → \"60 min\""
+   ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.2.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -490,6 +537,25 @@
   "sheet": [],
   "word": [],
   "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-sclc-lim-001": {
+  "sheet": [
+   "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 100 mg/m²/zi",
+   "+ 198 mg/zi",
+   "- 100 mg/m²",
+   "- 198 mg"
+  ],
+  "record": [
+   ".drugs.1.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],

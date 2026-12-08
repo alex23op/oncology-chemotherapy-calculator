@@ -1,4 +1,8 @@
 {
+ "step3_cisplatin": [
+  "+140                               \"mg/m²/zi\"",
+  "-140                               \"mg/m²\""
+ ],
  "step4_carbo": [
   "+109                           \"Paclitaxel\"",
   "+110                         p.text-muted-foreground.text-sm",

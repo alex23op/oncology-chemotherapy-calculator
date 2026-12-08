@@ -147,8 +147,8 @@ function release1Exceeded(G: any, fd: number, cx: { bsa: number }): boolean | nu
   const x = fd - 0.05;
   if (G.drug.maxDoseMg) return x > G.drug.maxDoseMg;
   if (G.drug.name === "Capecitabine" && /twice daily|bid|de două ori/i.test(`${G.drug.day} ${G.drug.notes || ""}`)) return (2 * x) / cx.bsa > 2500;
-  // 08.12.2026: cisplatina și etopozidul, pe totalul ciclului (doza × zilele de administrare)
-  const cap = ({ Cisplatin: 100, Etoposide: 500 } as Record<string, number>)[G.drug.name];
+  // 08.12.2026: cisplatina, etopozidul și ifosfamida (6000), pe totalul ciclului (doza × zilele de administrare)
+  const cap = ({ Cisplatin: 100, Etoposide: 500, Ifosfamide: 6000 } as Record<string, number>)[G.drug.name];
   if (cap && cx.bsa > 0) {
     const m = /^\s*days?\s+(.+)$/i.exec(String(G.drug.day || ""));
     let n = 0;
