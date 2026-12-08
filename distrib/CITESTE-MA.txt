@@ -55,7 +55,8 @@ nicio pregătire. Schimbările pe care le vedeți:
 Verificarea schemelor (07.12.2026, partea 1)
 - 117 scheme corectate după verificarea medicului: doze, unități, intervale, diluții, durate,
   note, descrieri și ordinea medicamentelor pe fișă. Carboplatina în 60 de minute peste tot; la 5-FU
-  în 46 de ore fișa scrie „doza totală, infuzor”.
+  în 46 de ore fișa scrie „doza totală, infuzor”. Dozele zilnice (cisplatina din BEP/EP/VeIP, 5-FU
+  și leucovorinul din schema Mayo) apar pe fișă în mg/m²/zi.
 - Buton „Fișă nouă” (sus și la „Revizuire & Print”): după confirmare golește pacientul, schema,
   premedicația și dozele fișei curente. Pacienții salvați, fișele salvate și programările rămân.
 - „Nu se administrează” la fiecare medicament de la „Calcul doze”: după confirmare, medicamentul
@@ -72,7 +73,7 @@ Calcul doze și fișa
   21 de zile sau 400 mg la 42 de zile.
 - Zilele 8 și 15 (cetuximab; paclitaxel + cetuximab): fișe separate, doze modificabile, vizite
   propuse în programator.
-- Dozele cumulative numără fiecare administrare din ciclu (bleomicina din BEP, zilele 2, 9 și 16:
+- Dozele cumulative numără fiecare administrare din ciclu (bleomicina din BEP, zilele 1, 8 și 15:
   de trei ori pe ciclu). Pe fișă, bleomicina apare în unități, iar dozele pe zi (5-FU) în mg/zi.
 - După schimbarea datelor pacientului, dozele salvate nu se mai pot salva din nou fără
   „Recalculează”. Dacă se schimbă ciclul după generare la o schemă cu doze pe cicluri, fișa se

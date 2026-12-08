@@ -269,15 +269,48 @@
  },
  "nccn-lung-neo-001": {
   "sheet": [
+   "+ 2\tPaclitaxel",
+   "- 2\tCarboplatin",
+   "+ \t200 mg/m²\t396 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 3\tCarboplatin",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "- 3\tPaclitaxel",
    "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+   "- \t200 mg/m²\t396 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
+   "- Carboplatin",
+   "- IV · Ziua 1",
+   "- AUC5 AUC",
+   "- 569.5 mg",
+   "- NaCl 0,9%",
+   "- 30 min",
+   "- ☐",
+   "- …… / ……",
+   "- 3",
+   "+ 3",
+   "+ Carboplatin",
+   "+ IV · Ziua 1",
+   "+ AUC5 AUC",
+   "+ 569.5 mg",
+   "+ NaCl 0,9%",
    "+ 60 min",
-   "- 30 min"
+   "+ ☐",
+   "+ …… / ……"
   ],
   "record": [
-   ".drugs.1.duration: \"30 min\" → \"60 min\""
+   ".drugs.1.dose: 569.5 → 396",
+   ".drugs.1.duration: \"30 min\" → \"3 hours\"",
+   ".drugs.1.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.1.schemeDose: \"AUC5 AUC\" → \"200 mg/m²\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.1.volume: undefined → 500",
+   ".drugs.2.dose: 396 → 569.5",
+   ".drugs.2.duration: \"3 hours\" → \"60 min\"",
+   ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.2.schemeDose: \"200 mg/m²\" → \"AUC5 AUC\"",
+   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.volume: 500 → undefined"
   ],
   "fileName": [],
   "extraSheets": [],
@@ -316,21 +349,48 @@
  },
  "nccn-lung-met-002": {
   "sheet": [
+   "+ 3\tPaclitaxel",
+   "- 3\tCarboplatin",
+   "+ \t200 mg/m²\t396 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
+   "+ 4\tCarboplatin",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "- 4\tPaclitaxel",
    "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+   "- \t200 mg/m²\t396 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
-   "+ AUC6 AUC",
-   "+ 683.3 mg",
+   "- Carboplatin",
+   "- IV · Ziua 1",
    "- AUC5 AUC",
    "- 569.5 mg",
+   "- NaCl 0,9%",
+   "- 30 min",
+   "- ☐",
+   "- …… / ……",
+   "- 4",
+   "+ 4",
+   "+ Carboplatin",
+   "+ IV · Ziua 1",
+   "+ AUC6 AUC",
+   "+ 683.3 mg",
+   "+ NaCl 0,9%",
    "+ 60 min",
-   "- 30 min"
+   "+ ☐",
+   "+ …… / ……"
   ],
   "record": [
-   ".drugs.2.dose: 569.5 → 683.3",
-   ".drugs.2.duration: \"30 min\" → \"60 min\"",
-   ".drugs.2.schemeDose: \"AUC5 AUC\" → \"AUC6 AUC\""
+   ".drugs.2.dose: 569.5 → 396",
+   ".drugs.2.duration: \"30 min\" → \"3 hours\"",
+   ".drugs.2.name: \"Carboplatin\" → \"Paclitaxel\"",
+   ".drugs.2.schemeDose: \"AUC5 AUC\" → \"200 mg/m²\"",
+   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"NS\"",
+   ".drugs.2.volume: undefined → 500",
+   ".drugs.3.dose: 396 → 683.3",
+   ".drugs.3.duration: \"3 hours\" → \"60 min\"",
+   ".drugs.3.name: \"Paclitaxel\" → \"Carboplatin\"",
+   ".drugs.3.schemeDose: \"200 mg/m²\" → \"AUC6 AUC\"",
+   ".drugs.3.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.3.volume: 500 → undefined"
   ],
   "fileName": [],
   "extraSheets": [],
@@ -1959,16 +2019,23 @@
    "+ IV · Zilele 1, 8, 15",
    "+ 30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități",
    "- IV · Zilele 2,9,16",
-   "- Maximum cumulative dose: 270 units"
+   "- Maximum cumulative dose: 270 units",
+   "+ \t20 mg/m²/zi\t39.6 mg/zi\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t20 mg/m²\t39.6 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……"
   ],
   "word": [
    "+ IV · Zilele 1, 8, 15",
    "+ 30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități",
    "- IV · Zilele 2,9,16",
-   "- Maximum cumulative dose: 270 units"
+   "- Maximum cumulative dose: 270 units",
+   "+ 20 mg/m²/zi",
+   "+ 39.6 mg/zi",
+   "- 20 mg/m²",
+   "- 39.6 mg"
   ],
   "record": [
-   ".drugs.0.day: \"Days 2,9,16\" → \"Days 1, 8, 15\""
+   ".drugs.0.day: \"Days 2,9,16\" → \"Days 1, 8, 15\"",
+   ".drugs.2.schemeDose: \"20 mg/m²\" → \"20 mg/m²/day\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -1976,9 +2043,19 @@
   "extraRecords": []
  },
  "gu-102": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \t20 mg/m²/zi\t39.6 mg/zi\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t20 mg/m²\t39.6 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ 20 mg/m²/zi",
+   "+ 39.6 mg/zi",
+   "- 20 mg/m²",
+   "- 39.6 mg"
+  ],
+  "record": [
+   ".drugs.1.schemeDose: \"20 mg/m²\" → \"20 mg/m²/day\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -1999,6 +2076,8 @@
    "+ 4\tCisplatin",
    "- 3\tCisplatin",
    "+ Necesită hidratare înainte și după",
+   "+ \t20 mg/m²/zi\t39.6 mg/zi\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
+   "- \t20 mg/m²\t39.6 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
    "+ Generat 04.12.2026, 09:00:00 · VeIP (Vinblastine + Ifosfamide + Cisplatin) · Ciclul 1 · Următorul ciclu 25.12.2026",
    "- Generat 04.12.2026, 09:00:00 · VIP (Vinblastine + Ifosfamide + Cisplatin) · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
@@ -2020,6 +2099,10 @@
    "+ 4",
    "- 3",
    "+ Necesită hidratare înainte și după",
+   "+ 20 mg/m²/zi",
+   "+ 39.6 mg/zi",
+   "- 20 mg/m²",
+   "- 39.6 mg",
    "+ Generat 04.12.2026 · VeIP (Vinblastine + Ifosfamide + Cisplatin) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "- Generat 04.12.2026 · VIP (Vinblastine + Ifosfamide + Cisplatin) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
@@ -2031,7 +2114,7 @@
    ".drugs.2.dose: 39.6 → 2376",
    ".drugs.2.name: \"Cisplatin\" → \"Ifosfamide\"",
    ".drugs.2.schemeDose: \"20 mg/m²\" → \"1200 mg/m²\"",
-   ".drugs.3: undefined → {\"day\":\"Days 1-5\",\"dose\":39.6,\"duration\":\"2 h\",\"name\":\"Cisplatin\",\"route\":\"IV\",\"schemeDose\":\"20 mg/m²\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}",
+   ".drugs.3: undefined → {\"day\":\"Days 1-5\",\"dose\":39.6,\"duration\":\"2 h\",\"name\":\"Cisplatin\",\"route\":\"IV\",\"schemeDose\":\"20 mg/m²/day\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}",
    ".regimenName: \"VIP (Vinblastine + Ifosfamide + Cisplatin)\" → \"VeIP (Vinblastine + Ifosfamide + Cisplatin)\""
   ],
   "fileName": [
@@ -2888,11 +2971,11 @@
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
    "+ IV · Zilele 1–5",
    "- IV · Ziua 1",
-   "+ \t20 mg/m²\t39.6 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……",
+   "+ \t20 mg/m²/zi\t39.6 mg/zi\tNaCl 0,9%\tBolus\t☐\t…… / ……",
    "- \t20 mg/m²\t39.6 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……",
    "+ IV · Zilele 1–5",
    "+ Bolus, imediat după leucovorin",
-   "+ \t425 mg/m²\t841.5 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……",
+   "+ \t425 mg/m²/zi\t841.5 mg/zi\tNaCl 0,9%\tBolus\t☐\t…… / ……",
    "- IV · Ziua 1",
    "- Daily x 5, repeat weekly",
    "- \t425 mg/m²\t841.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
@@ -2906,12 +2989,20 @@
    "- 11.12.2026",
    "+ IV · Zilele 1–5",
    "- IV · Ziua 1",
+   "+ 20 mg/m²/zi",
+   "+ 39.6 mg/zi",
+   "- 20 mg/m²",
+   "- 39.6 mg",
    "+ Bolus",
    "- 2 h",
    "+ IV · Zilele 1–5",
    "+ Bolus, imediat după leucovorin",
+   "+ 425 mg/m²/zi",
+   "+ 841.5 mg/zi",
    "- IV · Ziua 1",
    "- Daily x 5, repeat weekly",
+   "- 425 mg/m²",
+   "- 841.5 mg",
    "+ Bolus",
    "- –",
    "+ Generat 04.12.2026 · 5-FU/Leucovorin (Mayo) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
@@ -2920,8 +3011,10 @@
   "record": [
    ".drugs.0.day: \"Day 1\" → \"Days 1-5\"",
    ".drugs.0.duration: \"2 h\" → \"Bolus\"",
+   ".drugs.0.schemeDose: \"20 mg/m²\" → \"20 mg/m²/day\"",
    ".drugs.1.day: \"Day 1\" → \"Days 1-5\"",
    ".drugs.1.duration: \"\" → \"Bolus\"",
+   ".drugs.1.schemeDose: \"425 mg/m²\" → \"425 mg/m²/day\"",
    ".regimenName: \"5-FU/Leucovorin (Weekly)\" → \"5-FU/Leucovorin (Mayo)\""
   ],
   "fileName": [

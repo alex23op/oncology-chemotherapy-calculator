@@ -13,10 +13,12 @@ blochează și nu modifică singură nicio doză. Dozele nu se păstrează pe pa
   propunea 30 min la o schemă, s-a aplicat regula generală).
 - **5-FU în perfuzie de 46 h**: pe fișă „46 h (doza totală, infuzor)”, ca doza să nu fie citită pe zi.
 - **Dozele pe zi** (5-FU, cisplatină, carboplatină în zilele 1–4, în schemele decise): unitatea
-  „mg/m²/zi”. Cisplatina 20 mg/m² din BEP, EP și VeIP a rămas în „mg/m²” (nedecis).
+  „mg/m²/zi”. La 08.12.2026 și cisplatina 20 mg/m² din BEP, EP și VeIP, 5-FU și leucovorinul din
+  schema Mayo.
 - **Ordinea pe fișă** (unde a decis medicul: schemele ginecologice, carboplatină + paclitaxel la sân,
   TCPH, ramucirumab + docetaxel): imunoterapia și anticorpii întâi, paclitaxel înaintea carboplatinei,
-  bevacizumab ultimul. La plămân (`nccn-lung-neo-001`, `nccn-lung-met-002`) ordinea a rămas cea veche.
+  bevacizumab ultimul. La plămân (`nccn-lung-neo-001`, `nccn-lung-met-002`) paclitaxelul a trecut
+  înaintea carboplatinei la 08.12.2026.
 - **Codurile NCCP** (id-urile `00xxxa`) sunt chei interne ale datelor salvate și nu se afișează;
   schemele locale sunt marcate în descriere („schemă locală”), nu prin schimbarea id-ului.
 
@@ -198,6 +200,20 @@ Traducerile textelor noi: `src/core/data/clinical-text.ro.json`. Leucovorinul di
 | Actinomycin D (single-agent) (`esmo-gtn-004`) | Dactinomicină în puls: maximum 2 mg (GOG 174). |
 | Carboplatin (AUC5) + Gemcitabine 1000 mg/m² (`00723a`) | Gemcitabină + carboplatină: carboplatină AUC 4 (NCCP 00306, AGO-OVAR). |
 | Niraparib maintenance (`nccn-ovarian-003`) | Niraparib: nota cu criteriile din RCP. |
+
+## Completare (08.12.2026)
+
+Răspunsurile medicului la întrebările de după verificarea independentă (în `regimen-changes.json`,
+data 2026-12-08):
+
+| Schemă | Schimbare |
+|---|---|
+| 5-FU/Leucovorin (Mayo) (`gi-colorectal-025`) | 5-FU și leucovorin în mg/m²/zi; 5-FU rămâne comparat cu limita de bolus (o doză pe zi în bolus nu e perfuzie continuă) |
+| Nivolumab + Carboplatin + Paclitaxel (`nccn-lung-neo-001`) | Paclitaxelul înaintea carboplatinei |
+| Nivolumab + Ipilimumab + Carboplatin + Paclitaxel (`nccn-lung-met-002`) | Paclitaxelul înaintea carboplatinei |
+| BEP (`gu-101`), EP (`gu-102`), VeIP (`nccn-gu-101`) | Cisplatina 20 mg/m²/zi, zilele 1–5 |
+
+Numărul de cicluri din Mayo (24, la 28 de zile) a rămas neschimbat.
 
 ## Teste
 

@@ -59,6 +59,8 @@ describe("Mayo (zilele 1-5, bolus): limita de bolus a 5-FU", () => {
   it("clasificarea: bolus/push în zilele 1-5 nu e perfuzie continuă; „no bolus” rămâne continuă; regula veche neschimbată", () => {
     expect(isContinuousAdministration("bolus mg/m² days 1-5")).toBe(false);
     expect(isContinuousAdministration("iv push days 1-5")).toBe(false);
+    expect(isContinuousAdministration("bolus mg/m²/day days 1-5")).toBe(false);
+    expect(isContinuousAdministration("24 h mg/m²/day days 1-4")).toBe(true);
     expect(isContinuousAdministration("no bolus days 1-3")).toBe(true);
     expect(isContinuousAdministration("mg/m² days 1-4")).toBe(true);
     expect(withOriginalLimits(() => isContinuousAdministration("bolus mg/m² days 1-5"))).toBe(true);
@@ -77,6 +79,9 @@ describe("datele corectate (eșantion)", () => {
     expect(drug("nccn-gu-002", "Avelumab")).toMatchObject({ dosage: "800", unit: "mg" });
     expect(drug("gi-007", "5-Fluorouracil").unit).toBe("mg/m²/day");
     expect(drug("00419a", "Carboplatin").dosage).toBe("AUC2");
+    // 08.12.2026: dozele zilnice din Mayo, BEP, EP, VeIP în mg/m²/zi
+    for (const [id, n] of [["gi-colorectal-025", "5-Fluorouracil"], ["gi-colorectal-025", "Leucovorin"], ["gu-101", "Cisplatin"], ["gu-102", "Cisplatin"], ["nccn-gu-101", "Cisplatin"]])
+      expect(drug(id, n).unit, id).toBe("mg/m²/day");
   });
   it("carboplatina în 60 de minute peste tot", () => {
     for (const r of CANCER_TYPES.flatMap((t) => t.regimens))
@@ -87,6 +92,8 @@ describe("datele corectate (eșantion)", () => {
     expect(reg("00716a").drugs.map((d) => d.name)).toEqual(["Paclitaxel", "Carboplatin", "Bevacizumab"]);
     expect(reg("breast-tcph-adj").drugs.map((d) => d.name)).toEqual(["Pertuzumab", "Trastuzumab", "Docetaxel", "Carboplatin"]);
     expect(reg("nccn-lung-met-004").drugs.map((d) => d.name)).toEqual(["Ramucirumab", "Docetaxel"]);
+    expect(reg("nccn-lung-neo-001").drugs.map((d) => d.name)).toEqual(["Nivolumab", "Paclitaxel", "Carboplatin"]);
+    expect(reg("nccn-lung-met-002").drugs.map((d) => d.name)).toEqual(["Nivolumab", "Ipilimumab", "Paclitaxel", "Carboplatin"]);
   });
   it("zolbetuximab: încărcare 800, apoi 400 mg/m² (ciclul 2 propune întreținerea)", () => {
     const [q1] = calculateRegimen(reg("gi-009"), pt(2, 80), {}, 1);

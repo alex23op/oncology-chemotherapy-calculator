@@ -1900,7 +1900,13 @@
       ],
       "schedule": "Every 21 days",
       "cycles": 3
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Paclitaxelul înaintea carboplatinei."
+      }
+    ]
   },
   {
     "id": "nccn-lung-met-001",
@@ -2025,7 +2031,13 @@
       ],
       "schedule": "Every 21 days x 2, then Nivolumab + Ipilimumab maintenance",
       "cycles": 2
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Paclitaxelul înaintea carboplatinei."
+      }
+    ]
   },
   {
     "id": "nccn-sclc-ext-001",
@@ -4260,7 +4272,13 @@
           "notes": "Pre/post-hydration required"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Cisplatina 20 mg/m²/zi, zilele 1-5 (doză zilnică)."
+      }
+    ]
   },
   {
     "id": "gu-102",
@@ -4294,7 +4312,13 @@
           "dilution": "1000 mL NaCl"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Cisplatina 20 mg/m²/zi, zilele 1-5 (doză zilnică)."
+      }
+    ]
   },
   {
     "id": "nccn-gu-101",
@@ -4335,7 +4359,13 @@
           "administrationDuration": "2 h"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Cisplatina 20 mg/m²/zi, zilele 1-5 (doză zilnică)."
+      }
+    ]
   },
   {
     "id": "gu-201",
@@ -6069,7 +6099,13 @@
           "notes": "Daily x 5, repeat weekly"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-08",
+        "reason": "Mayo: 5-FU în mg/m²/zi (doză zilnică, zilele 1-5). Mayo: leucovorin în mg/m²/zi (doză zilnică, zilele 1-5)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-030",

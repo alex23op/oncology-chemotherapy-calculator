@@ -1237,15 +1237,6 @@
             "dilution": "100 mL NaCl"
           },
           {
-            "name": "Carboplatin",
-            "dosage": "AUC5",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
-          },
-          {
             "name": "Paclitaxel",
             "dosage": "200",
             "unit": "mg/m²",
@@ -1259,6 +1250,15 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "500 mL Glu 5%"
           }
         ],
         "schedule": "Every 21 days",
@@ -1455,15 +1455,6 @@
             "dilution": "250 mL NaCl"
           },
           {
-            "name": "Carboplatin",
-            "dosage": "AUC6",
-            "unit": "AUC",
-            "route": "IV",
-            "day": "Day 1",
-            "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
-          },
-          {
             "name": "Paclitaxel",
             "dosage": "200",
             "unit": "mg/m²",
@@ -1477,6 +1468,15 @@
             "availableVolumes": [
               500
             ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC6",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "500 mL Glu 5%"
           }
         ],
         "schedule": "Every 21 days x 2, then Nivolumab + Ipilimumab maintenance",
@@ -5323,7 +5323,7 @@
           {
             "name": "Cisplatin",
             "dosage": "20",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "2 h",
@@ -5353,7 +5353,7 @@
           {
             "name": "Cisplatin",
             "dosage": "20",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "2 h",
@@ -5399,7 +5399,7 @@
           {
             "name": "Cisplatin",
             "dosage": "20",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "2 h",
@@ -7795,7 +7795,7 @@
           {
             "name": "Leucovorin",
             "dosage": "20",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "drugClass": "chemotherapy",
@@ -7804,7 +7804,7 @@
           {
             "name": "5-Fluorouracil",
             "dosage": "425",
-            "unit": "mg/m²",
+            "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-5",
             "drugClass": "chemotherapy",

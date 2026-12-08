@@ -64,7 +64,8 @@ function pickByProtocolDose(rules: NonNullable<import("./types").LimitInfo["vari
 export function isContinuousAdministration(details: string): boolean {
   const d = details.toLowerCase();
   return (
-    /continu|\/day|\b\d{2,}\s*h\b/.test(d) ||
+    /continu|\b\d{2,}\s*h\b/.test(d) ||
+    (/\/day/.test(d) && (inOriginalLimits() || !/(?<!no )bolus|push/.test(d))) ||
     // zilele 1-5 înseamnă perfuzie continuă doar dacă administrarea nu e bolus (Mayo: bolus zilnic,
     // limita de bolus; decizia din 07.12.2026)
     (/days?\s*\d+\s*[-–]\s*\d+/.test(d) && (inOriginalLimits() || !/(?<!no )bolus|push/.test(d))) ||

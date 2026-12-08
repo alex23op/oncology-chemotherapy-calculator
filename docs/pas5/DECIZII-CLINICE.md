@@ -194,3 +194,5 @@ Detaliile, schemă cu schemă: [ETAPA-VERIFICARE-SCHEME.md](ETAPA-VERIFICARE-SCH
    confirmare; pacienții salvați și programările rămân.
 4. **„Nu se administrează”**: medicamentul omis, după confirmare, nu apare deloc pe fișă și nu
    blochează generarea.
+5. **Completare (08.12.2026)**: Mayo (5-FU, leucovorin) și cisplatina din BEP/EP/VeIP în mg/m²/zi;
+   paclitaxelul înaintea carboplatinei în cele două scheme de plămân cu nivolumab.
