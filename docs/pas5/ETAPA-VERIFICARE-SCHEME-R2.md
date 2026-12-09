@@ -49,6 +49,9 @@ Modificările de structură decise în tabelul „Verificare scheme”, după re
 - **TCAP + bevacizumab** (fără răspuns; presupunere): bevacizumab **15 mg/kg în ziua 1, la 21 de
   zile** (în CALGB 40603: 10 mg/kg la 2 săptămâni; aceeași intensitate, o perfuzie pe ciclu).
 - **VIP** (fără răspuns; decizia din tabel): adăugată ca schemă nouă.
+- **FOLFOXIRI** (medicul, 09.12.2026): 5-FU 3200 mg/m² în 48 h (NCCP 00783) depășește limita
+  aplicației pentru perfuzia continuă de 5-FU (2600 mg/m²). Limita rămâne; avertismentul apare la
+  fiecare calcul, intenționat.
 
 ## Schemele schimbate și cele noi
 
@@ -144,8 +147,6 @@ Modificările de structură decise în tabelul „Verificare scheme”, după re
 - O sesiune salvată înainte de release 2 primește fazele din datele noi; celelalte schimbări
   (zilele 8/15, EMA-CO) apar la o nouă alegere a schemei.
 
-- **FOLFOXIRI**: 5-FU 3200 mg/m² în 48 h (NCCP 00783) depășește limita aplicației pentru perfuzia
-  continuă de 5-FU (2600 mg/m²): avertismentul apare la fiecare calcul.
 - Programatorul (pagina separată) listează încă și schemele ascunse.
 
 ## Teste
