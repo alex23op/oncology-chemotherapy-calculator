@@ -118,8 +118,33 @@ const goldenFor = (g) => {
   });
   strip(out.storage.form?.doseData?.calculations);
   strip(out.storage.form?.doseData?.treatmentData?.calculatedDrugs);
+  // Release 2 (09.12.2026): AC-T pe faze. Ciclul 1 e faza AC: paclitaxelul nu mai e în doze și pe
+  // fișă; dozele se țin pe fază (cheia „ac-t-neoadj#ac”); fișa poartă faza.
+  const noPac = (list) => (Array.isArray(list) ? list.filter((d) => (d?.drug?.name ?? d?.name) !== "Paclitaxel") : list);
+  out.savedDoses = noPac(out.savedDoses);
+  for (const s of out.storage.sheets || []) s.drugs = noPac(s.drugs);
+  const f = out.storage.form || {};
+  if (f.doseWork) {
+    f.doseWork.key = String(f.doseWork.key).replace(/\|ac-t-neoadj\|/, "|ac-t-neoadj#ac|");
+    f.doseWork.saved = noPac(f.doseWork.saved);
+  }
+  if (f.doseData) {
+    f.doseData.calculations = noPac(f.doseData.calculations);
+    const td = f.doseData.treatmentData;
+    if (td) {
+      td.calculatedDrugs = noPac(td.calculatedDrugs);
+      td.regimen = PHASED_ACT;
+    }
+  }
   return out;
 };
+// schema din fișă: cu fazele și faza 1 (din datele curente)
+const PHASED_ACT = (() => {
+  const r = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/regimens.json"), "utf8"))
+    .flatMap((g) => g.regimens)
+    .find((x) => x.id === "ac-t-neoadj");
+  return { ...r, drugs: r.phases[0].use.map((i) => r.drugs[i]), phase: { id: "ac", label: r.phases[0].label, index: 1, count: 2, fromCycle: 1, toCycle: 4 } };
+})();
 
 const files = fs.readdirSync(path.join(root, "tests/golden/ui")).filter((f) => /^U\d+\.json$/.test(f)).sort();
 for (const f of files) {

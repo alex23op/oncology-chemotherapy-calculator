@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { CANCER_TYPES, CLINICAL_TEXT_RO, DRUG_LIMITS, REGIMEN_CHANGES, clinicalText } from "../data";
 import { checkMaxDose, isContinuousAdministration } from "../dose";
 
-const regimens = CANCER_TYPES.flatMap((c) => c.regimens);
+const regimens0 = CANCER_TYPES.flatMap((c) => c.regimens);
+// și fazele (release 2, 09.12.2026): ritmul și medicamentele proprii ale fazei au text clinic
+const regimens = [
+  ...regimens0,
+  ...regimens0.flatMap((r) => (r.phases || []).map((p) => ({ ...r, schedule: p.schedule, description: undefined, subtype: undefined, drugs: p.drugs || [] }))),
+] as typeof regimens0;
 // și formele vechi ale schemelor schimbate (05.12.2026): fișele salvate înainte le folosesc încă
 const drugs = [...regimens, ...REGIMEN_CHANGES.flatMap((c) => (c.from ? [c.from] : []))].flatMap((r) => r.drugs);
 

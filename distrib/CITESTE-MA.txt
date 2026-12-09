@@ -52,6 +52,20 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Verificarea schemelor, partea 2 (09.12.2026)
+- Schemele pe faze: AC-T (ciclurile 1–4 AC, 5–8 paclitaxel) și 19 scheme cu întreținere sau fază
+  adjuvantă (de exemplu atezolizumab după carboplatină + etopozid, dostarlimab 1000 mg la 6 săptămâni).
+  Faza se propune după numărul ciclului; la pasul 2 se poate alege altă fază. Fișa scrie faza.
+- Fișe separate pentru zilele 8 și 15 la gemcitabină, carboplatină, paclitaxel săptămânal,
+  sacituzumab, enfortumab, bleomicină, nab-paclitaxel; EMA-CO și EMA/EP la 14 zile (CO/EP doar
+  în ziua 8); Roswell Park săptămânal.
+- „Nu se administrează” și pe fiecare zi 8/15. KEYNOTE-355: pembrolizumab la 21 de zile, bifat de
+  medic pe zilele în care se dă. CheckMate 9LA: ipilimumab doar în ciclurile impare.
+- Scheme noi: TCAP + bevacizumab, lurbinectedină + atezolizumab, CAP (glande salivare),
+  KEYNOTE-B96 cu și fără bevacizumab, VIP, FOLFOXIRI cu și fără bevacizumab.
+- Dublurile (osimertinib, alectinib, sotorasib, capmatinib, pembrolizumab, atezolizumab + carboplatină
+  + etopozid) și sacituzumab urotelial nu mai apar în listă.
+
 Verificarea schemelor (07.12.2026, partea 1)
 - 117 scheme corectate după verificarea medicului: doze, unități, intervale, diluții, durate,
   note, descrieri și ordinea medicamentelor pe fișă. Carboplatina în 60 de minute peste tot; la 5-FU

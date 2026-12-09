@@ -197,16 +197,22 @@ for (const g of golden) {
     await pg.waitForTimeout(300);
   }
   n++;
-  const extraDays = (reg.drugs || []).flatMap((d) => [...(d.extraDays || []), ...((d.variants || [])[0]?.extraDays || [])]);
+  // release 2: medicamentele fazei din ciclul 1 (AC-T: AC) și zilele 8/15 omise implicit
+  // (pembrolizumab din KEYNOTE-355) nu au fișă
+  const ph = (reg.phases || []).find((p) => (p.fromCycle || 1) <= 1);
+  const drugs1 = ph ? (ph.drugs?.length ? ph.drugs : ph.use?.length ? ph.use.map((i) => reg.drugs[i]) : reg.drugs) : reg.drugs || [];
+  const extraDays = drugs1.flatMap((d) => [...(d.extraDays || []).filter((x) => !(d.extraDaysOff || []).includes(x)), ...((d.variants || [])[0]?.extraDays || [])]);
   const expectSheets = 1 + new Set(extraDays).size;
   const tag = CHANGED.has(rid) ? `${rid} (schemă schimbată prin decizie)` : rid;
   check(`${tag}: fișa se generează`, enabled && sheets.length === expectSheets, `activ=${enabled}, fișe=${sheets.length}, așteptat ${expectSheets}`);
   if (!enabled || !sheets.length) continue;
   const main = sheets[0].text;
   // numele în română (O16): fiecare medicament al schemei apare cu numele afișat
-  for (const d of reg.drugs || []) {
+  for (const d of drugs1) {
     const ro = DRUGS[d.name] ?? d.name;
-    if (!main.includes(ro)) check(`${rid}: numele românesc ${ro}`, false);
+    // medicamentele doar din ziua 8 (EMA-CO: CO) sunt pe fișa zilei 8
+    const where = d.skipDay1 ? sheets.slice(1).map((x) => x.text).join("\n") : main;
+    if (!where.includes(ro)) check(`${rid}: numele românesc ${ro}`, false);
   }
   // limitele schimbate prin decizie (de ex. paclitaxel 200 mg/m²): nota „depășește limita” a
   // versiunii actuale pentru aceste medicamente nu se mai cere (se verifică în testele de doze)

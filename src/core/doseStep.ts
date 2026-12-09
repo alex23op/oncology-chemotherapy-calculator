@@ -12,6 +12,30 @@ import type { DrugCalculation, Regimen } from "./types";
 export const effectiveBsa = (bsa: number, capEnabled?: boolean): number => (capEnabled ? Math.min(bsa, 2) : bsa);
 
 /** Dozele salvate aparțin unui pacient, unei scheme și unui ciclu (C1). */
+/** Id-ul schemei pentru dozele salvate: cu faza, dacă schema are faze (release 2). */
+export function regimenWorkId(r: { id?: string; phase?: { id: string } } | null | undefined): string | undefined {
+  return r?.id && r.phase ? `${r.id}#${r.phase.id}` : r?.id;
+}
+
+/**
+ * Dozele salvate se potrivesc cu schema curentă: aceeași cheie sau, pentru o sesiune salvată înainte
+ * de faze (release 2, cheia fără fază), aceleași medicamente pe aceleași poziții (AC-T, faza 1:
+ * doxorubicina și ciclofosfamida rămân; faza 2, paclitaxel, nu).
+ */
+export function storedWorkFor<W extends { key?: string; saved?: { drug?: { name?: string } }[] | null }>(
+  w: W | null | undefined,
+  key: string,
+  legacyKey: string,
+  drugNames: string[],
+): W | undefined {
+  if (!w) return undefined;
+  if (w.key === key) return w;
+  if (legacyKey === key || w.key !== legacyKey) return undefined;
+  const saved = w.saved || [];
+  // doar liniile fazei (paclitaxelul din faza 2 nu rămâne în faza 1)
+  return saved.length >= drugNames.length && drugNames.every((n, i) => saved[i]?.drug?.name === n) ? { ...w, saved: saved.slice(0, drugNames.length) } : undefined;
+}
+
 export function doseWorkKey(patient: { cnp?: string; fullName?: string; cycleNumber?: number | string } | null | undefined, regimenId: string | undefined): string {
   const cycle = (patient && patient.cycleNumber) || 1;
   return `${patientIdentity(patient)}|${regimenId ?? ""}|${cycle}`;
@@ -177,16 +201,23 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   const given = (g.shown || []).filter((q) => q.selected !== false);
   if (Array.isArray(g.shown) && g.shown.length && !given.length)
     return { ok: false, error: "Toate medicamentele sunt marcate „Nu se administrează”. Debifați cel puțin un medicament pentru a genera fișa." };
-  const missing = given.filter((q) => !(Number(q.finalDose) > 0)).map((q) => dn(q.drug.name));
+  // medicamentele doar din ziua 8 (EMA-CO: CO) nu sunt pe fișa zilei 1 (release 2)
+  const day1 = given.filter((q) => !q.drug.skipDay1);
+  if (given.length && !day1.length)
+    return { ok: false, error: "Fișa zilei 1 nu are niciun medicament (toate sunt marcate „Nu se administrează”). Debifați cel puțin un medicament din ziua 1." };
+  const missing = day1.filter((q) => !(Number(q.finalDose) > 0)).map((q) => dn(q.drug.name));
   if (missing.length)
     return { ok: false, error: `Doză lipsă sau 0 pentru: ${missing.join(", ")}. Completează datele pacientului (creatinină, greutate, înălțime).` };
   // zilele 8/15: doza lipsă sau 0 oprește generarea, ca la ziua 1
-  const extraLines = (g.shown || []).flatMap((q) => (q.selected === false ? [] : (q.extraAdministrations || []).map((x) => ({ x, q: extraLine(q, x) }))));
+  // „Nu se administrează” într-o zi 8/15 (release 2): ziua aceea nu se verifică și nu apare pe fișă
+  const extraLines = (g.shown || []).flatMap((q) =>
+    q.selected === false ? [] : (q.extraAdministrations || []).filter((x) => !x.omitted).map((x) => ({ x, q: extraLine(q, x) })),
+  );
   const missingExtra = extraLines.filter(({ x }) => !(Number(x.finalDose) > 0)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`);
   if (missingExtra.length) return { ok: false, error: `Doză lipsă sau 0 pentru: ${missingExtra.join(", ")}. Completează doza în pasul dozelor.` };
   const cx = { bsa: g.bsa, weight: g.weight, crcl: g.crcl, schedule: g.regimen.schedule };
   const over = [
-    ...given.filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name)),
+    ...day1.filter((q) => finalDoseAlert(q, cx)).map((q) => dn(q.drug.name)),
     ...extraLines.filter(({ q }) => finalDoseAlert(q, cx)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`),
   ];
   // H1, H3, H5 (auditul terț, 06.12.2026): avertismentele grave ale datelor pacientului cer confirmare
@@ -218,7 +249,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     },
     regimen: g.regimen,
     calculatedDrugs: Array.isArray(g.shown)
-      ? given.map((q) => ({
+      ? day1.map((q) => ({
           name: q.drug.name,
           ...q.drug,
           calculatedDose: q.calculatedDose,
@@ -278,7 +309,7 @@ export function extraDoseReductionWarning(q: DrugCalculation): { percent: number
   const fin = Number(q.finalDose) || 0;
   // o rotunjire mică (sub 1%, de exemplu la flacon) nu e o reducere
   if (!q.extraAdministrations?.length || !(calc > 0) || !(fin <= calc * 0.99)) return null;
-  const days = q.extraAdministrations.filter((x) => x.finalDose >= (x.calculatedDose ?? x.finalDose) - 0.05).map((x) => x.day);
+  const days = q.extraAdministrations.filter((x) => !x.omitted && x.finalDose >= (x.calculatedDose ?? x.finalDose) - 0.05).map((x) => x.day);
   return days.length ? { percent: Math.round((1 - fin / calc) * 100), days } : null;
 }
 
@@ -351,6 +382,7 @@ function extraSheetsFor(
   for (const q of shown) {
     if (q.selected === false) continue;
     for (const x of q.extraAdministrations || []) {
+      if (x.omitted) continue;
       const own = sd.extraDays?.[String(x.day)] || {};
       const e =
         byDay.get(x.day) ??
@@ -379,7 +411,8 @@ function extraSheetsFor(
       e.calculatedDrugs.push({
         name: q.drug.name,
         ...drug,
-        dosage: String(x.dosage),
+        // carboplatina AUC: ca în ziua 1 („AUC2”), nu doar numărul
+        dosage: q.drug.unit === "AUC" ? String(q.drug.dosage) : String(x.dosage),
         day: `Day ${x.day}`,
         calculatedDose: line.calculatedDose,
         finalDose: x.finalDose,

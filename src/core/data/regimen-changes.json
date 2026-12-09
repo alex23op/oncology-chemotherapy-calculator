@@ -838,6 +838,10 @@
       {
         "date": "2026-12-07",
         "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele)."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: cetuximab 250 mg/m² săptămânal după 6 cicluri (EXTREME)."
       }
     ]
   },
@@ -954,7 +958,13 @@
           "Hearing loss"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: cetuximab 250 mg/m² săptămânal după 6 cicluri (EXTREME)."
+      }
+    ]
   },
   {
     "id": "00696a",
@@ -1205,6 +1215,10 @@
       {
         "date": "2026-12-07",
         "reason": "Enfortumab vedotin: maximum 125 mg (RCP Padcev). Pembrolizumab după enfortumab; maximum 35 de cicluri. EV-302: tratament până la progresie (fără limita de 12 cicluri)."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Fișă separată pentru ziua 8."
       }
     ]
   },
@@ -1716,7 +1730,13 @@
       ],
       "schedule": "Weekly paclitaxel x 12 weeks, carboplatin q3wk x 4 cycles",
       "cycles": 4
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Paclitaxel săptămânal: fișe separate pentru zilele 8 și 15 (ciclu de 21 de zile). Ciclu de 21 de zile (carboplatina în ziua 1)."
+      }
+    ]
   },
   {
     "id": "gemcitabine-carboplatin-met",
@@ -1749,7 +1769,13 @@
       ],
       "schedule": "Days 1, 8 q3wk",
       "cycles": 6
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Fișă separată pentru ziua 8."
+      }
+    ]
   },
   {
     "id": "00271a",
@@ -1862,6 +1888,10 @@
       {
         "date": "2026-12-08",
         "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică)."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: atezolizumab 1200 mg la 21 de zile (IMpower133). Dublură a schemei nccn-sclc-ext-001: ascunsă din listă (rămâne pentru datele salvate)."
       }
     ]
   },
@@ -1985,7 +2015,13 @@
           "isStandard": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: pembrolizumab + pemetrexed (KEYNOTE-189)."
+      }
+    ]
   },
   {
     "id": "nccn-lung-met-002",
@@ -2048,6 +2084,10 @@
       {
         "date": "2026-12-08",
         "reason": "Paclitaxelul înaintea carboplatinei."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Ipilimumab 1 mg/kg la 6 săptămâni (ciclurile impare), CheckMate 9LA. Faza de întreținere: nivolumab 360 mg la 21 de zile + ipilimumab la 6 săptămâni (CheckMate 9LA)."
       }
     ]
   },
@@ -2097,6 +2137,10 @@
       {
         "date": "2026-12-08",
         "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică)."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: atezolizumab 1200 mg la 21 de zile (IMpower133)."
       }
     ]
   },
@@ -2146,6 +2190,10 @@
       {
         "date": "2026-12-08",
         "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică)."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: durvalumab 1500 mg la 28 de zile (CASPIAN)."
       }
     ]
   },
@@ -2583,7 +2631,13 @@
         "overall": 36,
         "progressionFreeSurvival": "13.0 months"
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: pembrolizumab 200 mg la 21 de zile, până la 24 de luni (KEYNOTE-048)."
+      }
+    ]
   },
   {
     "id": "nccn-cervical-004",
@@ -2635,7 +2689,13 @@
         }
       ],
       "subtype": "Cervical Cancer"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: atezolizumab + bevacizumab (BEATcc)."
+      }
+    ]
   },
   {
     "id": "esmo-ovarian-004",
@@ -2680,7 +2740,13 @@
         }
       ],
       "subtype": "Ovarian Cancer"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Înlocuită cu KEYNOTE-B96 (pembrolizumab + paclitaxel săptămânal ± bevacizumab): ascunsă din listă."
+      }
+    ]
   },
   {
     "id": "nccn-lung-adj-002",
@@ -3137,7 +3203,13 @@
         "overall": 68,
         "progressionFreeSurvival": "12.4 months"
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Dublură a schemei lung-capmatinib-met-ex14: ascunsă din listă."
+      }
+    ]
   },
   {
     "id": "00419a",
@@ -3514,7 +3586,13 @@
         }
       ],
       "subtype": "Cervical Cancer"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: bevacizumab 15 mg/kg la 21 de zile (NCCP 00716)."
+      }
+    ]
   },
   {
     "id": "00717a",
@@ -3678,7 +3756,13 @@
         }
       ],
       "subtype": "Ovarian Cancer"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: bevacizumab până la 22 de cicluri în total (GOG-218, RCP)."
+      }
+    ]
   },
   {
     "id": "nccn-endometrial-001",
@@ -3726,7 +3810,13 @@
         }
       ],
       "subtype": "Endometrial Cancer"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: dostarlimab 1000 mg la 42 de zile, până la 3 ani (RUBY)."
+      }
+    ]
   },
   {
     "id": "nccn-endometrial-002",
@@ -3773,7 +3863,13 @@
         }
       ],
       "subtype": "Endometrial Cancer"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: pembrolizumab 400 mg la 42 de zile × 14 (NRG-GY018)."
+      }
+    ]
   },
   {
     "id": "00718a",
@@ -4009,6 +4105,10 @@
       {
         "date": "2026-12-08",
         "reason": "Etopozid 100 mg/m²/zi, zilele 1-2 (doză zilnică)."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Ziua 8 pe fișă separată. Ciclu de 14 zile; fișă separată pentru ziua 8; notă: până la normalizarea hCG + 3 cicluri."
       }
     ]
   },
@@ -4063,7 +4163,13 @@
         }
       ],
       "subtype": "GTN"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Ziua 8 pe fișă separată. Ciclu de 14 zile; fișă separată pentru ziua 8; notă: până la normalizarea hCG + 3 cicluri."
+      }
+    ]
   },
   {
     "id": "esmo-gtn-004",
@@ -4120,7 +4226,13 @@
         }
       ],
       "subtype": "Ovarian Cancer"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Fișă separată pentru ziua 8."
+      }
+    ]
   },
   {
     "id": "nccn-ovarian-003",
@@ -4203,7 +4315,13 @@
           "isStandard": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Fișă separată pentru ziua 8."
+      }
+    ]
   },
   {
     "id": "nccn-gu-002",
@@ -4311,6 +4429,10 @@
       {
         "date": "2026-12-08",
         "reason": "Etopozid 100 mg/m²/zi, zilele 1-5 (doză zilnică)."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Fișe separate pentru zilele 8 și 15 (bleomicină)."
       }
     ]
   },
@@ -4406,6 +4528,10 @@
       {
         "date": "2026-12-08",
         "reason": "Ifosfamidă 1200 mg/m²/zi, zilele 1-5 (doză zilnică)."
+      },
+      {
+        "date": "2026-12-09",
+        "reason": "Nota ifosfamidei: mesna e pe rândul de deasupra."
       }
     ]
   },
@@ -6106,7 +6232,13 @@
           "notes": "Start 1 hour after leucovorin"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Ciclu de 56 de zile (6 săptămâni de tratament, 2 de pauză). Fișe săptămânale: zilele 1, 8, 15, 22, 29, 36."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-025",
@@ -6251,7 +6383,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: nivolumab 480 mg la 28 de zile (CheckMate 8HW)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-032",
@@ -6542,7 +6680,13 @@
           "administrationDuration": "120 h"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Faza de întreținere: pembrolizumab + 5-FU, până la 35 de cicluri (KEYNOTE-590)."
+      }
+    ]
   },
   {
     "id": "gi-008",
@@ -6642,7 +6786,13 @@
           "notes": "Pre/post-hydration required"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-09",
+        "reason": "Fișă separată pentru ziua 8. Faza de întreținere: durvalumab 1500 mg la 28 de zile (TOPAZ-1)."
+      }
+    ]
   },
   {
     "id": "gi-018",
@@ -6792,6 +6942,1246 @@
       ],
       "schedule": "Every 21 days x 4 with concurrent RT",
       "cycles": 4
+    }
+  },
+  {
+    "id": "ac-t-neoadj",
+    "date": "2026-12-09",
+    "reason": "Pe faze (CALGB 9741): ciclurile 1–4 doxorubicină + ciclofosfamidă, ciclurile 5–8 paclitaxel, la 21 de zile.",
+    "from": {
+      "id": "ac-t-neoadj",
+      "name": "AC-T (Neoadjuvant)",
+      "description": "Doxorubicin/Cyclophosphamide followed by Paclitaxel",
+      "category": "neoadjuvant",
+      "cycleLength": 21,
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min prior",
+          "dilution": "ser fiziologic 50mL",
+          "category": "antiemetic",
+          "indication": "Prevention of acute CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "IV push over 2-5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min prior",
+          "dilution": "ser fiziologic 50mL",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "IV push over 2-3 minutes"
+        }
+      ],
+      "drugs": [
+        {
+          "name": "Doxorubicin",
+          "dosage": "60",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 50-100mL",
+          "administrationDuration": "5-10 minutes",
+          "availableSolvents": [
+            "NS",
+            "D5W"
+          ],
+          "availableVolumes": [
+            50,
+            100,
+            250
+          ]
+        },
+        {
+          "name": "Cyclophosphamide",
+          "dosage": "600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 250mL",
+          "administrationDuration": "30-60 minutes"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 hours",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "schedule": "AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles",
+      "cycles": 8
+    }
+  },
+  {
+    "id": "ac-t-adj",
+    "date": "2026-12-09",
+    "reason": "Pe faze (CALGB 9741): ciclurile 1–4 doxorubicină + ciclofosfamidă, ciclurile 5–8 paclitaxel, la 21 de zile.",
+    "from": {
+      "id": "ac-t-adj",
+      "name": "AC-T (Adjuvant)",
+      "description": "Standard adjuvant doxorubicin/cyclophosphamide followed by paclitaxel",
+      "category": "adjuvant",
+      "drugs": [
+        {
+          "name": "Doxorubicin",
+          "dosage": "60",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 50-100mL",
+          "administrationDuration": "5-10 minutes"
+        },
+        {
+          "name": "Cyclophosphamide",
+          "dosage": "600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 250mL",
+          "administrationDuration": "30-60 minutes"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 hours",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        }
+      ],
+      "schedule": "AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles",
+      "cycles": 8
+    }
+  },
+  {
+    "id": "dose-dense-ac-t-neoadj",
+    "date": "2026-12-09",
+    "reason": "Pe faze (CALGB 9741): ciclurile 1–4 doxorubicină + ciclofosfamidă, ciclurile 5–8 paclitaxel, la 14 zile, cu pegfilgrastim în ziua 2.",
+    "from": {
+      "id": "dose-dense-ac-t-neoadj",
+      "name": "Dose-Dense AC-T (Neoadjuvant)",
+      "description": "Dose-dense doxorubicin/cyclophosphamide followed by paclitaxel",
+      "category": "neoadjuvant",
+      "drugs": [
+        {
+          "name": "Doxorubicin",
+          "dosage": "60",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 50-100mL",
+          "administrationDuration": "5-10 minutes"
+        },
+        {
+          "name": "Cyclophosphamide",
+          "dosage": "600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 250mL",
+          "administrationDuration": "30-60 minutes"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 hours",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        },
+        {
+          "name": "Pegfilgrastim",
+          "dosage": "6",
+          "unit": "mg",
+          "route": "SQ",
+          "day": "Day 2",
+          "dilution": "Pre-filled syringe",
+          "administrationDuration": "Immediate injection"
+        }
+      ],
+      "schedule": "AC q2wk x 4 cycles → Paclitaxel q2wk x 4 cycles with G-CSF support",
+      "cycles": 8
+    }
+  },
+  {
+    "id": "dose-dense-ac-t-adj",
+    "date": "2026-12-09",
+    "reason": "Pe faze (CALGB 9741): ciclurile 1–4 doxorubicină + ciclofosfamidă, ciclurile 5–8 paclitaxel, la 14 zile, cu pegfilgrastim în ziua 2.",
+    "from": {
+      "id": "dose-dense-ac-t-adj",
+      "name": "Dose-Dense AC-T (Adjuvant)",
+      "description": "Dose-dense adjuvant therapy with G-CSF support",
+      "category": "adjuvant",
+      "drugs": [
+        {
+          "name": "Doxorubicin",
+          "dosage": "60",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 50-100mL",
+          "administrationDuration": "5-10 minutes"
+        },
+        {
+          "name": "Cyclophosphamide",
+          "dosage": "600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 250mL",
+          "administrationDuration": "30-60 minutes"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 hours",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        },
+        {
+          "name": "Pegfilgrastim",
+          "dosage": "6",
+          "unit": "mg",
+          "route": "SQ",
+          "day": "Day 2",
+          "dilution": "Pre-filled syringe",
+          "administrationDuration": "Immediate injection"
+        }
+      ],
+      "schedule": "AC q2wk x 4 cycles → Paclitaxel q2wk x 4 cycles",
+      "cycles": 8
+    }
+  },
+  {
+    "id": "breast-sacituzumab-govitecan-tnbc",
+    "date": "2026-12-09",
+    "reason": "Fișă separată pentru ziua 8.",
+    "from": {
+      "id": "breast-sacituzumab-govitecan-tnbc",
+      "name": "Sacituzumab Govitecan (TNBC)",
+      "description": "Anti-Trop-2 antibody-drug conjugate for metastatic TNBC",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "ER",
+          "status": "negative",
+          "testingMethod": "IHC",
+          "threshold": "<1%",
+          "required": true,
+          "turnaroundTime": "24-48 hours"
+        },
+        {
+          "name": "PR",
+          "status": "negative",
+          "testingMethod": "IHC",
+          "threshold": "<1%",
+          "required": true,
+          "turnaroundTime": "24-48 hours"
+        },
+        {
+          "name": "HER2",
+          "status": "negative",
+          "testingMethod": "IHC/FISH",
+          "threshold": "IHC 0-1+ or FISH not amplified",
+          "required": true,
+          "turnaroundTime": "48-72 hours"
+        },
+        {
+          "name": "Trop-2",
+          "status": "positive",
+          "testingMethod": "IHC",
+          "threshold": "Any expression",
+          "required": false,
+          "turnaroundTime": "48-72 hours"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "biomarkers": [
+          "Triple-negative",
+          "Prior chemotherapy in metastatic setting"
+        ],
+        "contraindications": [
+          "Severe pulmonary disease",
+          "Active infection"
+        ]
+      },
+      "premedications": [
+        {
+          "name": "Diphenhydramine",
+          "dosage": "25-50",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before infusion",
+          "category": "antihistamine",
+          "indication": "Infusion reaction prophylaxis",
+          "isRequired": true,
+          "isStandard": true
+        },
+        {
+          "name": "Acetaminophen",
+          "dosage": "650-1000",
+          "unit": "mg",
+          "route": "PO",
+          "timing": "30 minutes before infusion",
+          "category": "other",
+          "indication": "Infusion reaction prophylaxis",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ],
+      "drugs": [
+        {
+          "name": "Sacituzumab govitecan",
+          "dosage": "10",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "1, 8",
+          "drugClass": "targeted",
+          "mechanismOfAction": "Anti-Trop-2 antibody-drug conjugate",
+          "administrationDuration": "First infusion: 3 hours, subsequent: 1-2 hours",
+          "dilution": "250-500 mL NS",
+          "monitoring": [
+            "CBC with differential",
+            "Comprehensive metabolic panel",
+            "UGT1A1 genotype if severe neutropenia"
+          ]
+        }
+      ],
+      "schedule": "21-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Trop-2 targeting with SN-38 payload delivery",
+      "responseRates": {
+        "overall": 35,
+        "progressionFreeSurvival": "5.6 months"
+      }
+    }
+  },
+  {
+    "id": "breast-pembrolizumab-chemo-tnbc",
+    "date": "2026-12-09",
+    "reason": "KEYNOTE-355: nab-paclitaxel zilele 1, 8, 15 la 28 de zile. Fișe separate pentru zilele 8 și 15. Pembrolizumab 200 mg la 21 de zile pe calendarul lui: pe fișă în ziua 1 și, la alegere, în zilele 8, 15, 22 (implicit „Nu se administrează”).",
+    "from": {
+      "id": "breast-pembrolizumab-chemo-tnbc",
+      "name": "Pembrolizumab + Chemotherapy (TNBC)",
+      "description": "Immunotherapy with nab-paclitaxel for triple-negative breast cancer",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "ER",
+          "status": "negative",
+          "testingMethod": "IHC",
+          "threshold": "<1% positive nuclei",
+          "required": true,
+          "turnaroundTime": "24-48 hours"
+        },
+        {
+          "name": "PR",
+          "status": "negative",
+          "testingMethod": "IHC",
+          "threshold": "<1% positive nuclei",
+          "required": true,
+          "turnaroundTime": "24-48 hours"
+        },
+        {
+          "name": "HER2",
+          "status": "negative",
+          "testingMethod": "IHC/FISH",
+          "required": true,
+          "turnaroundTime": "48-72 hours"
+        },
+        {
+          "name": "PD-L1",
+          "status": "positive",
+          "testingMethod": "IHC",
+          "threshold": "CPS ≥10",
+          "required": true,
+          "turnaroundTime": "48-72 hours"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "biomarkers": [
+          "Triple-negative",
+          "PD-L1 CPS ≥10"
+        ],
+        "contraindications": [
+          "Active autoimmune disease",
+          "Severe pulmonary disease"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "1",
+          "drugClass": "immunotherapy",
+          "mechanismOfAction": "PD-1 checkpoint inhibitor",
+          "administrationDuration": "30 minutes",
+          "monitoring": [
+            "Immune-related AEs",
+            "Thyroid function",
+            "LFTs"
+          ]
+        },
+        {
+          "name": "nab-Paclitaxel",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "1, 8, 15",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Microtubule stabilizer",
+          "administrationDuration": "30 minutes",
+          "monitoring": [
+            "Neuropathy",
+            "CBC"
+          ]
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 999,
+      "mechanismOfAction": "Immune checkpoint inhibition with chemotherapy sensitization",
+      "responseRates": {
+        "overall": 53,
+        "progressionFreeSurvival": "9.7 months"
+      }
+    }
+  },
+  {
+    "id": "tcap-bev-neoadj",
+    "date": "2026-12-09",
+    "reason": "Schemă nouă: TCAP + bevacizumab 15 mg/kg în ziua 1, la 21 de zile (în studiu 10 mg/kg la 2 săptămâni; aceeași intensitate a dozei).",
+    "from": null
+  },
+  {
+    "id": "nccn-lung-neo-002",
+    "date": "2026-12-09",
+    "reason": "Faza 2, după chirurgie: 13 cicluri de pembrolizumab 200 mg la 21 de zile (KEYNOTE-671).",
+    "from": {
+      "id": "nccn-lung-neo-002",
+      "name": "Pembrolizumab + Cisplatin + Pemetrexed",
+      "subtype": "NSCLC",
+      "description": "Neoadjuvant for resectable non-squamous, KEYNOTE-671 (NCCN 3.2025)",
+      "category": "neoadjuvant",
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min",
+          "dilution": "100 mL NaCl"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "1-2 hours",
+          "dilution": "1000 mL NaCl"
+        },
+        {
+          "name": "Pemetrexed",
+          "dosage": "500",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "10 min",
+          "dilution": "100 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 4,
+      "premedications": [
+        {
+          "name": "Folic Acid",
+          "dosage": "400-1000",
+          "unit": "mcg",
+          "route": "PO",
+          "timing": "Daily starting 7 days before",
+          "category": "other",
+          "indication": "Pemetrexed premedication",
+          "isRequired": true,
+          "isStandard": true
+        },
+        {
+          "name": "Vitamin B12",
+          "dosage": "1000",
+          "unit": "mcg",
+          "route": "IM",
+          "timing": "7-14 days before first dose",
+          "category": "other",
+          "indication": "Pemetrexed premedication",
+          "isRequired": true,
+          "isStandard": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "lung-pembrolizumab-mono",
+    "date": "2026-12-09",
+    "reason": "Dublură a schemei nccn-lung-met-003: ascunsă din listă.",
+    "from": {
+      "id": "lung-pembrolizumab-mono",
+      "name": "Pembrolizumab Monotherapy",
+      "subtype": "NSCLC",
+      "description": "Anti-PD-1 monotherapy for high PD-L1 NSCLC",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "PD-L1",
+          "status": "high",
+          "testingMethod": "IHC",
+          "threshold": "≥50% tumor proportion score",
+          "required": true,
+          "turnaroundTime": "24-48 hours"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "biomarkers": [
+          "PD-L1 ≥50%",
+          "No targetable mutations"
+        ],
+        "contraindications": [
+          "Active autoimmune disease",
+          "Severe pulmonary disease"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "1",
+          "drugClass": "immunotherapy",
+          "mechanismOfAction": "PD-1 checkpoint inhibitor",
+          "administrationDuration": "30 minutes",
+          "monitoring": [
+            "Immune-related AEs",
+            "Thyroid function",
+            "LFTs",
+            "Pneumonitis"
+          ]
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 35,
+      "mechanismOfAction": "PD-1 pathway blockade enabling T-cell activation",
+      "responseRates": {
+        "overall": 45,
+        "progressionFreeSurvival": "10.3 months"
+      }
+    }
+  },
+  {
+    "id": "lung-osimertinib-egfr",
+    "date": "2026-12-09",
+    "reason": "Dublură a schemei nccn-osimertinib: ascunsă din listă.",
+    "from": {
+      "id": "lung-osimertinib-egfr",
+      "name": "Osimertinib (EGFR-mutated)",
+      "subtype": "NSCLC",
+      "description": "Third-generation EGFR TKI for EGFR-mutated NSCLC",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "EGFR",
+          "status": "mutated",
+          "testingMethod": "NGS/PCR",
+          "required": true,
+          "turnaroundTime": "3-7 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "EGFR exon 19 deletion or L858R mutation"
+        ],
+        "contraindications": [
+          "QTc >470ms",
+          "Severe hepatic impairment"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Osimertinib",
+          "dosage": "80",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "Third-generation EGFR TKI",
+          "monitoring": [
+            "ECG",
+            "LFTs",
+            "Pulmonary symptoms",
+            "Ophthalmologic exams"
+          ],
+          "notes": "Once daily, can be taken with or without food"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Irreversible EGFR and T790M inhibition",
+      "responseRates": {
+        "overall": 80,
+        "progressionFreeSurvival": "18.9 months"
+      }
+    }
+  },
+  {
+    "id": "lung-alectinib-alk",
+    "date": "2026-12-09",
+    "reason": "Dublură a schemei nccn-alectinib: ascunsă din listă.",
+    "from": {
+      "id": "lung-alectinib-alk",
+      "name": "Alectinib (ALK-rearranged)",
+      "subtype": "NSCLC",
+      "description": "Second-generation ALK inhibitor for ALK+ NSCLC",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "biomarkerRequirements": [
+        {
+          "name": "ALK",
+          "status": "positive",
+          "testingMethod": "IHC/FISH/NGS",
+          "required": true,
+          "turnaroundTime": "3-7 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "ALK rearrangement"
+        ],
+        "contraindications": [
+          "Severe hepatic impairment",
+          "Severe bradycardia"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Alectinib",
+          "dosage": "600",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "Second-generation ALK/RET inhibitor",
+          "monitoring": [
+            "LFTs",
+            "Heart rate",
+            "CPK",
+            "Pulmonary symptoms"
+          ],
+          "notes": "Twice daily with food"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "ALK kinase domain inhibition with CNS penetration",
+      "responseRates": {
+        "overall": 83,
+        "progressionFreeSurvival": "34.8 months"
+      }
+    }
+  },
+  {
+    "id": "lung-sotorasib-krasg12c",
+    "date": "2026-12-09",
+    "reason": "Dublură a schemei lung-sotorasib-kras-g12c: ascunsă din listă.",
+    "from": {
+      "id": "lung-sotorasib-krasg12c",
+      "name": "Sotorasib (KRAS G12C)",
+      "subtype": "NSCLC",
+      "description": "KRAS G12C inhibitor for previously treated NSCLC",
+      "category": "advanced",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "KRAS",
+          "status": "mutated",
+          "testingMethod": "NGS",
+          "threshold": "G12C mutation",
+          "required": true,
+          "turnaroundTime": "7-14 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "biomarkers": [
+          "KRAS G12C mutation"
+        ],
+        "contraindications": [
+          "Severe hepatic impairment"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Sotorasib",
+          "dosage": "960",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "KRAS G12C inhibitor",
+          "monitoring": [
+            "LFTs",
+            "Pulmonary symptoms",
+            "QTc interval"
+          ],
+          "notes": "Once daily, avoid with strong CYP3A inducers"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Irreversible KRAS G12C inhibition",
+      "responseRates": {
+        "overall": 37,
+        "progressionFreeSurvival": "6.8 months"
+      }
+    }
+  },
+  {
+    "id": "lung-lurbinectedin-atezolizumab-maint",
+    "date": "2026-12-09",
+    "reason": "Schemă nouă: lurbinectedină 3,2 mg/m² + atezolizumab 1200 mg la 21 de zile, cu G-CSF profilactic (IMforte).",
+    "from": null
+  },
+  {
+    "id": "00514a",
+    "date": "2026-12-09",
+    "reason": "Fișă separată pentru ziua 8.",
+    "from": {
+      "id": "00514a",
+      "name": "Gemcitabine 1250 mg/m² monotherapy",
+      "description": "Gemcitabine monotherapy for recurrent/metastatic NPC",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "schedule": "Days 1, 8 q21d × 6 cycles",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Gemcitabine",
+          "dosage": "1250",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1, 8",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "30 minutes",
+          "dilution": "250 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "LFTs",
+            "Pulmonary function"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "4",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": false,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "Severe hepatic impairment"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00517a",
+    "date": "2026-12-09",
+    "reason": "Fișă separată pentru ziua 8.",
+    "from": {
+      "id": "00517a",
+      "name": "Gemcitabine + Cisplatin 80 mg/m² (21d)",
+      "description": "Gemcitabine days 1&8 + Cisplatin day 1, q21d × 4-6 cycles",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 4-6 cycles",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Gemcitabine",
+          "dosage": "1250",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1, 8",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "30 minutes",
+          "dilution": "250 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "LFTs",
+            "Pulmonary function"
+          ]
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "80",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "500 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "Severe renal impairment",
+          "Hearing loss",
+          "Severe hepatic impairment"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00706a",
+    "date": "2026-12-09",
+    "reason": "Faza de întreținere: pembrolizumab 200 mg la 21 de zile, până la 24 de luni (KEYNOTE-048).",
+    "from": {
+      "id": "00706a",
+      "name": "Pembrolizumab + Cisplatin + 5-FU",
+      "description": "Pembrolizumab + cisplatin + 5-FU for recurrent/metastatic HNSCC",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 6 cycles, then pembrolizumab maintenance",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "mechanismOfAction": "PD-1 inhibitor",
+          "administrationDuration": "30 minutes",
+          "dilution": "100 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "LFTs",
+            "Endocrine panel",
+            "Immune-related AEs"
+          ]
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        },
+        {
+          "name": "5-Fluorouracil",
+          "dosage": "1000",
+          "unit": "mg/m²/day",
+          "route": "IV",
+          "day": "Days 1-4",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Pyrimidine analog",
+          "administrationDuration": "24 hours CI",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Mucositis",
+            "DPD status"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of nausea and hypersensitivity reactions",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        },
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "PD-L1 CPS ≥ 1"
+        ],
+        "contraindications": [
+          "DPD deficiency",
+          "Severe renal impairment",
+          "Hearing loss",
+          "Active autoimmune disease"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00615a-cap",
+    "date": "2026-12-09",
+    "reason": "Schemă nouă CAP (NCCP 00615): ciclofosfamidă 500 + doxorubicină 50 + cisplatină 50 mg/m², ziua 1, la 21 de zile × 6.",
+    "from": null
+  },
+  {
+    "id": "nccn-cervical-001",
+    "date": "2026-12-09",
+    "reason": "Faza de întreținere: pembrolizumab + bevacizumab, până la 35 de cicluri (KEYNOTE-826).",
+    "from": {
+      "id": "nccn-cervical-001",
+      "name": "Pembrolizumab + Paclitaxel + Carboplatin + Bevacizumab",
+      "category": "advanced",
+      "description": "Advanced cervical cancer PDL-1 CPS ≥1 (NCCN 1.2025/ESMO preferred first-line)",
+      "schedule": "Day 1 every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Paclitaxel",
+          "dosage": "175",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "3 h",
+          "dilution": "NaCl 0,9% 500 mL",
+          "availableSolvents": [
+            "NS"
+          ],
+          "availableVolumes": [
+            500
+          ]
+        },
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "15",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "90 min (first dose)"
+        }
+      ],
+      "subtype": "Cervical Cancer"
+    }
+  },
+  {
+    "id": "gyn-ovarian-kn-b96",
+    "date": "2026-12-09",
+    "reason": "Schemă nouă KEYNOTE-B96: pembrolizumab 400 mg ziua 1 + paclitaxel 80 mg/m² săptămânal, ciclu de 42 de zile.",
+    "from": null
+  },
+  {
+    "id": "gyn-ovarian-kn-b96-bev",
+    "date": "2026-12-09",
+    "reason": "Schemă nouă KEYNOTE-B96 cu bevacizumab 10 mg/kg în zilele 1, 15, 29.",
+    "from": null
+  },
+  {
+    "id": "gu-002",
+    "date": "2026-12-09",
+    "reason": "Fișă separată pentru ziua 8.",
+    "from": {
+      "id": "gu-002",
+      "name": "Carboplatin AUC4.5 + Gemcitabine 1000 mg/m²",
+      "subtype": "Urothelial",
+      "category": "advanced",
+      "description": "Urothelial advanced, cisplatin-ineligible (HSE/NCCP)",
+      "schedule": "Days 1,8 (Gem) + Day 1 (Carbo) every 21 days",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "Carboplatin",
+          "dosage": "AUC4.5",
+          "unit": "AUC",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min",
+          "dilution": "500 mL Glu 5%"
+        },
+        {
+          "name": "Gemcitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1,8",
+          "administrationDuration": "30 min",
+          "dilution": "250 mL NaCl"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-gu-003",
+    "date": "2026-12-09",
+    "reason": "Indicația urotelială retrasă (TROPiCS-04): ascunsă din listă.",
+    "from": {
+      "id": "nccn-gu-003",
+      "name": "Sacituzumab govitecan",
+      "subtype": "Urothelial",
+      "category": "advanced",
+      "description": "Urothelial metastatic post-platinum/PD-1 (TROPHY-U-01, NCCN 3.2025)",
+      "schedule": "Days 1,8 every 21 days",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Sacituzumab govitecan",
+          "dosage": "10",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Days 1,8",
+          "administrationDuration": "3 h"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-vip",
+    "date": "2026-12-09",
+    "reason": "Schemă nouă VIP: etopozid 75 + ifosfamidă 1200 + cisplatină 20 mg/m²/zi în zilele 1–5, cu mesna, la 21 de zile × 4.",
+    "from": null
+  },
+  {
+    "id": "gi-colorectal-folfoxiri",
+    "date": "2026-12-09",
+    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h).",
+    "from": null
+  },
+  {
+    "id": "gi-colorectal-folfoxiri-bev",
+    "date": "2026-12-09",
+    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783).",
+    "from": null
+  },
+  {
+    "id": "gi-012",
+    "date": "2026-12-09",
+    "reason": "Fișe separate pentru zilele 8 și 15.",
+    "from": {
+      "id": "gi-012",
+      "name": "Gemcitabine + nab-Paclitaxel",
+      "subtype": "Pancreatic",
+      "category": "advanced",
+      "description": "Metastatic pancreatic adenocarcinoma (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "q28d",
+      "cycles": 6,
+      "drugs": [
+        {
+          "name": "nab-Paclitaxel",
+          "dosage": "125",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1,8,15",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Gemcitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1,8,15",
+          "administrationDuration": "30 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-015",
+    "date": "2026-12-09",
+    "reason": "Fișă separată pentru ziua 8.",
+    "from": {
+      "id": "gi-015",
+      "name": "Gemcitabine + Cisplatin",
+      "subtype": "Biliary",
+      "category": "advanced",
+      "description": "Advanced biliary tract cancer (HSE/NCCP, NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Gemcitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1,8",
+          "administrationDuration": "30 min"
+        },
+        {
+          "name": "Cisplatin",
+          "dosage": "25",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Days 1,8",
+          "administrationDuration": "1 h"
+        }
+      ]
     }
   }
 ]

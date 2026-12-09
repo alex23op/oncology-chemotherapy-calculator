@@ -64,7 +64,9 @@
     "Days 1, 15": "Zilele 1, 15",
     "Zilele 1–14 o dată pe zi, apoi de două ori pe zi": "Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
     "Zilele 2, 4, 6, 8": "Zilele 2, 4, 6, 8",
-    "Zilele 2–3": "Zilele 2–3"
+    "Zilele 2–3": "Zilele 2–3",
+    "Days 1, 8, 15, 22, 29, 36": "Zilele 1, 8, 15, 22, 29, 36",
+    "Days 1, 15, 29": "Zilele 1, 15, 29"
   },
   "durations": {
     "2 h": "2 ore",
@@ -112,7 +114,8 @@
     "46 h (doza totală, infuzor)": "46 h (doza totală, infuzor)",
     "24 h, din ziua 1": "24 h, din ziua 1",
     "≥ 2 h (ritm crescut treptat)": "≥ 2 h (ritm crescut treptat)",
-    "Bolus": "Bolus"
+    "Bolus": "Bolus",
+    "48 h (doza totală, infuzor)": "48 h (doza totală, infuzor)"
   },
   "dilutions": {
     "NaCl 0,9% 500 mL": "NaCl 0,9% 500 mL",
@@ -148,7 +151,8 @@
     "NaCl 0,9% 250 mL (fără glucoză)": "NaCl 0,9% 250 mL (fără glucoză)",
     "NaCl 0,9% 250 mL": "NaCl 0,9% 250 mL",
     "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)": "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)",
-    "50 mL NaCl": "NaCl 0,9% 50 mL"
+    "50 mL NaCl": "NaCl 0,9% 50 mL",
+    "250 mL Glu 5%": "Glucoză 5% 250 mL"
   },
   "categories": {
     "Solid Tumor": "Tumori solide",
@@ -319,7 +323,9 @@
     "Days 1,8 (Gem) + Day 2 (Cis) every 21 days": "Zilele 1 și 8 (gemcitabină) + ziua 2 (cisplatin), la 21 de zile",
     "q21d for 4 cycles, then nivolumab q14d": "La 21 de zile × 4 cicluri, apoi nivolumab la 14 zile",
     "Days 1-5 every 21 days or 2.3 mg/m² PO days 1-5": "Days 1-5 every 21 days or 2.3 mg/m² PO days 1-5",
-    "Every 21 days x 4, then Amivantamab maintenance": "Every 21 days x 4, then Amivantamab maintenance"
+    "Every 21 days x 4, then Amivantamab maintenance": "Every 21 days x 4, then Amivantamab maintenance",
+    "Every 28 days": "La 28 de zile",
+    "Every 42 days": "La 42 de zile"
   },
   "drugNotes": {
     "1 hour before or after food": "Cu 1 oră înainte sau după masă",
@@ -389,7 +395,6 @@
     "După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri": "După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri",
     "30 unități = 30.000 UI (30 mg). Maximum cumulative dose: 270 units": "30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități",
     "Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore)": "Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore)",
-    "Cu mesna (vezi rândul de mai jos)": "Cu mesna (vezi rândul de mai jos)",
     "Cu sau fără alimente": "Cu sau fără alimente",
     "Pembrolizumab maximum 35 de cicluri (CLEAR)": "Pembrolizumab maximum 35 de cicluri (CLEAR)",
     "Nivolumab maximum 2 ani (CheckMate 9ER)": "Nivolumab maximum 2 ani (CheckMate 9ER)",
@@ -424,7 +429,15 @@
     "Without food (2h before or 1h after meals)": "Fără alimente (cu 2 ore înainte sau la 1 oră după masă)",
     "Doză inițială, apoi 6 mg/kg la 3 săptămâni": "Doză inițială, apoi 6 mg/kg la 3 săptămâni",
     "Doză inițială, apoi 250 mg/m² săptămânal": "Doză inițială, apoi 250 mg/m² săptămânal",
-    "Weight-based dosing": "Weight-based dosing"
+    "Weight-based dosing": "Weight-based dosing",
+    "La 21 de zile, pe calendarul lui (ciclul 1: zilele 1 și 22; ciclul 2: ziua 15; ciclul 3: ziua 8; ciclul 4: ziua 1, apoi se repetă). Bifați zilele în care se administrează.": "La 21 de zile, pe calendarul lui (ciclul 1: zilele 1 și 22; ciclul 2: ziua 15; ciclul 3: ziua 8; ciclul 4: ziua 1, apoi se repetă). Bifați zilele în care se administrează.",
+    "La 6 săptămâni: în ciclurile impare (1, 3, 5…)": "La 6 săptămâni: în ciclurile impare (1, 3, 5…)",
+    "Cu profilaxie primară G-CSF (IMforte, RCP UE)": "Cu profilaxie primară G-CSF (IMforte, RCP UE)",
+    "Cu mesna (vezi mesna, mai sus)": "Cu mesna (vezi mesna, mai sus)",
+    "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU",
+    "Odată cu oxaliplatina (conector Y)": "Odată cu oxaliplatina (conector Y)",
+    "Fără bolus; echivalent 1600 mg/m²/zi": "Fără bolus; echivalent 1600 mg/m²/zi",
+    "1000 mg la 6 săptămâni, până la 3 ani (RUBY)": "1000 mg la 6 săptămâni, până la 3 ani (RUBY)"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",
@@ -628,6 +641,15 @@
     "EGFR exon 20 insertion first-line, MARIPOSA-2 (ESMO 2024)": "EGFR exon 20 insertion first-line, MARIPOSA-2 (ESMO 2024)",
     "1L advanced esophageal/GEJ, PD-L1 CPS ≥5 (CheckMate 648, NCCN 3.2025/ESMO 2024)": "1L advanced esophageal/GEJ, PD-L1 CPS ≥5 (CheckMate 648, NCCN 3.2025/ESMO 2024)",
     "Urothelial metastatic 1L, cisplatin-ineligible (EV-302, NCCN 3.2025/ESMO 2024 preferred)": "Urothelial metastatic 1L, cisplatin-ineligible (EV-302, NCCN 3.2025/ESMO 2024 preferred)",
-    "mHSPC high-risk (ARASENS, NCCN 3.2025)": "mHSPC high-risk (ARASENS, NCCN 3.2025)"
+    "mHSPC high-risk (ARASENS, NCCN 3.2025)": "mHSPC high-risk (ARASENS, NCCN 3.2025)",
+    "Paclitaxel săptămânal + carboplatină, cu bevacizumab (CALGB 40603, brațul cu bevacizumab); urmat de AC dose-dense": "Paclitaxel săptămânal + carboplatină, cu bevacizumab (CALGB 40603, brațul cu bevacizumab); urmat de AC dose-dense",
+    "Întreținere după inducție cu carboplatină + etopozid + atezolizumab, SCLC extins (IMforte, RCP UE)": "Întreținere după inducție cu carboplatină + etopozid + atezolizumab, SCLC extins (IMforte, RCP UE)",
+    "Carcinom de glande salivare avansat (NCCP 00615)": "Carcinom de glande salivare avansat (NCCP 00615)",
+    "High-risk GTN, WHO score ≥7 (NCCN/ESMO standard high-risk). Până la normalizarea hCG, apoi încă 3 cicluri": "Neoplazie trofoblastică gestațională cu risc înalt, scor OMS ≥7 (NCCN/ESMO, standard pentru risc înalt). Până la normalizarea hCG, apoi încă 3 cicluri",
+    "Refractory high-risk GTN (NCCN 2025 for resistant disease). Până la normalizarea hCG, apoi încă 3 cicluri": "Neoplazie trofoblastică gestațională cu risc înalt, refractară (NCCN 2025, boală rezistentă). Până la normalizarea hCG, apoi încă 3 cicluri",
+    "Ovar rezistent la platină, 1–2 linii anterioare (KEYNOTE-B96); pembrolizumab până la 18 cicluri": "Ovar rezistent la platină, 1–2 linii anterioare (KEYNOTE-B96); pembrolizumab până la 18 cicluri",
+    "Tumori germinale, risc intermediar/rău, prima linie (VIP)": "Tumori germinale, risc intermediar/rău, prima linie (VIP)",
+    "FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783, fără bevacizumab)": "FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783, fără bevacizumab)",
+    "Bevacizumab + FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783)": "Bevacizumab + FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783)"
   }
 }

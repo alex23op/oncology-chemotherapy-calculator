@@ -201,3 +201,19 @@ Detaliile, schemă cu schemă: [ETAPA-VERIFICARE-SCHEME.md](ETAPA-VERIFICARE-SCH
    priză). Unitățile apar în română și în interfață („mg/m²/zi”, „unități”).
 7. **Ifosfamidă (08.12.2026)**: limita 6000 mg/m² pe ciclu (de la 5000), comparată cu totalul
    ciclului. Etopozidul din schemele SCLC (zilele 1–3) și din EMA-CO (zilele 1–2) în mg/m²/zi.
+
+## Verificarea schemelor, release 2 (09.12.2026)
+
+Detaliile: [ETAPA-VERIFICARE-SCHEME-R2.md](ETAPA-VERIFICARE-SCHEME-R2.md).
+
+1. **Fazele schemelor**: 23 de scheme pe faze (cele 4 AC-T și 19 cu întreținere sau fază adjuvantă); faza se
+   propune după ciclu, medicul o poate schimba.
+2. **Fișe separate pentru zilele 8/15** la gemcitabină, carboplatină, paclitaxel săptămânal,
+   sacituzumab, enfortumab, bleomicină, nab-paclitaxel; Roswell Park săptămânal (ciclu de 56 de zile);
+   EMA-CO și EMA/EP la 14 zile, cu CO/EP doar în ziua 8.
+3. **KEYNOTE-355**: o schemă la 28 de zile; pembrolizumab la 21 de zile, ales pe zile de medic.
+4. **CheckMate 9LA**: ipilimumab la 6 săptămâni (ciclurile impare).
+5. **Scheme noi**: TCAP + bevacizumab, lurbinectedină + atezolizumab, CAP (NCCP 00615), KEYNOTE-B96
+   cu și fără bevacizumab, VIP, FOLFOXIRI cu și fără bevacizumab.
+6. **Scheme ascunse**: dublurile de la plămân, sacituzumab urotelial, pembrolizumab + chimioterapie
+   (ovar, înlocuită cu KEYNOTE-B96).

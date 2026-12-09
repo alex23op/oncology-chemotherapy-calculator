@@ -243,7 +243,8 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
   const perDay = /\/day$/.test(DRUG_LIMITS[d.name]?.unit || "") && TWICE_DAILY.test([d.day, d.notes].map((x) => String(x || "")).join(" ")) ? 2 : 1;
   // Limita pe totalul ciclului (cisplatină, etopozid): doza × administrările din ciclu, după ziua din
   // schemă („Days 1-5” → 5; decizia din 08.12.2026).
-  const times = DRUG_LIMITS[d.name]?.perCycleTotal ? administrationsPerCycle(d.day) : 1;
+  // zilele 8/15 cu fișă separată (extraDays) se numără și ele (release 2)
+  const times = DRUG_LIMITS[d.name]?.perCycleTotal ? Math.max(administrationsPerCycle(d.day), (d.skipDay1 ? 0 : 1) + (d.extraDays?.length || 0)) : 1;
   const k = perDay * times;
   const v = inLimitUnit(d.name, dose * k, pt);
   if (v !== null) {
@@ -361,7 +362,8 @@ export function chosenIntervalDays(regimen: Pick<Regimen, "id" | "drugs"> | null
  * unitatea medicamentului: pe m² (cetuximab), pe kg sau fixă în mg (amivantamab, 06.12.2026).
  */
 function extraAdministrations(G: Drug, spec: ChoiceSpec | null, bsa: number, weight: number, variant?: DrugVariant) {
-  const maint = spec?.kind === "loading" ? spec.options.find((x) => x.id === "maintenance")!.value : parseFloat(String(G.dosage));
+  // „AUC2” → 2 (carboplatina în zilele 1 și 8; doza în mg vine din ziua 1)
+  const maint = spec?.kind === "loading" ? spec.options.find((x) => x.id === "maintenance")!.value : parseFloat(String(G.dosage).replace(/^\s*AUC\s*/i, ""));
   const unit = String(G.unit || "");
   const per = /\/m²/.test(unit) ? bsa : /\/kg/.test(unit) ? weight : 1;
   return (G.extraDays || []).map((day) => {
@@ -369,7 +371,8 @@ function extraAdministrations(G: Drug, spec: ChoiceSpec | null, bsa: number, wei
     const dosage = typeof own === "number" && own > 0 ? own : maint;
     const dose = per > 0 ? Math.round(dosage * per * 10) / 10 : 0;
     const duration = variant?.durations?.[String(day)];
-    return { day, dosage, calculatedDose: dose, finalDose: dose, ...(duration ? { duration } : {}) };
+    const off = (G.extraDaysOff || []).includes(day);
+    return { day, dosage, calculatedDose: dose, finalDose: dose, ...(duration ? { duration } : {}), ...(off ? { omitted: true } : {}) };
   });
 }
 
@@ -405,9 +408,15 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
     const ok = !!spec && chosen !== undefined && isValidChoice(spec, chosen);
     const drug: Drug = ok ? { ...G, dosage: String(chosen) } : G;
     const pending = (!!vSpec && !variant) || (!!spec && !ok);
-    const extra = !pending && G.extraDays?.length ? extraAdministrations(G, spec, pt.bsa, Number(pt.weight) || 0, variant) : undefined;
+    const extra0 = !pending && G.extraDays?.length ? extraAdministrations(G, spec, pt.bsa, Number(pt.weight) || 0, variant) : undefined;
+    const base = calculateDrugDose(drug, { ...pt, cycle: Number(cycle) || 1 }, regimen.schedule, o);
+    // carboplatina AUC în zilele 1 și 8 (release 2): aceeași doză Calvert ca în ziua 1
+    const extra = extra0 && String(G.unit) === "AUC" ? extra0.map((x) => ({ ...x, calculatedDose: base.calculatedDose, finalDose: base.finalDose })) : extra0;
+    // ipilimumab la 6 săptămâni în cicluri de 21 de zile: în ciclurile pare, implicit „Nu se administrează”
+    const n = Number(G.everyNthCycle) || 0;
+    const skipCycle = n > 1 && ((Number(cycle) || 1) - 1) % n !== 0;
     return {
-      ...calculateDrugDose(drug, { ...pt, cycle: Number(cycle) || 1 }, regimen.schedule, o),
+      ...base,
       ...(pending ? { calculatedDose: 0, finalDose: 0 } : {}),
       drug,
       choiceSpec: spec,
@@ -416,7 +425,8 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
       ...(extra ? { extraAdministrations: extra } : {}),
       pendingChoice: pending,
       originalDosage: G.dosage,
-      selected: true,
+      selected: !skipCycle,
+      ...(skipCycle ? { cycleSkipped: true } : {}),
       notes: "",
       administrationDuration: G.administrationDuration,
       selectedSolventType: G.availableSolvents?.[0] || "Normal Saline 0.9%",

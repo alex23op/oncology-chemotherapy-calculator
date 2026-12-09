@@ -3,6 +3,7 @@
 // Formatarea e cea din versiunea actuală (oncologie.html: _s, vT, bT, wT, Ji, xT, nm, CT, i7),
 // plus diferențele decise: numele medicamentelor în română (O16), textele clinice traduse
 // (ziua, durata) și fișele separate ale zilelor 8/15 (05.12.2026).
+import { phaseLine } from "./phases";
 import { clinicalText, DRUG_LIMITS, drugDisplayName } from "./data";
 import { addDays } from "./proposal";
 
@@ -224,10 +225,13 @@ export function sheetViews(td: Any): SheetView[] {
     clinicalNotes: String(td?.clinicalNotes || ""),
     nextCycleDate: p.nextCycleDate ? formatDate(p.nextCycleDate) : "",
   };
+  // faza schemei (release 2): „AC-T (Neoadjuvant) · Faza 2 din 2: Paclitaxel (ciclurile 5–8)”
+  const ph = phaseLine(reg.phase);
+  const line = ph ? `${base.regimenName} · ${ph}` : base.regimenName;
   const main: SheetView = {
     ...base,
     day: 1,
-    regimenLine: base.regimenName,
+    regimenLine: line,
     patientRows: patientRows(p, p.treatmentDate),
     premeds: premedRows(td?.premedications, td?.solventGroups),
     drugs: drugRows(td?.calculatedDrugs || []),
@@ -236,7 +240,7 @@ export function sheetViews(td: Any): SheetView[] {
     (x: Any): SheetView => ({
       ...base,
       day: Number(x.day),
-      regimenLine: `${base.regimenName} · Ziua ${x.day}`,
+      regimenLine: `${line} · Ziua ${x.day}`,
       patientRows: patientRows(p, /^\d{4}-\d{2}-\d{2}$/.test(String(p.treatmentDate || "")) ? addDays(p.treatmentDate, Number(x.day) - 1) : ""),
       premeds: premedRows(x.premedications, x.solventGroups),
       drugs: drugRows(x.calculatedDrugs || []),

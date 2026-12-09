@@ -167,7 +167,8 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const regimensOf = useCallback((c: (typeof CANCER_TYPES)[number], sub: string, q: string): AnyRegimen[] => {
-    let list = c.regimens as AnyRegimen[];
+    // schemele ascunse (dubluri, indicații retrase; release 2) nu apar în listă
+    let list = (c.regimens as AnyRegimen[]).filter((r) => !r.hidden);
     if (WITH_SUBTYPES.has(c.id) && sub !== "all") list = list.filter((r) => r.subtype === sub);
     if (q.trim() && sub !== "all") {
       const s = q.toLowerCase();
@@ -181,7 +182,7 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
     }
     return list;
   }, []);
-  const subtypesOf = (c: (typeof CANCER_TYPES)[number]) => [...new Set((c.regimens as AnyRegimen[]).map((r) => r.subtype))].filter(Boolean) as string[];
+  const subtypesOf = (c: (typeof CANCER_TYPES)[number]) => [...new Set((c.regimens as AnyRegimen[]).filter((r) => !r.hidden).map((r) => r.subtype))].filter(Boolean) as string[];
   const subtypeLabel = (s: string) => (s === "all" ? t("cancerSelector.subcategories.all") : clinicalText("subtypes", s));
 
   const toggleFavorite = useCallback((id: string) => {

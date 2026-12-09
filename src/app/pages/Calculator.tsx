@@ -12,8 +12,9 @@ import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, 
 import { IN_TO_CM, fullName, patientIdentity, weightKg } from "@/core/patient";
 import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
+import { applyPhase, phaseIntervalDays } from "@/core/phases";
 import { Button } from "@/components/ui/button";
-import { doseWorkKey } from "@/core/doseStep";
+import { doseWorkKey, regimenWorkId } from "@/core/doseStep";
 import { createSheetSaver, dayLink, loadSheets, removeStaleDaySheets, type SheetSource } from "@/core/sheets";
 import {
   AlertDialog,
@@ -33,6 +34,7 @@ import { usePersistence } from "../state/persistence";
 import PatientForm from "../steps/PatientForm";
 import PatientSearch from "../steps/PatientSearch";
 import RegimenSelector from "../steps/RegimenSelector";
+import PhaseChooser from "../steps/PhaseChooser";
 import RiskCard from "../steps/support/RiskCard";
 import SupportiveSelection, { newGroupId, type Grouping } from "../steps/support/SupportiveSelection";
 import DoseCalculator from "../steps/doses/DoseCalculator";
@@ -126,7 +128,27 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
         treatmentData: treatment,
       });
   }, [treatment, setDoseData]);
-  const [regimen, setRegimen] = useState<AnyRegimen | null>(state.regimenData?.selectedRegimen ?? null);
+  const [baseRegimen, setBaseRegimen] = useState<AnyRegimen | null>(state.regimenData?.selectedRegimen ?? null);
+  // Fazele (release 2, 09.12.2026): schema pentru ciclul curent – medicamentele și ritmul fazei.
+  // Faza se propune după numărul ciclului; medicul o poate schimba (regimenData.phaseId).
+  const manualPhase: string | null = state.regimenData?.phaseId ?? null;
+  // faza aleasă de mână e a pacientului curent: la alt pacient, se revine la faza propusă
+  const phaseWho = patientIdentity({ cnp: state.patientData?.cnp, fullName: state.patientData?.fullName });
+  const phaseWhoRef = useRef(phaseWho);
+  useEffect(() => {
+    if (phaseWhoRef.current === phaseWho) return;
+    phaseWhoRef.current = phaseWho;
+    if (manualPhase) setRegimenData({ phaseId: null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phaseWho]);
+  const cycleNow = Number(state.patientData?.cycleNumber) || 1;
+  const regimen = useMemo<AnyRegimen | null>(() => {
+    if (!baseRegimen) return null;
+    // fazele vin din datele curente (o sesiune salvată înainte de release 2 nu le are)
+    const fresh = CANCER_TYPES.flatMap((c) => c.regimens).find((x) => x.id === baseRegimen.id) as AnyRegimen | undefined;
+    const src = fresh?.phases?.length ? fresh : baseRegimen;
+    return applyPhase(src, cycleNow, manualPhase) as AnyRegimen;
+  }, [baseRegimen, cycleNow, manualPhase]);
   // Pasul 3: riscul emetogen, lista aleasă și gruparea PEV (ca acum, păstrate în stare).
   const sd = state.supportiveData;
   const [risk, setRisk] = useState<string>(sd?.emetogenicRiskLevel || "minimal");
@@ -136,7 +158,7 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
   // Zilele 8/15 (cetuximab săptămânal, 05.12.2026): premedicația fiecărei zile, aleasă separat.
   // Pornesc goale; „Copiază de la ziua 1/8” le completează; nimic precompletat.
   const extraDayList = useMemo(() => {
-    const w = state.doseWork && regimen && state.doseWork.key === doseWorkKey(state.patientData, regimen.id) ? state.doseWork : undefined;
+    const w = state.doseWork && regimen && state.doseWork.key === doseWorkKey(state.patientData, regimenWorkId(regimen)) ? state.doseWork : undefined;
     return possibleExtraDays(regimen, w?.choices);
   }, [regimen, state.doseWork, state.patientData]);
   // la altă schemă, premedicația zilelor 8/15 a schemei vechi nu se păstrează
@@ -147,6 +169,24 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
     regimenIdRef.current = regimen?.id;
     if (!first) setExtraSupport({});
   }, [regimen?.id]);
+  // Altă fază (release 2): zilele 8/15 sunt altele, iar premedicația aleasă era pentru medicamentele
+  // fazei vechi. Premedicația zilelor 8/15 nu se păstrează; cea a zilei 1 rămâne, cu avertisment.
+  const phaseRef = useRef<string | undefined>(regimen?.phase?.id);
+  const [phaseNotice, setPhaseNotice] = useState<string | null>(null);
+  useEffect(() => {
+    const id = regimen?.phase?.id;
+    if (phaseRef.current === id) return;
+    const before = phaseRef.current;
+    phaseRef.current = id;
+    if (before === undefined || id === undefined) return;
+    setExtraSupport({});
+    if (antiemetics.length || premeds.length) {
+      const msg = `Faza schemei s-a schimbat (${regimen?.phase?.label}). Premedicația din pasul 3 era aleasă pentru faza anterioară: verificați-o.`;
+      setPhaseNotice(msg);
+      radixToast({ title: "Altă fază a schemei", description: msg, variant: "destructive" });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [regimen?.phase?.id]);
   const [supportDay, setSupportDay] = useState(1);
   const [extraSupport, setExtraSupport] = useState<Record<string, { selectedAntiemetics: any[]; groupedPremedications: Grouping; emetogenicRiskLevel?: string }>>(
     sd?.extraDays || {},
@@ -241,7 +281,10 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
       administrationDuration: k.administrationDuration,
     }));
   const selectedAgents = useMemo(() => toAgents(antiemetics), [antiemetics]);
-  const onSelection = useCallback((list: any[]) => setAntiemetics(fromAgents(list)), []);
+  const onSelection = useCallback((list: any[]) => {
+    setPhaseNotice(null);
+    setAntiemetics(fromAgents(list));
+  }, []);
 
   // O24: pacientul încărcat așteaptă confirmarea valorilor; până atunci schema nu se alege.
   const [toConfirm, setToConfirm] = useState<SavedPatient | null>(null);
@@ -254,12 +297,12 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
 
   useEffect(() => {
     const r = state.regimenData?.selectedRegimen;
-    if (r && r !== regimen) setRegimen(r);
+    if (r && r !== baseRegimen) setBaseRegimen(r);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.regimenData]);
   useEffect(() => {
-    if (regimen) setRegimenData({ selectedRegimen: regimen });
-  }, [regimen, setRegimenData]);
+    if (baseRegimen) setRegimenData({ selectedRegimen: baseRegimen });
+  }, [baseRegimen, setRegimenData]);
 
   /** Alegerea schemei: cere întâi greutatea, înălțimea, vârsta și sexul pacientului. */
   const selectRegimen = (r: AnyRegimen) => {
@@ -280,7 +323,9 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
       });
       return;
     }
-    setRegimen(r);
+    setBaseRegimen(r);
+    // la altă schemă, faza aleasă de mână nu se păstrează
+    if (r.id !== baseRegimen?.id) setRegimenData({ phaseId: null });
     radixToast({
       title: t("index.toasts.regimenSelected.title"),
       description: t("index.toasts.regimenSelected.description", {
@@ -599,8 +644,9 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
 
   const pd = state.patientData;
   // intervalul ales prin variantă (pembrolizumab 400 mg → 42 de zile), din dozele pacientului curent
-  const work = state.doseWork && regimen && state.doseWork.key === doseWorkKey(pd, regimen.id) ? state.doseWork : undefined;
-  const intervalDays = chosenIntervalDays(regimen, work?.choices);
+  const work = state.doseWork && regimen && state.doseWork.key === doseWorkKey(pd, regimenWorkId(regimen)) ? state.doseWork : undefined;
+  // intervalul variantei sau, într-o fază cu ritm propriu (întreținere la 28/42 de zile), al fazei
+  const intervalDays = chosenIntervalDays(regimen, work?.choices) ?? phaseIntervalDays(regimen);
   const pdWeight = pd ? weightKg(parseFloat(pd.weight), pd.weightUnit) : 0;
 
   return (
@@ -629,6 +675,7 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
       <Section id="regimen" title={t("wizard.steps.regimen", { defaultValue: "Regimen selection" })}>
         <StepBoundary name="Selectare regim">
           <RegimenSelector onRegimenSelect={selectRegimen} />
+          {regimen && baseRegimen && <PhaseChooser regimen={regimen} base={baseRegimen} cycle={cycleNow} manual={manualPhase} onChange={(id) => setRegimenData({ phaseId: id })} />}
         </StepBoundary>
       </Section>
       <Section id="support" title={t("wizard.steps.support", { defaultValue: "Supportive care" })}>
@@ -645,9 +692,17 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
                   <span className="text-xs text-muted-foreground">Premedicația se alege separat pentru fiecare zi cu administrare.</span>
                 </div>
               )}
+              {phaseNotice && (
+                <div className="rounded-md border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900" role="alert" data-testid="phase-premed-notice">
+                  ⚠ {phaseNotice}{" "}
+                  <button type="button" className="underline" onClick={() => setPhaseNotice(null)}>
+                    Am verificat
+                  </button>
+                </div>
+              )}
               {supportDay === 1 ? (
                 <>
-                  <RiskCard drugs={regimen.drugs} onRiskLevelChange={setRisk} />
+                  <RiskCard drugs={regimen.drugs.filter((d: any) => !d.skipDay1)} onRiskLevelChange={setRisk} />
                   <SupportiveSelection selectedAgents={selectedAgents} onSelectionChange={onSelection} groupedPremedications={grouping} onGroupingChange={setGrouping} />
                 </>
               ) : (
@@ -781,9 +836,18 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
 }
 
 /** Schema are doze care depind de ciclu: încărcare/întreținere sau variante legate de ciclu. */
-function cycleDependent(regimen: { drugs?: { dosage?: unknown; variants?: { cycleFrom?: number; cycleTo?: number }[] }[] } | null | undefined): boolean {
+function cycleDependent(
+  regimen: { phases?: unknown[]; drugs?: { dosage?: unknown; everyNthCycle?: number; variants?: { cycleFrom?: number; cycleTo?: number }[] }[] } | null | undefined,
+): boolean {
+  // și schemele pe faze sau cu un medicament la fiecare al doilea ciclu (release 2)
+  if (Array.isArray(regimen?.phases) && regimen!.phases.length) return true;
   return (regimen?.drugs || []).some(
-    (d) => choiceSpecFor({ dosage: String(d.dosage ?? "") })?.kind === "loading" || (d.variants || []).some((v) => v.cycleFrom !== undefined || v.cycleTo !== undefined),
+    (d) =>
+      choiceSpecFor({ dosage: String(d.dosage ?? "") })?.kind === "loading" ||
+      Number(d.everyNthCycle) > 1 ||
+      // KEYNOTE-355: zilele de pembrolizumab se aleg pe ciclu
+      ((d as { extraDaysOff?: unknown[] }).extraDaysOff || []).length > 0 ||
+      (d.variants || []).some((v) => v.cycleFrom !== undefined || v.cycleTo !== undefined),
   );
 }
 

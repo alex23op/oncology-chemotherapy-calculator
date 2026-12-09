@@ -32,8 +32,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { unitText } from "@/core/sheetView";
+import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
-import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
+import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
 import { describeCumulativeRow, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import type { DrugCalculation, Regimen } from "@/core/types";
@@ -54,6 +55,9 @@ export interface DoseCalculatorProps {
 }
 
 const name = (q: { drug: { name: string } }) => drugDisplayName(q.drug.name);
+/** JSON cu cheile sortate, pentru comparații care nu depind de ordinea câmpurilor. */
+const stableJson = (x: unknown): string =>
+  JSON.stringify(x, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v));
 const duration = (q: Line) => clinicalText("durations", (q.administrationDuration || q.drug.administrationDuration || "") as string);
 
 /** Volumul de solvent (O15): doar la medicamentele cu mai multe volume posibile. */
@@ -89,9 +93,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const cycle = Number(d?.cycleNumber) || 1; // O17: numărul ciclului ca număr
   // creatinina serică, pentru verificarea cisplatinei la repetarea curei (05.12.2026)
   const crMgDl = creatinineMgDl(d?.creatinine, d?.creatinineUnit);
-  const workKey = doseWorkKey(d, t?.id);
+  const workKey = doseWorkKey(d, regimenWorkId(t));
   const inputsKey = doseInputsKey(p, n, i, s);
-  const stored = state.doseWork && state.doseWork.key === workKey ? state.doseWork : undefined;
+  // cheia fără fază (sesiune salvată înainte de release 2)
+  const legacyKey = doseWorkKey(d, t?.id);
+  const drugNames = (t?.drugs || []).map((x) => x.name);
+  const stored = storedWorkFor(state.doseWork, workKey, legacyKey, drugNames);
   const [saved, setSaved] = useState<Line[] | null>(stored?.saved ?? null);
   const [choices, setChoices] = useState<Record<string, number>>(stored?.choices ?? {});
   const [savedInputs, setSavedInputs] = useState<string>(stored?.inputsKey ?? inputsKey);
@@ -99,7 +106,10 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const [volumes, setVolumes] = useState<Record<string, number>>(stored?.volumes ?? {});
   // „Nu se administrează” (07.12.2026), după poziția medicamentului în schemă, ca volumele: separat de
   // doze, ca să rămână bifat după „Recalculează” și să nu facă dozele „salvate” (și apoi vechi).
-  const [omitted, setOmittedMap] = useState<Record<string, true>>(stored?.omitted ?? {});
+  // valori explicite: true = omis, false = administrat (și când schema îl omite implicit:
+  // ipilimumab în ciclurile pare, pembrolizumab în zilele 8/15/22 din KEYNOTE-355; release 2).
+  // Cheia: poziția medicamentului („2”) sau poziția și ziua („2@8”).
+  const [omitted, setOmittedMap] = useState<Record<string, boolean>>(stored?.omitted ?? {});
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const stale = !!saved && savedInputs !== inputsKey;
   const keyRef = useRef(workKey);
@@ -128,7 +138,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           JSON.stringify((v.extraAdministrations || []).map((x) => [x.day, x.dosage])) === JSON.stringify((c.extraAdministrations || []).map((x) => [x.day, x.dosage]));
         // datele medicamentului din schemă trebuie să fie aceleași (o sesiune salvată înainte de o
         // corectură a schemei – durată, diluție, notă – primește datele noi; 07.12.2026)
-        const sameDrug = v && JSON.stringify(v.drug) === JSON.stringify(c.drug);
+        // (ordinea câmpurilor nu contează: datele salvate pot avea cheile sortate)
+        const sameDrug = v && stableJson(v.drug) === stableJson(c.drug);
         return v && sameDays && sameDrug && !!v.pendingChoice === !!c.pendingChoice && v.calculatedDose === c.calculatedDose ? v : c;
       });
     setDraft((prev) => merge(prev));
@@ -140,7 +151,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   useEffect(() => {
     if (keyRef.current === workKey) return;
     keyRef.current = workKey;
-    const w = state.doseWork && state.doseWork.key === workKey ? state.doseWork : undefined;
+    const w = storedWorkFor(state.doseWork, workKey, legacyKey, drugNames);
     setChoices(w?.choices ?? {});
     setSaved(w?.saved ?? null);
     setSavedInputs(w?.inputsKey ?? inputsKey);
@@ -178,23 +189,23 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     () =>
       base
         .map((q, k) => (volumes[k] !== undefined && volumes[k] !== q.selectedVolume ? { ...q, selectedVolume: volumes[k], volumeChosen: true } : volumes[k] !== undefined ? { ...q, volumeChosen: true } : q))
-        .map((q, k) => (omitted[k] ? { ...q, selected: false } : q)),
+        .map((q, k) => (String(k) in omitted ? { ...q, selected: !omitted[k] } : q))
+        .map((q, k) =>
+          q.extraAdministrations?.some((x) => `${k}@${x.day}` in omitted)
+            ? { ...q, extraAdministrations: q.extraAdministrations.map((x) => (`${k}@${x.day}` in omitted ? { ...x, omitted: omitted[`${k}@${x.day}`] } : x)) }
+            : q,
+        ),
     [base, volumes, omitted],
   );
   const chooseVolume = (k: number, v: number) => setVolumes((m) => ({ ...m, [k]: v }));
   // o doză de ales nu blochează fișa dacă medicamentul nu se administrează
-  const pending = computed.filter((q, k) => q.pendingChoice && !omitted[k]);
+  const pending = computed.filter((q, k) => q.pendingChoice && shown[k]?.selected !== false);
 
   // „Nu se administrează” (07.12.2026): medicul omite un medicament din schemă pentru acest ciclu.
   // Medicamentul omis nu apare pe fișă și nu oprește generarea; se poate reactiva oricând.
-  const [toOmit, setToOmit] = useState<number | null>(null);
-  const setOmitted = (k: number, omit: boolean) =>
-    setOmittedMap((m) => {
-      const n = { ...m };
-      if (omit) n[k] = true;
-      else delete n[k];
-      return n;
-    });
+  // ce se omite, de confirmat: medicamentul întreg sau o zi 8/15 (release 2)
+  const [toOmit, setToOmit] = useState<{ k: number; day?: number } | null>(null);
+  const setOmitted = (k: number, omit: boolean, day?: number) => setOmittedMap((m) => ({ ...m, [day ? `${k}@${day}` : String(k)]: omit }));
 
   const cumulative = useMemo(
     () => plannedCumulative(d, p, shown, cycle, t?.id, loadCumulativeContext),
@@ -296,7 +307,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       confirm: (m) => window.confirm(m),
       displayName: drugDisplayName,
       displayText: drugNamesInText,
-      intervalDays: chosenIntervalDays(t, choices),
+      // intervalul variantei sau al fazei (întreținere la 28/42 de zile; release 2)
+      intervalDays: chosenIntervalDays(t, choices) ?? phaseIntervalDays(t),
     });
     if (!res.ok) {
       if ("error" in res) toast.error(res.error);
@@ -349,6 +361,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           {" - "}
           {t.name}
         </CardTitle>
+        {(t as { phase?: PhaseInfo }).phase && (
+          <p className="text-sm font-medium text-blue-900" data-testid="dose-phase">
+            {phaseLine((t as { phase?: PhaseInfo }).phase)}
+            {(t as { phase?: PhaseInfo }).phase!.manual ? " — aleasă de dvs." : ""}
+          </p>
+        )}
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-4">
@@ -456,11 +474,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
               if (isValidChoice(spec, v)) choose(k, v);
               else toast.error(tr("doseCalculator.choice.outOfRange", "Valoarea trebuie să fie între {{min}} și {{max}}", { min: spec.min, max: spec.max }));
             };
-            const omitted = q.selected === false;
+            const off = q.selected === false;
             const header = (
               <div className="flex items-center justify-between gap-3 mb-3">
                 <div>
-                  <h4 className={cn("font-medium", omitted && "line-through text-muted-foreground")}>{name(q)}</h4>
+                  <h4 className={cn("font-medium", off && "line-through text-muted-foreground")}>{name(q)}</h4>
                   <p className="text-sm text-muted-foreground">
                     {q.pendingChoice ? q.originalDosage : q.drug.dosage} {unitText(q.drug.unit)}
                     {" • "}
@@ -470,8 +488,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 </div>
                 <label className="flex items-center gap-2 text-sm cursor-pointer select-none">
                   <Checkbox
-                    checked={omitted}
-                    onCheckedChange={(c) => (c ? setToOmit(k) : setOmitted(k, false))}
+                    checked={off}
+                    onCheckedChange={(c) => (c ? setToOmit({ k }) : setOmitted(k, false))}
                     aria-label={`Nu se administrează: ${name(q)}`}
                     data-testid={`omit-${k}`}
                   />
@@ -479,11 +497,15 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 </label>
               </div>
             );
-            if (omitted)
+            if (off)
               return (
                 <div key={`${q.drug.name}-${k}`} className="border border-dashed rounded-lg p-4 bg-muted/30" data-testid={`omitted-${k}`}>
                   {header}
-                  <p className="text-sm text-muted-foreground">Nu se administrează în acest ciclu. Medicamentul nu apare pe fișa de tratament.</p>
+                  <p className="text-sm text-muted-foreground">
+                    {q.cycleSkipped && !(String(k) in omitted)
+                      ? `Schema nu îl prevede în ciclul ${cycle}${q.drug.notes ? ` (${clinicalText("drugNotes", String(q.drug.notes))})` : ""}. Debifați dacă îl administrați.`
+                      : "Nu se administrează în acest ciclu. Medicamentul nu apare pe fișa de tratament."}
+                  </p>
                 </div>
               );
             return (
@@ -581,6 +603,19 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     )}
                   </div>
                 )}
+                {q.drug.skipDay1 ? (
+                  // EMA-CO: CO doar în ziua 8 (release 2); doza zilei e mai jos, pe fișa zilei 8
+                  <div className="text-sm" data-testid={`only-extra-${k}`}>
+                    <p className="font-medium">
+                      Doar în ziua {(q.extraAdministrations || []).map((x) => x.day).join(", ")}: nu apare pe fișa zilei 1.
+                    </p>
+                    <div className="mt-2">
+                      <Label className="text-muted-foreground">{tr("doseCalculator.administrationDuration", "Timp de administrare")}</Label>
+                      {durationField(q, k)}
+                    </div>
+                  </div>
+                ) : (
+                  <>
                 {q.drug.unit === "AUC" ? (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                     <div>
@@ -679,12 +714,23 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     {durationField(q, k)}
                   </div>
                 )}
+                  </>
+                )}
                 <VolumeChoice q={q} onChange={(v) => chooseVolume(k, v)} />
                 {Array.isArray(q.extraAdministrations) && q.extraAdministrations.length > 0 && (
                   // Zilele 8/15 de cetuximab: doza de întreținere, cu fișă separată (05.12.2026).
                   <div className="mt-4 rounded-md border border-blue-300 bg-blue-50 p-3 text-sm text-blue-900" data-testid={`extra-days-${k}`}>
                     {q.extraAdministrations.map((x) => (
-                      <div key={x.day} className="flex flex-wrap items-center gap-2 py-0.5">
+                      <div key={x.day} className={cn("flex flex-wrap items-center gap-2 py-0.5", x.omitted && "opacity-60")} data-testid={`extra-row-${k}-${x.day}`}>
+                        <label className="flex items-center gap-1 cursor-pointer select-none">
+                          <Checkbox
+                            checked={!!x.omitted}
+                            onCheckedChange={(c) => (c ? setToOmit({ k, day: x.day }) : setOmitted(k, false, x.day))}
+                            aria-label={`Nu se administrează în ziua ${x.day}: ${name(q)}`}
+                            data-testid={`omit-${k}-${x.day}`}
+                          />
+                          <span className="text-xs">Nu se administrează</span>
+                        </label>
                         <span>
                           Ziua {x.day}: {x.dosage} {unitText(q.drug.unit)} = {(x.calculatedDose ?? x.finalDose).toFixed(1)} mg calculat
                         </span>
@@ -758,7 +804,10 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       <AlertDialog open={toOmit !== null} onOpenChange={(o) => !o && setToOmit(null)}>
         <AlertDialogContent data-testid="confirm-omit">
           <AlertDialogHeader>
-            <AlertDialogTitle>Nu se administrează {toOmit !== null && shown[toOmit] ? name(shown[toOmit]) : ""}?</AlertDialogTitle>
+            <AlertDialogTitle>
+              Nu se administrează {toOmit && shown[toOmit.k] ? name(shown[toOmit.k]) : ""}
+              {toOmit?.day ? ` în ziua ${toOmit.day}` : ""}?
+            </AlertDialogTitle>
             <AlertDialogDescription>
               Medicamentul nu va apărea pe fișa de tratament (nici pe fișele zilelor 8/15). Îl puteți reactiva oricând debifând căsuța.
             </AlertDialogDescription>
@@ -768,7 +817,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
             <AlertDialogAction
               data-testid="omit-ok"
               onClick={() => {
-                if (toOmit !== null) setOmitted(toOmit, true);
+                if (toOmit) setOmitted(toOmit.k, true, toOmit.day);
                 setToOmit(null);
               }}
             >

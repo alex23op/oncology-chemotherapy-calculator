@@ -195,6 +195,9 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   let otherName = 0;
   for (const a of ctx.appts) {
     if (a.tip !== "Cură" || !isDone(a) || a.id === o.excludeApptId) continue;
+    // vizitele din zilele 8/15 nu se adună separat: fișa zilei 1 numără deja toate administrările
+    // ciclului din ziua schemei („Days 1, 8, 15” → 3; bleomicina din BEP, release 2)
+    if ((Number((a as { zi?: unknown }).zi) || 1) > 1) continue;
     const sameName = nameKey(a.cod) === key;
     const s = matchSheet(ctx.sheets, a, o);
     if (!sameName) {
@@ -219,7 +222,8 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
     for (const [k, v] of Object.entries(r.amounts)) done[k] = (done[k] || 0) + v;
   }
   let planned = o.planned || {};
-  if (!o.planned && o.forAppt && !isDone(o.forAppt)) {
+  // vizita din ziua 8/15 nu adaugă „planificat”: fișa zilei 1 a numărat deja ziua (release 2)
+  if (!o.planned && o.forAppt && !isDone(o.forAppt) && !((Number((o.forAppt as { zi?: unknown }).zi) || 1) > 1)) {
     const s = matchSheet(ctx.sheets, o.forAppt, o);
     if (s && s.mismatch && !o.legacy && !(cnp && s.cnp && s.cnp === cnp)) otherName++;
     else if (s) planned = sheetAmounts(s).amounts;

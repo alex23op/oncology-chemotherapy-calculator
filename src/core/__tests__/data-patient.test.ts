@@ -18,10 +18,12 @@ describe("datele de referință, identice cu versiunea actuală", () => {
   it("schemele (194)", () => {
     // forma veche: identică cu versiunea actuală; forma nouă: 194 + 1 (topotecan oral)
     expect(diff(plain(originalCancerTypes()), ref.regimens)).toEqual([]);
-    expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(195);
+    // 195 + 8 scheme noi în release 2 (09.12.2026): TCAP + bevacizumab, lurbinectedină + atezolizumab,
+    // CAP, KEYNOTE-B96 cu și fără bevacizumab, VIP, FOLFOXIRI cu și fără bevacizumab
+    expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(203);
     // fiecare schemă schimbată are motivul și data deciziei; celelalte sunt neschimbate
     const changed = new Set(REGIMEN_CHANGES.map((c) => c.id));
-    for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"].includes(c.date), c.id).toBe(true);
+    for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"].includes(c.date), c.id).toBe(true);
     const now = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
     for (const g of ref.regimens) for (const r of g.regimens) if (!changed.has(r.id)) expect(plain(now.get(r.id)), r.id).toEqual(r);
   });

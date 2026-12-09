@@ -18,7 +18,38 @@ export interface Drug {
   variants?: DrugVariant[];
   /** zilele în care se mai administrează doza de întreținere în ciclu (cetuximab săptămânal) */
   extraDays?: number[];
+  /**
+   * zilele din extraDays marcate implicit „Nu se administrează”; medicul le poate activa
+   * (pembrolizumab în KEYNOTE-355, ziua 8/15; release 2, 09.12.2026)
+   */
+  extraDaysOff?: number[];
+  /** medicamentul nu se dă în ziua 1, doar în zilele din extraDays (EMA-CO: CO în ziua 8) */
+  skipDay1?: boolean;
+  /**
+   * se administrează doar la fiecare al n-lea ciclu, din ciclul 1 (ipilimumab la 6 săptămâni în
+   * cicluri de 21 de zile: 2 → ciclurile 1, 3, 5…); în celelalte cicluri apare „Nu se administrează”
+   */
+  everyNthCycle?: number;
   [k: string]: unknown;
+}
+
+/**
+ * O fază a schemei (release 2, 09.12.2026): AC-T (AC, apoi paclitaxel), inducție și întreținere.
+ * Faza se alege după numărul ciclului (fromCycle–toCycle), iar medicul o poate schimba.
+ */
+export interface RegimenPhase {
+  id: string;
+  /** textul afișat („Întreținere: atezolizumab”) */
+  label: string;
+  fromCycle: number;
+  toCycle?: number;
+  /** medicamentele fazei: indici în regimen.drugs (aceleași date) ... */
+  use?: number[];
+  /** ... sau medicamente proprii (doză sau ritm diferite: dostarlimab 1000 mg la 42 de zile) */
+  drugs?: Drug[];
+  schedule?: string;
+  cycleLength?: number;
+  note?: string;
 }
 
 /** O variantă de administrare a unui medicament din schemă. */
@@ -49,6 +80,8 @@ export interface ExtraAdministration {
   calculatedDose: number;
   /** doza de pe fișă; medicul o poate modifica (05.12.2026) */
   finalDose: number;
+  /** „Nu se administrează” în această zi (release 2, 09.12.2026) */
+  omitted?: boolean;
   /** durata administrării din această zi (din variantă), dacă diferă */
   duration?: string;
 }
@@ -63,6 +96,12 @@ export interface Regimen {
   category?: string;
   lineOfTherapy?: string;
   drugs: Drug[];
+  /** fazele schemei (release 2); fără faze, toate medicamentele în fiecare ciclu */
+  phases?: RegimenPhase[];
+  /** ascunsă din listă (dubluri, indicații retrase); rămâne pentru datele salvate */
+  hidden?: boolean;
+  /** schema care o înlocuiește în listă, dacă e cazul */
+  replacedBy?: string;
   [k: string]: unknown;
 }
 
