@@ -52,6 +52,10 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Premedicația (09.12.2026)
+- O singură căsuță „Observații” pe PEV (nu mai e câte una la fiecare medicament). Pe fișă, căsuța
+  PEV-ului are ce ați scris; dacă nu ați scris nimic, rămâne goală.
+
 Verificarea schemelor, partea 2 (09.12.2026)
 - Schemele pe faze: AC-T (ciclurile 1–4 AC, 5–8 paclitaxel) și 19 scheme cu întreținere sau fază
   adjuvantă (de exemplu atezolizumab după carboplatină + etopozid, dostarlimab 1000 mg la 6 săptămâni).

@@ -40,11 +40,12 @@ const heading = (text: string) =>
   });
 
 type CellContent = string | TextRun[][];
-const cell = (content: CellContent, o: { w?: number; span?: number; head?: boolean; bold?: boolean; center?: boolean } = {}) =>
+const cell = (content: CellContent, o: { w?: number; span?: number; rows?: number; head?: boolean; bold?: boolean; center?: boolean } = {}) =>
   new TableCell({
     borders: BORDERS,
     width: o.w ? { size: o.w, type: WidthType.PERCENTAGE } : undefined,
     columnSpan: o.span,
+    rowSpan: o.rows,
     verticalAlign: VerticalAlign.CENTER,
     margins: { top: 50, bottom: 50, left: 80, right: 80 },
     shading: o.head ? { type: ShadingType.CLEAR, fill: "E8ECF1", color: "auto" } : undefined,
@@ -76,7 +77,7 @@ function premedTable(v: SheetView, width: number) {
         cell("Medicament", { head: true, w: 34 }),
         cell("Doză", { head: true, w: 16, center: true }),
         cell("Cale", { head: true, w: 10, center: true }),
-        cell("Moment / observații", { head: true, w: 34 }),
+        cell("Observații", { head: true, w: 34 }),
       ],
     }),
     ...v.premeds.map((r) =>
@@ -90,7 +91,8 @@ function premedTable(v: SheetView, width: number) {
                 cell(r.name || "", { w: 34 }),
                 cell(r.dose || "", { w: 16, center: true }),
                 cell(r.route || "", { w: 10, center: true }),
-                cell(r.note || "", { w: 34 }),
+                // o căsuță de observații pe PEV (09.12.2026)
+                ...(r.noteSpan === 0 ? [] : [cell(r.note || "", { w: 34, rows: r.noteSpan || 1 })]),
               ],
             }),
     ),

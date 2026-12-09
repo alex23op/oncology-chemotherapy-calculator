@@ -16,6 +16,12 @@ function Kv({ label, value }: { label: string; value: string }) {
 
 function Premeds({ rows }: { rows: SheetView["premeds"] }) {
   if (!rows) return <p className="ms-empty">Fără premedicație.</p>;
+  // un <tbody> pe PEV, ca un PEV să nu se rupă între pagini (09.12.2026)
+  const blocks: NonNullable<SheetView["premeds"]>[] = [];
+  for (const r of rows) {
+    if (r.kind === "group" || !blocks.length) blocks.push([]);
+    blocks[blocks.length - 1].push(r);
+  }
   return (
     <table className="ms-table">
       <thead>
@@ -24,32 +30,39 @@ function Premeds({ rows }: { rows: SheetView["premeds"] }) {
           <th>Medicament</th>
           <th className="ms-w-dose">Doză</th>
           <th className="ms-w-route">Cale</th>
-          <th className="ms-w-note">Moment / observații</th>
+          <th className="ms-w-note">Observații</th>
         </tr>
       </thead>
-      <tbody>
-        {rows.map((r, i) =>
-          r.kind === "group" ? (
-            <tr key={i} className="ms-sub">
-              <td colSpan={5}>{r.text}</td>
-            </tr>
-          ) : r.kind === "note" ? (
-            <tr key={i}>
-              <td colSpan={5} className="ms-note-row">
-                {r.text}
-              </td>
-            </tr>
-          ) : (
-            <tr key={i}>
-              <td className="ms-chk">☐</td>
-              <td>{r.name}</td>
-              <td className="ms-c">{r.dose}</td>
-              <td className="ms-c">{r.route}</td>
-              <td>{r.note}</td>
-            </tr>
-          ),
-        )}
-      </tbody>
+      {blocks.map((b, bi) => (
+        <tbody key={bi} className="ms-pev">
+          {b.map((r, i) =>
+            r.kind === "group" ? (
+              <tr key={i} className="ms-sub">
+                <td colSpan={5}>{r.text}</td>
+              </tr>
+            ) : r.kind === "note" ? (
+              <tr key={i}>
+                <td colSpan={5} className="ms-note-row">
+                  {r.text}
+                </td>
+              </tr>
+            ) : (
+              <tr key={i}>
+                <td className="ms-chk">☐</td>
+                <td>{r.name}</td>
+                <td className="ms-c">{r.dose}</td>
+                <td className="ms-c">{r.route}</td>
+                {/* o căsuță de observații pe PEV, întinsă pe toate medicamentele lui */}
+                {r.noteSpan === 0 ? null : (
+                  <td rowSpan={r.noteSpan || 1} className="ms-pev-obs">
+                    {r.note}
+                  </td>
+                )}
+              </tr>
+            ),
+          )}
+        </tbody>
+      ))}
     </table>
   );
 }

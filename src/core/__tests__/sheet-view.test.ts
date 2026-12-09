@@ -71,7 +71,8 @@ describe("fișele zilelor 8/15", () => {
     expect(views[0].patientRows[3][0][1]).toBe("1.98 m²");
     expect(views.map(date)).toEqual(["07.12.2026", "14.12.2026", "21.12.2026"]);
     expect(views[1].drugs.map((d) => [d.name, d.sub, d.schemeDose, d.finalDose])).toEqual([["Cetuximab", "IV · Ziua 8", "250 mg/m²", "495 mg"]]);
-    expect(views[1].premeds).toEqual([{ kind: "med", name: "Dexametazonă", dose: "8 mg", route: "IV", note: "30 min înainte de chimioterapie" }]);
+    // 09.12.2026: fără texte implicite; o căsuță de observații comună, goală
+    expect(views[1].premeds).toEqual([{ kind: "med", name: "Dexametazonă", dose: "8 mg", route: "IV", note: "", noteSpan: 1 }]);
     expect(views[0].premeds).toBeNull();
     expect(views[2].premeds).toBeNull();
     expect(views[0].drugs.map((d) => d.name)).toEqual(["Oxaliplatină", "Capecitabină", "Cetuximab"]);
@@ -80,5 +81,31 @@ describe("fișele zilelor 8/15", () => {
   });
   it("numele fișierului Word, ca acum", () => {
     expect(docxFileName({ patient: { cnp: "1", cycleNumber: 3 }, regimen: { name: "AC-T (Neoadjuvant)" } }, "2026-12-04")).toBe("fisa-tratament-1-ac-t-neoadjuvant--ciclul3-2026-12-04.docx");
+  });
+});
+
+describe("premedicația: o căsuță de observații pe PEV (09.12.2026)", () => {
+  const dex = { name: "Dexametazonă", dosage: "8", unit: "mg", route: "IV", timing: "30 minutes before chemotherapy", userNotes: "nota veche" };
+  const ond = { name: "Ondansetron", dosage: "8", unit: "mg", route: "IV", timing: "30 minutes before chemotherapy" };
+  const view = (solventGroups: unknown, premedications: unknown = {}) =>
+    sheetViews({ regimen: { name: "X", drugs: [] }, calculatedDrugs: [], patient: {}, solventGroups, premedications } as never)[0].premeds;
+  it("căsuța PEV-ului are ce a scris medicul și se întinde pe medicamentele lui", () => {
+    expect(view({ groups: [{ id: "g1", solvent: "NS 100", medications: [dex, ond], notes: " în 15 min " }], individual: [] })).toEqual([
+      { kind: "group", text: expect.stringMatching(/^PEV 1 · /) },
+      { kind: "med", name: "Dexametazonă", dose: "8 mg", route: "IV", note: "în 15 min", noteSpan: 2 },
+      { kind: "med", name: "Ondansetron", dose: "8 mg", route: "IV", noteSpan: 0 },
+    ]);
+  });
+  it("necompletată: căsuța e goală (fără momentul implicit și fără notele vechi pe medicament)", () => {
+    const rows = view({ groups: [{ id: "g1", solvent: "no-solvent", medications: [dex], notes: "" }], individual: [] })!;
+    expect(rows[1]).toEqual({ kind: "med", name: "Dexametazonă", dose: "8 mg", route: "IV", note: "", noteSpan: 1 });
+    expect(JSON.stringify(rows)).not.toMatch(/înainte de chimioterapie|nota veche/);
+  });
+  it("premedicația din afara PEV-urilor are o căsuță comună, goală", () => {
+    expect(view({ groups: [{ id: "g1", solvent: "no-solvent", medications: [dex], notes: "" }], individual: [] }, { other: [ond] })!.slice(2)).toEqual([
+      { kind: "group", text: "Fără PEV" },
+      { kind: "med", name: "Ondansetron", dose: "8 mg", route: "IV", note: "", noteSpan: 1 },
+    ]);
+    expect(view(undefined, { antiemetics: [ond] })).toEqual([{ kind: "med", name: "Ondansetron", dose: "8 mg", route: "IV", note: "", noteSpan: 1 }]);
   });
 });

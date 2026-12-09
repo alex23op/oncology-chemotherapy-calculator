@@ -117,7 +117,13 @@ export interface PremedRow {
   name?: string;
   dose?: string;
   route?: string;
+  /** observațiile PEV-ului (o singură căsuță pe PEV; goală dacă medicul nu a scris nimic) */
   note?: string;
+  /**
+   * căsuța de observații a PEV-ului se întinde pe atâtea rânduri (la primul medicament al PEV-ului);
+   * 0: rândul e acoperit de căsuța de mai sus (09.12.2026)
+   */
+  noteSpan?: number;
 }
 export interface DrugRow {
   nr: number;
@@ -157,15 +163,25 @@ function premedRows(premedications: Any | undefined, solventGroups: Any | undefi
     (m: Any) => !inGroups.has(m.name),
   );
   if (!groups.length && !individual.length && !rest.length) return null;
-  const med = (m: Any): PremedRow => ({ kind: "med", name: m.name, dose: unitDose(m), route: m.route || "", note: m.userNotes || timingText(m.timing) });
+  // Observațiile (decizia din 09.12.2026): o singură căsuță pe PEV, cu ce a scris medicul la PEV;
+  // goală dacă nu a scris nimic. Fără observații pe fiecare medicament și fără texte implicite.
+  const med = (m: Any): PremedRow => ({ kind: "med", name: m.name, dose: unitDose(m), route: m.route || "" });
   const rows: PremedRow[] = [];
+  const block = (meds: Any[], note: string) =>
+    meds.forEach((m, j) => rows.push({ ...med(m), ...(j === 0 ? { note, noteSpan: meds.length } : { noteSpan: 0 }) }));
   groups.forEach((g, i) => {
     rows.push({ kind: "group", text: `PEV ${i + 1} · ${solventText(g.solvent)}` });
-    (g.medications || []).forEach((m: Any) => rows.push(med(m)));
-    if (g.notes) rows.push({ kind: "note", text: `Notă: ${g.notes}` });
+    const meds: Any[] = g.medications || [];
+    const note = String(g.notes || "").trim();
+    if (meds.length) block(meds, note);
+    else if (note) rows.push({ kind: "note", text: `Observații: ${note}` });
   });
-  individual.forEach((m) => rows.push(med(m)));
-  rest.forEach((m: Any) => rows.push(med(m)));
+  // premedicația din afara PEV-urilor: o căsuță comună
+  const other = [...individual, ...rest];
+  if (other.length) {
+    if (groups.length) rows.push({ kind: "group", text: "Fără PEV" });
+    block(other, "");
+  }
   return rows;
 }
 

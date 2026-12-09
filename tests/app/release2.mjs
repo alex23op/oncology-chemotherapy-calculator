@@ -4,6 +4,7 @@
 //   KN355  pembrolizumab în zilele 8/15/22 implicit omis; activat pe ziua 22; omiterea unei zile cere confirmare
 //   IPI    CheckMate 9LA: ipilimumab omis implicit în ciclul 2; în ciclul 3, faza de întreținere
 //   HIDDEN dublurile nu apar în listă
+//   PREMED o căsuță de observații pe PEV, goală dacă nu se scrie nimic (09.12.2026)
 //   node tests/app/release2.mjs [dist-single/oncologie.html]
 import path from "node:path";
 import { openApp, vault } from "../oracle/runner.mjs";
@@ -129,6 +130,40 @@ const checks = {
     await step(pg, "4.");
     const n = await doseNames(pg);
     check("IPI: ciclul 3 → întreținere nivolumab + ipilimumab", n[1].length >= 2 && !n[1].some((x) => /Carboplatin|Paclitaxel/.test(x)) && (await pg.getByTestId("omitted-1").count()) === 0, JSON.stringify(n[1]));
+  },
+  async PREMED(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, 1, "Carboplatin AUC5 + Etoposide 100 mg/m²");
+    await step(pg, "3.");
+    await pg.getByText("Adaugă PEV nou").first().click();
+    await pg.waitForTimeout(300);
+    await pg.getByText("Selectează medicamente pentru acest PEV...").click();
+    for (const m of ["Ondansetron", "Dexametazonă"]) {
+      await pg.getByPlaceholder("Caută medicament...").fill(m);
+      await pg.waitForTimeout(200);
+      await pg.getByText(m, { exact: true }).last().click();
+    }
+    await pg.keyboard.press("Escape");
+    await pg.waitForTimeout(300);
+    check("PREMED: fără „Note utilizator” la medicamente", (await pg.getByText("Note utilizator").count()) === 0);
+    check("PREMED: o căsuță „Observații” pe PEV", (await pg.getByText("Observații (apar pe fișă la acest PEV)").count()) === 1);
+    const save = pg.getByTestId("save-support");
+    if (await save.count()) await save.click();
+    await generate(pg);
+    await step(pg, "6.");
+    const obs = pg.locator("#protocol-print td.ms-pev-obs");
+    check("PREMED: pe fișă, o singură căsuță pentru cele 2 medicamente ale PEV-ului", (await obs.count()) === 1 && (await obs.first().getAttribute("rowspan")) === "2");
+    check("PREMED: necompletată, căsuța e goală", (await obs.first().innerText()).trim() === "");
+    const printed = await pg.locator("#protocol-print").innerText();
+    check("PREMED: fără textul implicit „înainte de chimioterapie”", !/înainte de chimioterapie/.test(printed));
+    // cu observații scrise la PEV
+    await step(pg, "3.");
+    await pg.getByPlaceholder("Opțional. Dacă nu completați, căsuța rămâne goală pe fișă.").fill("Dexametazona în 15 min");
+    if (await save.count()) await save.click();
+    await generate(pg);
+    await step(pg, "6.");
+    check("PREMED: observațiile scrise apar în căsuța PEV-ului", (await pg.locator("#protocol-print td.ms-pev-obs").first().innerText()).trim() === "Dexametazona în 15 min");
   },
   async HIDDEN(app) {
     const pg = app.page;

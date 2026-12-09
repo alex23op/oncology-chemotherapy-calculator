@@ -179,6 +179,17 @@
   font-weight: 700;
   font-size: 9pt;
 }
+/* căsuța de observații a unui PEV, întinsă pe medicamentele lui; goală dacă nu s-a scris nimic.
+   Înălțime minimă pentru scris de mână; PEV-ul nu se rupe între pagini. */
+.ms-table td.ms-pev-obs {
+  vertical-align: top;
+  white-space: pre-wrap;
+  height: 12mm;
+}
+.ms-pev {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 .ms-note-row {
   font-size: 8.5pt;
   font-style: italic;

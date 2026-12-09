@@ -217,3 +217,12 @@ Detaliile: [ETAPA-VERIFICARE-SCHEME-R2.md](ETAPA-VERIFICARE-SCHEME-R2.md).
    cu și fără bevacizumab, VIP, FOLFOXIRI cu și fără bevacizumab.
 6. **Scheme ascunse**: dublurile de la plămân, sacituzumab urotelial, pembrolizumab + chimioterapie
    (ovar, înlocuită cu KEYNOTE-B96).
+
+## Premedicația: observațiile pe PEV (09.12.2026)
+
+Cererea medicului: la premedicație nu mai există căsuța „Note utilizator” la fiecare medicament;
+rămâne o singură căsuță „Observații” pe PEV. Pe fișă (tipărită și Word), coloana „Observații” are o
+singură căsuță pe PEV, întinsă pe medicamentele lui, cu ce a scris medicul; dacă nu a scris nimic,
+căsuța e goală (nu mai apar texte implicite ca „30 min înainte de chimioterapie”). Premedicația din
+afara PEV-urilor are o căsuță comună („Fără PEV”). Un PEV nu se rupe între pagini.
+Cod: `src/core/sheetView.ts` (premedRows), `TreatmentSheet.tsx`, `treatmentDocx.ts`, `SupportiveSelection.tsx`.

@@ -226,7 +226,7 @@ function PevGroups({ selectedAgents, grouping, onGroupingChange }: { selectedAge
         </div>
       </div>
       {groupId && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
           <div>
             <Label className="text-xs text-muted-foreground">{r("units.unitCount", "Număr unități")}</Label>
             <Input
@@ -252,15 +252,6 @@ function PevGroups({ selectedAgents, grouping, onGroupingChange }: { selectedAge
               <option value="mg">{r("units.mg", "mg")}</option>
               <option value="ml">{r("units.ml", "ml")}</option>
             </select>
-          </div>
-          <div>
-            <Label className="text-xs text-muted-foreground">{r("units.userNotes", "Note utilizator")}</Label>
-            <Input
-              value={m.userNotes || ""}
-              onChange={(e) => setMed(groupId, m.name, "userNotes", e.target.value)}
-              className="h-8 mt-1"
-              placeholder={r("units.userNotesPlaceholder", "Note administrare...")}
-            />
           </div>
         </div>
       )}
@@ -332,11 +323,12 @@ function PevGroups({ selectedAgents, grouping, onGroupingChange }: { selectedAge
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-sm font-medium">{r("solventGroups.notes", "Note")}</Label>
+                {/* o singură căsuță de observații pe PEV; pe fișă rămâne goală dacă nu se scrie nimic (09.12.2026) */}
+                <Label className="text-sm font-medium">Observații (apar pe fișă la acest PEV)</Label>
                 <Textarea
                   value={grp.notes || ""}
                   onChange={(e) => patch(grp.id, (x) => ({ ...x, notes: e.target.value }))}
-                  placeholder={r("solventGroups.notesPlaceholder", "Adăugați informații suplimentare despre acest PEV...")}
+                  placeholder="Opțional. Dacă nu completați, căsuța rămâne goală pe fișă."
                   className="min-h-[60px] text-sm"
                 />
               </div>
