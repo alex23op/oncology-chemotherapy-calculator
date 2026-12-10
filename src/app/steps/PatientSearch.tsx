@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { loadPatients, patientName, patientRecord, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { localIsoDay } from "../dates";
+import { cnpAgeOn, cnpBirthInfo } from "@/core/patient";
 import { usePersistence } from "../state/persistence";
 
 /** Căutarea pacienților salvați (după nume sau CNP), salvarea pacientului curent și ștergerea. */
@@ -32,8 +33,9 @@ export default function PatientSearch({
       fullName: patientName(p),
       cnp: p.cnp,
       foNumber: p.foNumber,
-      sex: p.sex,
-      age: p.age,
+      // vârsta la data tratamentului (azi) din CNP, dacă reiese din el; altfel cea salvată (10.12.2026)
+      sex: p.sex || cnpBirthInfo(p.cnp)?.sex || "",
+      age: String(cnpAgeOn(p.cnp, localIsoDay(new Date())) ?? p.age ?? ""),
       weight: p.weight,
       weightUnit: p.weightUnit,
       height: p.height,

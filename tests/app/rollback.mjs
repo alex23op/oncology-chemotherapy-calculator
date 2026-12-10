@@ -39,8 +39,12 @@ try {
   await pg.waitForTimeout(800);
   // fișa: AC-T pentru Popescu Ion (salvează și pacientul)
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
-  await pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first().click();
-  await pg.getByRole("option", { name: "Masculin", exact: true }).click();
+  // sexul se completează din CNP (10.12.2026); se alege doar dacă nu e deja „Masculin”
+  const sexBox = pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first();
+  if ((await sexBox.innerText()).trim() !== "Masculin") {
+    await sexBox.click();
+    await pg.getByRole("option", { name: "Masculin", exact: true }).click();
+  }
   await pg.waitForTimeout(600);
   await step(pg, "2.");
   await pg.locator("main .border.rounded-lg.p-4").nth(0).locator("button").first().click();

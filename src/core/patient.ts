@@ -234,6 +234,35 @@ export function validateCnp(s: string | null | undefined): { isValid: true } | {
   return cnpCheckDigit(e.slice(0, 12)) !== Number(e[12]) ? { isValid: false, reason: "checksum" } : { isValid: true };
 }
 
+/**
+ * Data nașterii și sexul din CNP (10.12.2026). Doar pentru un CNP valid cu secolul cunoscut
+ * (prima cifră 1–6); la 7, 8, 9 (rezidenți și cetățeni străini) secolul nu reiese din CNP → null.
+ */
+export function cnpBirthInfo(s: string | null | undefined): { birthDate: string; sex: "male" | "female" } | null {
+  const e = sanitizeCnp(s);
+  if (validateCnp(e).isValid !== true) return null;
+  const c = Number(e[0]);
+  if (c < 1 || c > 6) return null;
+  const y = (c <= 2 ? 1900 : c <= 4 ? 1800 : 2000) + Number(e.slice(1, 3));
+  return { birthDate: `${y}-${e.slice(3, 5)}-${e.slice(5, 7)}`, sex: c % 2 === 1 ? "male" : "female" };
+}
+
+/** Vârsta în ani împliniți la o dată (YYYY-MM-DD); null dacă datele lipsesc sau data e înaintea nașterii. */
+export function ageOn(birthIso: string, onIso: string): number | null {
+  const b = /^(\d{4})-(\d{2})-(\d{2})/.exec(birthIso || "");
+  const o = /^(\d{4})-(\d{2})-(\d{2})/.exec(onIso || "");
+  if (!b || !o) return null;
+  let a = Number(o[1]) - Number(b[1]);
+  if (Number(o[2]) < Number(b[2]) || (Number(o[2]) === Number(b[2]) && Number(o[3]) < Number(b[3]))) a--;
+  return a >= 0 ? a : null;
+}
+
+/** Vârsta din CNP la data tratamentului (null dacă nu reiese din CNP). */
+export function cnpAgeOn(cnp: string | null | undefined, onIso: string): number | null {
+  const i = cnpBirthInfo(cnp);
+  return i ? ageOn(i.birthDate, onIso) : null;
+}
+
 export function cnpMessage(reason: string | undefined): string {
   switch (reason) {
     case "length":

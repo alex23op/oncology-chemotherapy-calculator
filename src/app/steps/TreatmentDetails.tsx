@@ -4,6 +4,7 @@
 //
 // Schimbări decise: O17 – numărul ciclului se salvează ca număr; O20 – pasul nu mai trece singur
 // la pasul 6 (nici la deschidere, nici la modificări).
+import { cnpAgeOn } from "@/core/patient";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { addDays, format, isValid, parseISO } from "date-fns";
@@ -57,6 +58,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
       ? { cycleNumber: cycleOf(p.cycleNumber), treatmentDate: p.treatmentDate || today, nextCycleDate: p.nextCycleDate }
       : { cycleNumber: 1, treatmentDate: today, nextCycleDate: undefined };
   });
+  const cnpAge = o.treatmentDate ? cnpAgeOn(state.patientData?.cnp, o.treatmentDate) : null;
   // Ciclul din legătura programatorului (O19) poate sosi după deschiderea pasului.
   useEffect(() => {
     const c = state.patientData?.cycleNumber;
@@ -151,6 +153,12 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
               <Calendar mode="single" selected={o.treatmentDate ? parseISO(o.treatmentDate) : undefined} onSelect={(d) => onDate("treatmentDate", d)} initialFocus />
             </PopoverContent>
           </Popover>
+          {/* vârsta din CNP la data aleasă, dacă diferă de cea din pasul 1 (10.12.2026) */}
+          {cnpAge !== null && String(state.patientData?.age ?? "").trim() !== "" && Number(state.patientData?.age) !== cnpAge && (
+            <p className="text-sm text-amber-700" role="alert" data-testid="age-cnp-date-mismatch">
+              ⚠ La această dată, din CNP: {cnpAge} ani (la pasul 1: {state.patientData?.age}). Corectați vârsta la pasul 1 dacă e cazul (intră în clearance-ul la creatinină).
+            </p>
+          )}
         </div>
         <div className="space-y-2">
           <Label htmlFor="next-cycle-date">

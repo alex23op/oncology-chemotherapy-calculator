@@ -24,8 +24,12 @@ const step = async (pg, label) => {
 async function fillPatient(pg, o = {}) {
   const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1", ...o };
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
-  await pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first().click();
-  await pg.getByRole("option", { name: "Masculin", exact: true }).click();
+  // sexul se completează din CNP (10.12.2026); se alege doar dacă nu e deja „Masculin”
+  const sexBox = pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first();
+  if ((await sexBox.innerText()).trim() !== "Masculin") {
+    await sexBox.click();
+    await pg.getByRole("option", { name: "Masculin", exact: true }).click();
+  }
   await pg.waitForTimeout(600);
 }
 async function chooseRegimen(pg, cancerIdx, name) {

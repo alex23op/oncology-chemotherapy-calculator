@@ -52,6 +52,13 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Vârsta și sexul din CNP (10.12.2026)
+- La introducerea CNP-ului, vârsta (în ani împliniți la data tratamentului) și sexul se completează
+  singure, doar dacă acele câmpuri sunt goale. Dacă le-ați completat deja și diferă de CNP, apare un
+  avertisment; rămâne valoarea dumneavoastră. La un pacient salvat, ales din căutare, vârsta se
+  recalculează din CNP la data de azi. CNP-urile de rezidenți străini (cifra 7, 8 sau 9) nu
+  completează nimic.
+
 Premedicația (09.12.2026)
 - O singură căsuță „Observații” pe PEV (nu mai e câte una la fiecare medicament). Pe fișă, căsuța
   PEV-ului are ce ați scris; dacă nu ați scris nimic, rămâne goală.

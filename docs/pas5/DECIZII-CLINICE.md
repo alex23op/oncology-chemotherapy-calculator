@@ -226,3 +226,18 @@ singură căsuță pe PEV, întinsă pe medicamentele lui, cu ce a scris medicul
 căsuța e goală (nu mai apar texte implicite ca „30 min înainte de chimioterapie”). Premedicația din
 afara PEV-urilor are o căsuță comună („Fără PEV”). Un PEV nu se rupe între pagini.
 Cod: `src/core/sheetView.ts` (premedRows), `TreatmentSheet.tsx`, `treatmentDocx.ts`, `SupportiveSelection.tsx`.
+
+## Vârsta și sexul din CNP (10.12.2026)
+
+Cererea medicului („De acord cu ambele”): vârsta și sexul se completează din CNP.
+- Doar CNP valid (cifra de control). Prima cifră 1/2 → anii 1900, 3/4 → 1800, 5/6 → 2000; impar =
+  masculin. 7/8/9 (rezidenți străini) → nu se completează nimic.
+- Vârsta = ani împliniți la data tratamentului (sau azi, dacă nu e aleasă). Se completează doar
+  câmpurile goale; dacă medicul a scris altă valoare, rămâne a lui și apare un avertisment
+  (`age-cnp-mismatch`, `sex-cnp-mismatch`). La pasul 5, dacă data tratamentului schimbă vârsta din
+  CNP față de cea de la pasul 1, avertisment sub dată (`age-cnp-date-mismatch`).
+- Pacient salvat ales din căutare: vârsta se recalculează din CNP la data de azi (înlocuiește vârsta
+  salvată, care poate fi veche); sexul salvat rămâne, iar dacă lipsește se ia din CNP.
+- Nimic nu e blocat; medicul poate modifica oricând vârsta și sexul.
+Cod: `src/core/patient.ts` (cnpBirthInfo, ageOn, cnpAgeOn), `PatientForm.tsx`, `PatientSearch.tsx`,
+`TreatmentDetails.tsx`. Teste: `cnp-age.test.ts`, `tests/app/release2.mjs` (CNP).

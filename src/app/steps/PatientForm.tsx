@@ -19,8 +19,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator";
 import { toast as radixToast } from "@/hooks/use-toast";
 import {
+  ageOn,
   bmiWarning,
   bsaDuBois,
+  cnpBirthInfo,
   cnpMessage,
   crclCockcroftGault,
   fullName,
@@ -149,12 +151,16 @@ export default function PatientForm() {
   const timer = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const change = useCallback(
-    (field: string, value: any) => {
-      let v = value;
-      if ((field === "firstName" || field === "lastName") && typeof value == "string") v = sanitizeName(value);
-      else if (typeof value == "string") v = sanitizeText(value);
-      const next = { ...form, [field]: v };
+  const changeMany = useCallback(
+    (patch: Record<string, any>) => {
+      const clean: Record<string, any> = {};
+      for (const [field, value] of Object.entries(patch)) {
+        let v = value;
+        if ((field === "firstName" || field === "lastName") && typeof value == "string") v = sanitizeName(value);
+        else if (typeof value == "string") v = sanitizeText(value);
+        clean[field] = v;
+      }
+      const next = { ...form, ...clean };
       const withName: Form & { fullName: string } = { ...next, fullName: fullName(next.firstName, next.lastName) };
       setForm(withName);
       const bsa = next.weight && next.height ? bsaOf(next) : 0;
@@ -182,6 +188,7 @@ export default function PatientForm() {
     },
     [form, setPatientData],
   );
+  const change = useCallback((field: string, value: any) => changeMany({ [field]: value }), [changeMany]);
 
   useEffect(() => {
     if (validation.errors.length > 0 || validation.warnings.length > 0) showValidation(validation, t("patientForm.title"));
@@ -208,14 +215,28 @@ export default function PatientForm() {
   const changeCnp = useCallback(
     (raw: string) => {
       const cnp = sanitizeCnp(raw);
-      change("cnp", cnp);
+      // vârsta (la data tratamentului) și sexul din CNP, doar în câmpurile goale (10.12.2026);
+      // o valoare deja scrisă de medic rămâne, cu avertisment dacă nu se potrivește
+      const info = cnpBirthInfo(cnp);
+      // data tratamentului din stare (pasul 5 o poate schimba fără să remonteze formularul)
+      const age = info ? ageOn(info.birthDate, stateRef.current?.treatmentDate || form.treatmentDate || localIsoDay(new Date())) : null;
+      changeMany({
+        cnp,
+        ...(age !== null && !String(form.age ?? "").trim() ? { age: String(age) } : {}),
+        ...(info && !form.sex ? { sex: info.sex } : {}),
+      });
       if (cnp.length === 13) {
         const r = validateCnp(cnp);
         if (r.isValid === false) toast.error(cnpMessage(r.reason));
       }
     },
-    [change],
+    [changeMany, form.age, form.sex, form.treatmentDate],
   );
+  // ce spune CNP-ul, pentru avertismentul de nepotrivire
+  const fromCnp = cnpBirthInfo(form.cnp);
+  const cnpAge = fromCnp ? ageOn(fromCnp.birthDate, state.patientData?.treatmentDate || form.treatmentDate || localIsoDay(new Date())) : null;
+  const ageMismatch = cnpAge !== null && String(form.age ?? "").trim() !== "" && Number(form.age) !== cnpAge;
+  const sexMismatch = !!fromCnp && !!form.sex && form.sex !== fromCnp.sex;
 
   const cnpCheck = form.cnp ? validateCnp(form.cnp) : null;
   const bsa = form.weight && form.height ? bsaOf(form) : 0;
@@ -309,6 +330,11 @@ export default function PatientForm() {
             <div className="space-y-2">
               <Label htmlFor="age">{t("patientForm.age")}</Label>
               <Input id="age" type="number" placeholder={t("patientForm.placeholders.enterAge")} value={form.age} onChange={(e) => change("age", e.target.value)} />
+              {ageMismatch && (
+                <p className="text-sm text-amber-700" role="alert" data-testid="age-cnp-mismatch">
+                  ⚠ Din CNP, la data tratamentului: {cnpAge} ani.
+                </p>
+              )}
             </div>
             <div className="space-y-2">
               <Label htmlFor="sex">{t("patientForm.sex")}</Label>
@@ -321,6 +347,11 @@ export default function PatientForm() {
                   <SelectItem value="female">{t("patientForm.female")}</SelectItem>
                 </SelectContent>
               </Select>
+              {sexMismatch && (
+                <p className="text-sm text-amber-700" role="alert" data-testid="sex-cnp-mismatch">
+                  ⚠ Din CNP: {fromCnp!.sex === "male" ? t("patientForm.male") : t("patientForm.female")}.
+                </p>
+              )}
             </div>
             <div className="space-y-2">
               <Label htmlFor="creatinine">{t("patientForm.creatinine")}</Label>

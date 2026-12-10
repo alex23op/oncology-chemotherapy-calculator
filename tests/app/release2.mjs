@@ -5,6 +5,7 @@
 //   IPI    CheckMate 9LA: ipilimumab omis implicit în ciclul 2; în ciclul 3, faza de întreținere
 //   HIDDEN dublurile nu apar în listă
 //   PREMED o căsuță de observații pe PEV, goală dacă nu se scrie nimic (09.12.2026)
+//   CNP    vârsta (la data tratamentului) și sexul din CNP, doar în câmpurile goale (10.12.2026)
 //   node tests/app/release2.mjs [dist-single/oncologie.html]
 import path from "node:path";
 import { openApp, vault } from "../oracle/runner.mjs";
@@ -23,8 +24,12 @@ const step = async (pg, label) => {
 async function fillPatient(pg) {
   const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1" };
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
-  await pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first().click();
-  await pg.getByRole("option", { name: "Masculin", exact: true }).click();
+  // sexul se completează din CNP (10.12.2026); se alege doar dacă nu e deja „Masculin”
+  const sexBox = pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first();
+  if ((await sexBox.innerText()).trim() !== "Masculin") {
+    await sexBox.click();
+    await pg.getByRole("option", { name: "Masculin", exact: true }).click();
+  }
   await pg.waitForTimeout(600);
 }
 async function chooseRegimen(pg, cancerIdx, name) {
@@ -164,6 +169,25 @@ const checks = {
     await generate(pg);
     await step(pg, "6.");
     check("PREMED: observațiile scrise apar în căsuța PEV-ului", (await pg.locator("#protocol-print td.ms-pev-obs").first().innerText()).trim() === "Dexametazona în 15 min");
+  },
+  async CNP(app) {
+    const pg = app.page;
+    // 1960515400012: bărbat, născut 15.05.1996; vârsta la data de azi
+    const now = new Date();
+    const age = now.getFullYear() - 1996 - (now.getMonth() + 1 < 5 || (now.getMonth() + 1 === 5 && now.getDate() < 15) ? 1 : 0);
+    await pg.fill("#cnp", "1960515400012");
+    await pg.waitForTimeout(400);
+    check("CNP: vârsta completată din CNP", (await pg.inputValue("#age")) === String(age), await pg.inputValue("#age"));
+    const sexText = await pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first().innerText();
+    check("CNP: sexul completat din CNP", sexText.trim() === "Masculin", sexText);
+    check("CNP: fără avertisment când se potrivesc", (await pg.getByTestId("age-cnp-mismatch").count()) === 0 && (await pg.getByTestId("sex-cnp-mismatch").count()) === 0);
+    await pg.fill("#age", String(age + 5));
+    await pg.waitForTimeout(400);
+    check("CNP: vârsta scrisă de medic rămâne, cu avertisment", (await pg.inputValue("#age")) === String(age + 5) && (await pg.getByTestId("age-cnp-mismatch").isVisible()));
+    // alt CNP: vârsta deja scrisă nu se schimbă
+    await pg.fill("#cnp", "2960515400014");
+    await pg.waitForTimeout(400);
+    check("CNP: la alt CNP, vârsta și sexul scrise nu se schimbă; avertismente", (await pg.inputValue("#age")) === String(age + 5) && (await pg.getByTestId("sex-cnp-mismatch").isVisible()));
   },
   async HIDDEN(app) {
     const pg = app.page;

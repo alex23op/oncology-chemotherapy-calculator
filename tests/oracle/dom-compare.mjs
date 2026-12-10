@@ -390,6 +390,9 @@ function withoutRelease1(lines) {
   let out = withoutBlock(lines, /^\s*div\.flex\.justify-end$/, 'data-testid="new-sheet"');
   out = withoutBlock(out, /data-testid="new-sheet-review"/, '"Fișă nouă"').filter((l) => !/data-testid="new-sheet-review"/.test(l));
   out = withoutBlock(out, /^\s*label\.cursor-pointer/, '"Nu se administrează"');
+  // avertismentele vârstă/sex din CNP (10.12.2026; verificate în tests/app/release2.mjs): vârsta
+  // depinde de data zilei, deci nu intră în comparația exactă
+  out = withoutBlock(out, /data-testid="(age|sex)-cnp(-date)?-mismatch"/, "CNP");
   return out.map((l) => l.replace(/^(\s*div\.flex)\.gap-3(\.items-center\.justify-between\.mb-3)$/, "$1$2"));
 }
 
