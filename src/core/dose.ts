@@ -34,9 +34,10 @@ export function checkMaxDose(name: string, value: number, schedule?: string, dru
       max = isContinuousAdministration(details) ? mp.continuous : mp.bolus;
     } else if ("weekly" in mp) {
       let k = s.includes("weekly") ? "weekly" : s.includes("q3w") ? "q3w" : s.includes("q14d") ? "q14d" : "q3w";
-      // Auditul extern M3 (13.12.2026): paclitaxelul săptămânal se recunoaște după zilele
-      // medicamentului (1, 8, 15…), nu doar după textul schemei („Every 42 days”, „q28d cycles”).
-      if (!inOriginalLimits() && drug && name === "Paclitaxel") {
+      // Auditul extern M3 (13.12.2026): paclitaxelul și nab-paclitaxelul săptămânal se recunosc după
+      // zilele medicamentului (1, 8, 15…), nu doar după textul schemei („Every 42 days”, „q28d”).
+      // nab-paclitaxel: RCP Abraxane – 125 mg/m² în zilele 1, 8, 15 (pancreas), 260 la 3 săptămâni.
+      if (!inOriginalLimits() && drug && (name === "Paclitaxel" || name === "nab-Paclitaxel")) {
         const days = String(drug.day || "");
         if ((drug.extraDays || []).includes(8) || (/\b1\b/.test(days) && /\b8\b/.test(days))) k = "weekly";
         else if (k === "q3w" && /q\s?14\s?d|q\s?2\s?w|every 14 days|14-day/.test(s)) k = "q14d";

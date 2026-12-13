@@ -90,6 +90,11 @@ describe("M8, M9: zilele și titlurile din date", () => {
     expect(byName(c5.q, "Dostarlimab").finalDose).toBe(1000);
     expect(cycleIntervalDays(c5.r)).toBe(42);
   });
+  it("metotrexat (Charing Cross, nccn-gtn-001): fișe pentru zilele 3, 5, 7", () => {
+    const q = byName(lines("nccn-gtn-001", 1).q, "Methotrexate");
+    expect(q.extraAdministrations?.map((x) => x.day)).toEqual([3, 5, 7]);
+    expect(q.extraAdministrations?.every((x) => x.finalDose === 50)).toBe(true);
+  });
   it("00723a: numele spune AUC4, ca doza", () => {
     const r = reg("00723a");
     expect(r.name).toContain("AUC4");
@@ -150,6 +155,15 @@ describe("M3: paclitaxelul săptămânal recunoscut după zile", () => {
       expect(finalDoseAlert({ drug: d, finalDose: 175 * 1.8, calculatedDose: 80 * 1.8 }, cx), id).not.toBeNull();
       expect(finalDoseAlert({ drug: d, finalDose: 80 * 1.8, calculatedDose: 80 * 1.8 }, cx), id).toBeNull();
     }
+  });
+  it("nab-paclitaxel în zilele 1, 8, 15 (gi-012): limita săptămânală 125 mg/m² (RCP Abraxane)", () => {
+    const r = reg("gi-012");
+    const d = r.drugs.find((x) => x.name === "nab-Paclitaxel")!;
+    const cx = { bsa: 1.8, weight: 70, crcl: 90, schedule: r.schedule };
+    expect(finalDoseAlert({ drug: d, finalDose: 125 * 1.8, calculatedDose: 125 * 1.8 }, cx)).toBeNull();
+    expect(finalDoseAlert({ drug: d, finalDose: 150 * 1.8, calculatedDose: 125 * 1.8 }, cx)).not.toBeNull();
+    const q3w = { name: "nab-Paclitaxel", dosage: "260", unit: "mg/m²", route: "IV", day: "Day 1" } as Drug;
+    expect(finalDoseAlert({ drug: q3w, finalDose: 260 * 1.8, calculatedDose: 260 * 1.8 }, { ...cx, schedule: "Every 21 days" })).toBeNull();
   });
   it("paclitaxel la 14 zile (dose-dense 175): fără avertisment; la 21 de zile 175 fără avertisment", () => {
     const d = { name: "Paclitaxel", dosage: "175", unit: "mg/m²", route: "IV", day: "Day 1" } as Drug;

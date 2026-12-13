@@ -266,14 +266,16 @@ cod. Corectate:
    4 mg/m² rămâne pentru topotecanul săptămânal. FLOT (2600 mg/m² în 24 h) și 5-FU 2400 mg/m² în 46 h
    nu intră sub limita pe zi.
 5. **M3, paclitaxel săptămânal**: recunoscut după zilele medicamentului (1, 8, 15…), nu după textul
-   schemei; limita la 14 zile devine 200 mg/m² (era 80; dose-dense = 175 mg/m²). Doar paclitaxelul:
-   nab-paclitaxelul păstrează regula după textul schemei.
-6. **M7, bleomicina** (decizia medicului): treptele din prospect – 40–50 mL/min: 70%; 30–40: 60%;
-   20–30: 55%; 10–20: 45%; sub 10 rămâne 50% (decizia din 05.12.2026).
+   schemei; limita la 14 zile devine 200 mg/m² (era 80; dose-dense = 175 mg/m²). La fel
+   nab-paclitaxelul (RCP Abraxane): în zilele 1, 8, 15 limita săptămânală de 125 mg/m², nu 260.
+6. **M7, bleomicina**: rămâne regula RCP-ului european (Bleomycin, emc/CIMA): GFR 10–50 mL/min → 75%,
+   sub 10 → 50%. Treptele propuse de audit (70/60/55/45/40%) sunt din eticheta americană (FDA);
+   medicul a cerut „conform RCP” (13.12.2026).
 7. **M8, zilele lipsă**: bevacizumab în ziua 15 (`gi-colorectal-031`); fulvestrant în zilele 1 și 15
    doar în ciclul 1 (`breast-palbociclib-fulv`, pe faze); paclitaxel săptămânal (`paclitaxel-weekly-met`):
    ciclu de 28 de zile cu fișe pentru zilele 8 și 15; dostarlimab (`gi-colorectal-034`) pe faze:
    500 mg la 21 de zile × 4, apoi 1000 mg la 42 de zile.
+   Metotrexat 50 mg i.m. (Charing Cross, `nccn-gtn-001`): fișe și vizite și pentru zilele 3, 5, 7.
 8. **M9**: numele `00723a` spune AUC4, ca doza.
 9. **M10**: CNP-ul salvat la alt nume – avertisment la pasul 1; „Salvează” cere confirmare; la
    generarea fișei, pacientul nu se mai înlocuiește în listă fără confirmare.

@@ -59,9 +59,10 @@ Auditul extern (13.12.2026)
   o dată la 4 cicluri. În celelalte cicluri apar „Nu se administrează”; le puteți debifa.
 - Avertismente noi: carboplatina la creatinină sub 0,7 mg/dL (cu doza calculată la 0,7); 5-FU în
   perfuzie pe zile peste 1200 mg/m²/zi; topotecan i.v. zilnic peste 1,5 mg/m²/zi; paclitaxel
-  săptămânal recunoscut după zile (1, 8, 15). Bleomicina: reducerea renală pe treptele din prospect.
+  și nab-paclitaxel săptămânal recunoscute după zile (1, 8, 15).
 - Fișe pentru zilele lipsă: bevacizumab ziua 15 (trifluridină/tipiracil + bevacizumab), fulvestrant
-  ziua 15 în ciclul 1, paclitaxel săptămânal zilele 8 și 15 (ciclu de 28 de zile). Dostarlimab
+  ziua 15 în ciclul 1, paclitaxel săptămânal zilele 8 și 15 (ciclu de 28 de zile), metotrexat
+  (Charing Cross) zilele 3, 5 și 7. Dostarlimab
   (colorectal): 500 mg × 4, apoi 1000 mg la 6 săptămâni.
 - CNP-ul salvat la alt pacient: avertisment la pasul 1 și confirmare la „Salvează”. CNP-urile vechi
   cu sectoarele 7 și 8 ale Bucureștiului (cod 47, 48) sunt acceptate.

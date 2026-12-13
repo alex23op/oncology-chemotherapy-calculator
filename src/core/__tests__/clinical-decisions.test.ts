@@ -85,18 +85,13 @@ describe("reguli renale (05.12.2026)", () => {
     expect(notes(mono, 50)).toBe("");
     expect(notes(mono, 29)).toContain(CONTRA);
   });
-  it("bleomicină: treptele din prospect (auditul extern M7, 13.12.2026); sub 10 → 50%", () => {
+  it("bleomicină: RCP european – 10–50 → 75%; sub 10 → 50% (confirmat 13.12.2026)", () => {
     const d = drug("Bleomycin", "30", "units");
     expect(notes(d, 51)).toBe("");
-    expect(notes(d, 50)).toContain("reducere de 30%"); // 40–50 → 70%, 50 inclus
-    expect(notes(d, 40)).toContain("reducere de 30%");
-    expect(notes(d, 39.9)).toContain("reducere de 40%"); // 30–40 → 60%
-    expect(notes(d, 30)).toContain("reducere de 40%");
-    expect(notes(d, 29)).toContain("reducere de 45%"); // 20–30 → 55%
-    expect(notes(d, 19)).toContain("reducere de 55%"); // 10–20 → 45%
-    expect(notes(d, 10)).toContain("reducere de 55%");
+    expect(notes(d, 50)).toContain("reducere de 25%");
+    expect(notes(d, 10)).toContain("reducere de 25%");
     expect(notes(d, 9)).toContain("reducere de 50%");
-    expect(notes(d, 40)).toContain("aprox. 21 unități"); // bleomicina e în unități, nu în mg
+    expect(notes(d, 40)).toContain("aprox. 22,5 unități"); // bleomicina e în unități, nu în mg
   });
   it("ciclofosfamidă: sub 10 → 50%; 10–50 avertismentul general", () => {
     const d = drug("Cyclophosphamide", "600");

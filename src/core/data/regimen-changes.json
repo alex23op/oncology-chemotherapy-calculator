@@ -4059,7 +4059,13 @@
         }
       ],
       "subtype": "GTN"
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-13",
+        "reason": "Metotrexat 50 mg i.m. în zilele 1, 3, 5, 7: fișe separate și vizite pentru zilele 3, 5 și 7 (până acum doar ziua 1)."
+      }
+    ]
   },
   {
     "id": "nccn-gtn-002",
