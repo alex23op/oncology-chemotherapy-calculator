@@ -393,7 +393,6 @@
     "Pulse dose every 2 weeks; maximum 2 mg": "Doză puls la 2 săptămâni; maximum 2 mg",
     "Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula)": "Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula)",
     "După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri": "După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri",
-    "30 unități = 30.000 UI (30 mg). Maximum cumulative dose: 270 units": "30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități",
     "Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore)": "Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore)",
     "Cu sau fără alimente": "Cu sau fără alimente",
     "Pembrolizumab maximum 35 de cicluri (CLEAR)": "Pembrolizumab maximum 35 de cicluri (CLEAR)",
@@ -437,7 +436,9 @@
     "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU",
     "Odată cu oxaliplatina (conector Y)": "Odată cu oxaliplatina (conector Y)",
     "Fără bolus; echivalent 1600 mg/m²/zi": "Fără bolus; echivalent 1600 mg/m²/zi",
-    "1000 mg la 6 săptămâni, până la 3 ani (RUBY)": "1000 mg la 6 săptămâni, până la 3 ani (RUBY)"
+    "1000 mg la 6 săptămâni, până la 3 ani (RUBY)": "1000 mg la 6 săptămâni, până la 3 ani (RUBY)",
+    "30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități": "30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități",
+    "1000 mg la 6 săptămâni": "1000 mg la 6 săptămâni"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",

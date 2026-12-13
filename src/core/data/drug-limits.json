@@ -44,7 +44,7 @@
     "maxPerCycle": {
       "weekly": 80,
       "q3w": 200,
-      "q14d": 80
+      "q14d": 200
     },
     "unit": "mg/m²",
     "maxConcentration": 1.2,
@@ -75,7 +75,13 @@
       "continuous": 2600
     },
     "unit": "mg/m²",
-    "warnings": "DPD testing recommended. Monitor mucositis, hand-foot syndrome."
+    "warnings": "DPD testing recommended. Monitor mucositis, hand-foot syndrome.",
+    "maxPerDay": {
+      "value": 1200,
+      "when": "dailyUnit",
+      "label": "5-FU în perfuzie pe mai multe zile",
+      "action": "Dozele obișnuite în perfuzie pe zile sunt 750–1000 mg/m²/zi (de exemplu EXTREME, KEYNOTE-048, TPF). Verificați doza."
+    }
   },
   "Capecitabine": {
     "maxPerCycle": 2500,
@@ -143,6 +149,12 @@
     "renalAdjustment": {
       "crclThreshold": 60,
       "adjustment": "Reduce dose by 25% if CrCl 40-60 mL/min"
+    },
+    "maxPerDay": {
+      "value": 1.5,
+      "when": "ivDailyRange",
+      "label": "topotecan i.v. zilnic",
+      "action": "RCP Hycamtin: 1,5 mg/m²/zi i.v., zilele 1–5. Limita de 4 mg/m² este pentru schema săptămânală. Verificați doza."
     }
   },
   "Etoposide": {

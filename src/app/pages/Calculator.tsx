@@ -8,13 +8,13 @@ import { useTranslation } from "react-i18next";
 import { FilePlus2, Info } from "lucide-react";
 import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
-import { loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
+import { cnpOwnedByOther, droppedPatientsMessage, loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { IN_TO_CM, fullName, patientIdentity, weightKg } from "@/core/patient";
 import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
 import { applyPhase, phaseIntervalDays } from "@/core/phases";
 import { Button } from "@/components/ui/button";
-import { doseWorkKey, regimenWorkId } from "@/core/doseStep";
+import { doseWorkKey, regimenWorkId, sheetBasis, sheetBasisChanged } from "@/core/doseStep";
 import { createSheetSaver, dayLink, loadSheets, removeStaleDaySheets, type SheetSource } from "@/core/sheets";
 import {
   AlertDialog,
@@ -116,9 +116,16 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
   const [addToScheduler, setAddToScheduler] = useState(true);
   // Fișa generată la pasul 4 (păstrată în stare, ca acum: doseData.treatmentData).
   const [treatment, setTreatment] = useState<any>(state.doseData?.treatmentData || null);
+  // Auditul extern C2 (13.12.2026): amprenta datelor pacientului și a dozelor din momentul generării
+  // (sheetBasis); o sesiune salvată înainte nu are amprentă și nu se verifică.
+  const [treatmentBasis, setTreatmentBasis] = useState<string | null>(state.doseData?.treatmentBasis ?? null);
+  const basisNow = sheetBasis(state.patientData, state.doseWork);
   useEffect(() => {
     const td = state.doseData?.treatmentData;
-    if (td && td !== treatment) setTreatment(td);
+    if (td && td !== treatment) {
+      setTreatment(td);
+      setTreatmentBasis(state.doseData?.treatmentBasis ?? null);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.doseData]);
   useEffect(() => {
@@ -126,8 +133,10 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
       setDoseData({
         calculations: treatment.calculatedDrugs || [],
         treatmentData: treatment,
+        ...(treatmentBasis ? { treatmentBasis } : {}),
       });
-  }, [treatment, setDoseData]);
+  }, [treatment, treatmentBasis, setDoseData]);
+  const basisChanged = !!treatment && sheetBasisChanged(treatmentBasis, basisNow);
   const [baseRegimen, setBaseRegimen] = useState<AnyRegimen | null>(state.regimenData?.selectedRegimen ?? null);
   // Fazele (release 2, 09.12.2026): schema pentru ciclul curent – medicamentele și ritmul fazei.
   // Faza se propune după numărul ciclului; medicul o poate schimba (regimenData.phaseId).
@@ -352,6 +361,8 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
     // variantele de amivantamab): fișa trebuie generată din nou la „Calcul doze”.
     const newCycle = Number(pd.cycleNumber) || 0;
     if (newCycle && newCycle !== (Number(treatment.patient?.cycleNumber) || 1) && cycleDependent(treatment.regimen)) return null;
+    // Auditul extern C2: datele pacientului sau dozele s-au schimbat după generare
+    if (basisChanged) return null;
     return {
       ...treatment,
       patient: {
@@ -361,13 +372,24 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
         nextCycleDate: pd.nextCycleDate ?? treatment.patient?.nextCycleDate,
       },
     };
-  }, [treatment, state.patientData]);
+  }, [treatment, state.patientData, basisChanged]);
 
   // Etapa 6: când fișa nu mai e valabilă pentru ciclul ales, medicul află de ce
   const cycleBlocked = !!treatment && !sheet && !!state.patientData && (() => {
     const pd = state.patientData;
     const who = patientIdentity({ cnp: pd.cnp, fullName: pd.fullName || fullName(pd.firstName || "", pd.lastName || "") });
-    return (!who || who === patientIdentity(treatment.patient)) && Number(pd.cycleNumber) !== (Number(treatment.patient?.cycleNumber) || 1);
+    return (
+      (!who || who === patientIdentity(treatment.patient)) &&
+      Number(pd.cycleNumber) !== (Number(treatment.patient?.cycleNumber) || 1) &&
+      // doar la schemele cu doze care depind de ciclu (auditul extern: altfel mesajul ar fi fals)
+      cycleDependent(treatment.regimen)
+    );
+  })();
+  // (fără mesaj trecător: avertismentul apare la pasul 6, ca să nu apară la fiecare tastă la pasul 1)
+  const basisBlocked = basisChanged && !cycleBlocked && (() => {
+    const pd = state.patientData;
+    const who = pd && patientIdentity({ cnp: pd.cnp, fullName: pd.fullName || fullName(pd.firstName || "", pd.lastName || "") });
+    return !who || who === patientIdentity(treatment.patient);
   })();
   useEffect(() => {
     if (cycleBlocked)
@@ -379,6 +401,7 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
   }, [cycleBlocked]);
 
   const mainSavedAt = useRef(0);
+  const cnpToasted = useRef(new Set<string>());
   /** Salvează fișele zilelor 8/15, legate de vizitele lor (dacă sunt propuse). */
   const saveExtraSheets = (c: any, ids: Record<number, string>) => {
     if (!Array.isArray(c?.extraSheets)) return;
@@ -445,7 +468,26 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
     }
     try {
       const rec = c.patient && patientRecord(c.patient, c.regimen?.id && c.regimen.name ? { id: c.regimen.id, name: c.regimen.name } : undefined);
-      if (rec) savePatients(upsertPatient(loadPatients(), rec));
+      if (rec) {
+        const list = loadPatients();
+        // auditul extern M10: nu se înlocuiește fără confirmare un alt pacient cu același CNP
+        const other = cnpOwnedByOther(list, rec.cnp, rec);
+        if (other) {
+          // o singură dată pentru același CNP și același nume (fișa se recalculează des)
+          const warnKey = `${rec.cnp}|${patientName(rec)}`;
+          if (!cnpToasted.current.has(warnKey)) {
+            cnpToasted.current.add(warnKey);
+            radixToast({
+              variant: "destructive",
+              title: "Pacientul nu a fost salvat în listă",
+              description: `CNP-ul ${rec.cnp} este salvat la pacientul ${patientName(other)}. Verificați CNP-ul; pentru a înlocui înregistrarea, folosiți „Salvează” la pasul 1.`,
+            });
+          }
+        } else {
+          const msg = droppedPatientsMessage(savePatients(upsertPatient(list, rec)));
+          if (msg) radixToast({ title: "Lista pacienților salvați", description: msg });
+        }
+      }
     } catch (e) {
       console.warn("Pacientul nu a putut fi salvat local", e);
     }
@@ -631,7 +673,12 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
 
   const savePatient = () => {
     const r = state.patientData && patientRecord(state.patientData, regimen ? { id: regimen.id, name: regimen.name } : undefined);
-    if (r) savePatients(upsertPatient(loadPatients(), r));
+    if (!r) return;
+    const list = loadPatients();
+    const other = cnpOwnedByOther(list, r.cnp, r);
+    if (other && !window.confirm(`CNP-ul ${r.cnp} este salvat la pacientul ${patientName(other)}. Dacă salvați, înregistrarea lui ${patientName(other)} va fi înlocuită cu ${patientName(r)}, iar dozele cumulative se vor aduna pe același CNP. Salvați totuși?`)) return;
+    const msg = droppedPatientsMessage(savePatients(upsertPatient(list, r)));
+    if (msg) radixToast({ title: "Lista pacienților salvați", description: msg });
   };
 
   const newSheet = () => {
@@ -744,8 +791,9 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
             age={parseFloat(pd?.age || "0")}
             sex={pd?.sex || ""}
             creatinineClearance={pd?.creatinineClearance || 0}
-            onGenerateSheet={(c) => {
+            onGenerateSheet={(c, w) => {
               setTreatment(c);
+              setTreatmentBasis(sheetBasis(state.patientData, w));
               goTo("treatment");
             }}
             schedulerOption={
@@ -779,6 +827,13 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
           <ReviewStep
             sheet={sheet}
             hasRegimen={!!regimen}
+            staleMessage={
+              basisBlocked
+                ? "Datele pacientului sau dozele s-au schimbat după generarea fișei. Generați din nou fișa la „Calcul doze”."
+                : cycleBlocked
+                  ? "Ciclul s-a schimbat după generarea fișei, iar dozele acestei scheme depind de ciclu. Generați din nou fișa la „Calcul doze”."
+                  : undefined
+            }
             newSheetButton={<NewSheetButton testId="new-sheet-review" onConfirm={newSheet} />}
             onDone={() => {
               markSessionComplete();
@@ -837,7 +892,7 @@ function WizardContent({ onNewSheet }: { onNewSheet: () => void }) {
 
 /** Schema are doze care depind de ciclu: încărcare/întreținere sau variante legate de ciclu. */
 function cycleDependent(
-  regimen: { phases?: unknown[]; drugs?: { dosage?: unknown; everyNthCycle?: number; variants?: { cycleFrom?: number; cycleTo?: number }[] }[] } | null | undefined,
+  regimen: { phases?: unknown[]; drugs?: { dosage?: unknown; everyNthCycle?: number; onlyCycles?: number[]; variants?: { cycleFrom?: number; cycleTo?: number }[] }[] } | null | undefined,
 ): boolean {
   // și schemele pe faze sau cu un medicament la fiecare al doilea ciclu (release 2)
   if (Array.isArray(regimen?.phases) && regimen!.phases.length) return true;
@@ -845,6 +900,7 @@ function cycleDependent(
     (d) =>
       choiceSpecFor({ dosage: String(d.dosage ?? "") })?.kind === "loading" ||
       Number(d.everyNthCycle) > 1 ||
+      (d.onlyCycles || []).length > 0 ||
       // KEYNOTE-355: zilele de pembrolizumab se aleg pe ciclu
       ((d as { extraDaysOff?: unknown[] }).extraDaysOff || []).length > 0 ||
       (d.variants || []).some((v) => v.cycleFrom !== undefined || v.cycleTo !== undefined),

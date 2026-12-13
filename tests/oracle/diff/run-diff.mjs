@@ -99,10 +99,14 @@ await s.close();
 const D3 = "cumulativeFor(calc j$, forAppt no cnp: D3 zone)";
 const d3 = fails[D3] ? fails[D3].count : 0;
 delete fails[D3];
+// D4: CNP-urile cu codul de județ 47 sau 48 sunt valide în versiunea nouă (auditul extern, 13.12.2026)
+const d4 = (fails["validateCnp (D4 zone)"]?.count || 0) + (fails["cnpMessage (D4 zone)"]?.count || 0);
+delete fails["validateCnp (D4 zone)"];
+delete fails["cnpMessage (D4 zone)"];
 for (const [k, v] of Object.entries(stotal)) total["sched:" + k] = v;
 for (const [k, v] of Object.entries(sfails)) fails["sched:" + k] = v;
 console.log("cases:", JSON.stringify(total));
-console.log("intended differences: D1 (namesake sheet kept):", d1, "| D3 (CNP from the appointment's sheet, checked against the scheduler):", d3);
+console.log("intended differences: D1 (namesake sheet kept):", d1, "| D3 (CNP from the appointment's sheet, checked against the scheduler):", d3, "| D4 (CNP county 47/48):", d4);
 if (Object.keys(fails).length || fail.length) {
   console.error("DIFFERENCES:", JSON.stringify(fails, null, 1).slice(0, 20000), fail);
   process.exit(1);

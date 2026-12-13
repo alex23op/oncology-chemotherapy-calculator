@@ -241,3 +241,48 @@ Cererea medicului („De acord cu ambele”): vârsta și sexul se completează 
 - Nimic nu e blocat; medicul poate modifica oricând vârsta și sexul.
 Cod: `src/core/patient.ts` (cnpBirthInfo, ageOn, cnpAgeOn), `PatientForm.tsx`, `PatientSearch.tsx`,
 `TreatmentDetails.tsx`. Teste: `cnp-age.test.ts`, `tests/app/release2.mjs` (CNP).
+
+## Auditul extern (13.12.2026)
+
+Auditul extern al ramurii `pas5-rescriere` (commitul 784c563). Toate constatările au fost verificate în
+cod. Corectate:
+
+1. **C1, medicamente doar în unele cicluri**: pertuzumab 840 mg doar în ciclul 1, apoi 420 mg
+   (`gi-colorectal-036`, forma încărcare/întreținere); tremelimumab doar în ciclul 1 (`gi-018`, câmpul
+   nou `onlyCycles`); goserelin 10,8 mg la 12 săptămâni = la fiecare al 4-lea ciclu de 21 de zile
+   (`nccn-gu-201`, `everyNthCycle: 4`). În celelalte cicluri medicamentul apare „Nu se administrează”;
+   medicul îl poate debifa.
+2. **C2, fișa veche**: fișa de la pasul 6 nu se mai tipărește și nu se mai salvează dacă, după
+   generare, s-au schimbat datele pacientului folosite la doze (BSA, greutate, vârstă, clearance,
+   creatinină) sau dozele de la pasul 4 (alegeri, doze salvate, volume, „Nu se administrează”).
+   Mesaj: „Generați din nou fișa”. Dozele altui ciclu nu contează (schimbarea ciclului are regula
+   O17: doar la schemele cu doze dependente de ciclu). O fișă generată în timpul editării dozelor
+   salvează ciorna ca doze salvate. Cod: `sheetBasis`, `sheetBasisChanged` în `doseStep.ts`,
+   `Calculator.tsx`.
+3. **M1, creatinina minimă în Calvert** (decizia medicului): sub 0,7 mg/dL, avertisment cu clearance-ul
+   și doza recalculate la 0,7 mg/dL. Doza propusă rămâne cea calculată.
+4. **M2, M4, limitele pe zi** (decizia medicului): 5-FU în mg/m²/zi (perfuzie pe mai multe zile, fără
+   bolus) peste 1200 mg/m²/zi; topotecan i.v. zilnic (zilele 1–5) peste 1,5 mg/m²/zi. Limita de
+   4 mg/m² rămâne pentru topotecanul săptămânal. FLOT (2600 mg/m² în 24 h) și 5-FU 2400 mg/m² în 46 h
+   nu intră sub limita pe zi.
+5. **M3, paclitaxel săptămânal**: recunoscut după zilele medicamentului (1, 8, 15…), nu după textul
+   schemei; limita la 14 zile devine 200 mg/m² (era 80; dose-dense = 175 mg/m²). Doar paclitaxelul:
+   nab-paclitaxelul păstrează regula după textul schemei.
+6. **M7, bleomicina** (decizia medicului): treptele din prospect – 40–50 mL/min: 70%; 30–40: 60%;
+   20–30: 55%; 10–20: 45%; sub 10 rămâne 50% (decizia din 05.12.2026).
+7. **M8, zilele lipsă**: bevacizumab în ziua 15 (`gi-colorectal-031`); fulvestrant în zilele 1 și 15
+   doar în ciclul 1 (`breast-palbociclib-fulv`, pe faze); paclitaxel săptămânal (`paclitaxel-weekly-met`):
+   ciclu de 28 de zile cu fișe pentru zilele 8 și 15; dostarlimab (`gi-colorectal-034`) pe faze:
+   500 mg la 21 de zile × 4, apoi 1000 mg la 42 de zile.
+8. **M9**: numele `00723a` spune AUC4, ca doza.
+9. **M10**: CNP-ul salvat la alt nume – avertisment la pasul 1; „Salvează” cere confirmare; la
+   generarea fișei, pacientul nu se mai înlocuiește în listă fără confirmare.
+10. **Minore**: CNP-urile cu codul de județ 47 și 48 sunt valide; sexul „F” din datele vechi e feminin
+    în Cockcroft-Gault; nota BEP spune că 270 de unități e totalul a 3 cicluri (limita: 400); mesaj
+    când lista plină (2000) scoate pacienți.
+
+Neimplementate (medicul nu a răspuns la întrebare): confirmarea la generare pentru contraindicațiile renale și depășirea
+dozei cumulative (M5), avertismentul pentru fișele neadunate la dozele cumulative (M6), câmpurile
+hepatice (M11). Rămân cum erau. Neschimbate: unitatea „mg” pe fișă (minoră), doza cumulativă de
+cisplatină (doar observație).
+Teste: `src/core/__tests__/audit-extern.test.ts`, `tests/app/audit-extern.mjs`.

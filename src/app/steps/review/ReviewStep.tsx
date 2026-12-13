@@ -15,9 +15,11 @@ interface Props {
   hasRegimen: boolean;
   onDone: () => void;
   newSheetButton?: ReactNode;
+  /** fișa generată nu mai e valabilă (ciclul, datele pacientului sau dozele s-au schimbat) */
+  staleMessage?: string;
 }
 
-export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton }: Props) {
+export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, staleMessage }: Props) {
   const { t } = useTranslation();
   const [orientation, setOrientation] = useState<string>(() => {
     try {
@@ -35,6 +37,12 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton }
   }, [orientation]);
 
   const ready = hasRegimen && !!sheet && Array.isArray(sheet.calculatedDrugs) && sheet.calculatedDrugs.length > 0;
+  if (!ready && staleMessage)
+    return (
+      <div className="rounded-md border border-destructive bg-destructive/10 p-3 text-sm text-destructive" role="alert" data-testid="sheet-stale">
+        ⚠ {staleMessage}
+      </div>
+    );
   if (!ready)
     return (
       <div className="text-sm text-muted-foreground">

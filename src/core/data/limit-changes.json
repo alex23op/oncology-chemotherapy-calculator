@@ -155,5 +155,46 @@
     "to": true,
     "date": "2026-12-08",
     "reason": "Limita pe ciclu se compară cu totalul ciclului (doza pe administrare × numărul de administrări). Decizia medicului din 08.12.2026. VeIP: 1200 × 5 = 6000 mg/m² nu avertizează; 1300 × 5 = 6500 avertizează."
+  },
+  {
+    "drug": "5-Fluorouracil",
+    "path": [
+      "maxPerDay"
+    ],
+    "from": null,
+    "to": {
+      "value": 1200,
+      "when": "dailyUnit",
+      "label": "5-FU în perfuzie pe mai multe zile",
+      "action": "Dozele obișnuite în perfuzie pe zile sunt 750–1000 mg/m²/zi (de exemplu EXTREME, KEYNOTE-048, TPF). Verificați doza."
+    },
+    "date": "2026-12-13",
+    "reason": "Auditul extern M2: 5-FU în mg/m²/zi (perfuzie pe mai multe zile) se compara cu limita de 2600 mg/m² a perfuziei de 46 h; 2000 mg/m²/zi × 4 zile trecea fără avertisment. Limita pe zi: 1200 mg/m²/zi. Decizia medicului din 13.12.2026."
+  },
+  {
+    "drug": "Topotecan",
+    "path": [
+      "maxPerDay"
+    ],
+    "from": null,
+    "to": {
+      "value": 1.5,
+      "when": "ivDailyRange",
+      "label": "topotecan i.v. zilnic",
+      "action": "RCP Hycamtin: 1,5 mg/m²/zi i.v., zilele 1–5. Limita de 4 mg/m² este pentru schema săptămânală. Verificați doza."
+    },
+    "date": "2026-12-13",
+    "reason": "Auditul extern M4: topotecan i.v. zilnic (zilele 1–5) se compara cu limita de 4 mg/m² a schemei săptămânale; 3 mg/m²/zi × 5 trecea fără avertisment. Limita pe zi: 1,5 mg/m²/zi (RCP Hycamtin). Decizia medicului din 13.12.2026."
+  },
+  {
+    "drug": "Paclitaxel",
+    "path": [
+      "maxPerCycle",
+      "q14d"
+    ],
+    "from": 80,
+    "to": 200,
+    "date": "2026-12-13",
+    "reason": "Auditul extern M3: paclitaxelul la 14 zile (dose-dense) se dă la 175 mg/m²; limita de 80 mg/m² era a schemei săptămânale. Limita la 14 zile: 200 mg/m², ca la 21 de zile. Paclitaxelul săptămânal se recunoaște după zilele medicamentului."
   }
 ]

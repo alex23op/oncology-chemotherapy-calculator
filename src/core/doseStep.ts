@@ -5,7 +5,7 @@ import { cumulativeFor, cumulativeKey, type CumulativeContext } from "./cumulati
 import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
-import { patientIdentity, validatePatientSafe } from "./patient";
+import { creatinineMgDl, patientIdentity, validatePatientSafe, weightKg } from "./patient";
 import type { DrugCalculation, Regimen } from "./types";
 
 /** BSA-ul folosit la doze: limitat la 2 m² când limita e activă. */
@@ -39,6 +39,51 @@ export function storedWorkFor<W extends { key?: string; saved?: { drug?: { name?
 export function doseWorkKey(patient: { cnp?: string; fullName?: string; cycleNumber?: number | string } | null | undefined, regimenId: string | undefined): string {
   const cycle = (patient && patient.cycleNumber) || 1;
   return `${patientIdentity(patient)}|${regimenId ?? ""}|${cycle}`;
+}
+
+/** JSON cu cheile sortate, pentru comparații care nu depind de ordinea câmpurilor. */
+export const stableJson = (x: unknown): string =>
+  JSON.stringify(x, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v));
+
+/**
+ * Auditul extern C2 (13.12.2026): amprenta datelor din care s-a generat fișa – datele pacientului
+ * folosite la doze (aceleași ca la „Calcul doze”) și dozele de la pasul 4 (alegerile, dozele
+ * salvate, volumele, „Nu se administrează”), cu cheia lor (pacient, schemă, ciclu). Vezi
+ * sheetBasisChanged.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function sheetBasis(pd: any, work: any): string {
+  const bsa = effectiveBsa(Number(pd?.bsa) || 0, pd?.bsaCapEnabled);
+  const weight = pd ? weightKg(parseFloat(pd.weight), pd.weightUnit) : 0;
+  const w = work || {};
+  return stableJson({
+    inputs: doseInputsKey(bsa, weight, parseFloat(pd?.age || "0"), pd?.creatinineClearance || 0),
+    creatinine: creatinineMgDl(pd?.creatinine, pd?.creatinineUnit) || 0,
+    key: w.key ?? null,
+    work: { choices: w.choices || {}, saved: w.saved ?? null, volumes: w.volumes || {}, omitted: w.omitted || {} },
+  });
+}
+
+/**
+ * Fișa generată cu amprenta `atGeneration` nu mai e valabilă: s-au schimbat datele pacientului
+ * sau dozele pasului 4. După schimbarea ciclului (altă cheie), pasul 4 doar redeschis nu contează
+ * (schimbarea ciclului are regula ei, O17), dar dozele alese sau salvate pentru noul ciclu da.
+ */
+export function sheetBasisChanged(atGeneration: string | null | undefined, now: string): boolean {
+  if (!atGeneration) return false;
+  try {
+    const a = JSON.parse(atGeneration);
+    const b = JSON.parse(now);
+    if (a.inputs !== b.inputs || a.creatinine !== b.creatinine) return true;
+    if (a.key === b.key) return stableJson(a.work) !== stableJson(b.work);
+    // altă cheie (de obicei alt ciclu): pasul 4 doar redeschis, fără nimic ales sau salvat, nu
+    // schimbă fișa; dozele alese sau salvate pentru noul ciclu trebuie să fie aceleași
+    const w = b.work || {};
+    const empty = !Object.keys(w.choices || {}).length && w.saved == null && !Object.keys(w.volumes || {}).length && !Object.keys(w.omitted || {}).length;
+    return !empty && stableJson(a.work) !== stableJson(b.work);
+  } catch {
+    return false;
+  }
 }
 
 /** Datele din care s-au calculat dozele salvate; când se schimbă, dozele salvate sunt vechi. */

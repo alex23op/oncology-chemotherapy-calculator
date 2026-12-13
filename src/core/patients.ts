@@ -92,8 +92,17 @@ export function loadPatients(store: Pick<Storage, "getItem"> = localStorage): Sa
   }
 }
 
-export function savePatients(list: SavedPatient[], store: Pick<Storage, "setItem"> = localStorage, max = 2000): void {
-  store.setItem(PATIENTS_KEY, JSON.stringify(list.slice().sort((a, b) => a.savedAt - b.savedAt).slice(-max)));
+/** Salvează lista (cel mult `max`, cei mai noi). Întoarce pacienții scoși din listă (auditul extern, 13.12.2026). */
+export function savePatients(list: SavedPatient[], store: Pick<Storage, "setItem"> = localStorage, max = 2000): SavedPatient[] {
+  const sorted = list.slice().sort((a, b) => a.savedAt - b.savedAt);
+  store.setItem(PATIENTS_KEY, JSON.stringify(sorted.slice(-max)));
+  return sorted.length > max ? sorted.slice(0, sorted.length - max) : [];
+}
+
+/** Mesajul când lista plină a scos pacienți (cei salvați cel mai demult). */
+export function droppedPatientsMessage(dropped: SavedPatient[]): string | null {
+  if (!dropped.length) return null;
+  return `Lista pacienților salvați are deja 2000 de înregistrări: s-a scos ${dropped.length === 1 ? "pacientul salvat" : `${dropped.length} pacienți salvați`} cel mai demult (${dropped.map(patientName).join(", ")}). Fișele și programările lor rămân.`;
 }
 
 /**
@@ -103,6 +112,19 @@ export function savePatients(list: SavedPatient[], store: Pick<Storage, "setItem
 export function upsertPatient(list: SavedPatient[], p: SavedPatient): SavedPatient[] {
   const key = nameKey(patientName(p));
   return list.filter((r) => r.id !== p.id && !(p.cnp && !r.cnp && nameKey(patientName(r)) === key)).concat(p);
+}
+
+/**
+ * Auditul extern M10 (13.12.2026): pacientul salvat cu același CNP, dar cu alt nume (un CNP
+ * introdus greșit ar înlocui fără mesaj înregistrarea celuilalt pacient, iar dozele cumulative le-ar
+ * aduna pe amândouă). null dacă nu există.
+ */
+export function cnpOwnedByOther(list: SavedPatient[], cnp: unknown, name: { lastName?: unknown; firstName?: unknown }): SavedPatient | null {
+  const c = str(cnp).replace(/\D/g, "");
+  if (c.length !== 13) return null;
+  const key = nameKey(`${str(name.lastName)} ${str(name.firstName)}`.trim());
+  if (!key) return null;
+  return list.find((r) => str(r.cnp).replace(/\D/g, "") === c && nameKey(patientName(r)) !== key) ?? null;
 }
 
 export const removePatient = (list: SavedPatient[], id: string): SavedPatient[] => list.filter((p) => p.id !== id);

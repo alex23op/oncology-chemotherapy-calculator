@@ -228,6 +228,11 @@ for (const f of files) {
   if (vOk && Array.isArray(store.appts)) store.appts = store.appts.map((a) => (a ? (({ v, ...r }) => (void v, r))(a) : a));
   for (const k of ["sheets", "patients", "appts", "hist"]) check(`${c.id}: stocarea ${k}`, !firstDiff(N(g.storage[k]), N(store[k])), firstDiff(N(g.storage[k]), N(store[k])));
   const gf = g.storage.form || {}, nf = store.form || {};
+  // auditul extern C2 (13.12.2026): amprenta fișei generate, câmp nou în doseData; se verifică și se scoate
+  if (nf.doseData && "treatmentBasis" in nf.doseData) {
+    check(`${c.id}: amprenta fișei (C2)`, typeof nf.doseData.treatmentBasis === "string" && /"inputs"/.test(nf.doseData.treatmentBasis));
+    nf.doseData = (({ treatmentBasis, ...r }) => (void treatmentBasis, r))(nf.doseData);
+  }
   for (const k of ["patientData", "regimenData", "supportiveData", "doseWork", "doseData"])
     check(`${c.id}: formularul ${k}`, !firstDiff(N(gf[k]), N(nf[k])), firstDiff(N(gf[k]), N(nf[k])));
   for (const [i, want] of Object.entries(RENAL_EXPECT[c.id] || {})) {

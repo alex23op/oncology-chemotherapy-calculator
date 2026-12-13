@@ -7,6 +7,8 @@ import { administrationsPerCycle } from "./text";
 import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, DrugVariant, Regimen } from "./types";
 
 const GFR_CAP = 125; // Calvert: GFR capped at 125 mL/min
+/** creatinina minimă folosită de multe protocoale în formula Calvert (auditul extern M1) */
+export const CALVERT_MIN_SCR = 0.7;
 
 // ---- maximum dose per cycle ------------------------------------------------------------------
 
@@ -31,7 +33,14 @@ export function checkMaxDose(name: string, value: number, schedule?: string, dru
     if ("continuous" in mp) {
       max = isContinuousAdministration(details) ? mp.continuous : mp.bolus;
     } else if ("weekly" in mp) {
-      const k = s.includes("weekly") ? "weekly" : s.includes("q3w") ? "q3w" : s.includes("q14d") ? "q14d" : "q3w";
+      let k = s.includes("weekly") ? "weekly" : s.includes("q3w") ? "q3w" : s.includes("q14d") ? "q14d" : "q3w";
+      // Auditul extern M3 (13.12.2026): paclitaxelul săptămânal se recunoaște după zilele
+      // medicamentului (1, 8, 15…), nu doar după textul schemei („Every 42 days”, „q28d cycles”).
+      if (!inOriginalLimits() && drug && name === "Paclitaxel") {
+        const days = String(drug.day || "");
+        if ((drug.extraDays || []).includes(8) || (/\b1\b/.test(days) && /\b8\b/.test(days))) k = "weekly";
+        else if (k === "q3w" && /q\s?14\s?d|q\s?2\s?w|every 14 days|14-day/.test(s)) k = "q14d";
+      }
       max = mp[k] ?? Math.max(...Object.values(mp));
     } else max = Math.max(...Object.values(mp));
   } else return { isExceeded: false };
@@ -66,10 +75,10 @@ export function isContinuousAdministration(details: string): boolean {
   const d = details.toLowerCase();
   return (
     /continu|\b\d{2,}\s*h\b/.test(d) ||
-    (/\/day/.test(d) && (inOriginalLimits() || !/(?<!no )bolus|push/.test(d))) ||
+    (/\/day/.test(d) && (inOriginalLimits() || !/(?<!no |fără )bolus|push/.test(d))) ||
     // zilele 1-5 înseamnă perfuzie continuă doar dacă administrarea nu e bolus (Mayo: bolus zilnic,
     // limita de bolus; decizia din 07.12.2026)
-    (/days?\s*\d+\s*[-–]\s*\d+/.test(d) && (inOriginalLimits() || !/(?<!no )bolus|push/.test(d))) ||
+    (/days?\s*\d+\s*[-–]\s*\d+/.test(d) && (inOriginalLimits() || !/(?<!no |fără )bolus|push/.test(d))) ||
     /pe zi|\b\d{2,}\s*(de\s+)?ore\b/.test(d)
   );
 }
@@ -171,6 +180,17 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
     const auc = aucValue(d.dosage);
     if (crcl > 0) {
       if (auc > 0) dose = calvertDose(d, auc, crcl);
+      // Auditul extern M1 (13.12.2026): creatinina sub 0,7 mg/dL supraestimează clearance-ul; multe
+      // protocoale (GOG, NCCN) folosesc minimum 0,7 mg/dL în formula Calvert. Doar avertisment, cu
+      // doza la 0,7 mg/dL (Cockcroft-Gault e invers proporțional cu creatinina); decide medicul.
+      const scr = Number(pt.creatinineMgDl) || 0;
+      if (!o.legacy && auc > 0 && scr > 0 && scr < CALVERT_MIN_SCR) {
+        const crcl07 = Math.min(300, (crcl * scr) / CALVERT_MIN_SCR);
+        const dose07 = Math.round(calvertDose(d, auc, crcl07) * 10) / 10;
+        notes.push(
+          `Creatinina serică este sub ${String(CALVERT_MIN_SCR).replace(".", ",")} mg/dL (${String(Math.round(scr * 100) / 100).replace(".", ",")} mg/dL): clearance-ul poate fi supraestimat. Multe protocoale (GOG, NCCN) folosesc minimum ${String(CALVERT_MIN_SCR).replace(".", ",")} mg/dL în formula Calvert: clearance aprox. ${Math.round(crcl07)} mL/min, doza aprox. ${String(dose07).replace(".", ",")} mg. Doza NU a fost modificată; decide medicul.`,
+        );
+      }
     } else
       notes.push(
         "Clearance-ul creatininei lipsește sau este invalid: doza după AUC (Calvert) nu se poate calcula. Completează creatinina, vârsta, greutatea și sexul.",
@@ -262,6 +282,22 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
     }
   }
   const lim = DRUG_LIMITS[d.name];
+  // Auditul extern M2, M4 (13.12.2026): limita pe zi la administrarea în mai multe zile la rând –
+  // 5-FU în perfuzie pe zile (doza în mg/m²/zi): 1200 mg/m²/zi; topotecan i.v. zilnic (zilele 1–5):
+  // 1,5 mg/m²/zi (limita de 4 mg/m² rămâne pentru schema săptămânală). Decizia medicului.
+  const daily = dailyLimitFor(d);
+  if (daily) {
+    const per = inLimitUnit(d.name, dose, pt);
+    const perLow = inLimitUnit(d.name, dose - ROUNDING_STEP_MG, pt);
+    if (per !== null && perLow !== null && perLow > daily.max) {
+      const u = String(lim?.unit || "").replace(/\/day$/, "");
+      return {
+        isExceeded: true,
+        warning: `Doza calculată de ${d.name} (${per.toFixed(2)} ${u}/zi) depășește limita pe zi de ${daily.max} ${u}/zi (${daily.label})`,
+        suggestedAction: daily.action,
+      };
+    }
+  }
   const total = lim?.maxTotalMg;
   if (typeof total === "number" && dose - ROUNDING_STEP_MG > total)
     return {
@@ -282,6 +318,19 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
 }
 
 const TWICE_DAILY = /twice daily|\bbid\b|de două ori pe zi/i;
+
+/** Limita pe zi a medicamentului din schemă, când se aplică (vezi drug-limits.json, maxPerDay). */
+function dailyLimitFor(d: Drug): { max: number; label: string; action: string } | null {
+  const m = DRUG_LIMITS[d.name]?.maxPerDay;
+  if (!m || !(m.value > 0)) return null;
+  const applies =
+    m.when === "dailyUnit"
+      ? /\/day$/.test(String(d.unit || "")) && !/(?<!no |fără )bolus|push/i.test([d.administrationDuration, d.notes].map((x) => String(x || "")).join(" "))
+      : m.when === "ivDailyRange"
+        ? !/\b(po|oral|p\.o\.)\b/i.test(String(d.route || "")) && /days?\s*\d+\s*[-–]\s*\d+/i.test(String(d.day || ""))
+        : false;
+  return applies ? { max: m.value, label: m.label, action: m.action } : null;
+}
 
 // ---- dose choices ----------------------------------------------------------------------------
 
@@ -414,7 +463,8 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
     const extra = extra0 && String(G.unit) === "AUC" ? extra0.map((x) => ({ ...x, calculatedDose: base.calculatedDose, finalDose: base.finalDose })) : extra0;
     // ipilimumab la 6 săptămâni în cicluri de 21 de zile: în ciclurile pare, implicit „Nu se administrează”
     const n = Number(G.everyNthCycle) || 0;
-    const skipCycle = n > 1 && ((Number(cycle) || 1) - 1) % n !== 0;
+    const only = Array.isArray(G.onlyCycles) && G.onlyCycles.length ? G.onlyCycles : null;
+    const skipCycle = (n > 1 && ((Number(cycle) || 1) - 1) % n !== 0) || (!!only && !only.includes(Number(cycle) || 1));
     return {
       ...base,
       ...(pending ? { calculatedDose: 0, finalDose: 0 } : {}),

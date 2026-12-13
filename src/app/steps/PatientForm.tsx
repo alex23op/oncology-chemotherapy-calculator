@@ -6,7 +6,7 @@
 // la „Reia datele” (pagina schimbă atunci cheia componentei).
 // Nou (O25): greutatea doar în kg, înălțimea doar în cm; datele vechi în lbs/inch se
 // convertesc o dată, la încărcare.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Calculator, Calendar, CircleCheckBig, TriangleAlert, User } from "lucide-react";
 import { toast } from "sonner";
@@ -36,6 +36,7 @@ import {
   IN_TO_CM,
   weightKg,
 } from "@/core/patient";
+import { cnpOwnedByOther, loadPatients, patientName } from "@/core/patients";
 import { localIsoDay } from "../dates";
 import { usePersistence } from "../state/persistence";
 import i18n from "../i18n";
@@ -239,6 +240,16 @@ export default function PatientForm() {
   const sexMismatch = !!fromCnp && !!form.sex && form.sex !== fromCnp.sex;
 
   const cnpCheck = form.cnp ? validateCnp(form.cnp) : null;
+  // auditul extern M10 (13.12.2026): CNP-ul e salvat la alt pacient
+  const cnpValid = !!cnpCheck?.isValid;
+  const cnpOther = useMemo(() => {
+    if (!cnpValid) return null;
+    try {
+      return cnpOwnedByOther(loadPatients(), form.cnp, { lastName: form.lastName, firstName: form.firstName });
+    } catch {
+      return null;
+    }
+  }, [cnpValid, form.cnp, form.lastName, form.firstName]);
   const bsa = form.weight && form.height ? bsaOf(form) : 0;
   const ok = validation.isValid;
   const tone = ok ? "text-success" : "text-warning";
@@ -293,6 +304,11 @@ export default function PatientForm() {
               {cnpCheck && cnpCheck.isValid === false && (
                 <p className="text-sm text-destructive" data-testid="cnp-error">
                   {cnpMessage(cnpCheck.reason)}
+                </p>
+              )}
+              {cnpOther && (
+                <p className="text-sm text-amber-700" role="alert" data-testid="cnp-other-patient">
+                  ⚠ CNP-ul este salvat la alt pacient: {patientName(cnpOther)}. Verificați CNP-ul (dozele cumulative se adună după CNP).
                 </p>
               )}
             </div>

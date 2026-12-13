@@ -51,7 +51,8 @@ export function crclCockcroftGault(
   const kg = weightUnit === "lbs" ? weight * LB_TO_KG : weight;
   const mgdl = creatinineUnit === "μmol/L" ? creatinine / UMOL_PER_MGDL : creatinine;
   if (kg <= 0 || mgdl <= 0) return 0;
-  const factor = sex === "female" ? 0.85 : 1;
+  // „F” / „feminin” din datele vechi sau importate sunt tot feminin (auditul extern, 13.12.2026)
+  const factor = /^(female|f|feminin)$/i.test(String(sex).trim()) ? 0.85 : 1;
   const crcl = ((140 - age) * kg * factor) / (72 * mgdl);
   return Math.round(Math.max(0, Math.min(300, crcl)) * 100) / 100;
 }
@@ -230,7 +231,8 @@ export function validateCnp(s: string | null | undefined): { isValid: true } | {
   const years = sex <= 2 ? [1900 + yy] : sex <= 4 ? [1800 + yy] : sex <= 6 ? [2000 + yy] : [1900 + yy, 2000 + yy];
   if (!years.some((y) => isRealDate(y, mm, dd))) return { isValid: false, reason: "date" };
   const county = Number(e.slice(7, 9));
-  if (!((county >= 1 && county <= 46) || county === 51 || county === 52)) return { isValid: false, reason: "county" };
+  // 47, 48: fostele sectoare 7 și 8 ale Bucureștiului (CNP-uri vechi; auditul extern, 13.12.2026)
+  if (!((county >= 1 && county <= 48) || county === 51 || county === 52)) return { isValid: false, reason: "county" };
   return cnpCheckDigit(e.slice(0, 12)) !== Number(e[12]) ? { isValid: false, reason: "checksum" } : { isValid: true };
 }
 

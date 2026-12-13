@@ -212,10 +212,16 @@
  },
  "paclitaxel-weekly-met": {
   "sheet": [
+   "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027",
+   "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
    "+ \t80 mg/m²\t158.4 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
-   "- \t80 mg/m²\t158.4 mg\tNaCl 0,9% 500 mL\t1 oră\t☐\t…… / ……"
+   "- \t80 mg/m²\t158.4 mg\tNaCl 0,9% 500 mL\t1 oră\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Paclitaxel Weekly · Ciclul 1 · Următorul ciclu 01.01.2027",
+   "- Generat 04.12.2026, 09:00:00 · Paclitaxel Weekly · Ciclul 1 · Următorul ciclu 11.12.2026"
   ],
   "word": [
+   "+ 01.01.2027",
+   "- 11.12.2026",
    "+ NaCl 0,9%",
    "- NaCl 0,9% 500 mL"
   ],
@@ -223,9 +229,60 @@
    ".drugs.0.volume: 500 → undefined"
   ],
   "fileName": [],
-  "extraSheets": [],
-  "extraWord": [],
-  "extraRecords": []
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel Weekly · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 8\n\t80 mg/m²\t158.4 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel Weekly · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel Weekly · Ziua 15\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 15\n\t80 mg/m²\t158.4 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel Weekly · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel Weekly · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 8\n80 mg/m²\n158.4 mg\nNaCl 0,9%\n1 oră\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel Weekly · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel Weekly · Ziua 15      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 15\n80 mg/m²\n158.4 mg\nNaCl 0,9%\n1 oră\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel Weekly · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 8",
+      "dose": 158.4,
+      "duration": "1 hour",
+      "name": "Paclitaxel",
+      "route": "IV",
+      "schemeDose": "80 mg/m²",
+      "solvent": "NS",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "paclitaxel-weekly-met",
+    "regimenName": "Paclitaxel Weekly",
+    "treatmentDate": "2026-12-11"
+   },
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 158.4,
+      "duration": "1 hour",
+      "name": "Paclitaxel",
+      "route": "IV",
+      "schemeDose": "80 mg/m²",
+      "solvent": "NS",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "paclitaxel-weekly-met",
+    "regimenName": "Paclitaxel Weekly",
+    "treatmentDate": "2026-12-18"
+   }
+  ]
  },
  "docetaxel-met": {
   "sheet": [],
@@ -2578,25 +2635,36 @@
  },
  "00723a": {
   "sheet": [
+   "+ Carboplatin (AUC4) + Gemcitabine 1000 mg/m²",
+   "- Carboplatin (AUC5) + Gemcitabine 1000 mg/m²",
    "+ \tAUC4 AUC\t455.6 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Carboplatin (AUC4) + Gemcitabine 1000 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Carboplatin (AUC5) + Gemcitabine 1000 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Carboplatin (AUC4) + Gemcitabine 1000 mg/m²      Ciclul 1 din 6",
+   "- Carboplatin (AUC5) + Gemcitabine 1000 mg/m²      Ciclul 1 din 6",
    "+ AUC4 AUC",
    "+ 455.6 mg",
    "- AUC5 AUC",
-   "- 569.5 mg"
+   "- 569.5 mg",
+   "+ Generat 04.12.2026 · Carboplatin (AUC4) + Gemcitabine 1000 mg/m² · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Carboplatin (AUC5) + Gemcitabine 1000 mg/m² · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.dose: 569.5 → 455.6",
-   ".drugs.0.schemeDose: \"AUC5 AUC\" → \"AUC4 AUC\""
+   ".drugs.0.schemeDose: \"AUC5 AUC\" → \"AUC4 AUC\"",
+   ".regimenName: \"Carboplatin (AUC5) + Gemcitabine 1000 mg/m²\" → \"Carboplatin (AUC4) + Gemcitabine 1000 mg/m²\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400012-carboplatin-auc4-gemcitabine-1000-mg-m--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCarboplatin (AUC5) + Gemcitabine 1000 mg/m² · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1000 mg/m²\t1980 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Carboplatin (AUC5) + Gemcitabine 1000 mg/m² · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCarboplatin (AUC4) + Gemcitabine 1000 mg/m² · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1000 mg/m²\t1980 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Carboplatin (AUC4) + Gemcitabine 1000 mg/m² · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCarboplatin (AUC5) + Gemcitabine 1000 mg/m² · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nGemcitabină\nIV · Ziua 8\n1000 mg/m²\n1980 mg\nNaCl 0,9%\n30 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Carboplatin (AUC5) + Gemcitabine 1000 mg/m² · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCarboplatin (AUC4) + Gemcitabine 1000 mg/m² · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nGemcitabină\nIV · Ziua 8\n1000 mg/m²\n1980 mg\nNaCl 0,9%\n30 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Carboplatin (AUC4) + Gemcitabine 1000 mg/m² · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -2618,7 +2686,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00723a",
-    "regimenName": "Carboplatin (AUC5) + Gemcitabine 1000 mg/m²",
+    "regimenName": "Carboplatin (AUC4) + Gemcitabine 1000 mg/m²",
     "treatmentDate": "2026-12-11"
    }
   ]
@@ -2896,7 +2964,7 @@
  "gu-101": {
   "sheet": [
    "+ IV · Zilele 1, 8, 15",
-   "+ 30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități",
+   "+ 30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități",
    "- IV · Zilele 2,9,16",
    "- Maximum cumulative dose: 270 units",
    "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
@@ -2906,7 +2974,7 @@
   ],
   "word": [
    "+ IV · Zilele 1, 8, 15",
-   "+ 30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități",
+   "+ 30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități",
    "- IV · Zilele 2,9,16",
    "- Maximum cumulative dose: 270 units",
    "+ 100 mg/m²/zi",
@@ -2925,12 +2993,12 @@
   ],
   "fileName": [],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 8\nCICLUL\n1\ndin 3\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBleomicină\nIV · Ziua 8\n30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități\n\t30 unități\t30 unități\tNaCl 0,9%\t10 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 15\nCICLUL\n1\ndin 3\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBleomicină\nIV · Ziua 15\n30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități\n\t30 unități\t30 unități\tNaCl 0,9%\t10 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 8\nCICLUL\n1\ndin 3\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBleomicină\nIV · Ziua 8\n30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități\n\t30 unități\t30 unități\tNaCl 0,9%\t10 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 15\nCICLUL\n1\ndin 3\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBleomicină\nIV · Ziua 15\n30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități\n\t30 unități\t30 unități\tNaCl 0,9%\t10 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 8      Ciclul 1 din 3\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBleomicină\nIV · Ziua 8\n30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități\n30 unități\n30 unități\nNaCl 0,9%\n10 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 15      Ciclul 1 din 3\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBleomicină\nIV · Ziua 15\n30 unități = 30.000 UI (30 mg). Doza cumulativă maximă: 270 de unități\n30 unități\n30 unități\nNaCl 0,9%\n10 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 8      Ciclul 1 din 3\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBleomicină\nIV · Ziua 8\n30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități\n30 unități\n30 unități\nNaCl 0,9%\n10 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 15      Ciclul 1 din 3\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBleomicină\nIV · Ziua 15\n30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități\n30 unități\n30 unități\nNaCl 0,9%\n10 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -4381,9 +4449,36 @@
   ],
   "record": [],
   "fileName": [],
-  "extraSheets": [],
-  "extraWord": [],
-  "extraRecords": []
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrifluridine + Tipiracil + Bevacizumab · Ziua 15\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBevacizumab\nIV · Ziua 15\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Trifluridine + Tipiracil + Bevacizumab · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrifluridine + Tipiracil + Bevacizumab · Ziua 15      Ciclul 1 din 999\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBevacizumab\nIV · Ziua 15\n5 mg/kg\n400 mg\nNaCl 0,9%\n90 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Trifluridine + Tipiracil + Bevacizumab · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 400,
+      "duration": "90 min",
+      "name": "Bevacizumab",
+      "route": "IV",
+      "schemeDose": "5 mg/kg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "gi-colorectal-031",
+    "regimenName": "Trifluridine + Tipiracil + Bevacizumab",
+    "treatmentDate": "2026-12-18"
+   }
+  ]
  },
  "gi-colorectal-032": {
   "sheet": [
@@ -4426,16 +4521,21 @@
  "gi-colorectal-036": {
   "sheet": [
    "+ IV · Ziua 1",
-   "- IV · Ziua 1, ciclul 1",
-   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni",
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1"
   ],
   "word": [
    "+ IV · Ziua 1",
-   "- IV · Ziua 1, ciclul 1",
-   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+   "- IV · Ziua 1 cycle 1",
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni",
+   "+ IV · Ziua 1",
+   "- IV · Ziua 1 cycle 1"
   ],
   "record": [
-   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\""
+   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\"",
+   ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -4851,6 +4951,69 @@
   "word": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
    "- Without food · fără verificare de doză maximă în aplicație"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "breast-palbociclib-fulv": {
+  "sheet": [
+   "+ Palbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1)",
+   "- Palbociclib + Fulvestrant",
+   "+ IM · Zilele 1, 15",
+   "- IM · 1, 15 (cycle 1), then day 1"
+  ],
+  "word": [
+   "+ Palbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1)      Ciclul 1 din 999",
+   "- Palbociclib + Fulvestrant      Ciclul 1 din 999",
+   "+ IM · Zilele 1, 15",
+   "- IM · 1, 15 (cycle 1), then day 1"
+  ],
+  "record": [
+   ".drugs.1.day: \"1, 15 (cycle 1), then day 1\" → \"Days 1, 15\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPalbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1) · Ziua 15\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tFulvestrant\nIM · Ziua 15\nSe administrează ca două injecții de 250 mg · fără verificare de doză maximă în aplicație\n\t500 mg\t500 mg\tNaCl 0,9%\t1–2 minute pentru fiecare loc de injectare\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Palbociclib + Fulvestrant · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPalbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1) · Ziua 15      Ciclul 1 din 999\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nFulvestrant\nIM · Ziua 15\nSe administrează ca două injecții de 250 mg · fără verificare de doză maximă în aplicație\n500 mg\n500 mg\nNaCl 0,9%\n1–2 minute pentru fiecare loc de injectare\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Palbociclib + Fulvestrant · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 500,
+      "duration": "1-2 minutes per injection site",
+      "name": "Fulvestrant",
+      "route": "IM",
+      "schemeDose": "500 mg",
+      "solvent": "Normal Saline 0.9%",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "breast-palbociclib-fulv",
+    "regimenName": "Palbociclib + Fulvestrant",
+    "treatmentDate": "2026-12-18"
+   }
+  ]
+ },
+ "gi-colorectal-034": {
+  "sheet": [
+   "+ Dostarlimab · Faza 1 din 2: Dostarlimab 500 mg la 21 de zile (ciclurile 1–4)",
+   "- Dostarlimab"
+  ],
+  "word": [
+   "+ Dostarlimab · Faza 1 din 2: Dostarlimab 500 mg la 21 de zile (ciclurile 1–4)      Ciclul 1 din 999",
+   "- Dostarlimab      Ciclul 1 din 999"
   ],
   "record": [],
   "fileName": [],

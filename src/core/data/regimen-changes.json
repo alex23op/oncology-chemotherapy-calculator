@@ -109,7 +109,13 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-13",
+        "reason": "Pertuzumab: 840 mg doar în ciclul 1, apoi 420 mg (RCP Perjeta 4.2; auditul extern C1)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-056",
@@ -1265,6 +1271,10 @@
       {
         "date": "2026-12-07",
         "reason": "Docetaxel în 500 mL."
+      },
+      {
+        "date": "2026-12-13",
+        "reason": "Goserelin 10,8 mg: la 12 săptămâni, adică la fiecare al 4-lea ciclu de 21 de zile (auditul extern C1)."
       }
     ]
   },
@@ -1320,7 +1330,13 @@
       ],
       "schedule": "Weekly x 3 weeks, 1 week break",
       "cycles": 6
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-13",
+        "reason": "Ciclu de 28 de zile: paclitaxel în zilele 1, 8, 15 (fișe separate pentru zilele 8 și 15), pauză în săptămâna 4 (auditul extern M8)."
+      }
+    ]
   },
   {
     "id": "carboplatin-paclitaxel-met",
@@ -4231,6 +4247,10 @@
       {
         "date": "2026-12-09",
         "reason": "Fișă separată pentru ziua 8."
+      },
+      {
+        "date": "2026-12-13",
+        "reason": "Numele schemei: carboplatina e AUC4 (Pfisterer), nu AUC5 (auditul extern M9)."
       }
     ]
   },
@@ -4433,6 +4453,10 @@
       {
         "date": "2026-12-09",
         "reason": "Fișe separate pentru zilele 8 și 15 (bleomicină)."
+      },
+      {
+        "date": "2026-12-13",
+        "reason": "Nota bleomicinei: 270 de unități este totalul a 3 cicluri BEP; limita cumulativă din aplicație este 400 de unități."
       }
     ]
   },
@@ -6340,7 +6364,13 @@
           "administrationDuration": "90 min"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-13",
+        "reason": "Bevacizumab și în ziua 15: fișă separată și vizită (auditul extern M8)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-033",
@@ -6824,7 +6854,13 @@
           "notes": "Every 4 weeks"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-13",
+        "reason": "Tremelimumab: doză unică, doar în ciclul 1 (RCP Imjudo 4.2; auditul extern C1)."
+      }
+    ]
   },
   {
     "id": "gi-019",
@@ -8180,6 +8216,118 @@
           "route": "IV",
           "day": "Days 1,8",
           "administrationDuration": "1 h"
+        }
+      ]
+    }
+  },
+  {
+    "id": "breast-palbociclib-fulv",
+    "date": "2026-12-13",
+    "reason": "Fulvestrant: zilele 1 și 15 în ciclul 1 (fișă separată pentru ziua 15), apoi ziua 1 (auditul extern M8).",
+    "from": {
+      "id": "breast-palbociclib-fulv",
+      "name": "Palbociclib + Fulvestrant",
+      "description": "CDK4/6 inhibitor with fulvestrant for HR+ metastatic breast cancer",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "ER",
+          "status": "positive",
+          "testingMethod": "IHC",
+          "threshold": "≥1% positive nuclei",
+          "required": true,
+          "turnaroundTime": "24-48 hours"
+        },
+        {
+          "name": "HER2",
+          "status": "negative",
+          "testingMethod": "IHC/FISH",
+          "required": true,
+          "turnaroundTime": "48-72 hours"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "ER positive",
+          "HER2 negative"
+        ],
+        "contraindications": [
+          "ANC <1000",
+          "Severe hepatic impairment"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Palbociclib",
+          "dosage": "125",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-21",
+          "drugClass": "targeted",
+          "mechanismOfAction": "CDK4/6 inhibitor",
+          "monitoring": [
+            "CBC with differential",
+            "LFTs"
+          ],
+          "notes": "Take with food, 7 days off between cycles"
+        },
+        {
+          "name": "Fulvestrant",
+          "dosage": "500",
+          "unit": "mg",
+          "route": "IM",
+          "day": "1, 15 (cycle 1), then day 1",
+          "drugClass": "hormone",
+          "mechanismOfAction": "Selective estrogen receptor degrader",
+          "administrationDuration": "1-2 minutes per injection site",
+          "notes": "Administer as two 250mg injections"
+        }
+      ],
+      "schedule": "28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Cell cycle arrest via CDK4/6 inhibition with ER degradation",
+      "responseRates": {
+        "overall": 25,
+        "progressionFreeSurvival": "9.5 months"
+      }
+    }
+  },
+  {
+    "id": "gi-colorectal-034",
+    "date": "2026-12-13",
+    "reason": "Dostarlimab pe faze: 500 mg la 21 de zile × 4 cicluri, apoi 1000 mg la 42 de zile (auditul extern M8).",
+    "from": {
+      "id": "gi-colorectal-034",
+      "name": "Dostarlimab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Dostarlimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d for 4 cycles, then q42d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Dostarlimab",
+          "dosage": "500",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "administrationDuration": "30 min",
+          "notes": "500mg q3w x 4, then 1000mg q6w"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "MSI/MMR Status",
+          "status": "high",
+          "required": true
         }
       ]
     }

@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { loadPatients, patientName, patientRecord, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
+import { cnpOwnedByOther, droppedPatientsMessage, loadPatients, patientName, patientRecord, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { localIsoDay } from "../dates";
 import { cnpAgeOn, cnpBirthInfo } from "@/core/patient";
 import { usePersistence } from "../state/persistence";
@@ -57,7 +57,12 @@ export default function PatientSearch({
       toast.error(t("patientSearch.nothingToSave", { defaultValue: "Completează mai întâi numele pacientului." }));
       return;
     }
-    savePatients(upsertPatient(loadPatients(), r));
+    const list = loadPatients();
+    // auditul extern M10: același CNP la alt nume
+    const other = cnpOwnedByOther(list, r.cnp, r);
+    if (other && !window.confirm(`CNP-ul ${r.cnp} este salvat la pacientul ${patientName(other)}. Dacă salvați, înregistrarea lui ${patientName(other)} va fi înlocuită cu ${patientName(r)}, iar dozele cumulative se vor aduna pe același CNP. Salvați totuși?`)) return;
+    const msg = droppedPatientsMessage(savePatients(upsertPatient(list, r)));
+    if (msg) toast.warning(msg, { duration: 10000 });
     setVersion((v) => v + 1);
     toast.success(t("patientSearch.saved", { defaultValue: "Pacient salvat: {{name}}", name: patientName(r) }));
   };

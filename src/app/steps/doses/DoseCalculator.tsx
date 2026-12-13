@@ -34,7 +34,7 @@ import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { unitText } from "@/core/sheetView";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
-import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, generateSheet, plannedCumulative } from "@/core/doseStep";
+import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, generateSheet, plannedCumulative, stableJson } from "@/core/doseStep";
 import { describeCumulativeRow, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import type { DrugCalculation, Regimen } from "@/core/types";
@@ -50,14 +50,12 @@ export interface DoseCalculatorProps {
   age: number;
   sex: string;
   creatinineClearance: number;
-  onGenerateSheet?: (sheet: Record<string, unknown>) => void;
+  /** `work`: dozele pasului 4 din care s-a generat fișa (amprenta fișei, auditul extern C2) */
+  onGenerateSheet?: (sheet: Record<string, unknown>, work: Record<string, unknown>) => void;
   schedulerOption?: ReactNode;
 }
 
 const name = (q: { drug: { name: string } }) => drugDisplayName(q.drug.name);
-/** JSON cu cheile sortate, pentru comparații care nu depind de ordinea câmpurilor. */
-const stableJson = (x: unknown): string =>
-  JSON.stringify(x, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v));
 const duration = (q: Line) => clinicalText("durations", (q.administrationDuration || q.drug.administrationDuration || "") as string);
 
 /** Volumul de solvent (O15): doar la medicamentele cu mai multe volume posibile. */
@@ -314,7 +312,15 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       if ("error" in res) toast.error(res.error);
       return;
     }
-    onGenerateSheet?.(res.sheet);
+    // Auditul extern C2: fișa generată în timpul editării are dozele din ciornă; ciorna devine dozele
+    // salvate, ca pasul 4 să arate ce e pe fișă.
+    const used = editing ? work(draft, inputsKey) : work(saved, savedInputs);
+    if (editing) {
+      setSaved(draft);
+      setSavedInputs(inputsKey);
+      setEditing(false);
+    }
+    onGenerateSheet?.(res.sheet, used);
     toast.success(tr("doseCalculator.sheetGenerated", "Fișa de tratament a fost generată cu succes"));
   };
 

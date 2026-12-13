@@ -143,8 +143,10 @@
         const inp = chance(0.05) ? pick([null, undefined, ""]) : s;
         cmp("sanitizeCnp", run(() => O.JA(inp)), run(() => C.patient.sanitizeCnp(inp)), inp, stats, fails);
         const ro = run(() => O.ch(inp)), rc = run(() => C.patient.validateCnp(inp));
-        cmp("validateCnp", ro, rc, inp, stats, fails);
-        cmp("cnpMessage", run(() => O.px(ro.v && ro.v.reason)), run(() => C.patient.cnpMessage(rc.v && rc.v.reason)), inp, stats, fails);
+        // D4 (auditul extern, 13.12.2026): codurile de județ 47 și 48 (fostele sectoare 7 și 8) sunt valide
+        const d4 = ro.v && ro.v.reason === "county" && ["47", "48"].includes(String(C.patient.sanitizeCnp(inp)).slice(7, 9));
+        cmp(d4 ? "validateCnp (D4 zone)" : "validateCnp", ro, rc, inp, stats, fails);
+        cmp(d4 ? "cnpMessage (D4 zone)" : "cnpMessage", run(() => O.px(ro.v && ro.v.reason)), run(() => C.patient.cnpMessage(rc.v && rc.v.reason)), inp, stats, fails);
         const nm = pick(["Popescu Ion", " Ion  Popescu ", "Ștefan Țepeș", "O'Brien-Smith", "Ana<script>", "onclick=alert(1)", "javascript:x", "Zoë́", "1234", "a\tb\nc", "", null, 5, "Иван", "李", "José María", "x’y", "Dr. Who"]);
         cmp("sanitizeText", run(() => O.o9(nm)), run(() => C.patient.sanitizeText(nm)), nm, stats, fails);
         cmp("sanitizeName", run(() => O.s9(nm)), run(() => C.patient.sanitizeName(nm)), nm, stats, fails);

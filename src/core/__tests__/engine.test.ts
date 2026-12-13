@@ -146,6 +146,12 @@ function newLimitExceeded(G: any, fd: number, cx: { bsa: number; weight: number;
 function release1Exceeded(G: any, fd: number, cx: { bsa: number }): boolean | null {
   const x = fd - 0.05;
   if (G.drug.maxDoseMg) return x > G.drug.maxDoseMg;
+  // 13.12.2026 (auditul extern M2, M3, M4), scrise independent de dose.ts
+  const perM2 = cx.bsa > 0 ? x / cx.bsa : NaN;
+  const txt = `${G.drug.administrationDuration || ""} ${G.drug.notes || ""}`;
+  if (G.drug.name === "5-Fluorouracil" && /\/day$/.test(G.drug.unit) && !/(?<!no )bolus|push/i.test(txt)) return perM2 > 1200;
+  if (G.drug.name === "Topotecan" && !/po|oral/i.test(G.drug.route || "") && /days?\s*\d+\s*-\s*\d+/i.test(G.drug.day || "")) return perM2 > 1.5;
+  if (G.drug.name === "Paclitaxel" && ((G.drug.extraDays || []).includes(8) || /\b8\b/.test(G.drug.day || ""))) return perM2 > 80;
   if (G.drug.name === "Capecitabine" && /twice daily|bid|de două ori/i.test(`${G.drug.day} ${G.drug.notes || ""}`)) return (2 * x) / cx.bsa > 2500;
   // 08.12.2026: cisplatina, etopozidul și ifosfamida (6000), pe totalul ciclului (doza × zilele de administrare)
   const cap = ({ Cisplatin: 100, Etoposide: 500, Ifosfamide: 6000 } as Record<string, number>)[G.drug.name];

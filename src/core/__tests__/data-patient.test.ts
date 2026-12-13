@@ -23,7 +23,7 @@ describe("datele de referință, identice cu versiunea actuală", () => {
     expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(203);
     // fiecare schemă schimbată are motivul și data deciziei; celelalte sunt neschimbate
     const changed = new Set(REGIMEN_CHANGES.map((c) => c.id));
-    for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"].includes(c.date), c.id).toBe(true);
+    for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-13"].includes(c.date), c.id).toBe(true);
     const now = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
     for (const g of ref.regimens) for (const r of g.regimens) if (!changed.has(r.id)) expect(plain(now.get(r.id)), r.id).toEqual(r);
   });
@@ -44,6 +44,10 @@ describe("datele de referință, identice cu versiunea actuală", () => {
       "Etoposide.perCycleTotal=true",
       "Ifosfamide.maxPerCycle=6000",
       "Ifosfamide.perCycleTotal=true",
+      // auditul extern (13.12.2026): limitele pe zi (M2, M4) și paclitaxelul la 14 zile (M3)
+      `5-Fluorouracil.maxPerDay=${JSON.stringify(DRUG_LIMITS["5-Fluorouracil"].maxPerDay)}`,
+      `Topotecan.maxPerDay=${JSON.stringify(DRUG_LIMITS.Topotecan.maxPerDay)}`,
+      "Paclitaxel.maxPerCycle.q14d=200",
     ]);
     // drug-limits.json și limit-changes.json trebuie să spună același lucru (verificat pe
     // valorile de la încărcare, înaintea oricărui apel withOriginalLimits)
@@ -83,6 +87,11 @@ describe("funcțiile pacientului, identice cu versiunea actuală", () => {
   it("CNP", () => {
     for (const c of pf.cnp) {
       expect(sanitizeCnp(c.input)).toBe(c.sanitized);
+      // auditul extern (13.12.2026): codurile de județ 47 și 48 (fostele sectoare 7 și 8) sunt valide
+      if (c.out.isValid === false && c.out.reason === "county" && ["47", "48"].includes(c.sanitized.slice(7, 9))) {
+        expect(validateCnp(c.input).isValid === true || (validateCnp(c.input) as { reason: string }).reason === "checksum").toBe(true);
+        continue;
+      }
       expect(validateCnp(c.input)).toEqual(c.out);
       const r = validateCnp(c.input);
       expect(r.isValid === false ? cnpMessage(r.reason) : null).toBe(c.message);

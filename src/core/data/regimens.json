@@ -472,11 +472,16 @@
             "availableVolumes": [
               500,
               250
+            ],
+            "extraDays": [
+              8,
+              15
             ]
           }
         ],
         "schedule": "Weekly x 3 weeks, 1 week break",
-        "cycles": 6
+        "cycles": 6,
+        "cycleLength": 28
       },
       {
         "id": "docetaxel-met",
@@ -1065,7 +1070,7 @@
             "dosage": "500",
             "unit": "mg",
             "route": "IM",
-            "day": "1, 15 (cycle 1), then day 1",
+            "day": "Day 1",
             "drugClass": "hormone",
             "mechanismOfAction": "Selective estrogen receptor degrader",
             "administrationDuration": "1-2 minutes per injection site",
@@ -1078,7 +1083,50 @@
         "responseRates": {
           "overall": 25,
           "progressionFreeSurvival": "9.5 months"
-        }
+        },
+        "phases": [
+          {
+            "id": "c1",
+            "label": "Ciclul 1: fulvestrant în zilele 1 și 15",
+            "fromCycle": 1,
+            "toCycle": 1,
+            "drugs": [
+              {
+                "name": "Palbociclib",
+                "dosage": "125",
+                "unit": "mg",
+                "route": "PO",
+                "day": "1-21",
+                "drugClass": "targeted",
+                "mechanismOfAction": "CDK4/6 inhibitor",
+                "monitoring": [
+                  "CBC with differential",
+                  "LFTs"
+                ],
+                "notes": "Take with food, 7 days off between cycles"
+              },
+              {
+                "name": "Fulvestrant",
+                "dosage": "500",
+                "unit": "mg",
+                "route": "IM",
+                "day": "Days 1, 15",
+                "drugClass": "hormone",
+                "mechanismOfAction": "Selective estrogen receptor degrader",
+                "administrationDuration": "1-2 minutes per injection site",
+                "notes": "Administer as two 250mg injections",
+                "extraDays": [
+                  15
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c2",
+            "label": "Din ciclul 2: fulvestrant în ziua 1",
+            "fromCycle": 2
+          }
+        ]
       },
       {
         "id": "breast-olaparib-brca",
@@ -5589,7 +5637,7 @@
       },
       {
         "id": "00723a",
-        "name": "Carboplatin (AUC5) + Gemcitabine 1000 mg/m²",
+        "name": "Carboplatin (AUC4) + Gemcitabine 1000 mg/m²",
         "category": "advanced",
         "description": "Ovarian carcinoma recurrent platinum-sensitive",
         "schedule": "Days 1, 8 every 21 days",
@@ -6062,7 +6110,7 @@
             "route": "IV",
             "day": "Days 1, 8, 15",
             "administrationDuration": "10 min",
-            "notes": "30 unități = 30.000 UI (30 mg). Maximum cumulative dose: 270 units",
+            "notes": "30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități",
             "extraDays": [
               8,
               15
@@ -6314,7 +6362,8 @@
             "unit": "mg",
             "route": "SC",
             "day": "Every 12 weeks",
-            "notes": "LHRH agonist"
+            "notes": "LHRH agonist",
+            "everyNthCycle": 4
           }
         ]
       },
@@ -8152,7 +8201,10 @@
             "route": "IV",
             "day": "Day 1 cycle 1 only",
             "notes": "Single dose",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "onlyCycles": [
+              1
+            ]
           },
           {
             "name": "Durvalumab",
@@ -8980,7 +9032,10 @@
             "route": "IV",
             "day": "Days 1, 15",
             "drugClass": "targeted",
-            "administrationDuration": "90 min"
+            "administrationDuration": "90 min",
+            "extraDays": [
+              15
+            ]
           }
         ]
       },
@@ -9106,6 +9161,33 @@
             "status": "high",
             "required": true
           }
+        ],
+        "phases": [
+          {
+            "id": "inductie",
+            "label": "Dostarlimab 500 mg la 21 de zile",
+            "fromCycle": 1,
+            "toCycle": 4
+          },
+          {
+            "id": "intretinere",
+            "label": "Dostarlimab 1000 mg la 42 de zile",
+            "fromCycle": 5,
+            "cycleLength": 42,
+            "schedule": "Every 42 days",
+            "drugs": [
+              {
+                "name": "Dostarlimab",
+                "dosage": "1000",
+                "unit": "mg",
+                "route": "IV",
+                "day": "Day 1",
+                "drugClass": "immunotherapy",
+                "administrationDuration": "30 min",
+                "notes": "1000 mg la 6 săptămâni"
+              }
+            ]
+          }
         ]
       },
       {
@@ -9157,10 +9239,10 @@
           },
           {
             "name": "Pertuzumab",
-            "dosage": "840",
+            "dosage": "840 mg loading, then 420 mg",
             "unit": "mg",
             "route": "IV",
-            "day": "Day 1 cycle 1",
+            "day": "Day 1",
             "drugClass": "targeted",
             "administrationDuration": "60 min",
             "notes": "Doză inițială, apoi 420 mg la 3 săptămâni"
