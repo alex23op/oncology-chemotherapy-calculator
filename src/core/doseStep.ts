@@ -41,6 +41,15 @@ export function doseWorkKey(patient: { cnp?: string; fullName?: string; cycleNum
   return `${patientIdentity(patient)}|${regimenId ?? ""}|${cycle}`;
 }
 
+/** Fără solvent pe fișă la administrarea orală sau intramusculară (decizia medicului, 14.12.2026). */
+export const NO_SOLVENT_ROUTE = /^\s*(po|p\.o\.|oral|im|i\.m\.)\s*$/i;
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function sheetSolvent(q: any): string {
+  if (NO_SOLVENT_ROUTE.test(String(q?.drug?.route || ""))) return "";
+  return q.selectedSolventType || q.solvent || "Normal Saline 0.9%";
+}
+
 /** JSON cu cheile sortate, pentru comparații care nu depind de ordinea câmpurilor. */
 export const stableJson = (x: unknown): string =>
   JSON.stringify(x, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v));
@@ -302,7 +311,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
           adjustmentNotes: ((n) => (n && g.displayText ? g.displayText(n) : n))(sheetNote(q, cx)),
           preparationInstructions: q.preparationInstructions,
           administrationDuration: q.administrationDuration || q.drug.administrationDuration,
-          solvent: q.selectedSolventType || q.solvent || "Normal Saline 0.9%",
+          solvent: sheetSolvent(q),
           // Volumul pe fișă: singurul volum al schemei; la mai multe volume, doar cel ales explicit
           // la „Calcul doze” (O15). Fără alegere, ca acum: nu se tipărește.
           volume: sheetVolume(q),
@@ -463,7 +472,7 @@ function extraSheetsFor(
         finalDose: x.finalDose,
         adjustmentNotes: notes && displayText ? displayText(notes) : notes,
         administrationDuration: duration,
-        solvent: q.selectedSolventType || q.solvent || "Normal Saline 0.9%",
+        solvent: sheetSolvent(q),
         // volumul ca în ziua 1 (paclitaxel 500 mL)
         volume: sheetVolume(q),
       });

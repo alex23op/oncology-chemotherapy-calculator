@@ -195,7 +195,7 @@ function drugRows(list: Any[]): DrugRow[] {
     notes: [noteText(n.notes), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
     schemeDose: `${n.dosage} ${unitText(n.unit)}`,
     finalDose: `${n.finalDose} ${finalUnitText(n.unit)}`,
-    solvent: `${solventText(n.solvent)}${n.volume ? ` ${n.volume} mL` : ""}`,
+    solvent: `${solventText(n.solvent)}${n.volume ? ` ${n.volume} mL` : ""}`.trim() || "–",
     duration: durationText(n.administrationDuration) || "–",
   }));
 }

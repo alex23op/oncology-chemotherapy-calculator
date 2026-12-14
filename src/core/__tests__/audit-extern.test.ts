@@ -7,7 +7,7 @@ import { applyPhase } from "../phases";
 import { cycleIntervalDays } from "../catalog";
 import { crclCockcroftGault, validateCnp } from "../patient";
 import { cnpOwnedByOther, droppedPatientsMessage, savePatients, type SavedPatient } from "../patients";
-import { sheetBasis, sheetBasisChanged } from "../doseStep";
+import { NO_SOLVENT_ROUTE, sheetBasis, sheetBasisChanged } from "../doseStep";
 import type { Drug, Regimen } from "../types";
 
 const REG = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r as Regimen] as const)));
@@ -227,5 +227,12 @@ describe("C2: amprenta fișei", () => {
     expect(sheetBasisChanged(at2, sheetBasis(pd, { key: "alt ciclu", choices: { "r|0": 100 }, saved: null }))).toBe(false);
     expect(sheetBasisChanged(at, sheetBasis({ ...pd, weight: "60" }, { key: "alt ciclu" }))).toBe(true);
     expect(sheetBasisChanged(null, sheetBasis({ ...pd, weight: "60" }, w))).toBe(false);
+  });
+});
+
+describe("solventul pe fișă (14.12.2026)", () => {
+  it("fără solvent doar la administrarea orală și i.m.", () => {
+    for (const r of ["PO", "po", "Oral", "IM", "i.m."]) expect(NO_SOLVENT_ROUTE.test(r), r).toBe(true);
+    for (const r of ["IV", "IM/IV", "SC", "SQ", ""]) expect(NO_SOLVENT_ROUTE.test(r), r).toBe(false);
   });
 });

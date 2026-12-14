@@ -288,3 +288,10 @@ dozei cumulative (M5), avertismentul pentru fișele neadunate la dozele cumulati
 hepatice (M11). Rămân cum erau. Neschimbate: unitatea „mg” pe fișă (minoră), doza cumulativă de
 cisplatină (doar observație).
 Teste: `src/core/__tests__/audit-extern.test.ts`, `tests/app/audit-extern.mjs`.
+
+## Solventul la administrarea orală și i.m. (14.12.2026)
+
+Cererea medicului: „La medicație orală sau i.m. să scoatem solventul.” Pe fișele generate de acum
+(fișa zilei 1, fișele zilelor 8/15…, Word, înregistrarea salvată), medicamentele cu calea PO/oral sau
+IM nu mai au solvent (coloana arată „–”). Calea mixtă „IM/IV” și s.c. rămân neschimbate. Fișele
+salvate înainte rămân cum au fost tipărite. Cod: `NO_SOLVENT_ROUTE`, `sheetSolvent` în `doseStep.ts`.

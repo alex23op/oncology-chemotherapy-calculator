@@ -52,6 +52,9 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Solventul (14.12.2026)
+- Pe fișă, medicamentele orale și cele intramusculare nu mai au solvent (coloana arată „–”).
+
 Auditul extern (13.12.2026)
 - Fișa de la „Revizuire & Print” nu se mai tipărește dacă, după generare, ați schimbat datele
   pacientului (greutate, înălțime, vârstă, creatinină) sau o doză: apare „Generați din nou fișa”.

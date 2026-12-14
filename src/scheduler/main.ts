@@ -1914,7 +1914,7 @@ $("prf").onclick = function() {
     if (sh.weak) h += "<p><b>\u26A0 Fi\u0219\u0103 asociat\u0103 dup\u0103 nume, nu direct din programare. Verific\u0103 identitatea pacientului (CNP) \xEEnainte de preparare.</b></p>";
     if (sh.cycle !== a.cn && a.cn) h += "<p><b>\u26A0 Fi\u0219a e pentru ciclul " + esc(sh.cycle) + ", programarea este pentru ciclul " + a.cn + ".</b></p>";
     h += "<table><tr><th>Medicament</th><th>Doz\u0103</th><th>Doz\u0103 schem\u0103</th><th>Solvent</th><th>Durat\u0103</th><th>Ziua</th></tr>" + sh.drugs.map(function(d) {
-      return "<tr><td>" + esc(d.name) + "</td><td>" + esc(d.dose) + " " + esc(d.unit) + "</td><td>" + esc(d.schemeDose) + "</td><td>" + esc(d.solvent) + (d.volume ? " " + esc(d.volume) + " mL" : "") + "</td><td>" + esc(d.duration) + "</td><td>" + esc(d.day) + "</td></tr>";
+      return "<tr><td>" + esc(d.name) + "</td><td>" + esc(d.dose) + " " + esc(d.unit) + "</td><td>" + esc(d.schemeDose) + "</td><td>" + esc(d.solvent || (d.volume ? "" : "\u2013")) + (d.volume ? " " + esc(d.volume) + " mL" : "") + "</td><td>" + esc(d.duration) + "</td><td>" + esc(d.day) + "</td></tr>";
     }).join("") + "</table>";
     if (Array.isArray(sh.premeds) && sh.premeds.length) h += "<p>Premedica\u021Bie: " + sh.premeds.map(esc).join("; ") + "</p>";
   });

@@ -400,13 +400,24 @@
  "breast-ribociclib-ai-adj": {
   "sheet": [
    "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
-   "- Take with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație"
+   "+ \t400 mg\t400 mg\t–\t–\t☐\t…… / ……",
+   "- Take with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație",
+   "- \t400 mg\t400 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t1 mg\t1 mg\t–\t–\t☐\t…… / ……",
+   "- \t1 mg\t1 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
-   "- Take with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație"
+   "- Take with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -564,6 +575,64 @@
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
+ },
+ "breast-palbociclib-fulv": {
+  "sheet": [
+   "+ Palbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1)",
+   "- Palbociclib + Fulvestrant",
+   "+ \t125 mg\t125 mg\t–\t–\t☐\t…… / ……",
+   "- \t125 mg\t125 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ IM · Zilele 1, 15",
+   "- IM · 1, 15 (cycle 1), then day 1",
+   "+ \t500 mg\t500 mg\t–\t1–2 minute pentru fiecare loc de injectare\t☐\t…… / ……",
+   "- \t500 mg\t500 mg\tNaCl 0,9%\t1–2 minute pentru fiecare loc de injectare\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Palbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1)      Ciclul 1 din 999",
+   "- Palbociclib + Fulvestrant      Ciclul 1 din 999",
+   "+ –",
+   "- NaCl 0,9%",
+   "+ IM · Zilele 1, 15",
+   "- IM · 1, 15 (cycle 1), then day 1",
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".drugs.1.day: \"1, 15 (cycle 1), then day 1\" → \"Days 1, 15\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPalbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1) · Ziua 15\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tFulvestrant\nIM · Ziua 15\nSe administrează ca două injecții de 250 mg · fără verificare de doză maximă în aplicație\n\t500 mg\t500 mg\t–\t1–2 minute pentru fiecare loc de injectare\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Palbociclib + Fulvestrant · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraWord": [
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPalbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1) · Ziua 15      Ciclul 1 din 999\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nFulvestrant\nIM · Ziua 15\nSe administrează ca două injecții de 250 mg · fără verificare de doză maximă în aplicație\n500 mg\n500 mg\n–\n1–2 minute pentru fiecare loc de injectare\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Palbociclib + Fulvestrant · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "extraRecords": [
+   {
+    "bsa": 1.98,
+    "cnp": "1960515400012",
+    "cycle": 1,
+    "drugs": [
+     {
+      "day": "Day 15",
+      "dose": 500,
+      "duration": "1-2 minutes per injection site",
+      "name": "Fulvestrant",
+      "route": "IM",
+      "schemeDose": "500 mg",
+      "solvent": "",
+      "unit": "mg"
+     }
+    ],
+    "fullName": "Popescu Ion",
+    "premeds": [],
+    "regimenId": "breast-palbociclib-fulv",
+    "regimenName": "Palbociclib + Fulvestrant",
+    "treatmentDate": "2026-12-18"
+   }
+  ]
  },
  "breast-pembrolizumab-chemo-tnbc": {
   "sheet": [
@@ -1157,17 +1226,22 @@
   "sheet": [
    "+ PO · Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
    "+ 160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "+ \t160 mg\t160 mg\t–\t–\t☐\t…… / ……",
    "- PO · Daily",
-   "- Once daily with food · fără verificare de doză maximă în aplicație"
+   "- Once daily with food · fără verificare de doză maximă în aplicație",
+   "- \t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ PO · Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
    "+ 160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente · fără verificare de doză maximă în aplicație",
    "- PO · Daily",
-   "- Once daily with food · fără verificare de doză maximă în aplicație"
+   "- Once daily with food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
   "record": [
-   ".drugs.0.day: \"Daily\" → \"Zilele 1–14 o dată pe zi, apoi de două ori pe zi\""
+   ".drugs.0.day: \"Daily\" → \"Zilele 1–14 o dată pe zi, apoi de două ori pe zi\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -1177,13 +1251,19 @@
  "lung-adagrasib-kras-g12c": {
   "sheet": [
    "+ De două ori pe zi, cu sau fără alimente; inhibitor puternic al CYP3A · fără verificare de doză maximă în aplicație",
-   "- Twice daily with food, strong CYP3A inhibitor · fără verificare de doză maximă în aplicație"
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
+   "- Twice daily with food, strong CYP3A inhibitor · fără verificare de doză maximă în aplicație",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ De două ori pe zi, cu sau fără alimente; inhibitor puternic al CYP3A · fără verificare de doză maximă în aplicație",
-   "- Twice daily with food, strong CYP3A inhibitor · fără verificare de doză maximă în aplicație"
+   "- Twice daily with food, strong CYP3A inhibitor · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -1192,13 +1272,19 @@
  "lung-sotorasib-kras-g12c": {
   "sheet": [
    "+ O dată pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Once daily without food (1 hour before or 2 hours after meals) · fără verificare de doză maximă în aplicație"
+   "+ \t960 mg\t960 mg\t–\t–\t☐\t…… / ……",
+   "- Once daily without food (1 hour before or 2 hours after meals) · fără verificare de doză maximă în aplicație",
+   "- \t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ O dată pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Once daily without food (1 hour before or 2 hours after meals) · fără verificare de doză maximă în aplicație"
+   "- Once daily without food (1 hour before or 2 hours after meals) · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -1207,7 +1293,7 @@
  "lung-tepotinib-met-ex14": {
   "sheet": [
    "+ O dată pe zi, cu alimente (450 mg tepotinib = 2 comprimate de 225 mg) · fără verificare de doză maximă în aplicație",
-   "+ \t450 mg\t450 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t450 mg\t450 mg\t–\t–\t☐\t…… / ……",
    "- Once daily with food · fără verificare de doză maximă în aplicație",
    "- \t500 mg\t500 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
@@ -1215,13 +1301,16 @@
    "+ O dată pe zi, cu alimente (450 mg tepotinib = 2 comprimate de 225 mg) · fără verificare de doză maximă în aplicație",
    "+ 450 mg",
    "+ 450 mg",
+   "+ –",
    "- Once daily with food · fără verificare de doză maximă în aplicație",
    "- 500 mg",
-   "- 500 mg"
+   "- 500 mg",
+   "- NaCl 0,9%"
   ],
   "record": [
    ".drugs.0.dose: 500 → 450",
-   ".drugs.0.schemeDose: \"500 mg\" → \"450 mg\""
+   ".drugs.0.schemeDose: \"500 mg\" → \"450 mg\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -1231,40 +1320,70 @@
  "lung-capmatinib-met-ex14": {
   "sheet": [
    "+ De două ori pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Twice daily with food · fără verificare de doză maximă în aplicație"
+   "+ \t400 mg\t400 mg\t–\t–\t☐\t…… / ……",
+   "- Twice daily with food · fără verificare de doză maximă în aplicație",
+   "- \t400 mg\t400 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ De două ori pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Twice daily with food · fără verificare de doză maximă în aplicație"
+   "- Twice daily with food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "lung-osimertinib-egfr": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \t80 mg\t80 mg\t–\t–\t☐\t…… / ……",
+   "- \t80 mg\t80 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "lung-alectinib-alk": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "lung-sotorasib-krasg12c": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \t960 mg\t960 mg\t–\t–\t☐\t…… / ……",
+   "- \t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -1282,13 +1401,19 @@
  "lung-capmatinib-met": {
   "sheet": [
    "+ De două ori pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Twice daily with food · fără verificare de doză maximă în aplicație"
+   "+ \t400 mg\t400 mg\t–\t–\t☐\t…… / ……",
+   "- Twice daily with food · fără verificare de doză maximă în aplicație",
+   "- \t400 mg\t400 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ De două ori pe zi, cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Twice daily with food · fără verificare de doză maximă în aplicație"
+   "- Twice daily with food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -2238,12 +2363,18 @@
  },
  "esmo-endometrial-003": {
   "sheet": [
+   "+ \t20 mg\t20 mg\t–\t–\t☐\t…… / ……",
+   "- \t20 mg\t20 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "+ Pembrolizumab maximum 35 de cicluri; lenvatinibul poate continua (KEYNOTE-775)"
   ],
   "word": [
+   "+ –",
+   "- NaCl 0,9%",
    "+ Pembrolizumab maximum 35 de cicluri; lenvatinibul poate continua (KEYNOTE-775)"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -2256,11 +2387,11 @@
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026",
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
    "+ IM · Zilele 1, 3, 5, 7",
-   "+ \t50 mg\t50 mg\tNaCl 0,9%\tInjecție i.m.\t☐\t…… / ……",
+   "+ \t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……",
    "+ 2\tLeucovorin",
    "+ PO · Zilele 2, 4, 6, 8",
    "+ La 24 de ore după fiecare doză de metotrexat (antidot) · fără verificare de doză maximă în aplicație",
-   "+ \t15 mg\t15 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t15 mg\t15 mg\t–\t–\t☐\t…… / ……",
    "- IM/IV · Zilele 1, 3, 5, 7",
    "- \t0.4 mg/kg\t32 mg\tNaCl 0,9%\tPush\t☐\t…… / ……",
    "+ Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Următorul ciclu 18.12.2026",
@@ -2273,7 +2404,7 @@
    "+ IM · Zilele 1, 3, 5, 7",
    "+ 50 mg",
    "+ 50 mg",
-   "+ NaCl 0,9%",
+   "+ –",
    "+ Injecție i.m.",
    "+ ☐",
    "+ …… / ……",
@@ -2283,10 +2414,12 @@
    "+ La 24 de ore după fiecare doză de metotrexat (antidot) · fără verificare de doză maximă în aplicație",
    "+ 15 mg",
    "+ 15 mg",
+   "+ –",
+   "+ –",
    "- IM/IV · Zilele 1, 3, 5, 7",
    "- 0.4 mg/kg",
    "- 32 mg",
-   "+ –",
+   "- NaCl 0,9%",
    "- Push",
    "+ Generat 04.12.2026 · Methotrexate 8-day (Charing Cross) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "- Generat 04.12.2026 · Methotrexate (single-agent) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
@@ -2296,21 +2429,22 @@
    ".drugs.0.duration: \"Push\" → \"IM injection\"",
    ".drugs.0.route: \"IM/IV\" → \"IM\"",
    ".drugs.0.schemeDose: \"0.4 mg/kg\" → \"50 mg\"",
-   ".drugs.1: undefined → {\"day\":\"Zilele 2, 4, 6, 8\",\"dose\":15,\"duration\":\"\",\"name\":\"Leucovorin\",\"route\":\"PO\",\"schemeDose\":\"15 mg\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"}",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".drugs.1: undefined → {\"day\":\"Zilele 2, 4, 6, 8\",\"dose\":15,\"duration\":\"\",\"name\":\"Leucovorin\",\"route\":\"PO\",\"schemeDose\":\"15 mg\",\"solvent\":\"\",\"unit\":\"mg\"}",
    ".regimenName: \"Methotrexate (single-agent)\" → \"Methotrexate 8-day (Charing Cross)\""
   ],
   "fileName": [
    "fisa-tratament-1960515400012-methotrexate-8-day-charing-cross--ciclul1-2026-12-04.docx"
   ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t06.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 3\n\t50 mg\t50 mg\tNaCl 0,9%\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t08.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 5\n\t50 mg\t50 mg\tNaCl 0,9%\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t10.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 7\n\t50 mg\t50 mg\tNaCl 0,9%\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t06.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 3\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t08.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 5\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t10.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 7\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n06.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 3\n50 mg\n50 mg\nNaCl 0,9%\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n08.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 5\n50 mg\n50 mg\nNaCl 0,9%\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n10.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 7\n50 mg\n50 mg\nNaCl 0,9%\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n06.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 3\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n08.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 5\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n10.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 7\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -2325,7 +2459,7 @@
       "name": "Methotrexate",
       "route": "IM",
       "schemeDose": "50 mg",
-      "solvent": "Normal Saline 0.9%",
+      "solvent": "",
       "unit": "mg"
      }
     ],
@@ -2347,7 +2481,7 @@
       "name": "Methotrexate",
       "route": "IM",
       "schemeDose": "50 mg",
-      "solvent": "Normal Saline 0.9%",
+      "solvent": "",
       "unit": "mg"
      }
     ],
@@ -2369,7 +2503,7 @@
       "name": "Methotrexate",
       "route": "IM",
       "schemeDose": "50 mg",
-      "solvent": "Normal Saline 0.9%",
+      "solvent": "",
       "unit": "mg"
      }
     ],
@@ -2390,7 +2524,7 @@
    "+ 3\tLeucovorin",
    "+ PO · Zilele 2–3",
    "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
-   "+ \t15 mg\t15 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t15 mg\t15 mg\t–\t–\t☐\t…… / ……",
    "+ 4\tActinomycin D",
    "- 3\tActinomycin D",
    "- 4\tCyclophosphamide",
@@ -2415,7 +2549,7 @@
    "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
    "+ 15 mg",
    "+ 15 mg",
-   "+ NaCl 0,9%",
+   "+ –",
    "+ –",
    "+ ☐",
    "+ …… / ……",
@@ -2448,6 +2582,7 @@
    ".drugs.2.name: \"Actinomycin D\" → \"Leucovorin\"",
    ".drugs.2.route: \"IV\" → \"PO\"",
    ".drugs.2.schemeDose: \"0.5 mg\" → \"15 mg\"",
+   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.3.day: \"Day 8\" → \"Days 1-2\"",
    ".drugs.3.dose: 1188 → 0.5",
    ".drugs.3.duration: \"1 h\" → \"Push\"",
@@ -2515,7 +2650,7 @@
    "+ 4\tLeucovorin",
    "+ PO · Zilele 2–3",
    "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
-   "+ \t15 mg\t15 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t15 mg\t15 mg\t–\t–\t☐\t…… / ……",
    "- \t300 mg/m²\t594 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "- 3\tActinomycin D",
    "- IV · Zilele 1–2",
@@ -2549,6 +2684,12 @@
    "- 2",
    "+ Perfuzie de 12 ore",
    "- –",
+   "+ 4",
+   "+ Leucovorin",
+   "+ PO · Zilele 2–3",
+   "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
+   "+ 15 mg",
+   "+ 15 mg",
    "- 3",
    "- Actinomycin D",
    "- IV · Zilele 1–2",
@@ -2556,18 +2697,14 @@
    "- 0.5 mg",
    "- 0.5 mg",
    "- NaCl 0,9%",
-   "- –",
    "- ☐",
    "- …… / ……",
-   "+ Leucovorin",
-   "+ PO · Zilele 2–3",
-   "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
-   "+ 15 mg",
-   "+ 15 mg",
+   "- 4",
    "- Cisplatin",
    "- IV · Ziua 8",
    "- 75 mg/m²",
    "- 148.5 mg",
+   "- NaCl 0,9%",
    "- 2 ore",
    "- ☐",
    "- …… / ……",
@@ -2599,6 +2736,7 @@
    ".drugs.3.name: \"Cisplatin\" → \"Leucovorin\"",
    ".drugs.3.route: \"IV\" → \"PO\"",
    ".drugs.3.schemeDose: \"75 mg/m²\" → \"15 mg\"",
+   ".drugs.3.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.4: {\"day\":\"Day 8\",\"dose\":198,\"duration\":\"\",\"name\":\"Etoposide\",\"route\":\"IV\",\"schemeDose\":\"100 mg/m²\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"} → undefined"
   ],
   "fileName": [],
@@ -2825,13 +2963,19 @@
  "nccn-ovarian-003": {
   "sheet": [
    "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
-   "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație"
+   "+ \t200 mg\t200 mg\t–\t–\t☐\t…… / ……",
+   "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație",
+   "- \t200 mg\t200 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
-   "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație"
+   "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -3218,18 +3362,34 @@
   "extraRecords": []
  },
  "gu-201": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \t5 mg\t5 mg\t–\t–\t☐\t…… / ……",
+   "- \t5 mg\t5 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "nccn-gu-201": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -3238,22 +3398,41 @@
  "nccn-gu-202": {
   "sheet": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Take with food · fără verificare de doză maximă în aplicație"
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- Take with food · fără verificare de doză maximă în aplicație",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Take with food · fără verificare de doză maximă în aplicație"
+   "- Take with food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "nccn-gu-203": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \t0.5 mg\t0.5 mg\t–\t–\t☐\t…… / ……",
+   "- \t0.5 mg\t0.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t160 mg\t160 mg\t–\t–\t☐\t…… / ……",
+   "- \t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%",
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -3261,12 +3440,18 @@
  },
  "nccn-gu-301": {
   "sheet": [
-   "+ Pembrolizumab maximum 35 de cicluri (CLEAR)"
+   "+ Pembrolizumab maximum 35 de cicluri (CLEAR)",
+   "+ \t20 mg\t20 mg\t–\t–\t☐\t…… / ……",
+   "- \t20 mg\t20 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
-   "+ Pembrolizumab maximum 35 de cicluri (CLEAR)"
+   "+ Pembrolizumab maximum 35 de cicluri (CLEAR)",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -3275,14 +3460,19 @@
  "nccn-gu-302": {
   "sheet": [
    "+ \t800 mg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \t10 mg/kg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+   "- \t10 mg/kg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \t5 mg\t5 mg\t–\t–\t☐\t…… / ……",
+   "- \t5 mg\t5 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ 800 mg",
-   "- 10 mg/kg"
+   "- 10 mg/kg",
+   "+ –",
+   "- NaCl 0,9%"
   ],
   "record": [
-   ".drugs.0.schemeDose: \"10 mg/kg\" → \"800 mg\""
+   ".drugs.0.schemeDose: \"10 mg/kg\" → \"800 mg\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -3291,12 +3481,18 @@
  },
  "nccn-gu-303": {
   "sheet": [
-   "+ Nivolumab maximum 2 ani (CheckMate 9ER)"
+   "+ Nivolumab maximum 2 ani (CheckMate 9ER)",
+   "+ \t40 mg\t40 mg\t–\t–\t☐\t…… / ……",
+   "- \t40 mg\t40 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
-   "+ Nivolumab maximum 2 ani (CheckMate 9ER)"
+   "+ Nivolumab maximum 2 ani (CheckMate 9ER)",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -3374,6 +3570,8 @@
   "sheet": [
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "+ IV · Ziua 1",
    "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
    "- IV · Ziua 1 cycle 1",
@@ -3384,6 +3582,8 @@
   ],
   "word": [
    "+ 11.12.2026",
+   "+ –",
+   "- NaCl 0,9%",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal",
@@ -3391,6 +3591,7 @@
    "- –"
   ],
   "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\"",
    ".drugs.1.duration: \"\" → \"2 h\""
   ],
@@ -3503,16 +3704,21 @@
  },
  "gi-colorectal-011": {
   "sheet": [
+   "+ \t1000 mg/m²\t1980 mg\t–\t–\t☐\t…… / ……",
+   "- \t1000 mg/m²\t1980 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "word": [
+   "+ –",
+   "- NaCl 0,9%",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "record": [
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.2.day: \"Day 1 cycle 1\" → \"Day 1\""
   ],
   "fileName": [],
@@ -3573,16 +3779,21 @@
  },
  "gi-colorectal-012": {
   "sheet": [
+   "+ \t1000 mg/m²\t1980 mg\t–\t–\t☐\t…… / ……",
+   "- \t1000 mg/m²\t1980 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "+ \t9 mg/kg\t720 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- \t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
+   "+ –",
+   "- NaCl 0,9%",
    "+ 9 mg/kg",
    "+ 720 mg",
    "- 6 mg/kg",
    "- 480 mg"
   ],
   "record": [
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.2.dose: 480 → 720",
    ".drugs.2.schemeDose: \"6 mg/kg\" → \"9 mg/kg\""
   ],
@@ -4096,13 +4307,19 @@
  "gi-019": {
   "sheet": [
    "+ Fără alimente sau cu o masă cu conținut scăzut/moderat de grăsimi · fără verificare de doză maximă în aplicație",
-   "- Take on empty stomach · fără verificare de doză maximă în aplicație"
+   "+ \t400 mg\t400 mg\t–\t–\t☐\t…… / ……",
+   "- Take on empty stomach · fără verificare de doză maximă în aplicație",
+   "- \t400 mg\t400 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ Fără alimente sau cu o masă cu conținut scăzut/moderat de grăsimi · fără verificare de doză maximă în aplicație",
-   "- Take on empty stomach · fără verificare de doză maximă în aplicație"
+   "- Take on empty stomach · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -4501,13 +4718,19 @@
  "gi-colorectal-030": {
   "sheet": [
    "+ De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză · fără verificare de doză maximă în aplicație",
-   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație"
+   "+ \t35 mg/m²\t69.3 mg\t–\t–\t☐\t…… / ……",
+   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație",
+   "- \t35 mg/m²\t69.3 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză · fără verificare de doză maximă în aplicație",
-   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație"
+   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -4516,13 +4739,19 @@
  "gi-colorectal-031": {
   "sheet": [
    "+ De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză · fără verificare de doză maximă în aplicație",
-   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație"
+   "+ \t35 mg/m²\t69.3 mg\t–\t–\t☐\t…… / ……",
+   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație",
+   "- \t35 mg/m²\t69.3 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză · fără verificare de doză maximă în aplicație",
-   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație"
+   "- Twice daily within 1 hour of eating · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrifluridine + Tipiracil + Bevacizumab · Ziua 15\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBevacizumab\nIV · Ziua 15\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Trifluridine + Tipiracil + Bevacizumab · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
@@ -4593,6 +4822,21 @@
   "extraWord": [],
   "extraRecords": []
  },
+ "gi-colorectal-034": {
+  "sheet": [
+   "+ Dostarlimab · Faza 1 din 2: Dostarlimab 500 mg la 21 de zile (ciclurile 1–4)",
+   "- Dostarlimab"
+  ],
+  "word": [
+   "+ Dostarlimab · Faza 1 din 2: Dostarlimab 500 mg la 21 de zile (ciclurile 1–4)      Ciclul 1 din 999",
+   "- Dostarlimab      Ciclul 1 din 999"
+  ],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "gi-colorectal-036": {
   "sheet": [
    "+ IV · Ziua 1",
@@ -4642,7 +4886,9 @@
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
    "- With food · fără verificare de doză maximă în aplicație",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "+ IV · Ziua 1",
    "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
    "- IV · Ziua 1 cycle 1",
@@ -4655,6 +4901,8 @@
    "+ 11.12.2026",
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
    "- With food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal",
@@ -4662,6 +4910,7 @@
    "- –"
   ],
   "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\"",
    ".drugs.1.duration: \"\" → \"2 h\""
   ],
@@ -4675,7 +4924,9 @@
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
    "+ Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date · fără verificare de doză maximă în aplicație",
+   "+ \t960 mg\t960 mg\t–\t–\t☐\t…… / ……",
    "- Without food · fără verificare de doză maximă în aplicație",
+   "- \t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "+ IV · Ziua 1",
    "+ \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
    "- IV · Ziua 1 cycle 1",
@@ -4688,6 +4939,8 @@
    "+ 11.12.2026",
    "+ Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date · fără verificare de doză maximă în aplicație",
    "- Without food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%",
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 250 mg/m² săptămânal",
@@ -4695,6 +4948,7 @@
    "- –"
   ],
   "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\"",
    ".drugs.1.duration: \"\" → \"2 h\""
   ],
@@ -4706,13 +4960,19 @@
  "gi-colorectal-042": {
   "sheet": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- With food · fără verificare de doză maximă în aplicație"
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
+   "- With food · fără verificare de doză maximă în aplicație",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- With food · fără verificare de doză maximă în aplicație"
+   "- With food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -4722,17 +4982,22 @@
   "sheet": [
    "+ PO · Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
    "+ 160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente · fără verificare de doză maximă în aplicație",
+   "+ \t160 mg\t160 mg\t–\t–\t☐\t…… / ……",
    "- PO · Daily",
-   "- With food · fără verificare de doză maximă în aplicație"
+   "- With food · fără verificare de doză maximă în aplicație",
+   "- \t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ PO · Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
    "+ 160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente · fără verificare de doză maximă în aplicație",
    "- PO · Daily",
-   "- With food · fără verificare de doză maximă în aplicație"
+   "- With food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
   "record": [
-   ".drugs.0.day: \"Daily\" → \"Zilele 1–14 o dată pe zi, apoi de două ori pe zi\""
+   ".drugs.0.day: \"Daily\" → \"Zilele 1–14 o dată pe zi, apoi de două ori pe zi\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -4742,13 +5007,19 @@
  "gi-colorectal-044": {
   "sheet": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Without food (2h before or 1h after meals) · fără verificare de doză maximă în aplicație"
+   "+ \t160 mg\t160 mg\t–\t–\t☐\t…… / ……",
+   "- Without food (2h before or 1h after meals) · fără verificare de doză maximă în aplicație",
+   "- \t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Without food (2h before or 1h after meals) · fără verificare de doză maximă în aplicație"
+   "- Without food (2h before or 1h after meals) · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -4894,7 +5165,7 @@
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
    "- Doză inițială, apoi 6 mg/kg la 3 săptămâni",
-   "+ \t1000 mg\t1000 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t1000 mg\t1000 mg\t–\t–\t☐\t…… / ……",
    "- \t1250 mg\t1250 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
@@ -4903,13 +5174,16 @@
    "- Doză inițială, apoi 6 mg/kg la 3 săptămâni",
    "+ 1000 mg",
    "+ 1000 mg",
+   "+ –",
    "- 1250 mg",
-   "- 1250 mg"
+   "- 1250 mg",
+   "- NaCl 0,9%"
   ],
   "record": [
    ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\"",
    ".drugs.1.dose: 1250 → 1000",
-   ".drugs.1.schemeDose: \"1250 mg\" → \"1000 mg\""
+   ".drugs.1.schemeDose: \"1250 mg\" → \"1000 mg\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -4920,15 +5194,20 @@
   "sheet": [
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni",
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ IV · Ziua 1",
    "- IV · Ziua 1 cycle 1",
-   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni"
+   "- Doză inițială, apoi 6 mg/kg la 3 săptămâni",
+   "+ –",
+   "- NaCl 0,9%"
   ],
   "record": [
-   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\""
+   ".drugs.0.day: \"Day 1 cycle 1\" → \"Day 1\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -4937,6 +5216,8 @@
  },
  "gi-colorectal-058": {
   "sheet": [
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
    "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……",
    "+ IV · Ziua 1",
@@ -4944,6 +5225,8 @@
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "word": [
+   "+ –",
+   "- NaCl 0,9%",
    "+ 46 h (doza totală, infuzor)",
    "- 46 h",
    "+ IV · Ziua 1",
@@ -4951,6 +5234,7 @@
    "- Doză inițială, apoi 250 mg/m² săptămânal"
   ],
   "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.4.duration: \"46 h\" → \"46 h (doza totală, infuzor)\"",
    ".drugs.5.day: \"Day 1 cycle 1\" → \"Day 1\""
   ],
@@ -4988,14 +5272,19 @@
  },
  "gi-colorectal-059": {
   "sheet": [
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "+ \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h (doza totală, infuzor)\t☐\t…… / ……",
    "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
   ],
   "word": [
+   "+ –",
+   "- NaCl 0,9%",
    "+ 46 h (doza totală, infuzor)",
    "- 46 h"
   ],
   "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.4.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
   ],
   "fileName": [],
@@ -5006,13 +5295,19 @@
  "gi-colorectal-060": {
   "sheet": [
    "+ Cu sau fără alimente. Perechea din studiu este adagrasib + cetuximab (KRYSTAL-1); pentru adagrasib + panitumumab nu există date · fără verificare de doză maximă în aplicație",
-   "- With food · fără verificare de doză maximă în aplicație"
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
+   "- With food · fără verificare de doză maximă în aplicație",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ Cu sau fără alimente. Perechea din studiu este adagrasib + cetuximab (KRYSTAL-1); pentru adagrasib + panitumumab nu există date · fără verificare de doză maximă în aplicație",
-   "- With food · fără verificare de doză maximă în aplicație"
+   "- With food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -5021,76 +5316,19 @@
  "gi-colorectal-061": {
   "sheet": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Without food · fără verificare de doză maximă în aplicație"
+   "+ \t960 mg\t960 mg\t–\t–\t☐\t…… / ……",
+   "- Without food · fără verificare de doză maximă în aplicație",
+   "- \t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
    "+ Cu sau fără alimente · fără verificare de doză maximă în aplicație",
-   "- Without food · fără verificare de doză maximă în aplicație"
-  ],
-  "record": [],
-  "fileName": [],
-  "extraSheets": [],
-  "extraWord": [],
-  "extraRecords": []
- },
- "breast-palbociclib-fulv": {
-  "sheet": [
-   "+ Palbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1)",
-   "- Palbociclib + Fulvestrant",
-   "+ IM · Zilele 1, 15",
-   "- IM · 1, 15 (cycle 1), then day 1"
-  ],
-  "word": [
-   "+ Palbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1)      Ciclul 1 din 999",
-   "- Palbociclib + Fulvestrant      Ciclul 1 din 999",
-   "+ IM · Zilele 1, 15",
-   "- IM · 1, 15 (cycle 1), then day 1"
+   "- Without food · fără verificare de doză maximă în aplicație",
+   "+ –",
+   "- NaCl 0,9%"
   ],
   "record": [
-   ".drugs.1.day: \"1, 15 (cycle 1), then day 1\" → \"Days 1, 15\""
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
-  "fileName": [],
-  "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPalbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1) · Ziua 15\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tFulvestrant\nIM · Ziua 15\nSe administrează ca două injecții de 250 mg · fără verificare de doză maximă în aplicație\n\t500 mg\t500 mg\tNaCl 0,9%\t1–2 minute pentru fiecare loc de injectare\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Palbociclib + Fulvestrant · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
-  ],
-  "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPalbociclib + Fulvestrant · Faza 1 din 2: Ciclul 1: fulvestrant în zilele 1 și 15 (ciclul 1) · Ziua 15      Ciclul 1 din 999\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nFulvestrant\nIM · Ziua 15\nSe administrează ca două injecții de 250 mg · fără verificare de doză maximă în aplicație\n500 mg\n500 mg\nNaCl 0,9%\n1–2 minute pentru fiecare loc de injectare\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Palbociclib + Fulvestrant · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
-  ],
-  "extraRecords": [
-   {
-    "bsa": 1.98,
-    "cnp": "1960515400012",
-    "cycle": 1,
-    "drugs": [
-     {
-      "day": "Day 15",
-      "dose": 500,
-      "duration": "1-2 minutes per injection site",
-      "name": "Fulvestrant",
-      "route": "IM",
-      "schemeDose": "500 mg",
-      "solvent": "Normal Saline 0.9%",
-      "unit": "mg"
-     }
-    ],
-    "fullName": "Popescu Ion",
-    "premeds": [],
-    "regimenId": "breast-palbociclib-fulv",
-    "regimenName": "Palbociclib + Fulvestrant",
-    "treatmentDate": "2026-12-18"
-   }
-  ]
- },
- "gi-colorectal-034": {
-  "sheet": [
-   "+ Dostarlimab · Faza 1 din 2: Dostarlimab 500 mg la 21 de zile (ciclurile 1–4)",
-   "- Dostarlimab"
-  ],
-  "word": [
-   "+ Dostarlimab · Faza 1 din 2: Dostarlimab 500 mg la 21 de zile (ciclurile 1–4)      Ciclul 1 din 999",
-   "- Dostarlimab      Ciclul 1 din 999"
-  ],
-  "record": [],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],

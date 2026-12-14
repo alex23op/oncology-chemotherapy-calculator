@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { originalCancerTypes } from "../data";
 import { calculateRegimen } from "../dose";
 import { administrationsPerCycle } from "../text";
-import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, plannedCumulative } from "../doseStep";
+import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, NO_SOLVENT_ROUTE, plannedCumulative } from "../doseStep";
 import { diff, plain, readGolden, withoutO4 } from "./golden";
 
 const g = readGolden("engine/dose-step.json");
@@ -81,6 +81,7 @@ describe("dose step equals the oracle", () => {
   it("generate-sheet checks (in order) and sheet data", () => {
     const errors: string[] = [];
     let omitted = 0;
+    let noSolvent = 0;
     for (const c of g.gen) {
       const t = reg(c.input.t);
       const X = c.X ?? calculateRegimen(t, { bsa: 1.98, weight: 80, age: 60, crcl: 88.89 }, c.input.choices || {}, 1);
@@ -105,10 +106,17 @@ describe("dose step equals the oracle", () => {
         want.calculatedDrugs = want.calculatedDrugs.filter((_: unknown, k: number) => shown[k].selected !== false);
         omitted++;
       }
+      // fără solvent la administrarea orală sau i.m. (decizia din 14.12.2026)
+      if (want?.calculatedDrugs?.some((d: any) => NO_SOLVENT_ROUTE.test(String(d.route || "")))) {
+        want = clone(want);
+        for (const d of want.calculatedDrugs) if (NO_SOLVENT_ROUTE.test(String(d.route || ""))) d.solvent = "";
+        noSolvent++;
+      }
       diff(plain(r.ok ? r.sheet : null), want, `${c.label} sheet`, errors);
     }
     expect(errors).toEqual([]);
     expect(omitted).toBeGreaterThan(0);
+    expect(noSolvent).toBeGreaterThan(0);
   });
 
   it("keys and effective BSA", () => {

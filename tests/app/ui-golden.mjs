@@ -226,6 +226,13 @@ for (const f of files) {
   const vOk = (store.appts || []).every((a) => !a || a.v === 1);
   check(`${c.id}: versiunea programărilor (M7)`, vOk, JSON.stringify((store.appts || []).map((a) => a && a.v)));
   if (vOk && Array.isArray(store.appts)) store.appts = store.appts.map((a) => (a ? (({ v, ...r }) => (void v, r))(a) : a));
+  // fără solvent la administrarea orală sau i.m. (decizia din 14.12.2026): așa se așteaptă acum
+  const NO_SOLV = /^\s*(po|p\.o\.|oral|im|i\.m\.)\s*$/i;
+  const noSolvent = (list) => (Array.isArray(list) ? list.forEach((d) => d && NO_SOLV.test(String(d.route || "")) && "solvent" in d && (d.solvent = "")) : undefined);
+  for (const sh of g.storage.sheets || []) noSolvent(sh?.drugs);
+  noSolvent(g.storage.form?.doseData?.calculations);
+  noSolvent(g.storage.form?.doseData?.treatmentData?.calculatedDrugs);
+  for (const x of g.storage.form?.doseData?.treatmentData?.extraSheets || []) noSolvent(x?.calculatedDrugs);
   for (const k of ["sheets", "patients", "appts", "hist"]) check(`${c.id}: stocarea ${k}`, !firstDiff(N(g.storage[k]), N(store[k])), firstDiff(N(g.storage[k]), N(store[k])));
   const gf = g.storage.form || {}, nf = store.form || {};
   // auditul extern C2 (13.12.2026): amprenta fișei generate, câmp nou în doseData; se verifică și se scoate
