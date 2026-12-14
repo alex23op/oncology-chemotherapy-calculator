@@ -226,8 +226,8 @@ for (const f of files) {
   const vOk = (store.appts || []).every((a) => !a || a.v === 1);
   check(`${c.id}: versiunea programărilor (M7)`, vOk, JSON.stringify((store.appts || []).map((a) => a && a.v)));
   if (vOk && Array.isArray(store.appts)) store.appts = store.appts.map((a) => (a ? (({ v, ...r }) => (void v, r))(a) : a));
-  // fără solvent la administrarea orală sau i.m. (decizia din 14.12.2026): așa se așteaptă acum
-  const NO_SOLV = /^\s*(po|p\.o\.|oral|im|i\.m\.)\s*$/i;
+  // fără solvent la administrarea orală sau i.m. (decizia din 14.12.2026; și s.c.): așa se așteaptă acum
+  const NO_SOLV = /^\s*(po|p\.o\.|oral|im|i\.m\.|sc|s\.c\.|sq)\s*$/i;
   const noSolvent = (list) => (Array.isArray(list) ? list.forEach((d) => d && NO_SOLV.test(String(d.route || "")) && "solvent" in d && (d.solvent = "")) : undefined);
   for (const sh of g.storage.sheets || []) noSolvent(sh?.drugs);
   noSolvent(g.storage.form?.doseData?.calculations);

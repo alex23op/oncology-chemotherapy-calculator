@@ -231,8 +231,8 @@ describe("C2: amprenta fișei", () => {
 });
 
 describe("solventul pe fișă (14.12.2026)", () => {
-  it("fără solvent doar la administrarea orală și i.m.", () => {
-    for (const r of ["PO", "po", "Oral", "IM", "i.m."]) expect(NO_SOLVENT_ROUTE.test(r), r).toBe(true);
-    for (const r of ["IV", "IM/IV", "SC", "SQ", ""]) expect(NO_SOLVENT_ROUTE.test(r), r).toBe(false);
+  it("fără solvent doar la administrarea orală, i.m. și s.c.", () => {
+    for (const r of ["PO", "po", "Oral", "IM", "i.m.", "SC", "SQ", "s.c."]) expect(NO_SOLVENT_ROUTE.test(r), r).toBe(true);
+    for (const r of ["IV", "IM/IV", ""]) expect(NO_SOLVENT_ROUTE.test(r), r).toBe(false);
   });
 });

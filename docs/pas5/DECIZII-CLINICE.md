@@ -293,5 +293,6 @@ Teste: `src/core/__tests__/audit-extern.test.ts`, `tests/app/audit-extern.mjs`.
 
 Cererea medicului: „La medicație orală sau i.m. să scoatem solventul.” Pe fișele generate de acum
 (fișa zilei 1, fișele zilelor 8/15…, Word, înregistrarea salvată), medicamentele cu calea PO/oral sau
-IM nu mai au solvent (coloana arată „–”). Calea mixtă „IM/IV” și s.c. rămân neschimbate. Fișele
+IM nu mai au solvent (coloana arată „–”). La fel s.c. (SC/SQ), la cererea din aceeași zi („Da,
+scoate și la subcutanate”). Calea mixtă „IM/IV” rămâne neschimbată. Fișele
 salvate înainte rămân cum au fost tipărite. Cod: `NO_SOLVENT_ROUTE`, `sheetSolvent` în `doseStep.ts`.

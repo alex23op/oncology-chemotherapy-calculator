@@ -36,7 +36,9 @@
    "- 3\tPaclitaxel",
    "- IV · Ziua 1",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
-   "- 4\tPegfilgrastim"
+   "- 4\tPegfilgrastim",
+   "+ \t6 mg\t6 mg\t–\tInjecție imediată\t☐\t…… / ……",
+   "- \t6 mg\t6 mg\tNaCl 0,9%\tInjecție imediată\t☐\t…… / ……"
   ],
   "word": [
    "+ Dose-Dense AC-T (Neoadjuvant) · Faza 1 din 2: AC: doxorubicină + ciclofosfamidă (ciclurile 1–4)      Ciclul 1 din 8",
@@ -49,7 +51,9 @@
    "- 3 ore",
    "- ☐",
    "- …… / ……",
-   "- 4"
+   "- 4",
+   "+ –",
+   "- NaCl 0,9%"
   ],
   "record": [
    ".drugs.2.day: \"Day 1\" → \"Day 2\"",
@@ -58,7 +62,7 @@
    ".drugs.2.name: \"Paclitaxel\" → \"Pegfilgrastim\"",
    ".drugs.2.route: \"IV\" → \"SQ\"",
    ".drugs.2.schemeDose: \"175 mg/m²\" → \"6 mg\"",
-   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.solvent: \"NS\" → \"\"",
    ".drugs.2.volume: 500 → undefined",
    ".drugs.3: {\"day\":\"Day 2\",\"dose\":6,\"duration\":\"Immediate injection\",\"name\":\"Pegfilgrastim\",\"route\":\"SQ\",\"schemeDose\":\"6 mg\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"} → undefined"
   ],
@@ -179,7 +183,9 @@
    "- 3\tPaclitaxel",
    "- IV · Ziua 1",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
-   "- 4\tPegfilgrastim"
+   "- 4\tPegfilgrastim",
+   "+ \t6 mg\t6 mg\t–\tInjecție imediată\t☐\t…… / ……",
+   "- \t6 mg\t6 mg\tNaCl 0,9%\tInjecție imediată\t☐\t…… / ……"
   ],
   "word": [
    "+ Dose-Dense AC-T (Adjuvant) · Faza 1 din 2: AC: doxorubicină + ciclofosfamidă (ciclurile 1–4)      Ciclul 1 din 8",
@@ -192,7 +198,9 @@
    "- 3 ore",
    "- ☐",
    "- …… / ……",
-   "- 4"
+   "- 4",
+   "+ –",
+   "- NaCl 0,9%"
   ],
   "record": [
    ".drugs.2.day: \"Day 1\" → \"Day 2\"",
@@ -201,7 +209,7 @@
    ".drugs.2.name: \"Paclitaxel\" → \"Pegfilgrastim\"",
    ".drugs.2.route: \"IV\" → \"SQ\"",
    ".drugs.2.schemeDose: \"175 mg/m²\" → \"6 mg\"",
-   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.solvent: \"NS\" → \"\"",
    ".drugs.2.volume: 500 → undefined",
    ".drugs.3: {\"day\":\"Day 2\",\"dose\":6,\"duration\":\"Immediate injection\",\"name\":\"Pegfilgrastim\",\"route\":\"SQ\",\"schemeDose\":\"6 mg\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"} → undefined"
   ],
@@ -3381,14 +3389,19 @@
  "nccn-gu-201": {
   "sheet": [
    "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
-   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t10.8 mg\t10.8 mg\t–\t–\t☐\t…… / ……",
+   "- \t10.8 mg\t10.8 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
+   "+ –",
+   "- NaCl 0,9%",
    "+ –",
    "- NaCl 0,9%"
   ],
   "record": [
-   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],

@@ -41,8 +41,8 @@ export function doseWorkKey(patient: { cnp?: string; fullName?: string; cycleNum
   return `${patientIdentity(patient)}|${regimenId ?? ""}|${cycle}`;
 }
 
-/** Fără solvent pe fișă la administrarea orală sau intramusculară (decizia medicului, 14.12.2026). */
-export const NO_SOLVENT_ROUTE = /^\s*(po|p\.o\.|oral|im|i\.m\.)\s*$/i;
+/** Fără solvent pe fișă la administrarea orală, intramusculară sau subcutanată (deciziile medicului, 14.12.2026). */
+export const NO_SOLVENT_ROUTE = /^\s*(po|p\.o\.|oral|im|i\.m\.|sc|s\.c\.|sq)\s*$/i;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function sheetSolvent(q: any): string {
