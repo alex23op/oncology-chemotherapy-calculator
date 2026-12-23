@@ -784,7 +784,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
         showVisits(dates);
         saveExtraSheets(c, ids, dates);
         extraMsg = res
-          .map((x) => (x.status === "ok" ? `ziua ${x.day}: ${dmy(x.appt!.da)}, ora ${x.appt!.ti}` : x.status === "noSlot" ? `ziua ${x.day}: nu s-a găsit loc` : x.status === "exists" ? `ziua ${x.day}: deja programată` : ""))
+          .map((x) => (x.status === "ok" ? `ziua ${x.day}: ${dmy(x.appt!.da)}, ora ${x.appt!.ti}${x.target && x.target !== x.appt!.da ? ` (la ${dmy(x.target)} nu se poate: zi liberă, blocată sau fără loc)` : ""}` : x.status === "noSlot" ? `ziua ${x.day}: nu s-a găsit loc` : x.status === "exists" ? `ziua ${x.day}: deja programată` : ""))
           .filter(Boolean)
           .join("; ");
       } catch (e) {

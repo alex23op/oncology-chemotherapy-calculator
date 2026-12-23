@@ -66,6 +66,8 @@ Corecturi după al doilea audit (23.12.2026)
 - După F5, formularul neterminat se poate relua imediat.
 - Programator: „Revino” anulează doar ultima dumneavoastră modificare; „Toate ciclurile” nu dublează
   ciclurile deja programate; propunerile sar peste sărbătorile legale.
+- La „Detalii tratament” apare un avertisment dacă ziua 2 (sau altă zi a ciclului) cade în weekend
+  sau de sărbătoare.
 
 Solventul (14.12.2026)
 - Pe fișă, medicamentele orale, intramusculare și subcutanate nu mai au solvent (coloana arată „–”).

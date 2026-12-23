@@ -435,6 +435,15 @@ const checks = {
     const p = (await form(pg)).patientData;
     check("NAMES: spațiu în nume și în F.O.", p.lastName === "Popescu Ionescu" && p.firstName === "Ana Maria" && p.foNumber === "FO 12", p);
   },
+  async OFFDAYS(app) { // ziua 2 în weekend: avertisment la pasul 5 (04.12.2026 e vineri)
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=nccn-sclc-lim-001");
+    await step(pg, "5.");
+    const t = await pg.getByTestId("off-days").innerText();
+    check("OFFDAYS: zilele 2 și 3, cu data și medicamentul", /Ziua 2: 05\.12\.2026 \(sâmbătă\) – Etopozid/.test(t) && /Ziua 3: 06\.12\.2026 \(duminică\)/.test(t), t);
+    check("OFFDAYS: data ciclului următor rămâne cea teoretică (21 de zile)", (await form(pg)).patientData?.nextCycleDate === "2026-12-25", (await form(pg)).patientData?.nextCycleDate);
+  },
   async INTERVAL(app) { // grava 6
     const pg = app.page;
     await fillPatient(pg);

@@ -21,6 +21,7 @@ import type { Regimen } from "@/core/types";
 import { usePersistence } from "../state/persistence";
 import SchedulerBox from "./doses/SchedulerBox";
 import { clinicalText } from "@/core/data";
+import { offDays, offDayText } from "@/core/offDays";
 
 type Details = { cycleNumber: number; treatmentDate: string; nextCycleDate?: string };
 const iso = (d: Date) => format(d, "yyyy-MM-dd");
@@ -128,6 +129,8 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
     if (!d) return;
     change(k, iso(d), k === "nextCycleDate" ? { nextCycleManual: true } : {});
   };
+  // decizia medicului (23.12.2026): ziua 2 (sau alta) în weekend ori de sărbătoare se semnalează
+  const off = useMemo(() => offDays(t?.drugs, o.treatmentDate), [t, o.treatmentDate]);
   const shown = (day: string) => format(parseISO(day), "dd/MM/yyyy");
 
   return (
@@ -173,6 +176,17 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
             </p>
           )}
         </div>
+        {off.length > 0 && (
+          <div className="text-sm text-amber-700 space-y-1" role="alert" data-testid="off-days">
+            <p>⚠ Zile de administrare în weekend sau de sărbătoare:</p>
+            <ul className="list-disc pl-5">
+              {off.map((x) => (
+                <li key={x.day}>{offDayText(x)}</li>
+              ))}
+            </ul>
+            <p>Verificați dacă se pot administra atunci sau alegeți altă dată pentru ziua 1.</p>
+          </div>
+        )}
         <div className="space-y-2">
           <Label htmlFor="next-cycle-date">
             {tr("doseCalculator.nextCycleDateLabel")}

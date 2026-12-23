@@ -346,3 +346,10 @@ Neschimbat: fișa arată data teoretică a ciclului următor (ex. 25.12), chiar 
 zi lucrătoare liberă (28.12).
 
 Teste: `src/core/__tests__/audit2.test.ts`, `tests/app/audit2.mjs`.
+
+## Răspunsuri ale medicului (23.12.2026, seara)
+
+1. **Ziua 2 în weekend**: avertisment la pasul 5 pentru orice zi de administrare de după ziua 1 (fără
+   medicația orală și fără infuzorul de 46–48 h) care cade în weekend sau de sărbătoare, cu data și
+   medicamentul. Nu se mută nimic singur pe fișă. Cod: `src/core/offDays.ts`.
+2. **Data ciclului următor** pe fișă rămâne cea teoretică, după intervalul schemei; medicul hotărăște.
