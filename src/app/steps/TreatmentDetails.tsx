@@ -5,7 +5,7 @@
 // Schimbări decise: O17 – numărul ciclului se salvează ca număr; O20 – pasul nu mai trece singur
 // la pasul 6 (nici la deschidere, nici la modificări).
 import { cnpAgeOn } from "@/core/patient";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { addDays, format, isValid, parseISO } from "date-fns";
 import { toast } from "sonner";
@@ -51,31 +51,20 @@ export interface TreatmentDetailsProps {
 export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = true, onAddToSchedulerChange, intervalDays }: TreatmentDetailsProps) {
   const { t: tr } = useTranslation();
   const { state, setPatientData } = usePersistence();
-  const [o, setO] = useState<Details>(() => {
-    const today = iso(new Date());
-    const p = state.patientData;
-    return p
-      ? { cycleNumber: cycleOf(p.cycleNumber), treatmentDate: p.treatmentDate || today, nextCycleDate: p.nextCycleDate }
-      : { cycleNumber: 1, treatmentDate: today, nextCycleDate: undefined };
-  });
+  // Auditul 2 (23.12.2026): valorile vin direct din starea formularului. Înainte pasul avea copia lui și,
+  // rămas deschis, arăta datele pacientului anterior.
+  const p = state.patientData;
+  const cycleNumber = cycleOf(p?.cycleNumber);
+  const treatmentDate: string = p?.treatmentDate || iso(new Date());
+  const nextCycleDate: string | undefined = p?.nextCycleDate || undefined;
+  const o = useMemo<Details>(() => ({ cycleNumber, treatmentDate, nextCycleDate }), [cycleNumber, treatmentDate, nextCycleDate]);
   const cnpAge = o.treatmentDate ? cnpAgeOn(state.patientData?.cnp, o.treatmentDate) : null;
-  // Ciclul din legătura programatorului (O19) poate sosi după deschiderea pasului.
-  useEffect(() => {
-    const c = state.patientData?.cycleNumber;
-    if (c !== undefined && cycleOf(c) !== o.cycleNumber) setO((x) => ({ ...x, cycleNumber: cycleOf(c) }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.patientData?.cycleNumber]);
   const pdRef = useRef(state.patientData);
   pdRef.current = state.patientData;
   const change = useCallback(
-    (k: keyof Details, v: Details[keyof Details]) => {
-      const p = { ...o, [k]: v };
-      setO(p);
-      // Ca acum se scriu toate trei, dar ciclul doar când e cel schimbat sau lipsește: altfel
-      // o valoare veche din acest pas ar rescrie ciclul din legătura programatorului (O19).
-      const { cycleNumber, ...rest } = p;
-      setPatientData(k === "cycleNumber" || pdRef.current?.cycleNumber === undefined ? p : rest);
-      void cycleNumber;
+    (k: keyof Details, v: Details[keyof Details], extra: Record<string, unknown> = {}) => {
+      const { cycleNumber: c, ...rest } = o;
+      setPatientData({ ...rest, ...(pdRef.current?.cycleNumber === undefined ? { cycleNumber: c } : {}), [k]: v, ...extra });
     },
     [o, setPatientData],
   );
@@ -87,25 +76,49 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
     },
     [interval],
   );
-  // Data ciclului următor aleasă de medic nu se mai recalculează (până la altă schemă).
-  const chosen = useRef(!!o.nextCycleDate && o.nextCycleDate !== nextFrom(o.treatmentDate));
+  // Data ciclului următor aleasă de medic nu se mai recalculează (până la altă schemă). Marcajul e în
+  // stare (auditul 2, N3): înainte se ghicea, iar o dată automată veche (la 21 de zile) părea aleasă de
+  // medic după trecerea la un interval de 42 de zile.
+  const manual = !!p?.nextCycleManual;
   const regimenId = useRef(t?.id);
   useEffect(() => {
-    if (regimenId.current !== t?.id) {
-      regimenId.current = t?.id;
-      chosen.current = false;
-    }
+    if (regimenId.current === t?.id) return;
+    regimenId.current = t?.id;
+    if (manual) setPatientData({ nextCycleManual: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [t?.id]);
   useEffect(() => {
-    if (!t || chosen.current) return;
+    if (!t || manual) return;
     const b = nextFrom(o.treatmentDate);
     if ((b ?? "") !== (o.nextCycleDate ?? "")) change("nextCycleDate", b ?? "");
-  }, [t, o.treatmentDate, o.nextCycleDate, nextFrom, change]);
+  }, [t, manual, o.treatmentDate, o.nextCycleDate, nextFrom, change]);
+
+  // Numărul ciclului se scrie după ce s-a terminat de tastat (sau la ieșirea din câmp): „12” nu mai
+  // trece prin ciclul 1.
+  const [cycleText, setCycleText] = useState<string | null>(null);
+  const cycleTimer = useRef<ReturnType<typeof setTimeout>>();
+  const pendingCycle = useRef<string | null>(null);
+  const commitRef = useRef<() => void>(() => undefined);
+  commitRef.current = () => {
+    clearTimeout(cycleTimer.current);
+    const raw = pendingCycle.current;
+    pendingCycle.current = null;
+    setCycleText(null);
+    if (raw !== null) onCycle(raw);
+  };
+  // la închiderea pasului în timp ce se tasta, valoarea nu se pierde
+  useEffect(() => () => commitRef.current(), []);
+  const typeCycle = (raw: string) => {
+    setCycleText(raw);
+    pendingCycle.current = raw;
+    clearTimeout(cycleTimer.current);
+    if (raw !== "") cycleTimer.current = setTimeout(() => commitRef.current(), 350);
+  };
 
   const onCycle = (raw: string) => {
     const d = parseInt(raw, 10);
     if (isNaN(d) || d <= 0) return;
-    change("cycleNumber", d);
+    if (d !== o.cycleNumber || pdRef.current?.cycleNumber !== d) change("cycleNumber", d);
     if (t?.cycles) {
       const max = typeof t.cycles === "number" ? t.cycles : parseInt(String(t.cycles).split("-")[1] || String(t.cycles), 10);
       if (max && d > max) toast.error(`Numărul ciclului depășește maximul permis (${max}) pentru acest regim`);
@@ -113,8 +126,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
   };
   const onDate = (k: "treatmentDate" | "nextCycleDate", d: Date | undefined) => {
     if (!d) return;
-    if (k === "nextCycleDate") chosen.current = true;
-    change(k, iso(d));
+    change(k, iso(d), k === "nextCycleDate" ? { nextCycleManual: true } : {});
   };
   const shown = (day: string) => format(parseISO(day), "dd/MM/yyyy");
 
@@ -134,8 +146,9 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
             type="number"
             min="1"
             max={t?.cycles && typeof t.cycles === "number" ? t.cycles : 99}
-            value={o.cycleNumber}
-            onChange={(e) => onCycle(e.target.value)}
+            value={cycleText ?? o.cycleNumber}
+            onChange={(e) => typeCycle(e.target.value)}
+            onBlur={() => commitRef.current()}
             className="w-32"
           />
           {t?.cycles && <p className="text-xs text-muted-foreground">Maximum: {t.cycles} cicluri</p>}

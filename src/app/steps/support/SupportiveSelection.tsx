@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { DecimalInput } from "@/components/ui/decimal-input";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -229,12 +230,10 @@ function PevGroups({ selectedAgents, grouping, onGroupingChange }: { selectedAge
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
           <div>
             <Label className="text-xs text-muted-foreground">{r("units.unitCount", "Număr unități")}</Label>
-            <Input
-              type="number"
+            <DecimalInput
               value={m.unitCount || ""}
-              onChange={(e) => setMed(groupId, m.name, "unitCount", parseInt(e.target.value) || undefined)}
+              onValueChange={(v) => setMed(groupId, m.name, "unitCount", parseFloat(v) || undefined)}
               className="h-8 mt-1"
-              min="1"
               placeholder="1, 2, 3..."
             />
           </div>

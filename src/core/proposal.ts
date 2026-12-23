@@ -28,11 +28,14 @@ export type ProposalResult =
   | { status: "noSlot"; target: string }
   | { status: "ok"; appt: Appt; slot: NonNullable<ReturnType<typeof findSlot>>; target: string; update: boolean };
 
+/** Cură efectuată înaintea tratamentului de acum: e din altă serie (schema reluată; auditul 2). */
+const oldCure = (a: Appt, start: string) => (a.st === "efectuat" || a.st === "redus") && a.da < start;
+
 /** Calculul propunerii (fără scriere): ciclul următor, data țintă, locul liber. */
 export function planNextCycle(
   list: Appt[],
   p: { cod: string; regimenId: string; regimenName: string; cycle: number; treatmentDate: string; nextDate?: string; entry?: CatalogEntry },
-  o: { beds: number; blocks?: { a: string; b: string }[]; skipWeekends?: boolean; newId: () => string },
+  o: { beds: number; blocks?: { a: string; b: string }[]; skipWeekends?: boolean; newId: () => string; /** fără regulile auditului 2 (sărbători, cure vechi): doar pentru comparația exactă din teste */ legacy?: boolean },
 ): ProposalResult {
   const cod = p.cod.trim();
   const cycle = Math.floor(Number(p.cycle));
@@ -44,7 +47,7 @@ export function planNextCycle(
   if (!target) return { status: "needDate" };
   const next = cycle + 1;
   // vizitele din zilele 8/15 (zi > 1, 05.12.2026) nu sunt cicluri: nu se iau în calcul
-  const same = (a: Appt) => nameKey(a.cod) === nameKey(cod) && a.pid === p.regimenId && a.cn === next && a.tip === "Cură" && a.st !== "anulat" && !(a.zi > 1);
+  const same = (a: Appt) => nameKey(a.cod) === nameKey(cod) && a.pid === p.regimenId && a.cn === next && a.tip === "Cură" && a.st !== "anulat" && !(a.zi > 1) && (!!o.legacy || !oldCure(a, p.treatmentDate));
   const existing = list.find(same);
   if (existing && !(existing.pr && existing.st === "programat")) return { status: "exists", appt: existing };
   const last = list
@@ -53,7 +56,7 @@ export function planNextCycle(
   const dur = last?.dur || 120;
   const ti = last?.ti || "08:00";
   const others = existing ? list.filter((a) => a.id !== existing.id) : list;
-  const slot = findSlot(others, { target, ti, dur, cod, beds: o.beds, blocks: o.blocks, skipWeekends: o.skipWeekends });
+  const slot = findSlot(others, { target, ti, dur, cod, beds: o.beds, blocks: o.blocks, skipWeekends: o.skipWeekends, skipHolidays: !o.legacy });
   if (!slot) return { status: "noSlot", target };
   const trat = p.entry?.tr || "Chimioterapie";
   const base = ANALYSES_BY_TREATMENT[trat] || ANALYSES_BY_TREATMENT.Chimioterapie || [];
@@ -100,6 +103,8 @@ const appendHistory = (list: unknown[], e: unknown, max = 1000) => list.concat(e
 const personName = (p: Record<string, any>) => (p.fullName || `${p.lastName ?? ""} ${p.firstName ?? ""}`).trim().replace(/\s+/g, " ");
 
 export interface ProposalOptions {
+  /** fără regulile auditului 2; doar pentru comparația exactă din teste */
+  legacy?: boolean;
   replaceId?: string;
   now?: () => number;
   newId?: () => string;
@@ -142,7 +147,7 @@ export function proposeNextCycle(
       // intervalul ales prin variantă (pembrolizumab 400 mg → 42 de zile, 05.12.2026)
       entry: ((e) => (e && treatment.intervalDays ? { ...e, iv: treatment.intervalDays } : e))(catalogEntry(reg.id)),
     },
-    { beds, blocks: Array.isArray(blocks) ? blocks : [], newId },
+    { beds, blocks: Array.isArray(blocks) ? blocks : [], newId, legacy: o.legacy },
   );
   if (r.status !== "ok") return r;
   r.appt.upd = now();
@@ -205,7 +210,7 @@ export function proposeExtraDays(
   for (const x of days) {
     let list = normalizeAppts(readJson(store, APPTS_KEY, []), rand, now).ok;
     const mine = (a: Appt) => nameKey(a.cod) === nameKey(cod) && a.pid === reg.id && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat";
-    const existing = list.find((a) => mine(a) && a.zi === x.day);
+    const existing = list.find((a) => mine(a) && a.zi === x.day && !oldCure(a, start));
     if (existing && !isPendingProposal(existing)) {
       out.push({ day: x.day, status: "exists", appt: existing });
       continue;
@@ -213,10 +218,10 @@ export function proposeExtraDays(
     const replaceId = existing?.id ?? o.replaceIds?.[x.day];
     const prevV = replaceId ? list.find((a) => a.id === replaceId && isPendingProposal(a))?.v : undefined;
     if (replaceId) list = list.filter((a) => !(a.id === replaceId && isPendingProposal(a)));
-    const day1 = list.find((a) => mine(a) && !(a.zi > 1));
+    const day1 = list.find((a) => mine(a) && !(a.zi > 1) && !oldCure(a, start)) ?? list.find((a) => mine(a) && !(a.zi > 1));
     const target = addDays(start, x.day - 1);
     const dur = x.visitMinutes && x.visitMinutes > 0 ? x.visitMinutes : 60;
-    const slot = findSlot(list, { target, ti: day1?.ti || "08:00", dur, cod, beds, blocks: Array.isArray(blocks) ? blocks : [], maxShift: 3 });
+    const slot = findSlot(list, { target, ti: day1?.ti || "08:00", dur, cod, beds, blocks: Array.isArray(blocks) ? blocks : [], maxShift: o.legacy ? 3 : 6 });
     if (!slot) {
       out.push({ day: x.day, status: "noSlot", target });
       continue;
@@ -269,7 +274,7 @@ export function staleExtraDays(
   if (!pt || !rid || !(cycle >= 1)) return { withdrawn: [], confirmed: [] };
   const cod = personName(pt);
   const list = normalizeAppts(readJson(store, APPTS_KEY, []), rand, now).ok;
-  const old = list.filter((a) => nameKey(a.cod) === nameKey(cod) && a.pid === rid && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat" && a.zi > 1 && !keepDays.includes(a.zi));
+  const old = list.filter((a) => nameKey(a.cod) === nameKey(cod) && a.pid === rid && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat" && a.zi > 1 && !keepDays.includes(a.zi) && !oldCure(a, String(pt.treatmentDate || "")));
   const withdrawn: number[] = [];
   const confirmed: Appt[] = [];
   for (const a of old) {

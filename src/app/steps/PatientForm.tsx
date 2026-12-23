@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { DecimalInput } from "@/components/ui/decimal-input";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -116,6 +117,12 @@ function formFromRaw(p: Form | undefined): Form {
   };
 }
 
+/** Spațiul de la sfârșit rămâne cât timp se tastează („Ana ” → „Ana Maria”); se scoate la ieșirea din câmp. */
+const typing = (clean: (v: string) => string, value: string) => {
+  const v = clean(value);
+  return v && /\s$/.test(value) ? v + " " : v;
+};
+
 const bsaOf = (f: Form) => bsaDuBois(parseFloat(f.weight), parseFloat(f.height), f.weightUnit, f.heightUnit);
 const crclOf = (f: Form) =>
   f.age && f.weight && f.creatinine && f.sex
@@ -124,7 +131,9 @@ const crclOf = (f: Form) =>
 
 /** Validarea de acum, plus avertismentul de IMC (M8). */
 function validate(f: Form): Validation {
-  const r = validatePatient(f as any);
+  // clearance-ul foarte mic se vede și la pasul 1 (o creatinină greșită, de ex. 12 în loc de 1,2; auditul 2)
+  const crcl = crclOf(f);
+  const r = validatePatient({ ...f, ...(crcl > 0 && crcl < 30 ? { creatinineClearance: crcl } : {}) } as any);
   const warnings = [...(r.warnings || [])];
   const b = bmiWarning(parseFloat(f.weight), parseFloat(f.height), f.weightUnit, f.heightUnit);
   if (b) warnings.push(b);
@@ -142,7 +151,7 @@ function showValidation(v: Validation, context: string) {
     });
 }
 
-export default function PatientForm() {
+export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpurile de nume (pagina verifică dacă e alt pacient) */ onNameLeft?: () => void } = {}) {
   const { t } = useTranslation();
   const { state, setPatientData } = usePersistence();
   const [form, setForm] = useState<Form>(() => formFrom(state.patientData));
@@ -157,8 +166,8 @@ export default function PatientForm() {
       const clean: Record<string, any> = {};
       for (const [field, value] of Object.entries(patch)) {
         let v = value;
-        if ((field === "firstName" || field === "lastName") && typeof value == "string") v = sanitizeName(value);
-        else if (typeof value == "string") v = sanitizeText(value);
+        if ((field === "firstName" || field === "lastName") && typeof value == "string") v = typing(sanitizeName, value);
+        else if (typeof value == "string") v = typing(sanitizeText, value);
         clean[field] = v;
       }
       const next = { ...form, ...clean };
@@ -190,6 +199,11 @@ export default function PatientForm() {
     [form, setPatientData],
   );
   const change = useCallback((field: string, value: any) => changeMany({ [field]: value }), [changeMany]);
+  const trimField = (field: string) => {
+    const v = String(form[field] ?? "");
+    if (v !== v.trim()) change(field, v.trim());
+    if (field !== "foNumber") onNameLeft?.();
+  };
 
   useEffect(() => {
     if (validation.errors.length > 0 || validation.warnings.length > 0) showValidation(validation, t("patientForm.title"));
@@ -290,11 +304,11 @@ export default function PatientForm() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="lastName">{t("patientForm.lastName")} *</Label>
-              <Input id="lastName" value={form.lastName} onChange={(e) => change("lastName", e.target.value)} placeholder={t("patientForm.lastNamePlaceholder")} required />
+              <Input id="lastName" value={form.lastName} onChange={(e) => change("lastName", e.target.value)} onBlur={() => trimField("lastName")} placeholder={t("patientForm.lastNamePlaceholder")} required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="firstName">{t("patientForm.firstName")} *</Label>
-              <Input id="firstName" value={form.firstName} onChange={(e) => change("firstName", e.target.value)} placeholder={t("patientForm.firstNamePlaceholder")} required />
+              <Input id="firstName" value={form.firstName} onChange={(e) => change("firstName", e.target.value)} onBlur={() => trimField("firstName")} placeholder={t("patientForm.firstNamePlaceholder")} required />
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -314,7 +328,7 @@ export default function PatientForm() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="foNumber">Număr F.O. *</Label>
-              <Input id="foNumber" value={form.foNumber} onChange={(e) => change("foNumber", e.target.value)} placeholder="Introduceți numărul foii de observație" required />
+              <Input id="foNumber" value={form.foNumber} onChange={(e) => change("foNumber", e.target.value)} onBlur={() => trimField("foNumber")} placeholder="Introduceți numărul foii de observație" required />
             </div>
           </div>
         </div>
@@ -328,7 +342,7 @@ export default function PatientForm() {
             <div className="space-y-2">
               <Label htmlFor="weight">{t("patientForm.weight")}</Label>
               <div className="flex gap-2">
-                <Input id="weight" type="number" placeholder={t("patientForm.placeholders.enterWeight")} value={form.weight} onChange={(e) => change("weight", e.target.value)} className="flex-1" />
+                <DecimalInput id="weight" placeholder={t("patientForm.placeholders.enterWeight")} value={form.weight} onValueChange={(v) => change("weight", v)} className="flex-1" />
                 <span className="flex h-10 w-20 items-center rounded-md border border-input bg-muted/30 px-3 text-sm text-muted-foreground" aria-hidden={true}>
                   kg
                 </span>
@@ -337,7 +351,7 @@ export default function PatientForm() {
             <div className="space-y-2">
               <Label htmlFor="height">{t("patientForm.height")}</Label>
               <div className="flex gap-2">
-                <Input id="height" type="number" placeholder={t("patientForm.placeholders.enterHeight")} value={form.height} onChange={(e) => change("height", e.target.value)} className="flex-1" />
+                <DecimalInput id="height" placeholder={t("patientForm.placeholders.enterHeight")} value={form.height} onValueChange={(v) => change("height", v)} className="flex-1" />
                 <span className="flex h-10 w-20 items-center rounded-md border border-input bg-muted/30 px-3 text-sm text-muted-foreground" aria-hidden={true}>
                   cm
                 </span>
@@ -345,7 +359,7 @@ export default function PatientForm() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="age">{t("patientForm.age")}</Label>
-              <Input id="age" type="number" placeholder={t("patientForm.placeholders.enterAge")} value={form.age} onChange={(e) => change("age", e.target.value)} />
+              <DecimalInput id="age" placeholder={t("patientForm.placeholders.enterAge")} value={form.age} onValueChange={(v) => change("age", v)} />
               {ageMismatch && (
                 <p className="text-sm text-amber-700" role="alert" data-testid="age-cnp-mismatch">
                   ⚠ Din CNP, la data tratamentului: {cnpAge} ani.
@@ -372,13 +386,11 @@ export default function PatientForm() {
             <div className="space-y-2">
               <Label htmlFor="creatinine">{t("patientForm.creatinine")}</Label>
               <div className="flex gap-2">
-                <Input
+                <DecimalInput
                   id="creatinine"
-                  type="number"
-                  step="0.1"
                   placeholder={t("patientForm.placeholders.enterCreatinine")}
                   value={form.creatinine}
-                  onChange={(e) => change("creatinine", e.target.value)}
+                  onValueChange={(v) => change("creatinine", v)}
                   className="flex-1"
                 />
                 <Select value={form.creatinineUnit} onValueChange={(v) => change("creatinineUnit", v)}>

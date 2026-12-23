@@ -157,7 +157,8 @@ const C = await openApp(FILE, { profileDir: PROFILE, fsMock: true, onDialog: () 
 try {
   await vault(C.page);
   const f = await toScheduler(C.page);
-  const a = (await appts(f)).find((x) => x.cod === "Popescu Ion");
+  // propunerea ciclului 2 nu se mai reface la revenirea în calculator (auditul 2), deci e prima în listă
+  const a = (await appts(f)).find((x) => x.cod === "Popescu Ion" && x.tip === "Consultație");
   check("versiunea nouă vede modificarea din versiunea veche", a && a.nt === "modificată în versiunea veche", JSON.stringify(a && a.nt));
   check("versiunea nouă: fără erori pe pagină", !C.errors.length, C.errors.join(" / ").slice(0, 300));
 } finally {

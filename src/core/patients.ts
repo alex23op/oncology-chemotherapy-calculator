@@ -106,6 +106,22 @@ export function droppedPatientsMessage(dropped: SavedPatient[]): string | null {
 }
 
 /**
+ * Salvarea pacientului fără fișă generată („Salvează” la pasul 1; auditul 2): ultimul ciclu rămâne cel
+ * al ultimei fișe. Un pacient încă netratat nu are „ultimul ciclu” (altfel era propus la ciclul 2).
+ */
+export function keepTreatment(list: SavedPatient[], r: SavedPatient): SavedPatient {
+  const old = list.find((x) => x.id === r.id);
+  const sameRegimen = !!old && (!r.lastRegimenId || old.lastRegimenId === r.lastRegimenId);
+  return {
+    ...r,
+    lastRegimenId: r.lastRegimenId ?? old?.lastRegimenId,
+    lastRegimenName: r.lastRegimenId ? r.lastRegimenName : old?.lastRegimenName,
+    lastCycle: sameRegimen ? old?.lastCycle : undefined,
+    lastTreatmentDate: sameRegimen ? old?.lastTreatmentDate : undefined,
+  };
+}
+
+/**
  * Adaugă sau înlocuiește pacientul. Un pacient cu CNP înlocuiește și o înregistrare fără CNP
  * cu același nume (aceeași persoană, salvată înainte să aibă CNP).
  */

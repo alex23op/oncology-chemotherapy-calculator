@@ -50,3 +50,12 @@ export function administrationsPerCycle(day: unknown): number {
   }
   return n || 1;
 }
+
+/** „1,2” → „1.2”; „72,” → „72”; „,5” → „0.5”; altceva decât un număr → „” (auditul 2, 23.12.2026). */
+export function normalizeDecimal(v: unknown, allowNegative = false): string {
+  const t = String(v ?? "").trim().replace(",", ".");
+  const m = /^(-?)(\d*)(?:\.(\d*))?$/.exec(t);
+  if (!m || (!m[2] && !m[3])) return "";
+  if (m[1] && !allowNegative) return "";
+  return m[1] + (m[2] || "0") + (m[3] ? "." + m[3] : "");
+}

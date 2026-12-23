@@ -83,6 +83,7 @@ function accepted(x, renal = false) {
 const roToast = (s) => Object.entries(DRUGS).reduce((t, [en, ro]) => t.replace(new RegExp(`\\b${en}\\b`, "g"), ro), s);
 void CLIN;
 
+const PEV_U01 = ["Ondansetron 8 mg", "Dexametazonă 8 mg"];
 let failures = 0;
 const check = (name, ok, detail = "") => {
   console.log(`${ok ? "ok   " : "EȘEC "} ${name}${ok ? "" : "  " + detail}`);
@@ -233,6 +234,12 @@ for (const f of files) {
   noSolvent(g.storage.form?.doseData?.calculations);
   noSolvent(g.storage.form?.doseData?.treatmentData?.calculatedDrugs);
   for (const x of g.storage.form?.doseData?.treatmentData?.extraSheets || []) noSolvent(x?.calculatedDrugs);
+  // sărbătorile legale (auditul 2, 23.12.2026): propunerea trece de Crăciun și de Anul Nou
+  for (const a of g.storage.appts || []) if (a) a.da = { "2026-12-25": "2026-12-28", "2027-01-01": "2027-01-04" }[a.da] || a.da;
+  for (const h of g.storage.hist || []) if (h?.a) h.a = h.a.replace("25.12.2026", "28.12.2026").replace("01.01.2027", "04.01.2027");
+  // premedicația din PEV ajunge și pe fișa salvată (lista pentru farmacie; auditul 2, N13)
+  if (c.id === "U01" && g.storage.sheets?.[0]) g.storage.sheets[0].premeds = PEV_U01;
+  if (process.env.SHOW) console.log(c.id, JSON.stringify(store.sheets?.[0]?.premeds), JSON.stringify(g.storage.form?.supportiveData?.groupedPremedications)?.slice(0, 700));
   for (const k of ["sheets", "patients", "appts", "hist"]) check(`${c.id}: stocarea ${k}`, !firstDiff(N(g.storage[k]), N(store[k])), firstDiff(N(g.storage[k]), N(store[k])));
   const gf = g.storage.form || {}, nf = store.form || {};
   // auditul extern C2 (13.12.2026): amprenta fișei generate, câmp nou în doseData; se verifică și se scoate

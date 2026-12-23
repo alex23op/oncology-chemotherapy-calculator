@@ -2,7 +2,7 @@
 // localStorage sub cheia „clinical-treatment-data”, ca în versiunea actuală:
 // - salvare automată la 500 ms după fiecare schimbare;
 // - la pornire: datele mai vechi de 24 de ore se șterg; un formular neterminat, nemodificat
-//   de cel puțin 5 minute, se oferă spre reluare („Reia datele”);
+//   de cel puțin 5 minute sau salvat chiar de această fereastră (F5), se oferă spre reluare („Reia datele”);
 // - M1 (etapa 4): după blocarea aplicației, formularul neterminat se reia singur;
 // - o sesiune marcată ca terminată se șterge.
 import { createContext, useCallback, useContext, useEffect, useReducer, useRef, useState, type ReactNode } from "react";
@@ -119,6 +119,8 @@ interface Ctx {
   /** Salvează imediat; întoarce ora salvării (hh:mm). */
   saveNow: (extra?: Partial<FormState>) => string;
   resetAllData: () => void;
+  /** Alt pacient (auditul 2): datele date rămân, restul formularului (schemă, premedicație, doze, fișă) se golește. */
+  startPatient: (patientData: Record<string, any>) => void;
   markSessionComplete: () => void;
   hasPersistedData: boolean;
   /** Crește la fiecare încărcare din afara formularului („Reia datele”, ștergerea tuturor datelor). */
@@ -160,7 +162,10 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
         toast.success("Formularul a fost reluat după deblocare.");
         return;
       }
-      if (s.lastUpdated && hasContent(s) && !s.isSessionComplete && minutesSince(s.lastUpdated) >= RECOVERY_AFTER_MIN) {
+      // Auditul 2 (N16): reîncărcarea paginii (F5) în primele 5 minute pierdea formularul; dacă ultima
+      // salvare e chiar a acestei ferestre, se oferă reluarea imediat
+      const own = !!mine && s.lastUpdated === mine;
+      if (s.lastUpdated && hasContent(s) && !s.isSessionComplete && (own || minutesSince(s.lastUpdated) >= RECOVERY_AFTER_MIN)) {
         setRecovered(s);
         setHasPersistedData(true);
         setShowRecovery(true);
@@ -229,6 +234,10 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
     setHasPersistedData(false);
     toast.success("Fișă nouă: datele fișei curente au fost șterse. Pacienții salvați și programările rămân.");
   };
+  const startPatient = useCallback((patientData: Record<string, any>) => {
+    dispatch({ type: "LOAD_FROM_STORAGE", payload: { patientData, ...touched() } });
+    setLoadCount((n) => n + 1);
+  }, []);
   const markSessionComplete = () => {
     dispatch({ type: "MARK_SESSION_COMPLETE" });
     setTimeout(() => {
@@ -252,7 +261,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
   const p = recovered?.patientData;
   return (
     <PersistenceContext.Provider
-      value={{ state, setPatientData, setRegimenData, setSupportiveData, setDoseData, setDoseWork, saveNow, resetAllData, markSessionComplete, hasPersistedData, loadCount }}
+      value={{ state, setPatientData, setRegimenData, setSupportiveData, setDoseData, setDoseWork, saveNow, resetAllData, startPatient, markSessionComplete, hasPersistedData, loadCount }}
     >
       {children}
       {showRecovery && (

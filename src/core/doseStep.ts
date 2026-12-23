@@ -6,6 +6,7 @@ import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
 import { creatinineMgDl, patientIdentity, validatePatientSafe, weightKg } from "./patient";
+import { formatDate } from "./sheetView";
 import type { DrugCalculation, Regimen } from "./types";
 
 /** BSA-ul folosit la doze: limitat la 2 m² când limita e activă. */
@@ -58,16 +59,27 @@ export const stableJson = (x: unknown): string =>
  * Auditul extern C2 (13.12.2026): amprenta datelor din care s-a generat fișa – datele pacientului
  * folosite la doze (aceleași ca la „Calcul doze”) și dozele de la pasul 4 (alegerile, dozele
  * salvate, volumele, „Nu se administrează”), cu cheia lor (pacient, schemă, ciclu). Vezi
- * sheetBasisChanged.
+ * sheetBasisChanged. Auditul 2 (N5): și numele, CNP-ul, F.O. și premedicația, care apar pe fișă.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function sheetBasis(pd: any, work: any): string {
+export function sheetBasis(pd: any, work: any, support?: any): string {
   const bsa = effectiveBsa(Number(pd?.bsa) || 0, pd?.bsaCapEnabled);
   const weight = pd ? weightKg(parseFloat(pd.weight), pd.weightUnit) : 0;
   const w = work || {};
   return stableJson({
     inputs: doseInputsKey(bsa, weight, parseFloat(pd?.age || "0"), pd?.creatinineClearance || 0),
     creatinine: creatinineMgDl(pd?.creatinine, pd?.creatinineUnit) || 0,
+    who: [String(pd?.fullName ?? "").trim(), String(pd?.cnp ?? "").trim(), String(pd?.foNumber ?? "").trim()],
+    ...(support
+      ? {
+          support: {
+            a: support.selectedAntiemetics || [],
+            p: support.selectedPremedications || [],
+            g: support.groupedPremedications || { groups: [], individual: [] },
+            d: Object.fromEntries(Object.entries(support.extraDays || {}).map(([k, v]) => [k, { a: (v as { selectedAntiemetics?: unknown })?.selectedAntiemetics || [], g: (v as { groupedPremedications?: unknown })?.groupedPremedications || null }])),
+          },
+        }
+      : {}),
     key: w.key ?? null,
     work: { choices: w.choices || {}, saved: w.saved ?? null, volumes: w.volumes || {}, omitted: w.omitted || {} },
   });
@@ -84,6 +96,7 @@ export function sheetBasisChanged(atGeneration: string | null | undefined, now: 
     const a = JSON.parse(atGeneration);
     const b = JSON.parse(now);
     if (a.inputs !== b.inputs || a.creatinine !== b.creatinine) return true;
+    if ((a.who && stableJson(a.who) !== stableJson(b.who)) || (a.support && b.support && stableJson(a.support) !== stableJson(b.support))) return true;
     if (a.key === b.key) return stableJson(a.work) !== stableJson(b.work);
     // altă cheie (de obicei alt ciclu): pasul 4 doar redeschis, fără nimic ales sau salvat, nu
     // schimbă fișa; dozele alese sau salvate pentru noul ciclu trebuie să fie aceleași
@@ -93,6 +106,36 @@ export function sheetBasisChanged(atGeneration: string | null | undefined, now: 
   } catch {
     return false;
   }
+}
+
+/** Modificările făcute la alt număr de ciclu, care se pot aplica și la ciclul curent. */
+export interface CarriedEdits {
+  cycle: string;
+  /** reducerile (pct > 0) sau majorările (pct < 0) dozelor din ziua 1 */
+  edits: { name: string; pct: number }[];
+  /** marcajele „Nu se administrează” puse de medic (cheile din pasul 4) */
+  omitted: Record<string, boolean>;
+  /** doze din zilele 8/15 modificate: nu se copiază, doar se semnalează */
+  extraDays: string[];
+}
+/**
+ * Auditul 2 (N11): dozele se țin pe ciclu, dar numărul ciclului se cere după doze. Când se schimbă
+ * doar ciclul (același pacient, aceeași schemă și fază), modificările făcute la ciclul vechi se
+ * propun la cel nou; medicul le aplică sau nu.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function carriedEdits(work: any, workKey: string): CarriedEdits | null {
+  const from = String(work?.key ?? "");
+  const cut = (k: string) => k.slice(0, k.lastIndexOf("|"));
+  if (!from || from === workKey || cut(from) !== cut(workKey)) return null;
+  const saved: DrugCalculation[] = Array.isArray(work.saved) ? work.saved : [];
+  const edits = saved.filter((q) => q?.drug?.name && Math.abs(Number(q.reductionPercentage) || 0) >= 0.1).map((q) => ({ name: q.drug.name, pct: Number(q.reductionPercentage) }));
+  const extraDays = saved.flatMap((q) =>
+    (q?.extraAdministrations || []).filter((x) => x.calculatedDose !== undefined && Math.abs(Number(x.finalDose) - Number(x.calculatedDose)) > 0.05).map((x) => `${q.drug.name}|${x.day}`),
+  );
+  const omitted: Record<string, boolean> = work.omitted && typeof work.omitted === "object" ? { ...work.omitted } : {};
+  if (!edits.length && !extraDays.length && !Object.keys(omitted).length) return null;
+  return { cycle: from.slice(from.lastIndexOf("|") + 1), edits, omitted, extraDays };
 }
 
 /** Datele din care s-au calculat dozele salvate; când se schimbă, dozele salvate sunt vechi. */
@@ -147,7 +190,7 @@ export function applyDoseEdit(
  * Bleomicina (unități absolute) nu se împarte la BSA (D4; versiunea veche o împărțea, O14).
  */
 export function plannedCumulative(
-  patient: { fullName?: string; cnp?: string } | null | undefined,
+  patient: { fullName?: string; cnp?: string; treatmentDate?: string } | null | undefined,
   bsa: number,
   lines: DrugCalculation[] | null | undefined,
   cycle: number | string,
@@ -172,6 +215,7 @@ export function plannedCumulative(
       planned,
       excludeCycle: cycle as number,
       excludeRegimen: regimenId,
+      excludeDate: patient?.treatmentDate || undefined,
       cnp: String(patient?.cnp || "").replace(/\D/g, "") || undefined,
     });
   } catch {
@@ -230,6 +274,8 @@ export interface GenerateInput {
   displayText?: (text: string) => string;
   /** intervalul ciclului ales prin variantă (pembrolizumab 400 mg → 42 de zile) */
   intervalDays?: number | null;
+  /** fișa curei deja efectuate pe care fișa nouă o înlocuiește (auditul 2) */
+  replacesDone?: { date?: string } | null;
 }
 
 export type GenerateResult = { ok: false; error: string } | { ok: false; cancelled: true } | { ok: true; sheet: Record<string, unknown> };
@@ -277,6 +323,14 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   // H1, H3, H5 (auditul terț, 06.12.2026): avertismentele grave ale datelor pacientului cer confirmare
   if (pv.critical?.length && !g.confirm(`${pv.critical.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const wrongVariant = (g.shown || []).filter((q) => q.selected !== false && q.variantWarning).map((q) => `${dn(q.drug.name)}: ${q.variantWarning}`);
+  // Auditul 2 (23.12.2026): cura cu acest ciclu e deja efectuată; fișa ei intră în dozele cumulative
+  if (
+    g.replacesDone &&
+    !g.confirm(
+      `Ciclul ${Number(d.cycleNumber) || 1} al acestei scheme este deja marcat „efectuat”${g.replacesDone.date ? ` (fișa din ${formatDate(g.replacesDone.date)})` : ""}. Fișa nouă o înlocuiește, iar dozele cumulative se schimbă. Dacă este alt ciclu, renunțați și schimbați întâi numărul ciclului. Înlocuiți fișa?`,
+    )
+  )
+    return { ok: false, cancelled: true };
   if (wrongVariant.length && !g.confirm(`${wrongVariant.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   if (over.length && !g.confirm(`Doza finală depășește limita din aplicație pentru: ${over.join(", ")}. Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};

@@ -156,7 +156,7 @@
     // L9 (etapa 5): seiful creat în altă fereastră cât timp aceasta arată „Creează parola”
     if (!unlocked && onSetup && e.key === "oc_vault" && e.newValue && readVault()) { onSetup = false; unlockScreen(); return; }
     if (!unlocked || !e.key || e.storageArea !== REAL) return;
-    if (e.key === "oc_vault") { lock("Parola a fost schimbată în altă fereastră."); return; }
+    if (e.key === "oc_vault") { lock("Parola a fost schimbată în altă fereastră.", true); return; } // true: nu blochează înapoi fereastra care a schimbat-o
     if (e.key.indexOf(PFX) !== 0) {
       // date necriptate scrise de altă pagină: nu sunt folosite niciodată
       if (!PLAIN[e.key] && e.key !== META && e.key.indexOf("ocbad:") !== 0 && e.newValue !== null) REAL.removeItem(e.key);

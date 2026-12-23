@@ -405,6 +405,23 @@
    }
   ]
  },
+ "capecitabine-met": {
+  "sheet": [
+   "+ \t1250 mg/m²\t2475 mg\t–\tNu se aplică – administrare orală\t☐\t…… / ……",
+   "- \t1250 mg/m²\t2475 mg\tNaCl 0,9%\tNu se aplică – administrare orală\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "breast-ribociclib-ai-adj": {
   "sheet": [
    "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
@@ -641,6 +658,23 @@
     "treatmentDate": "2026-12-18"
    }
   ]
+ },
+ "breast-olaparib-brca": {
+  "sheet": [
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
  },
  "breast-pembrolizumab-chemo-tnbc": {
   "sheet": [
@@ -1152,12 +1186,12 @@
   ],
   "fileName": [],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t05.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1050 mg\t1050 mg\tNaCl 0,9%\t340 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t07.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1050 mg\t1050 mg\tNaCl 0,9%\t340 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t230 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t175 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n05.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1050 mg\n1050 mg\nNaCl 0,9%\n340 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n07.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1050 mg\n1050 mg\nNaCl 0,9%\n340 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n230 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n175 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
@@ -1182,7 +1216,7 @@
     "premeds": [],
     "regimenId": "esmo-lung-001",
     "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
-    "treatmentDate": "2026-12-05"
+    "treatmentDate": "2026-12-07"
    },
    {
     "bsa": 1.98,
@@ -1229,6 +1263,40 @@
     "treatmentDate": "2026-12-18"
    }
   ]
+ },
+ "nccn-osimertinib": {
+  "sheet": [
+   "+ \t80 mg\t80 mg\t–\t–\t☐\t…… / ……",
+   "- \t80 mg\t80 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-alectinib": {
+  "sheet": [
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
  },
  "nccn-repotrectinib": {
   "sheet": [
@@ -1401,6 +1469,28 @@
   "sheet": [],
   "word": [],
   "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "lung-dabrafenib-trametinib": {
+  "sheet": [
+   "+ \t150 mg\t150 mg\t–\t–\t☐\t…… / ……",
+   "- \t150 mg\t150 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ \t2 mg\t2 mg\t–\t–\t☐\t…… / ……",
+   "- \t2 mg\t2 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%",
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -1949,6 +2039,57 @@
   "extraWord": [],
   "extraRecords": []
  },
+ "00295a": {
+  "sheet": [
+   "+ \t24 mg\t24 mg\t–\tOral\t☐\t…… / ……",
+   "- \t24 mg\t24 mg\tNaCl 0,9%\tOral\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00294c": {
+  "sheet": [
+   "+ \t400 mg\t400 mg\t–\tOral\t☐\t…… / ……",
+   "- \t400 mg\t400 mg\tNaCl 0,9%\tOral\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00242a": {
+  "sheet": [
+   "+ \t300 mg\t300 mg\t–\tOral\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\tOral\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "00716a": {
   "sheet": [
    "+ Bevacizumab + Carboplatin (AUC5) + Paclitaxel 175 mg/m² · Faza 1 din 2: Chimioterapie + bevacizumab (ciclurile 1–6)",
@@ -2445,12 +2586,12 @@
    "fisa-tratament-1960515400012-methotrexate-8-day-charing-cross--ciclul1-2026-12-04.docx"
   ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t06.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 3\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t07.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 3\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t08.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 5\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t10.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 7\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n06.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 3\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n07.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 3\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n08.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 5\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n10.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 7\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
@@ -2475,7 +2616,7 @@
     "premeds": [],
     "regimenId": "nccn-gtn-001",
     "regimenName": "Methotrexate 8-day (Charing Cross)",
-    "treatmentDate": "2026-12-06"
+    "treatmentDate": "2026-12-07"
    },
    {
     "bsa": 1.98,
@@ -2968,6 +3109,23 @@
   "extraWord": [],
   "extraRecords": []
  },
+ "nccn-ovarian-002": {
+  "sheet": [
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "nccn-ovarian-003": {
   "sheet": [
    "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
@@ -3032,6 +3190,23 @@
    ".drugs.2.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
    ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
    ".drugs.2.volume: 500 → undefined"
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-ovarian-005": {
+  "sheet": [
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -3386,6 +3561,23 @@
   "extraWord": [],
   "extraRecords": []
  },
+ "gu-202": {
+  "sheet": [
+   "+ \t10 mg\t10 mg\t–\t–\t☐\t…… / ……",
+   "- \t10 mg\t10 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "nccn-gu-201": {
   "sheet": [
    "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
@@ -3451,6 +3643,40 @@
   "extraWord": [],
   "extraRecords": []
  },
+ "gu-301": {
+  "sheet": [
+   "+ \t50 mg\t50 mg\t–\t–\t☐\t…… / ……",
+   "- \t50 mg\t50 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gu-302": {
+  "sheet": [
+   "+ \t800 mg\t800 mg\t–\t–\t☐\t…… / ……",
+   "- \t800 mg\t800 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "nccn-gu-301": {
   "sheet": [
    "+ Pembrolizumab maximum 35 de cicluri (CLEAR)",
@@ -3505,6 +3731,23 @@
   ],
   "record": [
    ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-gu-304": {
+  "sheet": [
+   "+ \t120 mg\t120 mg\t–\t–\t☐\t…… / ……",
+   "- \t120 mg\t120 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -3573,6 +3816,23 @@
   ],
   "record": [
    ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-004": {
+  "sheet": [
+   "+ \t5 mg\t5 mg\t–\t–\t☐\t…… / ……",
+   "- \t5 mg\t5 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -3714,6 +3974,40 @@
     "treatmentDate": "2026-12-11"
    }
   ]
+ },
+ "gi-colorectal-009": {
+  "sheet": [
+   "+ \t1000 mg/m²\t1980 mg\t–\t–\t☐\t…… / ……",
+   "- \t1000 mg/m²\t1980 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-010": {
+  "sheet": [
+   "+ \t1000 mg/m²\t1980 mg\t–\t–\t☐\t…… / ……",
+   "- \t1000 mg/m²\t1980 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
  },
  "gi-colorectal-011": {
   "sheet": [
@@ -4189,6 +4483,23 @@
    }
   ]
  },
+ "gi-013": {
+  "sheet": [
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "gi-014": {
   "sheet": [
    "+ Durvalumab + Gemcitabine + Cisplatin · Faza 1 din 2: Durvalumab + gemcitabină + cisplatină (ciclurile 1–8)",
@@ -4459,15 +4770,15 @@
   "extraSheets": [
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 8\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCalciu folinat (leucovorin)\nIV · Ziua 8\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 8\nBolus la 1 oră de la începerea leucovorinului\n\t500 mg/m²\t990 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 8 · Următorul ciclu 29.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 15\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCalciu folinat (leucovorin)\nIV · Ziua 15\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 15\nBolus la 1 oră de la începerea leucovorinului\n\t500 mg/m²\t990 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 15 · Următorul ciclu 29.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 22\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t25.12.2026\tUrmătorul ciclu\t29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCalciu folinat (leucovorin)\nIV · Ziua 22\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 22\nBolus la 1 oră de la începerea leucovorinului\n\t500 mg/m²\t990 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 22 · Următorul ciclu 29.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 29\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t01.01.2027\tUrmătorul ciclu\t29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCalciu folinat (leucovorin)\nIV · Ziua 29\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 29\nBolus la 1 oră de la începerea leucovorinului\n\t500 mg/m²\t990 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 29 · Următorul ciclu 29.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 22\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t28.12.2026\tUrmătorul ciclu\t29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCalciu folinat (leucovorin)\nIV · Ziua 22\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 22\nBolus la 1 oră de la începerea leucovorinului\n\t500 mg/m²\t990 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 22 · Următorul ciclu 29.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 29\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.01.2027\tUrmătorul ciclu\t29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCalciu folinat (leucovorin)\nIV · Ziua 29\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 29\nBolus la 1 oră de la începerea leucovorinului\n\t500 mg/m²\t990 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 29 · Următorul ciclu 29.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 36\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t08.01.2027\tUrmătorul ciclu\t29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCalciu folinat (leucovorin)\nIV · Ziua 36\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 36\nBolus la 1 oră de la începerea leucovorinului\n\t500 mg/m²\t990 mg\tNaCl 0,9%\tBolus\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 36 · Următorul ciclu 29.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 8      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCalciu folinat (leucovorin)\nIV · Ziua 8\nfără verificare de doză maximă în aplicație\n500 mg/m²\n990 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\n2\n5-Fluorouracil\nIV · Ziua 8\nBolus la 1 oră de la începerea leucovorinului\n500 mg/m²\n990 mg\nNaCl 0,9%\nBolus\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 15      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCalciu folinat (leucovorin)\nIV · Ziua 15\nfără verificare de doză maximă în aplicație\n500 mg/m²\n990 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\n2\n5-Fluorouracil\nIV · Ziua 15\nBolus la 1 oră de la începerea leucovorinului\n500 mg/m²\n990 mg\nNaCl 0,9%\nBolus\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 22      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n25.12.2026\nUrmătorul ciclu\n29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCalciu folinat (leucovorin)\nIV · Ziua 22\nfără verificare de doză maximă în aplicație\n500 mg/m²\n990 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\n2\n5-Fluorouracil\nIV · Ziua 22\nBolus la 1 oră de la începerea leucovorinului\n500 mg/m²\n990 mg\nNaCl 0,9%\nBolus\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 22. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 29      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n01.01.2027\nUrmătorul ciclu\n29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCalciu folinat (leucovorin)\nIV · Ziua 29\nfără verificare de doză maximă în aplicație\n500 mg/m²\n990 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\n2\n5-Fluorouracil\nIV · Ziua 29\nBolus la 1 oră de la începerea leucovorinului\n500 mg/m²\n990 mg\nNaCl 0,9%\nBolus\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 29. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 22      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n28.12.2026\nUrmătorul ciclu\n29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCalciu folinat (leucovorin)\nIV · Ziua 22\nfără verificare de doză maximă în aplicație\n500 mg/m²\n990 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\n2\n5-Fluorouracil\nIV · Ziua 22\nBolus la 1 oră de la începerea leucovorinului\n500 mg/m²\n990 mg\nNaCl 0,9%\nBolus\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 22. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 29      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n04.01.2027\nUrmătorul ciclu\n29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCalciu folinat (leucovorin)\nIV · Ziua 29\nfără verificare de doză maximă în aplicație\n500 mg/m²\n990 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\n2\n5-Fluorouracil\nIV · Ziua 29\nBolus la 1 oră de la începerea leucovorinului\n500 mg/m²\n990 mg\nNaCl 0,9%\nBolus\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 29. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park) · Ziua 36      Ciclul 1 din 8\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n08.01.2027\nUrmătorul ciclu\n29.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCalciu folinat (leucovorin)\nIV · Ziua 36\nfără verificare de doză maximă în aplicație\n500 mg/m²\n990 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\n2\n5-Fluorouracil\nIV · Ziua 36\nBolus la 1 oră de la începerea leucovorinului\n500 mg/m²\n990 mg\nNaCl 0,9%\nBolus\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Ziua 36. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
@@ -4565,7 +4876,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-023",
     "regimenName": "5-FU/Leucovorin (Roswell Park)",
-    "treatmentDate": "2026-12-25"
+    "treatmentDate": "2026-12-28"
    },
    {
     "bsa": 1.98,
@@ -4597,7 +4908,7 @@
     "premeds": [],
     "regimenId": "gi-colorectal-023",
     "regimenName": "5-FU/Leucovorin (Roswell Park)",
-    "treatmentDate": "2027-01-01"
+    "treatmentDate": "2027-01-04"
    },
    {
     "bsa": 1.98,
@@ -4722,6 +5033,57 @@
   ],
   "record": [
    ".drugs.2.duration: \"46 h\" → \"46 h (doza totală, infuzor)\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-027": {
+  "sheet": [
+   "+ \t1250 mg/m²\t2475 mg\t–\t–\t☐\t…… / ……",
+   "- \t1250 mg/m²\t2475 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-028": {
+  "sheet": [
+   "+ \t1250 mg/m²\t2475 mg\t–\t–\t☐\t…… / ……",
+   "- \t1250 mg/m²\t2475 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-029": {
+  "sheet": [
+   "+ \t160 mg\t160 mg\t–\t–\t☐\t…… / ……",
+   "- \t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -4894,6 +5256,23 @@
   "extraWord": [],
   "extraRecords": []
  },
+ "gi-colorectal-038": {
+  "sheet": [
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
  "gi-colorectal-039": {
   "sheet": [
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
@@ -4964,6 +5343,23 @@
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.1.day: \"Day 1 cycle 1\" → \"Day 1\"",
    ".drugs.1.duration: \"\" → \"2 h\""
+  ],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-041": {
+  "sheet": [
+   "+ \t100 mg\t100 mg\t–\t–\t☐\t…… / ……",
+   "- \t100 mg\t100 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ –",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
   "extraSheets": [],

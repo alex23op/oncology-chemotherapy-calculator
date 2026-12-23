@@ -328,6 +328,8 @@
       const save = Math.random; Math.random = () => 0.123456789;
       const bo = run(() => O.T$(src, "appt-" + (it % 3), now)), bc = run(() => C.sheets.buildSheetRecord(src, "appt-" + (it % 3), now, Math.random));
       Math.random = save;
+      // auditul 2 (N13): premedicația fără rânduri goale și fără dubluri
+      if (bo.v && Array.isArray(bo.v.premeds)) bo.v.premeds = [...new Set(bo.v.premeds.filter(Boolean))];
       cmp("buildSheetRecord", bo, bc, src, stats, fails);
     }
     // loadCumulativeContext vs F$ and saver vs P$ with fake storage

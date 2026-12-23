@@ -1,0 +1,675 @@
+// Auditul 2 (23.12.2026), în interfață: câte un test pentru fiecare problemă găsită.
+//   node tests/app/audit2.mjs [dist-single/oncologie.html] [NUME1,NUME2]
+import path from "node:path";
+import { openApp, vault } from "../oracle/runner.mjs";
+
+const FILE = path.resolve(process.argv[2] || "dist-single/oncologie.html");
+let failures = 0;
+function check(name, ok, detail = "") {
+  if (!ok) failures++;
+  const d = typeof detail === "string" ? detail : JSON.stringify(detail);
+  console.log(`${ok ? "ok  " : "EȘEC"}  ${name}${!ok && d ? "\n      " + d.slice(0, 900) : ""}`);
+}
+const A_KEY = "onco_programator_v1", S_KEY = "onco_sheets_v1", P_KEY = "onco_patients_v1";
+const GEN = "Generează fișa tratament";
+const BREAST = 0;
+const CNP_A = "1960515400012", CNP_B = "2960515400014";
+const ls = (pg, k) => pg.evaluate((k) => JSON.parse(localStorage.getItem(k) || "[]"), k);
+const put = async (pg, o) => {
+  await pg.evaluate((o) => Object.entries(o).forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v))), o);
+  await pg.evaluate(() => window.__ocVault.flush());
+};
+const form = (pg) => pg.evaluate(() => JSON.parse(localStorage.getItem("clinical-treatment-data") || "{}"));
+const wait = (pg, ms) => pg.waitForTimeout(ms);
+const step = async (pg, label) => {
+  await pg.locator("nav[aria-label=progress] button").filter({ hasText: label }).click();
+  await wait(pg, 500);
+};
+async function fillPatient(pg) {
+  const P = { lastName: "Popescu", firstName: "Ion", cnp: CNP_A, foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1" };
+  for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
+  await wait(pg, 600);
+}
+async function chooseRegimen(pg, cancerIdx, name) {
+  await step(pg, "2.");
+  await pg.locator("main .border.rounded-lg.p-4").nth(cancerIdx).locator("button").first().click();
+  await wait(pg, 500);
+  await pg.locator(`xpath=//h4[normalize-space(text())="${name}"]/ancestor::div[contains(@class,"p-3")][1]//button[normalize-space()="Calculează dozele"]`).first().click();
+  await wait(pg, 800);
+}
+async function generate(pg) {
+  await step(pg, "4.");
+  await pg.getByRole("button", { name: GEN }).click();
+  await wait(pg, 1500);
+}
+async function reduceFirst(pg, pct) {
+  await step(pg, "4.");
+  await pg.getByRole("button", { name: "Editează" }).first().click();
+  await pg.getByLabel(/Introduceți procentul de reducere pentru/).first().fill(String(pct));
+  await pg.getByRole("button", { name: "Salvează", exact: true }).first().click();
+  await wait(pg, 500);
+}
+async function printSheet(pg) {
+  await step(pg, "6.");
+  await pg.evaluate(() => { window.print = () => {}; });
+  await pg.getByRole("button", { name: /Print|Tip/ }).last().click();
+  await wait(pg, 1800);
+}
+async function pick(pg, name) {
+  if (!(await pg.locator('[data-testid="patient-search-input"]').isVisible())) await step(pg, "1.");
+  await pg.fill('[data-testid="patient-search-input"]', name);
+  await wait(pg, 400);
+  await pg.getByTestId("patient-result").first().click();
+  await wait(pg, 500);
+}
+const newSheet = async (pg) => {
+  await pg.getByTestId("new-sheet").click();
+  await pg.getByTestId("new-sheet-ok").click();
+  await wait(pg, 800);
+};
+const go = async (pg, hash) => {
+  await pg.evaluate((h) => { location.hash = h; }, hash);
+  await wait(pg, 1300);
+};
+const card = async (pg, f, d, cod) => {
+  await day(pg, f, d);
+  await f.locator("#sc .ev", { hasText: cod }).first().click();
+  await wait(pg, 250);
+};
+const visible = async (pg, id) => (await pg.getByTestId(id).count()) > 0;
+const sched = async (pg) => {
+  await go(pg, "#/programari");
+  const h = await pg.waitForSelector("iframe");
+  const f = await h.contentFrame();
+  await f.waitForSelector("#add", { state: "attached" });
+  return f;
+};
+const day = async (pg, f, d) => {
+  await f.fill("#gd", d);
+  await f.dispatchEvent("#gd", "change");
+  await wait(pg, 250);
+};
+const MARIA = { id: CNP_B, firstName: "Maria", lastName: "Ionescu", cnp: CNP_B, foNumber: "FO-9", sex: "female", age: "30", weight: "55", weightUnit: "kg", height: "160", heightUnit: "cm", creatinine: "0.8", creatinineUnit: "mg/dL", bsaCapEnabled: false, lastRegimenId: "gi-colorectal-folfoxiri", lastRegimenName: "FOLFOXIRI", lastCycle: 2, savedAt: 1 };
+const ap = (o) => ({ cod: "Popescu Ion", tip: "Cură", dur: 120, da: "2026-12-04", ti: "08:00", st: "programat", loc: 1, trat: "Chimioterapie", prot: "AC", cn: 1, an: [], nt: "", mo: "", v: 1, upd: 1, ...o });
+/** Fișa generată acum devine o cură efectuată la data dată. */
+const makeDone = async (pg, dates) => {
+  const S = await ls(pg, S_KEY);
+  const s = S.at(-1);
+  await put(pg, {
+    [S_KEY]: dates.map((d, i) => ({ ...s, id: "s" + (i + 1), cycle: i + 1, treatmentDate: d, apptId: "d" + (i + 1), savedAt: s.savedAt - 1e6 + i })),
+    [A_KEY]: dates.map((d, i) => ap({ id: "d" + (i + 1), da: d, st: "efectuat", cn: i + 1, prot: s.regimenName, pid: s.regimenId })),
+  });
+  return s;
+};
+const brief = async (pg) => (await ls(pg, S_KEY)).map((s) => [s.fullName, s.cycle, s.treatmentDate, s.apptId || null]);
+
+const checks = {
+  async NEXTPAT(app) { // grava 1
+    const pg = app.page;
+    await put(pg, { [P_KEY]: [MARIA] });
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await step(pg, "3.");
+    await pg.locator("main button:visible").filter({ hasText: /^Adaugă PEV nou$/ }).first().click();
+    await wait(pg, 400);
+    await pg.locator("main textarea:visible, main input[placeholder^='Opțional']:visible").first().fill("NOTA LUI A");
+    await wait(pg, 500);
+    await reduceFirst(pg, 20);
+    await generate(pg);
+    await pick(pg, "Ionescu");
+    await pg.getByTestId("confirm-patient-ok").click();
+    await wait(pg, 1200);
+    const g = await form(pg);
+    check("NEXTPAT: din căutare, schema pacientei alese", g.regimenData?.selectedRegimen?.name === "FOLFOXIRI", g.regimenData?.selectedRegimen?.name);
+    check("NEXTPAT: PEV-ul pacientului dinainte a dispărut", !JSON.stringify(g).includes("NOTA LUI A"));
+    await generate(pg);
+    await step(pg, "6.");
+    const t = await pg.locator("#protocol-print").innerText();
+    check("NEXTPAT: fișa e a pacientei, fără datele lui A", /Ionescu/.test(t) && !/NOTA LUI A|Popescu/.test(t), t);
+  },
+  async OTHERCNP(app) { // grava 1, tastat peste
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    await step(pg, "1.");
+    await pg.fill("#lastName", "Ionescu");
+    await pg.fill("#firstName", "Maria");
+    await pg.fill("#cnp", CNP_B);
+    await wait(pg, 500);
+    check("OTHERCNP: întreabă la alt CNP", await visible(pg, "other-patient"));
+    await pg.getByTestId("other-patient-new").click();
+    await wait(pg, 900);
+    const p = await form(pg);
+    check("OTHERCNP: pacient nou: numele rămâne, greutatea și schema nu", p.patientData?.fullName === "Ionescu Maria" && p.patientData?.sex === "female" && !p.patientData?.weight && !p.regimenData?.selectedRegimen, p.patientData);
+    check("OTHERCNP: nu mai întreabă", !(await visible(pg, "other-patient")));
+  },
+  async OTHERNAME(app) { // grava 1, alt nume după tipărire, fără CNP schimbat
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    await printSheet(pg);
+    await step(pg, "1.");
+    await pg.fill("#lastName", "Ionescu");
+    await pg.locator("#lastName").blur();
+    await wait(pg, 400);
+    check("OTHERNAME: întreabă la alt nume, după tipărire", await visible(pg, "other-patient"));
+    await pg.getByTestId("other-patient-same").click();
+    await wait(pg, 400);
+    check("OTHERNAME: „același pacient” păstrează datele", (await pg.inputValue("#weight")) === "80");
+  },
+  async LINKOTHER(app) { // grava 2
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    await put(pg, { [A_KEY]: [...(await ls(pg, A_KEY)), ap({ id: "b3", cod: "Ionescu Maria", da: "2026-12-07", ti: "10:00", loc: 2, prot: "FOLFOXIRI", cn: 3, pid: "gi-colorectal-folfoxiri" })], [P_KEY]: [...(await ls(pg, P_KEY)), MARIA] });
+    await go(pg, "#/programari");
+    await go(pg, "#/?regimen=gi-colorectal-folfoxiri&appt=b3&cycle=3");
+    const f = await form(pg);
+    check("LINKOTHER: formular curat, cu ciclul și data programării", !f.patientData?.fullName && f.patientData?.cycleNumber === 3 && f.patientData?.treatmentDate === "2026-12-07", f.patientData);
+    check("LINKOTHER: nicio fișă a lui A la programarea lui B", (await ls(pg, S_KEY)).every((s) => s.apptId !== "b3"));
+    await pick(pg, "Ionescu");
+    await pg.getByTestId("confirm-patient-ok").click();
+    await wait(pg, 1200);
+    await generate(pg);
+    const s = (await ls(pg, S_KEY)).find((x) => x.apptId === "b3");
+    check("LINKOTHER: fișa lui B e legată, la ciclul 3 și data programării", s?.fullName === "Ionescu Maria" && s?.cycle === 3 && s?.treatmentDate === "2026-12-07", await brief(pg));
+  },
+  async LINKUNFINISHED(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await put(pg, { [A_KEY]: [ap({ id: "b3", cod: "Ionescu Maria", cn: 3, pid: "gi-colorectal-folfoxiri" })] });
+    await go(pg, "#/?regimen=gi-colorectal-folfoxiri&appt=b3&cycle=3");
+    check("LINKUNFINISHED: formularul început nu se golește fără întrebare", (await visible(pg, "link-conflict")) && (await form(pg)).patientData?.weight === "80");
+    await pg.getByTestId("link-conflict-stay").click();
+    await wait(pg, 700);
+    const f = await form(pg);
+    check("LINKUNFINISHED: „rămân” păstrează pacientul și ciclul lui", f.patientData?.fullName === "Popescu Ion" && f.patientData?.cycleNumber !== 3 && !f.regimenData?.selectedRegimen, f.patientData);
+  },
+  async REOPEN(app) { // cura redeschisă din programarea ei rămâne la ciclul ei
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    const s = (await ls(pg, S_KEY)).at(-1);
+    await put(pg, { [A_KEY]: [ap({ id: "a1", cn: 1, pid: s.regimenId, prot: s.regimenName })] });
+    await newSheet(pg);
+    await go(pg, `#/?regimen=${s.regimenId}&appt=a1&cycle=1`);
+    await pick(pg, "Popescu");
+    await pg.getByTestId("confirm-patient-ok").click();
+    await wait(pg, 1200);
+    check("REOPEN: ciclul din programare, nu următorul", (await form(pg)).patientData?.cycleNumber === 1, (await form(pg)).patientData?.cycleNumber);
+  },
+  async CYCLE12(app) { // grava 3
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    await makeDone(pg, ["2026-11-30"]);
+    await newSheet(pg);
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await step(pg, "5.");
+    await pg.fill("#cycle-number", "2");
+    await wait(pg, 600);
+    await generate(pg);
+    await step(pg, "5.");
+    await pg.locator("#cycle-number").press("Control+A");
+    await pg.locator("#cycle-number").pressSequentially("12", { delay: 60 });
+    await wait(pg, 1000);
+    const b = await brief(pg);
+    check("CYCLE12: „12” nu atinge fișa efectuată a ciclului 1", b.length === 2 && b.some((x) => x[1] === 1 && x[2] === "2026-11-30") && b.some((x) => x[1] === 12), b);
+  },
+  async DONEOVER(app) { // grava 3: întrebare înainte de a înlocui o cură efectuată
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    await makeDone(pg, ["2026-12-03"]);
+    await newSheet(pg);
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    app.answer = false;
+    const n = app.dialogs.length;
+    await generate(pg);
+    check("DONEOVER: avertizează", /efectuat/.test(app.dialogs.slice(n).map((d) => d.message).join()), app.dialogs);
+    check("DONEOVER: la „Anulează” fișa efectuată rămâne", JSON.stringify(await brief(pg)) === JSON.stringify([["Popescu Ion", 1, "2026-12-03", "d1"]]), await brief(pg));
+    app.answer = true;
+    await generate(pg);
+    const b = await brief(pg);
+    check("DONEOVER: medicul poate înlocui; fișa păstrează programarea", b.length === 1 && b[0][2] === "2026-12-04" && b[0][3] === "d1", b);
+  },
+  async RECHALLENGE(app) { // grava 4
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await generate(pg);
+    await makeDone(pg, ["2026-03-02", "2026-03-23", "2026-04-14"]);
+    await newSheet(pg);
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await step(pg, "4.");
+    const cum = async () => (await pg.locator("main").innerText()).split("\n").find((l) => /Doxorubicin.*(efectuat|planificat)/.test(l)) || "";
+    check("RECHALLENGE: 180 efectuat + 60 planificat", /180 efectuat \+ 60 planificat = 240/.test(await cum()), await cum());
+    await generate(pg);
+    check("RECHALLENGE: fișele vechi rămân toate", (await brief(pg)).length === 4, await brief(pg));
+    check("RECHALLENGE: fără întrebare inutilă", app.dialogs.length === 0, app.dialogs);
+    await step(pg, "4.");
+    check("RECHALLENGE: totalul e același după generare", /= 240/.test(await cum()), await cum());
+  },
+  async BADCNP(app) { // verificarea independentă: alt pacient cu CNP greșit la o cifră
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    await step(pg, "1.");
+    await pg.fill("#lastName", "Ionescu");
+    await pg.fill("#cnp", "2960515400015");
+    await wait(pg, 600);
+    check("BADCNP: întreabă și la un CNP invalid", await visible(pg, "other-patient"));
+    await pg.getByTestId("other-patient-same").click();
+    await generate(pg);
+    check("BADCNP: fișa primului pacient rămâne", (await brief(pg)).some((x) => x[0] === "Popescu Ion"), await brief(pg));
+  },
+  async BYPASS(app) { // CNP incomplet, ocol prin Programări, CNP completat
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await step(pg, "1.");
+    await pg.fill("#lastName", "Ionescu");
+    await pg.fill("#cnp", "29605154000");
+    await wait(pg, 700);
+    await go(pg, "#/programari");
+    await go(pg, "#/");
+    await pg.fill("#cnp", CNP_B);
+    await wait(pg, 600);
+    check("BYPASS: întrebarea apare și după ocolul prin Programări", await visible(pg, "other-patient"));
+  },
+  async MOVEDONE(app) { // C1 deschis din programare, tipărit, efectuat; apoi ciclul 2
+    const pg = app.page;
+    const AC = "Dose-Dense AC-T (Adjuvant)";
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, AC);
+    await generate(pg);
+    const s = (await ls(pg, S_KEY)).at(-1);
+    await newSheet(pg);
+    await put(pg, { [S_KEY]: [], [A_KEY]: [ap({ id: "a1", pid: s.regimenId, prot: s.regimenName })] });
+    await go(pg, "#/programari");
+    await go(pg, `#/?regimen=${s.regimenId}&appt=a1&cycle=1`);
+    await fillPatient(pg);
+    await generate(pg);
+    await go(pg, "#/programari");
+    await put(pg, { [A_KEY]: (await ls(pg, A_KEY)).map((a) => (a.id === "a1" ? { ...a, st: "efectuat" } : a)) });
+    await go(pg, "#/");
+    await step(pg, "5.");
+    await pg.fill("#cycle-number", "2");
+    await wait(pg, 900);
+    await generate(pg);
+    const b = await brief(pg);
+    check("MOVEDONE: fișa C1 efectuată rămâne, C2 se adaugă nelegată", b.length === 2 && b.some((x) => x[1] === 1 && x[3] === "a1") && b.some((x) => x[1] === 2 && x[3] !== "a1"), b);
+    await step(pg, "4.");
+    const t = await pg.getByTestId("cumulative-notice").innerText();
+    check("MOVEDONE: 60 efectuat + 60 planificat", /60 efectuat \+ 60 planificat = 120/.test(t), t);
+    check("MOVEDONE: fără întrebare falsă", !app.dialogs.some((d) => /efectuat/.test(d.message)), app.dialogs);
+  },
+  async DAYSDONE(app) { // fișele și vizitele zilelor 8/15 ale curei începute rămân la trecerea la ciclul următor
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=" + (await pg.evaluate(() => "paclitaxel-weekly-met")));
+    await generate(pg);
+    const v = (l) => l.filter((a) => a.zi > 1).map((a) => [a.id, a.cn, a.zi, a.da]);
+    const s0 = (await ls(pg, S_KEY)).map((s) => [s.id, s.cycle, s.day || 1]);
+    const v0 = v(await ls(pg, A_KEY));
+    const s = (await ls(pg, S_KEY)).find((x) => !(x.day > 1));
+    await put(pg, { [A_KEY]: [...(await ls(pg, A_KEY)), ap({ id: "d1", pid: s.regimenId, prot: s.regimenName, st: "efectuat", loc: 3 })] });
+    await step(pg, "5.");
+    await pg.fill("#cycle-number", "2");
+    await wait(pg, 900);
+    await generate(pg);
+    const S = await ls(pg, S_KEY), V = v(await ls(pg, A_KEY));
+    check("DAYSDONE: fișele ciclului 1 (zilele 1, 8, 15) rămân", s0.length === 3 && s0.every(([id, c]) => S.some((x) => x.id === id && x.cycle === c)) && S.length === 6, [s0, S.map((x) => [x.id, x.cycle, x.day])]);
+    check("DAYSDONE: vizitele ciclului 1 rămân", v0.length === 2 && v0.every((a) => V.some((b) => JSON.stringify(a) === JSON.stringify(b))), [v0, V]);
+    check("DAYSDONE: propunerea ciclului 2 rămâne", (await ls(pg, A_KEY)).some((a) => a.cn === 2 && !(a.zi > 1)), await ls(pg, A_KEY));
+  },
+  async FIXCNP(app) { // CNP greșit, corectat: programarea ia fișa nouă
+    const pg = app.page;
+    await put(pg, { [A_KEY]: [ap({ id: "a1", pid: "tc-adj", prot: "TC" })] });
+    await go(pg, "#/?regimen=tc-adj&appt=a1&cycle=1");
+    await fillPatient(pg);
+    await step(pg, "1.");
+    await pg.fill("#cnp", "1960515400013");
+    await wait(pg, 500);
+    await generate(pg);
+    await step(pg, "1.");
+    await pg.fill("#cnp", CNP_A);
+    await pg.fill("#weight", "60");
+    await wait(pg, 700);
+    await generate(pg);
+    const S = await ls(pg, S_KEY);
+    check("FIXCNP: o singură fișă, cu CNP-ul corect, legată", S.length === 1 && S[0].cnp === CNP_A && S[0].apptId === "a1" && +S[0].drugs[0].dose < 140, S.map((x) => [x.cnp, x.apptId, x.drugs[0].dose]));
+  },
+  async REOPEN2(app) { // aceeași programare, deschisă a doua oară
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    const s = (await ls(pg, S_KEY)).at(-1);
+    await newSheet(pg);
+    await put(pg, { [S_KEY]: [], [A_KEY]: [ap({ id: "a3", da: "2026-12-07", cn: 3, pid: s.regimenId, prot: s.regimenName })] });
+    const open = async () => {
+      const f = await sched(pg);
+      await card(pg, f, "2026-12-07", "Popescu");
+      await f.locator('button[data-a="calc"]').first().click();
+      await wait(pg, 1200);
+    };
+    await open();
+    await newSheet(pg);
+    await open();
+    await fillPatient(pg);
+    await generate(pg);
+    check("REOPEN2: ciclul, data și legătura programării", JSON.stringify(await brief(pg)) === JSON.stringify([["Popescu Ion", 3, "2026-12-07", "a3"]]), await brief(pg));
+  },
+  async HOMONYM(app) {
+    const pg = app.page;
+    await put(pg, { [P_KEY]: [{ ...MARIA, id: "1850101400011", cnp: "1850101400011", firstName: "Ion", lastName: "Popescu", sex: "male" }], [A_KEY]: [ap({ id: "h1", cn: 2, pid: "ac-t-neoadj" })] });
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    await go(pg, "#/programari");
+    await go(pg, "#/?regimen=ac-t-neoadj&appt=h1&cycle=2");
+    const p = (await form(pg)).patientData;
+    check("HOMONYM: la omonimi, formularul pornește gol", !p?.cnp && !p?.weight, p);
+  },
+  async LOCK(app) { // propunerea debifată nu reapare după reîncărcare
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await step(pg, "4.");
+    await pg.getByTestId("add-to-scheduler").first().click();
+    await generate(pg);
+    await wait(pg, 900);
+    await pg.reload();
+    await vault(pg);
+    await wait(pg, 1000);
+    await pg.getByRole("button", { name: "Reia datele" }).click();
+    await wait(pg, 1200);
+    check("LOCK: propunerea debifată nu reapare", (await ls(pg, A_KEY)).length === 0, await ls(pg, A_KEY));
+    await step(pg, "6.");
+    check("LOCK: fișa e la loc", /Popescu/.test(await pg.locator("#protocol-print").innerText()));
+  },
+  async PASTE(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await step(pg, "4.");
+    await pg.getByRole("button", { name: "Editează" }).first().click();
+    const f = pg.getByLabel(/Introduceți doza finală pentru/).last();
+    await f.fill("1.234,5");
+    await wait(pg, 200);
+    check("PASTE: „1.234,5” = 1234,5", Number(await f.inputValue()) === 1234.5, await f.inputValue());
+  },
+  async COMMA(app) { // grava 5
+    const pg = app.page;
+    await fillPatient(pg);
+    for (const [id, v] of [["weight", "72,5"], ["creatinine", "0,85"]]) {
+      await pg.fill("#" + id, "");
+      await pg.locator("#" + id).pressSequentially(v, { delay: 30 });
+    }
+    await wait(pg, 700);
+    const p = (await form(pg)).patientData;
+    check("COMMA: 72,5 kg și 0,85 mg/dL", p.weight === "72.5" && p.creatinine === "0.85", p);
+    await pg.fill("#creatinine", "12");
+    await wait(pg, 500);
+    const al = (await pg.locator("main [role=alert]").allInnerTexts()).join(" ");
+    check("COMMA: avertisment la creatinină 12", /renală/i.test(al), al);
+  },
+  async NAMES(app) {
+    const pg = app.page;
+    await pg.locator("#lastName").pressSequentially("Popescu Ionescu", { delay: 20 });
+    await pg.locator("#firstName").pressSequentially("Ana Maria", { delay: 20 });
+    await pg.locator("#foNumber").pressSequentially("FO 12", { delay: 20 });
+    await pg.locator("#foNumber").blur();
+    await wait(pg, 700);
+    const p = (await form(pg)).patientData;
+    check("NAMES: spațiu în nume și în F.O.", p.lastName === "Popescu Ionescu" && p.firstName === "Ana Maria" && p.foNumber === "FO 12", p);
+  },
+  async INTERVAL(app) { // grava 6
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=nccn-lung-met-003");
+    await step(pg, "4.");
+    const v = pg.locator("main input[type=radio]:visible, main [role=radio]:visible, main button[aria-pressed]:visible");
+    const next = async () => { await step(pg, "5."); await wait(pg, 900); return (await form(pg)).patientData?.nextCycleDate; };
+    await v.nth(0).click();
+    const a = await next();
+    await step(pg, "4.");
+    await v.nth(1).click();
+    const b = await next();
+    check("INTERVAL: 200 mg la 21 de zile, 400 mg la 42", a === "2026-12-25" && b === "2027-01-15", [a, b]);
+  },
+  async PHARMACY(app) { // grava 7 + PEV pe listă + română
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    const s = (await ls(pg, S_KEY)).at(-1);
+    await put(pg, {
+      [S_KEY]: [{ ...s, id: "old", apptId: undefined, treatmentDate: "2026-03-02", drugs: s.drugs.map((d) => ({ ...d, dose: "999" })) }],
+      [A_KEY]: [ap({ id: "a1", pid: s.regimenId, prot: s.regimenName }), ap({ id: "p9", cod: "Alt Pacient", ti: "12:00", pr: true })],
+    });
+    await go(pg, "#/programari");
+    const f = await sched(pg);
+    await card(pg, f, "2026-12-04", "Popescu");
+    await f.evaluate(() => { window.print = () => {}; });
+    check("PHARMACY: cardul spune „Fișă nesalvată”, cu data celei vechi", /Fișă nesalvată.*02\.03\.2026/.test(await f.locator("#ls").innerText()), await f.locator("#ls").innerText());
+    const list = async () => { await f.evaluate(() => document.getElementById("prf").click()); return f.evaluate(() => document.getElementById("prt").textContent); };
+    let t = await list();
+    check("PHARMACY: dozele fișei vechi nu se listează", !t.includes("999") && /02\.03\.2026/.test(t), t);
+    check("PHARMACY: anunță cura propusă, neconfirmată", /neconfirmată, nu este pe listă/.test(t), t);
+    await f.evaluate(() => document.getElementById("prtb").click());
+    t = await f.evaluate(() => document.getElementById("prt").textContent);
+    check("PRINTDAY: propunerea apare „de confirmat”", /de confirmat/.test(t), t);
+    await put(pg, { [S_KEY]: [{ ...s, id: "new", apptId: "a1", premeds: ["Dexametazonă 20 mg"] }] });
+    await wait(pg, 300);
+    t = await list();
+    check("PHARMACY: fișa bună, în română, cu premedicația", /148[.,]5 mg/.test(t) && /Ziua 1/.test(t) && /Dexametazonă/.test(t) && !/Day|saline|minutes|dextrose/i.test(t), t);
+  },
+  async PEVSTORED(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await step(pg, "3.");
+    await pg.locator("main button:visible").filter({ hasText: /^Adaugă PEV nou$/ }).first().click();
+    await wait(pg, 400);
+    await pg.getByText("Selectează medicamente pentru acest PEV...").first().click();
+    await wait(pg, 500);
+    const name = "Ondansetron";
+    await pg.getByPlaceholder("Caută medicament...").fill(name);
+    await wait(pg, 200);
+    await pg.getByText(name, { exact: true }).last().click();
+    await pg.keyboard.press("Escape");
+    await wait(pg, 500);
+    await generate(pg);
+    const s = (await ls(pg, S_KEY)).at(-1);
+    check("PEVSTORED: medicamentul din PEV ajunge pe lista pentru farmacie", s.premeds?.some((x) => x.includes(name.split(" ")[0])), [name, s.premeds]);
+  },
+  async STALE(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    await step(pg, "1.");
+    await pg.fill("#foNumber", "FO-2");
+    await wait(pg, 500);
+    await step(pg, "6.");
+    check("STALE: F.O. schimbat după generare: fișa veche nu se tipărește", await visible(pg, "sheet-stale"));
+    await step(pg, "1.");
+    await pg.fill("#foNumber", "FO-1");
+    await wait(pg, 500);
+    await step(pg, "3.");
+    await pg.locator("main button:visible").filter({ hasText: /^Adaugă PEV nou$/ }).first().click();
+    await wait(pg, 600);
+    await step(pg, "6.");
+    check("STALE: premedicație schimbată după generare", await visible(pg, "sheet-stale"));
+  },
+  async CARRIED(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await reduceFirst(pg, 25);
+    await step(pg, "5.");
+    await pg.fill("#cycle-number", "2");
+    await wait(pg, 700);
+    await step(pg, "4.");
+    check("CARRIED: reducerea de la alt ciclu e anunțată", await visible(pg, "dose-carried"));
+    if (await visible(pg, "dose-carried")) await pg.getByTestId("dose-carried-apply").click();
+    await wait(pg, 500);
+    await generate(pg);
+    const s = (await ls(pg, S_KEY)).at(-1);
+    check("CARRIED: aplicată, ajunge pe fișă (−25%)", s?.cycle === 2 && Math.abs(+s.drugs[0].dose - 89.1) < 0.2, s?.drugs?.map((d) => d.dose));
+  },
+  async NEVERTREATED(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await pg.getByTestId("save-patient").click();
+    await wait(pg, 500);
+    await pg.fill('[data-testid="patient-search-input"]', "Popescu");
+    await wait(pg, 400);
+    check("NEVERTREATED: apare în căutare imediat după „Salvează”", await visible(pg, "patient-result"));
+    await newSheet(pg);
+    await pick(pg, "Popescu");
+    await pg.getByTestId("confirm-patient-ok").click();
+    await wait(pg, 800);
+    check("NEVERTREATED: ciclul 1, nu 2", ((await form(pg)).patientData?.cycleNumber || 1) === 1, (await form(pg)).patientData);
+  },
+  async F5(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await wait(pg, 900);
+    await pg.reload();
+    await vault(pg);
+    await wait(pg, 1000);
+    const b = pg.getByRole("button", { name: "Reia datele" });
+    check("F5: formularul se oferă imediat", (await b.count()) === 1);
+    if (await b.count()) await b.click();
+    await wait(pg, 600);
+    check("F5: greutatea e la loc", (await pg.inputValue("#weight")) === "80");
+  },
+  async DELETEDPROPOSAL(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await generate(pg);
+    const n = (await ls(pg, A_KEY)).length;
+    await go(pg, "#/programari");
+    await put(pg, { [A_KEY]: [] });
+    await go(pg, "#/");
+    await wait(pg, 800);
+    check("DELETEDPROPOSAL: propunerea ștearsă nu reapare", n === 1 && (await ls(pg, A_KEY)).length === 0, [n, await ls(pg, A_KEY)]);
+  },
+  async FORM(app) { // „Anulează”, protocol necatalogat, sărbătoare
+    const pg = app.page;
+    await put(pg, { [A_KEY]: [ap({ id: "a1", prot: "Protocol vechi", pid: "ac-t-neoadj", cyn: 8 })] });
+    const f = await sched(pg);
+    await card(pg, f, "2026-12-04", "Popescu");
+    await f.locator('#ls button[data-a="ed"]').first().click();
+    await f.fill("#nt", "verificat");
+    await f.locator("#sv").click();
+    let L = await ls(pg, A_KEY);
+    check("FORM: editarea păstrează schema și totalul de cicluri", L[0].pid === "ac-t-neoadj" && L[0].cyn === 8 && L[0].nt === "verificat", L);
+    await f.locator('#ls button[data-a="ed"]').first().click();
+    await f.locator("#cx").click();
+    await f.locator("#ft").click();
+    await f.fill("#cod", "Alt Pacient");
+    await f.fill("#ti", "14:00");
+    await f.locator("#sv").click();
+    L = await ls(pg, A_KEY);
+    check("FORM: după „Anulează”, formularul nu suprascrie programarea", L.length === 2 && L.some((a) => a.id === "a1" && a.cod === "Popescu Ion"), L);
+    await f.locator("#add").click();
+    await f.fill("#cod", "Trei");
+    await f.fill("#da", "2026-12-25");
+    const n = app.dialogs.length;
+    await f.locator("#sv").click();
+    check("FORM: avertizează la sărbătoare legală", /Crăciun/.test(app.dialogs.slice(n).map((d) => d.message).join()), app.dialogs);
+  },
+  async UNDO(app) {
+    const pg = app.page;
+    await put(pg, { [A_KEY]: [ap({ id: "a1" })] });
+    const f = await sched(pg);
+    await card(pg, f, "2026-12-04", "Popescu");
+    await f.locator('#ls button[data-a="ok"]').first().click();
+    await wait(pg, 300);
+    // un coleg adaugă o programare în altă fereastră
+    const p2 = await app.ctx.newPage();
+    await p2.goto(pg.url().split("#")[0]);
+    await vault(p2);
+    await wait(p2, 800);
+    await put(p2, { [A_KEY]: [...(await ls(p2, A_KEY)), ap({ id: "c1", cod: "Coleg Unu", ti: "12:00" })] });
+    await wait(pg, 500);
+    await f.locator("#undo").click();
+    await wait(pg, 400);
+    const L = await ls(pg, A_KEY);
+    check("UNDO: „Revino” păstrează programarea colegului", L.length === 2 && L.find((a) => a.id === "a1").st === "programat", L);
+  },
+  async SERIES(app) {
+    const pg = app.page;
+    await put(pg, { [A_KEY]: [ap({ id: "a1", pid: "ac-t-neoadj", cyn: 4, iv: 21, st: "efectuat" }), ap({ id: "a2", pid: "ac-t-neoadj", cn: 2, da: "2026-12-28", pr: true })] });
+    const f = await sched(pg);
+    await card(pg, f, "2026-12-04", "Popescu");
+    await f.locator('#ls button[data-a="se"]').first().click();
+    check("SERIES: ciclul propus apare ca atare", /deja propus/.test(await f.locator("#srl").innerText()), await f.locator("#srl").innerText());
+    await f.locator("#srok").click();
+    const L = (await ls(pg, A_KEY)).map((a) => a.cn).sort();
+    check("SERIES: fiecare ciclu o singură dată", JSON.stringify(L) === "[1,2,3,4]", L);
+  },
+  async PRIOR(app) { // doza anterioară corectată nu revine la combinarea cu fișierul
+    const pg = app.page;
+    await put(pg, { [A_KEY]: [ap({ id: "a1" })] });
+    const f = await sched(pg);
+    await f.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+    await wait(pg, 500);
+    const setPrior = (v) => f.evaluate((v) => {
+      document.getElementById("cpn").value = "Popescu Ion";
+      document.getElementById("cpv").value = v;
+      document.getElementById("cpa").click();
+    }, v);
+    const prior = () => pg.evaluate(() => JSON.parse(localStorage.getItem("onco_programator_v1_prior") || localStorage.getItem(Object.keys(localStorage).find((k) => /prior/i.test(k) && !/mig/i.test(k))) || "{}"));
+    await setPrior("300,5");
+    const p1 = JSON.stringify(await prior());
+    check("PRIOR: virgula zecimală", /300\.5/.test(p1), p1);
+    await f.evaluate(() => { document.getElementById("bkd").open = true; document.getElementById("fnew").click(); });
+    await wait(pg, 1200);
+    const old = { data: app.vfile.data };
+    await setPrior("200");
+    await wait(pg, 1200);
+    // un coleg cu datele vechi rescrie fișierul: aici se combină automat
+    app.vfile.data = old.data;
+    app.vfile.mtime += 5000;
+    await f.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await wait(pg, 1800);
+    const p2 = JSON.stringify(await prior());
+    check("PRIOR: după combinare rămâne valoarea corectată", old.data.length > 50 && /200/.test(p2) && !/300/.test(p2), p2);
+  },
+};
+
+const only = (process.argv[3] || "").split(",").filter(Boolean);
+for (const [name, fn] of Object.entries(checks)) {
+  if (only.length && !only.includes(name)) continue;
+  let app;
+  app = await openApp(FILE, { fsMock: name === "PRIOR", frozen: name !== "PRIOR", onDialog: () => app?.answer });
+  app.answer = true;
+  await app.page.setViewportSize({ width: 1300, height: 1800 });
+  try {
+    await vault(app.page);
+    await wait(app.page, 800);
+    await fn(app);
+    check(`${name}: fără erori în pagină`, app.errors.length === 0, app.errors.join(" | "));
+  } catch (e) {
+    check(`${name}: scenariul a rulat până la capăt`, false, e.message.split("\n").slice(0, 5).join(" / "));
+  }
+  await app.close();
+}
+console.log(failures ? `${failures} verificări eșuate` : "Toate verificările au trecut");
+process.exit(failures ? 1 : 0);

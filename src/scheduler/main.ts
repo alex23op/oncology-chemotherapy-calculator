@@ -3,7 +3,11 @@
 import { cleanHistory, LUNI, ZILE, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, dueList, analysisAlerts, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, describeChange, pushUndo, backupStatus, dayAppts, RE_DATE, RE_TIME, normalizeAppts, TOX, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory } from "./logic";
 import { loadPatients, savePatients, mergePatients } from "./patients";
 import type { Appt } from "@/core/appointments";
-import { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, saveSheets, mergeSheets } from "./sheets";
+import { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets } from "./sheets";
+import { cleanTS, flatExtras, mergeStamped, undoChange } from "./merge";
+import { holiday } from "@/core/appointments";
+import { sameCureDate } from "@/core/sheets";
+import { normalizeDecimal } from "@/core/text";
 import { ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp, multiAnthraText } from "./cumulative";
 
 var KEY = "onco_programator_v1";
@@ -32,16 +36,21 @@ function logH(a, text) {
   saveHL();
 }
 var UD = [];
+// Auditul 2 (N6, 23.12.2026): „Revino” anulează doar modificarea făcută aici, nu tot ce s-a întâmplat de
+// atunci. `snap` = starea dinainte, `after` = starea de după modificare (completată la prima salvare).
+var stateJson = function() {
+  return JSON.stringify({ A, B: BL });
+};
 function snapPush(label) {
-  UD = pushUndo(UD, { label, snap: JSON.stringify({ A, B: BL }) });
+  UD = pushUndo(UD, { label, snap: stateJson(), after: null });
 }
 function undoLast() {
   var it = UD[UD.length - 1];
   if (!it) return;
   UD = UD.slice(0, -1);
-  var d = JSON.parse(it.snap);
-  A = d.A;
-  BL = d.B;
+  var r = undoChange(JSON.parse(it.snap), JSON.parse(it.after || stateJson()), { A, B: BL });
+  A = r.A;
+  BL = r.B;
   saveBL();
   save();
   render();
@@ -164,6 +173,7 @@ function baseline() {
   var prev = BASEV;
   BASE = {};
   BASEV = {};
+  BASEX = extras();
   A.forEach(function(a) {
     BASE[a.id] = stable(a);
     BASEV[a.id] = Math.max(+a.v || 0, prev[a.id] || 0);
@@ -171,7 +181,30 @@ function baseline() {
 }
 // M7 (etapa 4): fiecare modificare crește versiunea programării (`v`); la combinare câștigă versiunea
 // mai mare, nu ceasul calculatorului. Momentul (`upd`) rămâne pentru datele vechi și la egalitate.
+// Auditul 2 (N7): momentul modificării dozelor anterioare, limitelor și zilelor blocate, ca la combinare
+// să rămână varianta mai nouă, iar ce s-a șters să rămână șters (înainte câștiga mereu fișierul).
+var TS_KEY = KEY + "_ts", BASEX = {};
+function readTS() {
+  return cleanTS(lsGet(TS_KEY, {}));
+}
+function extras() {
+  return flatExtras(lsGet(PRIOR_KEY, {}), lsGet(LIM_KEY, {}), BL);
+}
+function stampExtras(now) {
+  var cur = extras(), T = readTS(), n = 0;
+  Object.keys(Object.assign({}, BASEX, cur)).forEach(function(k) {
+    if (JSON.stringify(cur[k]) !== JSON.stringify(BASEX[k])) {
+      T[k] = now;
+      n++;
+    }
+  });
+  if (n) try {
+    localStorage.setItem(TS_KEY, JSON.stringify(T));
+  } catch (e) {
+  }
+}
 function stamp() {
+  stampExtras(Date.now());
   var now = Date.now(), seen = {}, changed = false;
   A.forEach(function(a) {
     seen[a.id] = 1;
@@ -195,6 +228,8 @@ function stamp() {
 }
 function save() {
   stamp();
+  var u = UD[UD.length - 1];
+  if (u && !u.after) u.after = stateJson();
   try {
     localStorage.setItem(KEY, JSON.stringify(A));
     localStorage.setItem(CK, $("cap").value);
@@ -219,8 +254,10 @@ function card(a) {
 }
 function sheetLine(a) {
   if (a.tip !== "Cur\u0103") return "";
-  var sh = matchSheet(loadSheets(), a);
-  return '<div class="mu">' + (sh ? "Fi\u0219\u0103 salvat\u0103: " + esc(sh.regimenName) + ", ciclul " + esc(sh.cycle) + (sh.weak ? ", asociat\u0103 dup\u0103 nume \u2013 verific\u0103 pacientul" : "") + (sh.mismatch ? " \u2013 <b>\u26A0 pe numele \u201E" + esc(sh.fullName) + "\u201D</b>" : "") + " (" + fmtTs(sh.savedAt) + ")" : "Fi\u0219\u0103 nesalvat\u0103 \u2013 deschide calculatorul pentru a o genera") + "</div>";
+  var sh = matchSheet(loadSheets(), a), of = sh && RE_DATE.test(String(sh.treatmentDate || "")) ? " din " + fmtY(sh.treatmentDate) : "";
+  // Auditul 2 (N4): fișa altei cure (aceeași schemă și același ciclu, la altă dată) nu e fișa acesteia
+  if (sh && sh.far) return '<div class="mu">Fi\u0219\u0103 nesalvat\u0103 \u2013 deschide calculatorul pentru a o genera (exist\u0103 doar o fi\u0219\u0103 veche' + of + ")</div>";
+  return '<div class="mu">' + (sh ? "Fi\u0219\u0103 salvat\u0103: " + esc(sh.regimenName) + ", ciclul " + esc(sh.cycle) + (sh.moved ? of + " \u2013 <b>\u26A0 programarea a fost mutat\u0103; verific\u0103 dozele</b>" : "") + (sh.weak ? of + ", asociat\u0103 dup\u0103 nume \u2013 verific\u0103 pacientul" : "") + (sh.mismatch ? " \u2013 <b>\u26A0 pe numele \u201E" + esc(sh.fullName) + "\u201D</b>" : "") + " (" + fmtTs(sh.savedAt) + ")" : "Fi\u0219\u0103 nesalvat\u0103 \u2013 deschide calculatorul pentru a o genera") + "</div>";
 }
 function histBox(a) {
   var L = historyFor(HL, a.id);
@@ -511,7 +548,7 @@ function renderCum() {
   var L = lsGet(LIM_KEY, {}), P = lsGet(PRIOR_KEY, {});
   $("cuml").innerHTML = ANTHRA.map(function(x) {
     var d = effectiveLimit(x.key, {});
-    return "<div><label>" + esc(x.label) + (d ? " (aplica\u021Bie: " + d + ")" : " (f\u0103r\u0103 limit\u0103 \xEEn aplica\u021Bie)") + '</label><input type="number" min="0" step="1" data-lim="' + x.key + '" value="' + esc(Object.prototype.hasOwnProperty.call(L, x.key) ? L[x.key] : "") + '"></div>';
+    return "<div><label>" + esc(x.label) + (d ? " (aplica\u021Bie: " + d + ")" : " (f\u0103r\u0103 limit\u0103 \xEEn aplica\u021Bie)") + '</label><input type="text" inputmode="decimal" data-lim="' + x.key + '" value="' + esc(Object.prototype.hasOwnProperty.call(L, x.key) ? L[x.key] : "") + '"></div>';
   }).join("");
   $("cpk").innerHTML = ANTHRA.map(function(x) {
     return '<option value="' + x.key + '">' + esc(x.label) + "</option>";
@@ -547,17 +584,20 @@ $("cuml").onchange = function(e) {
   var i = tgt(e);
   if (!i.dataset.lim) return;
   var L = lsGet(LIM_KEY, {});
-  if (i.value === "") delete L[i.dataset.lim];
-  else L[i.dataset.lim] = Math.max(0, +i.value || 0);
+  var lv = normalizeDecimal(i.value);
+  i.value = lv;
+  if (lv === "") delete L[i.dataset.lim];
+  else L[i.dataset.lim] = +lv;
   try {
     localStorage.setItem(LIM_KEY, JSON.stringify(L));
   } catch (x) {
   }
+  save();
   render();
 };
 $("cpa").onclick = function() {
-  var raw = $("cpn").value.trim(), n = pk(raw), v = +$("cpv").value;
-  if (!n || !(v >= 0) || $("cpv").value === "") {
+  var raw = $("cpn").value.trim(), n = pk(raw), v = +normalizeDecimal($("cpv").value);
+  if (!n || !(v >= 0) || normalizeDecimal($("cpv").value) === "") {
     alert("Completeaz\u0103 pacientul \u0219i doza anterioar\u0103 (mg/m\xB2; bleomicin\u0103: unit\u0103\u021Bi).");
     return;
   }
@@ -742,6 +782,8 @@ $("add").onclick = function() {
   openForm(null);
 };
 $("cx").onclick = function() {
+  // Auditul 2 (N9): formularul uită programarea editată; altfel, redeschis din titlu, o suprascria
+  openForm(null);
   $("fb").open = false;
 };
 $("cap").onchange = function() {
@@ -772,6 +814,10 @@ $("sv").onclick = function() {
     if (cr) {
       o.pid = cr.id;
       o.cyn = /^\d+$/.test(cr.cy) && +cr.cy < 100 ? +cr.cy : 0;
+    } else if (old && old.prot === o.prot && old.pid) {
+      // Auditul 2 (N19): protocol neschimbat (nume vechi sau completat de mână): rămâne legat de schemă
+      o.pid = old.pid;
+      o.cyn = old.cyn || 0;
     } else {
       o.cyn = 0;
     }
@@ -808,6 +854,8 @@ $("sv").onclick = function() {
   }
   if (tip === "Imagistic\u0103") o.rv = +$("rv").value;
   if (actv && isBl(o.da) && !confirm("Ziua este blocat\u0103" + (blAt(o.da).m ? " (" + blAt(o.da).m + ")" : "") + ". Programezi oricum?")) return;
+  var hol = holiday(o.da);
+  if (actv && hol && !isBl(o.da) && (!old || old.da !== o.da) && !confirm(fmtY(o.da) + " este s\u0103rb\u0103toare legal\u0103 (" + hol + "). Programezi oricum?")) return;
   var s = mins(o.ti);
   if (actv && A.some(function(a) {
     return pk(a.cod) === pk(o.cod) && overlaps(o, a);
@@ -820,8 +868,9 @@ $("sv").onclick = function() {
   else A.push(o);
   logH(o, old ? describeChange(old, o) || "salvat f\u0103r\u0103 modific\u0103ri" : "programare creat\u0103 (" + fmtY(o.da) + " " + o.ti + (o.cn ? ", ciclul " + o.cn : "") + ")");
   save();
-  $("fb").open = false;
   setSel(o.da);
+  openForm(null);
+  $("fb").open = false;
 };
 $("ls").onclick = function(e) {
   var b = tgt(e).closest<HTMLElement>("button");
@@ -911,9 +960,11 @@ $("fl").onchange = function() {
       snap(true);
       snapPush("import");
       // M3 (etapa 4): dacă importul eșuează la jumătate, datele revin la cele dinainte
-      var before = backupState();
+      var before = backupState(), ex0 = extras();
       try {
         setData(d);
+        // importul e o modificare de acum: la combinarea cu fișierul de date nu e dat înapoi
+        BASEX = ex0;
       } catch (x) {
         restoreState(before);
         throw x;
@@ -1022,7 +1073,7 @@ function fs(t, bad?) {
   $("fst").style.color = bad ? "var(--rd)" : "";
 }
 function payload() {
-  return JSON.stringify({ v: 1, cap: N(), P: UP, B: BL, U: $("cu").value.trim(), H: HL, L: lsGet(LIM_KEY, {}), R: lsGet(PRIOR_KEY, {}), S: loadSheets(), Q: loadPatients(), X: DL, A }, null, 1);
+  return JSON.stringify({ v: 1, cap: N(), P: UP, B: BL, U: $("cu").value.trim(), H: HL, L: lsGet(LIM_KEY, {}), R: lsGet(PRIOR_KEY, {}), S: loadSheets(), Q: loadPatients(), X: DL, ...(Object.keys(readTS()).length ? { T: readTS() } : {}), A }, null, 1);
 }
 function cleanBlocks(B) {
   return (Array.isArray(B) ? B : []).filter(function(r) {
@@ -1056,7 +1107,7 @@ function cleanPrior(R) {
 // Starea programatorului (pentru importul care eșuează la jumătate: M3).
 function backupState() {
   var o = {};
-  [KEY, KEY + "_hist", KEY + "_b", KEY + "_del", KEY + "_p", CK, LIM_KEY, PRIOR_KEY].forEach(function(k) {
+  [KEY, KEY + "_hist", KEY + "_b", KEY + "_del", KEY + "_p", CK, LIM_KEY, PRIOR_KEY, TS_KEY].forEach(function(k) {
     o[k] = localStorage.getItem(k);
   });
   return { ls: o, A: A.slice(), HL: HL.slice(), BL: BL.slice(), UP: UP.slice(), DL: DL.slice(), cap: $("cap").value };
@@ -1120,6 +1171,10 @@ function setData(d) {
     saveCU();
   }
   if (d && Array.isArray(d.X)) addDead(d.X);
+  if (d && !Array.isArray(d)) try {
+    localStorage.setItem(TS_KEY, JSON.stringify(cleanTS(d.T)));
+  } catch (x) {
+  }
   mergeExtras(d);
   baseline();
 }
@@ -1256,36 +1311,27 @@ function askMerge(info, fileName) {
 function mergeAll(d, inc) {
   if (d && Array.isArray(d.X)) addDead(d.X);
   A = mergeAppts(A, inc, "incoming", deadMap());
-  if (d && Array.isArray(d.B)) {
-    var seen = {};
-    BL = BL.concat(cleanBlocks(d.B)).filter(function(x) {
-      var q = JSON.stringify(x);
-      if (seen[q]) return false;
-      seen[q] = 1;
-      return true;
-    });
-    saveBL();
-  }
   if (d && Array.isArray(d.H)) {
     HL = mergeHistory(HL, cleanHistory(d.H));
     saveHL();
   }
-  if (d && d.R && typeof d.R === "object") {
-    var P = lsGet(PRIOR_KEY, {});
-    var R0 = cleanPrior(d.R);
-    Object.keys(R0).forEach(function(pn) {
-      P[pn] = Object.assign({}, P[pn] || {}, R0[pn]);
-    });
+  if (d && !Array.isArray(d)) {
+    var m = mergeStamped(extras(), readTS(), flatExtras(cleanPrior(d.R), cleanLimits(d.L), Array.isArray(d.B) ? cleanBlocks(d.B) : []), cleanTS(d.T));
+    BL = m.B;
+    saveBL();
     try {
-      localStorage.setItem(PRIOR_KEY, JSON.stringify(P));
+      localStorage.setItem(PRIOR_KEY, JSON.stringify(m.R));
+      localStorage.setItem(LIM_KEY, JSON.stringify(m.L));
+      if (Object.keys(m.T).length) localStorage.setItem(TS_KEY, JSON.stringify(m.T));
     } catch (e) {
     }
-  }
-  if (d && d.L && typeof d.L === "object") {
-    var L = Object.assign({}, lsGet(LIM_KEY, {}), cleanLimits(d.L));
-    try {
-      localStorage.setItem(LIM_KEY, JSON.stringify(L));
-    } catch (e) {
+    if (m.unclear.length) {
+      var ut = m.unclear.map(function(x) {
+        return priorLabel(x.pn) + ", " + x.drug + ": aici " + x.kept + ", \xEEn fi\u0219ier " + x.other;
+      }).join("; ");
+      setTimeout(function() {
+        alert("Doza anterioar\u0103 difer\u0103 \xEEn fi\u0219ierul de date, scris cu o versiune mai veche (" + ut + "). S-a p\u0103strat valoarea de aici. Verifica\u021Bi-o \xEEn \u201EDoze cumulative\u201D.");
+      }, 0);
     }
   }
   mergeExtras(d);
@@ -1351,7 +1397,7 @@ function fileLoad(auto?) {
         mergeExtras(d);
         return fin("Conectat la " + FH.name + ": fișierul a fost actualizat cu datele din browser");
       }
-      snapPush("Înainte de combinare");
+      // fără „Revino”: ar șterge și din fișier programările colegilor; rămâne copia de siguranță
       snap(true);
       mergeAll(d, inc);
       return fin("Conectat la " + FH.name + ": datele au fost combinate");
@@ -1579,7 +1625,7 @@ $("prtb").onclick = function() {
       }).map(function(x) {
         return x.n;
       });
-      h += "<tr><td>" + a.ti + "\u2013" + endT(a) + "</td><td>" + (a.tip === "Cur\u0103" ? "Pat " + (a.loc || "\u2013") : esc(a.tip)) + "</td><td>" + esc(a.cod) + "</td><td>" + (a.tip === "Cur\u0103" ? esc((a.prot || a.trat || "") + (a.cn ? " \xB7 C" + a.cn + (a.cyn ? "/" + a.cyn : "") + (a.zi > 1 ? " Z" + a.zi : "") : "")) : "") + "</td><td>" + a.dur + " min</td><td>" + (a.an && a.an.length ? ms.length ? "lips\u0103: " + esc(ms.join(", ")) : "complete" : "\u2013") + "</td><td>" + esc(ST[a.st] || a.st) + "</td><td>" + esc((a.mo ? a.mo + ". " : "") + (a.nt || "")) + "</td></tr>";
+      h += "<tr><td>" + a.ti + "\u2013" + endT(a) + "</td><td>" + (a.tip === "Cur\u0103" ? "Pat " + (a.loc || "\u2013") : esc(a.tip)) + "</td><td>" + esc(a.cod) + "</td><td>" + (a.tip === "Cur\u0103" ? esc((a.prot || a.trat || "") + (a.cn ? " \xB7 C" + a.cn + (a.cyn ? "/" + a.cyn : "") + (a.zi > 1 ? " Z" + a.zi : "") : "")) : "") + "</td><td>" + a.dur + " min</td><td>" + (a.an && a.an.length ? ms.length ? "lips\u0103: " + esc(ms.join(", ")) : "complete" : "\u2013") + "</td><td>" + esc(isProposed(a) ? "de confirmat" : ST[a.st] || a.st) + "</td><td>" + esc((a.mo ? a.mo + ". " : "") + (a.nt || "")) + "</td></tr>";
     });
     h += "</table>";
   }
@@ -1829,7 +1875,7 @@ function proposeNext(a, target?) {
   if (sl) {
     $("ti").value = sl.ti;
     bedOpts(sl.loc);
-    $("fnote").innerHTML = "<b>Propunere:</b> " + ZILE[((/* @__PURE__ */ new Date(sl.da + "T00:00:00")).getDay() + 6) % 7] + " " + fmtY(sl.da) + ", ora " + sl.ti + ", Pat " + sl.loc + (sl.da === t ? " (la intervalul schemei)" : " (scaden\u021Ba era " + fmtY(t) + "; prima zi cu loc liber, f\u0103r\u0103 weekend \u0219i zile blocate)") + ". Verific\u0103 \u0219i apas\u0103 Salveaz\u0103.";
+    $("fnote").innerHTML = "<b>Propunere:</b> " + ZILE[((/* @__PURE__ */ new Date(sl.da + "T00:00:00")).getDay() + 6) % 7] + " " + fmtY(sl.da) + ", ora " + sl.ti + ", Pat " + sl.loc + (sl.da === t ? " (la intervalul schemei)" : " (scaden\u021Ba era " + fmtY(t) + "; prima zi cu loc liber, f\u0103r\u0103 weekend, s\u0103rb\u0103tori \u0219i zile blocate)") + ". Verific\u0103 \u0219i apas\u0103 Salveaz\u0103.";
   } else $("fnote").innerHTML = "<b>Nu s-a g\u0103sit loc</b> \xEEn 14 zile dup\u0103 " + fmtY(t) + ". Alege manual data.";
 }
 var SR = null;
@@ -1849,15 +1895,15 @@ function openSeries(a) {
 }
 function seriesPlan() {
   var tot = Math.max(SR.a.cn + 1, Math.min(60, +$("srt").value || SR.a.cn + 1)), iv = Math.max(1, +$("sri").value || 21);
-  return planSeries(A, Object.assign({}, SR.a, { iv }), tot, { beds: N(), blocks: BL, today: today(), nowMin: (/* @__PURE__ */ new Date()).getHours() * 60 + (/* @__PURE__ */ new Date()).getMinutes(), newId: function() {
+  return planSeries(A, Object.assign({}, SR.a, { iv }), tot, { skipExisting: true, beds: N(), blocks: BL, today: today(), nowMin: (/* @__PURE__ */ new Date()).getHours() * 60 + (/* @__PURE__ */ new Date()).getMinutes(), newId: function() {
     return newId();
   } });
 }
 function seriesList() {
   SR.plan = seriesPlan();
   $("srl").innerHTML = "<table><tr><th></th><th>Ciclul</th><th>Data</th><th>Ora</th><th>Pat</th><th></th></tr>" + SR.plan.map(function(x, i) {
+    if (x.exists) return "<tr><td></td><td>" + x.cn + "</td><td>" + ZILE[((/* @__PURE__ */ new Date(x.exists.da + "T00:00:00")).getDay() + 6) % 7].slice(0, 3) + " " + fmtY(x.exists.da) + "</td><td>" + x.exists.ti + "</td><td>" + (x.exists.loc || "") + '</td><td class="mu">' + (isProposed(x.exists) ? "deja propus, de confirmat" : "deja programat") + "</td></tr>";
     if (!x.appt) return "<tr><td></td><td>" + x.cn + '</td><td colspan="4" class="rd">Nu s-a g\u0103sit loc liber \xEEn 14 zile \u2013 programeaz\u0103 manual</td></tr>';
-    var t0 = addD(i ? SR.plan[i - 1].appt.da : SR.a.da, Math.max(1, +$("sri").value || 21));
     return '<tr><td><input type="checkbox" data-i="' + i + '" checked></td><td>' + x.cn + "</td><td>" + ZILE[((/* @__PURE__ */ new Date(x.appt.da + "T00:00:00")).getDay() + 6) % 7].slice(0, 3) + " " + fmtY(x.appt.da) + "</td><td>" + x.appt.ti + "</td><td>" + x.appt.loc + '</td><td class="mu">' + (x.late ? "întârziere " + (x.late.days + x.slot.shift) + " zile (scadența " + fmtY(x.late.due) + ")" : x.slot.shift ? "+" + x.slot.shift + " zile" : "") + "</td></tr>";
   }).join("") + "</table>";
 }
@@ -1900,8 +1946,11 @@ $("hsd").ontoggle = function() {
   if ((this as El).open) listHist();
 };
 $("prf").onclick = function() {
-  var rows = pharmacyRows(A, loadSheets(), sel), h = "<h2>List\u0103 pentru farmacie \u2013 " + ZILE[((/* @__PURE__ */ new Date(sel + "T00:00:00")).getDay() + 6) % 7] + ", " + fmtY(sel) + "</h2>";
+  var rows = pharmacyRows(A, loadSheets(), sel), unconf = A.filter(function(a) {
+    return a.da === sel && a.tip === "Cur\u0103" && isProposed(a);
+  }).length, h = "<h2>List\u0103 pentru farmacie \u2013 " + ZILE[((/* @__PURE__ */ new Date(sel + "T00:00:00")).getDay() + 6) % 7] + ", " + fmtY(sel) + "</h2>";
   if (!rows.length) h += "<p>Nicio cur\u0103 programat\u0103 \xEEn aceast\u0103 zi.</p>";
+  if (unconf) h += "<p><b>\u26A0 " + (unconf === 1 ? "O cur\u0103 propus\u0103, neconfirmat\u0103, nu este" : unconf + " cure propuse, neconfirmate, nu sunt") + " pe list\u0103.</b> Confirm\u0103 program\u0103rile \xEEn programator.</p>";
   rows.forEach(function(r) {
     var a = r.appt, sh = r.sheet;
     h += '<h3 style="margin:12px 0 4px;font-size:14px">' + a.ti + " \xB7 Pat " + (a.loc || "\u2013") + " \xB7 " + esc(a.cod) + " \xB7 " + esc(a.prot || a.trat || "") + (sh && pk(sh.regimenName) !== pk(a.prot || "") ? " \xB7 fi\u0219\u0103: " + esc(sh.regimenName) : "") + (a.cn ? " \xB7 ciclul " + a.cn + (a.cyn ? "/" + a.cyn : "") : "") + "</h3>";
@@ -1910,11 +1959,22 @@ $("prf").onclick = function() {
       h += "<p><b>\u26A0 Fi\u0219\u0103 nesalvat\u0103.</b> Genereaz\u0103 fi\u0219a \xEEn calculator pentru aceast\u0103 programare.</p>";
       return;
     }
+    // Auditul 2 (N4): dozele unei cure vechi nu ajung pe lista de preparat
+    if (sh.far) {
+      h += "<p><b>\u26A0 Fi\u0219\u0103 nesalvat\u0103 pentru aceast\u0103 cur\u0103.</b> Exist\u0103 doar o fi\u0219\u0103 veche" + (RE_DATE.test(String(sh.treatmentDate || "")) ? " (din " + fmtY(sh.treatmentDate) + ")" : "") + ", ale c\u0103rei doze nu se listeaz\u0103. Genereaz\u0103 fi\u0219a \xEEn calculator pentru aceast\u0103 programare.</p>";
+      return;
+    }
+    var newer = loadSheets().filter(function(x) {
+      return x.id !== sh.id && x.savedAt > sh.savedAt && pk(x.fullName) === pk(sh.fullName) && x.regimenId === sh.regimenId && x.cycle === sh.cycle && (+x.day || 1) === (+sh.day || 1) && sameCureDate(x.treatmentDate, sh.treatmentDate);
+    })[0];
+    if (newer) h += "<p><b>\u26A0 Exist\u0103 o fi\u0219\u0103 mai nou\u0103 pentru acest pacient \u0219i ciclu" + (newer.cnp !== sh.cnp ? ", cu alt CNP (" + esc(newer.cnp || "f\u0103r\u0103") + ")" : "") + ". NU PREPARA\u021AI \xEEnainte de a verifica dozele cu medicul.</b></p>";
+    if (sh.moved) h += "<p><b>\u26A0 Fi\u0219a este din " + fmtY(sh.treatmentDate) + ", iar programarea din " + fmtY(a.da) + ". Confirma\u021Bi dozele cu medicul \xEEnainte de preparare.</b></p>";
     if (sh.mismatch) h += "<p><b>\u26A0 FI\u0218A LEGAT\u0102 DE ACEAST\u0102 PROGRAMARE ESTE PE NUMELE \u201E" + esc(sh.fullName) + "\u201D. NU PREPARA\u021AI \xEEnainte de a verifica identitatea pacientului.</b></p>";
-    if (sh.weak) h += "<p><b>\u26A0 Fi\u0219\u0103 asociat\u0103 dup\u0103 nume, nu direct din programare. Verific\u0103 identitatea pacientului (CNP) \xEEnainte de preparare.</b></p>";
+    if (sh.weak) h += "<p><b>\u26A0 Fi\u0219\u0103 asociat\u0103 dup\u0103 nume, nu direct din programare. Verific\u0103 identitatea pacientului (CNP) \xEEnainte de preparare." + (RE_DATE.test(String(sh.treatmentDate || "")) ? " Data fi\u0219ei: " + fmtY(sh.treatmentDate) + "." : "") + "</b></p>";
     if (sh.cycle !== a.cn && a.cn) h += "<p><b>\u26A0 Fi\u0219a e pentru ciclul " + esc(sh.cycle) + ", programarea este pentru ciclul " + a.cn + ".</b></p>";
     h += "<table><tr><th>Medicament</th><th>Doz\u0103</th><th>Doz\u0103 schem\u0103</th><th>Solvent</th><th>Durat\u0103</th><th>Ziua</th></tr>" + sh.drugs.map(function(d) {
-      return "<tr><td>" + esc(d.name) + "</td><td>" + esc(d.dose) + " " + esc(d.unit) + "</td><td>" + esc(d.schemeDose) + "</td><td>" + esc(d.solvent || (d.volume ? "" : "\u2013")) + (d.volume ? " " + esc(d.volume) + " mL" : "") + "</td><td>" + esc(d.duration) + "</td><td>" + esc(d.day) + "</td></tr>";
+      var x = pharmacyDrug(d);
+      return "<tr><td>" + esc(x.name) + "</td><td>" + esc(x.dose) + "</td><td>" + esc(x.schemeDose) + "</td><td>" + esc(x.solvent) + "</td><td>" + esc(x.duration) + "</td><td>" + esc(x.day) + "</td></tr>";
     }).join("") + "</table>";
     if (Array.isArray(sh.premeds) && sh.premeds.length) h += "<p>Premedica\u021Bie: " + sh.premeds.map(esc).join("; ") + "</p>";
   });
@@ -1944,12 +2004,16 @@ window.addEventListener("storage", function(e) {
       A = normalizeAppts(JSON.parse(e.newValue || "[]")).ok;
       baseline();
     } else if (e.key === KEY + "_hist") HL = cleanHistory(JSON.parse(e.newValue || "[]"));
-    else if (e.key === KEY + "_b") BL = cleanBlocks(JSON.parse(e.newValue || "[]"));
+    else if (e.key === KEY + "_b") {
+      BL = cleanBlocks(JSON.parse(e.newValue || "[]"));
+      BASEX = extras();
+    }
     else if (e.key === KEY + "_del") DL = JSON.parse(e.newValue || "[]") || [];
     else if (e.key === KEY + "_lb") LB = +e.newValue || LB;
     else if (e.key === CK) {
       if (e.newValue) $("cap").value = e.newValue;
-    } else if (e.key !== LIM_KEY && e.key !== PRIOR_KEY && e.key !== SHEETS_KEY) return;
+    } else if (e.key === LIM_KEY || e.key === PRIOR_KEY) BASEX = extras();
+    else if (e.key !== SHEETS_KEY) return;
   } catch (x) {
     return;
   }

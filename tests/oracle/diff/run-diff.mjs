@@ -65,9 +65,11 @@ const saver = await page.evaluate(() => {
     const appt = pick([undefined, "a1", "a2"]), now = 1764835200000 + i * pick([0, 1]);
     let k = i;
     Math.random = () => ((k * 9301 + 49297) % 233280) / 233280;
-    const ro = O.P$(src, appt, a.st, now);
-    k = i;
+    // auditul 2 (N8): fișa refăcută fără legătură păstrează programarea celei înlocuite; versiunea
+    // veche primește aceeași programare, ca restul să se compare exact
     const rc = save(src, appt, b.st, now);
+    k = i;
+    const ro = O.P$(src, rc.apptId, a.st, now);
     Math.random = keep;
     n++;
     if (JSON.stringify(ro) !== JSON.stringify(rc) || a.m.onco_sheets_v1 !== b.m.onco_sheets_v1) bad++;

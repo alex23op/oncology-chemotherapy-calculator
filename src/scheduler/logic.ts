@@ -111,11 +111,19 @@ function planSeries(all, last, total, o) {
   const out = [];
   let prev = last;
   for (let cn = (last.cn || 0) + 1; cn <= total; cn++) {
+    // Auditul 2 (N10): ciclul deja programat (de obicei propus de calculator) nu se mai dublează;
+    // următoarele se socotesc de la el
+    const exists = o.skipExisting && work.find((a) => a.tip === "Cură" && a.cn === cn && !(a.zi > 1) && act(a) && a.da > last.da && pk(a.cod) === pk(last.cod) && (last.pid ? a.pid === last.pid : pk(a.prot) === pk(last.prot)));
+    if (exists) {
+      out.push({ cn, appt: null, slot: null, exists });
+      prev = { ...exists, iv: last.iv };
+      continue;
+    }
     // O3 (etapa 3): cu o.today, un ciclu nu se propune în trecut: cel mult devreme azi, iar
     // următoarele se calculează de la el; întârzierea față de scadență se întoarce în `late`.
     const due = nextTarget(prev);
     const target = o.today && due < o.today ? o.today : due;
-    const q = { target, ti: last.ti, dur: last.dur, cod: last.cod, beds: o.beds, blocks: o.blocks, skipWeekends: o.skipWeekends };
+    const q = { target, ti: last.ti, dur: last.dur, cod: last.cod, beds: o.beds, blocks: o.blocks, skipWeekends: o.skipWeekends, skipHolidays: o.skipHolidays };
     // azi: doar ore care n-au trecut (o.nowMin, minutele de la miezul nopții); altfel de mâine
     let slot = null;
     if (o.today && target === o.today && o.nowMin != null) {

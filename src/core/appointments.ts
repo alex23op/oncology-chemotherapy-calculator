@@ -111,6 +111,42 @@ export const weekend = (day: string) => {
   return d === 0 || d === 6;
 };
 
+/** Paștele ortodox (calendarul iulian, trecut pe stil nou; 1900–2099). */
+export function orthodoxEaster(y: number): string {
+  const d = (19 * (y % 19) + 15) % 30;
+  const e = (2 * (y % 4) + 4 * (y % 7) - d + 34) % 7;
+  const n = d + e + 114;
+  return addDays(iso(y, Math.floor(n / 31) - 1, (n % 31) + 1), 13);
+}
+/** Sărbătorile legale din România (auditul 2, 23.12.2026): numele sărbătorii sau null. */
+export function holiday(day: string): string | null {
+  const fixed: Record<string, string> = {
+    "01-01": "Anul Nou",
+    "01-02": "Anul Nou",
+    "01-06": "Boboteaza",
+    "01-07": "Sf. Ioan",
+    "01-24": "Ziua Unirii",
+    "05-01": "Ziua Muncii",
+    "06-01": "Ziua Copilului",
+    "08-15": "Adormirea Maicii Domnului",
+    "11-30": "Sf. Andrei",
+    "12-01": "Ziua Națională",
+    "12-25": "Crăciunul",
+    "12-26": "Crăciunul",
+  };
+  const f = fixed[day.slice(5)];
+  if (f) return f;
+  const easter = orthodoxEaster(+day.slice(0, 4));
+  const moving: [number, string][] = [
+    [-2, "Vinerea Mare"],
+    [0, "Paștele"],
+    [1, "Paștele"],
+    [49, "Rusaliile"],
+    [50, "Rusaliile"],
+  ];
+  return moving.find(([n]) => addDays(easter, n) === day)?.[1] ?? null;
+}
+
 export interface SlotQuery {
   target: string;
   ti: string;
@@ -119,6 +155,8 @@ export interface SlotQuery {
   beds: number;
   blocks?: { a: string; b: string }[];
   skipWeekends?: boolean;
+  /** sare peste sărbătorile legale (implicit da) */
+  skipHolidays?: boolean;
   openMin?: number;
   closeMin?: number;
   maxShift?: number;
@@ -136,7 +174,7 @@ export function findSlot(list: Appt[], q: SlotQuery): { da: string; ti: string; 
   const hhmm = (m: number) => two(Math.floor(m / 60)) + ":" + two(m % 60);
   for (let shift = 0; shift <= maxShift; shift++) {
     const day = addDays(q.target, shift);
-    if (((q.skipWeekends ?? true) && weekend(day)) || (q.blocks && blocked(q.blocks, day))) continue;
+    if (((q.skipWeekends ?? true) && weekend(day)) || ((q.skipHolidays ?? true) && holiday(day)) || (q.blocks && blocked(q.blocks, day))) continue;
     for (const m of times) {
       const probe = { id: "__probe", dur: q.dur, da: day, ti: hhmm(m) };
       if (list.some((b) => nameKey(b.cod) === nameKey(q.cod) && overlaps(probe, b))) continue;

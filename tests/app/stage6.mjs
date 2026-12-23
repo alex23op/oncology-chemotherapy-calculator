@@ -78,6 +78,9 @@ const checks = {
     await pg.fill("#firstName", "Maria");
     await pg.fill("#cnp", "2850101400016");
     await pg.waitForTimeout(800);
+    // auditul 2: aplicația întreabă dacă e alt pacient; și la răspunsul greșit fișa veche rămâne
+    await pg.getByTestId("other-patient-same").click();
+    await pg.waitForTimeout(400);
     await step(pg, "5.");
     await pg.fill("#cycle-number", "4");
     await pg.waitForTimeout(1200);

@@ -2,6 +2,9 @@
 // Fișele salvate de calculator (onco_sheets_v1). Citirea, potrivirea cu programarea și ștergerea
 // vin din src/core/sheets (H9): aceeași implementare ca în calculator, care ține cont și de ziua
 // fișei (8/15). Limitele de doză (pentru cumulative) sunt cele din src/core/data.
+import { drugDisplayName } from "@/core/data";
+import { NO_SOLVENT_ROUTE } from "@/core/doseStep";
+import { dayText, durationText, solventText, unitText } from "@/core/sheetView";
 import { isProposed } from "./logic";
 import { MAX_SHEETS, SHEETS_KEY, capSheets, cleanSheet, doneSheetIds, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
 
@@ -25,4 +28,18 @@ function mergeSheets(local, incoming) {
   return [...out.values()];
 }
 
-export { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, saveSheets, mergeSheets };
+/** Un medicament pe lista pentru farmacie, în română și cu „/zi” (auditul 2, N17). */
+function pharmacyDrug(d) {
+  const perDay = /\/day\b/.test(String(d.schemeDose || ""));
+  const [, num, unit] = /^(\S+)\s+(.*)$/.exec(String(d.schemeDose || "")) || [null, String(d.schemeDose || ""), ""];
+  return {
+    name: drugDisplayName(String(d.name || "")),
+    dose: String(d.dose ?? "") + " " + unitText(String(d.unit || "")) + (perDay ? "/zi" : ""),
+    schemeDose: (num + " " + unitText(unit)).trim(),
+    solvent: (solventText(d.solvent) + (d.volume ? " " + d.volume + " mL" : "")).trim() || (NO_SOLVENT_ROUTE.test(String(d.route || "")) ? "\u2013" : ""), // altfel solventul doar nu e notat pe fișă
+    duration: durationText(d.duration),
+    day: dayText(d.day)
+  };
+}
+
+export { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets };

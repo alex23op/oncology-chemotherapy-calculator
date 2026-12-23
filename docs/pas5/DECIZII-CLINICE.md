@@ -296,3 +296,53 @@ Cererea medicului: „La medicație orală sau i.m. să scoatem solventul.” Pe
 IM nu mai au solvent (coloana arată „–”). La fel s.c. (SC/SQ), la cererea din aceeași zi („Da,
 scoate și la subcutanate”). Calea mixtă „IM/IV” rămâne neschimbată. Fișele
 salvate înainte rămân cum au fost tipărite. Cod: `NO_SOLVENT_ROUTE`, `sheetSolvent` în `doseStep.ts`.
+
+## Auditul 2 (cerut pe 14.12.2026, corectat pe 23.12.2026)
+
+Cererea medicului: „Vreau să refaci auditul […] Caută erori care pot apărea în utilizarea zilnică”, apoi
+„Începe corecturile”. Regula rămâne: aplicația sugerează și avertizează, medicul hotărăște.
+
+**Grave**
+1. **Alt pacient în formular.** La alegerea din căutare, la „Fișă nouă” și la deschiderea din altă
+   programare, schema, premedicația, dozele și fișa pacientului dinainte se golesc. La un CNP valid
+   diferit tastat peste cel vechi (sau la alt nume după tipărire) aplicația întreabă dacă e alt pacient.
+2. **Fișa legată de programarea altui pacient.** O legătură din programator pornește cu formular curat
+   (sau cu datele aceluiași pacient); un formular început și negenerat nu se golește fără întrebare.
+3. **Fișa unei cure efectuate.** Regenerarea peste ea cere confirmare; schimbarea ciclului la pasul 5
+   mută fișa (cea înlocuită pe drum se pune la loc) și nu suprascrie o cură efectuată.
+4. **Schema reluată.** Două fișe cu același pacient, schemă și ciclu sunt ale aceleiași cure doar la cel
+   mult 10 zile distanță (`SAME_CURE_DAYS`); altfel ambele rămân și se adună la doza cumulativă.
+5. **Virgula zecimală** se acceptă în toate câmpurile numerice, indiferent de limba browserului
+   (`DecimalInput`, `normalizeDecimal`). Avertismentele renale apar și la pasul 1.
+6. **Data ciclului următor** se recalculează când se schimbă varianta sau faza; o dată aleasă de medic
+   rămâne (`nextCycleManual`).
+7. **Lista pentru farmacie** nu mai arată dozele unei fișe vechi (peste 10 zile de programare): spune
+   „Fișă nesalvată” și data fișei vechi.
+
+**Importante**: spațiul în nume și F.O.; fișa învechită și la schimbarea numelui, CNP-ului, F.O. sau
+premedicației; modificările dozelor de la alt ciclu se anunță și se pot aplica cu un buton; pacientul
+salvat fără fișă începe la ciclul 1; cura redeschisă din programare păstrează ciclul și data ei;
+fișa zilelor 8/15 are data vizitei propuse; „Revino” anulează doar modificarea proprie; dozele
+anterioare, limitele și zilele blocate au momentul modificării, iar la combinare rămâne valoarea mai
+nouă (câmpul `T` din fișierul de date; versiunile vechi îl ignoră); „Anulează” în formularul
+programării; „Toate ciclurile” sare peste ciclurile deja programate; propunerea ștearsă nu reapare;
+premedicația din PEV ajunge pe lista pentru farmacie.
+
+**Minore**: „Majorare” la dozele crescute; F5 oferă imediat reluarea formularului; lista pentru farmacie
+în română; propunerile sar peste sărbătorile legale (Paștele ortodox calculat), iar programarea manuală
+într-o astfel de zi cere confirmare; „Tipărește ziua” arată propunerile „de confirmat”; editarea unei
+programări cu protocol necatalogat păstrează schema.
+
+**După verificarea independentă** (două runde, 23.12.2026): fișa unei cure efectuate și vizitele ei din
+zilele 8/15 nu se mută la alt ciclu; o fișă se leagă de programare doar la ciclul programării; CNP-ul
+corectat mută fișa, nu lasă la farmacie dozele vechi; la omonimi formularul pornește gol; o programare
+mutată cu peste 10 zile sau o fișă mai nouă dau avertisment pe lista pentru farmacie; curele al căror
+istoric a fost suprascris de versiunile vechi apar ca „Total incomplet”; formularul reluat nu mai
+rescrie fișa și propunerea. „Revino” nu se mai oferă după combinarea cu fișierul (ar șterge și
+programările colegilor); rămâne copia de siguranță. Schimbarea parolei nu mai blochează uneori și
+fereastra în care s-a făcut.
+
+Neschimbat: fișa arată data teoretică a ciclului următor (ex. 25.12), chiar dacă propunerea e pe prima
+zi lucrătoare liberă (28.12).
+
+Teste: `src/core/__tests__/audit2.test.ts`, `tests/app/audit2.mjs`.

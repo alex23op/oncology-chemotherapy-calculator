@@ -25,11 +25,11 @@ describe("programatorul: funcțiile, identice cu versiunea actuală", () => {
     check("laneLayout", [L.laneLayout(appts.filter((a: any) => a.da === "2026-12-07"))], R.laneLayout);
   });
   it("locul liber și seria", () => {
-    for (const r of R.findSlot) check(`findSlot ${JSON.stringify(r.q)}`, L.findSlot(clone(appts), r.q), r.out);
+    for (const r of R.findSlot) check(`findSlot ${JSON.stringify(r.q)}`, L.findSlot(clone(appts), { ...r.q, skipHolidays: false }), r.out);
     for (const r of R.planSeries) {
       let n = 0;
       const last = appts.find((a: any) => a.id === r.last);
-      const out = L.planSeries(clone(appts), clone(last), r.total, { beds: 2, blocks: [{ id: "x", a: "2026-12-28", b: "2026-12-31", m: "" }], skipWeekends: true, newId: () => "n" + ++n });
+      const out = L.planSeries(clone(appts), clone(last), r.total, { beds: 2, blocks: [{ id: "x", a: "2026-12-28", b: "2026-12-31", m: "" }], skipWeekends: true, skipHolidays: false, newId: () => "n" + ++n });
       check(`planSeries ${r.last}`, out, r.out);
     }
   });
@@ -106,7 +106,7 @@ describe("deciziile etapei 3", () => {
     const last = { id: "r1", cod: "Radu Cristian", tip: "Cură", da: "2026-10-01", ti: "08:00", dur: 180, st: "efectuat", cn: 1, iv: 21, loc: 1, an: [] };
     let n = 0;
     const plan = L.planSeries([last], last, 4, { beds: 2, blocks: [], today: "2026-12-04", newId: () => "n" + ++n });
-    expect(plan.map((x: any) => x.appt.da)).toEqual(["2026-12-04", "2026-12-25", "2027-01-15"]);
+    expect(plan.map((x: any) => x.appt.da)).toEqual(["2026-12-04", "2026-12-28", "2027-01-18"]); // 25.12 e sărbătoare (auditul 2)
     expect(plan[0].late).toEqual({ due: "2026-10-22", days: 43 });
     expect(plan[1].late).toBeUndefined();
     // azi, la 09:30: nu se propune o oră care a trecut

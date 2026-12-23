@@ -1,7 +1,7 @@
 // Cumulative doses (anthracyclines, oxaliplatin, bleomycin, mitomycin): done + prior + planned,
 // against lifetime limits. One implementation for the calculator and the scheduler (H9).
 import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
-import { cleanSheet, matchSheet } from "./sheets";
+import { cleanSheet, matchSheet, sameCureDate } from "./sheets";
 import { administrationsPerCycle, nameKey, round1 } from "./text";
 import { validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
@@ -161,6 +161,8 @@ export interface CumulativeOptions {
   planned?: Record<string, number>;
   excludeCycle?: number;
   excludeRegimen?: string;
+  /** data curei în lucru: o cură efectuată cu același ciclu, dar la altă dată (schemă reluată), se adună */
+  excludeDate?: string;
   excludeApptId?: string;
   /** regulile versiunii vechi (fără O2 și O4), doar pentru comparația exactă din teste */
   legacy?: boolean;
@@ -212,10 +214,18 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
         otherName++;
         continue;
       }
+      // Auditul 2: fișa e a altei cure (aceeași schemă și același ciclu, la altă dată); a acesteia a fost
+      // suprascrisă la reluarea schemei (versiunile de dinainte): totalul e incomplet
+      if (s.far && !o.legacy) {
+        missingSheets++;
+        continue;
+      }
       if (s.cnp) cnps.add(s.cnp);
       if (cnp && s.cnp && s.cnp !== cnp) continue;
     }
-    if (used.has(s!.id) || (o.excludeCycle && s!.cycle === o.excludeCycle && (!o.excludeRegimen || s!.regimenId === o.excludeRegimen))) continue;
+    const beingRedone =
+      !!o.excludeCycle && s!.cycle === o.excludeCycle && (!o.excludeRegimen || s!.regimenId === o.excludeRegimen) && (!o.excludeDate || sameCureDate(s!.treatmentDate || a.da, o.excludeDate));
+    if (used.has(s!.id) || beingRedone) continue;
     used.add(s!.id);
     const r = sheetAmounts(s!);
     if (r.noBsa) noBsa++;
@@ -226,7 +236,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   if (!o.planned && o.forAppt && !isDone(o.forAppt) && !((Number((o.forAppt as { zi?: unknown }).zi) || 1) > 1)) {
     const s = matchSheet(ctx.sheets, o.forAppt, o);
     if (s && s.mismatch && !o.legacy && !(cnp && s.cnp && s.cnp === cnp)) otherName++;
-    else if (s) planned = sheetAmounts(s).amounts;
+    else if (s && !(s.far && !o.legacy)) planned = sheetAmounts(s).amounts; // fișa altei cure nu e „planificat” (auditul 2)
   }
   // O4: dozele anterioare după CNP (cel dat, cel al fișei, sau singurul CNP cunoscut pentru nume)
   let prior: Record<string, number> = ctx.prior[key] || {};

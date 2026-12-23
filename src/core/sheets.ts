@@ -40,6 +40,37 @@ function samePatient(a: Pick<SheetRecord, "fullName" | "cnp">, b: Pick<SheetReco
   return !ca || !cb || ca === cb;
 }
 
+const dayNo = (v: unknown): number | null => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v ?? ""));
+  return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null;
+};
+/** Zilele dintre două date ISO, sau null când una lipsește. */
+export function daysApart(a: unknown, b: unknown): number | null {
+  const x = dayNo(a);
+  const y = dayNo(b);
+  return x === null || y === null ? null : Math.abs(x - y);
+}
+/**
+ * Auditul 2 (23.12.2026): două fișe cu același pacient, aceeași schemă și același ciclu sunt ale
+ * aceleiași cure doar dacă datele lor sunt la cel mult atâtea zile. Altfel e o cură veche (schema
+ * reluată sau ciclul lăsat din greșeală la 1).
+ */
+export const SAME_CURE_DAYS = 10;
+export const sameCureDate = (a: unknown, b: unknown): boolean => {
+  const d = daysApart(a, b);
+  return d === null || d <= SAME_CURE_DAYS;
+};
+
+const sameSlot = (i: SheetRecord, s: SheetRecord) =>
+  samePatient(i, s) && i.regimenId === s.regimenId && i.cycle === s.cycle && (Number(i.day) || 1) === (Number(s.day) || 1);
+
+/** Fișa unei cure deja efectuate pe care o fișă nouă (același ciclu, aceeași cură) ar înlocui-o. */
+export function doneSheetToReplace(sheets: SheetRecord[], appts: unknown, s: { fullName?: string; cnp?: string; regimenId?: string; cycle: number; treatmentDate?: unknown }): SheetRecord | null {
+  const done = doneSheetIds(sheets, appts);
+  const probe = { ...s, fullName: s.fullName || "", regimenId: s.regimenId || "", day: 1 } as unknown as SheetRecord;
+  return sheets.find((i) => done.has(i.id) && sameSlot(i, probe) && sameCureDate(i.treatmentDate, s.treatmentDate)) ?? null;
+}
+
 /**
  * Adds a sheet, replacing an earlier version of the same sheet: same appointment and same patient,
  * or same patient, regimen and cycle. Keeps the last `max` sheets.
@@ -48,10 +79,14 @@ function samePatient(a: Pick<SheetRecord, "fullName" | "cnp">, b: Pick<SheetReco
  * CNPs, so saving a sheet no longer deletes the sheet of a namesake with another CNP.
  */
 export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEETS, keep: ReadonlySet<string> = new Set()): SheetRecord[] {
-  const replaces = (i: SheetRecord) =>
-    (!!s.apptId && i.apptId === s.apptId && samePatient(i, s)) ||
+  const replaces = (i: SheetRecord) => {
+    // Auditul 2: fișa unei cure efectuate (din `keep`) se înlocuiește doar cu aceeași cură (aceeași schemă,
+    // același ciclu, la cel mult câteva zile); altfel rămâne în istoric, chiar cu aceeași programare
+    if (keep.has(i.id)) return sameSlot(i, s) && sameCureDate(i.treatmentDate, s.treatmentDate);
+    return (!!s.apptId && i.apptId === s.apptId && samePatient(i, s)) ||
     // fișele zilelor 8/15 (day > 1, 05.12.2026) nu înlocuiesc fișa zilei 1 a aceluiași ciclu
-    (samePatient(i, s) && i.regimenId === s.regimenId && i.cycle === s.cycle && (Number(i.day) || 1) === (Number(s.day) || 1));
+      sameSlot(i, s);
+  };
   return capSheets(list.filter((i) => !replaces(i)).concat(s), max, keep);
 }
 
@@ -62,13 +97,14 @@ const isDoneCure = (a: Pick<Appointment, "tip" | "st">) => a.tip === "Cură" && 
  * dozele cumulative – nu se mai șterg automat: nici prin limita de fișe, nici prin butoanele de
  * ștergere din programator. Întoarce id-urile lor (fișa găsită pentru fiecare cură efectuată).
  */
-export function doneSheetIds(sheets: SheetRecord[], appts: unknown): Set<string> {
+export function doneSheetIds(sheets: SheetRecord[], appts: unknown, o: { far?: boolean } = {}): Set<string> {
   const out = new Set<string>();
   if (!Array.isArray(appts)) return out;
   for (const a of appts as Appointment[]) {
     if (!a || typeof a !== "object" || !isDoneCure(a)) continue;
     const s = matchSheet(sheets, a);
-    if (s) out.add(s.id);
+    // fișa altei cure (`far`, auditul 2) nu e a acesteia
+    if (s && (!s.far || o.far)) out.add(s.id);
   }
   return out;
 }
@@ -106,9 +142,9 @@ export function capSheets(list: SheetRecord[], max: number, keep: ReadonlySet<st
  */
 export function matchSheet(
   sheets: SheetRecord[],
-  a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number },
+  a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number; da?: string },
   o: { legacy?: boolean } = {},
-): (SheetRecord & { mismatch?: true; weak?: true }) | null {
+): (SheetRecord & { mismatch?: true; weak?: true; far?: true; moved?: true }) | null {
   const latest = (l: SheetRecord[]) => l.slice().sort((x, y) => y.savedAt - x.savedAt)[0] || null;
   const byAppt = latest(sheets.filter((s) => s.apptId === a.id));
   if (byAppt) {
@@ -116,19 +152,28 @@ export function matchSheet(
     // nume fără cifre și o fișă fără CNP păreau „același pacient” și fișa pe alt nume nu era semnalată.
     // `legacy`: regula versiunii vechi, doar pentru comparația exactă din teste
     const digits = String(a.cod || "").replace(/\D/g, "");
-    return nameKeySorted(byAppt.fullName) === nameKeySorted(a.cod) || ((!!digits || o.legacy) && digits === String(byAppt.cnp || "")) ? byAppt : { ...byAppt, mismatch: true };
+    // `moved`: programarea a fost mutată mult după data fișei (dozele trebuie reconfirmate)
+    const s = o.legacy || sameCureDate(byAppt.treatmentDate, a.da) ? byAppt : { ...byAppt, moved: true as const };
+    return nameKeySorted(byAppt.fullName) === nameKeySorted(a.cod) || ((!!digits || o.legacy) && digits === String(byAppt.cnp || "")) ? s : { ...s, mismatch: true };
   }
   if (!a.cn) return null;
-  const s = latest(
-    sheets.filter(
+  const candidates = sheets.filter(
       (s) =>
         nameKey(s.fullName) === nameKey(a.cod) &&
         s.cycle === a.cn &&
         (Number(s.day) || 1) === (Number(a.zi) || 1) && // ziua din ciclu (05.12.2026)
         (a.pid ? s.regimenId === a.pid : !!a.prot && nameKey(s.regimenName) === nameKey(a.prot)),
-    ),
   );
-  return s ? { ...s, weak: true } : null;
+  if (o.legacy) {
+    const s = latest(candidates);
+    return s ? { ...s, weak: true } : null;
+  }
+  // Auditul 2 (23.12.2026): când aceeași schemă a fost dată de două ori, fișa cu data cea mai
+  // apropiată de programare (nu ultima salvată); `far` = fișa e de la altă dată (altă cură).
+  const dist = (s: SheetRecord) => daysApart(s.treatmentDate, a.da) ?? 0;
+  const near = candidates.length ? Math.min(...candidates.map(dist)) : 0;
+  const s = latest(candidates.filter((x) => dist(x) === near));
+  return s ? { ...s, weak: true, ...(near > SAME_CURE_DAYS ? { far: true as const } : {}) } : null;
 }
 
 /**
@@ -137,7 +182,7 @@ export function matchSheet(
  */
 export function pruneSheets(days: number, storage: Store = localStorage, now = Date.now(), appts: unknown = storedAppts(storage)): number {
   const all = loadSheets(storage);
-  const done = doneSheetIds(all, appts);
+  const done = doneSheetIds(all, appts, { far: true }); // la ștergere se păstrează și cele nesigure
   const keep = all.filter((s) => done.has(s.id) || (days > 0 && now - s.savedAt < days * 864e5));
   storage.setItem(SHEETS_KEY, JSON.stringify(keep));
   return keep.length;
@@ -160,9 +205,14 @@ export interface SheetSource {
     administrationDuration?: string;
   }[];
   premedications?: Record<string, unknown>;
+  /** premedicația pe PEV-uri (pasul 3), cea tipărită pe fișă */
+  solventGroups?: { groups?: PremedGroup[]; individual?: PremedItem[] };
   /** ziua din ciclu a fișei separate (8, 15 – cetuximab); lipsă = ziua 1 */
   day?: number;
 }
+
+type PremedItem = { name?: string; dosage?: string; unit?: string; unitCount?: number; unitType?: string };
+type PremedGroup = { medications?: PremedItem[]; notes?: string };
 
 const PREMED_GROUPS = ["antiemetics", "infusionReactionProphylaxis", "gastroprotection", "organProtection", "other"];
 
@@ -170,9 +220,10 @@ const PREMED_GROUPS = ["antiemetics", "infusionReactionProphylaxis", "gastroprot
 export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now = Date.now(), rand: () => number = Math.random): SheetRecord {
   const p = t.patient || {};
   const pm = (t.premedications || {}) as Record<string, unknown>;
-  const premeds = PREMED_GROUPS.flatMap((g) => (Array.isArray(pm[g]) ? (pm[g] as { name?: string; dosage?: string; unit?: string }[]) : [])).map((l) =>
-    [l.name, l.dosage && l.dosage + (l.unit ? " " + l.unit : "")].filter(Boolean).join(" "),
-  );
+  const line = (l: PremedItem) => [l.name, l.unitCount && l.unitType ? `${l.unitCount} ${l.unitType}` : l.dosage && l.dosage + (l.unit ? " " + l.unit : "")].filter(Boolean).join(" ");
+  // Auditul 2 (N13): și premedicația aleasă pe PEV-uri, ca lista pentru farmacie să o aibă
+  const pev = [...(t.solventGroups?.groups || []).flatMap((g) => g?.medications || []), ...(t.solventGroups?.individual || [])];
+  const premeds = [...new Set([...PREMED_GROUPS.flatMap((g) => (Array.isArray(pm[g]) ? (pm[g] as PremedItem[]) : [])), ...pev].map(line).filter(Boolean))];
   return {
     id: String(now) + "-" + rand().toString(36).slice(2, 7),
     apptId,
@@ -200,25 +251,55 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
   };
 }
 
+/** Ce a scris în stocare generarea curentă, pe fiecare zi din ciclu (pentru „mutarea” la alt ciclu). */
+export type SavedByGeneration = Map<number, { id: string; displaced: SheetRecord[]; /** pacientul și schema fișei scrise */ who: string }>;
+
 /**
  * Saves a generated sheet. Regenerating the same sheet (same patient, regimen, cycle and
  * appointment) in the same session keeps its id, so it replaces itself. Create ONE saver per app.
  *
  * Intentional change (D1, with O6): the patient part of the key is the patient identity (CNP, or
  * the name when there is no CNP), so a namesake's sheet is never overwritten through a reused id.
+ *
+ * Auditul 2 (23.12.2026): `gen` e jurnalul generării curente. Când ciclul se schimbă la pasul 5 după
+ * generare, fișa se mută la noul ciclu: cea scrisă la ciclul vechi dispare, iar fișele pe care le
+ * înlocuise acolo se pun la loc (altfel „12” tastat la ciclu suprascria și fișa ciclului 1).
  */
 export function createSheetSaver() {
   // ultima fișă salvată, pe fiecare zi din ciclu (ziua 1 și fișele separate ale zilelor 8/15)
   const last = new Map<number, { key: string; id: string }>();
-  return function saveSheet(t: SheetSource, apptId: string | undefined, storage: Store = localStorage, now = Date.now()): SheetRecord {
+  return function saveSheet(t: SheetSource, apptId: string | undefined, storage: Store = localStorage, now = Date.now(), gen?: SavedByGeneration): SheetRecord {
     const rec = buildSheetRecord(t, apptId, now);
     const day = Number(rec.day) || 1;
-    const key = patientIdentity({ cnp: rec.cnp, fullName: rec.fullName }) + "|" + rec.regimenId + "|" + rec.cycle + "|" + (apptId || "");
+    const all = loadSheets(storage);
+    const doneIds = doneSheetIds(all, storedAppts(storage));
+    const who = patientIdentity({ cnp: rec.cnp, fullName: rec.fullName }) + "|" + rec.regimenId;
+    // Fișa scrisă de această generare se mută doar dacă e tot a acestui pacient, cu aceeași schemă, și cura
+    // ei nu e deja efectuată; altfel fișa nouă se adaugă lângă ea (verificarea independentă, 23.12.2026)
+    if (gen && day === 1) {
+      const prev = all.find((x) => x.id === gen.get(1)?.id);
+      if ((gen.has(1) && gen.get(1)!.who !== who) || (prev && doneIds.has(prev.id) && !(sameSlot(prev, rec) && sameCureDate(prev.treatmentDate, rec.treatmentDate)))) gen.clear();
+    }
+    // Auditul 2 (N8): fișa regenerată fără legătură păstrează programarea fișei pe care o înlocuiește
+    // (și când a înlocuit-o deja, la o salvare anterioară a aceleiași generări)
+    const own = gen?.get(day);
+    if (!apptId && day === 1)
+      apptId = rec.apptId = all
+        .filter((x) => x.id !== own?.id)
+        .concat(own?.displaced || [])
+        .find((x) => x.apptId && sameSlot(x, rec) && sameCureDate(x.treatmentDate, rec.treatmentDate))?.apptId;
+    const key = [patientIdentity({ cnp: rec.cnp, fullName: rec.fullName }), rec.regimenId, rec.cycle, apptId || "", rec.treatmentDate || ""].join("|");
     const l = last.get(day);
-    if (!l || l.key !== key) last.set(day, { key, id: rec.id });
+    const before = own;
+    if (before) last.set(day, { key, id: before.id });
+    else if (!l || l.key !== key) last.set(day, { key, id: rec.id });
     rec.id = last.get(day)!.id;
-    const others = loadSheets(storage).filter((l) => l.id !== rec.id);
-    storage.setItem(SHEETS_KEY, JSON.stringify(upsertSheet(others, rec, MAX_SHEETS, doneSheetIds(others, storedAppts(storage)))));
+    let others = all.filter((x) => x.id !== rec.id);
+    if (before) others = others.concat(before.displaced.filter((d) => !others.some((x) => x.id === d.id)));
+    const next = upsertSheet(others, rec, MAX_SHEETS, doneSheetIds(others, storedAppts(storage)));
+    const kept = new Set(next.map((x) => x.id));
+    gen?.set(day, { id: rec.id, who, displaced: others.filter((x) => !kept.has(x.id) && (sameSlot(x, rec) || (!!apptId && x.apptId === apptId))) });
+    storage.setItem(SHEETS_KEY, JSON.stringify(next));
     return rec;
   };
 }

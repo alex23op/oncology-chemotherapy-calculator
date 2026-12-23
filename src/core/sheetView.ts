@@ -257,7 +257,8 @@ export function sheetViews(td: Any): SheetView[] {
       ...base,
       day: Number(x.day),
       regimenLine: `${line} · Ziua ${x.day}`,
-      patientRows: patientRows(p, /^\d{4}-\d{2}-\d{2}$/.test(String(p.treatmentDate || "")) ? addDays(p.treatmentDate, Number(x.day) - 1) : ""),
+      // data vizitei propuse în programator, dacă diferă de ziua teoretică (sâmbătă → luni; auditul 2)
+      patientRows: patientRows(p, /^\d{4}-\d{2}-\d{2}$/.test(String(x.visitDate || "")) ? x.visitDate : /^\d{4}-\d{2}-\d{2}$/.test(String(p.treatmentDate || "")) ? addDays(p.treatmentDate, Number(x.day) - 1) : ""),
       premeds: premedRows(x.premedications, x.solventGroups),
       drugs: drugRows(x.calculatedDrugs || []),
     }),

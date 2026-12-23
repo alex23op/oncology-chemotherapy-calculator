@@ -73,7 +73,7 @@
       } catch (e) { eo = String(e); } finally { Date.now = keepNow; Math.random = keepRand; }
       try {
         r = i;
-        rc = C.proposeNextCycle(t, b, { replaceId, now, rand });
+        rc = C.proposeNextCycle(t, b, { replaceId, now, rand, legacy: true });
       } catch (e) { ec = String(e); }
       const diff = [];
       if (eo || ec) { if (!(eo && ec)) diff.push("throw " + eo + " / " + ec); }

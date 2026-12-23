@@ -26,6 +26,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DecimalInput } from "@/components/ui/decimal-input";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -34,7 +35,8 @@ import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { unitText } from "@/core/sheetView";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
-import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, generateSheet, plannedCumulative, stableJson } from "@/core/doseStep";
+import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, carriedEdits, generateSheet, plannedCumulative, stableJson, type CarriedEdits } from "@/core/doseStep";
+import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
 import { describeCumulativeRow, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import type { DrugCalculation, Regimen } from "@/core/types";
@@ -57,6 +59,18 @@ export interface DoseCalculatorProps {
 
 const name = (q: { drug: { name: string } }) => drugDisplayName(q.drug.name);
 const duration = (q: Line) => clinicalText("durations", (q.administrationDuration || q.drug.administrationDuration || "") as string);
+
+/** „Docetaxel −25%, Ciclofosfamidă: nu se administrează”. */
+function carriedText(c: CarriedEdits, t: Regimen): string {
+  return [
+    ...c.edits.map((e) => `${drugDisplayName(e.name)} ${e.pct > 0 ? "−" : "+"}${String(Math.abs(e.pct)).replace(".", ",")}%`),
+    ...Object.entries(c.omitted).map(([k, off]) => {
+      const [i, day] = k.split("@");
+      return `${drugDisplayName(t.drugs[Number(i)]?.name ?? "")}${day ? ` ziua ${day}` : ""}: ${off ? "nu se administrează" : "se administrează"}`;
+    }),
+    ...c.extraDays.map((x) => `${drugDisplayName(x.split("|")[0])} ziua ${x.split("|")[1]}: doză modificată`),
+  ].join(", ");
+}
 
 /** Volumul de solvent (O15): doar la medicamentele cu mai multe volume posibile. */
 function VolumeChoice({ q, onChange }: { q: Line; onChange: (v: number) => void }) {
@@ -111,6 +125,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const stale = !!saved && savedInputs !== inputsKey;
   const keyRef = useRef(workKey);
+  // Auditul 2 (N11): reducerile făcute la alt număr de ciclu, propuse la cel curent
+  const [carried, setCarried] = useState<CarriedEdits | null>(() => (stored?.saved ? null : (stored?.carried ?? carriedEdits(state.doseWork, workKey))));
 
   const computed: Line[] = useMemo(
     () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s, creatinineMgDl: crMgDl }, choices, cycle) : []),
@@ -156,8 +172,23 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     setVolumes(w?.volumes ?? {});
     setOmittedMap(w?.omitted ?? {});
     setEditing(false);
+    setCarried(w?.saved ? null : (w?.carried ?? carriedEdits(state.doseWork, workKey)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workKey]);
+  const applyCarried = () => {
+    if (!carried) return;
+    let lines = computed;
+    for (const e of carried.edits) {
+      const k = lines.findIndex((q) => q.drug.name === e.name && !q.pendingChoice);
+      if (k >= 0) lines = applyDoseEdit(lines, k, "reductionPercentage", String(e.pct)).lines;
+    }
+    if (carried.edits.length) {
+      setSaved(lines);
+      setSavedInputs(inputsKey);
+    }
+    if (Object.keys(carried.omitted).length) setOmittedMap(carried.omitted);
+    setCarried(null);
+  };
 
   const work = useCallback(
     (sv: Line[] | null, ik: string) => ({
@@ -167,15 +198,16 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       saved: sv,
       ...(Object.keys(volumes).length ? { volumes } : {}),
       ...(Object.keys(omitted).length ? { omitted } : {}),
+      ...(carried ? { carried } : {}),
     }),
-    [workKey, choices, volumes, omitted],
+    [workKey, choices, volumes, omitted, carried],
   );
   useEffect(() => {
     if (!t || keyRef.current !== workKey) return;
     if (!(Object.keys(choices).length > 0 || saved || Object.keys(volumes).length > 0 || Object.keys(omitted).length > 0) && !state.doseWork) return;
     setDoseWork(work(saved, savedInputs));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [choices, saved, savedInputs, workKey, volumes, omitted]);
+  }, [choices, saved, savedInputs, workKey, volumes, omitted, carried]);
 
   const choose = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [choiceKey(t.id, index)]: value })), [t]);
   const chooseVariant = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [variantKey(t.id, index)]: value })), [t]);
@@ -249,6 +281,20 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   // Etapa 6 (auditul final, C1): cu datele pacientului schimbate după salvare, dozele salvate nu se
   // mai pot salva din nou ca fiind la zi (ar fi primit noile date fără să fie recalculate); doar
   // „Recalculează”.
+  const replacesDone = (() => {
+    try {
+      const x = doneSheetToReplace(loadSheets(), storedAppts(localStorage), {
+        fullName: d?.fullName,
+        cnp: d?.cnp,
+        regimenId: t?.id,
+        cycle,
+        treatmentDate: d?.treatmentDate,
+      });
+      return x ? { date: x.treatmentDate } : null;
+    } catch {
+      return null;
+    }
+  });
   const staleRefused = () => {
     toast.error("Datele pacientului s-au schimbat după salvarea dozelor. Apasă întâi „Recalculează”.");
   };
@@ -307,6 +353,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       displayText: drugNamesInText,
       // intervalul variantei sau al fazei (întreținere la 28/42 de zile; release 2)
       intervalDays: chosenIntervalDays(t, choices) ?? phaseIntervalDays(t),
+      replacesDone: replacesDone(),
     });
     if (!res.ok) {
       if ("error" in res) toast.error(res.error);
@@ -396,6 +443,25 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
               </AlertDescription>
             </Alert>
           )}
+          {carried && !saved && !editing && (
+            <Alert className="border-amber-500 bg-amber-50 text-amber-900" role="alert" data-testid="dose-carried">
+              <TriangleAlert className="h-4 w-4 !text-amber-700" />
+              <AlertDescription className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <span>
+                  La ciclul {carried.cycle} ați făcut modificări: {carriedText(carried, t)}. La ciclul {cycle} sunt afișate dozele întregi.
+                  {carried.extraDays.length > 0 && " Dozele din zilele 8/15 nu se copiază: modificați-le din nou dacă e cazul."}
+                </span>
+                <span className="flex gap-2">
+                  <Button size="sm" variant="outline" onClick={applyCarried} data-testid="dose-carried-apply">
+                    Aplică aceleași modificări
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => setCarried(null)}>
+                    Doze întregi
+                  </Button>
+                </span>
+              </AlertDescription>
+            </Alert>
+          )}
           {!validity.isValid && (
             <Alert className="border-red-500 bg-red-50 text-red-900" role="alert" data-testid="patient-invalid">
               <TriangleAlert className="h-4 w-4" />
@@ -476,7 +542,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
             const spec = q.choiceSpec;
             const onCustom = (raw: string) => {
               if (!spec || spec.kind !== "range") return;
-              const v = parseFloat(raw);
+              const v = parseFloat(raw.replace(",", "."));
               if (isValidChoice(spec, v)) choose(k, v);
               else toast.error(tr("doseCalculator.choice.outOfRange", "Valoarea trebuie să fie între {{min}} și {{max}}", { min: spec.min, max: spec.max }));
             };
@@ -591,8 +657,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                         <span className="flex items-center gap-1">
                           <Label className="text-xs">{tr("doseCalculator.choice.custom", "Altă valoare")}</Label>
                           <Input
-                            type="number"
-                            step="any"
+                            type="text"
+                            inputMode="decimal"
                             className="h-8 w-24"
                             aria-label={tr("doseCalculator.choice.custom", "Altă valoare")}
                             defaultValue=""
@@ -634,10 +700,10 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     <div>
                       <Label className="text-muted-foreground">Ajustare (%)</Label>
                       {editing ? (
-                        <Input
-                          type="number"
+                        <DecimalInput
+                          allowNegative
                           value={q.reductionPercentage || 0}
-                          onChange={(e) => edit(k, "reductionPercentage", e.target.value)}
+                          onValueChange={(v) => edit(k, "reductionPercentage", v)}
                           min="-100"
                           max="100"
                           className="mt-1 h-8"
@@ -654,10 +720,9 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     <div>
                       <Label className="text-muted-foreground">{tr("doseCalculator.adjustedDose", "Doză ajustată")}</Label>
                       {editing && q.reductionPercentage !== 0 ? (
-                        <Input
-                          type="number"
+                        <DecimalInput
                           value={q.finalDose}
-                          onChange={(e) => edit(k, "finalDose", e.target.value)}
+                          onValueChange={(v) => edit(k, "finalDose", v)}
                           className="mt-1 h-8"
                           min="0"
                           step="0.1"
@@ -677,10 +742,10 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     <div>
                       <Label className="text-muted-foreground">Reducere (%)</Label>
                       {editing ? (
-                        <Input
-                          type="number"
+                        <DecimalInput
+                          allowNegative
                           value={q.reductionPercentage || 0}
-                          onChange={(e) => edit(k, "reductionPercentage", e.target.value)}
+                          onValueChange={(v) => edit(k, "reductionPercentage", v)}
                           min="-100"
                           max="100"
                           className="mt-1 h-8"
@@ -689,16 +754,15 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           aria-label={tr("doseCalculator.reductionPercentAria", "Introduceți procentul de reducere pentru {{drug}}", { drug: name(q) })}
                         />
                       ) : (
-                        <p className="font-medium">{q.reductionPercentage ? `Reducere: ${Math.abs(q.reductionPercentage)}%` : "0%"}</p>
+                        <p className="font-medium">{q.reductionPercentage ? `${q.reductionPercentage > 0 ? "Reducere" : "Majorare"}: ${Math.abs(q.reductionPercentage)}%` : "0%"}</p>
                       )}
                     </div>
                     <div>
                       <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză finală")}</Label>
                       {editing ? (
-                        <Input
-                          type="number"
+                        <DecimalInput
                           value={q.finalDose}
-                          onChange={(e) => edit(k, "finalDose", e.target.value)}
+                          onValueChange={(v) => edit(k, "finalDose", v)}
                           className="mt-1 h-8"
                           min="0"
                           step="0.1"
@@ -741,10 +805,9 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           Ziua {x.day}: {x.dosage} {unitText(q.drug.unit)} = {(x.calculatedDose ?? x.finalDose).toFixed(1)} mg calculat
                         </span>
                         {editing ? (
-                          <Input
-                            type="number"
+                          <DecimalInput
                             value={x.finalDose}
-                            onChange={(e) => editExtra(k, x.day, e.target.value)}
+                            onValueChange={(v) => editExtra(k, x.day, v)}
                             className="h-8 w-28"
                             min="0"
                             step="0.1"

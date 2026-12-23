@@ -28,6 +28,8 @@ const DRUGS = read("src/core/data/drug-display-names.ro.json");
 const CLIN = read("src/core/data/clinical-text.ro.json");
 const LIMIT_CHANGED = new Set(read("src/core/data/limit-changes.json").map((x) => x.drug ?? x.name));
 const CHANGED = new Set(read("src/core/data/regimen-changes.json").map((x) => x.id));
+// fără solvent la PO/IM/SC (deciziile din 14.12.2026): diferențele acestor scheme stau tot în lista verificată
+const NO_SOLVENT = /^\s*(po|p\.o\.|oral|im|i\.m\.|sc|s\.c\.|sq)\s*$/i;
 const REGIMENS = new Map(read("src/core/data/regimens.json").flatMap((g) => g.regimens.map((r) => [r.id, r])));
 const golden = [1, 2, 3, 4].flatMap((i) => read(`tests/golden/sheets/sheets-${i}.json`));
 
@@ -225,7 +227,7 @@ for (const g of golden) {
   const d1 = firstLineDiff(want, got);
   const dDocx = firstLineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), backToEn(docx.sections[0].join("\n")));
   const newRec = normRecord(docx.record.find((r) => !r.day || r.day === 1));
-  if (CHANGED.has(rid) || sheets.length > 1) {
+  if (CHANGED.has(rid) || sheets.length > 1 || (g.sheetRecord?.drugs || []).some((d) => NO_SOLVENT.test(String(d.route || "")) && d.solvent)) {
     // schemele schimbate și fișele zilelor 8/15: tot ce diferă, comparat cu lista verificată
     const snap = {
       sheet: lineDiff(want, got),

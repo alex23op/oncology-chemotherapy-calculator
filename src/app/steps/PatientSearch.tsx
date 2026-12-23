@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { cnpOwnedByOther, droppedPatientsMessage, loadPatients, patientName, patientRecord, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
+import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, patientName, patientRecord, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { localIsoDay } from "../dates";
 import { cnpAgeOn, cnpBirthInfo } from "@/core/patient";
 import { usePersistence } from "../state/persistence";
@@ -15,19 +15,21 @@ export default function PatientSearch({
   onPicked,
   currentRegimen,
 }: {
-  onPicked: (p: SavedPatient) => void;
+  onPicked: (p: SavedPatient, data: Record<string, unknown>) => void;
   currentRegimen: { id: string; name: string } | null;
 }) {
   const { t } = useTranslation();
-  const { state, setPatientData } = usePersistence();
+  const { state } = usePersistence();
   const [query, setQuery] = useState("");
   const [version, setVersion] = useState(0);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const all = useMemo(() => loadPatients(), [version]);
+  const all = useMemo(() => loadPatients(), [version, query]);
   const found = useMemo(() => searchPatients(all, query), [all, query]);
 
   const pick = (p: SavedPatient) => {
-    setPatientData({
+    // Auditul 2 (23.12.2026): alt pacient = fișă curată. Schema, premedicația, dozele și fișa pacientului
+    // dinainte se golesc (pagina); aici doar datele pacientului ales.
+    onPicked(p, {
       firstName: p.firstName,
       lastName: p.lastName,
       fullName: patientName(p),
@@ -47,9 +49,6 @@ export default function PatientSearch({
       treatmentDate: localIsoDay(new Date()),
       nextCycleDate: undefined,
     });
-    setQuery("");
-    // O24: în locul mesajului de acum, pagina cere confirmarea valorilor (fereastră).
-    onPicked(p);
   };
   const saveCurrent = () => {
     const r = patientRecord(state.patientData ?? {}, currentRegimen ?? undefined);
@@ -61,7 +60,7 @@ export default function PatientSearch({
     // auditul extern M10: același CNP la alt nume
     const other = cnpOwnedByOther(list, r.cnp, r);
     if (other && !window.confirm(`CNP-ul ${r.cnp} este salvat la pacientul ${patientName(other)}. Dacă salvați, înregistrarea lui ${patientName(other)} va fi înlocuită cu ${patientName(r)}, iar dozele cumulative se vor aduna pe același CNP. Salvați totuși?`)) return;
-    const msg = droppedPatientsMessage(savePatients(upsertPatient(list, r)));
+    const msg = droppedPatientsMessage(savePatients(upsertPatient(list, keepTreatment(list, r))));
     if (msg) toast.warning(msg, { duration: 10000 });
     setVersion((v) => v + 1);
     toast.success(t("patientSearch.saved", { defaultValue: "Pacient salvat: {{name}}", name: patientName(r) }));

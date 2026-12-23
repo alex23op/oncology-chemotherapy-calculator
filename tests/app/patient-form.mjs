@@ -88,6 +88,9 @@ async function typeSlowly(pg, sel, text) {
   await pg.reload();
   await vault(pg);
   await pg.waitForTimeout(900);
+  // F5 (auditul 2, N16): formularul acestei ferestre se oferă imediat
+  await pg.getByRole("button", { name: "Pornește cu formular gol" }).click();
+  await pg.waitForTimeout(300);
   await pg.getByTestId("patient-search-input").fill("Pop");
   await pg.getByTestId("patient-result").first().click();
   await pg.waitForTimeout(600);

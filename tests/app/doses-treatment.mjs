@@ -74,7 +74,7 @@ const BREAST = 0, LUNG = 1;
   const open5 = await pg.locator("#cycle-number").isVisible();
   check("după generare, pasul 5 e deschis", open5);
   await pg.fill("#cycle-number", "3");
-  await pg.waitForTimeout(800);
+  await pg.waitForTimeout(1400); // ciclul se preia la 350 ms după ultima cifră (auditul 2), apoi se salvează
   check("O20: după schimbarea ciclului, pasul 5 rămâne deschis", await pg.locator("#cycle-number").isVisible());
   const f2 = await form(pg);
   check("O17: ciclul se salvează ca număr", f2.patientData?.cycleNumber === 3, JSON.stringify(f2.patientData?.cycleNumber));
@@ -126,6 +126,8 @@ const BREAST = 0, LUNG = 1;
     s.patientData.cycleNumber = 2;
     s.lastUpdated = new Date(Date.now() - 3 * 3600e3).toISOString();
     localStorage.setItem("clinical-treatment-data", JSON.stringify(s));
+    // programarea din legătură e a aceluiași pacient (a altuia nu se mai aplică; auditul 2)
+    localStorage.setItem("onco_programator_v1", JSON.stringify([{ id: "a1", cod: "Popescu Ion", tip: "Cură", dur: 120, da: "2026-12-04", ti: "08:00", st: "programat", loc: 1, prot: "x", pid: "ac-t-neoadj", cn: 4, an: [] }]));
   });
   await pg.evaluate(() => window.__ocVault.flush());
   // replaceState: hash-ul se schimbă fără ca pagina deschisă să reacționeze (ca la o legătură nouă)

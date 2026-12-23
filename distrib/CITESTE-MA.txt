@@ -52,6 +52,21 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Corecturi după al doilea audit (23.12.2026)
+- Când treceți la alt pacient, schema, premedicația și dozele pacientului dinainte se golesc. Dacă
+  scrieți alt CNP peste cel vechi, aplicația întreabă dacă este alt pacient.
+- Calculatorul deschis dintr-o programare pornește cu ciclul și data acelei programări.
+- O fișă a unei cure marcate „efectuat” nu se mai înlocuiește fără confirmare. La reluarea aceleiași
+  scheme, fișele vechi rămân și se adună la doza cumulativă.
+- Virgula zecimală (72,5) merge în toate câmpurile, indiferent de limba browserului.
+- Data ciclului următor se schimbă odată cu varianta aleasă (ex. pembrolizumab 400 mg: 42 de zile).
+- Lista pentru farmacie: în română, cu premedicația; dozele unei fișe vechi nu mai apar.
+- Fișa trebuie generată din nou și dacă ați schimbat numele, CNP-ul, F.O. sau premedicația.
+- Reducerea de doză făcută la alt ciclu este anunțată la „Calcul doze” și se poate aplica.
+- După F5, formularul neterminat se poate relua imediat.
+- Programator: „Revino” anulează doar ultima dumneavoastră modificare; „Toate ciclurile” nu dublează
+  ciclurile deja programate; propunerile sar peste sărbătorile legale.
+
 Solventul (14.12.2026)
 - Pe fișă, medicamentele orale, intramusculare și subcutanate nu mai au solvent (coloana arată „–”).
 
