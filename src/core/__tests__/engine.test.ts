@@ -143,9 +143,11 @@ function newLimitExceeded(G: any, fd: number, cx: { bsa: number; weight: number;
  * Release 1 al verificării schemelor (07.12.2026), scris independent de cod: capecitabina de două ori
  * pe zi se compară cu 2500 mg/m²/zi ca doză pe priză × 2; doza maximă din RCP pe medicament (maxDoseMg).
  */
-function release1Exceeded(G: any, fd: number, cx: { bsa: number }): boolean | null {
+function release1Exceeded(G: any, fd: number, cx: { bsa: number; weight?: number }): boolean | null {
   const x = fd - 0.05;
   if (G.drug.maxDoseMg) return x > G.drug.maxDoseMg;
+  // 26.12.2026: selpercatinib sub 50 kg, 120 mg pe priză
+  if (G.drug.name === "Selpercatinib") return cx.weight !== undefined && cx.weight < 50 && x > 120;
   // 13.12.2026 (auditul extern M2, M3, M4), scrise independent de dose.ts
   const perM2 = cx.bsa > 0 ? x / cx.bsa : NaN;
   const txt = `${G.drug.administrationDuration || ""} ${G.drug.notes || ""}`;

@@ -9,6 +9,20 @@ import type { Drug } from "../types";
 const reg = (id: string) => CANCER_TYPES.flatMap((t) => t.regimens).find((r) => r.id === id)!;
 const pt = (bsa: number, weight: number) => ({ bsa, weight, age: 60, crcl: 90 });
 
+describe("selpercatinib după greutate (RCP Retsevmo, 26.12.2026)", () => {
+  it("sub 50 kg: avertisment cu 120 mg sugerat, doza rămâne 160; de la 50 kg, nimic", () => {
+    const at = (kg: number) => calculateRegimen(reg("gi-colorectal-044"), pt(1.5, kg), {}, 1)[0];
+    expect(at(49.9).finalDose).toBe(160);
+    expect(at(49.9).doseAlert?.warning).toContain("sub 50 kg");
+    expect(at(49.9).doseAlert?.suggestedAction).toBe("Doza sugerată: 120 mg de două ori pe zi (RCP Retsevmo, 4.2).");
+    expect(at(50).doseAlert).toBeUndefined();
+    const d = reg("gi-colorectal-044").drugs[0] as Drug;
+    const c = { bsa: 1.5, weight: 45, crcl: 90, schedule: "Daily" } as never;
+    expect(finalDoseAlert({ drug: d, finalDose: 160 }, c)?.isExceeded).toBe(true);
+    expect(finalDoseAlert({ drug: d, finalDose: 120 }, c)).toBeNull();
+  });
+});
+
 describe("doza maximă din RCP (maxDoseMg)", () => {
   it("tisotumab: 2 mg/kg, maximum 200 mg", () => {
     const [q] = calculateRegimen(reg("esmo-cervical-002"), pt(2, 110), {}, 1);

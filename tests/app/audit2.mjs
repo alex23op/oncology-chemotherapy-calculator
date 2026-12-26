@@ -444,6 +444,20 @@ const checks = {
     check("OFFDAYS: zilele 2 și 3, cu data și medicamentul", /Ziua 2: 05\.12\.2026 \(sâmbătă\) – Etopozid/.test(t) && /Ziua 3: 06\.12\.2026 \(duminică\)/.test(t), t);
     check("OFFDAYS: data ciclului următor rămâne cea teoretică (21 de zile)", (await form(pg)).patientData?.nextCycleDate === "2026-12-25", (await form(pg)).patientData?.nextCycleDate);
   },
+  async SELPER(app) { // selpercatinib sub 50 kg: 120 mg sugerat
+    const pg = app.page;
+    await fillPatient(pg);
+    await pg.fill("#weight", "48");
+    await wait(pg, 600);
+    await go(pg, "#/?regimen=gi-colorectal-044");
+    await step(pg, "4.");
+    const t = await pg.getByTestId("dose-notice-0").innerText();
+    check("SELPER: avertisment cu doza sugerată", /48 kg \(sub 50 kg\).*160 mg pe priză/.test(t) && /Doza sugerată: 120 mg de două ori pe zi/.test(t), t);
+    app.answer = false;
+    await pg.getByRole("button", { name: GEN }).click();
+    await wait(pg, 600);
+    check("SELPER: la 160 mg cere confirmare", app.dialogs.some((d) => /Selpercatinib/.test(d.message)), app.dialogs);
+  },
   async INTERVAL(app) { // grava 6
     const pg = app.page;
     await fillPatient(pg);

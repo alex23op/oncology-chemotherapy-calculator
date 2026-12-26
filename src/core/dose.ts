@@ -315,6 +315,16 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
       warning: `Doza calculată de ${d.name} (${dose.toFixed(1)} mg) depășește doza maximă de ${cap} mg din RCP`,
       suggestedAction: `RCP-ul plafonează doza la ${cap} mg. Verificați doza.`,
     };
+  // Doza după greutate din RCP (selpercatinib: sub 50 kg, 120 mg de două ori pe zi; decizia medicului,
+  // 26.12.2026). Avertisment cu doza sugerată; doza din schemă nu se schimbă singură.
+  const wd = (d as { weightDose?: { below: number; mg: number; source: string } }).weightDose;
+  const kg = Number(pt.weight);
+  if (wd && kg > 0 && kg < wd.below && dose - ROUNDING_STEP_MG > wd.mg)
+    return {
+      isExceeded: true,
+      warning: `Pacientul are ${kg} kg (sub ${wd.below} kg), iar doza calculată de ${d.name} este ${dose.toFixed(0)} mg pe priză`,
+      suggestedAction: `Doza sugerată: ${wd.mg} mg${TWICE_DAILY.test(String(d.day || "")) ? " de două ori pe zi" : ""} (${wd.source}).`,
+    };
   return null;
 }
 

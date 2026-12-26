@@ -353,3 +353,6 @@ Teste: `src/core/__tests__/audit2.test.ts`, `tests/app/audit2.mjs`.
    medicația orală și fără infuzorul de 46–48 h) care cade în weekend sau de sărbătoare, cu data și
    medicamentul. Nu se mută nimic singur pe fișă. Cod: `src/core/offDays.ts`.
 2. **Data ciclului următor** pe fișă rămâne cea teoretică, după intervalul schemei; medicul hotărăște.
+3. **Selpercatinib sub 50 kg** (26.12.2026): avertisment cu doza sugerată de 120 mg de două ori pe zi
+   (RCP Retsevmo, 4.2). Doza din schemă (160 mg) nu se schimbă singură; generarea cu peste 120 mg cere
+   confirmare. Câmpul `weightDose` în `regimens.json`.

@@ -9538,6 +9538,7 @@
             "route": "PO",
             "day": "Twice daily",
             "drugClass": "targeted",
+            "weightDose": { "below": 50, "mg": 120, "source": "RCP Retsevmo, 4.2" },
             "notes": "Cu sau fără alimente"
           }
         ],
