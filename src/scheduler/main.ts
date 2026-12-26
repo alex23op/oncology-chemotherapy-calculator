@@ -403,6 +403,8 @@ function toggleW() {
   $("iW").hidden = $("tip").value !== "Imagistic\u0103";
 }
 var cb = null;
+// programarea copiată: schema ei rămâne și dacă numele schemei s-a schimbat între timp
+var cpy = null;
 function copyForm(a, due?) {
   openForm(null, { tip: a.tip, ti: a.ti, loc: 0 });
   $("cod").value = a.cod;
@@ -422,6 +424,7 @@ function copyForm(a, due?) {
   var gap = a.tip === "Imagistic\u0103" ? (a.rv || 12) * 7 : a.iv || 21;
   $("da").value = due || addD(a.da, gap);
   cb = a.da;
+  cpy = { prot: a.prot || "", pid: a.pid, cyn: a.cyn };
   $("ft").textContent = "Copie programare \u2013 alege data";
   toggleW();
   toxPrev();
@@ -664,6 +667,7 @@ function openForm(a, d?) {
   d = d || {};
   eid = a ? a.id : null;
   cb = null;
+  cpy = null;
   $("fnote").textContent = "";
   $("ft").textContent = a ? "Editare programare" : "Programare nou\u0103";
   $("cod").value = a ? a.cod : "";
@@ -818,6 +822,9 @@ $("sv").onclick = function() {
       // Auditul 2 (N19): protocol neschimbat (nume vechi sau completat de mână): rămâne legat de schemă
       o.pid = old.pid;
       o.cyn = old.cyn || 0;
+    } else if (!old && cpy && cpy.pid && cpy.prot === o.prot) {
+      o.pid = cpy.pid;
+      o.cyn = cpy.cyn || 0;
     } else {
       o.cyn = 0;
     }

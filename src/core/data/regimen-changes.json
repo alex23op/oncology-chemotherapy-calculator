@@ -120,7 +120,7 @@
   {
     "id": "gi-colorectal-056",
     "date": "2026-12-05",
-    "reason": "Trastuzumab: 8 mg/kg încărcare la ciclul 1, apoi 6 mg/kg (medicul poate alege altfel).",
+    "reason": "Trastuzumab: 8 mg/kg încărcare la ciclul 1, apoi 6 mg/kg (medicul poate alege altfel). Notă: în HERACLES trastuzumabul a fost săptămânal (26.12.2026).",
     "from": {
       "id": "gi-colorectal-056",
       "name": "Trastuzumab + Lapatinib",
@@ -314,7 +314,7 @@
   {
     "id": "gi-colorectal-040",
     "date": "2026-12-05",
-    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m².",
+    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m². Nota corectată: combinația cu cetuximab apare în ghid; datele de fază III sunt cu panitumumab (26.12.2026).",
     "from": {
       "id": "gi-colorectal-040",
       "name": "Sotorasib + Cetuximab",
@@ -2792,7 +2792,7 @@
   {
     "id": "nccn-lung-met-004",
     "date": "2026-12-07",
-    "reason": "Ramucirumab înaintea docetaxelului (RCP Cyramza).",
+    "reason": "Ramucirumab înaintea docetaxelului (RCP Cyramza). Mențiune: categoria 2B în NCCN (26.12.2026).",
     "from": {
       "id": "nccn-lung-met-004",
       "name": "Docetaxel ± Ramucirumab",
@@ -3730,7 +3730,7 @@
   {
     "id": "nccn-ovarian-001",
     "date": "2026-12-07",
-    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Bevacizumab din ciclul 2; în ciclul 1 e implicit „Nu se administrează” și poate fi activat de medic (26.12.2026).",
     "from": {
       "id": "nccn-ovarian-001",
       "name": "Carboplatin + Paclitaxel + Bevacizumab",
@@ -4070,7 +4070,7 @@
   {
     "id": "nccn-gtn-002",
     "date": "2026-12-07",
-    "reason": "NCCP 00248: vincristină 0,8 mg/m², maximum 2 mg, 50 mL în 15 min. NCCP 00248: etoposid în 1000 mL. NCCP 00248: metotrexat în 1000 mL în 12 h. Acid folinic 15 mg la 12 ore × 4 (NCCP 00248).",
+    "reason": "NCCP 00248: vincristină 0,8 mg/m², maximum 2 mg, 50 mL în 15 min. NCCP 00248: etoposid în 1000 mL. NCCP 00248: metotrexat în 1000 mL în 12 h. Acid folinic 15 mg la 12 ore × 4 (NCCP 00248). Trimitere la schema separată pentru metastaze cerebrale (26.12.2026).",
     "from": {
       "id": "nccn-gtn-002",
       "name": "EMA-CO",
@@ -4137,7 +4137,7 @@
   {
     "id": "nccn-gtn-003",
     "date": "2026-12-07",
-    "reason": "NCCP 00264: EMA într-o singură zi, EP cu etoposid 150 mg/m², durate și acid folinic.",
+    "reason": "NCCP 00264: EMA într-o singură zi, EP cu etoposid 150 mg/m², durate și acid folinic. Notă: G-CSF va fi probabil necesar (NCCP 00264) (26.12.2026).",
     "from": {
       "id": "nccn-gtn-003",
       "name": "EMA/EP",
@@ -4196,7 +4196,7 @@
   {
     "id": "esmo-gtn-004",
     "date": "2026-12-07",
-    "reason": "Dactinomicină în puls: maximum 2 mg (GOG 174).",
+    "reason": "Dactinomicină în puls: maximum 2 mg (GOG 174). Notă cu restricțiile dozei puls (26.12.2026).",
     "from": {
       "id": "esmo-gtn-004",
       "name": "Actinomycin D (single-agent)",
@@ -6145,7 +6145,7 @@
   {
     "id": "gi-colorectal-012",
     "date": "2026-12-07",
-    "reason": "CAPOX + panitumumab: panitumumab 9 mg/kg la 21 de zile.",
+    "reason": "CAPOX + panitumumab: panitumumab 9 mg/kg la 21 de zile. Notă: 9 mg/kg la 21 de zile nu e doza din RCP (26.12.2026).",
     "from": {
       "id": "gi-colorectal-012",
       "name": "CAPEOX + Panitumumab",
@@ -6954,7 +6954,7 @@
   {
     "id": "nccn-sclc-lim-001",
     "date": "2026-12-08",
-    "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică).",
+    "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică). SCLC limitat: cisplatină 75 + etopozid 100 mg/m² (NCCP 00279); perechea 60 + 120 e schemă separată (26.12.2026).",
     "from": {
       "id": "nccn-sclc-lim-001",
       "name": "Cisplatin + Etoposide + RT",
@@ -7443,7 +7443,7 @@
   {
     "id": "tcap-bev-neoadj",
     "date": "2026-12-09",
-    "reason": "Schemă nouă: TCAP + bevacizumab 15 mg/kg în ziua 1, la 21 de zile (în studiu 10 mg/kg la 2 săptămâni; aceeași intensitate a dozei).",
+    "reason": "Schemă nouă: TCAP + bevacizumab 15 mg/kg în ziua 1, la 21 de zile (în studiu 10 mg/kg la 2 săptămâni; aceeași intensitate a dozei). Notă despre doza din studiu (rămâne 15 mg/kg) (26.12.2026).",
     "from": null
   },
   {
@@ -8327,6 +8327,199 @@
           "drugClass": "immunotherapy",
           "administrationDuration": "30 min",
           "notes": "500mg q3w x 4, then 1000mg q6w"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "MSI/MMR Status",
+          "status": "high",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "lung-sclc-lim-60-120",
+    "date": "2026-12-26",
+    "reason": "Schemă nouă: cisplatină 60 + etopozid 120 mg/m², zilele 1–3, la 21 de zile, cu radioterapie (SCLC limitat; decizia medicului).",
+    "from": null
+  },
+  {
+    "id": "gyn-gtn-emaco-cns",
+    "date": "2026-12-26",
+    "reason": "Schemă nouă: EMA-CO cu metotrexat 1000 mg/m² în 24 h și acid folinic 15 mg la 8 ore × 9 doze, de la 32 h, pentru metastaze cerebrale (doi: 10.1016/j.gore.2017.03.014; decizia medicului).",
+    "from": null
+  },
+  {
+    "id": "gyn-gtn-mtx-1mgkg",
+    "date": "2026-12-26",
+    "reason": "Schemă nouă: metotrexat 1 mg/kg i.m. în zilele 1, 3, 5, 7, cu acid folinic 15 mg la 30 de ore, la 14 zile (NCCN GTN-D; decizia medicului).",
+    "from": null
+  },
+  {
+    "id": "gi-colorectal-055",
+    "date": "2026-12-26",
+    "reason": "Toripalimab 240 mg la 21 de zile (doza din RCP); fără indicație colorectală în UE (RCP Loqtorzi, 4.1); varianta 3 mg/kg la 14 zile e schemă separată.",
+    "from": {
+      "id": "gi-colorectal-055",
+      "name": "Toripalimab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Toripalimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Toripalimab",
+          "dosage": "240",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "administrationDuration": "60 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "MSI/MMR Status",
+          "status": "high",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-toripalimab-q14d",
+    "date": "2026-12-26",
+    "reason": "Schemă nouă: toripalimab 3 mg/kg la 14 zile (NCCN COL-D; decizia medicului).",
+    "from": null
+  },
+  {
+    "id": "gi-colorectal-021",
+    "date": "2026-12-26",
+    "reason": "Doar când nu se poate administra 5-FU.",
+    "from": {
+      "id": "gi-colorectal-021",
+      "name": "IROX",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Irinotecan and oxaliplatin for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "200",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-022",
+    "date": "2026-12-26",
+    "reason": "Doar când nu se poate administra 5-FU.",
+    "from": {
+      "id": "gi-colorectal-022",
+      "name": "IROX + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "IROX with bevacizumab for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Irinotecan",
+          "dosage": "200",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "90 min"
+        },
+        {
+          "name": "Oxaliplatin",
+          "dosage": "85",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "7.5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-020",
+    "date": "2026-12-26",
+    "reason": "Linia 1 sau 2 (NCCN); fără indicație hepatică în UE.",
+    "from": {
+      "id": "gi-020",
+      "name": "Tislelizumab",
+      "subtype": "HCC",
+      "category": "advanced",
+      "description": "2L unresectable hepatocellular carcinoma (NCCN 3.2025 update)",
+      "schedule": "q21d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Tislelizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-035",
+    "date": "2026-12-26",
+    "reason": "Fără indicație colorectală în UE.",
+    "from": {
+      "id": "gi-colorectal-035",
+      "name": "Cemiplimab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Cemiplimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Cemiplimab",
+          "dosage": "350",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "administrationDuration": "30 min"
         }
       ],
       "biomarkerRequirements": [

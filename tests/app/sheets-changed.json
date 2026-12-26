@@ -1119,19 +1119,38 @@
  },
  "nccn-sclc-lim-001": {
   "sheet": [
+   "+ Cisplatin 75 + Etoposide 100 + RT",
+   "- Cisplatin + Etoposide + RT",
+   "+ \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t1–2 ore\t☐\t…… / ……",
+   "- \t60 mg/m²\t118.8 mg\tNaCl 0,9%\t1–2 ore\t☐\t…… / ……",
    "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+   "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Cisplatin 75 + Etoposide 100 + RT · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Cisplatin + Etoposide + RT · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Cisplatin 75 + Etoposide 100 + RT      Ciclul 1 din 4",
+   "- Cisplatin + Etoposide + RT      Ciclul 1 din 4",
+   "+ 75 mg/m²",
+   "+ 148.5 mg",
+   "- 60 mg/m²",
+   "- 118.8 mg",
    "+ 100 mg/m²/zi",
    "+ 198 mg/zi",
    "- 100 mg/m²",
-   "- 198 mg"
+   "- 198 mg",
+   "+ Generat 04.12.2026 · Cisplatin 75 + Etoposide 100 + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cisplatin + Etoposide + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
-   ".drugs.1.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
+   ".drugs.0.dose: 118.8 → 148.5",
+   ".drugs.0.schemeDose: \"60 mg/m²\" → \"75 mg/m²\"",
+   ".drugs.1.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\"",
+   ".regimenName: \"Cisplatin + Etoposide + RT\" → \"Cisplatin 75 + Etoposide 100 + RT\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400012-cisplatin-75-etoposide-100-rt-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -1186,12 +1205,12 @@
   ],
   "fileName": [],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t07.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1050 mg\t1050 mg\tNaCl 0,9%\t340 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t05.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1050 mg\t1050 mg\tNaCl 0,9%\t340 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t230 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n\t1400 mg\t1400 mg\tNaCl 0,9%\t175 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n07.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1050 mg\n1050 mg\nNaCl 0,9%\n340 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 2      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n05.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 2\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1050 mg\n1050 mg\nNaCl 0,9%\n340 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 8      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 8\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n230 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAmivantamab + Carboplatin + Pemetrexed · Ziua 15      Ciclul 1 din 4\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nAmivantamab\nIV · Ziua 15\nRitmul perfuziei crește treptat, după prospect · fără verificare de doză maximă în aplicație\n1400 mg\n1400 mg\nNaCl 0,9%\n175 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Amivantamab + Carboplatin + Pemetrexed · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
@@ -1216,7 +1235,7 @@
     "premeds": [],
     "regimenId": "esmo-lung-001",
     "regimenName": "Amivantamab + Carboplatin + Pemetrexed",
-    "treatmentDate": "2026-12-07"
+    "treatmentDate": "2026-12-05"
    },
    {
     "bsa": 1.98,
@@ -2586,12 +2605,12 @@
    "fisa-tratament-1960515400012-methotrexate-8-day-charing-cross--ciclul1-2026-12-04.docx"
   ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t07.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 3\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t06.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 3\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t08.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 5\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t10.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 7\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n07.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 3\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n06.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 3\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n08.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 5\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n10.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 7\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
@@ -2616,7 +2635,7 @@
     "premeds": [],
     "regimenId": "nccn-gtn-001",
     "regimenName": "Methotrexate 8-day (Charing Cross)",
-    "treatmentDate": "2026-12-07"
+    "treatmentDate": "2026-12-06"
    },
    {
     "bsa": 1.98,
@@ -2890,10 +2909,10 @@
   ],
   "fileName": [],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEMA/EP · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEtopozid\nIV · Ziua 8\n\t150 mg/m²\t297 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……\n2\tCisplatină\nIV · Ziua 8\nNecesită hidratare înainte și după\n\t75 mg/m²\t148.5 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · EMA/EP · Ciclul 1 · Ziua 8 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEMA/EP · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEtopozid\nIV · Ziua 8\n\t150 mg/m²\t297 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……\n2\tCisplatină\nIV · Ziua 8\nHidratare înainte și după. G-CSF va fi probabil necesar (NCCP 00264)\n\t75 mg/m²\t148.5 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · EMA/EP · Ciclul 1 · Ziua 8 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEMA/EP · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nEtopozid\nIV · Ziua 8\n150 mg/m²\n297 mg\nNaCl 0,9%\n1 oră\n☐\n…… / ……\n2\nCisplatină\nIV · Ziua 8\nNecesită hidratare înainte și după\n75 mg/m²\n148.5 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · EMA/EP · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEMA/EP · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nEtopozid\nIV · Ziua 8\n150 mg/m²\n297 mg\nNaCl 0,9%\n1 oră\n☐\n…… / ……\n2\nCisplatină\nIV · Ziua 8\nHidratare înainte și după. G-CSF va fi probabil necesar (NCCP 00264)\n75 mg/m²\n148.5 mg\nNaCl 0,9%\n2 ore\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · EMA/EP · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -2932,11 +2951,11 @@
  },
  "esmo-gtn-004": {
   "sheet": [
-   "+ Doză puls la 2 săptămâni; maximum 2 mg · ⚠ Doza finală de Actinomycin D (2.5 mg) depășește doza maximă de 2 mg din RCP · fără verificare de doză maximă în aplicație",
+   "+ Puls la 14 zile, maximum 2 mg. Pulsul nu se folosește după eșec la metotrexat și nici ca primă linie în coriocarcinom (NCCN) · ⚠ Doza finală de Actinomycin D (2.5 mg) depășește doza maximă de 2 mg din RCP · fără verificare de doză maximă în aplicație",
    "- Pulse dose every 2 weeks · fără verificare de doză maximă în aplicație"
   ],
   "word": [
-   "+ Doză puls la 2 săptămâni; maximum 2 mg · ⚠ Doza finală de Actinomycin D (2.5 mg) depășește doza maximă de 2 mg din RCP · fără verificare de doză maximă în aplicație",
+   "+ Puls la 14 zile, maximum 2 mg. Pulsul nu se folosește după eșec la metotrexat și nici ca primă linie în coriocarcinom (NCCN) · ⚠ Doza finală de Actinomycin D (2.5 mg) depășește doza maximă de 2 mg din RCP · fără verificare de doză maximă în aplicație",
    "- Pulse dose every 2 weeks · fără verificare de doză maximă în aplicație"
   ],
   "record": [],
@@ -3055,40 +3074,42 @@
  },
  "nccn-ovarian-001": {
   "sheet": [
-   "+ Carboplatin + Paclitaxel + Bevacizumab · Faza 1 din 2: Chimioterapie + bevacizumab (ciclurile 1–6)",
+   "+ Carboplatin + Paclitaxel + Bevacizumab · Faza 1 din 2: Chimioterapie + bevacizumab din ciclul 2 (ciclurile 1–6)",
    "- Carboplatin + Paclitaxel + Bevacizumab",
    "+ din 22",
    "- din 6",
    "+ 1\tPaclitaxel",
-   "+ IV · Ziua 1",
-   "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
-   "+ 2\tCarboplatin",
    "- 1\tCarboplatin",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- 2\tPaclitaxel",
    "- IV · Ziua 1",
-   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
+   "+ 2\tCarboplatin",
+   "- 3\tBevacizumab",
+   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- \t15 mg/kg\t1200 mg\tNaCl 0,9%\t90 min (prima doză)\t☐\t…… / ……"
   ],
   "word": [
-   "+ Carboplatin + Paclitaxel + Bevacizumab · Faza 1 din 2: Chimioterapie + bevacizumab (ciclurile 1–6)      Ciclul 1 din 22",
+   "+ Carboplatin + Paclitaxel + Bevacizumab · Faza 1 din 2: Chimioterapie + bevacizumab din ciclul 2 (ciclurile 1–6)      Ciclul 1 din 22",
    "- Carboplatin + Paclitaxel + Bevacizumab      Ciclul 1 din 6",
-   "+ Paclitaxel",
-   "+ IV · Ziua 1",
-   "+ 175 mg/m²",
-   "+ 346.5 mg",
-   "+ NaCl 0,9% 500 mL",
-   "+ 3 ore",
-   "+ ☐",
-   "+ …… / ……",
-   "+ 2",
-   "- 2",
-   "- Paclitaxel",
+   "- Carboplatin",
    "- IV · Ziua 1",
-   "- 175 mg/m²",
-   "- 346.5 mg",
-   "- NaCl 0,9% 500 mL",
-   "- 3 ore",
+   "- AUC5 AUC",
+   "- 569.5 mg",
+   "- NaCl 0,9%",
+   "- 60 min",
    "- ☐",
-   "- …… / ……"
+   "- …… / ……",
+   "- 2",
+   "+ 2",
+   "+ Carboplatin",
+   "- 3",
+   "- Bevacizumab",
+   "+ AUC5 AUC",
+   "+ 569.5 mg",
+   "- 15 mg/kg",
+   "- 1200 mg",
+   "+ 60 min",
+   "- 90 min (prima doză)"
   ],
   "record": [
    ".drugs.0.dose: 569.5 → 346.5",
@@ -3102,7 +3123,8 @@
    ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
    ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
-   ".drugs.1.volume: 500 → undefined"
+   ".drugs.1.volume: 500 → undefined",
+   ".drugs.2: {\"day\":\"Day 1\",\"dose\":1200,\"duration\":\"90 min (first dose)\",\"name\":\"Bevacizumab\",\"route\":\"IV\",\"schemeDose\":\"15 mg/kg\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"} → undefined"
   ],
   "fileName": [],
   "extraSheets": [],
@@ -4088,14 +4110,18 @@
   "sheet": [
    "+ \t1000 mg/m²\t1980 mg\t–\t–\t☐\t…… / ……",
    "- \t1000 mg/m²\t1980 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX · fără verificare de doză maximă în aplicație",
    "+ \t9 mg/kg\t720 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "- fără verificare de doză maximă în aplicație",
    "- \t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ –",
    "- NaCl 0,9%",
+   "+ Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX · fără verificare de doză maximă în aplicație",
    "+ 9 mg/kg",
    "+ 720 mg",
+   "- fără verificare de doză maximă în aplicație",
    "- 6 mg/kg",
    "- 480 mg"
   ],
@@ -5315,7 +5341,7 @@
   "sheet": [
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
-   "+ Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date · fără verificare de doză maximă în aplicație",
+   "+ Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab · fără verificare de doză maximă în aplicație",
    "+ \t960 mg\t960 mg\t–\t–\t☐\t…… / ……",
    "- Without food · fără verificare de doză maximă în aplicație",
    "- \t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
@@ -5329,7 +5355,7 @@
   ],
   "word": [
    "+ 11.12.2026",
-   "+ Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date · fără verificare de doză maximă în aplicație",
+   "+ Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab · fără verificare de doză maximă în aplicație",
    "- Without food · fără verificare de doză maximă în aplicație",
    "+ –",
    "- NaCl 0,9%",
@@ -5739,6 +5765,65 @@
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-020": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-021": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-022": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-035": {
+  "sheet": [],
+  "word": [],
+  "record": [],
+  "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "gi-colorectal-055": {
+  "sheet": [
+   "+ Toripalimab 240 mg (q21d)",
+   "- Toripalimab",
+   "+ Generat 04.12.2026, 09:00:00 · Toripalimab 240 mg (q21d) · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Toripalimab · Ciclul 1 · Următorul ciclu 25.12.2026"
+  ],
+  "word": [
+   "+ Toripalimab 240 mg (q21d)      Ciclul 1 din 999",
+   "- Toripalimab      Ciclul 1 din 999",
+   "+ Generat 04.12.2026 · Toripalimab 240 mg (q21d) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Toripalimab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".regimenName: \"Toripalimab\" → \"Toripalimab 240 mg (q21d)\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400012-toripalimab-240-mg-q21d--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []

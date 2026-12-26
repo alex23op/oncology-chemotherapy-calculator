@@ -356,3 +356,31 @@ Teste: `src/core/__tests__/audit2.test.ts`, `tests/app/audit2.mjs`.
 3. **Selpercatinib sub 50 kg** (26.12.2026): avertisment cu doza sugerată de 120 mg de două ori pe zi
    (RCP Retsevmo, 4.2). Doza din schemă (160 mg) nu se schimbă singură; generarea cu peste 120 mg cere
    confirmare. Câmpul `weightDose` în `regimens.json`.
+
+## Foaia „Decizii” (26.12.2026)
+
+Deciziile medicului din foaia „Verificarea schemelor Onco-Cal”, fila „Decizii”, cu răspunsurile la
+întrebările din aceeași zi. Motivul fiecărei schimbări e și în `regimen-changes.json`.
+
+1. **SCLC limitat**: două scheme fixe, cisplatină 75 + etopozid 100 mg/m² (NCCP 00279) și 60 + 120.
+2. **Ovar, prima linie** (`nccn-ovarian-001`): bevacizumab din ciclul 2; în ciclul 1 e „neprevăzut”, medicul îl poate activa.
+3. **EMA/EP**: notă, G-CSF probabil necesar (NCCP 00264).
+4. **EMA-CO pentru metastaze cerebrale** (nouă, `gyn-gtn-emaco-cns`): metotrexat 1000 mg/m² în 24 h; acid
+   folinic varianta A: 15 mg la 8 ore × 9 doze, de la 32 h (Gynecol Oncol Rep 2017;20:97–99). Volumul
+   de diluție nu apare în sursă, deci nu e completat.
+5. **FLOT + durvalumab**: neadăugată; doza din RCP Imfinzi se arată întâi medicului.
+6. **Metotrexat 8 zile**: 50 mg fix (NCCP 00246, acid folinic la 24 h) și, nouă, 1 mg/kg
+   (`gyn-gtn-mtx-1mgkg`, acid folinic 15 mg la 30 h).
+8. **Toripalimab colorectal**: 240 mg la 21 de zile și, nouă, 3 mg/kg la 14 zile. Fără indicație colorectală în UE.
+9. **CAPEOX + panitumumab**: rămâne 9 mg/kg la 21 de zile, cu notă. 10. **FOLFOXIRI**: neschimbată.
+11. **TCAP + bevacizumab**: rămâne 15 mg/kg la 21 de zile, cu notă despre doza din studiu.
+12. **IROX**: „doar când nu se poate administra 5-FU”. 13. **Mayo**: neschimbată.
+14. **Trastuzumab + lapatinib**, 15. **sotorasib + cetuximab**, 16. **tislelizumab HCC**, 17. **cemiplimab
+    colorectal**, 18. **dactinomicină puls**, 19. **docetaxel + ramucirumab**: doar note și descrieri.
+
+Teste: `src/core/__tests__/decizii-26-12.test.ts`, `DECIZII` în `tests/app/audit2.mjs`.
+
+**Găsite la verificarea independentă și corectate (26.12.2026):** vizitele din zilele 2–7 rămân la data
+teoretică și în weekend (la metotrexat, ziua 3 mutată luni ajungea la 24 h de ziua 5), cu avertismentul
+de la pasul 5; un formular salvat cu versiunea dinainte se calculează cu schema actuală; „Propune
+următoarea” păstrează legătura cu schema redenumită.

@@ -66,7 +66,8 @@
     "Zilele 2, 4, 6, 8": "Zilele 2, 4, 6, 8",
     "Zilele 2–3": "Zilele 2–3",
     "Days 1, 8, 15, 22, 29, 36": "Zilele 1, 8, 15, 22, 29, 36",
-    "Days 1, 15, 29": "Zilele 1, 15, 29"
+    "Days 1, 15, 29": "Zilele 1, 15, 29",
+    "Zilele 2–5": "Zilele 2–5"
   },
   "durations": {
     "2 h": "2 ore",
@@ -115,7 +116,8 @@
     "24 h, din ziua 1": "24 h, din ziua 1",
     "≥ 2 h (ritm crescut treptat)": "≥ 2 h (ritm crescut treptat)",
     "Bolus": "Bolus",
-    "48 h (doza totală, infuzor)": "48 h (doza totală, infuzor)"
+    "48 h (doza totală, infuzor)": "48 h (doza totală, infuzor)",
+    "24 h infusion": "Perfuzie de 24 de ore"
   },
   "dilutions": {
     "NaCl 0,9% 500 mL": "NaCl 0,9% 500 mL",
@@ -390,7 +392,6 @@
     "Pembrolizumab maximum 35 de cicluri; lenvatinibul poate continua (KEYNOTE-775)": "Pembrolizumab maximum 35 de cicluri; lenvatinibul poate continua (KEYNOTE-775)",
     "La 24 de ore după fiecare doză de metotrexat (antidot)": "La 24 de ore după fiecare doză de metotrexat (antidot)",
     "La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot)": "La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot)",
-    "Pulse dose every 2 weeks; maximum 2 mg": "Doză puls la 2 săptămâni; maximum 2 mg",
     "Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula)": "Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula)",
     "După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri": "După enfortumab, în aceeași zi; pembrolizumab maximum 35 de cicluri",
     "Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore)": "Imediat înainte de ifosfamidă și la 4 și 8 ore după (sau 480 mg/m² oral la 4 și 8 ore)",
@@ -406,7 +407,6 @@
     "De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză": "De două ori pe zi, în 1 oră după masă; maximum 80 mg pe priză",
     "După 6 doze se poate trece la 480 mg la 4 săptămâni": "După 6 doze se poate trece la 480 mg la 4 săptămâni",
     "Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni": "Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni",
-    "Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date": "Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date",
     "Cu sau fără alimente. Perechea din studiu este adagrasib + cetuximab (KRYSTAL-1); pentru adagrasib + panitumumab nu există date": "Cu sau fără alimente. Perechea din studiu este adagrasib + cetuximab (KRYSTAL-1); pentru adagrasib + panitumumab nu există date",
     "500 mg q3w x4 cycles, then 1000 mg q6w": "500 mg la 3 săptămâni × 4 cicluri, apoi 1000 mg la 6 săptămâni",
     "Daily x 5, repeat weekly": "Zilnic × 5, se repetă săptămânal",
@@ -438,7 +438,15 @@
     "Fără bolus; echivalent 1600 mg/m²/zi": "Fără bolus; echivalent 1600 mg/m²/zi",
     "1000 mg la 6 săptămâni, până la 3 ani (RUBY)": "1000 mg la 6 săptămâni, până la 3 ani (RUBY)",
     "30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități": "30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități",
-    "1000 mg la 6 săptămâni": "1000 mg la 6 săptămâni"
+    "1000 mg la 6 săptămâni": "1000 mg la 6 săptămâni",
+    "Hidratare înainte și după. G-CSF va fi probabil necesar (NCCP 00264)": "Hidratare înainte și după. G-CSF va fi probabil necesar (NCCP 00264)",
+    "Doză mare: hidratare, alcalinizarea urinei și monitorizarea metotrexatului seric și a creatininei": "Doză mare: hidratare, alcalinizarea urinei și monitorizarea metotrexatului seric și a creatininei",
+    "La 8 ore × 9 doze, începând la 32 h de la începerea metotrexatului (antidot)": "La 8 ore × 9 doze, începând la 32 h de la începerea metotrexatului (antidot)",
+    "La 30 de ore după fiecare doză de metotrexat (antidot)": "La 30 de ore după fiecare doză de metotrexat (antidot)",
+    "Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX": "Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX",
+    "În studiul CALGB 40603: 10 mg/kg la 14 zile; aici 15 mg/kg, pentru ciclul de 21 de zile": "În studiul CALGB 40603: 10 mg/kg la 14 zile; aici 15 mg/kg, pentru ciclul de 21 de zile",
+    "Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab": "Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab",
+    "Puls la 14 zile, maximum 2 mg. Pulsul nu se folosește după eșec la metotrexat și nici ca primă linie în coriocarcinom (NCCN)": "Puls la 14 zile, maximum 2 mg. Pulsul nu se folosește după eșec la metotrexat și nici ca primă linie în coriocarcinom (NCCN)"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",
@@ -646,11 +654,20 @@
     "Paclitaxel săptămânal + carboplatină, cu bevacizumab (CALGB 40603, brațul cu bevacizumab); urmat de AC dose-dense": "Paclitaxel săptămânal + carboplatină, cu bevacizumab (CALGB 40603, brațul cu bevacizumab); urmat de AC dose-dense",
     "Întreținere după inducție cu carboplatină + etopozid + atezolizumab, SCLC extins (IMforte, RCP UE)": "Întreținere după inducție cu carboplatină + etopozid + atezolizumab, SCLC extins (IMforte, RCP UE)",
     "Carcinom de glande salivare avansat (NCCP 00615)": "Carcinom de glande salivare avansat (NCCP 00615)",
-    "High-risk GTN, WHO score ≥7 (NCCN/ESMO standard high-risk). Până la normalizarea hCG, apoi încă 3 cicluri": "Neoplazie trofoblastică gestațională cu risc înalt, scor OMS ≥7 (NCCN/ESMO, standard pentru risc înalt). Până la normalizarea hCG, apoi încă 3 cicluri",
     "Refractory high-risk GTN (NCCN 2025 for resistant disease). Până la normalizarea hCG, apoi încă 3 cicluri": "Neoplazie trofoblastică gestațională cu risc înalt, refractară (NCCN 2025, boală rezistentă). Până la normalizarea hCG, apoi încă 3 cicluri",
     "Ovar rezistent la platină, 1–2 linii anterioare (KEYNOTE-B96); pembrolizumab până la 18 cicluri": "Ovar rezistent la platină, 1–2 linii anterioare (KEYNOTE-B96); pembrolizumab până la 18 cicluri",
     "Tumori germinale, risc intermediar/rău, prima linie (VIP)": "Tumori germinale, risc intermediar/rău, prima linie (VIP)",
     "FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783, fără bevacizumab)": "FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783, fără bevacizumab)",
-    "Bevacizumab + FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783)": "Bevacizumab + FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783)"
+    "Bevacizumab + FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783)": "Bevacizumab + FOLFOXIRI, cancer colorectal metastatic (TRIBE, NCCP 00783)",
+    "Neoplazie trofoblastică gestațională cu risc înalt și metastaze cerebrale. Până la normalizarea hCG, apoi încă 3 cicluri": "Neoplazie trofoblastică gestațională cu risc înalt și metastaze cerebrale. Până la normalizarea hCG, apoi încă 3 cicluri",
+    "Neoplazie trofoblastică gestațională cu risc înalt, scor OMS ≥7. Până la normalizarea hCG, apoi încă 3 cicluri. Pentru metastaze cerebrale există schema separată cu metotrexat 1000 mg/m²": "Neoplazie trofoblastică gestațională cu risc înalt, scor OMS ≥7. Până la normalizarea hCG, apoi încă 3 cicluri. Pentru metastaze cerebrale există schema separată cu metotrexat 1000 mg/m²",
+    "Toripalimab în cancer colorectal metastatic cu dMMR/MSI-H. Fără indicație colorectală în UE; 240 mg la 21 de zile e doza din RCP": "Toripalimab în cancer colorectal metastatic cu dMMR/MSI-H. Fără indicație colorectală în UE; 240 mg la 21 de zile e doza din RCP",
+    "Toripalimab în cancer colorectal metastatic cu dMMR/MSI-H, 3 mg/kg la 14 zile. Fără indicație colorectală în UE; doza nu este cea din RCP": "Toripalimab în cancer colorectal metastatic cu dMMR/MSI-H, 3 mg/kg la 14 zile. Fără indicație colorectală în UE; doza nu este cea din RCP",
+    "IROX în cancer colorectal metastatic, doar când nu se poate administra 5-FU": "IROX în cancer colorectal metastatic, doar când nu se poate administra 5-FU",
+    "IROX + bevacizumab în cancer colorectal metastatic, doar când nu se poate administra 5-FU": "IROX + bevacizumab în cancer colorectal metastatic, doar când nu se poate administra 5-FU",
+    "Trastuzumab + lapatinib în cancer colorectal metastatic HER2-amplificat, RAS/BRAF wild-type. În studiul HERACLES, trastuzumabul a fost săptămânal (4 mg/kg, apoi 2 mg/kg)": "Trastuzumab + lapatinib în cancer colorectal metastatic HER2-amplificat, RAS/BRAF wild-type. În studiul HERACLES, trastuzumabul a fost săptămânal (4 mg/kg, apoi 2 mg/kg)",
+    "Carcinom hepatocelular nerezecabil, linia 1 sau 2 (NCCN). Fără indicație hepatică în UE": "Carcinom hepatocelular nerezecabil, linia 1 sau 2 (NCCN). Fără indicație hepatică în UE",
+    "Cemiplimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN). Fără indicație colorectală în UE": "Cemiplimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN). Fără indicație colorectală în UE",
+    "Linia 2, după platină, studiul REVEL (NCCN categoria 2B)": "Linia 2, după platină, studiul REVEL (NCCN categoria 2B)"
   }
 }

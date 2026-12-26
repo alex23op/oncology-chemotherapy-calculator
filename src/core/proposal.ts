@@ -221,7 +221,11 @@ export function proposeExtraDays(
     const day1 = list.find((a) => mine(a) && !(a.zi > 1) && !oldCure(a, start)) ?? list.find((a) => mine(a) && !(a.zi > 1));
     const target = addDays(start, x.day - 1);
     const dur = x.visitMinutes && x.visitMinutes > 0 ? x.visitMinutes : 60;
-    const slot = findSlot(list, { target, ti: day1?.ti || "08:00", dur, cod, beds, blocks: Array.isArray(blocks) ? blocks : [], maxShift: o.legacy ? 3 : 6 });
+    const slot = findSlot(list, { target, ti: day1?.ti || "08:00", dur, cod, beds, blocks: Array.isArray(blocks) ? blocks : [],
+      // Zilele 2–7 (metotrexat 1, 3, 5, 7; ziua 2) rămân la data lor, chiar în weekend: mutate, dozele
+      // s-ar apropia (ziua 3 luni, ziua 5 marți). Pasul 5 avertizează, medicul hotărăște (26.12.2026).
+      ...(!o.legacy && x.day < 8 ? { maxShift: 0, skipWeekends: false, skipHolidays: false } : { maxShift: o.legacy ? 3 : 6 }),
+    });
     if (!slot) {
       out.push({ day: x.day, status: "noSlot", target });
       continue;

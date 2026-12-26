@@ -267,7 +267,8 @@
               100,
               250
             ],
-            "drugClass": "targeted"
+            "drugClass": "targeted",
+            "notes": "În studiul CALGB 40603: 10 mg/kg la 14 zile; aici 15 mg/kg, pentru ciclul de 21 de zile"
           }
         ],
         "schedule": "Weekly paclitaxel x 12 weeks, carboplatin q3wk x 4 cycles",
@@ -1817,7 +1818,7 @@
         "id": "nccn-lung-met-004",
         "name": "Docetaxel ± Ramucirumab",
         "subtype": "NSCLC",
-        "description": "Second-line post-platinum, REVEL study (NCCN 3.2025)",
+        "description": "Linia 2, după platină, studiul REVEL (NCCN categoria 2B)",
         "category": "metastatic",
         "drugs": [
           {
@@ -2071,14 +2072,14 @@
       },
       {
         "id": "nccn-sclc-lim-001",
-        "name": "Cisplatin + Etoposide + RT",
+        "name": "Cisplatin 75 + Etoposide 100 + RT",
         "subtype": "SCLC",
         "description": "Limited-stage standard chemoradiation (NCCN 3.2025)",
         "category": "advanced",
         "drugs": [
           {
             "name": "Cisplatin",
-            "dosage": "60-80",
+            "dosage": "75",
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
@@ -2089,6 +2090,36 @@
           {
             "name": "Etoposide",
             "dosage": "100",
+            "unit": "mg/m²/day",
+            "route": "IV",
+            "day": "Days 1-3",
+            "administrationDuration": "60 min",
+            "dilution": "1000 mL NaCl"
+          }
+        ],
+        "schedule": "Every 21 days x 4 with concurrent RT",
+        "cycles": 4
+      },
+      {
+        "id": "lung-sclc-lim-60-120",
+        "name": "Cisplatin 60 + Etoposide 120 + RT",
+        "subtype": "SCLC",
+        "description": "Limited-stage standard chemoradiation (NCCN 3.2025)",
+        "category": "advanced",
+        "drugs": [
+          {
+            "name": "Cisplatin",
+            "dosage": "60",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "1-2 hours",
+            "dilution": "1000 mL NaCl",
+            "notes": "Concurrent with radiation therapy"
+          },
+          {
+            "name": "Etoposide",
+            "dosage": "120",
             "unit": "mg/m²/day",
             "route": "IV",
             "day": "Days 1-3",
@@ -5441,10 +5472,42 @@
         "subtype": "GTN"
       },
       {
+        "id": "gyn-gtn-mtx-1mgkg",
+        "name": "Methotrexate 8-day (1 mg/kg)",
+        "category": "adjuvant",
+        "description": "Low-risk GTN, WHO score ≤6 (NCCN 3.2025/ESMO preferred low-risk)",
+        "schedule": "Every 14 days",
+        "cycles": 12,
+        "drugs": [
+          {
+            "name": "Methotrexate",
+            "dosage": "1",
+            "unit": "mg/kg",
+            "route": "IM",
+            "day": "Days 1, 3, 5, 7",
+            "administrationDuration": "IM injection",
+            "extraDays": [
+              3,
+              5,
+              7
+            ]
+          },
+          {
+            "name": "Leucovorin",
+            "dosage": "15",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Zilele 2, 4, 6, 8",
+            "notes": "La 30 de ore după fiecare doză de metotrexat (antidot)"
+          }
+        ],
+        "subtype": "GTN"
+      },
+      {
         "id": "nccn-gtn-002",
         "name": "EMA-CO",
         "category": "advanced",
-        "description": "High-risk GTN, WHO score ≥7 (NCCN/ESMO standard high-risk). Până la normalizarea hCG, apoi încă 3 cicluri",
+        "description": "Neoplazie trofoblastică gestațională cu risc înalt, scor OMS ≥7. Până la normalizarea hCG, apoi încă 3 cicluri. Pentru metastaze cerebrale există schema separată cu metotrexat 1000 mg/m²",
         "schedule": "Every 14 days",
         "cycles": 8,
         "drugs": [
@@ -5473,6 +5536,78 @@
             "route": "PO",
             "day": "Zilele 2–3",
             "notes": "La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot)"
+          },
+          {
+            "name": "Actinomycin D",
+            "dosage": "0.5",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Days 1-2",
+            "administrationDuration": "Push"
+          },
+          {
+            "name": "Cyclophosphamide",
+            "dosage": "600",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 8",
+            "administrationDuration": "1 h",
+            "skipDay1": true,
+            "extraDays": [
+              8
+            ]
+          },
+          {
+            "name": "Vincristine",
+            "dosage": "0.8",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 8",
+            "administrationDuration": "15 min",
+            "notes": "Max 2 mg",
+            "dilution": "50 mL NaCl",
+            "skipDay1": true,
+            "extraDays": [
+              8
+            ]
+          }
+        ],
+        "subtype": "GTN",
+        "cycleLength": 14
+      },
+      {
+        "id": "gyn-gtn-emaco-cns",
+        "name": "EMA-CO + Methotrexate 1000 mg/m² (CNS)",
+        "category": "advanced",
+        "description": "Neoplazie trofoblastică gestațională cu risc înalt și metastaze cerebrale. Până la normalizarea hCG, apoi încă 3 cicluri",
+        "schedule": "Every 14 days",
+        "cycles": 8,
+        "drugs": [
+          {
+            "name": "Etoposide",
+            "dosage": "100",
+            "unit": "mg/m²/day",
+            "route": "IV",
+            "day": "Days 1-2",
+            "administrationDuration": "1 h",
+            "dilution": "1000 mL NaCl"
+          },
+          {
+            "name": "Methotrexate",
+            "dosage": "1000",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "24 h infusion",
+            "notes": "Doză mare: hidratare, alcalinizarea urinei și monitorizarea metotrexatului seric și a creatininei"
+          },
+          {
+            "name": "Leucovorin",
+            "dosage": "15",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Zilele 2–5",
+            "notes": "La 8 ore × 9 doze, începând la 32 h de la începerea metotrexatului (antidot)"
           },
           {
             "name": "Actinomycin D",
@@ -5575,7 +5710,7 @@
             "day": "Day 8",
             "administrationDuration": "2 h",
             "dilution": "1000 mL NaCl",
-            "notes": "Pre/post-hydration required",
+            "notes": "Hidratare înainte și după. G-CSF va fi probabil necesar (NCCP 00264)",
             "skipDay1": true,
             "extraDays": [
               8
@@ -5600,7 +5735,7 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "Push",
-            "notes": "Pulse dose every 2 weeks; maximum 2 mg",
+            "notes": "Puls la 14 zile, maximum 2 mg. Pulsul nu se folosește după eșec la metotrexat și nici ca primă linie în coriocarcinom (NCCN)",
             "maxDoseMg": 2
           }
         ],
@@ -5707,14 +5842,37 @@
             "unit": "mg/kg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "90 min (first dose)"
+            "administrationDuration": "90 min (first dose)",
+            "onlyCycles": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
           }
         ],
         "subtype": "Ovarian Cancer",
         "phases": [
           {
             "id": "inductie",
-            "label": "Chimioterapie + bevacizumab",
+            "label": "Chimioterapie + bevacizumab din ciclul 2",
             "fromCycle": 1,
             "toCycle": 6
           },
@@ -7431,7 +7589,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "targeted",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "notes": "Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX"
           }
         ],
         "biomarkerRequirements": [
@@ -8247,7 +8406,7 @@
         "name": "Tislelizumab",
         "subtype": "HCC",
         "category": "advanced",
-        "description": "2L unresectable hepatocellular carcinoma (NCCN 3.2025 update)",
+        "description": "Carcinom hepatocelular nerezecabil, linia 1 sau 2 (NCCN). Fără indicație hepatică în UE",
         "schedule": "q21d",
         "cycles": 999,
         "drugs": [
@@ -8687,7 +8846,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
-        "description": "Irinotecan and oxaliplatin for metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "IROX în cancer colorectal metastatic, doar când nu se poate administra 5-FU",
         "schedule": "q21d",
         "cycles": 8,
         "drugs": [
@@ -8717,7 +8876,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
-        "description": "IROX with bevacizumab for metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "IROX + bevacizumab în cancer colorectal metastatic, doar când nu se poate administra 5-FU",
         "schedule": "q21d",
         "cycles": 8,
         "drugs": [
@@ -9201,7 +9360,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
-        "description": "Cemiplimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Cemiplimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN). Fără indicație colorectală în UE",
         "schedule": "q21d",
         "cycles": 999,
         "drugs": [
@@ -9402,7 +9561,7 @@
             "route": "PO",
             "day": "Daily",
             "drugClass": "targeted",
-            "notes": "Cu sau fără alimente. Perechea din studiu este sotorasib + panitumumab (CodeBreaK 300); pentru sotorasib + cetuximab nu există date"
+            "notes": "Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab"
           },
           {
             "name": "Cetuximab",
@@ -9538,7 +9697,11 @@
             "route": "PO",
             "day": "Twice daily",
             "drugClass": "targeted",
-            "weightDose": { "below": 50, "mg": 120, "source": "RCP Retsevmo, 4.2" },
+            "weightDose": {
+              "below": 50,
+              "mg": 120,
+              "source": "RCP Retsevmo, 4.2"
+            },
             "notes": "Cu sau fără alimente"
           }
         ],
@@ -9880,11 +10043,11 @@
       },
       {
         "id": "gi-colorectal-055",
-        "name": "Toripalimab",
+        "name": "Toripalimab 240 mg (q21d)",
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
-        "description": "Toripalimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Toripalimab în cancer colorectal metastatic cu dMMR/MSI-H. Fără indicație colorectală în UE; 240 mg la 21 de zile e doza din RCP",
         "schedule": "q21d",
         "cycles": 999,
         "drugs": [
@@ -9907,12 +10070,40 @@
         ]
       },
       {
+        "id": "gi-colorectal-toripalimab-q14d",
+        "name": "Toripalimab 3 mg/kg (q14d)",
+        "subtype": "Colorectal",
+        "category": "metastatic",
+        "lineOfTherapy": "first-line",
+        "description": "Toripalimab în cancer colorectal metastatic cu dMMR/MSI-H, 3 mg/kg la 14 zile. Fără indicație colorectală în UE; doza nu este cea din RCP",
+        "schedule": "q14d",
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Toripalimab",
+            "dosage": "3",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "immunotherapy",
+            "administrationDuration": "60 min"
+          }
+        ],
+        "biomarkerRequirements": [
+          {
+            "name": "MSI/MMR Status",
+            "status": "high",
+            "required": true
+          }
+        ]
+      },
+      {
         "id": "gi-colorectal-056",
         "name": "Trastuzumab + Lapatinib",
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
-        "description": "Trastuzumab with lapatinib for HER2-amplified, RAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Trastuzumab + lapatinib în cancer colorectal metastatic HER2-amplificat, RAS/BRAF wild-type. În studiul HERACLES, trastuzumabul a fost săptămânal (4 mg/kg, apoi 2 mg/kg)",
         "schedule": "q21d + daily",
         "cycles": 999,
         "drugs": [

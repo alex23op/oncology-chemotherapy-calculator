@@ -259,9 +259,10 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
   const cycleNow = Number(state.patientData?.cycleNumber) || 1;
   const regimen = useMemo<AnyRegimen | null>(() => {
     if (!baseRegimen) return null;
-    // fazele vin din datele curente (o sesiune salvată înainte de release 2 nu le are)
+    // schema vine din datele curente: un formular salvat cu versiunea dinainte o avea pe cea veche
+    // (de ex. cisplatină 60–80 la SCLC limitat, înlocuită pe 26.12.2026)
     const fresh = CANCER_TYPES.flatMap((c) => c.regimens).find((x) => x.id === baseRegimen.id) as AnyRegimen | undefined;
-    const src = fresh?.phases?.length ? fresh : baseRegimen;
+    const src = fresh || baseRegimen;
     return applyPhase(src, cycleNow, manualPhase) as AnyRegimen;
   }, [baseRegimen, cycleNow, manualPhase]);
   // altă schemă sau altă fază (aleasă de mână) decât cea a fișei generate (auditul 2)

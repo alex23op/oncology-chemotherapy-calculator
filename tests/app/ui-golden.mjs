@@ -7,6 +7,7 @@
 // Diferențe acceptate (decise), aplicate înainte de comparație – vezi `accepted()`.
 // Folosire: node tests/app/ui-golden.mjs [dist-single/oncologie.html] [U01,U05]
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { openApp, vault, stable } from "../oracle/runner.mjs";
@@ -147,6 +148,30 @@ const PHASED_ACT = (() => {
   return { ...r, drugs: r.phases[0].use.map((i) => r.drugs[i]), phase: { id: "ac", label: r.phases[0].label, index: 1, count: 2, fromCycle: 1, toCycle: 4 } };
 })();
 
+// Aplicația ia schema mereu din datele ei, nu din formularul salvat (26.12.2026). Referința e făcută
+// cu schemele de atunci: fiecare caz rulează pe o copie a aplicației în care schema lui e cea veche.
+const HTML = fs.readFileSync(FILE, "utf8");
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "ui-golden-"));
+process.on("exit", () => fs.rmSync(TMP, { recursive: true, force: true }));
+function appWith(reg, id) {
+  const start = HTML.indexOf(`{id:${JSON.stringify(reg.id)},name:`);
+  if (start < 0) throw new Error(`schema ${reg.id} nu e în aplicație`);
+  let depth = 0, quote = "", i = start;
+  for (; i < HTML.length; i++) {
+    const ch = HTML[i];
+    if (quote) {
+      if (ch === "\\") i++;
+      else if (ch === quote) quote = "";
+    } else if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "{" || ch === "[") depth++;
+    else if ((ch === "}" || ch === "]") && --depth === 0) break;
+  }
+  if (/[{,]phases:\[/.test(HTML.slice(start, i))) return FILE; // schemele pe faze: datele curente, ca până acum
+  const out = path.join(TMP, `${id}.html`);
+  fs.writeFileSync(out, HTML.slice(0, start) + JSON.stringify(reg).replace(/</g, "\\u003c") + HTML.slice(i + 1));
+  return out;
+}
+
 const files = fs.readdirSync(path.join(root, "tests/golden/ui")).filter((f) => /^U\d+\.json$/.test(f)).sort();
 for (const f of files) {
   const g = goldenFor(JSON.parse(fs.readFileSync(path.join(root, "tests/golden/ui", f), "utf8")));
@@ -154,11 +179,11 @@ for (const f of files) {
   if (g.storage?.form?.doseData) g.storage.form.doseData = namesInNotes(g.storage.form.doseData);
   const c = g.case;
   if (ONLY && !ONLY.includes(c.id)) continue;
-  const app = await openApp(FILE, { onDialog: (d) => (c.declineConfirm && d.type() === "confirm" ? false : true) });
+  const reg = g.storage.form?.regimenData?.selectedRegimen ?? g.seed.reg;
+  const app = await openApp(appWith(reg, c.id), { onDialog: (d) => (c.declineConfirm && d.type() === "confirm" ? false : true) });
   const pg = app.page;
   await pg.setViewportSize({ width: 1300, height: 1800 });
   await vault(pg);
-  const reg = g.storage.form?.regimenData?.selectedRegimen ?? g.seed.reg;
   await pg.evaluate(
     ({ pd, reg, choices, rid, cycle }) => {
       const st = { patientData: pd, regimenData: { selectedRegimen: reg }, isSessionComplete: false, lastUpdated: new Date(Date.now() - 3 * 3600e3).toISOString() };

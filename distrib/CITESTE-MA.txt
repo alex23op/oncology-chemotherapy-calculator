@@ -52,6 +52,15 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Scheme modificate (26.12.2026)
+- Scheme noi: cisplatină 60 + etopozid 120 (SCLC limitat), EMA-CO cu metotrexat 1000 mg/m² pentru
+  metastaze cerebrale, metotrexat 8 zile cu 1 mg/kg, toripalimab 3 mg/kg la 14 zile.
+- SCLC limitat: schema existentă are acum cisplatină 75 + etopozid 100, fără alegerea 60-80.
+- Ovar, prima linie: bevacizumab începe din ciclul 2; în ciclul 1 se poate activa.
+- Vizitele din zilele 2-7 (de ex. metotrexat 1, 3, 5, 7) rămân la data lor și în weekend; pasul 5
+  avertizează, medicul hotărăște.
+- Note noi la mai multe scheme (indicația în UE, doza din studiu, G-CSF la EMA/EP).
+
 Corecturi după al doilea audit (23.12.2026)
 - Când treceți la alt pacient, schema, premedicația și dozele pacientului dinainte se golesc. Dacă
   scrieți alt CNP peste cel vechi, aplicația întreabă dacă este alt pacient.

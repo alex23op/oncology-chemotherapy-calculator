@@ -1,5 +1,6 @@
 // Auditul 2 (23.12.2026), în interfață: câte un test pentru fiecare problemă găsită.
 //   node tests/app/audit2.mjs [dist-single/oncologie.html] [NUME1,NUME2]
+import fs from "node:fs";
 import path from "node:path";
 import { openApp, vault } from "../oracle/runner.mjs";
 
@@ -457,6 +458,76 @@ const checks = {
     await pg.getByRole("button", { name: GEN }).click();
     await wait(pg, 600);
     check("SELPER: la 160 mg cere confirmare", app.dialogs.some((d) => /Selpercatinib/.test(d.message)), app.dialogs);
+  },
+  async DECIZII(app) { // foaia „Decizii”, 26.12.2026: pe ecran și pe fișă
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=nccn-ovarian-001");
+    await step(pg, "4.");
+    let t = await pg.locator("main").innerText();
+    check("DECIZII: ovar, ciclul 1: bevacizumab neprevăzut, dar poate fi activat", /Schema nu îl prevede în ciclul 1/.test(t), t.slice(-1200));
+    await generate(pg);
+    await step(pg, "6.");
+    t = await pg.locator("#protocol-print").innerText();
+    check("DECIZII: fișa ciclului 1 nu are bevacizumab", /Paclitaxel/.test(t) && !/^.*Bevacizumab\s.*mg/m.test(t), t);
+    await newSheet(pg);
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=gyn-gtn-emaco-cns");
+    await generate(pg);
+    await step(pg, "6.");
+    t = await pg.locator("#protocol-print").innerText();
+    check("DECIZII: EMA-CO cerebral: 24 de ore și acid folinic la 8 ore × 9 doze", /Perfuzie de 24 de ore/.test(t) && /La 8 ore × 9 doze, începând la 32 h/.test(t), t);
+  },
+  async MTXDAYS(app) { // vizitele zilelor 3, 5, 7 rămân la 48 de ore, și în weekend (04.12.2026 e vineri)
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=gyn-gtn-mtx-1mgkg");
+    await generate(pg);
+    const v = (await ls(pg, A_KEY)).filter((a) => a.zi > 1).map((a) => [a.zi, a.da]).sort();
+    check("MTXDAYS: 06.12, 08.12, 10.12", JSON.stringify(v) === JSON.stringify([[3, "2026-12-06"], [5, "2026-12-08"], [7, "2026-12-10"]]), v);
+    await step(pg, "5.");
+    check("MTXDAYS: avertisment pentru duminică", /Ziua 3: 06\.12\.2026 \(duminică\)/.test(await pg.getByTestId("off-days").innerText()));
+  },
+  async OLDFORM(app) { // formular salvat cu versiunea dinainte (cisplatină 60–80, ales 80): se calculează cu 75
+    const pg = app.page;
+    const old = JSON.parse(fs.readFileSync(new URL("./fixtures/sclc-lim-60-80.json", import.meta.url)));
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=nccn-sclc-lim-001");
+    await reduceFirst(pg, 10); // linii salvate în formular
+    await wait(pg, 900);
+    const saved = await pg.evaluate((old) => {
+      const k = "clinical-treatment-data", f = JSON.parse(localStorage.getItem(k));
+      f.regimenData.selectedRegimen = old;
+      f.doseWork.choices = { [old.id + "|0"]: 80 };
+      const l = f.doseWork.saved[0], r = 80 / 75;
+      l.drug = { ...old.drugs[0], dosage: "80" };
+      l.calculatedDose *= r; l.finalDose *= r;
+      f.lastUpdated = new Date().toISOString();
+      localStorage.setItem(k, JSON.stringify(f));
+      return f.doseWork.saved.length;
+    }, old);
+    check("OLDFORM: formularul are doze salvate", saved === 2, saved);
+    await pg.evaluate(() => window.__ocVault.flush());
+    await pg.reload();
+    await vault(pg);
+    await wait(pg, 1000);
+    await pg.getByRole("button", { name: "Reia datele" }).click();
+    await wait(pg, 1000);
+    await generate(pg);
+    await step(pg, "6.");
+    const txt = await pg.locator("#protocol-print").innerText();
+    check("OLDFORM: fișa are 75 mg/m², nu 80", /75 mg\/m²/.test(txt) && !/\b80 mg\/m²/.test(txt), txt.slice(0, 900));
+  },
+  async COPYPID(app) { // „Propune următoarea” păstrează schema, și cu numele vechi
+    const pg = app.page;
+    await put(pg, { [A_KEY]: [ap({ id: "a1", prot: "Cisplatin + Etoposide + RT [SCLC]", pid: "nccn-sclc-lim-001", cyn: 4, iv: 21 })] });
+    const f = await sched(pg);
+    await card(pg, f, "2026-12-04", "Popescu");
+    await f.locator('#ls button[data-a="cp"]').first().click();
+    await f.locator("#sv").click();
+    await wait(pg, 300);
+    const n = (await ls(pg, A_KEY)).find((a) => a.id !== "a1");
+    check("COPYPID: schema și totalul de cicluri", n?.pid === "nccn-sclc-lim-001" && n?.cyn === 4 && n?.cn === 2, n);
   },
   async INTERVAL(app) { // grava 6
     const pg = app.page;

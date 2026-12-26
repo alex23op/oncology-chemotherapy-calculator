@@ -133,7 +133,8 @@ export function carriedEdits(work: any, workKey: string): CarriedEdits | null {
   const extraDays = saved.flatMap((q) =>
     (q?.extraAdministrations || []).filter((x) => x.calculatedDose !== undefined && Math.abs(Number(x.finalDose) - Number(x.calculatedDose)) > 0.05).map((x) => `${q.drug.name}|${x.day}`),
   );
-  const omitted: Record<string, boolean> = work.omitted && typeof work.omitted === "object" ? { ...work.omitted } : {};
+  // doar „Nu se administrează”; un medicament activat în afara ciclului lui nu se propune la altul
+  const omitted: Record<string, boolean> = Object.fromEntries(Object.entries((work.omitted || {}) as Record<string, boolean>).filter(([, v]) => v));
   if (!edits.length && !extraDays.length && !Object.keys(omitted).length) return null;
   return { cycle: from.slice(from.lastIndexOf("|") + 1), edits, omitted, extraDays };
 }
