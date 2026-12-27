@@ -548,6 +548,12 @@ const checks = {
   async VOLEMACO(app) { await volumeOnSheet(app, "nccn-gtn-002", /Metotrexat[\s\S]{0,60}\s300 mg\/m²[\s\S]{0,60}NaCl 0,9% 1000 mL/); },
   async VOLEMACNS(app) { await volumeOnSheet(app, "gyn-gtn-emaco-cns", /Metotrexat[\s\S]{0,200}\s1000 mg\/m²[\s\S]{0,60}NaCl 0,9% 1000 mL/); },
   async VOLTOPO(app) { await volumeOnSheet(app, "nccn-sclc-2l-001", /Topotecan[\s\S]{0,160}NaCl 0,9% 250 mL/); },
+  async VOLEMAEP(app) { await volumeOnSheet(app, "nccn-gtn-003", /Metotrexat[\s\S]{0,200}NaCl 0,9% 1000 mL/); },
+  async VOLIPICRC(app) {
+    await volumeOnSheet(app, "gi-colorectal-033", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 250 mL/);
+    await step(app.page, "4.");
+    check("VOLIPICRC: volumul se poate alege", (await app.page.getByTestId("dose-volume").count()) === 1);
+  },
   async VOLIPI(app) {
     const pg = app.page;
     await volumeOnSheet(app, "nccn-lung-met-002", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 250 mL/);

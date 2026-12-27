@@ -5779,7 +5779,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "12 h infusion",
-            "dilution": "1000 mL NaCl"
+            "dilution": "1000 mL NaCl",
+            "availableVolumes": [
+              1000
+            ]
           },
           {
             "name": "Leucovorin",
@@ -9544,7 +9547,14 @@
             "day": "Day 1",
             "drugClass": "immunotherapy",
             "administrationDuration": "90 min",
-            "notes": "Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni"
+            "notes": "Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni",
+            "dilution": "250 mL NaCl",
+            "availableVolumes": [
+              250,
+              100,
+              50
+            ],
+            "printDefaultVolume": true
           }
         ],
         "biomarkerRequirements": [

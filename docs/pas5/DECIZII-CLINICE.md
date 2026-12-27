@@ -404,7 +404,7 @@ următoarea” păstrează legătura cu schema redenumită.
 Deciziile medicului:
 
 - **Carboplatină:** glucoză 5% în toate schemele.
-- **Metotrexat, EMA-CO** (`nccn-gtn-002`, `gyn-gtn-emaco-cns`): NaCl 0,9% 1000 mL, scris pe fișă.
-- **Ipilimumab** (`nccn-lung-met-002`): rămâne 250 mL, scris pe fișă; medicul poate alege 100 sau 50 mL. RCP: 1–4 mg/mL
+- **Metotrexat, EMA-CO și EMA/EP** (`nccn-gtn-002`, `gyn-gtn-emaco-cns`, `nccn-gtn-003`): NaCl 0,9% 1000 mL, scris pe fișă.
+- **Ipilimumab** (`nccn-lung-met-002`, `gi-colorectal-033`): 250 mL, scris pe fișă; medicul poate alege 100 sau 50 mL. RCP: 1–4 mg/mL
   (la 80 mg în 250 mL: 0,32 mg/mL), arătat medicului.
 - **Topotecan i.v.:** rămâne 250 mL, scris pe fișă. **Paclitaxel:** rămâne 500 mL. **Nab-paclitaxel:** neschimbat.

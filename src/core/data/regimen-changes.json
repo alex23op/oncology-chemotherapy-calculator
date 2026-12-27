@@ -4137,7 +4137,7 @@
   {
     "id": "nccn-gtn-003",
     "date": "2026-12-07",
-    "reason": "NCCP 00264: EMA într-o singură zi, EP cu etoposid 150 mg/m², durate și acid folinic. Notă: G-CSF va fi probabil necesar (NCCP 00264) (26.12.2026).",
+    "reason": "NCCP 00264: EMA într-o singură zi, EP cu etoposid 150 mg/m², durate și acid folinic. Notă: G-CSF va fi probabil necesar (NCCP 00264) (26.12.2026). Volumul de 1000 mL al metotrexatului apare pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-gtn-003",
       "name": "EMA/EP",
@@ -6381,7 +6381,7 @@
   {
     "id": "gi-colorectal-033",
     "date": "2026-12-07",
-    "reason": "CheckMate 8HW: nivolumab 240 mg doză fixă. CheckMate 8HW: întreținerea în notă. CheckMate 8HW.",
+    "reason": "CheckMate 8HW: nivolumab 240 mg doză fixă. CheckMate 8HW: întreținerea în notă. CheckMate 8HW. Ipilimumab în 250 mL pe fișă; medicul poate alege 100 sau 50 mL (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-033",
       "name": "Nivolumab + Ipilimumab",

@@ -2912,7 +2912,7 @@
    "- IV · Zilele 1–2",
    "+ 3\tMethotrexate",
    "- 2\tMethotrexate",
-   "+ \t300 mg/m²\t594 mg\tNaCl 0,9%\tPerfuzie de 12 ore\t☐\t…… / ……",
+   "+ \t300 mg/m²\t594 mg\tNaCl 0,9% 1000 mL\tPerfuzie de 12 ore\t☐\t…… / ……",
    "+ 4\tLeucovorin",
    "+ PO · Zilele 2–3",
    "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
@@ -2948,7 +2948,9 @@
    "- IV · Zilele 1–2",
    "+ 3",
    "- 2",
+   "+ NaCl 0,9% 1000 mL",
    "+ Perfuzie de 12 ore",
+   "- NaCl 0,9%",
    "- –",
    "+ 4",
    "+ Leucovorin",
@@ -2996,6 +2998,7 @@
    ".drugs.2.duration: \"\" → \"12 h infusion\"",
    ".drugs.2.name: \"Actinomycin D\" → \"Methotrexate\"",
    ".drugs.2.schemeDose: \"0.5 mg\" → \"300 mg/m²\"",
+   ".drugs.2.volume: undefined → 1000",
    ".drugs.3.day: \"Day 8\" → \"Zilele 2–3\"",
    ".drugs.3.dose: 148.5 → 15",
    ".drugs.3.duration: \"2 h\" → \"\"",
@@ -5377,7 +5380,9 @@
    "+ \t240 mg\t240 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "- \t3 mg/kg\t240 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "+ Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni · fără verificare de doză maximă în aplicație",
-   "- For first 4 cycles only · fără verificare de doză maximă în aplicație"
+   "+ \t1 mg/kg\t80 mg\tNaCl 0,9% 250 mL\t90 min\t☐\t…… / ……",
+   "- For first 4 cycles only · fără verificare de doză maximă în aplicație",
+   "- \t1 mg/kg\t80 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……"
   ],
   "word": [
    "+ Nivolumab + Ipilimumab · Faza 1 din 2: Nivolumab 240 mg + ipilimumab (ciclurile 1–4)      Ciclul 1 din 999",
@@ -5385,10 +5390,13 @@
    "+ 240 mg",
    "- 3 mg/kg",
    "+ Doar primele 4 cicluri; apoi nivolumab 480 mg la 4 săptămâni · fără verificare de doză maximă în aplicație",
-   "- For first 4 cycles only · fără verificare de doză maximă în aplicație"
+   "- For first 4 cycles only · fără verificare de doză maximă în aplicație",
+   "+ NaCl 0,9% 250 mL",
+   "- NaCl 0,9%"
   ],
   "record": [
-   ".drugs.0.schemeDose: \"3 mg/kg\" → \"240 mg\""
+   ".drugs.0.schemeDose: \"3 mg/kg\" → \"240 mg\"",
+   ".drugs.1.volume: undefined → 250"
   ],
   "fileName": [],
   "extraSheets": [],
