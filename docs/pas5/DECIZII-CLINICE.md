@@ -393,3 +393,7 @@ următoarea” păstrează legătura cu schema redenumită.
   cu 20 mg/kg; doza din schemă nu se schimbă singură. Oxaliplatina în glucoză 5%. Perfuzia de 5-FU de 24 h nu intră în durata vizitei.
 - **Dactinomicină puls** (`esmo-gtn-004`): rămâne descrierea actuală (rezistență la metotrexat, ESMO); nota NCCN s-a scos.
 - **EMA-CO pentru metastaze cerebrale**: vincristină 1 mg/m², cu nota „Interval 0,8–1 mg/m²; maximum 2 mg”.
+- **Solventul:** oxaliplatina (19 scheme) și trastuzumab deruxtecan (2 scheme) apăreau pe fișă în NaCl 0,9%, fiindcă
+  schemele nu aveau `availableSolvents`. Acum toate au glucoză 5%; testul verifică toate schemele.
+- **EMA-CO pentru metastaze cerebrale:** metotrexatul în 1000 mL NaCl 0,9%; nota despre hidratare, alcalinizare și
+  monitorizare, confirmată de medic.

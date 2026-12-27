@@ -840,6 +840,9 @@
               "LFTs",
               "LVEF",
               "Symptoms of ILD"
+            ],
+            "availableSolvents": [
+              "D5W"
             ]
           }
         ],
@@ -5599,7 +5602,8 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "24 h infusion",
-            "notes": "Doză mare: hidratare, alcalinizarea urinei și monitorizarea metotrexatului seric și a creatininei"
+            "notes": "Doză mare: hidratare, alcalinizarea urinei și monitorizarea metotrexatului seric și a creatininei",
+            "dilution": "1000 mL NaCl"
           },
           {
             "name": "Leucovorin",
@@ -7299,7 +7303,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -7366,7 +7373,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -7483,7 +7493,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Capecitabine",
@@ -7522,7 +7535,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Capecitabine",
@@ -7571,7 +7587,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Capecitabine",
@@ -7828,7 +7847,10 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -7945,7 +7967,10 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -8120,7 +8145,10 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -8177,7 +8205,10 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Irinotecan",
@@ -8238,7 +8269,10 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -8672,7 +8706,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Irinotecan",
@@ -8740,7 +8777,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Irinotecan",
@@ -8790,7 +8830,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Irinotecan",
@@ -8869,7 +8912,10 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "dilution": "500 mL Glu 5%",
-            "notes": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU"
+            "notes": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -8933,7 +8979,10 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "dilution": "500 mL Glu 5%",
-            "notes": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU"
+            "notes": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -8984,7 +9033,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ]
       },
@@ -9014,7 +9066,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Bevacizumab",
@@ -9562,7 +9617,10 @@
             "day": "Day 1",
             "drugClass": "targeted",
             "administrationDuration": "90 min",
-            "notes": "Monitor for ILD/pneumonitis"
+            "notes": "Monitor for ILD/pneumonitis",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "biomarkerRequirements": [
@@ -10324,7 +10382,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",
@@ -10411,7 +10472,10 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Leucovorin",

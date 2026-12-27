@@ -402,7 +402,7 @@
   {
     "id": "gi-colorectal-011",
     "date": "2026-12-05",
-    "reason": "Cetuximab săptămânal în ciclul de 21 de zile: ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei.",
+    "reason": "Cetuximab săptămânal în ciclul de 21 de zile: ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-011",
       "name": "CAPEOX + Cetuximab",
@@ -495,7 +495,7 @@
   {
     "id": "gi-colorectal-008",
     "date": "2026-12-05",
-    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni.",
+    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-008",
       "name": "FOLFOX + Cetuximab",
@@ -648,7 +648,7 @@
   {
     "id": "gi-colorectal-058",
     "date": "2026-12-05",
-    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni.",
+    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-058",
       "name": "Encorafenib + FOLFOX + Cetuximab",
@@ -1128,7 +1128,7 @@
   {
     "id": "gi-006",
     "date": "2026-12-06",
-    "reason": "Descriere: studiul corectat din CheckMate 648 (carcinom scuamos esofagian) în CheckMate 649 (adenocarcinom gastric, de joncțiune eso-gastrică sau esofagian, nivolumab + FOLFOX) (decizia utilizatorului, 06.12.2026).",
+    "reason": "Descriere: studiul corectat din CheckMate 648 (carcinom scuamos esofagian) în CheckMate 649 (adenocarcinom gastric, de joncțiune eso-gastrică sau esofagian, nivolumab + FOLFOX) (decizia utilizatorului, 06.12.2026). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-006",
       "name": "Nivolumab + mFOLFOX6",
@@ -1473,7 +1473,7 @@
   {
     "id": "breast-trastuzumab-deruxtecan-her2low",
     "date": "2026-12-07",
-    "reason": "Trastuzumab deruxtecan în 100 mL glucoză 5% (RCP).",
+    "reason": "Trastuzumab deruxtecan în 100 mL glucoză 5% (RCP). Trastuzumab deruxtecan în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "breast-trastuzumab-deruxtecan-her2low",
       "name": "Trastuzumab Deruxtecan (HER2-low)",
@@ -5231,7 +5231,7 @@
   {
     "id": "gi-colorectal-007",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-007",
       "name": "FOLFOX + Panitumumab",
@@ -5437,7 +5437,7 @@
   {
     "id": "gi-009",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Zolbetuximab 800 mg/m² încărcare, apoi 400 mg/m² la 14 zile (RCP). Duratele completate. SPOTLIGHT: 5-FU 400 mg/m² bolus adăugat.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Zolbetuximab 800 mg/m² încărcare, apoi 400 mg/m² la 14 zile (RCP). Duratele completate. SPOTLIGHT: 5-FU 400 mg/m² bolus adăugat. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-009",
       "name": "Zolbetuximab + mFOLFOX6",
@@ -5496,7 +5496,7 @@
   {
     "id": "gi-010",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în 2 h.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în 2 h. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-010",
       "name": "FOLFIRINOX",
@@ -5552,7 +5552,7 @@
   {
     "id": "gi-011",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. NALIRIFOX: notă despre irinotecanul lipozomal. NALIRIFOX: duratele.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. NALIRIFOX: notă despre irinotecanul lipozomal. NALIRIFOX: duratele. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-011",
       "name": "NALIRIFOX",
@@ -5726,7 +5726,7 @@
   {
     "id": "gi-colorectal-018",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-018",
       "name": "FOLFIRINOX",
@@ -5799,7 +5799,7 @@
   {
     "id": "gi-colorectal-019",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-019",
       "name": "Modified FOLFIRINOX",
@@ -5854,7 +5854,7 @@
   {
     "id": "gi-colorectal-020",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-020",
       "name": "FOLFIRINOX + Bevacizumab",
@@ -6025,7 +6025,7 @@
   {
     "id": "gi-colorectal-059",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-059",
       "name": "Encorafenib + FOLFOX + Panitumumab",
@@ -6145,7 +6145,7 @@
   {
     "id": "gi-colorectal-012",
     "date": "2026-12-07",
-    "reason": "CAPOX + panitumumab: panitumumab 9 mg/kg la 21 de zile. Notă: 9 mg/kg la 21 de zile nu e doza din RCP (26.12.2026).",
+    "reason": "CAPOX + panitumumab: panitumumab 9 mg/kg la 21 de zile. Notă: 9 mg/kg la 21 de zile nu e doza din RCP (26.12.2026). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-012",
       "name": "CAPEOX + Panitumumab",
@@ -6464,7 +6464,7 @@
   {
     "id": "gi-colorectal-037",
     "date": "2026-12-07",
-    "reason": "DESTINY-CRC02: 5,4 mg/kg.",
+    "reason": "DESTINY-CRC02: 5,4 mg/kg. Trastuzumab deruxtecan în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-037",
       "name": "Fam-trastuzumab deruxtecan",
@@ -6727,7 +6727,7 @@
   {
     "id": "gi-008",
     "date": "2026-12-07",
-    "reason": "FLOT: 5-FU 2600 mg/m² în 24 h din ziua 1. Leucovorin în 2 h. Docetaxel în 500 mL.",
+    "reason": "FLOT: 5-FU 2600 mg/m² în 24 h din ziua 1. Leucovorin în 2 h. Docetaxel în 500 mL. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-008",
       "name": "FLOT",
@@ -8153,13 +8153,13 @@
   {
     "id": "gi-colorectal-folfoxiri",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h).",
+    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": null
   },
   {
     "id": "gi-colorectal-folfoxiri-bev",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783).",
+    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": null
   },
   {
@@ -8347,7 +8347,7 @@
   {
     "id": "gyn-gtn-emaco-cns",
     "date": "2026-12-26",
-    "reason": "Schemă nouă: EMA-CO cu metotrexat 1000 mg/m² în 24 h și acid folinic 15 mg la 8 ore × 9 doze, de la 32 h, pentru metastaze cerebrale (doi: 10.1016/j.gore.2017.03.014; decizia medicului). Vincristină 1 mg/m², interval 0,8–1 (decizia medicului, 27.12.2026).",
+    "reason": "Schemă nouă: EMA-CO cu metotrexat 1000 mg/m² în 24 h și acid folinic 15 mg la 8 ore × 9 doze, de la 32 h, pentru metastaze cerebrale (doi: 10.1016/j.gore.2017.03.014; decizia medicului). Vincristină 1 mg/m², interval 0,8–1 (decizia medicului, 27.12.2026). Metotrexat în 1000 mL NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": null
   },
   {
@@ -8398,7 +8398,7 @@
   {
     "id": "gi-colorectal-021",
     "date": "2026-12-26",
-    "reason": "Doar când nu se poate administra 5-FU.",
+    "reason": "Doar când nu se poate administra 5-FU. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-021",
       "name": "IROX",
@@ -8433,7 +8433,7 @@
   {
     "id": "gi-colorectal-022",
     "date": "2026-12-26",
-    "reason": "Doar când nu se poate administra 5-FU.",
+    "reason": "Doar când nu se poate administra 5-FU. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-022",
       "name": "IROX + Bevacizumab",
@@ -8536,5 +8536,49 @@
     "date": "2026-12-27",
     "reason": "Schemă nouă: durvalumab 1500 mg în ziua 1 și FLOT în zilele 1 și 15, la 28 de zile; 2 cicluri înainte și 2 după operație, apoi durvalumab singur, cel mult 10 cicluri (RCP Imfinzi 4.2, MATTERHORN; decizia medicului).",
     "from": null
+  },
+  {
+    "id": "gi-colorectal-010",
+    "date": "2026-12-27",
+    "reason": "Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "from": {
+      "id": "gi-colorectal-010",
+      "name": "CAPEOX + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "CAPEOX with bevacizumab for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Oxaliplatin",
+          "dosage": "130",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "administrationDuration": "2 h"
+        },
+        {
+          "name": "Capecitabine",
+          "dosage": "1000",
+          "unit": "mg/m²",
+          "route": "PO",
+          "day": "Days 1-14",
+          "drugClass": "chemotherapy",
+          "notes": "Twice daily with food"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "7.5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min"
+        }
+      ]
+    }
   }
 ]

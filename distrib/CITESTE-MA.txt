@@ -57,6 +57,8 @@ Scheme modificate (27.12.2026)
   2 cicluri înainte și 2 după operație, apoi durvalumab singur, cel mult 10 cicluri. La 30 kg sau mai
   puțin, aplicația avertizează cu doza de 20 mg/kg.
 - EMA-CO pentru metastaze cerebrale: vincristină 1 mg/m² (interval 0,8-1).
+- Solvent corectat: oxaliplatina (19 scheme) și trastuzumab deruxtecan (2 scheme) apar pe fișă în
+  glucoză 5%, nu în NaCl 0,9%. Fișele generate înainte rămân cum au fost: verificați-le.
 - Dactinomicină puls: fără nota NCCN despre eșecul la metotrexat.
 
 Scheme modificate (26.12.2026)

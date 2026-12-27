@@ -74,6 +74,19 @@ describe("deciziile din 26.12.2026", () => {
   it("18: dactinomicina puls rămâne la rezistență la metotrexat, fără nota NCCN (27.12.2026)", () => {
     expect([reg("esmo-gtn-004").drugs[0].notes, reg("esmo-gtn-004").description]).toEqual(["Puls la 14 zile, maximum 2 mg", "Low-risk GTN, methotrexate resistance (ESMO 2024 alternative)"]);
   });
+  it("oxaliplatina și trastuzumab deruxtecan: glucoză 5% în toate schemele, pe toate fazele (27.12.2026)", () => {
+    let n = 0;
+    for (const r of CANCER_TYPES.flatMap((t) => t.regimens))
+      for (const c of [1, 5, 9, 13]) {
+        for (const q of calculateRegimen(applyPhase(r, c), pt, {}, c))
+          if (/oxaliplatin|deruxtecan/i.test(q.drug.name)) {
+            n++;
+            expect([r.id, c, q.selectedSolventType]).toEqual([r.id, c, "D5W"]);
+          }
+      }
+    expect(n).toBeGreaterThan(80);
+    expect(reg("gyn-gtn-emaco-cns").drugs.find((d) => d.name === "Methotrexate")!.dilution).toBe("1000 mL NaCl");
+  });
   it("dozele care rămân: panitumumab 9 mg/kg, bevacizumab 15 mg/kg la TCAP", () => {
     expect(calc("gi-colorectal-012")[2].finalDose).toBe(630);
     expect(calc("tcap-bev-neoadj")[2].finalDose).toBe(1050);
