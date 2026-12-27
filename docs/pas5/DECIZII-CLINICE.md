@@ -421,4 +421,6 @@ Deciziile medicului:
   mutată, anulată sau amânată. Nu se scoate la limita de 500 de fișe; ștergerea manuală anunță câte se pierd.
 - **Schemă reluată cu cure vechi nemarcate:** programările mai vechi cu peste 10 zile nu mai blochează ciclul nou și
   vizitele din zilele 8/15; fișa zilei 8 nu mai preia data veche.
+- **O programare cu două fișe la date diferite** le arată pe amândouă; „Efectuat” întreabă și adună fișa cea mai apropiată
+  de data programării.
 - **Funcția hepatică (M11):** medicul a decis să nu se adauge câmpuri.

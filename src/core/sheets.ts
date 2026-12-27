@@ -91,12 +91,17 @@ export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEET
   return capSheets(list.filter((i) => !replaces(i)).concat(s), max, keep);
 }
 
-const localDay = (t: Date) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+export const localDay = (t: Date) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
 /** Data fișei; la fișele vechi fără dată, ziua în care au fost salvate. */
 export function sheetDate(s: Pick<SheetRecord, "treatmentDate" | "savedAt">): string {
   if (dayNo(s.treatmentDate) !== null) return String(s.treatmentDate);
   const t = new Date(Number(s.savedAt));
   return Number(s.savedAt) > 0 && !Number.isNaN(t.getTime()) ? localDay(t) : "";
+}
+
+/** Celelalte fișe (ziua 1) legate de aceeași programare, la peste 10 zile de fișa ei; vezi `matchSheet`. */
+export function otherBoundSheets(sheets: SheetRecord[], a: Pick<Appointment, "id">, used: SheetRecord | null): SheetRecord[] {
+  return used ? sheets.filter((s) => s.apptId === a.id && s.id !== used.id && (Number(s.day) || 1) === (Number(used.day) || 1) && !sameCureDate(sheetDate(s), sheetDate(used))) : [];
 }
 
 /**

@@ -3,7 +3,7 @@
 import { cleanHistory, LUNI, ZILE, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, dueList, analysisAlerts, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, describeChange, pushUndo, backupStatus, dayAppts, RE_DATE, RE_TIME, normalizeAppts, TOX, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory } from "./logic";
 import { loadPatients, savePatients, mergePatients } from "./patients";
 import type { Appt } from "@/core/appointments";
-import { unmarkedSheetIds, SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets } from "./sheets";
+import { otherBoundSheets, sheetDate, unmarkedSheetIds, SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets } from "./sheets";
 import { cleanTS, flatExtras, mergeStamped, undoChange } from "./merge";
 import { holiday } from "@/core/appointments";
 import { sameCureDate } from "@/core/sheets";
@@ -252,7 +252,19 @@ function card(a) {
   }
   return '<div class="card' + (!act(a) ? " x" : "") + '" style="margin:6px 0 0"><div class="top"><b>' + a.ti + "\u2013" + endT(a) + " \xB7 " + esc(a.cod) + " \xB7 " + a.dur + ' min</b><span class="pill" style="color:' + c + '">' + esc(a.tip) + '</span></div><div class="mu">' + stx + (a.trat ? " \xB7 " + esc(a.trat) : "") + (a.prot ? " \xB7 " + esc(a.prot) : "") + (a.cn ? " \xB7 ciclul " + a.cn + (a.cyn ? " din " + a.cyn : "") : "") + (a.zi > 1 ? " \xB7 ziua " + a.zi : "") + (a.mo ? " \xB7 " + esc(a.mo) : "") + (a.nt ? " \xB7 " + esc(a.nt) : "") + "</div>" + sheetLine(a) + cumLine(a) + toxLine(a) + an + '<div class="bar">' + (isProposed(a) ? '<button class="p" data-a="cfm" data-i="' + a.id + '">Confirm\u0103 programarea</button>' : "") + '<button data-a="ok" data-i="' + a.id + '">Efectuat</button><button data-a="no" data-i="' + a.id + '">Anulat</button>' + (a.pid && !(a.zi > 1) ? '<button data-a="calc" data-i="' + a.id + '">Calculator</button>' : "") + (a.tip === "Cur\u0103" && act(a) && !(a.zi > 1) ? '<button data-a="nx" data-i="' + a.id + '">Propune urm\u0103toarea</button><button data-a="se" data-i="' + a.id + '">Toate ciclurile</button>' : "") + (a.zi > 1 ? "" : '<button data-a="cp" data-i="' + a.id + '">Copiaz\u0103</button>') + '<button data-a="ed" data-i="' + a.id + '">Editeaz\u0103</button><button data-a="dl" data-i="' + a.id + '">\u0218terge</button></div>' + histBox(a) + "</div>";
 }
+// 27.12.2026: programarea are și o fișă generată la altă dată (calculatorul deschis din cura nemarcată)
+function twoSheets(a) {
+  var S = loadSheets(), sh = a.tip === "Cur\u0103" ? matchSheet(S, a) : null, o = otherBoundSheets(S, a, sh);
+  if (!sh || sh.far || !o.length) return "";
+  return "Programarea are fișe la date diferite: " + [sh].concat(o).map(function(s) {
+    return fmtY(sheetDate(s));
+  }).join(" și ") + ". La „Efectuat” se adună dozele din fișa din " + fmtY(sheetDate(sh)) + ". Dacă cura s-a dat la altă dată, mută întâi programarea la acea dată.";
+}
 function sheetLine(a) {
+  var two = twoSheets(a);
+  return sheetLine1(a) + (two ? '<div class="mu" data-two-sheets><b>\u26A0 ' + esc(two) + "</b></div>" : "");
+}
+function sheetLine1(a) {
   if (a.tip !== "Cur\u0103") return "";
   var sh = matchSheet(loadSheets(), a), of = sh && RE_DATE.test(String(sh.treatmentDate || "")) ? " din " + fmtY(sh.treatmentDate) : "";
   // Auditul 2 (N4): fișa altei cure (aceeași schemă și același ciclu, la altă dată) nu e fișa acesteia
@@ -896,6 +908,8 @@ $("ls").onclick = function(e) {
     save();
     render();
   } else if (b.dataset.a === "ok") {
+    var two = twoSheets(a);
+    if (two && !confirm(two + " Marchezi „efectuat”?")) return;
     snapPush("efectuat " + a.cod);
     logH(a, "status " + a.st + "\u2192efectuat");
     a.st = "efectuat";

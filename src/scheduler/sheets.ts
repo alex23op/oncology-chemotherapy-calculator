@@ -6,7 +6,7 @@ import { drugDisplayName } from "@/core/data";
 import { NO_SOLVENT_ROUTE } from "@/core/doseStep";
 import { dayText, durationText, solventText, unitText } from "@/core/sheetView";
 import { isProposed } from "./logic";
-import { unmarkedSheetIds, MAX_SHEETS, SHEETS_KEY, capSheets, cleanSheet, doneSheetIds, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
+import { otherBoundSheets, sheetDate, unmarkedSheetIds, MAX_SHEETS, SHEETS_KEY, capSheets, cleanSheet, doneSheetIds, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
 
 function pharmacyRows(A2, sheets, day) {
   return A2.filter((a) => a.da === day && a.tip === "Cur\u0103" && a.st !== "anulat" && a.st !== "amanat" && !isProposed(a)).sort((a, b) => a.ti.localeCompare(b.ti)).map((appt) => ({ appt, sheet: matchSheet(sheets, appt) }));
@@ -42,4 +42,4 @@ function pharmacyDrug(d) {
   };
 }
 
-export { unmarkedSheetIds, SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets };
+export { otherBoundSheets, sheetDate, unmarkedSheetIds, SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets };

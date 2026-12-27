@@ -68,6 +68,10 @@ describe("curele trecute nemarcate", () => {
     const plan = (l: never[]) => planNextCycle(l, { cod: "Popescu Ion", regimenId: "ac-t-neoadj", regimenName: "AC-T", cycle: 1, treatmentDate: today, nextDate: "2026-12-18" }, { beds: 4, newId: () => "n" }).status;
     expect(plan([old])).toBe("ok");
     expect(plan([{ ...(old as object), da: "2026-12-18" } as never])).toBe("exists");
+    // data tratamentului mutată mai târziu: ciclul 2 confirmat, care nu a trecut încă, nu se dublează
+    const far = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+    const moved = planNextCycle([{ ...(old as object), da: far(5) } as never], { cod: "Popescu Ion", regimenId: "ac-t-neoadj", regimenName: "AC-T", cycle: 1, treatmentDate: far(30), nextDate: far(51) }, { beds: 4, newId: () => "n" });
+    expect(moved.status).toBe("exists");
   });
   it("apare și când cura curentă nu are medicamente cumulative sau nu are fișă", () => {
     expect(run([sheet("s1", "2026-11-13", 1)], [], { planned: undefined, forAppt: appt("a2", today, 2, "programat") }).unmarked).toHaveLength(1);

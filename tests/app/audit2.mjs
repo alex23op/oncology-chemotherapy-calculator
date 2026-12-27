@@ -638,6 +638,17 @@ const checks = {
     check("UNMARKEDLINK: fișa din 13.11 rămâne", S.some((s) => s.id === "s1") && S.length === 2, S.map((s) => [s.id, s.treatmentDate, s.apptId]));
     await step(pg, "4.");
     check("UNMARKEDLINK: avertismentul rămâne", await visible(pg, "cumulative-unmarked"));
+    const f2 = await sched(pg);
+    await card(pg, f2, "2026-11-13", "Popescu");
+    check("UNMARKEDLINK: cardul arată ambele fișe", /13\.11\.2026 și 04\.12\.2026/.test((await f2.locator("[data-two-sheets]").allInnerTexts()).join()), await f2.locator("#ls").innerText());
+    app.answer = false;
+    await f2.locator('#ls button[data-a="ok"]').first().click();
+    await wait(pg, 300);
+    check("UNMARKEDLINK: „Efectuat” întreabă; la „nu” rămâne nemarcată", (await ls(pg, A_KEY)).find((a) => a.id === "a1").st === "programat" && app.dialogs.some((d) => /fișe la date diferite/.test(d.message)), app.dialogs);
+    app.answer = true;
+    await f2.locator('#ls button[data-a="ok"]').first().click();
+    await wait(pg, 300);
+    check("UNMARKEDLINK: la „da” se marchează", (await ls(pg, A_KEY)).find((a) => a.id === "a1").st === "efectuat");
   },
   async RESTARTDAY8(app) { // schemă reluată, cu ciclul vechi nemarcat: ziua 8 are data nouă
     const pg = app.page;
