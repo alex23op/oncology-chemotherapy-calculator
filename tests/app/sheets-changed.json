@@ -5259,14 +5259,20 @@
  },
  "gi-colorectal-028": {
   "sheet": [
-   "+ \t1250 mg/m²\t2475 mg\t–\t–\t☐\t…… / ……",
+   "+ \t1000 mg/m²\t1980 mg\t–\t–\t☐\t…… / ……",
    "- \t1250 mg/m²\t2475 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
+   "+ 1000 mg/m²",
+   "+ 1980 mg",
    "+ –",
+   "- 1250 mg/m²",
+   "- 2475 mg",
    "- NaCl 0,9%"
   ],
   "record": [
+   ".drugs.0.dose: 2475 → 1980",
+   ".drugs.0.schemeDose: \"1250 mg/m²\" → \"1000 mg/m²\"",
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
   ],
   "fileName": [],

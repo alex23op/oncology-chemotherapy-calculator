@@ -6381,7 +6381,7 @@
   {
     "id": "gi-colorectal-033",
     "date": "2026-12-07",
-    "reason": "CheckMate 8HW: nivolumab 240 mg doză fixă. CheckMate 8HW: întreținerea în notă. CheckMate 8HW. Ipilimumab în 250 mL pe fișă; medicul poate alege 100 sau 50 mL (decizia medicului, 27.12.2026).",
+    "reason": "CheckMate 8HW: nivolumab 240 mg doză fixă. CheckMate 8HW: întreținerea în notă. CheckMate 8HW. Ipilimumab în 250 mL pe fișă; medicul poate alege 100 sau 50 mL (decizia medicului, 27.12.2026). Eticheta: linia 1 (RCP Opdivo 4.2; decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-033",
       "name": "Nivolumab + Ipilimumab",
@@ -8657,5 +8657,40 @@
     "date": "2026-12-27",
     "reason": "Schemă nouă: nivolumab 3 mg/kg + ipilimumab 1 mg/kg la 21 de zile × 4, apoi nivolumab 240 mg la 14 zile, după chimioterapie cu fluoropirimidină (RCP Opdivo 4.2, CheckMate 142; decizia medicului).",
     "from": null
+  },
+  {
+    "id": "gi-colorectal-028",
+    "date": "2026-12-27",
+    "reason": "Capecitabină 1000 mg/m² de două ori pe zi, nu 1250 (RCP: 800–1000 în combinații; AVEX; decizia medicului, 27.12.2026).",
+    "from": {
+      "id": "gi-colorectal-028",
+      "name": "Capecitabine + Bevacizumab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Capecitabine with bevacizumab for metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q21d",
+      "cycles": 8,
+      "drugs": [
+        {
+          "name": "Capecitabine",
+          "dosage": "1250",
+          "unit": "mg/m²",
+          "route": "PO",
+          "day": "Days 1-14",
+          "drugClass": "chemotherapy",
+          "notes": "Twice daily with food"
+        },
+        {
+          "name": "Bevacizumab",
+          "dosage": "7.5",
+          "unit": "mg/kg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "targeted",
+          "administrationDuration": "90 min"
+        }
+      ]
+    }
   }
 ]

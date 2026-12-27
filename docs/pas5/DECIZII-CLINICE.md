@@ -444,3 +444,6 @@ Deciziile medicului:
 - **Fără indicație colorectală în UE:** adagrasib (`gi-colorectal-039`, `-060`), retifanlimab (`gi-colorectal-053`).
 - **Schemă nouă** `gi-colorectal-nivo-ipi-2l`: nivolumab 3 mg/kg + ipilimumab 1 mg/kg la 21 de zile × 4, apoi nivolumab 240 mg la
   14 zile (RCP Opdivo, după fluoropirimidină). `gi-colorectal-033` (240 mg doză fixă) rămâne neschimbată.
+- **Capecitabină + bevacizumab** (`gi-colorectal-028`): capecitabină 1000 mg/m² de două ori pe zi, nu 1250 (RCP în combinații, AVEX).
+  Capecitabina singură (`gi-colorectal-027`) rămâne 1250.
+- **Nivolumab 240 mg + ipilimumab** (`gi-colorectal-033`): eticheta „Linia 1”, ca în RCP.

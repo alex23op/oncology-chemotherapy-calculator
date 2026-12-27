@@ -9415,7 +9415,7 @@
         "drugs": [
           {
             "name": "Capecitabine",
-            "dosage": "1250",
+            "dosage": "1000",
             "unit": "mg/m²",
             "route": "PO",
             "day": "Days 1-14",
@@ -9545,7 +9545,7 @@
         "name": "Nivolumab + Ipilimumab",
         "subtype": "Colorectal",
         "category": "metastatic",
-        "lineOfTherapy": "second-line",
+        "lineOfTherapy": "first-line",
         "description": "Nivolumab with ipilimumab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
         "schedule": "q21d for 4 cycles, then nivolumab 480 mg q4w",
         "cycles": 999,

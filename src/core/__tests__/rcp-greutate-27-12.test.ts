@@ -50,3 +50,13 @@ it("nivolumab 3 mg/kg + ipilimumab × 4, apoi 240 mg la 14 zile", () => {
   expect(at("gi-colorectal-033").map((q) => q.finalDose)).toEqual([240, 70]);
   expect(at("gi-colorectal-033", {}, 5).map((q) => q.finalDose)).toEqual([480]);
 });
+
+it("capecitabină + bevacizumab: 1000 mg/m²; capecitabina singură rămâne 1250", () => {
+  expect(at("gi-colorectal-028").map((q) => [q.drug.name, q.finalDose])).toEqual([["Capecitabine", 1700], ["Bevacizumab", 525]]);
+  expect(at("gi-colorectal-028").filter((q) => q.doseAlert)).toEqual([]);
+  expect(at("gi-colorectal-027")[0].finalDose).toBe(2125);
+});
+
+it("nivolumab + ipilimumab: 240 mg în linia 1, 3 mg/kg în linia a 2-a", () => {
+  expect([reg("gi-colorectal-033").lineOfTherapy, reg("gi-colorectal-nivo-ipi-2l").lineOfTherapy]).toEqual(["first-line", "second-line"]);
+});
