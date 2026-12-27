@@ -75,18 +75,21 @@
   "sheet": [
    "+ IV · Zilele 1, 8, 15",
    "- IV · Weekly",
-   "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC6 AUC\t683.3 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ IV · Zilele 1, 8, 15",
    "- IV · Weekly",
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30–60 min"
   ],
   "record": [
    ".drugs.0.day: \"Weekly\" → \"Days 1, 8, 15\"",
-   ".drugs.1.duration: \"30-60 minutes\" → \"60 min\""
+   ".drugs.1.duration: \"30-60 minutes\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\""
   ],
   "fileName": [],
   "extraSheets": [
@@ -309,7 +312,7 @@
    "+ 2\tCarboplatin",
    "- \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……",
    "- 2\tPaclitaxel",
-   "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC6 AUC\t683.3 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
@@ -327,7 +330,7 @@
    "+ IV · Ziua 1",
    "+ AUC6 AUC",
    "+ 683.3 mg",
-   "+ NaCl 0,9%",
+   "+ Glucoză 5%",
    "+ 60 min",
    "+ ☐",
    "+ …… / ……"
@@ -343,7 +346,7 @@
    ".drugs.1.duration: \"3 hours\" → \"60 min\"",
    ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC6 AUC\"",
-   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.solvent: \"NS\" → \"D5W\"",
    ".drugs.1.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -353,22 +356,25 @@
  },
  "gemcitabine-carboplatin-met": {
   "sheet": [
-   "+ \tAUC2 AUC\t227.8 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC2 AUC\t227.8 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC2 AUC\t227.8 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……"
   ],
   "word": [
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30–60 min"
   ],
   "record": [
-   ".drugs.1.duration: \"30-60 minutes\" → \"60 min\""
+   ".drugs.1.duration: \"30-60 minutes\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\""
   ],
   "fileName": [],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine/Carboplatin · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1000 mg/m²\t1980 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……\n2\tCarboplatină\nIV · Ziua 8\n\tAUC2 AUC\t227.8 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine/Carboplatin · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine/Carboplatin · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1000 mg/m²\t1980 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……\n2\tCarboplatină\nIV · Ziua 8\n\tAUC2 AUC\t227.8 mg\tGlucoză 5%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine/Carboplatin · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine/Carboplatin · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nGemcitabină\nIV · Ziua 8\n1000 mg/m²\n1980 mg\nNaCl 0,9%\n30 de minute\n☐\n…… / ……\n2\nCarboplatină\nIV · Ziua 8\nAUC2 AUC\n227.8 mg\nNaCl 0,9%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine/Carboplatin · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine/Carboplatin · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400012\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză calculată\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nGemcitabină\nIV · Ziua 8\n1000 mg/m²\n1980 mg\nNaCl 0,9%\n30 de minute\n☐\n…… / ……\n2\nCarboplatină\nIV · Ziua 8\nAUC2 AUC\n227.8 mg\nGlucoză 5%\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine/Carboplatin · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -393,7 +399,7 @@
       "name": "Carboplatin",
       "route": "IV",
       "schemeDose": "AUC2 AUC",
-      "solvent": "Normal Saline 0.9%",
+      "solvent": "D5W",
       "unit": "mg"
      }
     ],
@@ -528,7 +534,7 @@
    "+ 4\tCarboplatin",
    "- \t8 mg/kg\t640 mg\tNaCl 0,9%\t90 de minute la prima doză, apoi 30 de minute\t☐\t…… / ……",
    "- 4\tPertuzumab",
-   "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC6 AUC\t683.3 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- fără verificare de doză maximă în aplicație",
    "- \t840 mg\t840 mg\tNaCl 0,9%\t60 de minute la prima doză, apoi 30 de minute\t☐\t…… / ……",
    "+ Generat 04.12.2026, 09:00:00 · TCPH (Neoadjuvant HER2+) · Ciclul 1 · Următorul ciclu 25.12.2026",
@@ -566,10 +572,12 @@
    "- Pertuzumab",
    "+ AUC6 AUC",
    "+ 683.3 mg",
+   "+ Glucoză 5%",
+   "+ 60 min",
    "- fără verificare de doză maximă în aplicație",
    "- 840 mg",
    "- 840 mg",
-   "+ 60 min",
+   "- NaCl 0,9%",
    "- 60 de minute la prima doză, apoi 30 de minute",
    "+ Generat 04.12.2026 · TCPH (Neoadjuvant HER2+) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "- Generat 04.12.2026 · TCPH (Adjuvant HER2+) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
@@ -591,6 +599,7 @@
    ".drugs.3.duration: \"60 minutes first dose, then 30 minutes\" → \"60 min\"",
    ".drugs.3.name: \"Pertuzumab\" → \"Carboplatin\"",
    ".drugs.3.schemeDose: \"840 mg\" → \"AUC6 AUC\"",
+   ".drugs.3.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".regimenName: \"TCPH (Adjuvant HER2+)\" → \"TCPH (Neoadjuvant HER2+)\""
   ],
   "fileName": [
@@ -767,13 +776,15 @@
  },
  "00271a": {
   "sheet": [
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30 min",
    "+ 100 mg/m²/zi",
    "+ 198 mg/zi",
@@ -782,6 +793,7 @@
   ],
   "record": [
    ".drugs.0.duration: \"30 min\" → \"60 min\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.1.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
   ],
   "fileName": [],
@@ -814,7 +826,7 @@
    "- Atezolizumab + Carboplatin + Etoposide",
    "+ din 999",
    "- din 4",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
@@ -822,7 +834,9 @@
   "word": [
    "+ Atezolizumab + Carboplatin + Etoposide · Faza 1 din 2: Inducție: atezolizumab + carboplatină + etopozid (ciclurile 1–4)      Ciclul 1 din 999",
    "- Atezolizumab + Carboplatin + Etoposide      Ciclul 1 din 4",
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30 min",
    "+ 100 mg/m²/zi",
    "+ 198 mg/zi",
@@ -831,6 +845,7 @@
   ],
   "record": [
    ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.2.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
   ],
   "fileName": [],
@@ -846,7 +861,7 @@
    "+ 3\tCarboplatin",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "- 3\tPaclitaxel",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t200 mg/m²\t396 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
@@ -864,7 +879,7 @@
    "+ IV · Ziua 1",
    "+ AUC5 AUC",
    "+ 569.5 mg",
-   "+ NaCl 0,9%",
+   "+ Glucoză 5%",
    "+ 60 min",
    "+ ☐",
    "+ …… / ……"
@@ -880,7 +895,7 @@
    ".drugs.2.duration: \"3 hours\" → \"60 min\"",
    ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.2.schemeDose: \"200 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.solvent: \"NS\" → \"D5W\"",
    ".drugs.2.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -924,17 +939,20 @@
    "- Pembrolizumab + Carboplatin + Pemetrexed",
    "+ din 35",
    "- din 4",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
   ],
   "word": [
    "+ Pembrolizumab + Carboplatin + Pemetrexed · Faza 1 din 2: Inducție: pembrolizumab + carboplatină + pemetrexed (ciclurile 1–4)      Ciclul 1 din 35",
    "- Pembrolizumab + Carboplatin + Pemetrexed      Ciclul 1 din 4",
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30 min"
   ],
   "record": [
-   ".drugs.1.duration: \"30 min\" → \"60 min\""
+   ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -948,14 +966,16 @@
    "+ din 35",
    "- din 2",
    "+ La 6 săptămâni: în ciclurile impare (1, 3, 5…) · fără verificare de doză maximă în aplicație",
-   "- fără verificare de doză maximă în aplicație",
+   "+ \t1 mg/kg\t80 mg\tNaCl 0,9% 250 mL\t90 min\t☐\t…… / ……",
    "+ 3\tPaclitaxel",
+   "- fără verificare de doză maximă în aplicație",
+   "- \t1 mg/kg\t80 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……",
    "- 3\tCarboplatin",
    "+ \t200 mg/m²\t396 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
    "+ 4\tCarboplatin",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "- 4\tPaclitaxel",
-   "+ \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC6 AUC\t683.3 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t200 mg/m²\t396 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
@@ -963,6 +983,8 @@
    "- Nivolumab + Ipilimumab + Carboplatin + Paclitaxel      Ciclul 1 din 2",
    "+ La 6 săptămâni: în ciclurile impare (1, 3, 5…) · fără verificare de doză maximă în aplicație",
    "- fără verificare de doză maximă în aplicație",
+   "+ NaCl 0,9% 250 mL",
+   "- NaCl 0,9%",
    "- Carboplatin",
    "- IV · Ziua 1",
    "- AUC5 AUC",
@@ -977,12 +999,13 @@
    "+ IV · Ziua 1",
    "+ AUC6 AUC",
    "+ 683.3 mg",
-   "+ NaCl 0,9%",
+   "+ Glucoză 5%",
    "+ 60 min",
    "+ ☐",
    "+ …… / ……"
   ],
   "record": [
+   ".drugs.1.volume: undefined → 250",
    ".drugs.2.dose: 569.5 → 396",
    ".drugs.2.duration: \"30 min\" → \"3 hours\"",
    ".drugs.2.name: \"Carboplatin\" → \"Paclitaxel\"",
@@ -993,7 +1016,7 @@
    ".drugs.3.duration: \"3 hours\" → \"60 min\"",
    ".drugs.3.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.3.schemeDose: \"200 mg/m²\" → \"AUC6 AUC\"",
-   ".drugs.3.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.3.solvent: \"NS\" → \"D5W\"",
    ".drugs.3.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -1062,7 +1085,7 @@
    "- Atezolizumab + Carboplatin + Etoposide",
    "+ din 999",
    "- din 4",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
@@ -1070,7 +1093,9 @@
   "word": [
    "+ Atezolizumab + Carboplatin + Etoposide · Faza 1 din 2: Inducție: atezolizumab + carboplatină + etopozid (ciclurile 1–4)      Ciclul 1 din 999",
    "- Atezolizumab + Carboplatin + Etoposide      Ciclul 1 din 4",
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30 min",
    "+ 100 mg/m²/zi",
    "+ 198 mg/zi",
@@ -1079,6 +1104,7 @@
   ],
   "record": [
    ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.2.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
   ],
   "fileName": [],
@@ -1092,7 +1118,7 @@
    "- Durvalumab + Carboplatin + Etoposide",
    "+ din 999",
    "- din 4",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
@@ -1100,7 +1126,9 @@
   "word": [
    "+ Durvalumab + Carboplatin + Etoposide · Faza 1 din 2: Inducție: durvalumab + carboplatină + etopozid (ciclurile 1–4)      Ciclul 1 din 999",
    "- Durvalumab + Carboplatin + Etoposide      Ciclul 1 din 4",
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30 min",
    "+ 100 mg/m²/zi",
    "+ 198 mg/zi",
@@ -1109,6 +1137,7 @@
   ],
   "record": [
    ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.2.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\""
   ],
   "fileName": [],
@@ -1117,9 +1146,17 @@
   "extraRecords": []
  },
  "nccn-sclc-2l-001": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \t1.5 mg/m²\t3 mg\tNaCl 0,9% 250 mL\t30 min\t☐\t…… / ……",
+   "- \t1.5 mg/m²\t3 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ NaCl 0,9% 250 mL",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.volume: undefined → 250"
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -1170,7 +1207,7 @@
    "+ \t500 mg/m²\t990 mg\tNaCl 0,9%\t10 min\t☐\t…… / ……",
    "- Weight-based dosing · fără verificare de doză maximă în aplicație",
    "- \t1050 mg\t1050 mg\tNaCl 0,9%\t240 min\t☐\t…… / ……",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "+ 3\tAmivantamab",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
    "- 3\tPemetrexed",
@@ -1188,7 +1225,9 @@
    "- 1050 mg",
    "+ 10 min",
    "- 240 min",
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30 min",
    "+ Amivantamab",
    "- Pemetrexed",
@@ -1206,6 +1245,7 @@
    ".drugs.0.name: \"Amivantamab\" → \"Pemetrexed\"",
    ".drugs.0.schemeDose: \"1050 mg\" → \"500 mg/m²\"",
    ".drugs.1.duration: \"30 min\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.2.dose: 990 → 350",
    ".drugs.2.duration: \"10 min\" → \"240 min\"",
    ".drugs.2.name: \"Pemetrexed\" → \"Amivantamab\"",
@@ -1546,15 +1586,18 @@
  },
  "00332a": {
   "sheet": [
-   "+ \tAUC1.5 AUC\t170.8 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC1.5 AUC\t170.8 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC1.5 AUC\t170.8 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
   ],
   "word": [
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- 30 min"
   ],
   "record": [
-   ".drugs.0.duration: \"30 minutes\" → \"60 min\""
+   ".drugs.0.duration: \"30 minutes\" → \"60 min\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -1569,7 +1612,7 @@
    "- din 7",
    "+ 1\tCarboplatin",
    "- 1\tCisplatin",
-   "+ \tAUC2 AUC\t227.8 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC2 AUC\t227.8 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t40 mg/m²\t79.2 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ Generat 04.12.2026, 09:00:00 · Carboplatin AUC2 weekly + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
    "- Generat 04.12.2026, 09:00:00 · Cisplatin weekly (AUC2) + RT · Ciclul 1 · Următorul ciclu 11.12.2026"
@@ -1581,8 +1624,10 @@
    "- Cisplatin",
    "+ AUC2 AUC",
    "+ 227.8 mg",
+   "+ Glucoză 5%",
    "- 40 mg/m²",
    "- 79.2 mg",
+   "- NaCl 0,9%",
    "+ Generat 04.12.2026 · Carboplatin AUC2 weekly + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "- Generat 04.12.2026 · Cisplatin weekly (AUC2) + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
@@ -1591,6 +1636,7 @@
    ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
    ".drugs.0.name: \"Cisplatin\" → \"Carboplatin\"",
    ".drugs.0.schemeDose: \"40 mg/m²\" → \"AUC2 AUC\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".regimenName: \"Cisplatin weekly (AUC2) + RT\" → \"Carboplatin AUC2 weekly + RT\""
   ],
   "fileName": [
@@ -1602,10 +1648,14 @@
  },
  "00591a": {
   "sheet": [
+   "+ \tAUC4 AUC\t455.6 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
+   "- \tAUC4 AUC\t455.6 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ \t600 mg/m²/zi\t1188 mg/zi\tNaCl 0,9%\t96 de ore, perfuzie continuă\t☐\t…… / ……",
    "- \t600 mg/m²\t1188 mg\tNaCl 0,9%\t96 de ore, perfuzie continuă\t☐\t…… / ……"
   ],
   "word": [
+   "+ Glucoză 5%",
+   "- NaCl 0,9%",
    "+ 600 mg/m²/zi",
    "+ 1188 mg/zi",
    "- 600 mg/m²",
@@ -1613,6 +1663,7 @@
   ],
   "record": [
    ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.1.schemeDose: \"600 mg/m²\" → \"600 mg/m²/day\""
   ],
   "fileName": [],
@@ -1621,10 +1672,17 @@
   "extraRecords": []
  },
  "00552a": {
-  "sheet": [],
-  "word": [],
+  "sheet": [
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Glucoză 5%",
+   "- NaCl 0,9%"
+  ],
   "record": [
-   ".drugs.0.duration: \"60 minutes\" → \"60 min\""
+   ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -1634,7 +1692,7 @@
  "00589a": {
   "sheet": [
    "+ IV · Zilele 1–4",
-   "+ \t70 mg/m²/zi\t138.6 mg/zi\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \t70 mg/m²/zi\t138.6 mg/zi\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- IV · Ziua 1",
    "- \t70 mg/m²\t138.6 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ \t600 mg/m²/zi\t1188 mg/zi\tNaCl 0,9%\t96 de ore\t☐\t…… / ……",
@@ -1644,9 +1702,11 @@
    "+ IV · Zilele 1–4",
    "+ 70 mg/m²/zi",
    "+ 138.6 mg/zi",
+   "+ Glucoză 5%",
    "- IV · Ziua 1",
    "- 70 mg/m²",
    "- 138.6 mg",
+   "- NaCl 0,9%",
    "+ 600 mg/m²/zi",
    "+ 1188 mg/zi",
    "- 600 mg/m²",
@@ -1656,6 +1716,7 @@
    ".drugs.0.day: \"Day 1\" → \"Days 1-4\"",
    ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
    ".drugs.0.schemeDose: \"70 mg/m²\" → \"70 mg/m²/day\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.1.schemeDose: \"600 mg/m²\" → \"600 mg/m²/day\""
   ],
   "fileName": [],
@@ -1714,17 +1775,22 @@
    "+ din 999",
    "- din 6",
    "+ IV · Ziua 1",
-   "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)"
+   "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)      Ciclul 1 din 999",
    "- Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)      Ciclul 1 din 6",
    "+ IV · Ziua 1",
-   "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)"
+   "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)",
+   "+ Glucoză 5%",
+   "- NaCl 0,9%"
   ],
   "record": [
    ".drugs.0.day: \"Day 1 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\"",
-   ".drugs.1.duration: \"60 minutes\" → \"60 min\""
+   ".drugs.1.duration: \"60 minutes\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\""
   ],
   "fileName": [],
   "extraSheets": [
@@ -2035,14 +2101,19 @@
    "+ Pembrolizumab + Carboplatin (AUC5) + 5-Fluorouracil · Faza 1 din 2: Pembrolizumab + chimioterapie (ciclurile 1–6)",
    "- Pembrolizumab + Carboplatin (AUC5) + 5-Fluorouracil",
    "+ din 35",
-   "- din 6"
+   "- din 6",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ Pembrolizumab + Carboplatin (AUC5) + 5-Fluorouracil · Faza 1 din 2: Pembrolizumab + chimioterapie (ciclurile 1–6)      Ciclul 1 din 35",
-   "- Pembrolizumab + Carboplatin (AUC5) + 5-Fluorouracil      Ciclul 1 din 6"
+   "- Pembrolizumab + Carboplatin (AUC5) + 5-Fluorouracil      Ciclul 1 din 6",
+   "+ Glucoză 5%",
+   "- NaCl 0,9%"
   ],
   "record": [
-   ".drugs.1.duration: \"60 minutes\" → \"60 min\""
+   ".drugs.1.duration: \"60 minutes\" → \"60 min\"",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\""
   ],
   "fileName": [],
   "extraSheets": [],
@@ -2127,7 +2198,9 @@
    "- 1\tBevacizumab",
    "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
    "- \t15 mg/kg\t1200 mg\tNaCl 0,9%\t90 min (prima doză), apoi 60 min, apoi 30 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "+ 3\tBevacizumab",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- 3\tPaclitaxel",
    "+ \t15 mg/kg\t1200 mg\tNaCl 0,9%\t90 min (prima doză), apoi 60 min, apoi 30 min\t☐\t…… / ……",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
@@ -2145,6 +2218,8 @@
    "- 1200 mg",
    "- NaCl 0,9%",
    "- 90 min (prima doză), apoi 60 min, apoi 30 min",
+   "+ Glucoză 5%",
+   "- NaCl 0,9%",
    "+ Bevacizumab",
    "- Paclitaxel",
    "+ 15 mg/kg",
@@ -2163,6 +2238,7 @@
    ".drugs.0.schemeDose: \"15 mg/kg\" → \"175 mg/m²\"",
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"NS\"",
    ".drugs.0.volume: undefined → 500",
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.2.dose: 346.5 → 1200",
    ".drugs.2.duration: \"3 h\" → \"90 min (first dose), then 60 min, then 30 min\"",
    ".drugs.2.name: \"Paclitaxel\" → \"Bevacizumab\"",
@@ -2178,33 +2254,33 @@
  "00717a": {
   "sheet": [
    "+ 1\tPaclitaxel",
-   "+ IV · Ziua 1",
+   "- 1\tCarboplatin",
    "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
    "+ 2\tCarboplatin",
-   "- 1\tCarboplatin",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- 2\tPaclitaxel",
-   "- IV · Ziua 1",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
-   "+ Paclitaxel",
-   "+ IV · Ziua 1",
-   "+ 175 mg/m²",
-   "+ 346.5 mg",
-   "+ NaCl 0,9% 500 mL",
-   "+ 3 ore",
-   "+ ☐",
-   "+ …… / ……",
-   "+ 2",
-   "- 2",
-   "- Paclitaxel",
+   "- Carboplatin",
    "- IV · Ziua 1",
-   "- 175 mg/m²",
-   "- 346.5 mg",
-   "- NaCl 0,9% 500 mL",
-   "- 3 ore",
+   "- AUC5 AUC",
+   "- 569.5 mg",
+   "- NaCl 0,9%",
+   "- 60 min",
    "- ☐",
-   "- …… / ……"
+   "- …… / ……",
+   "- 2",
+   "+ 2",
+   "+ Carboplatin",
+   "+ IV · Ziua 1",
+   "+ AUC5 AUC",
+   "+ 569.5 mg",
+   "+ Glucoză 5%",
+   "+ 60 min",
+   "+ ☐",
+   "+ …… / ……"
   ],
   "record": [
    ".drugs.0.dose: 569.5 → 346.5",
@@ -2217,7 +2293,7 @@
    ".drugs.1.duration: \"3 h\" → \"60 min\"",
    ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.solvent: \"NS\" → \"D5W\"",
    ".drugs.1.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -2270,13 +2346,19 @@
    "+ Pembrolizumab + Paclitaxel + Carboplatin + Bevacizumab · Faza 1 din 2: Pembrolizumab + chimioterapie + bevacizumab (ciclurile 1–6)",
    "- Pembrolizumab + Paclitaxel + Carboplatin + Bevacizumab",
    "+ din 35",
-   "- din 6"
+   "- din 6",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
   ],
   "word": [
    "+ Pembrolizumab + Paclitaxel + Carboplatin + Bevacizumab · Faza 1 din 2: Pembrolizumab + chimioterapie + bevacizumab (ciclurile 1–6)      Ciclul 1 din 35",
-   "- Pembrolizumab + Paclitaxel + Carboplatin + Bevacizumab      Ciclul 1 din 6"
+   "- Pembrolizumab + Paclitaxel + Carboplatin + Bevacizumab      Ciclul 1 din 6",
+   "+ Glucoză 5%",
+   "- NaCl 0,9%"
   ],
-  "record": [],
+  "record": [
+   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"D5W\""
+  ],
   "fileName": [],
   "extraSheets": [],
   "extraWord": [],
@@ -2301,7 +2383,7 @@
    "- 2\tBevacizumab",
    "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
    "- \t15 mg/kg\t1200 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "+ 4\tBevacizumab",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "- 4\tPaclitaxel",
@@ -2321,7 +2403,9 @@
    "- 1200 mg",
    "- NaCl 0,9%",
    "- –",
+   "+ Glucoză 5%",
    "+ 60 min",
+   "- NaCl 0,9%",
    "- –",
    "+ Bevacizumab",
    "- Paclitaxel",
@@ -2342,6 +2426,7 @@
    ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"NS\"",
    ".drugs.1.volume: undefined → 500",
    ".drugs.2.duration: \"\" → \"60 min\"",
+   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.3.dose: 346.5 → 1200",
    ".drugs.3.duration: \"\" → \"90 min (first dose), then 60 min, then 30 min\"",
    ".drugs.3.name: \"Paclitaxel\" → \"Bevacizumab\"",
@@ -2357,33 +2442,33 @@
  "00720a": {
   "sheet": [
    "+ 1\tPaclitaxel",
-   "+ IV · Ziua 1",
+   "- 1\tCarboplatin",
    "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
    "+ 2\tCarboplatin",
-   "- 1\tCarboplatin",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- 2\tPaclitaxel",
-   "- IV · Ziua 1",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
-   "+ Paclitaxel",
-   "+ IV · Ziua 1",
-   "+ 175 mg/m²",
-   "+ 346.5 mg",
-   "+ NaCl 0,9% 500 mL",
-   "+ 3 ore",
-   "+ ☐",
-   "+ …… / ……",
-   "+ 2",
-   "- 2",
-   "- Paclitaxel",
+   "- Carboplatin",
    "- IV · Ziua 1",
-   "- 175 mg/m²",
-   "- 346.5 mg",
-   "- NaCl 0,9% 500 mL",
-   "- 3 ore",
+   "- AUC5 AUC",
+   "- 569.5 mg",
+   "- NaCl 0,9%",
+   "- 60 min",
    "- ☐",
-   "- …… / ……"
+   "- …… / ……",
+   "- 2",
+   "+ 2",
+   "+ Carboplatin",
+   "+ IV · Ziua 1",
+   "+ AUC5 AUC",
+   "+ 569.5 mg",
+   "+ Glucoză 5%",
+   "+ 60 min",
+   "+ ☐",
+   "+ …… / ……"
   ],
   "record": [
    ".drugs.0.dose: 569.5 → 346.5",
@@ -2396,7 +2481,7 @@
    ".drugs.1.duration: \"3 h\" → \"60 min\"",
    ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.solvent: \"NS\" → \"D5W\"",
    ".drugs.1.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -2430,12 +2515,12 @@
    "+ 500 mg la 3 săptămâni × 6 cicluri, apoi 1000 mg la 6 săptămâni, până la 3 ani (RUBY) · fără verificare de doză maximă în aplicație",
    "- 500 mg q3w x4 cycles, then 1000 mg q6w · fără verificare de doză maximă în aplicație",
    "+ 2\tPaclitaxel",
-   "+ IV · Ziua 1",
+   "- 2\tCarboplatin",
    "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
    "+ 3\tCarboplatin",
-   "- 2\tCarboplatin",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- 3\tPaclitaxel",
-   "- IV · Ziua 1",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
@@ -2443,24 +2528,24 @@
    "- Dostarlimab + Carboplatin + Paclitaxel      Ciclul 1 din 6",
    "+ 500 mg la 3 săptămâni × 6 cicluri, apoi 1000 mg la 6 săptămâni, până la 3 ani (RUBY) · fără verificare de doză maximă în aplicație",
    "- 500 mg q3w x4 cycles, then 1000 mg q6w · fără verificare de doză maximă în aplicație",
-   "+ Paclitaxel",
-   "+ IV · Ziua 1",
-   "+ 175 mg/m²",
-   "+ 346.5 mg",
-   "+ NaCl 0,9% 500 mL",
-   "+ 3 ore",
-   "+ ☐",
-   "+ …… / ……",
-   "+ 3",
-   "- 3",
-   "- Paclitaxel",
+   "- Carboplatin",
    "- IV · Ziua 1",
-   "- 175 mg/m²",
-   "- 346.5 mg",
-   "- NaCl 0,9% 500 mL",
-   "- 3 ore",
+   "- AUC5 AUC",
+   "- 569.5 mg",
+   "- NaCl 0,9%",
+   "- 60 min",
    "- ☐",
-   "- …… / ……"
+   "- …… / ……",
+   "- 3",
+   "+ 3",
+   "+ Carboplatin",
+   "+ IV · Ziua 1",
+   "+ AUC5 AUC",
+   "+ 569.5 mg",
+   "+ Glucoză 5%",
+   "+ 60 min",
+   "+ ☐",
+   "+ …… / ……"
   ],
   "record": [
    ".drugs.1.dose: 569.5 → 346.5",
@@ -2473,7 +2558,7 @@
    ".drugs.2.duration: \"3 h\" → \"60 min\"",
    ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.2.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.solvent: \"NS\" → \"D5W\"",
    ".drugs.2.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -2493,7 +2578,7 @@
    "+ 3\tCarboplatin",
    "- \tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- 3\tPaclitaxel",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
@@ -2513,7 +2598,7 @@
    "+ IV · Ziua 1",
    "+ AUC5 AUC",
    "+ 569.5 mg",
-   "+ NaCl 0,9%",
+   "+ Glucoză 5%",
    "+ 60 min",
    "+ ☐",
    "+ …… / ……"
@@ -2529,7 +2614,7 @@
    ".drugs.2.duration: \"3 h\" → \"60 min\"",
    ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.2.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.solvent: \"NS\" → \"D5W\"",
    ".drugs.2.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -2697,11 +2782,13 @@
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
    "+ \t100 mg/m²/zi\t198 mg/zi\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
    "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t1 oră\t☐\t…… / ……",
+   "+ \t300 mg/m²\t594 mg\tNaCl 0,9% 1000 mL\tPerfuzie de 12 ore\t☐\t…… / ……",
    "+ 3\tLeucovorin",
    "+ PO · Zilele 2–3",
    "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
    "+ \t15 mg\t15 mg\t–\t–\t☐\t…… / ……",
    "+ 4\tActinomycin D",
+   "- \t300 mg/m²\t594 mg\tNaCl 0,9%\tPerfuzie de 12 ore\t☐\t…… / ……",
    "- 3\tActinomycin D",
    "- 4\tCyclophosphamide",
    "- IV · Ziua 8",
@@ -2720,6 +2807,8 @@
    "+ 198 mg/zi",
    "- 100 mg/m²",
    "- 198 mg",
+   "+ NaCl 0,9% 1000 mL",
+   "- NaCl 0,9%",
    "+ Leucovorin",
    "+ PO · Zilele 2–3",
    "+ La 12 ore × 4 doze, începând la 24 h de la începerea metotrexatului (antidot) · fără verificare de doză maximă în aplicație",
@@ -2752,6 +2841,7 @@
   ],
   "record": [
    ".drugs.0.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\"",
+   ".drugs.1.volume: undefined → 1000",
    ".drugs.2.day: \"Days 1-2\" → \"Zilele 2–3\"",
    ".drugs.2.dose: 0.5 → 15",
    ".drugs.2.duration: \"Push\" → \"\"",
@@ -2975,33 +3065,33 @@
  "00722a": {
   "sheet": [
    "+ 1\tPaclitaxel",
-   "+ IV · Ziua 1",
+   "- 1\tCarboplatin",
    "+ \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……",
    "+ 2\tCarboplatin",
-   "- 1\tCarboplatin",
+   "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "- 2\tPaclitaxel",
-   "- IV · Ziua 1",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 ore\t☐\t…… / ……"
   ],
   "word": [
-   "+ Paclitaxel",
-   "+ IV · Ziua 1",
-   "+ 175 mg/m²",
-   "+ 346.5 mg",
-   "+ NaCl 0,9% 500 mL",
-   "+ 3 ore",
-   "+ ☐",
-   "+ …… / ……",
-   "+ 2",
-   "- 2",
-   "- Paclitaxel",
+   "- Carboplatin",
    "- IV · Ziua 1",
-   "- 175 mg/m²",
-   "- 346.5 mg",
-   "- NaCl 0,9% 500 mL",
-   "- 3 ore",
+   "- AUC5 AUC",
+   "- 569.5 mg",
+   "- NaCl 0,9%",
+   "- 60 min",
    "- ☐",
-   "- …… / ……"
+   "- …… / ……",
+   "- 2",
+   "+ 2",
+   "+ Carboplatin",
+   "+ IV · Ziua 1",
+   "+ AUC5 AUC",
+   "+ 569.5 mg",
+   "+ Glucoză 5%",
+   "+ 60 min",
+   "+ ☐",
+   "+ …… / ……"
   ],
   "record": [
    ".drugs.0.dose: 569.5 → 346.5",
@@ -3014,7 +3104,7 @@
    ".drugs.1.duration: \"3 h\" → \"60 min\"",
    ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.solvent: \"NS\" → \"D5W\"",
    ".drugs.1.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -3026,7 +3116,7 @@
   "sheet": [
    "+ Carboplatin (AUC4) + Gemcitabine 1000 mg/m²",
    "- Carboplatin (AUC5) + Gemcitabine 1000 mg/m²",
-   "+ \tAUC4 AUC\t455.6 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC4 AUC\t455.6 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ Generat 04.12.2026, 09:00:00 · Carboplatin (AUC4) + Gemcitabine 1000 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026",
    "- Generat 04.12.2026, 09:00:00 · Carboplatin (AUC5) + Gemcitabine 1000 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026"
@@ -3036,14 +3126,17 @@
    "- Carboplatin (AUC5) + Gemcitabine 1000 mg/m²      Ciclul 1 din 6",
    "+ AUC4 AUC",
    "+ 455.6 mg",
+   "+ Glucoză 5%",
    "- AUC5 AUC",
    "- 569.5 mg",
+   "- NaCl 0,9%",
    "+ Generat 04.12.2026 · Carboplatin (AUC4) + Gemcitabine 1000 mg/m² · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "- Generat 04.12.2026 · Carboplatin (AUC5) + Gemcitabine 1000 mg/m² · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.dose: 569.5 → 455.6",
    ".drugs.0.schemeDose: \"AUC5 AUC\" → \"AUC4 AUC\"",
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".regimenName: \"Carboplatin (AUC5) + Gemcitabine 1000 mg/m²\" → \"Carboplatin (AUC4) + Gemcitabine 1000 mg/m²\""
   ],
   "fileName": [
@@ -3093,7 +3186,7 @@
    "- IV · Ziua 1",
    "+ 2\tCarboplatin",
    "- 3\tBevacizumab",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t15 mg/kg\t1200 mg\tNaCl 0,9%\t90 min (prima doză)\t☐\t…… / ……"
   ],
   "word": [
@@ -3114,9 +3207,11 @@
    "- Bevacizumab",
    "+ AUC5 AUC",
    "+ 569.5 mg",
+   "+ Glucoză 5%",
+   "+ 60 min",
    "- 15 mg/kg",
    "- 1200 mg",
-   "+ 60 min",
+   "- NaCl 0,9%",
    "- 90 min (prima doză)"
   ],
   "record": [
@@ -3130,7 +3225,7 @@
    ".drugs.1.duration: \"3 h\" → \"60 min\"",
    ".drugs.1.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.1.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.1.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.1.solvent: \"NS\" → \"D5W\"",
    ".drugs.1.volume: 500 → undefined",
    ".drugs.2: {\"day\":\"Day 1\",\"dose\":1200,\"duration\":\"90 min (first dose)\",\"name\":\"Bevacizumab\",\"route\":\"IV\",\"schemeDose\":\"15 mg/kg\",\"solvent\":\"Normal Saline 0.9%\",\"unit\":\"mg\"} → undefined"
   ],
@@ -3185,7 +3280,7 @@
    "+ 3\tCarboplatin",
    "- \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "- 3\tPaclitaxel",
-   "+ \tAUC5 AUC\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ \tAUC5 AUC\t569.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
    "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t–\t☐\t…… / ……"
   ],
   "word": [
@@ -3201,7 +3296,7 @@
    "- Paclitaxel",
    "+ AUC5 AUC",
    "+ 569.5 mg",
-   "+ NaCl 0,9%",
+   "+ Glucoză 5%",
    "+ 60 min",
    "- 175 mg/m²",
    "- 346.5 mg",
@@ -3218,7 +3313,7 @@
    ".drugs.2.duration: \"\" → \"60 min\"",
    ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.2.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.2.solvent: \"NS\" → \"Normal Saline 0.9%\"",
+   ".drugs.2.solvent: \"NS\" → \"D5W\"",
    ".drugs.2.volume: 500 → undefined"
   ],
   "fileName": [],
@@ -3288,9 +3383,17 @@
   ]
  },
  "gu-002": {
-  "sheet": [],
-  "word": [],
-  "record": [],
+  "sheet": [
+   "+ \tAUC4.5 AUC\t512.5 mg\tGlucoză 5%\t60 min\t☐\t…… / ……",
+   "- \tAUC4.5 AUC\t512.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+  ],
+  "word": [
+   "+ Glucoză 5%",
+   "- NaCl 0,9%"
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\""
+  ],
   "fileName": [],
   "extraSheets": [
    "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCarboplatin AUC4.5 + Gemcitabine 1000 mg/m² · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1000 mg/m²\t1980 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Carboplatin AUC4.5 + Gemcitabine 1000 mg/m² · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."

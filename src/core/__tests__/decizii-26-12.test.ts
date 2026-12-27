@@ -87,6 +87,17 @@ describe("deciziile din 26.12.2026", () => {
     expect(n).toBeGreaterThan(80);
     expect(reg("gyn-gtn-emaco-cns").drugs.find((d) => d.name === "Methotrexate")!.dilution).toBe("1000 mL NaCl");
   });
+  it("carboplatina în glucoză 5% în toate schemele (27.12.2026)", () => {
+    let n = 0;
+    for (const r of CANCER_TYPES.flatMap((t) => t.regimens))
+      for (const c of [1, 5])
+        for (const q of calculateRegimen(applyPhase(r, c), pt, {}, c))
+          if (q.drug.name === "Carboplatin") {
+            n++;
+            expect([r.id, q.selectedSolventType]).toEqual([r.id, "D5W"]);
+          }
+    expect(n).toBeGreaterThan(40);
+  });
   it("dozele care rămân: panitumumab 9 mg/kg, bevacizumab 15 mg/kg la TCAP", () => {
     expect(calc("gi-colorectal-012")[2].finalDose).toBe(630);
     expect(calc("tcap-bev-neoadj")[2].finalDose).toBe(1050);

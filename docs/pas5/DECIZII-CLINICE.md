@@ -397,3 +397,14 @@ următoarea” păstrează legătura cu schema redenumită.
   schemele nu aveau `availableSolvents`. Acum toate au glucoză 5%; testul verifică toate schemele.
 - **EMA-CO pentru metastaze cerebrale:** metotrexatul în 1000 mL NaCl 0,9%; nota despre hidratare, alcalinizare și
   monitorizare, confirmată de medic.
+
+### Verificarea solvenților (27.12.2026)
+
+52 de medicamente i.v., comparate cu tabelul BC Cancer (17.02.2026) și, la unele, cu RCP-ul. Niciun alt solvent interzis.
+Deciziile medicului:
+
+- **Carboplatină:** glucoză 5% în toate schemele.
+- **Metotrexat, EMA-CO** (`nccn-gtn-002`, `gyn-gtn-emaco-cns`): NaCl 0,9% 1000 mL, scris pe fișă.
+- **Ipilimumab** (`nccn-lung-met-002`): rămâne 250 mL, scris pe fișă; medicul poate alege 100 sau 50 mL. RCP: 1–4 mg/mL
+  (la 80 mg în 250 mL: 0,32 mg/mL), arătat medicului.
+- **Topotecan i.v.:** rămâne 250 mL, scris pe fișă. **Paclitaxel:** rămâne 500 mL. **Nab-paclitaxel:** neschimbat.

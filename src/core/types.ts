@@ -12,6 +12,8 @@ export interface Drug {
   solvent?: string;
   availableSolvents?: string[];
   availableVolumes?: number[];
+  /** la mai multe volume, primul apare pe fișă și fără alegere (ipilimumab 250 mL, 27.12.2026) */
+  printDefaultVolume?: boolean;
   volume?: number;
   drugClass?: string;
   /** variantele între care alege medicul la „Calcul doze” (cetuximab, pembrolizumab; 05.12.2026) */

@@ -43,6 +43,15 @@ async function generate(pg) {
   await pg.getByRole("button", { name: GEN }).click();
   await wait(pg, 1500);
 }
+async function volumeOnSheet(app, id, re) {
+  const pg = app.page;
+  await fillPatient(pg);
+  await go(pg, `#/?regimen=${id}`);
+  await generate(pg);
+  await step(pg, "6.");
+  const t = await pg.locator("#protocol-print").innerText();
+  check(`volumul pe fișă: ${id}`, re.test(t), t.slice(500, 1600));
+}
 async function reduceFirst(pg, pct) {
   await step(pg, "4.");
   await pg.getByRole("button", { name: "Editează" }).first().click();
@@ -534,6 +543,25 @@ const checks = {
     const d15 = s.find((x) => x.day === 15 || x.zi === 15 || /-?15$/.test(String(x.sheetDay ?? "")));
     check("FLOTDURVA: fișa zilei 15, fără durvalumab", !!d15 && d15.drugs.length === 4 && !JSON.stringify(d15.drugs).includes("urvalumab"), s.map((x) => [Object.keys(x).join(), x.drugs?.length]));
     check("FLOTDURVA: vizita din ziua 15, 5 ore (fără perfuzia de 24 h)", a.find((x) => x.zi === 15)?.dur === 300, a.map((x) => x.dur));
+  },
+  // volumele de pe fișă (27.12.2026)
+  async VOLEMACO(app) { await volumeOnSheet(app, "nccn-gtn-002", /Metotrexat[\s\S]{0,60}\s300 mg\/m²[\s\S]{0,60}NaCl 0,9% 1000 mL/); },
+  async VOLEMACNS(app) { await volumeOnSheet(app, "gyn-gtn-emaco-cns", /Metotrexat[\s\S]{0,200}\s1000 mg\/m²[\s\S]{0,60}NaCl 0,9% 1000 mL/); },
+  async VOLTOPO(app) { await volumeOnSheet(app, "nccn-sclc-2l-001", /Topotecan[\s\S]{0,160}NaCl 0,9% 250 mL/); },
+  async VOLIPI(app) {
+    const pg = app.page;
+    await volumeOnSheet(app, "nccn-lung-met-002", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 250 mL/);
+    const ipi = await pg.locator("#protocol-print").innerText();
+    check("VOLIPI: carboplatina în glucoză 5%", /Carboplatină[\s\S]{0,120}Glucoză 5%/.test(ipi), ipi.slice(500, 1800));
+    await step(pg, "4.");
+    await pg.getByTestId("dose-volume").first().click();
+    await pg.getByRole("option", { name: "50 ml", exact: true }).click();
+    await generate(pg);
+    await step(pg, "6.");
+    const t50 = await pg.locator("#protocol-print").innerText();
+    check("VOLIPI: volumul ales de medic (50 mL)", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 50 mL/.test(t50), t50.slice(500, 1500));
+    const last = (await ls(pg, S_KEY)).at(-1);
+    check("VOLIPI: și pe fișa salvată", last?.drugs?.find((d) => d.name === "Ipilimumab")?.volume === 50, last?.drugs);
   },
   async COPYPID(app) { // „Propune următoarea” păstrează schema, și cu numele vechi
     const pg = app.page;

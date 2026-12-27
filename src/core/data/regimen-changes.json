@@ -2,7 +2,7 @@
   {
     "id": "nccn-sclc-2l-001",
     "date": "2026-12-05",
-    "reason": "Topotecan: două scheme separate, i.v. (aceasta) și oral (nccn-sclc-2l-001-po).",
+    "reason": "Topotecan: două scheme separate, i.v. (aceasta) și oral (nccn-sclc-2l-001-po). Volumul de 250 mL apare pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-sclc-2l-001",
       "name": "Topotecan",
@@ -732,7 +732,7 @@
   {
     "id": "00418a",
     "date": "2026-12-05",
-    "reason": "Schema EXTREME: cetuximab săptămânal în ciclul de 21 de zile – ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei.",
+    "reason": "Schema EXTREME: cetuximab săptămânal în ciclul de 21 de zile – ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei. Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00418a",
       "name": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
@@ -1078,7 +1078,7 @@
   {
     "id": "esmo-lung-001",
     "date": "2026-12-06",
-    "reason": "Amivantamab după studiul PAPILLON și prospectul Rybrevant (doza de 1050-1400 mg era cea din monoterapie/MARIPOSA-2): variante pe ciclu și greutate (cu avertisment la nepotrivire); ciclul 1 cu 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; durata pe zile după ritmurile din prospect; diluare 250 mL; studiul corectat din MARIPOSA-2 în PAPILLON; întreținerea cu amivantamab + pemetrexed; ordinea ca în RCP: pemetrexed, carboplatin, apoi amivantamab (deciziile utilizatorului, 06.12.2026).",
+    "reason": "Amivantamab după studiul PAPILLON și prospectul Rybrevant (doza de 1050-1400 mg era cea din monoterapie/MARIPOSA-2): variante pe ciclu și greutate (cu avertisment la nepotrivire); ciclul 1 cu 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; durata pe zile după ritmurile din prospect; diluare 250 mL; studiul corectat din MARIPOSA-2 în PAPILLON; întreținerea cu amivantamab + pemetrexed; ordinea ca în RCP: pemetrexed, carboplatin, apoi amivantamab (deciziile utilizatorului, 06.12.2026). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "esmo-lung-001",
       "name": "Amivantamab + Carboplatin + Pemetrexed",
@@ -1341,7 +1341,7 @@
   {
     "id": "carboplatin-paclitaxel-met",
     "date": "2026-12-07",
-    "reason": "Paclitaxelul înaintea carboplatinei (studiul HeCOG). Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Paclitaxelul înaintea carboplatinei (studiul HeCOG). Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "carboplatin-paclitaxel-met",
       "name": "Carboplatin/Paclitaxel",
@@ -1544,7 +1544,7 @@
   {
     "id": "breast-tcph-adj",
     "date": "2026-12-07",
-    "reason": "Redenumită „Neoadjuvant” (NCCP 00722). Diluția trastuzumabului ca în RCP. Diluția pertuzumabului ca în RCP; notă despre continuarea anti-HER2. Pertuzumab și trastuzumab înaintea docetaxelului și carboplatinei (RCP pertuzumab). Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Redenumită „Neoadjuvant” (NCCP 00722). Diluția trastuzumabului ca în RCP. Diluția pertuzumabului ca în RCP; notă despre continuarea anti-HER2. Pertuzumab și trastuzumab înaintea docetaxelului și carboplatinei (RCP pertuzumab). Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "breast-tcph-adj",
       "name": "TCPH (Adjuvant HER2+)",
@@ -1712,7 +1712,7 @@
   {
     "id": "tcap-neoadj",
     "date": "2026-12-07",
-    "reason": "Descrierea TCAP corectată: fără bevacizumab, urmează AC dose-dense. Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Descrierea TCAP corectată: fără bevacizumab, urmează AC dose-dense. Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "tcap-neoadj",
       "name": "TCAP (Neoadjuvant)",
@@ -1757,7 +1757,7 @@
   {
     "id": "gemcitabine-carboplatin-met",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gemcitabine-carboplatin-met",
       "name": "Gemcitabine/Carboplatin",
@@ -1796,7 +1796,7 @@
   {
     "id": "00271a",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00271a",
       "name": "Carboplatin AUC5 + Etoposide 100 mg/m²",
@@ -1861,7 +1861,7 @@
   {
     "id": "00689a",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00689a",
       "name": "Atezolizumab + Carboplatin + Etoposide",
@@ -1914,7 +1914,7 @@
   {
     "id": "nccn-lung-neo-001",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-lung-neo-001",
       "name": "Nivolumab + Carboplatin + Paclitaxel",
@@ -1969,7 +1969,7 @@
   {
     "id": "nccn-lung-met-001",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-lung-met-001",
       "name": "Pembrolizumab + Carboplatin + Pemetrexed",
@@ -2042,7 +2042,7 @@
   {
     "id": "nccn-lung-met-002",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). CheckMate 9LA, histologie scuamoasă: carboplatină AUC 6.",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). CheckMate 9LA, histologie scuamoasă: carboplatină AUC 6. Ipilimumab în 250 mL pe fișă; medicul poate alege 100 sau 50 mL (decizia medicului, 27.12.2026). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-lung-met-002",
       "name": "Nivolumab + Ipilimumab + Carboplatin + Paclitaxel",
@@ -2110,7 +2110,7 @@
   {
     "id": "nccn-sclc-ext-001",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-sclc-ext-001",
       "name": "Atezolizumab + Carboplatin + Etoposide",
@@ -2163,7 +2163,7 @@
   {
     "id": "nccn-sclc-ext-002",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-sclc-ext-002",
       "name": "Durvalumab + Carboplatin + Etoposide",
@@ -2216,7 +2216,7 @@
   {
     "id": "00332a",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00332a",
       "name": "Carboplatin AUC1.5 weekly + RT (7 cycles)",
@@ -2290,7 +2290,7 @@
   {
     "id": "00591a",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). 5-FU în mg/m²/zi (600 mg/m²/zi × 4 zile, 96 h; auditul C-2).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). 5-FU în mg/m²/zi (600 mg/m²/zi × 4 zile, 96 h; auditul C-2). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00591a",
       "name": "Carboplatin AUC4 + 5-FU 600 mg/m² with RT",
@@ -2374,7 +2374,7 @@
   {
     "id": "00552a",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00552a",
       "name": "Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)",
@@ -2458,7 +2458,7 @@
   {
     "id": "00589a",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). 5-FU în mg/m²/zi (600 mg/m²/zi × 4 zile, 96 h; auditul C-2). Carboplatină 70 mg/m²/zi în zilele 1–4 (GORTEC 94-01, NCCP 00589).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). 5-FU în mg/m²/zi (600 mg/m²/zi × 4 zile, 96 h; auditul C-2). Carboplatină 70 mg/m²/zi în zilele 1–4 (GORTEC 94-01, NCCP 00589). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00589a",
       "name": "Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT",
@@ -2542,7 +2542,7 @@
   {
     "id": "00705a",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00705a",
       "name": "Pembrolizumab + Carboplatin (AUC5) + 5-Fluorouracil",
@@ -2658,7 +2658,7 @@
   {
     "id": "nccn-cervical-004",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Diluția carboplatinei completată (500 mL glucoză 5%). Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). BEATcc: duratele completate.",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Diluția carboplatinei completată (500 mL glucoză 5%). Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). BEATcc: duratele completate. Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-cervical-004",
       "name": "Atezolizumab + Bevacizumab + Chemotherapy",
@@ -2716,7 +2716,7 @@
   {
     "id": "esmo-ovarian-004",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Diluția carboplatinei completată (500 mL glucoză 5%). Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Diluția carboplatinei completată (500 mL glucoză 5%). Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "esmo-ovarian-004",
       "name": "Pembrolizumab + Chemotherapy",
@@ -3230,7 +3230,7 @@
   {
     "id": "00419a",
     "date": "2026-12-07",
-    "reason": "NCCP 00419: carboplatină AUC 2 săptămânal × 6 cu radioterapie (nu cisplatină).",
+    "reason": "NCCP 00419: carboplatină AUC 2 săptămânal × 6 cu radioterapie (nu cisplatină). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00419a",
       "name": "Cisplatin weekly (AUC2) + RT",
@@ -3560,7 +3560,7 @@
   {
     "id": "00716a",
     "date": "2026-12-07",
-    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Bevacizumab în 100 sau 250 mL NaCl 0,9%.",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Bevacizumab în 100 sau 250 mL NaCl 0,9%. Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00716a",
       "name": "Bevacizumab + Carboplatin (AUC5) + Paclitaxel 175 mg/m²",
@@ -3613,7 +3613,7 @@
   {
     "id": "00717a",
     "date": "2026-12-07",
-    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00717a",
       "name": "Carboplatin (AUC5) + Paclitaxel 175 mg/m²",
@@ -3652,7 +3652,7 @@
   {
     "id": "00720a",
     "date": "2026-12-07",
-    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00720a",
       "name": "Carboplatin (AUC5) + Paclitaxel 175 mg/m²",
@@ -3691,7 +3691,7 @@
   {
     "id": "00722a",
     "date": "2026-12-07",
-    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303).",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00722a",
       "name": "Carboplatin (AUC5) + Paclitaxel 175 mg/m²",
@@ -3730,7 +3730,7 @@
   {
     "id": "nccn-ovarian-001",
     "date": "2026-12-07",
-    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Bevacizumab din ciclul 2; în ciclul 1 e implicit „Nu se administrează” și poate fi activat de medic (26.12.2026).",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Bevacizumab din ciclul 2; în ciclul 1 e implicit „Nu se administrează” și poate fi activat de medic (26.12.2026). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-ovarian-001",
       "name": "Carboplatin + Paclitaxel + Bevacizumab",
@@ -3783,7 +3783,7 @@
   {
     "id": "nccn-endometrial-001",
     "date": "2026-12-07",
-    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Nota dostarlimab ca în RUBY (× 6 cicluri).",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). Nota dostarlimab ca în RUBY (× 6 cicluri). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-endometrial-001",
       "name": "Dostarlimab + Carboplatin + Paclitaxel",
@@ -3837,7 +3837,7 @@
   {
     "id": "nccn-endometrial-002",
     "date": "2026-12-07",
-    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). NRG-GY018: carboplatină AUC 5.",
+    "reason": "Ordinea: inhibitorul PD-1/PD-L1 primul, paclitaxelul înaintea carboplatinei, bevacizumab după chimioterapie (NCCP 00716 / 00303). NRG-GY018: carboplatină AUC 5. Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-endometrial-002",
       "name": "Pembrolizumab + Carboplatin + Paclitaxel",
@@ -4070,7 +4070,7 @@
   {
     "id": "nccn-gtn-002",
     "date": "2026-12-07",
-    "reason": "NCCP 00248: vincristină 0,8 mg/m², maximum 2 mg, 50 mL în 15 min. NCCP 00248: etoposid în 1000 mL. NCCP 00248: metotrexat în 1000 mL în 12 h. Acid folinic 15 mg la 12 ore × 4 (NCCP 00248). Trimitere la schema separată pentru metastaze cerebrale (26.12.2026).",
+    "reason": "NCCP 00248: vincristină 0,8 mg/m², maximum 2 mg, 50 mL în 15 min. NCCP 00248: etoposid în 1000 mL. NCCP 00248: metotrexat în 1000 mL în 12 h. Acid folinic 15 mg la 12 ore × 4 (NCCP 00248). Trimitere la schema separată pentru metastaze cerebrale (26.12.2026). Volumul de 1000 mL al metotrexatului apare pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-gtn-002",
       "name": "EMA-CO",
@@ -4221,7 +4221,7 @@
   {
     "id": "00723a",
     "date": "2026-12-07",
-    "reason": "Gemcitabină + carboplatină: carboplatină AUC 4 (NCCP 00306, AGO-OVAR).",
+    "reason": "Gemcitabină + carboplatină: carboplatină AUC 4 (NCCP 00306, AGO-OVAR). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "00723a",
       "name": "Carboplatin (AUC5) + Gemcitabine 1000 mg/m²",
@@ -7443,7 +7443,7 @@
   {
     "id": "tcap-bev-neoadj",
     "date": "2026-12-09",
-    "reason": "Schemă nouă: TCAP + bevacizumab 15 mg/kg în ziua 1, la 21 de zile (în studiu 10 mg/kg la 2 săptămâni; aceeași intensitate a dozei). Notă despre doza din studiu (rămâne 15 mg/kg) (26.12.2026).",
+    "reason": "Schemă nouă: TCAP + bevacizumab 15 mg/kg în ziua 1, la 21 de zile (în studiu 10 mg/kg la 2 săptămâni; aceeași intensitate a dozei). Notă despre doza din studiu (rămâne 15 mg/kg) (26.12.2026). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": null
   },
   {
@@ -8022,7 +8022,7 @@
   {
     "id": "nccn-cervical-001",
     "date": "2026-12-09",
-    "reason": "Faza de întreținere: pembrolizumab + bevacizumab, până la 35 de cicluri (KEYNOTE-826).",
+    "reason": "Faza de întreținere: pembrolizumab + bevacizumab, până la 35 de cicluri (KEYNOTE-826). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "nccn-cervical-001",
       "name": "Pembrolizumab + Paclitaxel + Carboplatin + Bevacizumab",
@@ -8089,7 +8089,7 @@
   {
     "id": "gu-002",
     "date": "2026-12-09",
-    "reason": "Fișă separată pentru ziua 8.",
+    "reason": "Fișă separată pentru ziua 8. Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gu-002",
       "name": "Carboplatin AUC4.5 + Gemcitabine 1000 mg/m²",
@@ -8347,7 +8347,7 @@
   {
     "id": "gyn-gtn-emaco-cns",
     "date": "2026-12-26",
-    "reason": "Schemă nouă: EMA-CO cu metotrexat 1000 mg/m² în 24 h și acid folinic 15 mg la 8 ore × 9 doze, de la 32 h, pentru metastaze cerebrale (doi: 10.1016/j.gore.2017.03.014; decizia medicului). Vincristină 1 mg/m², interval 0,8–1 (decizia medicului, 27.12.2026). Metotrexat în 1000 mL NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "Schemă nouă: EMA-CO cu metotrexat 1000 mg/m² în 24 h și acid folinic 15 mg la 8 ore × 9 doze, de la 32 h, pentru metastaze cerebrale (doi: 10.1016/j.gore.2017.03.014; decizia medicului). Vincristină 1 mg/m², interval 0,8–1 (decizia medicului, 27.12.2026). Metotrexat în 1000 mL NaCl 0,9% (decizia medicului, 27.12.2026). Volumul de 1000 mL al metotrexatului apare pe fișă (decizia medicului, 27.12.2026).",
     "from": null
   },
   {

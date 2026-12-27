@@ -437,12 +437,12 @@ export interface ExtraSheet {
 const hasPremed = (x: ExtraSheet) =>
   Object.values(x.premedications).some((l) => Array.isArray(l) && l.length > 0) || x.solventGroups.groups.length > 0 || x.solventGroups.individual.length > 0;
 
-/** Volumul pe fișă: singurul volum al schemei; la mai multe volume, doar cel ales explicit (O15). */
+/** Volumul pe fișă: singurul volum al schemei; la mai multe volume, cel ales explicit (O15) sau primul, dacă schema o cere. */
 function sheetVolume(q: DrugCalculation): number | undefined {
   const v = q.drug.availableVolumes;
   if (!Array.isArray(v)) return undefined;
   if (v.length === 1) return v[0];
-  return q.volumeChosen && v.length > 1 ? q.selectedVolume : undefined;
+  return (q.volumeChosen || q.drug.printDefaultVolume) && v.length > 1 ? q.selectedVolume : undefined;
 }
 
 /** Minutele administrării de întreținere din textul duratei („60 minutes (maintenance)”), altfel 60. */

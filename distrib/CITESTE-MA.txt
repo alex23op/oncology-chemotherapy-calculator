@@ -59,6 +59,9 @@ Scheme modificate (27.12.2026)
 - EMA-CO pentru metastaze cerebrale: vincristină 1 mg/m² (interval 0,8-1).
 - Solvent corectat: oxaliplatina (19 scheme) și trastuzumab deruxtecan (2 scheme) apar pe fișă în
   glucoză 5%, nu în NaCl 0,9%. Fișele generate înainte rămân cum au fost: verificați-le.
+- Carboplatina apare pe fișă în glucoză 5%, în toate schemele.
+- Volume pe fișă: metotrexat 1000 mL la EMA-CO (ambele scheme), topotecan 250 mL, ipilimumab 250 mL la
+  schema pulmonară cu nivolumab și chimioterapie (la pasul 4 se poate alege 100 sau 50 mL).
 - Dactinomicină puls: fără nota NCCN despre eșecul la metotrexat.
 
 Scheme modificate (26.12.2026)

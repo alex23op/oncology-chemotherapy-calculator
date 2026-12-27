@@ -214,7 +214,10 @@
             "route": "IV",
             "day": "Day 1",
             "dilution": "5% Dextrose or Normal saline 250-500mL",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "schedule": "Weekly paclitaxel x 12 weeks, carboplatin q3wk x 4 cycles",
@@ -253,7 +256,10 @@
             "route": "IV",
             "day": "Day 1",
             "dilution": "5% Dextrose or Normal saline 250-500mL",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Bevacizumab",
@@ -531,7 +537,10 @@
             "route": "IV",
             "day": "Day 1",
             "dilution": "5% Dextrose or Normal saline 250-500mL",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "schedule": "Every 3 weeks",
@@ -565,6 +574,9 @@
             "administrationDuration": "60 min",
             "extraDays": [
               8
+            ],
+            "availableSolvents": [
+              "D5W"
             ]
           }
         ],
@@ -935,7 +947,10 @@
             "drugClass": "chemotherapy",
             "mechanismOfAction": "DNA crosslinking agent",
             "administrationDuration": "60 min",
-            "dilution": "250-500 mL D5W"
+            "dilution": "250-500 mL D5W",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "premedications": [
@@ -1315,7 +1330,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Etoposide",
@@ -1431,7 +1449,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Etoposide",
@@ -1503,7 +1524,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "schedule": "Every 21 days",
@@ -1653,7 +1677,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Pemetrexed",
@@ -1735,7 +1762,13 @@
             "administrationDuration": "90 min",
             "dilution": "250 mL NaCl",
             "everyNthCycle": 2,
-            "notes": "La 6 săptămâni: în ciclurile impare (1, 3, 5…)"
+            "notes": "La 6 săptămâni: în ciclurile impare (1, 3, 5…)",
+            "availableVolumes": [
+              250,
+              100,
+              50
+            ],
+            "printDefaultVolume": true
           },
           {
             "name": "Paclitaxel",
@@ -1759,7 +1792,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "schedule": "Every 21 days x 2, then Nivolumab + Ipilimumab maintenance",
@@ -1882,7 +1918,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Etoposide",
@@ -1937,7 +1976,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Etoposide",
@@ -1985,7 +2027,10 @@
             "route": "IV",
             "day": "Days 1-5",
             "administrationDuration": "30 min",
-            "dilution": "250 mL NaCl"
+            "dilution": "250 mL NaCl",
+            "availableVolumes": [
+              250
+            ]
           }
         ],
         "schedule": "Days 1-5 every 21 days",
@@ -2156,7 +2201,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Amivantamab",
@@ -3067,6 +3115,9 @@
               "CBC",
               "Renal function",
               "Hearing assessment"
+            ],
+            "availableSolvents": [
+              "D5W"
             ]
           }
         ],
@@ -3129,7 +3180,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "250 mL Glucose 5%"
+            "dilution": "250 mL Glucose 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "premedications": [
@@ -3193,6 +3247,9 @@
             "monitoring": [
               "CBC",
               "Renal function"
+            ],
+            "availableSolvents": [
+              "D5W"
             ]
           },
           {
@@ -3272,6 +3329,9 @@
             "monitoring": [
               "CBC",
               "Renal function"
+            ],
+            "availableSolvents": [
+              "D5W"
             ]
           },
           {
@@ -3351,6 +3411,9 @@
             "monitoring": [
               "CBC",
               "Renal function"
+            ],
+            "availableSolvents": [
+              "D5W"
             ]
           },
           {
@@ -3680,6 +3743,9 @@
             "monitoring": [
               "CBC",
               "Renal function"
+            ],
+            "availableSolvents": [
+              "D5W"
             ]
           },
           {
@@ -4554,6 +4620,9 @@
             "monitoring": [
               "CBC",
               "Renal function"
+            ],
+            "availableSolvents": [
+              "D5W"
             ]
           },
           {
@@ -4916,7 +4985,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Bevacizumab",
@@ -4980,7 +5052,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "subtype": "Cervical Cancer"
@@ -5075,7 +5150,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Bevacizumab",
@@ -5184,7 +5262,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Bevacizumab",
@@ -5244,7 +5325,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "subtype": "Endometrial Cancer"
@@ -5314,7 +5398,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "subtype": "Endometrial Cancer",
@@ -5383,7 +5470,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "subtype": "Endometrial Cancer",
@@ -5530,7 +5620,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "12 h infusion",
-            "dilution": "1000 mL NaCl"
+            "dilution": "1000 mL NaCl",
+            "availableVolumes": [
+              1000
+            ]
           },
           {
             "name": "Leucovorin",
@@ -5603,7 +5696,10 @@
             "day": "Day 1",
             "administrationDuration": "24 h infusion",
             "notes": "Doză mare: hidratare, alcalinizarea urinei și monitorizarea metotrexatului seric și a creatininei",
-            "dilution": "1000 mL NaCl"
+            "dilution": "1000 mL NaCl",
+            "availableVolumes": [
+              1000
+            ]
           },
           {
             "name": "Leucovorin",
@@ -5774,7 +5870,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "subtype": "Ovarian Cancer"
@@ -5793,7 +5892,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Gemcitabine",
@@ -5838,7 +5940,10 @@
             "unit": "AUC",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Bevacizumab",
@@ -5966,7 +6071,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           }
         ],
         "subtype": "Ovarian Cancer",
@@ -6174,7 +6282,10 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL Glu 5%",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "Gemcitabine",
