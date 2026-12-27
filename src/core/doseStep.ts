@@ -1,6 +1,7 @@
 // Logica pasului „Calcul doze”, fără interfață: BSA-ul efectiv, cheile care leagă dozele salvate
 // de pacient și de datele de intrare, modificarea unei linii, proiecția dozelor cumulative și
 // verificările plus datele pentru generarea fișei de tratament.
+import { renalBand } from "./renal";
 import { cumulativeFor, cumulativeKey, type CumulativeContext } from "./cumulative";
 import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
@@ -197,6 +198,7 @@ export function plannedCumulative(
   cycle: number | string,
   regimenId: string | undefined,
   ctx: () => CumulativeContext,
+  today?: string,
 ) {
   const name = patient?.fullName;
   if (!name || !(bsa > 0)) return null;
@@ -210,15 +212,19 @@ export function plannedCumulative(
     const times = administrationsPerCycle(S.drug.day);
     planned[k] = (planned[k] || 0) + (abs ? S.finalDose : S.finalDose / bsa) * times;
   });
-  if (!Object.keys(planned).length) return null;
+  // fără medicamente cumulative în schemă: doar dacă sunt cure trecute nemarcate (27.12.2026)
+  const relevant = Object.keys(planned).length > 0;
+  if (!relevant && !today) return null;
   try {
-    return cumulativeFor(ctx(), name, {
+    const res = cumulativeFor(ctx(), name, {
       planned,
       excludeCycle: cycle as number,
       excludeRegimen: regimenId,
       excludeDate: patient?.treatmentDate || undefined,
       cnp: String(patient?.cnp || "").replace(/\D/g, "") || undefined,
+      ...(today ? { today } : {}),
     });
+    return relevant || res.unmarked ? res : null;
   } catch {
     return null;
   }
@@ -277,6 +283,8 @@ export interface GenerateInput {
   intervalDays?: number | null;
   /** fișa curei deja efectuate pe care fișa nouă o înlocuiește (auditul 2) */
   replacesDone?: { date?: string } | null;
+  /** dozele cumulative ale pacientului, cu cele de pe fișa nouă (27.12.2026) */
+  cumulative?: ReturnType<typeof plannedCumulative>;
 }
 
 export type GenerateResult = { ok: false; error: string } | { ok: false; cancelled: true } | { ok: true; sheet: Record<string, unknown> };
@@ -334,6 +342,17 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     return { ok: false, cancelled: true };
   if (wrongVariant.length && !g.confirm(`${wrongVariant.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   if (over.length && !g.confirm(`Doza finală depășește limita din aplicație pentru: ${over.join(", ")}. Generezi totuși fișa?`)) return { ok: false, cancelled: true };
+  // Decizia medicului (27.12.2026): contraindicația renală și limita cumulativă depășită cer confirmare
+  const risks = [
+    ...new Set(
+      given
+        .filter((q) => !q.pendingChoice && (!q.drug.skipDay1 || (q.extraAdministrations || []).some((x) => !x.omitted)) && renalBand(q.drug, g.crcl)?.kind === "contraindicated")
+        .map((q) => `${dn(q.drug.name)} este contraindicat la clearance-ul creatininei de ${String(Math.floor(g.crcl * 10) / 10).replace(".", ",")} mL/min, conform datelor din aplicație.`),
+    ),
+    ...(g.cumulative?.rows || []).filter((r) => r.over && r.planned > 0).map((r) => `Doza cumulativă de ${r.label} ajunge la ${r.total} ${r.u} și depășește limita de ${r.limit}.`),
+    ...(g.cumulative?.overWithUnmarked || []).map((r) => `Cu dozele curelor trecute nemarcate „efectuat”, ${r.label} ajunge la ${r.total} ${r.u} și depășește limita de ${r.limit}.`),
+  ];
+  if (risks.length && !g.confirm(`${risks.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};
   // Zilele 8/15 (05.12.2026): o fișă separată pe zi; o zi fără premedicație cere confirmare.
   const extra = extraSheetsFor(g.shown || [], sd, g.displayText, cx);

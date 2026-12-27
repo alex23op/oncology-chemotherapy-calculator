@@ -569,6 +569,92 @@ const checks = {
     const last = (await ls(pg, S_KEY)).at(-1);
     check("VOLIPI: și pe fișa salvată", last?.drugs?.find((d) => d.name === "Ipilimumab")?.volume === 50, last?.drugs);
   },
+  async RENALCONFIRM(app) { // 27.12.2026: contraindicația renală cere confirmare la generare
+    const pg = app.page;
+    await fillPatient(pg);
+    await pg.fill("#creatinine", "4");
+    await wait(pg, 600);
+    await go(pg, "#/?regimen=nccn-sclc-lim-001");
+    await step(pg, "4.");
+    app.answer = false;
+    await pg.getByRole("button", { name: GEN }).click();
+    await wait(pg, 800);
+    const m = app.dialogs.map((d) => d.message).join(" | ");
+    check("RENALCONFIRM: întrebarea numește medicamentul și clearance-ul", /Cisplatină este contraindicat la clearance-ul creatininei de \d+(,\d)? mL\/min/.test(m), m);
+    check("RENALCONFIRM: la „nu”, fișa nu se generează", (await ls(pg, S_KEY)).length === 0);
+    app.answer = true;
+    await generate(pg);
+    check("RENALCONFIRM: la „da”, fișa se generează", (await ls(pg, S_KEY)).length === 1);
+  },
+  async UNMARKED(app) { // 27.12.2026: cura trecută nemarcată „efectuat”, în calculator și în programator
+    const pg = app.page;
+    const s1 = { id: "s1", fullName: "Popescu Ion", cnp: CNP_A, regimenId: "ac-t-neoadj", regimenName: "AC-T (Neoadjuvant)", cycle: 1, bsa: 2, treatmentDate: "2026-11-13", savedAt: Date.parse("2026-11-13"), drugs: [{ name: "Doxorubicin", dose: 120, unit: "mg", day: "Day 1" }] };
+    await put(pg, { [S_KEY]: [s1], [A_KEY]: [ap({ id: "a1", da: "2026-11-13", cn: 1, pid: "ac-t-neoadj", prot: "AC-T" }), ap({ id: "a2", da: "2026-12-04", cn: 2, pid: "ac-t-neoadj", prot: "AC-T" })] });
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=ac-t-neoadj");
+    await step(pg, "4.");
+    const t = (await pg.getByTestId("cumulative-unmarked").count()) ? await pg.getByTestId("cumulative-unmarked").innerText() : "";
+    check("UNMARKED: calculatorul arată cura, cu data și doza", /13\.11\.2026, AC-T \(Neoadjuvant\), ciclul 1 \(Doxorubicină 60 mg\/m²\)/.test(t), t || (await pg.locator("main").innerText()).slice(0, 900));
+    // cura de azi, ciclul 2, cu fișa ei
+    await put(pg, { [S_KEY]: [s1, { ...s1, id: "s2", cycle: 2, treatmentDate: "2026-12-04", savedAt: Date.parse("2026-12-04") }] });
+    const f = await sched(pg);
+    await card(pg, f, "2026-12-04", "Popescu");
+    const w = await f.locator("[data-unmarked]").allInnerTexts();
+    check("UNMARKED: și programatorul", w.some((x) => /13\.11\.2026/.test(x)), w);
+  },
+  async UNMARKEDKEEP(app) { // cura nemarcată nu dispare când se generează alta cu același ciclu
+    const pg = app.page;
+    const s1 = { id: "s1", fullName: "Popescu Ion", cnp: CNP_A, regimenId: "ac-t-neoadj", regimenName: "AC-T (Neoadjuvant)", cycle: 1, bsa: 2, apptId: "a1", treatmentDate: "2026-10-23", savedAt: Date.parse("2026-10-23"), drugs: [{ name: "Doxorubicin", dose: 120, unit: "mg", day: "Day 1" }] };
+    await put(pg, { [S_KEY]: [s1], [A_KEY]: [ap({ id: "a1", da: "2026-10-23", cn: 1, pid: "ac-t-neoadj", prot: "AC-T" })] });
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=ac-t-neoadj");
+    await generate(pg);
+    check("UNMARKEDKEEP: fișa veche rămâne", (await ls(pg, S_KEY)).some((s) => s.id === "s1") && (await ls(pg, S_KEY)).length === 2, (await ls(pg, S_KEY)).map((s) => s.id));
+    await step(pg, "4.");
+    check("UNMARKEDKEEP: avertismentul rămâne", await visible(pg, "cumulative-unmarked"));
+    app.answer = true;
+    await generate(pg);
+    check("UNMARKEDKEEP: fișa regenerată în aceeași zi nu se dublează", (await ls(pg, S_KEY)).length === 2, (await ls(pg, S_KEY)).map((s) => s.id));
+    const f = await sched(pg);
+    await card(pg, f, "2026-10-23", "Popescu");
+    await f.locator('#ls button[data-a="ok"]').first().click();
+    await wait(pg, 800);
+    await go(pg, "#/");
+    await step(pg, "4.");
+    check("UNMARKEDKEEP: după „efectuat”, se adună și avertismentul dispare", !(await visible(pg, "cumulative-unmarked")) && /60 efectuat/.test(await pg.getByTestId("cumulative-notice").innerText()), await pg.locator("main").innerText().then((t) => t.slice(0, 1200)));
+  },
+  async UNMARKEDLINK(app) { // calculatorul deschis din programarea trecută, nemarcată: fișa ei rămâne
+    const pg = app.page;
+    const s1 = { id: "s1", fullName: "Popescu Ion", cnp: CNP_A, regimenId: "ac-t-neoadj", regimenName: "AC-T (Neoadjuvant)", cycle: 1, bsa: 2, apptId: "a1", treatmentDate: "2026-11-13", savedAt: Date.parse("2026-11-13"), drugs: [{ name: "Doxorubicin", dose: 120, unit: "mg", day: "Day 1" }] };
+    await put(pg, { [S_KEY]: [s1], [A_KEY]: [ap({ id: "a1", da: "2026-11-13", cn: 1, pid: "ac-t-neoadj", prot: "AC-T" })] });
+    const f = await sched(pg);
+    await card(pg, f, "2026-11-13", "Popescu");
+    await f.locator('#ls button[data-a="calc"]').first().click();
+    await wait(pg, 1200);
+    await step(pg, "1.");
+    await fillPatient(pg);
+    await generate(pg);
+    const S = await ls(pg, S_KEY);
+    check("UNMARKEDLINK: fișa din 13.11 rămâne", S.some((s) => s.id === "s1") && S.length === 2, S.map((s) => [s.id, s.treatmentDate, s.apptId]));
+    await step(pg, "4.");
+    check("UNMARKEDLINK: avertismentul rămâne", await visible(pg, "cumulative-unmarked"));
+  },
+  async RESTARTDAY8(app) { // schemă reluată, cu ciclul vechi nemarcat: ziua 8 are data nouă
+    const pg = app.page;
+    const id = "gemcitabine-carboplatin-met", base = { fullName: "Popescu Ion", cnp: CNP_A, regimenId: id, regimenName: "Gemcitabine/Carboplatin", cycle: 1, bsa: 2, savedAt: Date.parse("2026-03-10"), drugs: [{ name: "Gemcitabine", dose: 2000, unit: "mg", day: "Day 1" }] };
+    await put(pg, {
+      [S_KEY]: [{ ...base, id: "s1", apptId: "a1", treatmentDate: "2026-03-10" }, { ...base, id: "s8", day: 8, apptId: "a8", treatmentDate: "2026-03-17" }],
+      [A_KEY]: [ap({ id: "a1", da: "2026-03-10", pid: id }), ap({ id: "a8", da: "2026-03-17", pid: id, zi: 8 }), ap({ id: "a2", da: "2026-03-31", pid: id, cn: 2 })],
+    });
+    await fillPatient(pg);
+    await go(pg, `#/?regimen=${id}`);
+    await generate(pg);
+    const A = await ls(pg, A_KEY), S = await ls(pg, S_KEY);
+    check("RESTARTDAY8: vizita din ziua 8 se propune pe 11.12", A.some((a) => a.zi === 8 && a.da === "2026-12-11"), A.map((a) => [a.cn, a.zi, a.da]));
+    check("RESTARTDAY8: și ciclul 2 nou", A.some((a) => a.cn === 2 && !(a.zi > 1) && a.da > "2026-12-04"), A.map((a) => [a.cn, a.zi, a.da]));
+    const d8 = S.filter((s) => Number(s.day) === 8).at(-1);
+    check("RESTARTDAY8: fișa zilei 8 are data 11.12", d8?.treatmentDate === "2026-12-11" && d8?.apptId !== "a8", S.map((s) => [s.day, s.treatmentDate, s.apptId]));
+  },
   async COPYPID(app) { // „Propune următoarea” păstrează schema, și cu numele vechi
     const pg = app.page;
     await put(pg, { [A_KEY]: [ap({ id: "a1", prot: "Cisplatin + Etoposide + RT [SCLC]", pid: "nccn-sclc-lim-001", cyn: 4, iv: 21 })] });

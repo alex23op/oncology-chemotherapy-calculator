@@ -520,7 +520,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
     for (const es of c.extraSheets) {
       try {
         // legătura cu vizita: cea nouă sau, altfel, cea pe care fișa zilei o avea deja
-        const link = ids[es.day] ?? dayLink(loadSheets(), c.patient, c.regimen?.id || "", Number(c.patient?.cycleNumber) || 1, es.day);
+        const link = ids[es.day] ?? dayLink(loadSheets(), c.patient, c.regimen?.id || "", Number(c.patient?.cycleNumber) || 1, es.day, dates[es.day] || (isIsoDay(c.patient?.treatmentDate) ? addDays(c.patient.treatmentDate, es.day - 1) : undefined));
         saveSheet(
           {
             ...c,

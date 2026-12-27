@@ -52,6 +52,12 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Avertismente noi (27.12.2026)
+- La generarea fișei, aplicația cere confirmare când un medicament este contraindicat renal sau când doza
+  cumulativă trece de limită. Medicul poate continua.
+- Dozele cumulative arată curele trecute cu fișă care nu sunt marcate „efectuat”: dozele lor nu intră în
+  total. Dacă au fost administrate, marcați-le în Programări.
+
 Scheme modificate (27.12.2026)
 - Schemă nouă: FLOT + durvalumab (cancer gastric, perioperator), la 28 de zile, cu FLOT în zilele 1 și 15:
   2 cicluri înainte și 2 după operație, apoi durvalumab singur, cel mult 10 cicluri. La 30 kg sau mai

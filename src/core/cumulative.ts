@@ -1,7 +1,8 @@
 // Cumulative doses (anthracyclines, oxaliplatin, bleomycin, mitomycin): done + prior + planned,
 // against lifetime limits. One implementation for the calculator and the scheduler (H9).
 import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
-import { cleanSheet, matchSheet, sameCureDate } from "./sheets";
+import { cleanSheet, matchSheet, sameCureDate, sheetDate } from "./sheets";
+import { dmy } from "./appointments";
 import { administrationsPerCycle, nameKey, round1 } from "./text";
 import { validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
@@ -164,10 +165,72 @@ export interface CumulativeOptions {
   /** data curei în lucru: o cură efectuată cu același ciclu, dar la altă dată (schemă reluată), se adună */
   excludeDate?: string;
   excludeApptId?: string;
+  /** ziua de azi (ISO): cu ea se caută și curele trecute nemarcate „efectuat” (27.12.2026) */
+  today?: string;
   /** regulile versiunii vechi (fără O2 și O4), doar pentru comparația exactă din teste */
   legacy?: boolean;
 }
 
+
+/** O cură trecută, cu fișă care are medicamente cumulative, dar nemarcată „efectuat” sau „redus”. */
+export interface UnmarkedCure {
+  date: string;
+  regimenName: string;
+  cycle: number;
+  amounts: Record<string, number>;
+  /** fișă fără suprafață corporală: doza pe m² nu se poate calcula */
+  noBsa?: boolean;
+  cnp?: string;
+}
+
+/**
+ * Curele trecute ale pacientului cu fișă, dar nemarcate „efectuat”: dozele lor nu intră în total
+ * (decizia medicului, 27.12.2026). Nu se semnalează: fișa curei în lucru, cele anulate sau amânate și
+ * cele mutate la o dată care nu a trecut.
+ */
+function unmarkedCures(ctx: CumulativeContext, key: string, cnp: string | undefined, used: Set<string>, o: CumulativeOptions): UnmarkedCure[] {
+  const today = o.today!;
+  const candidates = ctx.sheets.filter((s) => {
+    if (used.has(s.id) || (Number(s.day) || 1) > 1) return false;
+    if (cnp && s.cnp ? s.cnp !== cnp : nameKey(s.fullName) !== key) return false;
+    const date = sheetDate(s);
+    if (!date || !(date < today) || !(s.drugs || []).some((d) => d.dose > 0 && cumulativeKey(d.name))) return false;
+    return !(o.excludeCycle && s.cycle === Number(o.excludeCycle) && (!o.excludeRegimen || s.regimenId === o.excludeRegimen) && (!o.excludeDate || sameCureDate(date, o.excludeDate)));
+  });
+  if (!candidates.length) return [];
+  const own = o.forAppt ? matchSheet(ctx.sheets, o.forAppt, o) : null;
+  // programările pacientului și fișele lor, o singură dată (viteză, la istoric mare)
+  const linkedIds = new Set(candidates.map((s) => s.apptId).filter(Boolean));
+  const appts = ctx.appts.filter((a) => a.tip === "Cură" && !((Number((a as { zi?: unknown }).zi) || 1) > 1) && (linkedIds.has(a.id) || nameKey(a.cod) === key));
+  const ids = new Set(appts.map((a) => a.id));
+  const sheets = ctx.sheets.filter((s) => (s.apptId && ids.has(s.apptId)) || nameKey(s.fullName) === key);
+  const bySheet = new Map<string, Appointment[]>();
+  for (const a of appts) {
+    const m = matchSheet(sheets, a, o);
+    if (m && !m.far) bySheet.set(m.id, [...(bySheet.get(m.id) || []), a]);
+  }
+  const out: UnmarkedCure[] = [];
+  const seen = new Set<string>();
+  for (const s of candidates) {
+    if (own && !own.far && own.id === s.id) continue;
+    const mine = bySheet.get(s.id) || [];
+    if (mine.some(isDone)) continue;
+    if (mine.length && mine.every((a) => a.st === "anulat" || a.st === "amanat" || String(a.da) >= today)) continue;
+    const date = sheetDate(s);
+    const id = `${s.cnp || ""}|${s.regimenId}|${s.cycle}|${date}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const { amounts, noBsa } = sheetAmounts(s);
+    out.push({ date, regimenName: s.regimenName, cycle: s.cycle, amounts, ...(noBsa ? { noBsa } : {}), ...(s.cnp ? { cnp: s.cnp } : {}) });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** „12.11.2026, AC-T, ciclul 1 (Doxorubicină 60 mg/m²)” */
+export function describeUnmarked(u: UnmarkedCure): string {
+  const doses = CUMULATIVE_DRUGS.filter((c) => u.amounts[c.key] > 0).map((c) => `${c.label} ${round1(u.amounts[c.key])} ${c.abs ? "unități" : "mg/m²"}`);
+  return `${dmy(u.date)}, ${u.regimenName}, ciclul ${u.cycle}${doses.length ? ` (${doses.join(", ")})` : ""}${u.noBsa ? " (doză necunoscută: fișa nu are suprafața corporală)" : ""}`;
+}
 
 const isDone = (a: Pick<Appointment, "st">) => a.st === "efectuat" || a.st === "redus";
 
@@ -287,11 +350,18 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       over: !!limit && total > limit,
     });
   }
+  const unmarked = o.today && !o.legacy ? unmarkedCures(ctx, key, cnp, used, o) : [];
+  // medicamentele care ar trece de limită abia cu dozele curelor nemarcate
+  const overWithUnmarked = rows
+    .map((r) => ({ key: r.key, label: r.label, u: r.u, limit: r.limit, over: r.over, total: round1((done[r.key] || 0) + (prior[r.key] || 0) + (planned[r.key] || 0) + unmarked.reduce((n, x) => n + (x.amounts[r.key] || 0), 0)) }))
+    .filter((r) => !r.over && !!r.limit && r.total > r.limit && (planned[r.key] || 0) > 0);
+  // omonimi fără CNP dat: și curele nemarcate pot fi ale altui pacient
+  for (const u of unmarked) if (u.cnp) cnps.add(u.cnp);
   // H2 (auditul terț, 06.12.2026): mai multe antracicline diferite la același pacient. Fiecare are
   // limita ei, fără factori de echivalență (decizia medicului); aplicația doar semnalează.
   const anthra = rows.filter((r) => ANTHRACYCLINES.has(r.key)).map((r) => r.label);
   const multiAnthra = !o.legacy && anthra.length > 1 ? anthra : undefined;
-  return { rows, ...(multiAnthra ? { multiAnthra } : {}), missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}), ...(priorOtherCnp ? { priorOtherCnp } : {}), ...(priorDiffers ? { priorDiffers } : {}) };
+  return { rows, ...(multiAnthra ? { multiAnthra } : {}), missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}), ...(priorOtherCnp ? { priorOtherCnp } : {}), ...(priorDiffers ? { priorDiffers } : {}), ...(unmarked.length ? { unmarked } : {}), ...(overWithUnmarked.length ? { overWithUnmarked } : {}) };
 }
 
 /** One line of text for a cumulative row, as shown in the calculator and the scheduler. */

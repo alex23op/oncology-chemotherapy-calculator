@@ -12,6 +12,7 @@ type Store = Pick<Storage, "getItem" | "setItem">;
 export const APPTS_KEY = "onco_programator_v1";
 export const BEDS_KEY = "onco_programator_cap";
 
+import { sameCureDate } from "./sheets";
 import { ANALYSES_BY_TREATMENT, addDays, dmy, findSlot, isIsoDay, isPendingProposal, normalizeAppts, type Appt } from "./appointments";
 export { ANALYSES_BY_TREATMENT, addDays, dmy, findSlot, isIsoDay, isPendingProposal, normalizeAppts, type SlotQuery } from "./appointments";
 export type { Appt };
@@ -29,7 +30,12 @@ export type ProposalResult =
   | { status: "ok"; appt: Appt; slot: NonNullable<ReturnType<typeof findSlot>>; target: string; update: boolean };
 
 /** Cură efectuată înaintea tratamentului de acum: e din altă serie (schema reluată; auditul 2). */
-const oldCure = (a: Appt, start: string) => (a.st === "efectuat" || a.st === "redus") && a.da < start;
+const oldCure = (a: Appt, start: string) =>
+  a.da < start &&
+  (a.st === "efectuat" ||
+    a.st === "redus" ||
+    // și o cură veche nemarcată, cu peste 10 zile înainte (27.12.2026); propunerile neconfirmate se mută
+    (!isPendingProposal(a) && !sameCureDate(a.da, start)));
 
 /** Calculul propunerii (fără scriere): ciclul următor, data țintă, locul liber. */
 export function planNextCycle(

@@ -246,7 +246,10 @@ for (const f of files) {
   const N = (x) => JSON.parse(JSON.stringify(stable(accepted(x ?? null, c.id in RENAL_EXPECT))));
   check(`${c.id}: dozele salvate`, !firstDiff(N(g.savedDoses), N(saved)), firstDiff(N(g.savedDoses), N(saved)));
   check(`${c.id}: butonul „Generează fișa” (${g.generateEnabled ? "activ" : "inactiv"})`, g.generateEnabled === generateEnabled);
-  check(`${c.id}: ferestrele de confirmare`, JSON.stringify(g.dialogs.map((d) => roToast(d.message))) === JSON.stringify(app.dialogs.map((d) => d.message)), JSON.stringify(app.dialogs));
+  // Contraindicația renală cere confirmare (decizia medicului, 27.12.2026): fereastră nouă, exact aceasta
+  const RENAL_CONFIRM = { U03: "17", U10: "49,3" }[c.id];
+  const wantDialogs = g.dialogs.map((d) => roToast(d.message)).concat(RENAL_CONFIRM ? [`Cisplatină este contraindicat la clearance-ul creatininei de ${RENAL_CONFIRM} mL/min, conform datelor din aplicație. Generezi totuși fișa?`] : []);
+  check(`${c.id}: ferestrele de confirmare`, JSON.stringify(wantDialogs) === JSON.stringify(app.dialogs.map((d) => d.message)), JSON.stringify(app.dialogs));
   check(`${c.id}: mesajele`, JSON.stringify(g.toasts.map(roToast).sort()) === JSON.stringify([...toasts].sort()), JSON.stringify({ acum: g.toasts, nou: toasts }));
   // M7 (etapa 4): programările au acum versiunea „v” (1 la o programare nouă); se verifică și se scoate
   const vOk = (store.appts || []).every((a) => !a || a.v === 1);

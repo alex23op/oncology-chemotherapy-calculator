@@ -3,12 +3,12 @@
 import { cleanHistory, LUNI, ZILE, ALL, TR, p2, iso, todayIso, daysFrom, addD, fmt, fmtY, mins, endT, esc, nz, pk, isProposed, act, byDateTime, overlaps, bedFree, laneLayout, dueList, analysisAlerts, weekDays, findSlot, nextTarget, planSeries, addHistory, historyFor, describeChange, pushUndo, backupStatus, dayAppts, RE_DATE, RE_TIME, normalizeAppts, TOX, cleanTox, toxSummary, maxTox, prevWithTox, stable, sameAppts, compareAppts, mergeAppts, mergeHistory } from "./logic";
 import { loadPatients, savePatients, mergePatients } from "./patients";
 import type { Appt } from "@/core/appointments";
-import { SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets } from "./sheets";
+import { unmarkedSheetIds, SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets } from "./sheets";
 import { cleanTS, flatExtras, mergeStamped, undoChange } from "./merge";
 import { holiday } from "@/core/appointments";
 import { sameCureDate } from "@/core/sheets";
 import { normalizeDecimal } from "@/core/text";
-import { ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp, multiAnthraText } from "./cumulative";
+import { describeUnmarked, ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp, multiAnthraText } from "./cumulative";
 
 var KEY = "onco_programator_v1";
 // O8 (etapa 3): id-ul unei programări sau al unei zile blocate = ceasul + un sufix aleator, ca două
@@ -470,7 +470,7 @@ function cumCtx() {
 }
 function cumLine(a) {
   if (a.tip !== "Cur\u0103") return "";
-  var r = cumulativeFor(cumCtx(), a.cod, { forAppt: a }), h = "";
+  var r = cumulativeFor(cumCtx(), a.cod, { forAppt: a, today: todayIso() }), h = "";
   r.rows.forEach(function(x) {
     h += '<div class="mu"><span class="pill ' + (x.over ? "rd" : x.pct && x.pct >= 80 ? "am" : "") + '">Doz\u0103 cumulat\u0103</span> ' + esc(describeRow(x)) + (x.over ? " \u2013 <b>dep\u0103\u0219e\u0219te limita</b>" : "") + "</div>";
   });
@@ -478,9 +478,12 @@ function cumLine(a) {
   if (r.priorOtherCnp) h += '<div class="mu"><b>\u26A0 Există doze anterioare pentru alt pacient cu același nume (alt CNP); nu sunt adunate aici. Verifică pacientul.</b></div>';
   if (r.priorDiffers) h += '<div class="mu"><b>\u26A0 Dozele anterioare diferă între versiuni (modificate pe un calculator cu versiunea veche); s-a folosit valoarea mai mare. Verifică în „Doze cumulative”.</b></div>';
   if (r.priorByName) h += '<div class="mu"><b>\u26A0 Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.</b></div>';
-  if (r.homonym && r.rows.length) h += '<div class="mu"><b>\u26A0 Exist\u0103 fi\u0219e cu CNP diferite pentru acest nume: totalul poate amesteca pacien\u021Bi. Verific\u0103.</b></div>';
+  if (r.homonym && (r.rows.length || r.unmarked)) h += '<div class="mu"><b>\u26A0 Exist\u0103 fi\u0219e cu CNP diferite pentru acest nume: totalul poate amesteca pacien\u021Bi. Verific\u0103.</b></div>';
   if (r.otherName) h += '<div class="mu"><b>\u26A0 ' + (r.otherName === 1 ? "O fi\u0219\u0103 legat\u0103 de programare este" : r.otherName + " fi\u0219e legate de program\u0103ri sunt") + " pe alt nume: dozele nu sunt adunate la cumulative. Verific\u0103 pacientul.</b></div>";
   if (r.missingSheets) h += '<div class="mu"><span class="pill am">Total incomplet</span> <b>\u26A0 ' + (r.missingSheets === 1 ? "O cur\u0103 efectuat\u0103 nu are fi\u0219\u0103 salvat\u0103: dozele ei nu sunt incluse \xEEn total. Dac\u0103 a con\u021Binut" : r.missingSheets + " cure efectuate nu au fi\u0219\u0103 salvat\u0103: dozele lor nu sunt incluse \xEEn total. Dac\u0103 au con\u021Binut") + " aceste medicamente, adaug\u0103 dozele ca \u201Eanterioare\u201D (\u201EDoze cumulative\u201D).</b></div>";
+  if (r.unmarked) h += '<div class="mu" data-unmarked><span class="pill am">Cure nemarcate</span> <b>\u26A0 Cure trecute nemarcate „efectuat”, neincluse în total: ' + esc(r.unmarked.map(describeUnmarked).join("; ")) + "." + (r.overWithUnmarked ? " Cu ele, " + esc(r.overWithUnmarked.map(function(x) {
+    return x.label + " ajunge la " + x.total + " " + x.u + " și depășește limita de " + x.limit;
+  }).join("; ")) + "." : "") + "</b> Dacă au fost administrate, marchează-le „efectuat”; dacă nu, „anulat”. O cură fără programare se adaugă întâi la data ei, cu aceeași schemă și același ciclu.</div>";
   if (r.noBsa) h += '<div class="mu">' + r.noBsa + " fi\u0219e vechi nu au BSA salvat \u0219i nu sunt incluse; regenereaz\u0103 fi\u0219a sau adaug\u0103 doza ca \u201Eanterioar\u0103\u201D.</div>";
   return h;
 }
@@ -1998,11 +2001,18 @@ function shPrune(days) {
   render();
   alert("Au fost \u0219terse " + (before - kept) + " fi\u0219e. Au r\u0103mas " + kept + " (fi\u0219ele curelor efectuate se p\u0103streaz\u0103 mereu, pentru dozele cumulative).");
 }
+// 27.12.2026: câte cure trecute, nemarcate „efectuat”, își pierd fișa (dozele lor nu mai apar la cumulative)
+function shLost(days) {
+  var S = loadSheets(), ids = unmarkedSheetIds(S, A), n = S.filter(function(s) {
+    return ids.has(s.id) && !(days > 0 && Date.now() - s.savedAt < days * 864e5);
+  }).length;
+  return n ? "ATENȚIE: " + (n === 1 ? "o fișă este a unei cure trecute, nemarcate" : n + " fișe sunt ale unor cure trecute, nemarcate") + " „efectuat”, cu medicamente care au doză cumulativă. Dacă au fost administrate, renunță și marchează-le întâi. " : "";
+}
 $("shp").onclick = function() {
-  if (confirm("\u0218tergi fi\u0219ele salvate mai vechi de 30 de zile? Fi\u0219ele curelor efectuate se p\u0103streaz\u0103 (pentru dozele cumulative).")) shPrune(30);
+  if (confirm(shLost(30) + "\u0218tergi fi\u0219ele salvate mai vechi de 30 de zile? Fi\u0219ele curelor efectuate se p\u0103streaz\u0103 (pentru dozele cumulative).")) shPrune(30);
 };
 $("sha").onclick = function() {
-  if (confirm("\u0218tergi toate fi\u0219ele salvate local, \xEEn afar\u0103 de cele ale curelor efectuate (care se p\u0103streaz\u0103 pentru dozele cumulative)? Program\u0103rile nu se \u0219terg.")) shPrune(0);
+  if (confirm(shLost(0) + "\u0218tergi toate fi\u0219ele salvate local, \xEEn afar\u0103 de cele ale curelor efectuate (care se p\u0103streaz\u0103 pentru dozele cumulative)? Program\u0103rile nu se \u0219terg.")) shPrune(0);
 };
 window.addEventListener("storage", function(e) {
   if (!e.key) return;

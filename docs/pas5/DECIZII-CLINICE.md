@@ -408,3 +408,17 @@ Deciziile medicului:
 - **Ipilimumab** (`nccn-lung-met-002`, `gi-colorectal-033`): 250 mL, scris pe fișă; medicul poate alege 100 sau 50 mL. RCP: 1–4 mg/mL
   (la 80 mg în 250 mL: 0,32 mg/mL), arătat medicului.
 - **Topotecan i.v.:** rămâne 250 mL, scris pe fișă. **Paclitaxel:** rămâne 500 mL. **Nab-paclitaxel:** neschimbat.
+
+### Confirmări și cure nemarcate (27.12.2026; M5 și M6 din al doilea audit)
+
+- **Confirmare la generarea fișei:** când un medicament administrat este contraindicat renal după regulile aplicației
+  sau când doza cumulativă trece de limită (și dacă trece abia cu dozele curelor nemarcate). Medicul poate continua.
+- **Cure trecute nemarcate „efectuat”:** cele cu fișă care are antracicline, oxaliplatină, bleomicină sau mitomicină apar
+  la dozele cumulative, în calculator și în programator, cu data și doza; nu se adună. Nu apar curele anulate,
+  amânate sau mutate la o dată care nu a trecut.
+- **Fișa unei cure trecute, nemarcate, cu medicamente cumulative** rămâne când se generează altă cură cu același ciclu
+  (la peste 10 zile), și când calculatorul se deschide din programarea ei; se înlocuiește dacă programarea a fost
+  mutată, anulată sau amânată. Nu se scoate la limita de 500 de fișe; ștergerea manuală anunță câte se pierd.
+- **Schemă reluată cu cure vechi nemarcate:** programările mai vechi cu peste 10 zile nu mai blochează ciclul nou și
+  vizitele din zilele 8/15; fișa zilei 8 nu mai preia data veche.
+- **Funcția hepatică (M11):** medicul a decis să nu se adauge câmpuri.

@@ -37,7 +37,7 @@ import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, carriedEdits, generateSheet, plannedCumulative, stableJson, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
-import { describeCumulativeRow, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
+import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import type { DrugCalculation, Regimen } from "@/core/types";
 import { usePersistence } from "../../state/persistence";
@@ -71,6 +71,12 @@ function carriedText(c: CarriedEdits, t: Regimen): string {
     ...c.extraDays.map((x) => `${drugDisplayName(x.split("|")[0])} ziua ${x.split("|")[1]}: doză modificată`),
   ].join(", ");
 }
+
+/** Ziua de azi, după ceasul calculatorului (AAAA-LL-ZZ). */
+const localToday = () => {
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+};
 
 /** Volumul de solvent (O15): doar la medicamentele cu mai multe volume posibile. */
 function VolumeChoice({ q, onChange }: { q: Line; onChange: (v: number) => void }) {
@@ -238,9 +244,9 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const setOmitted = (k: number, omit: boolean, day?: number) => setOmittedMap((m) => ({ ...m, [day ? `${k}@${day}` : String(k)]: omit }));
 
   const cumulative = useMemo(
-    () => plannedCumulative(d, p, shown, cycle, t?.id, loadCumulativeContext),
+    () => plannedCumulative(d, p, shown, cycle, t?.id, loadCumulativeContext, localToday()),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [shown, d?.fullName, p, cycle, t?.id],
+    [shown, d?.fullName, d?.cnp, d?.treatmentDate, p, cycle, t?.id],
   );
 
   const edit = useCallback(
@@ -354,6 +360,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       // intervalul variantei sau al fazei (întreținere la 28/42 de zile; release 2)
       intervalDays: chosenIntervalDays(t, choices) ?? phaseIntervalDays(t),
       replacesDone: replacesDone(),
+      // recitite acum: o cură poate fi marcată între timp în programator
+      cumulative: plannedCumulative(d, p, shown, cycle, t.id, loadCumulativeContext, localToday()),
     });
     if (!res.ok) {
       if ("error" in res) toast.error(res.error);
@@ -484,11 +492,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
               </AlertDescription>
             </Alert>
           )}
-          {cumulative && cumulative.rows.length > 0 && (
+          {cumulative && (cumulative.rows.length > 0 || cumulative.unmarked) && (
             <Alert
               className={cn(
                 "border-blue-400 bg-blue-50 text-blue-900",
-                cumulative.missingSheets > 0 && "border-amber-500 bg-amber-50 text-amber-900",
+                (cumulative.missingSheets > 0 || !!cumulative.unmarked) && "border-amber-500 bg-amber-50 text-amber-900",
                 cumulative.rows.some((g) => g.over) && "border-red-500 bg-red-50 text-red-900",
               )}
               role="status"
@@ -531,6 +539,20 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                       : cumulative.missingSheets + " cure efectuate nu au fișă salvată, iar dozele lor nu sunt incluse. Dacă au conținut aceste medicamente"}
                     , adăugați dozele ca „anterioare” (Programări → Doze cumulative).
                   </p>
+                )}
+                {cumulative.unmarked && (
+                  <div className="text-sm mt-1 font-semibold text-amber-800" data-testid="cumulative-unmarked">
+                    <p>⚠ Cure trecute nemarcate „efectuat”: dozele lor nu sunt incluse în total.</p>
+                    {cumulative.unmarked.map((u) => (
+                      <p key={`${u.date}|${u.regimenName}|${u.cycle}`}>• {describeUnmarked(u)}</p>
+                    ))}
+                    {cumulative.overWithUnmarked?.map((r) => (
+                      <p key={r.key}>
+                        Cu ele, {r.label} ajunge la {r.total} {r.u} și depășește limita de {r.limit}.
+                      </p>
+                    ))}
+                    <p className="font-normal">Dacă au fost administrate, marcați-le „efectuat” în Programări; dacă nu, „anulat”. O cură fără programare se adaugă întâi în Programări, la data ei, cu aceeași schemă și același ciclu. Dacă dozele sunt deja trecute ca „anterioare”, nu le marcați „efectuat”: s-ar aduna de două ori.</p>
+                  </div>
                 )}
                 {cumulative.noBsa > 0 && <p className="text-xs mt-1">{cumulative.noBsa} fișe vechi nu au BSA salvat și nu sunt incluse.</p>}
                 <p className="text-xs mt-1">Limita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.</p>
