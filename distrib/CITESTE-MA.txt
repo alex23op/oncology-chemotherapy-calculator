@@ -57,6 +57,8 @@ Avertismente noi (27.12.2026)
   cumulativă trece de limită. Medicul poate continua.
 - Dozele cumulative arată curele trecute cu fișă care nu sunt marcate „efectuat”: dozele lor nu intră în
   total. Dacă au fost administrate, marcați-le în Programări.
+- Bleomicină: avertisment după vârstă (RCP) pentru doza totală, de la 60 de ani, și pentru doza pe
+  săptămână, de la 80 de ani. Talazoparib: avertisment cu doza din RCP la clearance sub 60 și sub 30 mL/min.
 
 Scheme modificate (27.12.2026)
 - Schemă nouă: FLOT + durvalumab (cancer gastric, perioperator), la 28 de zile, cu FLOT în zilele 1 și 15:

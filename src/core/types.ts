@@ -139,6 +139,8 @@ export interface LimitInfo {
    * doza schemei e în mg/m²/zi, fără bolus (5-FU); `ivDailyRange` = i.v., „Days a-b” (topotecan)
    */
   maxPerDay?: { value: number; when: "dailyUnit" | "ivDailyRange"; label: string; action: string };
+  /** doza totală și cea săptămânală după vârstă, în unitatea limitei (bleomicina, RCP; 27.12.2026) */
+  ageLimits?: { from: number; total: number; range: string; weekly: number }[];
 }
 
 export interface DoseAlert {

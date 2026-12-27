@@ -196,5 +196,34 @@
     "to": 200,
     "date": "2026-12-13",
     "reason": "Auditul extern M3: paclitaxelul la 14 zile (dose-dense) se dă la 175 mg/m²; limita de 80 mg/m² era a schemei săptămânale. Limita la 14 zile: 200 mg/m², ca la 21 de zile. Paclitaxelul săptămânal se recunoaște după zilele medicamentului."
+  },
+  {
+    "drug": "Bleomycin",
+    "path": [
+      "ageLimits"
+    ],
+    "from": null,
+    "to": [
+      {
+        "from": 80,
+        "total": 100,
+        "range": "100",
+        "weekly": 15
+      },
+      {
+        "from": 70,
+        "total": 200,
+        "range": "150–200",
+        "weekly": 30
+      },
+      {
+        "from": 60,
+        "total": 300,
+        "range": "200–300",
+        "weekly": 60
+      }
+    ],
+    "date": "2026-12-27",
+    "reason": "Doza totală și cea săptămânală după vârstă (RCP Bleomycin, emc): 60–69 de ani 200–300 de unități, 70–79 150–200, de la 80 de ani 100 și cel mult 15 pe săptămână. Doar avertisment; limita de 400 rămâne. Decizia medicului din 27.12.2026."
   }
 ]

@@ -4,7 +4,7 @@ import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
 import { cleanSheet, matchSheet, sameCureDate, sheetDate } from "./sheets";
 import { dmy } from "./appointments";
 import { administrationsPerCycle, nameKey, round1 } from "./text";
-import { validateCnp } from "./patient";
+import { cnpAgeOn, validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
 
 export const LIMITS_KEY = "onco_programator_v1_lim";
@@ -154,6 +154,8 @@ export interface CumulativeRow {
   limit?: number;
   pct?: number;
   over: boolean;
+  /** totalul trece de doza recomandată la vârsta pacientului (bleomicina, 27.12.2026) */
+  ageText?: string;
 }
 
 export interface CumulativeOptions {
@@ -165,6 +167,8 @@ export interface CumulativeOptions {
   /** data curei în lucru: o cură efectuată cu același ciclu, dar la altă dată (schemă reluată), se adună */
   excludeDate?: string;
   excludeApptId?: string;
+  /** vârsta pacientului; fără ea, se ia din CNP (la ziua `today`) */
+  age?: number;
   /** ziua de azi (ISO): cu ea se caută și curele trecute nemarcate „efectuat” (27.12.2026) */
   today?: string;
   /** regulile versiunii vechi (fără O2 și O4), doar pentru comparația exactă din teste */
@@ -329,6 +333,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       priorByName = !!own && Object.keys(nameVal).length > 0;
     }
   }
+  const age = o.today && !o.legacy ? (o.age ?? (cnp ? cnpAgeOn(cnp, o.today) : null)) : null;
   const rows: CumulativeRow[] = [];
   for (const { key: k, label, abs } of CUMULATIVE_DRUGS) {
     const d = done[k] || 0;
@@ -337,6 +342,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
     if (!(d > 0 || p > 0 || pl > 0)) continue;
     const total = d + p + pl;
     const limit = effectiveLimit(k, ctx.limits);
+    const byAge = age ? DRUG_LIMITS[k]?.ageLimits?.find((x) => age >= x.from) : undefined;
     rows.push({
       key: k,
       label,
@@ -348,6 +354,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       limit,
       pct: limit ? Math.round((total / limit) * 100) : undefined,
       over: !!limit && total > limit,
+      ...(byAge && total > byAge.total ? { ageText: `la ${age} ani, RCP-ul recomandă o doză totală de ${byAge.range} ${abs ? "unități" : "mg/m²"}` } : {}),
     });
   }
   const unmarked = o.today && !o.legacy ? unmarkedCures(ctx, key, cnp, used, o) : [];

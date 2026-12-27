@@ -48,6 +48,7 @@ describe("datele de referință, identice cu versiunea actuală", () => {
       `5-Fluorouracil.maxPerDay=${JSON.stringify(DRUG_LIMITS["5-Fluorouracil"].maxPerDay)}`,
       `Topotecan.maxPerDay=${JSON.stringify(DRUG_LIMITS.Topotecan.maxPerDay)}`,
       "Paclitaxel.maxPerCycle.q14d=200",
+      `Bleomycin.ageLimits=${JSON.stringify(DRUG_LIMITS.Bleomycin.ageLimits)}`, // 27.12.2026
     ]);
     // drug-limits.json și limit-changes.json trebuie să spună același lucru (verificat pe
     // valorile de la încărcare, înaintea oricărui apel withOriginalLimits)

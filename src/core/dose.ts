@@ -172,6 +172,12 @@ export interface DosePatient {
   cycle?: number;
 }
 
+/** Limita după vârstă a medicamentului (bleomicina), sau undefined. */
+export const ageLimitFor = (name: string, age: unknown) => {
+  const a = Number(age);
+  return a > 0 ? DRUG_LIMITS[name]?.ageLimits?.find((x) => a >= x.from) : undefined;
+};
+
 /** Calculates one drug's dose for a patient. Warnings go to `adjustments`; the dose is never reduced. */
 export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o: AlertRules = {}): DoseResult {
   const { bsa, weight, crcl } = pt;
@@ -206,6 +212,10 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
   if (!o.legacy) {
     // Regulile renale decise de medic (05.12.2026); vezi renal.ts.
     renalWarnings(d, calculated, { crcl, bsa, creatinineMgDl: pt.creatinineMgDl, cycle: pt.cycle }).forEach((q) => notes.push(q));
+    // doza pe săptămână după vârstă (bleomicina de la 80 de ani; decizia medicului, 27.12.2026)
+    const byAge = ageLimitFor(d.name, pt.age);
+    if (byAge && d.unit === "units" && dose > byAge.weekly)
+      notes.push(`Atenție: la vârsta de ${Number(pt.age)} ani, RCP-ul recomandă cel mult ${byAge.weekly} unități pe săptămână pentru ${d.name}. Doza NU a fost modificată; decide dacă o reduci.`);
     if (!(dose > 0)) dose = 0;
     return withLimitAlert(d, dose, pt, schedule, notes);
   }

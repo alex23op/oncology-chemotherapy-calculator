@@ -229,7 +229,27 @@
     "maxPerCycle": 30,
     "maxCumulative": 400,
     "unit": "units",
-    "warnings": "Monitor for pulmonary fibrosis. Lifetime cumulative dose limit."
+    "warnings": "Monitor for pulmonary fibrosis. Lifetime cumulative dose limit.",
+    "ageLimits": [
+      {
+        "from": 80,
+        "total": 100,
+        "range": "100",
+        "weekly": 15
+      },
+      {
+        "from": 70,
+        "total": 200,
+        "range": "150–200",
+        "weekly": 30
+      },
+      {
+        "from": 60,
+        "total": 300,
+        "range": "200–300",
+        "weekly": 60
+      }
+    ]
   },
   "Mitomycin C": {
     "maxPerCycle": 20,

@@ -192,7 +192,7 @@ export function applyDoseEdit(
  * Bleomicina (unități absolute) nu se împarte la BSA (D4; versiunea veche o împărțea, O14).
  */
 export function plannedCumulative(
-  patient: { fullName?: string; cnp?: string; treatmentDate?: string } | null | undefined,
+  patient: { fullName?: string; cnp?: string; treatmentDate?: string; age?: number | string } | null | undefined,
   bsa: number,
   lines: DrugCalculation[] | null | undefined,
   cycle: number | string,
@@ -223,6 +223,7 @@ export function plannedCumulative(
       excludeDate: patient?.treatmentDate || undefined,
       cnp: String(patient?.cnp || "").replace(/\D/g, "") || undefined,
       ...(today ? { today } : {}),
+      ...(Number(patient?.age) > 0 ? { age: Number(patient?.age) } : {}),
     });
     return relevant || res.unmarked ? res : null;
   } catch {

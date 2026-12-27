@@ -666,6 +666,37 @@ const checks = {
     const d8 = S.filter((s) => Number(s.day) === 8).at(-1);
     check("RESTARTDAY8: fișa zilei 8 are data 11.12", d8?.treatmentDate === "2026-12-11" && d8?.apptId !== "a8", S.map((s) => [s.day, s.treatmentDate, s.apptId]));
   },
+  async AGERENAL(app) { // 27.12.2026: bleomicina după vârstă; talazoparib la clearance 30–59
+    const pg = app.page;
+    await fillPatient(pg);
+    await pg.fill("#age", "82");
+    await wait(pg, 600);
+    await go(pg, "#/?regimen=gu-101");
+    await step(pg, "4.");
+    const m = await pg.locator("main").innerText();
+    check("AGERENAL: bleomicina, cel mult 15 pe săptămână la 82 de ani", /la vârsta de 82 ani, RCP-ul recomandă cel mult 15 unități pe săptămână pentru Bleomicină/.test(m), m.slice(0, 1500));
+  },
+  async AGETOTAL(app) {
+    const pg = app.page;
+    await put(pg, { onco_programator_v1_prior: { ["cnp:" + CNP_A]: { Bleomycin: 180 } } });
+    await fillPatient(pg);
+    await pg.fill("#age", "75");
+    await wait(pg, 600);
+    await go(pg, "#/?regimen=gu-101");
+    await step(pg, "4.");
+    const t = (await visible(pg, "cumulative-age")) ? await pg.getByTestId("cumulative-age").innerText() : "";
+    check("AGETOTAL: doza totală după vârstă", /la 75 ani, RCP-ul recomandă o doză totală de 150–200 unități/.test(t), t || (await pg.locator("main").innerText()).slice(0, 1500));
+  },
+  async TALARENAL(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await pg.fill("#creatinine", "1.6");
+    await wait(pg, 600);
+    await go(pg, "#/?regimen=nccn-gu-203");
+    await step(pg, "4.");
+    const m = await pg.locator("main").innerText();
+    check("TALARENAL: 0,35 mg la clearance 30–59", /0,35 mg o dată pe zi/.test(m), m.slice(0, 1500));
+  },
   async COPYPID(app) { // „Propune următoarea” păstrează schema, și cu numele vechi
     const pg = app.page;
     await put(pg, { [A_KEY]: [ap({ id: "a1", prot: "Cisplatin + Etoposide + RT [SCLC]", pid: "nccn-sclc-lim-001", cyn: 4, iv: 21 })] });

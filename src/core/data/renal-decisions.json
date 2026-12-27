@@ -156,6 +156,25 @@
         "kind": "check",
         "text": "risc crescut de mielosupresie severă."
       }
+    ],
+    "Talazoparib": [
+      {
+        "max": 15,
+        "kind": "check",
+        "text": "sub 15 mL/min nu a fost studiat (RCP Talzenna)."
+      },
+      {
+        "min": 15,
+        "max": 30,
+        "kind": "check",
+        "text": "RCP Talzenna: 0,25 mg o dată pe zi în asociere cu enzalutamida (clearance 15–29)."
+      },
+      {
+        "min": 30,
+        "max": 60,
+        "kind": "check",
+        "text": "RCP Talzenna: 0,35 mg o dată pe zi în asociere cu enzalutamida (clearance 30–59)."
+      }
     ]
   },
   "creatinineForRepeat": {

@@ -484,7 +484,7 @@ function cumLine(a) {
   if (a.tip !== "Cur\u0103") return "";
   var r = cumulativeFor(cumCtx(), a.cod, { forAppt: a, today: todayIso() }), h = "";
   r.rows.forEach(function(x) {
-    h += '<div class="mu"><span class="pill ' + (x.over ? "rd" : x.pct && x.pct >= 80 ? "am" : "") + '">Doz\u0103 cumulat\u0103</span> ' + esc(describeRow(x)) + (x.over ? " \u2013 <b>dep\u0103\u0219e\u0219te limita</b>" : "") + "</div>";
+    h += '<div class="mu"><span class="pill ' + (x.over ? "rd" : x.pct && x.pct >= 80 ? "am" : "") + '">Doz\u0103 cumulat\u0103</span> ' + esc(describeRow(x)) + (x.over ? " \u2013 <b>dep\u0103\u0219e\u0219te limita</b>" : "") + (x.ageText ? " <b>\u26A0 " + esc(x.ageText) + "</b>" : "") + "</div>";
   });
   if (r.multiAnthra) h += '<div class="mu"><b>\u26A0 ' + esc(multiAnthraText(r.multiAnthra)) + "</b></div>";
   if (r.priorOtherCnp) h += '<div class="mu"><b>\u26A0 Există doze anterioare pentru alt pacient cu același nume (alt CNP); nu sunt adunate aici. Verifică pacientul.</b></div>';

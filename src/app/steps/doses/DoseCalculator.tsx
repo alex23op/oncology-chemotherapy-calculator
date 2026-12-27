@@ -246,7 +246,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const cumulative = useMemo(
     () => plannedCumulative(d, p, shown, cycle, t?.id, loadCumulativeContext, localToday()),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [shown, d?.fullName, d?.cnp, d?.treatmentDate, p, cycle, t?.id],
+    [shown, d?.fullName, d?.cnp, d?.treatmentDate, d?.age, p, cycle, t?.id],
   );
 
   const edit = useCallback(
@@ -496,7 +496,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
             <Alert
               className={cn(
                 "border-blue-400 bg-blue-50 text-blue-900",
-                (cumulative.missingSheets > 0 || !!cumulative.unmarked) && "border-amber-500 bg-amber-50 text-amber-900",
+                (cumulative.missingSheets > 0 || !!cumulative.unmarked || cumulative.rows.some((g) => g.ageText)) && "border-amber-500 bg-amber-50 text-amber-900",
                 cumulative.rows.some((g) => g.over) && "border-red-500 bg-red-50 text-red-900",
               )}
               role="status"
@@ -509,6 +509,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     {g.over ? "⚠ " : ""}
                     {describeCumulativeRow(g)}
                     {g.over ? " – depășește limita" : ""}
+                    {g.ageText && (
+                      <strong className="text-amber-800" data-testid="cumulative-age">
+                        {" "}
+                        ⚠ {g.ageText}
+                      </strong>
+                    )}
                   </p>
                 ))}
                 {cumulative.multiAnthra && (

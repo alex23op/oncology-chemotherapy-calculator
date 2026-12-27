@@ -424,3 +424,11 @@ Deciziile medicului:
 - **O programare cu două fișe la date diferite** le arată pe amândouă; „Efectuat” întreabă și adună fișa cea mai apropiată
   de data programării.
 - **Funcția hepatică (M11):** medicul a decis să nu se adauge câmpuri.
+
+### Verificarea dozelor după RCP, tranșa 1 (27.12.2026)
+
+- **Talazoparib + enzalutamidă:** avertisment cu doza din RCP Talzenna: 0,35 mg la clearance 30–59, 0,25 mg la 15–29.
+- **Bleomicină, vârsta** (RCP emc): avertisment când doza totală trece de 300 de unități la 60–69 de ani, 200 la 70–79 și
+  100 de la 80 de ani; de la 80 de ani și peste 15 unități pe săptămână. Limita de 400 rămâne; fără confirmare la generare.
+- **Olaparib, ribociclib, vandetanib, lenvatinib, trifluridină/tipiracil** la insuficiență renală: rămâne avertismentul general,
+  fără propunere de doză (decizia medicului).
