@@ -1967,7 +1967,12 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "250 mL NaCl"
+            "dilution": "250 mL NaCl",
+            "weightDose": {
+              "upTo": 30,
+              "mgPerKg": 20,
+              "source": "RCP Imfinzi, 4.2"
+            }
           },
           {
             "name": "Carboplatin",
@@ -8483,7 +8488,12 @@
             "unit": "mg",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "weightDose": {
+              "upTo": 36,
+              "mgPerKg": 20,
+              "source": "RCP Imfinzi, 4.2"
+            }
           },
           {
             "name": "Gemcitabine",
@@ -8634,7 +8644,12 @@
             "administrationDuration": "60 min",
             "onlyCycles": [
               1
-            ]
+            ],
+            "weightDose": {
+              "upTo": 40,
+              "mgPerKg": 4,
+              "source": "RCP Imjudo, 4.2"
+            }
           },
           {
             "name": "Durvalumab",
@@ -8643,7 +8658,12 @@
             "route": "IV",
             "day": "Day 1",
             "notes": "Every 4 weeks",
-            "administrationDuration": "60 min"
+            "administrationDuration": "60 min",
+            "weightDose": {
+              "upTo": 30,
+              "mgPerKg": 20,
+              "source": "RCP Imfinzi, 4.2"
+            }
           }
         ],
         "cycleLength": 28
@@ -9593,6 +9613,78 @@
         ]
       },
       {
+        "id": "gi-colorectal-nivo-ipi-2l",
+        "name": "Nivolumab 3 mg/kg + Ipilimumab (după fluoropirimidină)",
+        "subtype": "Colorectal",
+        "category": "metastatic",
+        "lineOfTherapy": "second-line",
+        "description": "Cancer colorectal metastatic cu dMMR/MSI-H, după chimioterapie combinată cu fluoropirimidină (CheckMate 142, RCP Opdivo)",
+        "schedule": "q21d for 4 cycles, then nivolumab q14d",
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Nivolumab",
+            "dosage": "3",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "immunotherapy",
+            "administrationDuration": "30 min"
+          },
+          {
+            "name": "Ipilimumab",
+            "dosage": "1",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "immunotherapy",
+            "administrationDuration": "30 min",
+            "notes": "Doar primele 4 cicluri; apoi nivolumab 240 mg la 2 săptămâni",
+            "dilution": "250 mL NaCl",
+            "availableVolumes": [
+              250,
+              100,
+              50
+            ],
+            "printDefaultVolume": true
+          }
+        ],
+        "biomarkerRequirements": [
+          {
+            "name": "MSI/MMR Status",
+            "status": "high",
+            "required": true
+          }
+        ],
+        "phases": [
+          {
+            "id": "inductie",
+            "label": "Nivolumab 3 mg/kg + ipilimumab",
+            "fromCycle": 1,
+            "toCycle": 4
+          },
+          {
+            "id": "intretinere",
+            "label": "Întreținere: nivolumab 240 mg",
+            "fromCycle": 5,
+            "cycleLength": 14,
+            "schedule": "Every 14 days",
+            "drugs": [
+              {
+                "name": "Nivolumab",
+                "dosage": "240",
+                "unit": "mg",
+                "route": "IV",
+                "day": "Day 1",
+                "drugClass": "immunotherapy",
+                "administrationDuration": "30 min"
+              }
+            ],
+            "note": "Nivolumab 240 mg la 14 zile, până la progresie; prima doză la 3 săptămâni după ultima doză combinată (RCP Opdivo)"
+          }
+        ]
+      },
+      {
         "id": "gi-colorectal-034",
         "name": "Dostarlimab",
         "subtype": "Colorectal",
@@ -9796,7 +9888,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
-        "description": "Adagrasib with cetuximab for KRAS G12C metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Adagrasib cu cetuximab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
         "schedule": "Daily + weekly",
         "cycles": 999,
         "drugs": [
@@ -10288,7 +10380,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
-        "description": "Retifanlimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Retifanlimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN 3.2025). Fără indicație colorectală în UE",
         "schedule": "q28d",
         "cycles": 999,
         "drugs": [
@@ -10650,7 +10742,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
-        "description": "Adagrasib with panitumumab for KRAS G12C metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Adagrasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
         "schedule": "Daily + q14d",
         "cycles": 999,
         "drugs": [

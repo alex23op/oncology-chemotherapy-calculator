@@ -266,7 +266,7 @@
   {
     "id": "gi-colorectal-039",
     "date": "2026-12-05",
-    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m².",
+    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m². Descriere: fără indicație colorectală în UE (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-039",
       "name": "Adagrasib + Cetuximab",
@@ -2163,7 +2163,7 @@
   {
     "id": "nccn-sclc-ext-002",
     "date": "2026-12-07",
-    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
+    "reason": "Carboplatina în 60 de minute (decizia din 07.12.2026, la toate schemele). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026). Avertisment la cel mult 30 kg: durvalumab 20 mg/kg (RCP Imfinzi 4.2). Decizia medicului, 27.12.2026.",
     "from": {
       "id": "nccn-sclc-ext-002",
       "name": "Durvalumab + Carboplatin + Etoposide",
@@ -6499,7 +6499,7 @@
   {
     "id": "gi-colorectal-060",
     "date": "2026-12-07",
-    "reason": "Adagrasib + panitumumab: notă despre perechea din studiu.",
+    "reason": "Adagrasib + panitumumab: notă despre perechea din studiu. Descriere: fără indicație colorectală în UE (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-060",
       "name": "Adagrasib + Panitumumab",
@@ -6787,7 +6787,7 @@
   {
     "id": "gi-014",
     "date": "2026-12-07",
-    "reason": "Cisplatină în 1 h.",
+    "reason": "Cisplatină în 1 h. Avertisment la cel mult 36 kg: durvalumab 20 mg/kg (RCP Imfinzi 4.2). Decizia medicului, 27.12.2026.",
     "from": {
       "id": "gi-014",
       "name": "Durvalumab + Gemcitabine + Cisplatin",
@@ -6833,7 +6833,7 @@
   {
     "id": "gi-018",
     "date": "2026-12-07",
-    "reason": "STRIDE: ciclu de 28 de zile. STRIDE: tremelimumab 60 min, înaintea durvalumabului. STRIDE: durvalumab 60 min.",
+    "reason": "STRIDE: ciclu de 28 de zile. STRIDE: tremelimumab 60 min, înaintea durvalumabului. STRIDE: durvalumab 60 min. Avertisment la cel mult 30 kg: durvalumab 20 mg/kg (RCP Imfinzi 4.2). La cel mult 40 kg: tremelimumab 4 mg/kg (RCP Imjudo 4.2). Decizia medicului, 27.12.2026.",
     "from": {
       "id": "gi-018",
       "name": "Durvalumab + Tremelimumab",
@@ -8618,5 +8618,44 @@
         }
       ]
     }
+  },
+  {
+    "id": "gi-colorectal-053",
+    "date": "2026-12-27",
+    "reason": "Descriere: fără indicație colorectală în UE (decizia medicului, 27.12.2026).",
+    "from": {
+      "id": "gi-colorectal-053",
+      "name": "Retifanlimab",
+      "subtype": "Colorectal",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "description": "Retifanlimab for dMMR/MSI-H metastatic colorectal cancer (NCCN 3.2025)",
+      "schedule": "q28d",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Retifanlimab",
+          "dosage": "500",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "administrationDuration": "30 min"
+        }
+      ],
+      "biomarkerRequirements": [
+        {
+          "name": "MSI/MMR Status",
+          "status": "high",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "gi-colorectal-nivo-ipi-2l",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: nivolumab 3 mg/kg + ipilimumab 1 mg/kg la 21 de zile × 4, apoi nivolumab 240 mg la 14 zile, după chimioterapie cu fluoropirimidină (RCP Opdivo 4.2, CheckMate 142; decizia medicului).",
+    "from": null
   }
 ]

@@ -175,6 +175,19 @@
         "kind": "check",
         "text": "RCP Talzenna: 0,35 mg o dată pe zi în asociere cu enzalutamida (clearance 30–59)."
       }
+    ],
+    "Darolutamide": [
+      {
+        "max": 15,
+        "kind": "check",
+        "text": "sub 15 mL/min nu a fost studiată (RCP Nubeqa)."
+      },
+      {
+        "min": 15,
+        "max": 30,
+        "kind": "check",
+        "text": "RCP Nubeqa: doza de început 300 mg de două ori pe zi, la pacienții fără hemodializă (eGFR 15–29)."
+      }
     ]
   },
   "creatinineForRepeat": {

@@ -434,3 +434,13 @@ Deciziile medicului:
   fără propunere de doză (decizia medicului).
 - **Fără indicație în UE** (în descrierea schemei, tranșa 2): lurbinectedin singur (`nccn-sclc-2l-002`), sotorasib colorectal
   (`gi-colorectal-040`, `-061`), tucatinib colorectal (`gi-colorectal-057`).
+
+### Verificarea dozelor după RCP, tranșele 3 și 4 (27.12.2026)
+
+- **Durvalumab, greutate mică** (RCP Imfinzi): avertisment cu 20 mg/kg la cel mult 30 kg (`gi-018`, `nccn-sclc-ext-002`), respectiv
+  cel mult 36 kg la căile biliare (`gi-014`). Doza din schemă nu se schimbă singură.
+- **Tremelimumab** (`gi-018`, RCP Imjudo): avertisment cu 4 mg/kg la cel mult 40 kg.
+- **Darolutamidă** (`nccn-gu-201`, RCP Nubeqa): avertisment cu 300 mg de două ori pe zi la 15–29 mL/min; sub 15, nestudiată.
+- **Fără indicație colorectală în UE:** adagrasib (`gi-colorectal-039`, `-060`), retifanlimab (`gi-colorectal-053`).
+- **Schemă nouă** `gi-colorectal-nivo-ipi-2l`: nivolumab 3 mg/kg + ipilimumab 1 mg/kg la 21 de zile × 4, apoi nivolumab 240 mg la
+  14 zile (RCP Opdivo, după fluoropirimidină). `gi-colorectal-033` (240 mg doză fixă) rămâne neschimbată.

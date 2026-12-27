@@ -449,7 +449,8 @@
     "Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab": "Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab",
     "Puls la 14 zile, maximum 2 mg": "Puls la 14 zile, maximum 2 mg",
     "Interval 0,8–1 mg/m²; maximum 2 mg": "Interval 0,8–1 mg/m²; maximum 2 mg",
-    "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min": "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min"
+    "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min": "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min",
+    "Doar primele 4 cicluri; apoi nivolumab 240 mg la 2 săptămâni": "Doar primele 4 cicluri; apoi nivolumab 240 mg la 2 săptămâni"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",
@@ -676,6 +677,10 @@
     "SCLC recidivat, linia 2 (NCCN 3.2025, ESMO 2024). Fără indicație în UE ca monoterapie; în UE doar cu atezolizumab, ca întreținere": "SCLC recidivat, linia 2 (NCCN 3.2025, ESMO 2024). Fără indicație în UE ca monoterapie; în UE doar cu atezolizumab, ca întreținere",
     "Sotorasib cu cetuximab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE": "Sotorasib cu cetuximab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
     "Trastuzumab cu tucatinib în cancer colorectal metastatic cu amplificare HER2, RAS/BRAF wild-type (NCCN 3.2025). Fără indicație colorectală în UE": "Trastuzumab cu tucatinib în cancer colorectal metastatic cu amplificare HER2, RAS/BRAF wild-type (NCCN 3.2025). Fără indicație colorectală în UE",
-    "Sotorasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE": "Sotorasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE"
+    "Sotorasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE": "Sotorasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
+    "Adagrasib cu cetuximab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE": "Adagrasib cu cetuximab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
+    "Adagrasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE": "Adagrasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
+    "Retifanlimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN 3.2025). Fără indicație colorectală în UE": "Retifanlimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN 3.2025). Fără indicație colorectală în UE",
+    "Cancer colorectal metastatic cu dMMR/MSI-H, după chimioterapie combinată cu fluoropirimidină (CheckMate 142, RCP Opdivo)": "Cancer colorectal metastatic cu dMMR/MSI-H, după chimioterapie combinată cu fluoropirimidină (CheckMate 142, RCP Opdivo)"
   }
 }

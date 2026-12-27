@@ -327,7 +327,8 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
     };
   // Doza după greutate din RCP (selpercatinib: sub 50 kg, 120 mg de două ori pe zi; decizia medicului,
   // 26.12.2026). Avertisment cu doza sugerată; doza din schemă nu se schimbă singură.
-  // Durvalumab: la 30 kg sau mai puțin, 20 mg/kg (`upTo`, `mgPerKg`; FLOT + durvalumab, 27.12.2026).
+  // Durvalumab: la 30 kg sau mai puțin (36 kg la căile biliare), 20 mg/kg; tremelimumab: la 40 kg sau
+  // mai puțin, 4 mg/kg (`upTo`, `mgPerKg`; 27.12.2026).
   const wd = (d as { weightDose?: { below?: number; mg?: number; upTo?: number; mgPerKg?: number; source: string } }).weightDose;
   const kg = Number(pt.weight);
   if (wd?.upTo && wd.mgPerKg && kg > 0 && kg <= wd.upTo && dose - ROUNDING_STEP_MG > wd.mgPerKg * kg)

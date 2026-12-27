@@ -70,7 +70,12 @@ Scheme modificate (27.12.2026)
 - Carboplatina apare pe fișă în glucoză 5%, în toate schemele.
 - Volume pe fișă: metotrexat 1000 mL la EMA-CO (ambele scheme) și EMA/EP, topotecan 250 mL, ipilimumab
   250 mL la ambele scheme cu nivolumab (la pasul 4 se poate alege 100 sau 50 mL).
-- Nota „fără indicație în UE” la lurbinectedin singur și la sotorasib și tucatinib colorectal.
+- Nota „fără indicație în UE” la lurbinectedin singur și la sotorasib, tucatinib, adagrasib și
+  retifanlimab colorectal.
+- Schemă nouă: nivolumab 3 mg/kg + ipilimumab, apoi nivolumab 240 mg la 14 zile (colorectal dMMR/MSI-H,
+  după fluoropirimidină).
+- Avertismente noi, cu doza din RCP: durvalumab la cel mult 30 kg (36 kg la căile biliare), tremelimumab
+  la cel mult 40 kg, darolutamidă la clearance 15-29.
 - Dactinomicină puls: fără nota NCCN despre eșecul la metotrexat.
 
 Scheme modificate (26.12.2026)

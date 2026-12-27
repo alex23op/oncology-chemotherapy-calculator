@@ -687,6 +687,37 @@ const checks = {
     const t = (await visible(pg, "cumulative-age")) ? await pg.getByTestId("cumulative-age").innerText() : "";
     check("AGETOTAL: doza totală după vârstă", /la 75 ani, RCP-ul recomandă o doză totală de 150–200 unități/.test(t), t || (await pg.locator("main").innerText()).slice(0, 1500));
   },
+  async RCPGREUTATE(app) { // 27.12.2026: tremelimumab și durvalumab la greutate mică; darolutamidă
+    const pg = app.page;
+    await fillPatient(pg);
+    await pg.fill("#weight", "30");
+    await wait(pg, 600);
+    await go(pg, "#/?regimen=gi-018");
+    await step(pg, "4.");
+    const m = await pg.locator("main").innerText();
+    check("RCPGREUTATE: tremelimumab 120 mg, durvalumab 600 mg sugerat", /120 mg \(4 mg\/kg/.test(m) && /600 mg \(20 mg\/kg/.test(m), m.slice(0, 2000));
+  },
+  async DARORENAL(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await pg.fill("#creatinine", "3.2");
+    await wait(pg, 600);
+    await go(pg, "#/?regimen=nccn-gu-201");
+    await step(pg, "4.");
+    const m = await pg.locator("main").innerText();
+    check("DARORENAL: 300 mg de două ori pe zi la eGFR 15–29", /doza de început 300 mg de două ori pe zi/.test(m), m.slice(0, 2000));
+  },
+  async NIVOIPI2L(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=gi-colorectal-nivo-ipi-2l");
+    await generate(pg);
+    const a = await ls(pg, A_KEY);
+    check("NIVOIPI2L: ciclul 2 la 21 de zile", a.some((x) => x.cn === 2 && x.iv === 21), a.map((x) => [x.cn, x.da, x.iv]));
+    await step(pg, "6.");
+    const d = await pg.locator("#protocol-print").innerText();
+    check("NIVOIPI2L: fișa cu nivolumab 3 mg/kg și ipilimumab în 250 mL", /3 mg\/kg/.test(d) && /Ipilimumab[\s\S]{0,160}250 mL/.test(d) && /Faza 1 din 2/.test(d), d.slice(0, 1200));
+  },
   async TALARENAL(app) {
     const pg = app.page;
     await fillPatient(pg);
