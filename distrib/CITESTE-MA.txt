@@ -52,6 +52,13 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Scheme modificate (27.12.2026)
+- Schemă nouă: FLOT + durvalumab (cancer gastric, perioperator), la 28 de zile, cu FLOT în zilele 1 și 15:
+  2 cicluri înainte și 2 după operație, apoi durvalumab singur, cel mult 10 cicluri. La 30 kg sau mai
+  puțin, aplicația avertizează cu doza de 20 mg/kg.
+- EMA-CO pentru metastaze cerebrale: vincristină 1 mg/m² (interval 0,8-1).
+- Dactinomicină puls: fără nota NCCN despre eșecul la metotrexat.
+
 Scheme modificate (26.12.2026)
 - Scheme noi: cisplatină 60 + etopozid 120 (SCLC limitat), EMA-CO cu metotrexat 1000 mg/m² pentru
   metastaze cerebrale, metotrexat 8 zile cu 1 mg/kg, toripalimab 3 mg/kg la 14 zile.

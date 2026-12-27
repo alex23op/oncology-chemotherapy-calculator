@@ -29,8 +29,12 @@ describe("deciziile din 26.12.2026", () => {
     expect(l.drug.notes).toMatch(/8 ore × 9 doze, începând la 32 h/);
     // schema standard rămâne la 300 mg/m²
     expect(calc("nccn-gtn-002").find((x) => x.drug.name === "Methotrexate")!.finalDose).toBe(600);
+    // vincristină 1 mg/m² (27.12.2026); în EMA-CO rămâne 0,8
+    const v = q.find((x) => x.drug.name === "Vincristine")!;
+    expect([v.extraAdministrations?.map((x) => [x.day, x.finalDose]), v.drug.notes]).toEqual([[[8, 2]], "Interval 0,8–1 mg/m²; maximum 2 mg"]);
+    expect(reg("nccn-gtn-002").drugs.find((d) => d.name === "Vincristine")!.dosage).toBe("0.8");
     // restul medicamentelor, identice cu EMA-CO
-    const rest = (id: string) => reg(id).drugs.filter((d) => !/Methotrexate|Leucovorin/.test(d.name));
+    const rest = (id: string) => reg(id).drugs.filter((d) => !/Methotrexate|Leucovorin|Vincristine/.test(d.name));
     expect(rest("gyn-gtn-emaco-cns")).toEqual(rest("nccn-gtn-002"));
   });
   it("6: metotrexat 1 mg/kg, separat de 50 mg fix; acid folinic la 30, respectiv 24 de ore", () => {
@@ -43,6 +47,32 @@ describe("deciziile din 26.12.2026", () => {
   it("8: toripalimab 240 mg la 21 de zile și 3 mg/kg la 14 zile", () => {
     expect([calc("gi-colorectal-055")[0].finalDose, cycleIntervalDays(reg("gi-colorectal-055"))]).toEqual([240, 21]);
     expect([calc("gi-colorectal-toripalimab-q14d")[0].finalDose, cycleIntervalDays(reg("gi-colorectal-toripalimab-q14d"))]).toEqual([210, 14]);
+  });
+  it("5: FLOT + durvalumab: FLOT în zilele 1 și 15, 2 + 2 cicluri, apoi durvalumab singur (27.12.2026)", () => {
+    const r = reg("gi-gastric-flot-durvalumab");
+    const at = (c: number, weight = 70) => calculateRegimen(applyPhase(r, c), { ...pt, weight }, {}, c);
+    for (const c of [1, 2, 3, 4]) {
+      expect(at(c).map((q) => [q.drug.name, q.finalDose, q.extraAdministrations?.map((x) => [x.day, x.finalDose])])).toEqual([
+        ["Durvalumab", 1500, undefined],
+        ["Docetaxel", 100, [[15, 100]]],
+        ["Oxaliplatin", 170, [[15, 170]]],
+        ["Leucovorin", 400, [[15, 400]]],
+        ["5-Fluorouracil", 5200, [[15, 5200]]],
+      ]);
+      expect(at(c).filter((q) => q.doseAlert).map((q) => q.doseAlert)).toEqual([]);
+    }
+    for (const c of [5, 14]) expect(at(c).map((q) => [q.drug.name, q.finalDose])).toEqual([["Durvalumab", 1500]]);
+    expect([r.cycles, cycleIntervalDays(applyPhase(r, 1)), cycleIntervalDays(applyPhase(r, 5))]).toEqual([14, 28, 28]);
+    // la 30 kg sau mai puțin: avertisment cu 20 mg/kg; doza nu se schimbă singură
+    expect(JSON.stringify(at(1, 30)[0].doseAlert)).toMatch(/600 mg \(20 mg\/kg/);
+    expect([at(1, 30)[0].finalDose, at(1, 31)[0].doseAlert]).toEqual([1500, undefined]);
+    // oxaliplatina se diluează doar în glucoză 5%
+    expect(at(1).map((q) => q.selectedSolventType)[2]).toBe("D5W");
+    // FLOT singur rămâne la 14 zile
+    expect(cycleIntervalDays(reg("gi-008"))).toBe(14);
+  });
+  it("18: dactinomicina puls rămâne la rezistență la metotrexat, fără nota NCCN (27.12.2026)", () => {
+    expect([reg("esmo-gtn-004").drugs[0].notes, reg("esmo-gtn-004").description]).toEqual(["Puls la 14 zile, maximum 2 mg", "Low-risk GTN, methotrexate resistance (ESMO 2024 alternative)"]);
   });
   it("dozele care rămân: panitumumab 9 mg/kg, bevacizumab 15 mg/kg la TCAP", () => {
     expect(calc("gi-colorectal-012")[2].finalDose).toBe(630);

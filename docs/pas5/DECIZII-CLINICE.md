@@ -368,7 +368,7 @@ Deciziile medicului din foaia „Verificarea schemelor Onco-Cal”, fila „Deci
 4. **EMA-CO pentru metastaze cerebrale** (nouă, `gyn-gtn-emaco-cns`): metotrexat 1000 mg/m² în 24 h; acid
    folinic varianta A: 15 mg la 8 ore × 9 doze, de la 32 h (Gynecol Oncol Rep 2017;20:97–99). Volumul
    de diluție nu apare în sursă, deci nu e completat.
-5. **FLOT + durvalumab**: neadăugată; doza din RCP Imfinzi se arată întâi medicului.
+5. **FLOT + durvalumab**: adăugată pe 27.12.2026 (mai jos).
 6. **Metotrexat 8 zile**: 50 mg fix (NCCP 00246, acid folinic la 24 h) și, nouă, 1 mg/kg
    (`gyn-gtn-mtx-1mgkg`, acid folinic 15 mg la 30 h).
 8. **Toripalimab colorectal**: 240 mg la 21 de zile și, nouă, 3 mg/kg la 14 zile. Fără indicație colorectală în UE.
@@ -384,3 +384,12 @@ Teste: `src/core/__tests__/decizii-26-12.test.ts`, `DECIZII` în `tests/app/audi
 teoretică și în weekend (la metotrexat, ziua 3 mutată luni ajungea la 24 h de ziua 5), cu avertismentul
 de la pasul 5; un formular salvat cu versiunea dinainte se calculează cu schema actuală; „Propune
 următoarea” păstrează legătura cu schema redenumită.
+
+## Răspunsurile din 27.12.2026
+
+- **FLOT + durvalumab** (nouă, `gi-gastric-flot-durvalumab`; RCP Imfinzi 4.2, MATTERHORN): durvalumab 1500 mg
+  în ziua 1, înaintea chimioterapiei, FLOT în zilele 1 și 15, la 28 de zile; ciclurile 1–2 înainte de operație,
+  3–4 după, 5–14 durvalumab singur. Prima perfuzie 60 min, apoi 30 min. La 30 kg sau mai puțin: avertisment
+  cu 20 mg/kg; doza din schemă nu se schimbă singură. Oxaliplatina în glucoză 5%. Perfuzia de 5-FU de 24 h nu intră în durata vizitei.
+- **Dactinomicină puls** (`esmo-gtn-004`): rămâne descrierea actuală (rezistență la metotrexat, ESMO); nota NCCN s-a scos.
+- **EMA-CO pentru metastaze cerebrale**: vincristină 1 mg/m², cu nota „Interval 0,8–1 mg/m²; maximum 2 mg”.

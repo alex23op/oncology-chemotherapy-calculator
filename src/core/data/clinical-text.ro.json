@@ -67,7 +67,8 @@
     "Zilele 2–3": "Zilele 2–3",
     "Days 1, 8, 15, 22, 29, 36": "Zilele 1, 8, 15, 22, 29, 36",
     "Days 1, 15, 29": "Zilele 1, 15, 29",
-    "Zilele 2–5": "Zilele 2–5"
+    "Zilele 2–5": "Zilele 2–5",
+    "Days 1,15": "Zilele 1, 15"
   },
   "durations": {
     "2 h": "2 ore",
@@ -446,7 +447,9 @@
     "Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX": "Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX",
     "În studiul CALGB 40603: 10 mg/kg la 14 zile; aici 15 mg/kg, pentru ciclul de 21 de zile": "În studiul CALGB 40603: 10 mg/kg la 14 zile; aici 15 mg/kg, pentru ciclul de 21 de zile",
     "Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab": "Cu sau fără alimente. Combinația cu cetuximab apare în ghidul NCCN; datele de fază III (CodeBreaK 300) sunt cu panitumumab",
-    "Puls la 14 zile, maximum 2 mg. Pulsul nu se folosește după eșec la metotrexat și nici ca primă linie în coriocarcinom (NCCN)": "Puls la 14 zile, maximum 2 mg. Pulsul nu se folosește după eșec la metotrexat și nici ca primă linie în coriocarcinom (NCCN)"
+    "Puls la 14 zile, maximum 2 mg": "Puls la 14 zile, maximum 2 mg",
+    "Interval 0,8–1 mg/m²; maximum 2 mg": "Interval 0,8–1 mg/m²; maximum 2 mg",
+    "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min": "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",
@@ -668,6 +671,7 @@
     "Trastuzumab + lapatinib în cancer colorectal metastatic HER2-amplificat, RAS/BRAF wild-type. În studiul HERACLES, trastuzumabul a fost săptămânal (4 mg/kg, apoi 2 mg/kg)": "Trastuzumab + lapatinib în cancer colorectal metastatic HER2-amplificat, RAS/BRAF wild-type. În studiul HERACLES, trastuzumabul a fost săptămânal (4 mg/kg, apoi 2 mg/kg)",
     "Carcinom hepatocelular nerezecabil, linia 1 sau 2 (NCCN). Fără indicație hepatică în UE": "Carcinom hepatocelular nerezecabil, linia 1 sau 2 (NCCN). Fără indicație hepatică în UE",
     "Cemiplimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN). Fără indicație colorectală în UE": "Cemiplimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN). Fără indicație colorectală în UE",
-    "Linia 2, după platină, studiul REVEL (NCCN categoria 2B)": "Linia 2, după platină, studiul REVEL (NCCN categoria 2B)"
+    "Linia 2, după platină, studiul REVEL (NCCN categoria 2B)": "Linia 2, după platină, studiul REVEL (NCCN categoria 2B)",
+    "Adenocarcinom gastric/de joncțiune eso-gastrică rezecabil, perioperator (MATTERHORN, RCP Imfinzi)": "Adenocarcinom gastric/de joncțiune eso-gastrică rezecabil, perioperator (MATTERHORN, RCP Imfinzi)"
   }
 }

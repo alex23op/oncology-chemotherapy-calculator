@@ -443,6 +443,7 @@ const checks = {
     await step(pg, "5.");
     const t = await pg.getByTestId("off-days").innerText();
     check("OFFDAYS: zilele 2 și 3, cu data și medicamentul", /Ziua 2: 05\.12\.2026 \(sâmbătă\) – Etopozid/.test(t) && /Ziua 3: 06\.12\.2026 \(duminică\)/.test(t), t);
+    await wait(pg, 1000); // formularul se salvează cu întârziere
     check("OFFDAYS: data ciclului următor rămâne cea teoretică (21 de zile)", (await form(pg)).patientData?.nextCycleDate === "2026-12-25", (await form(pg)).patientData?.nextCycleDate);
   },
   async SELPER(app) { // selpercatinib sub 50 kg: 120 mg sugerat
@@ -517,6 +518,22 @@ const checks = {
     await step(pg, "6.");
     const txt = await pg.locator("#protocol-print").innerText();
     check("OLDFORM: fișa are 75 mg/m², nu 80", /75 mg\/m²/.test(txt) && !/\b80 mg\/m²/.test(txt), txt.slice(0, 900));
+  },
+  async FLOTDURVA(app) { // 27.12.2026
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=gi-gastric-flot-durvalumab");
+    await generate(pg);
+    const a = await ls(pg, A_KEY);
+    check("FLOTDURVA: ziua 15 și ciclul 2 la 28 de zile", a.some((x) => x.zi === 15 && x.da === "2026-12-18") && a.some((x) => !(x.zi > 1) && x.cn === 2 && x.iv === 28 && x.da === "2027-01-04") /* 01.01 e liber */, a.map((x) => [x.zi, x.cn, x.da, x.iv]));
+    await step(pg, "6.");
+    const d1 = await pg.locator("#protocol-print").innerText();
+    check("FLOTDURVA: ziua 1 cu durvalumab și FLOT", ["Durvalumab", "Docetaxel", "Oxaliplatin", "5-Fluorouracil"].every((n) => d1.includes(n)) && /1500 mg/.test(d1) && /Faza 1 din 3/.test(d1), d1.slice(0, 900));
+    check("FLOTDURVA: oxaliplatina în glucoză 5%", /Oxaliplatină[\s\S]{0,160}Glucoză 5%/.test(d1), d1.slice(0, 1500));
+    const s = await ls(pg, S_KEY);
+    const d15 = s.find((x) => x.day === 15 || x.zi === 15 || /-?15$/.test(String(x.sheetDay ?? "")));
+    check("FLOTDURVA: fișa zilei 15, fără durvalumab", !!d15 && d15.drugs.length === 4 && !JSON.stringify(d15.drugs).includes("urvalumab"), s.map((x) => [Object.keys(x).join(), x.drugs?.length]));
+    check("FLOTDURVA: vizita din ziua 15, 5 ore (fără perfuzia de 24 h)", a.find((x) => x.zi === 15)?.dur === 300, a.map((x) => x.dur));
   },
   async COPYPID(app) { // „Propune următoarea” păstrează schema, și cu numele vechi
     const pg = app.page;

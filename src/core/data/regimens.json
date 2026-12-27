@@ -5631,12 +5631,12 @@
           },
           {
             "name": "Vincristine",
-            "dosage": "0.8",
+            "dosage": "1",
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 8",
             "administrationDuration": "15 min",
-            "notes": "Max 2 mg",
+            "notes": "Interval 0,8–1 mg/m²; maximum 2 mg",
             "dilution": "50 mL NaCl",
             "skipDay1": true,
             "extraDays": [
@@ -5735,7 +5735,7 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "Push",
-            "notes": "Puls la 14 zile, maximum 2 mg. Pulsul nu se folosește după eșec la metotrexat și nici ca primă linie în coriocarcinom (NCCN)",
+            "notes": "Puls la 14 zile, maximum 2 mg",
             "maxDoseMg": 2
           }
         ],
@@ -7975,6 +7975,124 @@
             "indication": "Docetaxel premedication",
             "isRequired": true,
             "isStandard": true
+          }
+        ]
+      },
+      {
+        "id": "gi-gastric-flot-durvalumab",
+        "name": "FLOT + Durvalumab",
+        "subtype": "Gastric",
+        "category": "neoadjuvant",
+        "description": "Adenocarcinom gastric/de joncțiune eso-gastrică rezecabil, perioperator (MATTERHORN, RCP Imfinzi)",
+        "schedule": "Every 28 days",
+        "cycleLength": 28,
+        "cycles": 14,
+        "drugs": [
+          {
+            "name": "Durvalumab",
+            "dosage": "1500",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "250 mL NaCl",
+            "notes": "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min",
+            "weightDose": {
+              "upTo": 30,
+              "mgPerKg": 20,
+              "source": "RCP Imfinzi, 4.2"
+            }
+          },
+          {
+            "name": "Docetaxel",
+            "dosage": "50",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1,15",
+            "administrationDuration": "1 h",
+            "dilution": "NaCl 0,9% 500 mL",
+            "extraDays": [
+              15
+            ]
+          },
+          {
+            "name": "Oxaliplatin",
+            "dosage": "85",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1,15",
+            "administrationDuration": "2 h",
+            "extraDays": [
+              15
+            ],
+            "dilution": "250-500 mL D5W",
+            "availableSolvents": [
+              "D5W"
+            ],
+            "availableVolumes": [
+              250,
+              500
+            ],
+            "notes": "Use only Glucose 5%, neurotoxicity monitoring"
+          },
+          {
+            "name": "Leucovorin",
+            "dosage": "200",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1,15",
+            "administrationDuration": "2 h",
+            "extraDays": [
+              15
+            ]
+          },
+          {
+            "name": "5-Fluorouracil",
+            "dosage": "2600",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1,15",
+            "administrationDuration": "24 h",
+            "extraDays": [
+              15
+            ]
+          }
+        ],
+        "premedications": [
+          {
+            "name": "Dexamethasone",
+            "dosage": "8",
+            "unit": "mg",
+            "route": "PO",
+            "timing": "12, 3, 1 hours prior",
+            "category": "corticosteroid",
+            "indication": "Docetaxel premedication",
+            "isRequired": true,
+            "isStandard": true
+          }
+        ],
+        "phases": [
+          {
+            "id": "neoadjuvant",
+            "label": "Înainte de operație: durvalumab + FLOT",
+            "fromCycle": 1,
+            "toCycle": 2
+          },
+          {
+            "id": "adjuvant",
+            "label": "După operație: durvalumab + FLOT",
+            "fromCycle": 3,
+            "toCycle": 4
+          },
+          {
+            "id": "intretinere",
+            "label": "După operație: durvalumab singur",
+            "fromCycle": 5,
+            "toCycle": 14,
+            "use": [
+              0
+            ],
+            "note": "Durvalumab 1500 mg la 28 de zile, cel mult 10 cicluri (MATTERHORN)"
           }
         ]
       },

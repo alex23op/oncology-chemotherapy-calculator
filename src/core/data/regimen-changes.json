@@ -4196,7 +4196,7 @@
   {
     "id": "esmo-gtn-004",
     "date": "2026-12-07",
-    "reason": "Dactinomicină în puls: maximum 2 mg (GOG 174). Notă cu restricțiile dozei puls (26.12.2026).",
+    "reason": "Dactinomicină în puls: maximum 2 mg (GOG 174). Rămâne la rezistență la metotrexat (ESMO), fără nota NCCN (decizia medicului, 27.12.2026).",
     "from": {
       "id": "esmo-gtn-004",
       "name": "Actinomycin D (single-agent)",
@@ -8347,7 +8347,7 @@
   {
     "id": "gyn-gtn-emaco-cns",
     "date": "2026-12-26",
-    "reason": "Schemă nouă: EMA-CO cu metotrexat 1000 mg/m² în 24 h și acid folinic 15 mg la 8 ore × 9 doze, de la 32 h, pentru metastaze cerebrale (doi: 10.1016/j.gore.2017.03.014; decizia medicului).",
+    "reason": "Schemă nouă: EMA-CO cu metotrexat 1000 mg/m² în 24 h și acid folinic 15 mg la 8 ore × 9 doze, de la 32 h, pentru metastaze cerebrale (doi: 10.1016/j.gore.2017.03.014; decizia medicului). Vincristină 1 mg/m², interval 0,8–1 (decizia medicului, 27.12.2026).",
     "from": null
   },
   {
@@ -8530,5 +8530,11 @@
         }
       ]
     }
+  },
+  {
+    "id": "gi-gastric-flot-durvalumab",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: durvalumab 1500 mg în ziua 1 și FLOT în zilele 1 și 15, la 28 de zile; 2 cicluri înainte și 2 după operație, apoi durvalumab singur, cel mult 10 cicluri (RCP Imfinzi 4.2, MATTERHORN; decizia medicului).",
+    "from": null
   }
 ]

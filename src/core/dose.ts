@@ -317,9 +317,16 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
     };
   // Doza după greutate din RCP (selpercatinib: sub 50 kg, 120 mg de două ori pe zi; decizia medicului,
   // 26.12.2026). Avertisment cu doza sugerată; doza din schemă nu se schimbă singură.
-  const wd = (d as { weightDose?: { below: number; mg: number; source: string } }).weightDose;
+  // Durvalumab: la 30 kg sau mai puțin, 20 mg/kg (`upTo`, `mgPerKg`; FLOT + durvalumab, 27.12.2026).
+  const wd = (d as { weightDose?: { below?: number; mg?: number; upTo?: number; mgPerKg?: number; source: string } }).weightDose;
   const kg = Number(pt.weight);
-  if (wd && kg > 0 && kg < wd.below && dose - ROUNDING_STEP_MG > wd.mg)
+  if (wd?.upTo && wd.mgPerKg && kg > 0 && kg <= wd.upTo && dose - ROUNDING_STEP_MG > wd.mgPerKg * kg)
+    return {
+      isExceeded: true,
+      warning: `Pacientul are ${kg} kg (cel mult ${wd.upTo} kg), iar doza calculată de ${d.name} este ${dose.toFixed(0)} mg`,
+      suggestedAction: `Doza sugerată: ${Math.round(wd.mgPerKg * kg)} mg (${wd.mgPerKg} mg/kg; ${wd.source}).`,
+    };
+  if (wd?.below && wd.mg && kg > 0 && kg < wd.below && dose - ROUNDING_STEP_MG > wd.mg)
     return {
       isExceeded: true,
       warning: `Pacientul are ${kg} kg (sub ${wd.below} kg), iar doza calculată de ${d.name} este ${dose.toFixed(0)} mg pe priză`,

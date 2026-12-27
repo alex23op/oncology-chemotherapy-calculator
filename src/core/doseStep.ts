@@ -532,7 +532,9 @@ function extraSheetsFor(
         volume: sheetVolume(q),
       });
       // medicamentele zilei se administrează unul după altul (ziua 15: paclitaxel, apoi cetuximab)
-      e.visitMinutes += maintenanceMinutes(duration);
+      // perfuzia prelungită (5-FU 24 h la FLOT) continuă pe infuzor: nu ține locul în programator
+      const min = maintenanceMinutes(duration);
+      e.visitMinutes += min >= 12 * 60 ? 0 : min;
       e.drugNames.push(displayText ? displayText(q.drug.name) : q.drug.name);
       byDay.set(x.day, e);
     }
