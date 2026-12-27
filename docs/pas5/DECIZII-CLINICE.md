@@ -432,3 +432,5 @@ Deciziile medicului:
   100 de la 80 de ani; de la 80 de ani și peste 15 unități pe săptămână. Limita de 400 rămâne; fără confirmare la generare.
 - **Olaparib, ribociclib, vandetanib, lenvatinib, trifluridină/tipiracil** la insuficiență renală: rămâne avertismentul general,
   fără propunere de doză (decizia medicului).
+- **Fără indicație în UE** (în descrierea schemei, tranșa 2): lurbinectedin singur (`nccn-sclc-2l-002`), sotorasib colorectal
+  (`gi-colorectal-040`, `-061`), tucatinib colorectal (`gi-colorectal-057`).

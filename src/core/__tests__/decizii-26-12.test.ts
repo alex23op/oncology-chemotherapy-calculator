@@ -98,6 +98,9 @@ describe("deciziile din 26.12.2026", () => {
           }
     expect(n).toBeGreaterThan(40);
   });
+  it("fără indicație în UE: lurbinectedin singur, sotorasib și tucatinib colorectal (27.12.2026)", () => {
+    for (const id of ["nccn-sclc-2l-002", "gi-colorectal-040", "gi-colorectal-061", "gi-colorectal-057"]) expect([id, /Fără indicație/.test(String(reg(id).description))]).toEqual([id, true]);
+  });
   it("dozele care rămân: panitumumab 9 mg/kg, bevacizumab 15 mg/kg la TCAP", () => {
     expect(calc("gi-colorectal-012")[2].finalDose).toBe(630);
     expect(calc("tcap-bev-neoadj")[2].finalDose).toBe(1050);

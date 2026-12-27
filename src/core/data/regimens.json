@@ -2058,7 +2058,7 @@
         "id": "nccn-sclc-2l-002",
         "name": "Lurbinectedin",
         "subtype": "SCLC",
-        "description": "Second-line relapsed SCLC (NCCN 3.2025, ESMO 2024)",
+        "description": "SCLC recidivat, linia 2 (NCCN 3.2025, ESMO 2024). Fără indicație în UE ca monoterapie; în UE doar cu atezolizumab, ca întreținere",
         "category": "advanced",
         "drugs": [
           {
@@ -9847,7 +9847,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
-        "description": "Sotorasib with cetuximab for KRAS G12C metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Sotorasib cu cetuximab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
         "schedule": "Daily + weekly",
         "cycles": 999,
         "drugs": [
@@ -10442,7 +10442,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
-        "description": "Trastuzumab with tucatinib for HER2-amplified, RAS/BRAF WT metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Trastuzumab cu tucatinib în cancer colorectal metastatic cu amplificare HER2, RAS/BRAF wild-type (NCCN 3.2025). Fără indicație colorectală în UE",
         "schedule": "q21d + daily",
         "cycles": 999,
         "drugs": [
@@ -10687,7 +10687,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
-        "description": "Sotorasib with panitumumab for KRAS G12C metastatic colorectal cancer (NCCN 3.2025)",
+        "description": "Sotorasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
         "schedule": "Daily + q14d",
         "cycles": 999,
         "drugs": [

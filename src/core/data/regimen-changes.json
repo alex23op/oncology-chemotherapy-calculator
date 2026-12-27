@@ -174,7 +174,7 @@
   {
     "id": "gi-colorectal-057",
     "date": "2026-12-05",
-    "reason": "Trastuzumab: 8 mg/kg încărcare la ciclul 1, apoi 6 mg/kg (medicul poate alege altfel).",
+    "reason": "Trastuzumab: 8 mg/kg încărcare la ciclul 1, apoi 6 mg/kg (medicul poate alege altfel). Descriere: fără indicație în UE (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-057",
       "name": "Trastuzumab + Tucatinib",
@@ -314,7 +314,7 @@
   {
     "id": "gi-colorectal-040",
     "date": "2026-12-05",
-    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m². Nota corectată: combinația cu cetuximab apare în ghid; datele de fază III sunt cu panitumumab (26.12.2026).",
+    "reason": "Cetuximab săptămânal: 400 mg/m² încărcare la ciclul 1, apoi 250 mg/m². Nota corectată: combinația cu cetuximab apare în ghid; datele de fază III sunt cu panitumumab (26.12.2026). Descriere: fără indicație în UE (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-040",
       "name": "Sotorasib + Cetuximab",
@@ -6541,7 +6541,7 @@
   {
     "id": "gi-colorectal-061",
     "date": "2026-12-07",
-    "reason": "Sotorasib: cu sau fără alimente.",
+    "reason": "Sotorasib: cu sau fără alimente. Descriere: fără indicație în UE (decizia medicului, 27.12.2026).",
     "from": {
       "id": "gi-colorectal-061",
       "name": "Sotorasib + Panitumumab",
@@ -8577,6 +8577,44 @@
           "day": "Day 1",
           "drugClass": "targeted",
           "administrationDuration": "90 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nccn-sclc-2l-002",
+    "date": "2026-12-27",
+    "reason": "Descriere: fără indicație în UE (decizia medicului, 27.12.2026).",
+    "from": {
+      "id": "nccn-sclc-2l-002",
+      "name": "Lurbinectedin",
+      "subtype": "SCLC",
+      "description": "Second-line relapsed SCLC (NCCN 3.2025, ESMO 2024)",
+      "category": "advanced",
+      "drugs": [
+        {
+          "name": "Lurbinectedin",
+          "dosage": "3.2",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min",
+          "dilution": "500 mL Glu 5%"
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 6,
+      "premedications": [
+        {
+          "name": "Dexamethasone",
+          "dosage": "4",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 min before",
+          "category": "corticosteroid",
+          "indication": "Premedication",
+          "isRequired": true,
+          "isStandard": true
         }
       ]
     }
