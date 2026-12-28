@@ -107,6 +107,194 @@
         ]
       },
       {
+        "id": "breast-kn522-neoadj",
+        "name": "Pembrolizumab + Chemotherapy (Neoadjuvant TNBC, KEYNOTE-522)",
+        "description": "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)",
+        "category": "neoadjuvant",
+        "lineOfTherapy": "first-line",
+        "biomarkerRequirements": [
+          {
+            "name": "ER",
+            "status": "negative",
+            "testingMethod": "IHC",
+            "threshold": "<1% positive nuclei",
+            "required": true,
+            "turnaroundTime": "24-48 hours"
+          },
+          {
+            "name": "PR",
+            "status": "negative",
+            "testingMethod": "IHC",
+            "threshold": "<1% positive nuclei",
+            "required": true,
+            "turnaroundTime": "24-48 hours"
+          },
+          {
+            "name": "HER2",
+            "status": "negative",
+            "testingMethod": "IHC/FISH",
+            "required": true,
+            "turnaroundTime": "48-72 hours"
+          }
+        ],
+        "eligibilityCriteria": {
+          "ecogStatus": [
+            0,
+            1
+          ],
+          "biomarkers": [
+            "Triple-negative"
+          ],
+          "contraindications": [
+            "Active autoimmune disease",
+            "LVEF <50%"
+          ]
+        },
+        "drugs": [
+          {
+            "name": "Pembrolizumab",
+            "dosage": "200",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "immunotherapy",
+            "mechanismOfAction": "PD-1 checkpoint inhibitor",
+            "administrationDuration": "30 minutes",
+            "monitoring": [
+              "Immune-related AEs",
+              "Thyroid function",
+              "LFTs"
+            ],
+            "dilution": "100 mL NaCl"
+          },
+          {
+            "name": "Paclitaxel",
+            "dosage": "80",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1, 8, 15",
+            "administrationDuration": "1 hour",
+            "dilution": "NaCl 0,9% 500 mL",
+            "availableSolvents": [
+              "NS"
+            ],
+            "availableVolumes": [
+              500
+            ],
+            "extraDays": [
+              8,
+              15
+            ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "dilution": "5% Dextrose or Normal saline 250-500mL",
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ],
+            "notes": "Alternativă în KEYNOTE-522: AUC 1,5 săptămânal, zilele 1, 8 și 15"
+          },
+          {
+            "name": "Doxorubicin",
+            "dosage": "60",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "dilution": "Normal saline 50-100mL",
+            "administrationDuration": "5-10 minutes",
+            "availableSolvents": [
+              "NS",
+              "D5W"
+            ],
+            "availableVolumes": [
+              50,
+              100,
+              250
+            ],
+            "notes": "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²"
+          },
+          {
+            "name": "Cyclophosphamide",
+            "dosage": "600",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "dilution": "Normal saline 250mL",
+            "administrationDuration": "30-60 minutes"
+          }
+        ],
+        "premedications": [
+          {
+            "name": "Ondansetron",
+            "dosage": "8",
+            "unit": "mg",
+            "route": "IV",
+            "timing": "30 min prior",
+            "dilution": "ser fiziologic 50mL",
+            "category": "antiemetic",
+            "indication": "Prevention of acute CINV",
+            "isRequired": true,
+            "isStandard": true,
+            "administrationDuration": "IV push over 2-5 minutes"
+          },
+          {
+            "name": "Dexamethasone",
+            "dosage": "12",
+            "unit": "mg",
+            "route": "IV",
+            "timing": "30 min prior",
+            "dilution": "ser fiziologic 50mL",
+            "category": "corticosteroid",
+            "indication": "Prevention of delayed CINV",
+            "isRequired": true,
+            "isStandard": true,
+            "administrationDuration": "IV push over 2-3 minutes"
+          }
+        ],
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 17,
+        "phases": [
+          {
+            "id": "carbo-paclitaxel",
+            "label": "Înainte de operație: pembrolizumab + carboplatină + paclitaxel",
+            "fromCycle": 1,
+            "toCycle": 4,
+            "use": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "ac",
+            "label": "Înainte de operație: pembrolizumab + AC",
+            "fromCycle": 5,
+            "toCycle": 8,
+            "use": [
+              0,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "adjuvant",
+            "label": "După operație: pembrolizumab singur",
+            "fromCycle": 9,
+            "toCycle": 17,
+            "use": [
+              0
+            ],
+            "note": "Pembrolizumab 200 mg la 21 de zile, cel mult 9 cicluri"
+          }
+        ]
+      },
+      {
         "id": "dose-dense-ac-t-neoadj",
         "name": "Dose-Dense AC-T (Neoadjuvant)",
         "description": "Dose-dense doxorubicin/cyclophosphamide followed by paclitaxel",
@@ -973,6 +1161,115 @@
           "overall": 85,
           "progressionFreeSurvival": "Not reached at 5 years"
         }
+      },
+      {
+        "id": "breast-thp-met",
+        "name": "Docetaxel + Trastuzumab + Pertuzumab (Metastatic HER2+)",
+        "description": "Cancer mamar HER2+ metastatic sau recidivat local nerezecabil, fără tratament anti-HER2 sau chimioterapie anterioară pentru boala metastatică (CLEOPATRA, NCCP 00204)",
+        "category": "metastatic",
+        "lineOfTherapy": "first-line",
+        "biomarkerRequirements": [
+          {
+            "name": "HER2",
+            "status": "positive",
+            "testingMethod": "IHC/FISH",
+            "threshold": "IHC 3+ or FISH amplified",
+            "required": true,
+            "turnaroundTime": "48-72 hours"
+          }
+        ],
+        "eligibilityCriteria": {
+          "ecogStatus": [
+            0,
+            1
+          ],
+          "biomarkers": [
+            "HER2 positive"
+          ],
+          "contraindications": [
+            "LVEF <50%"
+          ]
+        },
+        "drugs": [
+          {
+            "name": "Pertuzumab",
+            "dosage": "840 mg loading, then 420 mg",
+            "unit": "mg",
+            "route": "IV",
+            "day": "1",
+            "drugClass": "targeted",
+            "mechanismOfAction": "HER2 dimerization inhibitor",
+            "administrationDuration": "60 minutes first dose, then 30 minutes",
+            "monitoring": [
+              "LVEF",
+              "Diarrhea"
+            ],
+            "dilution": "NaCl 0,9% 250 mL (fără glucoză)",
+            "notes": "Pauză de cel puțin 6 săptămâni între doze: se reîncarcă pertuzumab și trastuzumab (NCCP 00204)"
+          },
+          {
+            "name": "Trastuzumab",
+            "dosage": "8 mg/kg loading, then 6 mg/kg",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "1",
+            "drugClass": "targeted",
+            "mechanismOfAction": "HER2 receptor antagonist",
+            "administrationDuration": "90 minutes first dose, then 30 minutes",
+            "monitoring": [
+              "LVEF",
+              "Infusion reactions"
+            ],
+            "dilution": "NaCl 0,9% 250 mL"
+          },
+          {
+            "name": "Docetaxel",
+            "dosage": "75",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "chemotherapy",
+            "mechanismOfAction": "Microtubule stabilizer",
+            "administrationDuration": "1 hour",
+            "dilution": "Normal saline 250mL",
+            "notes": "Dacă 75 mg/m² este bine tolerat, se poate crește la 100 mg/m² (NCCP 00204)"
+          }
+        ],
+        "premedications": [
+          {
+            "name": "Dexamethasone",
+            "dosage": "8",
+            "unit": "mg",
+            "route": "PO",
+            "timing": "12h and 6h before, then day of treatment",
+            "category": "corticosteroid",
+            "indication": "Hypersensitivity prevention",
+            "isRequired": true,
+            "isStandard": true
+          }
+        ],
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 999,
+        "phases": [
+          {
+            "id": "docetaxel",
+            "label": "Docetaxel + trastuzumab + pertuzumab",
+            "fromCycle": 1,
+            "toCycle": 6,
+            "note": "Docetaxel cel puțin 6 cicluri; dacă se continuă la ciclurile 7–8, se alege faza aceasta"
+          },
+          {
+            "id": "intretinere",
+            "label": "Întreținere: trastuzumab + pertuzumab",
+            "fromCycle": 7,
+            "use": [
+              0,
+              1
+            ],
+            "note": "La 21 de zile, până la progresie sau toxicitate"
+          }
+        ]
       },
       {
         "id": "breast-tdm1-met",

@@ -8698,5 +8698,17 @@
     "date": "2026-12-27",
     "reason": "Schemă nouă: TCF cu cisplatină 100 mg/m² (NCCP 00323, TAX 324; decizia medicului, 28.12.2026).",
     "from": null
+  },
+  {
+    "id": "breast-thp-met",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: docetaxel + trastuzumab + pertuzumab, HER2+ metastatic (NCCP 00204; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "breast-kn522-neoadj",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: pembrolizumab + chimioterapie neoadjuvantă, apoi adjuvant, triplu negativ (KEYNOTE-522, NCCP 00857; decizia medicului, 28.12.2026).",
+    "from": null
   }
 ]

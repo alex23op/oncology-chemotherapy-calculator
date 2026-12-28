@@ -718,6 +718,36 @@ const checks = {
     const d = await pg.locator("#protocol-print").innerText();
     check("NIVOIPI2L: fișa cu nivolumab 3 mg/kg și ipilimumab în 250 mL", /3 mg\/kg/.test(d) && /Ipilimumab[\s\S]{0,160}250 mL/.test(d) && /Faza 1 din 2/.test(d), d.slice(0, 1200));
   },
+  async SANNOI(app) { // 28.12.2026: THP și KEYNOTE-522
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=breast-kn522-neoadj");
+    await generate(pg);
+    const a = await ls(pg, A_KEY);
+    check("SANNOI: KN-522, zilele 8 și 15, ciclul 2 la 21 de zile", [8, 15].every((z) => a.some((x) => x.zi === z)) && a.some((x) => x.cn === 2 && x.iv === 21), a.map((x) => [x.zi, x.cn, x.da, x.iv]));
+    await step(pg, "6.");
+    const d = await pg.locator("#protocol-print").innerText();
+    check("SANNOI: KN-522, fișa zilei 1, faza 1 din 3", ["Pembrolizumab", "Paclitaxel", "Carboplatin"].every((n) => d.includes(n)) && !/Doxorubicin/.test(d) && /Faza 1 din 3/.test(d), d.slice(0, 1500));
+    const s = await ls(pg, S_KEY);
+    const zile = s.filter((x) => x.drugs?.length === 1 && /aclitaxel/.test(JSON.stringify(x.drugs)));
+    check("SANNOI: KN-522, zilele 8 și 15 doar cu paclitaxel", zile.length === 2, s.map((x) => x.drugs?.length));
+  },
+  async SANTHP(app) {
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=breast-thp-met");
+    await step(pg, "4.");
+    // medicul alege doza de încărcare la pertuzumab și trastuzumab
+    const inc = pg.locator("main").getByRole("button", { name: /ncărcare|oading/ });
+    for (let i = 0, n = await inc.count(); i < n; i++) await inc.nth(i).click();
+    const rad = pg.locator("main").getByRole("radio", { name: /ncărcare|oading/ });
+    for (let i = 0, n = await rad.count(); i < n; i++) await rad.nth(i).click();
+    if (await pg.getByRole("button", { name: GEN }).isDisabled()) console.log(await pg.locator("main").innerText(), await pg.locator("main button, main input, main [role=combobox]").evaluateAll((e) => e.map((x) => x.outerHTML.slice(0, 160)).join("\n")));
+    await generate(pg);
+    await step(pg, "6.");
+    const d = await pg.locator("#protocol-print").innerText();
+    check("SANTHP: ciclul 1 cu dozele de încărcare", /840 mg/.test(d) && /640 mg/.test(d) && /Docetaxel/.test(d) && /Faza 1 din 2/.test(d), d.slice(0, 1500));
+  },
   async TCF323(app) { // 28.12.2026: TCF cu cisplatină 100 mg/m²
     const pg = app.page;
     await fillPatient(pg);

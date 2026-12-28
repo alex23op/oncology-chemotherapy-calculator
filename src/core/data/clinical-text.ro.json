@@ -450,7 +450,11 @@
     "Puls la 14 zile, maximum 2 mg": "Puls la 14 zile, maximum 2 mg",
     "Interval 0,8–1 mg/m²; maximum 2 mg": "Interval 0,8–1 mg/m²; maximum 2 mg",
     "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min": "Înaintea chimioterapiei. Prima perfuzie 60 min; dacă e bine tolerată, următoarele 30 min",
-    "Doar primele 4 cicluri; apoi nivolumab 240 mg la 2 săptămâni": "Doar primele 4 cicluri; apoi nivolumab 240 mg la 2 săptămâni"
+    "Doar primele 4 cicluri; apoi nivolumab 240 mg la 2 săptămâni": "Doar primele 4 cicluri; apoi nivolumab 240 mg la 2 săptămâni",
+    "Pauză de cel puțin 6 săptămâni între doze: se reîncarcă pertuzumab și trastuzumab (NCCP 00204)": "Pauză de cel puțin 6 săptămâni între doze: se reîncarcă pertuzumab și trastuzumab (NCCP 00204)",
+    "Dacă 75 mg/m² este bine tolerat, se poate crește la 100 mg/m² (NCCP 00204)": "Dacă 75 mg/m² este bine tolerat, se poate crește la 100 mg/m² (NCCP 00204)",
+    "Alternativă în KEYNOTE-522: AUC 1,5 săptămânal, zilele 1, 8 și 15": "Alternativă în KEYNOTE-522: AUC 1,5 săptămânal, zilele 1, 8 și 15",
+    "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²": "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",
@@ -682,6 +686,8 @@
     "Adagrasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE": "Adagrasib cu panitumumab în cancer colorectal metastatic cu mutație KRAS G12C (NCCN 3.2025). Fără indicație colorectală în UE",
     "Retifanlimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN 3.2025). Fără indicație colorectală în UE": "Retifanlimab în cancer colorectal metastatic cu dMMR/MSI-H (NCCN 3.2025). Fără indicație colorectală în UE",
     "Cancer colorectal metastatic cu dMMR/MSI-H, după chimioterapie combinată cu fluoropirimidină (CheckMate 142, RCP Opdivo)": "Cancer colorectal metastatic cu dMMR/MSI-H, după chimioterapie combinată cu fluoropirimidină (CheckMate 142, RCP Opdivo)",
-    "Docetaxel 75 mg/m² + cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi × 4, apoi radioterapie + carboplatin AUC 1,5 săptămânal × 7 (NCCP 00323, TAX 324)": "Docetaxel 75 mg/m² + cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi × 4, apoi radioterapie + carboplatin AUC 1,5 săptămânal × 7 (NCCP 00323, TAX 324)"
+    "Docetaxel 75 mg/m² + cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi × 4, apoi radioterapie + carboplatin AUC 1,5 săptămânal × 7 (NCCP 00323, TAX 324)": "Docetaxel 75 mg/m² + cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi × 4, apoi radioterapie + carboplatin AUC 1,5 săptămânal × 7 (NCCP 00323, TAX 324)",
+    "Cancer mamar HER2+ metastatic sau recidivat local nerezecabil, fără tratament anti-HER2 sau chimioterapie anterioară pentru boala metastatică (CLEOPATRA, NCCP 00204)": "Cancer mamar HER2+ metastatic sau recidivat local nerezecabil, fără tratament anti-HER2 sau chimioterapie anterioară pentru boala metastatică (CLEOPATRA, NCCP 00204)",
+    "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)": "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)"
   }
 }

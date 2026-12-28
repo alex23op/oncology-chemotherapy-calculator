@@ -76,6 +76,8 @@ Scheme modificate (27.12.2026)
 - Nivolumab 240 mg + ipilimumab (colorectal): eticheta „Linia 1”.
 - Schemă nouă: nivolumab 3 mg/kg + ipilimumab, apoi nivolumab 240 mg la 14 zile (colorectal dMMR/MSI-H,
   după fluoropirimidină).
+- Scheme noi la sân: docetaxel + trastuzumab + pertuzumab (HER2+ metastatic) și pembrolizumab +
+  chimioterapie neoadjuvantă (triplu negativ, KEYNOTE-522).
 - Schemă nouă: TCF cu cisplatină 100 mg/m² (cap și gât, NCCP 00323). TCF cu cisplatină 75 rămâne.
 - Avertismente noi, cu doza din RCP: durvalumab la cel mult 30 kg (36 kg la căile biliare), tremelimumab
   la cel mult 40 kg, darolutamidă la clearance 15-29.

@@ -450,3 +450,6 @@ Deciziile medicului:
 - **Schemă nouă** `00323a` (28.12.2026): TCF cu cisplatină 100 mg/m² (NCCP 00323, TAX 324), × 3 la 21 de zile. Carboplatina AUC 1,5 cu
   radioterapie este schema existentă `00332a`. `00315a` (cisplatină 75) rămâne. Docetaxel în 500 mL, ca la celelalte scheme (NCCP: 250 mL
   până la 185 mg).
+- **Scheme noi la sân** (28.12.2026): `breast-thp-met`, docetaxel 75 + trastuzumab 8→6 mg/kg + pertuzumab 840→420 mg la 21 de zile, docetaxel
+  în ciclurile 1–6, apoi trastuzumab + pertuzumab (NCCP 00204); `breast-kn522-neoadj`, pembrolizumab 200 mg + paclitaxel 80 săptămânal +
+  carboplatină AUC 5 × 4, pembrolizumab + AC 60/600 × 4, apoi pembrolizumab × 9 după operație (KEYNOTE-522, NCCP 00857).
