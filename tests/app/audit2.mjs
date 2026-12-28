@@ -718,6 +718,17 @@ const checks = {
     const d = await pg.locator("#protocol-print").innerText();
     check("NIVOIPI2L: fișa cu nivolumab 3 mg/kg și ipilimumab în 250 mL", /3 mg\/kg/.test(d) && /Ipilimumab[\s\S]{0,160}250 mL/.test(d) && /Faza 1 din 2/.test(d), d.slice(0, 1200));
   },
+  async TCF323(app) { // 28.12.2026: TCF cu cisplatină 100 mg/m²
+    const pg = app.page;
+    await fillPatient(pg);
+    await go(pg, "#/?regimen=00323a");
+    await generate(pg);
+    const a = await ls(pg, A_KEY);
+    check("TCF323: ciclul 2 la 21 de zile", a.some((x) => x.cn === 2 && x.iv === 21), a.map((x) => [x.cn, x.da, x.iv]));
+    await step(pg, "6.");
+    const d = await pg.locator("#protocol-print").innerText();
+    check("TCF323: fișa cu cisplatină 100 mg/m², 198 mg", /Cisplatin[\s\S]{0,60}100 mg\/m²\s+198 mg/.test(d), d.slice(0, 1500));
+  },
   async TALARENAL(app) {
     const pg = app.page;
     await fillPatient(pg);

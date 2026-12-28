@@ -447,3 +447,6 @@ Deciziile medicului:
 - **Capecitabină + bevacizumab** (`gi-colorectal-028`): capecitabină 1000 mg/m² de două ori pe zi, nu 1250 (RCP în combinații, AVEX).
   Capecitabina singură (`gi-colorectal-027`) rămâne 1250.
 - **Nivolumab 240 mg + ipilimumab** (`gi-colorectal-033`): eticheta „Linia 1”, ca în RCP.
+- **Schemă nouă** `00323a` (28.12.2026): TCF cu cisplatină 100 mg/m² (NCCP 00323, TAX 324), × 3 la 21 de zile. Carboplatina AUC 1,5 cu
+  radioterapie este schema existentă `00332a`. `00315a` (cisplatină 75) rămâne. Docetaxel în 500 mL, ca la celelalte scheme (NCCP: 250 mL
+  până la 185 mg).

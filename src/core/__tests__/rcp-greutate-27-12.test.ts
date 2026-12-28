@@ -60,3 +60,14 @@ it("capecitabină + bevacizumab: 1000 mg/m²; capecitabina singură rămâne 125
 it("nivolumab + ipilimumab: 240 mg în linia 1, 3 mg/kg în linia a 2-a", () => {
   expect([reg("gi-colorectal-033").lineOfTherapy, reg("gi-colorectal-nivo-ipi-2l").lineOfTherapy]).toEqual(["first-line", "second-line"]);
 });
+
+it("TCF: cisplatină 100 mg/m² (NCCP 00323) separat de 75 mg/m² (NCCP 00315)", () => {
+  const row = (id: string) => at(id).map((q) => [q.drug.name, q.finalDose]);
+  // 5-FU: 1000 mg/m²/zi, zilele 1–4, ca în 00315
+  expect(row("00323a").slice(0, 2)).toEqual([["Docetaxel", 127.5], ["Cisplatin", 170]]);
+  expect(row("00315a").slice(0, 2)).toEqual([["Docetaxel", 127.5], ["Cisplatin", 127.5]]);
+  expect(row("00323a")[2]).toEqual(row("00315a")[2]);
+  expect(cycleIntervalDays(reg("00323a"))).toBe(21);
+  expect(reg("00323a").cycles).toBe(3);
+  expect(at("00323a").filter((q) => q.doseAlert)).toEqual([]);
+});

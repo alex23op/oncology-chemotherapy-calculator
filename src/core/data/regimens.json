@@ -3656,6 +3656,103 @@
         }
       },
       {
+        "id": "00323a",
+        "name": "TCF Induction, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin",
+        "description": "Docetaxel 75 mg/m² + cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi × 4, apoi radioterapie + carboplatin AUC 1,5 săptămânal × 7 (NCCP 00323, TAX 324)",
+        "category": "neoadjuvant",
+        "lineOfTherapy": "first-line",
+        "schedule": "q21d × 3 cycles, then concurrent RT + Carboplatin",
+        "cycles": 3,
+        "drugs": [
+          {
+            "name": "Docetaxel",
+            "dosage": "75",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "chemotherapy",
+            "mechanismOfAction": "Taxane (microtubule stabilizer)",
+            "administrationDuration": "60 minutes",
+            "dilution": "NaCl 0,9% 500 mL",
+            "monitoring": [
+              "CBC",
+              "LFTs",
+              "Fluid retention"
+            ]
+          },
+          {
+            "name": "Cisplatin",
+            "dosage": "100",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "chemotherapy",
+            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+            "administrationDuration": "2 ore",
+            "dilution": "1000 mL Normal saline 0.9%",
+            "monitoring": [
+              "CBC",
+              "Renal function",
+              "Hearing",
+              "Electrolytes"
+            ]
+          },
+          {
+            "name": "5-Fluorouracil",
+            "dosage": "1000",
+            "unit": "mg/m²/day",
+            "route": "IV",
+            "day": "Days 1-4",
+            "drugClass": "chemotherapy",
+            "mechanismOfAction": "Pyrimidine analog",
+            "administrationDuration": "24 hours CI",
+            "dilution": "1000 mL Normal saline 0.9%",
+            "monitoring": [
+              "CBC",
+              "Mucositis",
+              "DPD status"
+            ]
+          }
+        ],
+        "premedications": [
+          {
+            "name": "Dexamethasone",
+            "dosage": "8",
+            "unit": "mg",
+            "route": "PO",
+            "timing": "12h, 3h, and 1h before docetaxel",
+            "category": "corticosteroid",
+            "indication": "Prevention of hypersensitivity and fluid retention",
+            "isRequired": true,
+            "isStandard": true,
+            "administrationDuration": "PO"
+          },
+          {
+            "name": "Ondansetron",
+            "dosage": "8",
+            "unit": "mg",
+            "route": "IV",
+            "timing": "30 minutes before",
+            "category": "antiemetic",
+            "indication": "Prevention of nausea/vomiting",
+            "isRequired": true,
+            "isStandard": true,
+            "administrationDuration": "5 minutes"
+          }
+        ],
+        "eligibilityCriteria": {
+          "ecogStatus": [
+            0,
+            1
+          ],
+          "contraindications": [
+            "DPD deficiency",
+            "Severe renal impairment",
+            "Severe hepatic impairment"
+          ]
+        }
+      },
+      {
         "id": "00207b",
         "name": "Cetuximab + RT",
         "description": "Cetuximab loading dose + weekly maintenance with concurrent RT",
