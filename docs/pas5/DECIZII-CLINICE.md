@@ -466,3 +466,5 @@ Deciziile medicului:
   apalutamidă, nivolumab + ipilimumab renal (CheckMate 214), pembrolizumab + axitinib (KEYNOTE-426); gemcitabină 1000 + cisplatină 80 inducție
   (NCCP 00903), pembrolizumab perioperator (KEYNOTE-689), nivolumab 240 / 480 mg (NCCP 00483 / 00484).
 - `00696a` (paclitaxel + cetuximab): până la progresie, nu 6 cicluri (NCCP 00696).
+- `gyn-endometrial-durva-olaparib` (29.12.2026): endometru pMMR, durvalumab + chimioterapie × 6, apoi durvalumab 1500 mg la 28 de zile +
+  olaparib 300 mg de două ori pe zi (DUO-E). `hn-pembro-periop`: cisplatină 100 mg/m², confirmată de medic (29.12.2026).

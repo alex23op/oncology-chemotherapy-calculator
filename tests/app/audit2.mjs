@@ -770,6 +770,10 @@ const checks = {
     const d = await sheetFor(app.page, "gyn-ovarian-carbo-pld");
     check("GYNPLD: doxorubicină liposomală 30 mg/m² în glucoză", /Doxorubicină liposomală pegilată[\s\S]*30 mg\/m²[\s\S]*Glucoză 5%/.test(d) && /01\.01\.2027/.test(d), d.slice(0, 1500));
   },
+  async GYNDUOE(app) { // 29.12.2026
+    const d = await sheetFor(app.page, "gyn-endometrial-durva-olaparib", 7);
+    check("GYNDUOE: ciclul 7, durvalumab + olaparib de două ori pe zi", /Durvalumab\s+IV/.test(d) && /Olaparib\s+PO[\s\S]*300 mg/.test(d) && !/Carboplatină\s+IV/.test(d) && /01\.01\.2027/.test(d), d.slice(0, 1500));
+  },
   async HNPERIOP(app) {
     const d = await sheetFor(app.page, "hn-pembro-periop", 3);
     check("HNPERIOP: ciclul 3, pembrolizumab + cisplatină cu nota de risc", /Pembrolizumab\s+IV/.test(d) && /Cisplatină\s+IV/.test(d) && /risc înalt/.test(d) && /din 17/.test(d), d.slice(0, 1500));

@@ -6126,7 +6126,7 @@
       },
       {
         "id": "gyn-endometrial-durvalumab",
-        "name": "Durvalumab + Carboplatin + Paclitaxel",
+        "name": "Durvalumab + Carboplatin + Paclitaxel (dMMR)",
         "subtype": "Endometrial Cancer",
         "category": "advanced",
         "lineOfTherapy": "first-line",
@@ -6206,6 +6206,99 @@
               }
             ],
             "note": "Durvalumab 1500 mg la 28 de zile, până la progresie (DUO-E)"
+          }
+        ]
+      },
+      {
+        "id": "gyn-endometrial-durva-olaparib",
+        "name": "Durvalumab + Carboplatin + Paclitaxel → Durvalumab + Olaparib (pMMR)",
+        "subtype": "Endometrial Cancer",
+        "category": "advanced",
+        "lineOfTherapy": "first-line",
+        "description": "Cancer endometrial avansat sau recidivat, pMMR, linia 1 (DUO-E)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Durvalumab",
+            "dosage": "1120",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "250 mL NaCl",
+            "weightDose": {
+              "upTo": 30,
+              "mgPerKg": 15,
+              "source": "RCP Imfinzi, 4.2"
+            }
+          },
+          {
+            "name": "Paclitaxel",
+            "dosage": "175",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "3 h",
+            "dilution": "NaCl 0,9% 500 mL",
+            "availableSolvents": [
+              "NS"
+            ],
+            "availableVolumes": [
+              500
+            ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
+          }
+        ],
+        "phases": [
+          {
+            "id": "inductie",
+            "label": "Durvalumab 1120 mg + chimioterapie",
+            "fromCycle": 1,
+            "toCycle": 6
+          },
+          {
+            "id": "intretinere",
+            "label": "Întreținere: durvalumab 1500 mg + olaparib",
+            "fromCycle": 7,
+            "cycleLength": 28,
+            "schedule": "Every 28 days",
+            "drugs": [
+              {
+                "name": "Durvalumab",
+                "dosage": "1500",
+                "unit": "mg",
+                "route": "IV",
+                "day": "Day 1",
+                "administrationDuration": "60 min",
+                "dilution": "250 mL NaCl",
+                "weightDose": {
+                  "upTo": 30,
+                  "mgPerKg": 20,
+                  "source": "RCP Imfinzi, 4.2"
+                }
+              },
+              {
+                "name": "Olaparib",
+                "dosage": "300",
+                "unit": "mg",
+                "route": "PO",
+                "day": "Twice daily",
+                "notes": "Cu sau fără alimente"
+              }
+            ],
+            "note": "Durvalumab 1500 mg la 28 de zile + olaparib 300 mg de două ori pe zi, până la progresie, dacă boala nu a progresat sub chimioterapie (DUO-E)"
           }
         ]
       },

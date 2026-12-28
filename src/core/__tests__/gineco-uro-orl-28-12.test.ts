@@ -18,6 +18,8 @@ const CASES: [string, number, number | undefined, [string, number, number[]?][]]
   ["gyn-ovarian-carbo-gem-bev", 7, 21, [["Bevacizumab", 1050]]],
   ["gyn-endometrial-durvalumab", 6, 21, [["Durvalumab", 1120], ["Paclitaxel", 297.5], ["Carboplatin", 625]]],
   ["gyn-endometrial-durvalumab", 7, 28, [["Durvalumab", 1500]]],
+  ["gyn-endometrial-durva-olaparib", 1, 21, [["Durvalumab", 1120], ["Paclitaxel", 297.5], ["Carboplatin", 625]]],
+  ["gyn-endometrial-durva-olaparib", 7, 28, [["Durvalumab", 1500], ["Olaparib", 300]]],
   ["gu-nivolumab-gc", 6, 21, [["Nivolumab", 360], ["Gemcitabine", 1700, [8]], ["Cisplatin", 119]]],
   ["gu-nivolumab-gc", 7, 28, [["Nivolumab", 480]]],
   ["gu-durvalumab-gc-periop", 4, 21, [["Durvalumab", 1500], ["Gemcitabine", 1700, [8]], ["Cisplatin", 119]]],

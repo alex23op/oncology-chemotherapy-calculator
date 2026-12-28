@@ -8848,5 +8848,11 @@
     "date": "2026-12-27",
     "reason": "Schemă nouă: nivolumab 480 mg la 28 de zile, cap și gât (NCCP 00484; decizia medicului, 28.12.2026).",
     "from": null
+  },
+  {
+    "id": "gyn-endometrial-durva-olaparib",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: durvalumab + carboplatină + paclitaxel, apoi durvalumab + olaparib, endometru pMMR (DUO-E; decizia medicului, 29.12.2026).",
+    "from": null
   }
 ]
