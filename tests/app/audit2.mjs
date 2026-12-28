@@ -746,6 +746,38 @@ const checks = {
     const zile = s.filter((x) => x.drugs?.length === 1 && /aclitaxel/.test(JSON.stringify(x.drugs)));
     check("SANNOI: KN-522, zilele 8 și 15 doar cu paclitaxel", zile.length === 2, s.map((x) => x.drugs?.length));
   },
+  async UROMVAC(app) { // 28.12.2026: MVAC la 14 zile, metotrexat ziua 1, restul ziua 2
+    const pg = app.page;
+    const d = await sheetFor(pg, "gu-ddmvac");
+    const s = await ls(pg, S_KEY);
+    const zi = (n) => (s.find((x) => (x.day || 1) === n)?.drugs || []).map((x) => x.name).join();
+    check("UROMVAC: ziua 1 și ziua 2", /^Meth?otrex[a-z]*$/.test(zi(1)) && /Vinblast.*Doxorub.*Cisplat/.test(zi(2)), [zi(1), zi(2)]);
+    check("UROMVAC: fișa", /Metotrexat/.test(d) && /18\.12\.2026/.test(d), d.slice(0, 1500));
+  },
+  async UROTIP(app) {
+    const d = await sheetFor(app.page, "gu-tip");
+    check("UROTIP: paclitaxel, cisplatină, mesna, ifosfamidă", /Paclitaxel[\s\S]*Cisplatină[\s\S]*Mesna[\s\S]*Ifosfamidă/i.test(d) && /din 4/.test(d), d.slice(0, 1800));
+  },
+  async URONIAGARA(app) {
+    const d = await sheetFor(app.page, "gu-durvalumab-gc-periop", 5);
+    check("URONIAGARA: ciclul 5, doar durvalumab, la 28 de zile", /Durvalumab\s+IV/.test(d) && !/Cisplatină\s+IV/.test(d) && /01\.01\.2027/.test(d), d.slice(0, 1200));
+  },
+  async UROABI(app) {
+    const d = await sheetFor(app.page, "gu-abiraterone-mcrpc");
+    check("UROABI: abirateronă 1000 mg + prednison 10 mg", /Abirateronă[\s\S]*1000 mg[\s\S]*Prednison[\s\S]*10 mg/.test(d) && !/999|undefined|NaN/.test(d), d.slice(0, 1500));
+  },
+  async GYNPLD(app) {
+    const d = await sheetFor(app.page, "gyn-ovarian-carbo-pld");
+    check("GYNPLD: doxorubicină liposomală 30 mg/m² în glucoză", /Doxorubicină liposomală pegilată[\s\S]*30 mg\/m²[\s\S]*Glucoză 5%/.test(d) && /01\.01\.2027/.test(d), d.slice(0, 1500));
+  },
+  async HNPERIOP(app) {
+    const d = await sheetFor(app.page, "hn-pembro-periop", 3);
+    check("HNPERIOP: ciclul 3, pembrolizumab + cisplatină cu nota de risc", /Pembrolizumab\s+IV/.test(d) && /Cisplatină\s+IV/.test(d) && /risc înalt/.test(d) && /din 17/.test(d), d.slice(0, 1500));
+  },
+  async HNPACCET(app) {
+    const d = await sheetFor(app.page, "00696a", 8);
+    check("HNPACCET: ciclul 8, fără număr maxim", /CICLUL\s+8\s+DATE PACIENT/i.test(d), d.slice(0, 500));
+  },
   async GIRAINBOW(app) { // 28.12.2026: RAINBOW; ciclul fără „din 999”
     const pg = app.page;
     const d = await sheetFor(pg, "gi-gastric-rainbow");

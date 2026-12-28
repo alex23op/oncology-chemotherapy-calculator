@@ -4921,13 +4921,61 @@
         }
       },
       {
+        "id": "hn-gp-induction",
+        "name": "Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction)",
+        "category": "neoadjuvant",
+        "description": "Cancer nazofaringian local avansat, inducție înainte de radiochimioterapie (NCCP 00903)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 3,
+        "drugs": [
+          {
+            "name": "Gemcitabine",
+            "dosage": "1000",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1, 8",
+            "drugClass": "chemotherapy",
+            "mechanismOfAction": "Pyrimidine analog",
+            "administrationDuration": "30 minutes",
+            "dilution": "250 mL Normal saline 0.9%",
+            "monitoring": [
+              "CBC",
+              "LFTs",
+              "Pulmonary function"
+            ],
+            "extraDays": [
+              8
+            ]
+          },
+          {
+            "name": "Cisplatin",
+            "dosage": "80",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "chemotherapy",
+            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+            "administrationDuration": "60 minutes",
+            "dilution": "1000 mL Normal saline 0.9%",
+            "monitoring": [
+              "CBC",
+              "Renal function",
+              "Hearing",
+              "Electrolytes"
+            ],
+            "notes": "Pre/post-hydration required"
+          }
+        ]
+      },
+      {
         "id": "00696a",
         "name": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
         "description": "Weekly paclitaxel with biweekly cetuximab, q28d cycles",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
         "schedule": "q28d cycles",
-        "cycles": 6,
+        "cycles": 999,
         "drugs": [
           {
             "name": "Paclitaxel",
@@ -5115,6 +5163,114 @@
             "Severe immunodeficiency"
           ]
         }
+      },
+      {
+        "id": "hn-pembro-periop",
+        "name": "Pembrolizumab (Perioperative) ± Cisplatin + RT",
+        "category": "neoadjuvant",
+        "description": "Carcinom scuamos rezecabil, local avansat, PD-L1 CPS ≥1: 2 cicluri înainte de operație, 15 după (KEYNOTE-689)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 17,
+        "drugs": [
+          {
+            "name": "Pembrolizumab",
+            "dosage": "200",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "30 min",
+            "dilution": "100 mL NaCl"
+          },
+          {
+            "name": "Cisplatin",
+            "dosage": "100",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "chemotherapy",
+            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+            "administrationDuration": "60 minutes",
+            "dilution": "1000 mL Normal saline 0.9%",
+            "monitoring": [
+              "CBC",
+              "Renal function",
+              "Hearing",
+              "Electrolytes"
+            ],
+            "notes": "Doar la risc înalt: margini sub 1 mm sau extensie extranodală. Altfel nu se administrează"
+          }
+        ],
+        "phases": [
+          {
+            "id": "neoadjuvant",
+            "label": "Neoadjuvant: pembrolizumab",
+            "fromCycle": 1,
+            "toCycle": 2,
+            "use": [
+              0
+            ]
+          },
+          {
+            "id": "adjuvant-rt",
+            "label": "Adjuvant: pembrolizumab + radioterapie ± cisplatină",
+            "fromCycle": 3,
+            "toCycle": 5
+          },
+          {
+            "id": "intretinere",
+            "label": "Adjuvant: pembrolizumab",
+            "fromCycle": 6,
+            "toCycle": 17,
+            "use": [
+              0
+            ],
+            "note": "Pembrolizumab 200 mg la 21 de zile, 12 cicluri (KEYNOTE-689)"
+          }
+        ]
+      },
+      {
+        "id": "hn-nivolumab-240",
+        "name": "Nivolumab 240 mg monotherapy",
+        "category": "metastatic",
+        "lineOfTherapy": "second-line",
+        "description": "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00483, RCP Opdivo)",
+        "schedule": "Every 14 days",
+        "cycleLength": 14,
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Nivolumab",
+            "dosage": "240",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "30 min",
+            "dilution": "100 mL NaCl"
+          }
+        ]
+      },
+      {
+        "id": "hn-nivolumab-480",
+        "name": "Nivolumab 480 mg monotherapy",
+        "category": "metastatic",
+        "lineOfTherapy": "second-line",
+        "description": "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00484)",
+        "schedule": "Every 28 days",
+        "cycleLength": 28,
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Nivolumab",
+            "dosage": "480",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "30 min",
+            "dilution": "100 mL NaCl",
+            "notes": "RCP Opdivo menționează pentru cap și gât 240 mg la 14 zile"
+          }
+        ]
       },
       {
         "id": "00705a",
@@ -5969,6 +6125,91 @@
         ]
       },
       {
+        "id": "gyn-endometrial-durvalumab",
+        "name": "Durvalumab + Carboplatin + Paclitaxel",
+        "subtype": "Endometrial Cancer",
+        "category": "advanced",
+        "lineOfTherapy": "first-line",
+        "description": "Cancer endometrial avansat sau recidivat, dMMR, linia 1 (DUO-E)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Durvalumab",
+            "dosage": "1120",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "250 mL NaCl",
+            "weightDose": {
+              "upTo": 30,
+              "mgPerKg": 15,
+              "source": "RCP Imfinzi, 4.2"
+            }
+          },
+          {
+            "name": "Paclitaxel",
+            "dosage": "175",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "3 h",
+            "dilution": "NaCl 0,9% 500 mL",
+            "availableSolvents": [
+              "NS"
+            ],
+            "availableVolumes": [
+              500
+            ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
+          }
+        ],
+        "phases": [
+          {
+            "id": "inductie",
+            "label": "Durvalumab 1120 mg + chimioterapie",
+            "fromCycle": 1,
+            "toCycle": 6
+          },
+          {
+            "id": "intretinere",
+            "label": "Întreținere: durvalumab 1500 mg",
+            "fromCycle": 7,
+            "cycleLength": 28,
+            "schedule": "Every 28 days",
+            "drugs": [
+              {
+                "name": "Durvalumab",
+                "dosage": "1500",
+                "unit": "mg",
+                "route": "IV",
+                "day": "Day 1",
+                "administrationDuration": "60 min",
+                "dilution": "250 mL NaCl",
+                "weightDose": {
+                  "upTo": 30,
+                  "mgPerKg": 20,
+                  "source": "RCP Imfinzi, 4.2"
+                }
+              }
+            ],
+            "note": "Durvalumab 1500 mg la 28 de zile, până la progresie (DUO-E)"
+          }
+        ]
+      },
+      {
         "id": "nccn-endometrial-002",
         "name": "Pembrolizumab + Carboplatin + Paclitaxel",
         "category": "advanced",
@@ -6450,6 +6691,110 @@
         "subtype": "Ovarian Cancer"
       },
       {
+        "id": "gyn-ovarian-carbo-pld",
+        "name": "Carboplatin (AUC5) + Pegylated Liposomal Doxorubicin 30 mg/m²",
+        "subtype": "Ovarian Cancer",
+        "category": "advanced",
+        "description": "Cancer ovarian recidivat, sensibil la platină (NCCP 00624)",
+        "schedule": "Every 28 days",
+        "cycleLength": 28,
+        "cycles": 6,
+        "drugs": [
+          {
+            "name": "Pegylated Liposomal Doxorubicin",
+            "dosage": "30",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "250 mL Glucose 5%",
+            "availableSolvents": [
+              "D5W"
+            ],
+            "availableVolumes": [
+              250,
+              500
+            ],
+            "notes": "250 mL sub 90 mg, 500 mL de la 90 mg. Prima administrare: cel mult 1 mg/min"
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC5",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gyn-ovarian-carbo-gem-bev",
+        "name": "Bevacizumab + Gemcitabine + Carboplatin (AUC4)",
+        "subtype": "Ovarian Cancer",
+        "category": "advanced",
+        "description": "Cancer ovarian, prima recidivă, sensibil la platină (NCCP 00499)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Bevacizumab",
+            "dosage": "15",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "90 min (first dose), then 60 min, then 30 min",
+            "dilution": "100 mL NaCl",
+            "availableVolumes": [
+              100,
+              250
+            ]
+          },
+          {
+            "name": "Gemcitabine",
+            "dosage": "1000",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1, 8",
+            "administrationDuration": "30 min",
+            "extraDays": [
+              8
+            ]
+          },
+          {
+            "name": "Carboplatin",
+            "dosage": "AUC4",
+            "unit": "AUC",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "availableSolvents": [
+              "D5W"
+            ]
+          }
+        ],
+        "phases": [
+          {
+            "id": "inductie",
+            "label": "Bevacizumab + gemcitabină + carboplatină",
+            "fromCycle": 1,
+            "toCycle": 6
+          },
+          {
+            "id": "intretinere",
+            "label": "Întreținere: bevacizumab",
+            "fromCycle": 7,
+            "use": [
+              0
+            ],
+            "note": "Bevacizumab 15 mg/kg la 21 de zile, până la progresie (NCCP 00499; chimioterapia poate continua până la 10 cicluri)"
+          }
+        ]
+      },
+      {
         "id": "nccn-ovarian-001",
         "name": "Carboplatin + Paclitaxel + Bevacizumab",
         "category": "advanced",
@@ -6805,6 +7150,205 @@
         ]
       },
       {
+        "id": "gu-nivolumab-gc",
+        "name": "Nivolumab + Gemcitabine + Cisplatin",
+        "subtype": "Urothelial",
+        "category": "metastatic",
+        "lineOfTherapy": "first-line",
+        "description": "Carcinom urotelial nerezecabil sau metastatic, linia 1 (CheckMate 901, RCP Opdivo)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Nivolumab",
+            "dosage": "360",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "30 min",
+            "dilution": "100 mL NaCl"
+          },
+          {
+            "name": "Gemcitabine",
+            "dosage": "1000",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1, 8",
+            "administrationDuration": "30 min",
+            "dilution": "250 mL NaCl",
+            "extraDays": [
+              8
+            ]
+          },
+          {
+            "name": "Cisplatin",
+            "dosage": "70",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "2 h",
+            "dilution": "1000 mL NaCl",
+            "notes": "Pre/post-hydration required"
+          }
+        ],
+        "phases": [
+          {
+            "id": "inductie",
+            "label": "Nivolumab 360 mg + gemcitabină + cisplatină",
+            "fromCycle": 1,
+            "toCycle": 6
+          },
+          {
+            "id": "intretinere",
+            "label": "Întreținere: nivolumab 480 mg",
+            "fromCycle": 7,
+            "cycleLength": 28,
+            "schedule": "Every 28 days",
+            "drugs": [
+              {
+                "name": "Nivolumab",
+                "dosage": "480",
+                "unit": "mg",
+                "route": "IV",
+                "day": "Day 1",
+                "administrationDuration": "30 min",
+                "dilution": "100 mL NaCl",
+                "notes": "Alternativă în RCP: 240 mg la 14 zile"
+              }
+            ],
+            "note": "Nivolumab 480 mg la 28 de zile, până la cel mult 24 de luni (RCP Opdivo)"
+          }
+        ]
+      },
+      {
+        "id": "gu-durvalumab-gc-periop",
+        "name": "Durvalumab + Gemcitabine + Cisplatin (Perioperative)",
+        "subtype": "Urothelial",
+        "category": "neoadjuvant",
+        "description": "Cancer de vezică invaziv muscular: 4 cicluri înainte de cistectomie, apoi durvalumab, 8 cicluri (NIAGARA)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 12,
+        "drugs": [
+          {
+            "name": "Durvalumab",
+            "dosage": "1500",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "60 min",
+            "dilution": "250 mL NaCl",
+            "weightDose": {
+              "upTo": 30,
+              "mgPerKg": 20,
+              "source": "RCP Imfinzi, 4.2"
+            }
+          },
+          {
+            "name": "Gemcitabine",
+            "dosage": "1000",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1, 8",
+            "administrationDuration": "30 min",
+            "dilution": "250 mL NaCl",
+            "extraDays": [
+              8
+            ]
+          },
+          {
+            "name": "Cisplatin",
+            "dosage": "70",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "2 h",
+            "dilution": "1000 mL NaCl",
+            "notes": "Pre/post-hydration required"
+          }
+        ],
+        "phases": [
+          {
+            "id": "neoadjuvant",
+            "label": "Neoadjuvant: durvalumab + gemcitabină + cisplatină",
+            "fromCycle": 1,
+            "toCycle": 4
+          },
+          {
+            "id": "adjuvant",
+            "label": "Adjuvant, după cistectomie: durvalumab",
+            "fromCycle": 5,
+            "toCycle": 12,
+            "use": [
+              0
+            ],
+            "cycleLength": 28,
+            "schedule": "Every 28 days",
+            "note": "Durvalumab 1500 mg la 28 de zile, 8 cicluri după cistectomie (NIAGARA)"
+          }
+        ]
+      },
+      {
+        "id": "gu-ddmvac",
+        "name": "Dose-Dense MVAC (14 days)",
+        "subtype": "Urothelial",
+        "category": "advanced",
+        "description": "Carcinom urotelial: neoadjuvant 4 cicluri, avansat până la 6 (NCCP 00333)",
+        "schedule": "Every 14 days",
+        "cycleLength": 14,
+        "cycles": 6,
+        "drugs": [
+          {
+            "name": "Methotrexate",
+            "dosage": "30",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "Bolus IV"
+          },
+          {
+            "name": "Vinblastine",
+            "dosage": "3",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 2",
+            "administrationDuration": "15 min",
+            "dilution": "50 mL NaCl",
+            "skipDay1": true,
+            "extraDays": [
+              2
+            ]
+          },
+          {
+            "name": "Doxorubicin",
+            "dosage": "30",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 2",
+            "administrationDuration": "Bolus IV",
+            "skipDay1": true,
+            "extraDays": [
+              2
+            ]
+          },
+          {
+            "name": "Cisplatin",
+            "dosage": "70",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 2",
+            "administrationDuration": "60 min",
+            "dilution": "500 mL NaCl",
+            "skipDay1": true,
+            "extraDays": [
+              2
+            ],
+            "notes": "Pre/posthidratare. G-CSF în zilele 3–7 ale fiecărui ciclu"
+          }
+        ]
+      },
+      {
         "id": "gu-002",
         "name": "Carboplatin AUC4.5 + Gemcitabine 1000 mg/m²",
         "subtype": "Urothelial",
@@ -7079,6 +7623,61 @@
         ]
       },
       {
+        "id": "gu-tip",
+        "name": "TIP (Paclitaxel + Ifosfamide + Cisplatin)",
+        "subtype": "Germ Cell Tumours",
+        "category": "advanced",
+        "description": "Tumori germinale recidivate sau refractare (NCCP 00602)",
+        "schedule": "Days 1-5 every 21 days",
+        "cycleLength": 21,
+        "cycles": 4,
+        "drugs": [
+          {
+            "name": "Paclitaxel",
+            "dosage": "175",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "3 h",
+            "dilution": "NaCl 0,9% 500 mL",
+            "availableSolvents": [
+              "NS"
+            ],
+            "availableVolumes": [
+              500
+            ]
+          },
+          {
+            "name": "Cisplatin",
+            "dosage": "20",
+            "unit": "mg/m²/day",
+            "route": "IV",
+            "day": "Days 1-5",
+            "administrationDuration": "1 h",
+            "dilution": "1000 mL NaCl",
+            "notes": "Pre/post-hydration required"
+          },
+          {
+            "name": "Mesna",
+            "dosage": "400",
+            "unit": "mg/m²",
+            "route": "IV",
+            "day": "Days 1-5",
+            "notes": "Imediat înainte de ifosfamidă și la 4 și 8 ore după terminarea ei (câte 400 mg/m²)"
+          },
+          {
+            "name": "Ifosfamide",
+            "dosage": "1200",
+            "unit": "mg/m²/day",
+            "route": "IV",
+            "day": "Days 1-5",
+            "administrationDuration": "2 h",
+            "dilution": "1000 mL NaCl",
+            "notes": "Cu mesna (vezi mesna, mai sus). G-CSF din ziua 6"
+          }
+        ]
+      },
+      {
         "id": "gu-201",
         "name": "Docetaxel 75 mg/m² + Prednisone",
         "subtype": "Prostate Cancer",
@@ -7180,6 +7779,96 @@
             "day": "Every 12 weeks",
             "notes": "LHRH agonist",
             "everyNthCycle": 4
+          }
+        ]
+      },
+      {
+        "id": "gu-abiraterone-mhspc",
+        "name": "Abiraterone + Prednisone 5 mg (mHSPC)",
+        "subtype": "Prostate Cancer",
+        "category": "metastatic",
+        "description": "Cancer de prostată metastatic hormonosensibil, risc înalt, cu ADT (RCP abirateronă)",
+        "schedule": "Continuous",
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Abiraterone",
+            "dosage": "1000",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Daily",
+            "notes": "Pe stomacul gol. Împreună cu ADT (analog LHRH) sau după orhiectomie"
+          },
+          {
+            "name": "Prednisone",
+            "dosage": "5",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Daily"
+          }
+        ]
+      },
+      {
+        "id": "gu-abiraterone-mcrpc",
+        "name": "Abiraterone + Prednisone 10 mg (mCRPC)",
+        "subtype": "Prostate Cancer",
+        "category": "metastatic",
+        "description": "Cancer de prostată metastatic rezistent la castrare (RCP abirateronă)",
+        "schedule": "Continuous",
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Abiraterone",
+            "dosage": "1000",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Daily",
+            "notes": "Pe stomacul gol. Împreună cu ADT (analog LHRH) sau după orhiectomie"
+          },
+          {
+            "name": "Prednisone",
+            "dosage": "10",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Daily"
+          }
+        ]
+      },
+      {
+        "id": "gu-enzalutamide",
+        "name": "Enzalutamide",
+        "subtype": "Prostate Cancer",
+        "category": "metastatic",
+        "description": "Cancer de prostată metastatic hormonosensibil sau rezistent la castrare (RCP Xtandi)",
+        "schedule": "Continuous",
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Enzalutamide",
+            "dosage": "160",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Daily",
+            "notes": "Împreună cu ADT (analog LHRH) sau după orhiectomie"
+          }
+        ]
+      },
+      {
+        "id": "gu-apalutamide",
+        "name": "Apalutamide",
+        "subtype": "Prostate Cancer",
+        "category": "metastatic",
+        "description": "Cancer de prostată metastatic hormonosensibil sau nemetastatic rezistent la castrare, risc înalt (RCP Erleada)",
+        "schedule": "Continuous",
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Apalutamide",
+            "dosage": "240",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Daily",
+            "notes": "Împreună cu ADT (analog LHRH) sau după orhiectomie"
           }
         ]
       },
@@ -7342,6 +8031,101 @@
             "unit": "mg",
             "route": "PO",
             "day": "Daily"
+          }
+        ]
+      },
+      {
+        "id": "gu-nivo-ipi-rcc",
+        "name": "Nivolumab + Ipilimumab",
+        "subtype": "Renal Cell Carcinoma",
+        "category": "advanced",
+        "lineOfTherapy": "first-line",
+        "description": "Carcinom renal avansat, risc intermediar/rezervat, linia 1 (CheckMate 214, RCP Opdivo)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Nivolumab",
+            "dosage": "3",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "30 min"
+          },
+          {
+            "name": "Ipilimumab",
+            "dosage": "1",
+            "unit": "mg/kg",
+            "route": "IV",
+            "day": "Day 1",
+            "drugClass": "immunotherapy",
+            "administrationDuration": "30 min",
+            "dilution": "250 mL NaCl",
+            "availableVolumes": [
+              250,
+              100,
+              50
+            ],
+            "printDefaultVolume": true,
+            "notes": "Doar primele 4 cicluri; apoi nivolumab 240 mg la 2 săptămâni"
+          }
+        ],
+        "phases": [
+          {
+            "id": "inductie",
+            "label": "Nivolumab 3 mg/kg + ipilimumab",
+            "fromCycle": 1,
+            "toCycle": 4
+          },
+          {
+            "id": "intretinere",
+            "label": "Întreținere: nivolumab 240 mg",
+            "fromCycle": 5,
+            "cycleLength": 14,
+            "schedule": "Every 14 days",
+            "drugs": [
+              {
+                "name": "Nivolumab",
+                "dosage": "240",
+                "unit": "mg",
+                "route": "IV",
+                "day": "Day 1",
+                "administrationDuration": "30 min",
+                "dilution": "100 mL NaCl"
+              }
+            ],
+            "note": "Nivolumab 240 mg la 14 zile, până la progresie; prima doză la 3 săptămâni după ultima doză combinată (RCP Opdivo)"
+          }
+        ]
+      },
+      {
+        "id": "gu-pembro-axitinib",
+        "name": "Pembrolizumab + Axitinib",
+        "subtype": "Renal Cell Carcinoma",
+        "category": "advanced",
+        "lineOfTherapy": "first-line",
+        "description": "Carcinom renal avansat, linia 1 (KEYNOTE-426)",
+        "schedule": "Every 21 days",
+        "cycleLength": 21,
+        "cycles": 999,
+        "drugs": [
+          {
+            "name": "Pembrolizumab",
+            "dosage": "200",
+            "unit": "mg",
+            "route": "IV",
+            "day": "Day 1",
+            "administrationDuration": "30 min",
+            "dilution": "100 mL NaCl",
+            "notes": "Pembrolizumab maximum 2 ani (KEYNOTE-426)"
+          },
+          {
+            "name": "Axitinib",
+            "dosage": "5",
+            "unit": "mg",
+            "route": "PO",
+            "day": "Twice daily"
           }
         ]
       },

@@ -76,6 +76,11 @@ Scheme modificate (27.12.2026)
 - Nivolumab 240 mg + ipilimumab (colorectal): eticheta „Linia 1”.
 - Schemă nouă: nivolumab 3 mg/kg + ipilimumab, apoi nivolumab 240 mg la 14 zile (colorectal dMMR/MSI-H,
   după fluoropirimidină).
+- 17 scheme noi: ginecologic (carboplatină + doxorubicină liposomală, carboplatină + gemcitabină + bevacizumab,
+  durvalumab + carboplatină + paclitaxel), urologic (nivolumab sau durvalumab cu gemcitabină + cisplatină, MVAC
+  la 14 zile, TIP, abirateronă, enzalutamidă, apalutamidă, nivolumab + ipilimumab, pembrolizumab + axitinib),
+  cap și gât (nivolumab, gemcitabină + cisplatină inducție, pembrolizumab perioperator).
+- Paclitaxel + cetuximab (cap și gât) continuă până la progresie, nu 6 cicluri.
 - Digestiv, scheme noi: trastuzumab + cisplatină + capecitabină (gastric HER2+), ramucirumab + paclitaxel
   (gastric, linia 2) și FOLFIRINOX modificat adjuvant (pancreas).
 - La schemele fără număr fix de cicluri, fișa arată doar ciclul curent, fără „din 999”.

@@ -39,6 +39,10 @@
   },
   "drugs": [
     {
+      "drugName": "Pegylated Liposomal Doxorubicin",
+      "riskLevel": "low"
+    },
+    {
       "drugName": "Cisplatin",
       "riskLevel": "high",
       "doseDependency": {
@@ -430,6 +434,14 @@
     {
       "drugName": "Tremelimumab",
       "riskLevel": "minimal"
+    },
+    {
+      "drugName": "Abiraterone",
+      "riskLevel": "low"
+    },
+    {
+      "drugName": "Apalutamide",
+      "riskLevel": "low"
     }
   ]
 }

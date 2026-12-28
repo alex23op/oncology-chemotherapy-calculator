@@ -975,7 +975,7 @@
   {
     "id": "00696a",
     "date": "2026-12-05",
-    "reason": "Cetuximab 500 mg/m² în zilele 1 și 15 (echivalentul administrării la 14 zile), fără doză de încărcare. Zilele 8 (paclitaxel) și 15 (paclitaxel + cetuximab): fișe separate și vizite propuse în programator.",
+    "reason": "Cetuximab 500 mg/m² în zilele 1 și 15 (echivalentul administrării la 14 zile), fără doză de încărcare. Zilele 8 (paclitaxel) și 15 (paclitaxel + cetuximab): fișe separate și vizite propuse în programator. Până la progresie, nu 6 cicluri (NCCP 00696; decizia medicului, 28.12.2026).",
     "from": {
       "id": "00696a",
       "name": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
@@ -8745,6 +8745,108 @@
     "id": "gi-pancreas-mfolfirinox-adj",
     "date": "2026-12-27",
     "reason": "Schemă nouă: FOLFIRINOX modificat, adjuvant în cancerul pancreatic (NCCP 00515; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gyn-ovarian-carbo-pld",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: carboplatină + doxorubicină liposomală pegilată (NCCP 00624; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gyn-ovarian-carbo-gem-bev",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: bevacizumab + gemcitabină + carboplatină AUC 4 (NCCP 00499; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gyn-endometrial-durvalumab",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: durvalumab + carboplatină + paclitaxel, endometru (DUO-E; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-nivolumab-gc",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: nivolumab + gemcitabină + cisplatină (CheckMate 901; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-durvalumab-gc-periop",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: durvalumab + gemcitabină + cisplatină, perioperator (NIAGARA; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-ddmvac",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: MVAC la 14 zile (NCCP 00333; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-tip",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: TIP (NCCP 00602; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-abiraterone-mhspc",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: abirateronă + prednison 5 mg, mHSPC (RCP; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-abiraterone-mcrpc",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: abirateronă + prednison 10 mg, mCRPC (RCP; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-enzalutamide",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: enzalutamidă (RCP Xtandi; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-apalutamide",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: apalutamidă (RCP Erleada; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-nivo-ipi-rcc",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: nivolumab 3 mg/kg + ipilimumab 1 mg/kg, renal (CheckMate 214; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gu-pembro-axitinib",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: pembrolizumab + axitinib (KEYNOTE-426; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "hn-gp-induction",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: gemcitabină 1000 + cisplatină 80, inducție nazofaringe (NCCP 00903; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "hn-pembro-periop",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: pembrolizumab perioperator (KEYNOTE-689; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "hn-nivolumab-240",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: nivolumab 240 mg la 14 zile, cap și gât (NCCP 00483; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "hn-nivolumab-480",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: nivolumab 480 mg la 28 de zile, cap și gât (NCCP 00484; decizia medicului, 28.12.2026).",
     "from": null
   }
 ]

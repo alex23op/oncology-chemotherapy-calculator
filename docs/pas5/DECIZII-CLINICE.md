@@ -460,3 +460,9 @@ Deciziile medicului:
   `gi-gastric-rainbow` (ramucirumab 8 mg/kg zilele 1, 15 + paclitaxel 80 zilele 1, 8, 15, la 28 de zile), `gi-pancreas-mfolfirinox-adj`
   (NCCP 00515, fără bolus, 12 cicluri). `gi-colorectal-058`: descriere actualizată (BREAKWATER, aprobat în UE).
 - **Cicluri fără număr fix** (999 în date): fișa, Word-ul, detaliile și programatorul nu mai arată „din 999”.
+- **Ginecologic, urologic, cap și gât: 17 scheme noi** (28.12.2026): carboplatină + doxorubicină liposomală pegilată (NCCP 00624), bevacizumab +
+  gemcitabină + carboplatină AUC 4 (NCCP 00499), durvalumab + carboplatină + paclitaxel la endometru dMMR (DUO-E); nivolumab + GC (CheckMate 901),
+  durvalumab + GC perioperator (NIAGARA), MVAC la 14 zile (NCCP 00333), TIP (NCCP 00602), abirateronă + prednison 5 / 10 mg, enzalutamidă,
+  apalutamidă, nivolumab + ipilimumab renal (CheckMate 214), pembrolizumab + axitinib (KEYNOTE-426); gemcitabină 1000 + cisplatină 80 inducție
+  (NCCP 00903), pembrolizumab perioperator (KEYNOTE-689), nivolumab 240 / 480 mg (NCCP 00483 / 00484).
+- `00696a` (paclitaxel + cetuximab): până la progresie, nu 6 cicluri (NCCP 00696).

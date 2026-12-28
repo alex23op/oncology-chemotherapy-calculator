@@ -118,7 +118,8 @@
     "≥ 2 h (ritm crescut treptat)": "≥ 2 h (ritm crescut treptat)",
     "Bolus": "Bolus",
     "48 h (doza totală, infuzor)": "48 h (doza totală, infuzor)",
-    "24 h infusion": "Perfuzie de 24 de ore"
+    "24 h infusion": "Perfuzie de 24 de ore",
+    "Bolus IV": "Bolus IV"
   },
   "dilutions": {
     "NaCl 0,9% 500 mL": "NaCl 0,9% 500 mL",
@@ -457,7 +458,17 @@
     "Alternativă în KEYNOTE-522: AUC 1,5 săptămânal, zilele 1, 8 și 15": "Alternativă în KEYNOTE-522: AUC 1,5 săptămânal, zilele 1, 8 și 15",
     "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²": "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²",
     "Cel mult 12 luni. Alternativă în RCP: 10 mg/kg la 14 zile": "Cel mult 12 luni. Alternativă în RCP: 10 mg/kg la 14 zile",
-    "Cel mult 24 de luni": "Cel mult 24 de luni"
+    "Cel mult 24 de luni": "Cel mult 24 de luni",
+    "250 mL sub 90 mg, 500 mL de la 90 mg. Prima administrare: cel mult 1 mg/min": "250 mL sub 90 mg, 500 mL de la 90 mg. Prima administrare: cel mult 1 mg/min",
+    "Alternativă în RCP: 240 mg la 14 zile": "Alternativă în RCP: 240 mg la 14 zile",
+    "Pre/posthidratare. G-CSF în zilele 3–7 ale fiecărui ciclu": "Pre/posthidratare. G-CSF în zilele 3–7 ale fiecărui ciclu",
+    "Imediat înainte de ifosfamidă și la 4 și 8 ore după terminarea ei (câte 400 mg/m²)": "Imediat înainte de ifosfamidă și la 4 și 8 ore după terminarea ei (câte 400 mg/m²)",
+    "Cu mesna (vezi mesna, mai sus). G-CSF din ziua 6": "Cu mesna (vezi mesna, mai sus). G-CSF din ziua 6",
+    "Pe stomacul gol. Împreună cu ADT (analog LHRH) sau după orhiectomie": "Pe stomacul gol. Împreună cu ADT (analog LHRH) sau după orhiectomie",
+    "Împreună cu ADT (analog LHRH) sau după orhiectomie": "Împreună cu ADT (analog LHRH) sau după orhiectomie",
+    "Pembrolizumab maximum 2 ani (KEYNOTE-426)": "Pembrolizumab maximum 2 ani (KEYNOTE-426)",
+    "Doar la risc înalt: margini sub 1 mm sau extensie extranodală. Altfel nu se administrează": "Doar la risc înalt: margini sub 1 mm sau extensie extranodală. Altfel nu se administrează",
+    "RCP Opdivo menționează pentru cap și gât 240 mg la 14 zile": "RCP Opdivo menționează pentru cap și gât 240 mg la 14 zile"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",
@@ -698,6 +709,23 @@
     "Encorafenib cu FOLFOX și cetuximab în cancer colorectal metastatic cu mutație BRAF V600E, linia 1 (BREAKWATER; aprobat în UE, iunie 2026)": "Encorafenib cu FOLFOX și cetuximab în cancer colorectal metastatic cu mutație BRAF V600E, linia 1 (BREAKWATER; aprobat în UE, iunie 2026)",
     "Adenocarcinom gastric/de joncțiune eso-gastrică metastatic HER2+, linia 1 (ToGA)": "Adenocarcinom gastric/de joncțiune eso-gastrică metastatic HER2+, linia 1 (ToGA)",
     "Adenocarcinom gastric/de joncțiune eso-gastrică avansat, după platină și fluoropirimidină (RAINBOW)": "Adenocarcinom gastric/de joncțiune eso-gastrică avansat, după platină și fluoropirimidină (RAINBOW)",
-    "Adenocarcinom ductal pancreatic, adjuvant după rezecție (NCCP 00515)": "Adenocarcinom ductal pancreatic, adjuvant după rezecție (NCCP 00515)"
+    "Adenocarcinom ductal pancreatic, adjuvant după rezecție (NCCP 00515)": "Adenocarcinom ductal pancreatic, adjuvant după rezecție (NCCP 00515)",
+    "Cancer ovarian recidivat, sensibil la platină (NCCP 00624)": "Cancer ovarian recidivat, sensibil la platină (NCCP 00624)",
+    "Cancer ovarian, prima recidivă, sensibil la platină (NCCP 00499)": "Cancer ovarian, prima recidivă, sensibil la platină (NCCP 00499)",
+    "Cancer endometrial avansat sau recidivat, dMMR, linia 1 (DUO-E)": "Cancer endometrial avansat sau recidivat, dMMR, linia 1 (DUO-E)",
+    "Carcinom urotelial nerezecabil sau metastatic, linia 1 (CheckMate 901, RCP Opdivo)": "Carcinom urotelial nerezecabil sau metastatic, linia 1 (CheckMate 901, RCP Opdivo)",
+    "Cancer de vezică invaziv muscular: 4 cicluri înainte de cistectomie, apoi durvalumab, 8 cicluri (NIAGARA)": "Cancer de vezică invaziv muscular: 4 cicluri înainte de cistectomie, apoi durvalumab, 8 cicluri (NIAGARA)",
+    "Carcinom urotelial: neoadjuvant 4 cicluri, avansat până la 6 (NCCP 00333)": "Carcinom urotelial: neoadjuvant 4 cicluri, avansat până la 6 (NCCP 00333)",
+    "Tumori germinale recidivate sau refractare (NCCP 00602)": "Tumori germinale recidivate sau refractare (NCCP 00602)",
+    "Cancer de prostată metastatic hormonosensibil, risc înalt, cu ADT (RCP abirateronă)": "Cancer de prostată metastatic hormonosensibil, risc înalt, cu ADT (RCP abirateronă)",
+    "Cancer de prostată metastatic rezistent la castrare (RCP abirateronă)": "Cancer de prostată metastatic rezistent la castrare (RCP abirateronă)",
+    "Cancer de prostată metastatic hormonosensibil sau rezistent la castrare (RCP Xtandi)": "Cancer de prostată metastatic hormonosensibil sau rezistent la castrare (RCP Xtandi)",
+    "Cancer de prostată metastatic hormonosensibil sau nemetastatic rezistent la castrare, risc înalt (RCP Erleada)": "Cancer de prostată metastatic hormonosensibil sau nemetastatic rezistent la castrare, risc înalt (RCP Erleada)",
+    "Carcinom renal avansat, risc intermediar/rezervat, linia 1 (CheckMate 214, RCP Opdivo)": "Carcinom renal avansat, risc intermediar/rezervat, linia 1 (CheckMate 214, RCP Opdivo)",
+    "Carcinom renal avansat, linia 1 (KEYNOTE-426)": "Carcinom renal avansat, linia 1 (KEYNOTE-426)",
+    "Cancer nazofaringian local avansat, inducție înainte de radiochimioterapie (NCCP 00903)": "Cancer nazofaringian local avansat, inducție înainte de radiochimioterapie (NCCP 00903)",
+    "Carcinom scuamos rezecabil, local avansat, PD-L1 CPS ≥1: 2 cicluri înainte de operație, 15 după (KEYNOTE-689)": "Carcinom scuamos rezecabil, local avansat, PD-L1 CPS ≥1: 2 cicluri înainte de operație, 15 după (KEYNOTE-689)",
+    "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00483, RCP Opdivo)": "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00483, RCP Opdivo)",
+    "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00484)": "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00484)"
   }
 }
