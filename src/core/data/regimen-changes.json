@@ -648,7 +648,7 @@
   {
     "id": "gi-colorectal-058",
     "date": "2026-12-05",
-    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Descriere: BREAKWATER, aprobat în UE pentru linia 1 (decizia medicului, 28.12.2026).",
     "from": {
       "id": "gi-colorectal-058",
       "name": "Encorafenib + FOLFOX + Cetuximab",
@@ -8727,6 +8727,24 @@
     "id": "lung-durvalumab-adriatic",
     "date": "2026-12-27",
     "reason": "Schemă nouă: durvalumab după radiochimioterapie, SCLC limitat (ADRIATIC, RCP Imfinzi 4.2; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gi-gastric-toga",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: trastuzumab + cisplatină + capecitabină, gastric HER2+ (ToGA; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gi-gastric-rainbow",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: ramucirumab + paclitaxel, gastric linia 2 (RAINBOW; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "gi-pancreas-mfolfirinox-adj",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: FOLFIRINOX modificat, adjuvant în cancerul pancreatic (NCCP 00515; decizia medicului, 28.12.2026).",
     "from": null
   }
 ]

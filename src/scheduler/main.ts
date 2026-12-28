@@ -1031,7 +1031,7 @@ fillPl();
 var piLast = "";
 function protInfo() {
   var r = CATL[$("pr").value], h = "";
-  if (r) h = "<b>Din calculator:</b> " + esc(r.sc) + (r.cy ? " \xB7 cicluri: " + esc(r.cy) : "") + (r.iv ? " \xB7 interval propus: " + r.iv + " zile" : "") + '<br><button type="button" id="oc">Deschide schema \xEEn calculator</button>';
+  if (r) h = "<b>Din calculator:</b> " + esc(r.sc) + (r.cy && +r.cy !== 999 ? " \xB7 cicluri: " + esc(r.cy) : "") + (r.iv ? " \xB7 interval propus: " + r.iv + " zile" : "") + '<br><button type="button" id="oc">Deschide schema \xEEn calculator</button>';
   if (h !== piLast) {
     piLast = h;
     $("pi").innerHTML = h;

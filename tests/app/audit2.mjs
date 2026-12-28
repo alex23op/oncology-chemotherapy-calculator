@@ -46,7 +46,8 @@ async function sheetFor(pg, id, cycle, pick, weight) {
   await go(pg, "#/?regimen=" + id);
   if (cycle) { await step(pg, "5."); await pg.fill("#cycle-number", String(cycle)); await wait(pg, 600); }
   await step(pg, "4.");
-  if (pick) { await pg.locator("main").getByText(pick).first().click(); await wait(pg, 300); }
+  if (typeof pick === "string") { await pg.locator("main").getByRole("button", { name: new RegExp(pick) }).first().click(); await wait(pg, 300); }
+  else if (pick) { await pg.locator("main").getByText(pick).first().click(); await wait(pg, 300); }
   await generate(pg);
   await step(pg, "6.");
   return pg.locator("#protocol-print").innerText();
@@ -744,6 +745,25 @@ const checks = {
     const s = await ls(pg, S_KEY);
     const zile = s.filter((x) => x.drugs?.length === 1 && /aclitaxel/.test(JSON.stringify(x.drugs)));
     check("SANNOI: KN-522, zilele 8 și 15 doar cu paclitaxel", zile.length === 2, s.map((x) => x.drugs?.length));
+  },
+  async GIRAINBOW(app) { // 28.12.2026: RAINBOW; ciclul fără „din 999”
+    const pg = app.page;
+    const d = await sheetFor(pg, "gi-gastric-rainbow");
+    const s = await ls(pg, S_KEY);
+    const zi = (n) => (s.find((x) => (x.day || 1) === n)?.drugs || []).map((x) => x.name);
+    check("GIRAINBOW: zilele 1, 8 și 15", zi(1).length === 2 && zi(8).length === 1 && zi(15).length === 2, [zi(1), zi(8), zi(15)]);
+    check("GIRAINBOW: fără „din 999” pe fișă", /CICLUL\s+1\s+DATE PACIENT/i.test(d) && !/999/.test(d), d.slice(0, 500));
+    await step(pg, "5.");
+    const m = await pg.locator("main").innerText();
+    check("GIRAINBOW: fără „999” la detalii", !/999/.test(m), m.slice(0, 800));
+  },
+  async GITOGA(app) {
+    const d = await sheetFor(app.page, "gi-gastric-toga", 7, "ntreținere");
+    check("GITOGA: ciclul 7, doar trastuzumab", /Trastuzumab\s+IV/.test(d) && !/Cisplatin\s+IV/.test(d) && /Faza 2 din 2/.test(d), d.slice(0, 1200));
+  },
+  async GIMFOLF(app) {
+    const d = await sheetFor(app.page, "gi-pancreas-mfolfirinox-adj");
+    check("GIMFOLF: irinotecan 150, fără bolus", /150 mg\/m²/.test(d) && (d.match(/Fluorouracil\s+IV/g) || []).length === 1 && /din 12/.test(d), d.slice(0, 1500));
   },
   async PLKN407(app) { // 28.12.2026: KEYNOTE-407
     const d = await sheetFor(app.page, "lung-kn407");

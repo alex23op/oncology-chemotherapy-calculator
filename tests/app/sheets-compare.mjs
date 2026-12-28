@@ -220,7 +220,10 @@ for (const g of golden) {
   // versiunii actuale pentru aceste medicamente nu se mai cere (se verifică în testele de doze)
   const limitNote = new RegExp(`(^|\\n)⚠ Doza finală de (${[...LIMIT_CHANGED].map(esc).join("|")}) \\([^)]*\\) depășește limita recomandată[^\\n]*`, "g");
   const dropLimit = (t) => t.replace(limitNote, "");
-  g.sheetText = dropLimit(g.sheetText);
+  // 28.12.2026: „din 999” (fără număr fix de cicluri) nu se mai afișează
+  g.sheetText = dropLimit(g.sheetText).replace(/\ndin 999(?=\n)/, "");
+  g.docx.paragraphs = g.docx.paragraphs.map((p) => p.replace(/ din 999$/, ""));
+  check(`${rid}: fără „din 999”`, !/din 999/.test(main + docx.sections.flat().join("\n")));
   g.docx.paragraphs = g.docx.paragraphs.filter((p) => !new RegExp(limitNote.source).test("\n" + p));
   const want = goldenWithTranslations(g.sheetText, reg);
   const got = backToEn(main);

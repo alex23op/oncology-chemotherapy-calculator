@@ -3,6 +3,9 @@
 import { TREATMENT_CATALOG as T } from "./data";
 import type { CancerType, Regimen } from "./types";
 
+/** Numărul de cicluri de afișat; 999 înseamnă „fără număr fix” și nu se arată (decizia medicului, 28.12.2026). */
+export const shownCycles = (cycles: unknown): string => (!cycles || Number(cycles) >= 999 ? "" : String(cycles));
+
 /** Days between cycles, from cycleLength or parsed from the schedule text; 0 when unknown. */
 export function cycleIntervalDays(r: Pick<Regimen, "cycleLength" | "schedule">): number {
   if (r.cycleLength) return r.cycleLength;

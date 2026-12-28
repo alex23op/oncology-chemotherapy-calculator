@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { cycleIntervalDays } from "@/core/catalog";
+import { cycleIntervalDays, shownCycles } from "@/core/catalog";
 import type { Regimen } from "@/core/types";
 import { usePersistence } from "../state/persistence";
 import SchedulerBox from "./doses/SchedulerBox";
@@ -154,7 +154,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
             onBlur={() => commitRef.current()}
             className="w-32"
           />
-          {t?.cycles && <p className="text-xs text-muted-foreground">Maximum: {t.cycles} cicluri</p>}
+          {shownCycles(t?.cycles) && <p className="text-xs text-muted-foreground">Maximum: {shownCycles(t?.cycles)} cicluri</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="treatment-date">{tr("doseCalculator.treatmentDateLabel")}</Label>
@@ -229,7 +229,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
                   <strong>Durata ciclu:</strong> {t.cycleLength} zile
                 </p>
               )}
-              {t.cycles && (
+              {shownCycles(t.cycles) && (
                 <p>
                   <strong>Cicluri totale:</strong> {t.cycles}
                 </p>

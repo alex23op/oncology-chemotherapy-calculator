@@ -456,3 +456,7 @@ Deciziile medicului:
 - **Plămân** (28.12.2026): `esmo-lung-001` (PAPILLON) are din ciclul 5 faza de întreținere amivantamab + pemetrexed; scheme noi `lung-kn407`
   (pembrolizumab 200 + paclitaxel 200 + carboplatină AUC 6 × 4, apoi pembrolizumab până la 35 de cicluri, NCCP 00579),
   `lung-durvalumab-pacific` (1500 mg la 28 de zile, cel mult 12 luni, PD-L1 ≥1%) și `lung-durvalumab-adriatic` (cel mult 24 de luni).
+- **Digestiv** (28.12.2026): `gi-gastric-toga` (trastuzumab 8→6 mg/kg + cisplatină 80 + capecitabină 1000 de două ori pe zi × 6, apoi trastuzumab),
+  `gi-gastric-rainbow` (ramucirumab 8 mg/kg zilele 1, 15 + paclitaxel 80 zilele 1, 8, 15, la 28 de zile), `gi-pancreas-mfolfirinox-adj`
+  (NCCP 00515, fără bolus, 12 cicluri). `gi-colorectal-058`: descriere actualizată (BREAKWATER, aprobat în UE).
+- **Cicluri fără număr fix** (999 în date): fișa, Word-ul, detaliile și programatorul nu mai arată „din 999”.

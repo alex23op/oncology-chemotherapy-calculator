@@ -3,6 +3,7 @@
 // Formatarea e cea din versiunea actuală (oncologie.html: _s, vT, bT, wT, Ji, xT, nm, CT, i7),
 // plus diferențele decise: numele medicamentelor în română (O16), textele clinice traduse
 // (ziua, durata) și fișele separate ale zilelor 8/15 (05.12.2026).
+import { shownCycles } from "./catalog";
 import { phaseLine } from "./phases";
 import { clinicalText, DRUG_LIMITS, drugDisplayName } from "./data";
 import { addDays } from "./proposal";
@@ -237,7 +238,7 @@ export function sheetViews(td: Any): SheetView[] {
   const base = {
     regimenName: String(reg.name ?? ""),
     cycle: String(p.cycleNumber ?? ""),
-    cycles: reg.cycles ? String(reg.cycles) : undefined,
+    cycles: shownCycles(reg.cycles) || undefined,
     clinicalNotes: String(td?.clinicalNotes || ""),
     nextCycleDate: p.nextCycleDate ? formatDate(p.nextCycleDate) : "",
   };
