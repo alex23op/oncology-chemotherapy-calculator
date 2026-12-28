@@ -38,6 +38,19 @@ async function chooseRegimen(pg, cancerIdx, name) {
   await pg.locator(`xpath=//h4[normalize-space(text())="${name}"]/ancestor::div[contains(@class,"p-3")][1]//button[normalize-space()="Calculează dozele"]`).first().click();
   await wait(pg, 800);
 }
+/** Pacient nou, schema, (varianta), generarea; întoarce textul fișei. */
+async function sheetFor(pg, id, cycle, pick, weight) {
+  await fillPatient(pg);
+  if (weight) await pg.fill("#weight", weight);
+  await wait(pg, 600);
+  await go(pg, "#/?regimen=" + id);
+  if (cycle) { await step(pg, "5."); await pg.fill("#cycle-number", String(cycle)); await wait(pg, 600); }
+  await step(pg, "4.");
+  if (pick) { await pg.locator("main").getByText(pick).first().click(); await wait(pg, 300); }
+  await generate(pg);
+  await step(pg, "6.");
+  return pg.locator("#protocol-print").innerText();
+}
 async function generate(pg) {
   await step(pg, "4.");
   await pg.getByRole("button", { name: GEN }).click();
@@ -732,6 +745,20 @@ const checks = {
     const zile = s.filter((x) => x.drugs?.length === 1 && /aclitaxel/.test(JSON.stringify(x.drugs)));
     check("SANNOI: KN-522, zilele 8 și 15 doar cu paclitaxel", zile.length === 2, s.map((x) => x.drugs?.length));
   },
+  async PLKN407(app) { // 28.12.2026: KEYNOTE-407
+    const d = await sheetFor(app.page, "lung-kn407");
+    check("PLKN407: ciclul 1", ["Pembrolizumab", "Paclitaxel", "Carboplatin"].every((n) => d.includes(n)) && /Faza 1 din 2/.test(d), d.slice(0, 1200));
+  },
+  async PLPACIFIC(app) { // 28.12.2026: durvalumab după radiochimioterapie
+    const pg = app.page;
+    const d = await sheetFor(pg, "lung-durvalumab-pacific");
+    const a = await ls(pg, A_KEY);
+    check("PLPACIFIC: 1500 mg, ciclul 2 la 28 de zile", /Durvalumab/.test(d) && /1500 mg/.test(d) && a.some((x) => x.cn === 2 && x.iv === 28), [a.map((x) => [x.cn, x.iv]), d.slice(0, 1200)]);
+  },
+  async PLPAPILLON(app) { // 28.12.2026: din ciclul 5, fără carboplatină
+    const d = await sheetFor(app.page, "esmo-lung-001", 5, /Din ciclul 3, sub 80 kg/, "70");
+    check("PLPAPILLON: ciclul 5, faza 2", /Amivantamab/.test(d) && /1750 mg/.test(d) && /Pemetrexed/.test(d) && !/Carboplatin\s+IV/.test(d) && /Faza 2 din 2/.test(d), d.slice(0, 1500));
+  },
   async SANTHP(app) {
     const pg = app.page;
     await fillPatient(pg);
@@ -742,7 +769,6 @@ const checks = {
     for (let i = 0, n = await inc.count(); i < n; i++) await inc.nth(i).click();
     const rad = pg.locator("main").getByRole("radio", { name: /ncărcare|oading/ });
     for (let i = 0, n = await rad.count(); i < n; i++) await rad.nth(i).click();
-    if (await pg.getByRole("button", { name: GEN }).isDisabled()) console.log(await pg.locator("main").innerText(), await pg.locator("main button, main input, main [role=combobox]").evaluateAll((e) => e.map((x) => x.outerHTML.slice(0, 160)).join("\n")));
     await generate(pg);
     await step(pg, "6.");
     const d = await pg.locator("#protocol-print").innerText();

@@ -328,7 +328,8 @@
     "Days 1-5 every 21 days or 2.3 mg/m² PO days 1-5": "Days 1-5 every 21 days or 2.3 mg/m² PO days 1-5",
     "Every 21 days x 4, then Amivantamab maintenance": "Every 21 days x 4, then Amivantamab maintenance",
     "Every 28 days": "La 28 de zile",
-    "Every 42 days": "La 42 de zile"
+    "Every 42 days": "La 42 de zile",
+    "Every 21 days x 4, then Pembrolizumab maintenance": "La 21 de zile × 4, apoi întreținere cu pembrolizumab"
   },
   "drugNotes": {
     "1 hour before or after food": "Cu 1 oră înainte sau după masă",
@@ -454,7 +455,9 @@
     "Pauză de cel puțin 6 săptămâni între doze: se reîncarcă pertuzumab și trastuzumab (NCCP 00204)": "Pauză de cel puțin 6 săptămâni între doze: se reîncarcă pertuzumab și trastuzumab (NCCP 00204)",
     "Dacă 75 mg/m² este bine tolerat, se poate crește la 100 mg/m² (NCCP 00204)": "Dacă 75 mg/m² este bine tolerat, se poate crește la 100 mg/m² (NCCP 00204)",
     "Alternativă în KEYNOTE-522: AUC 1,5 săptămânal, zilele 1, 8 și 15": "Alternativă în KEYNOTE-522: AUC 1,5 săptămânal, zilele 1, 8 și 15",
-    "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²": "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²"
+    "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²": "Alternativă în KEYNOTE-522: epirubicină 90 mg/m²",
+    "Cel mult 12 luni. Alternativă în RCP: 10 mg/kg la 14 zile": "Cel mult 12 luni. Alternativă în RCP: 10 mg/kg la 14 zile",
+    "Cel mult 24 de luni": "Cel mult 24 de luni"
   },
   "regimenDescriptions": {
     "1L HER2-negative, CLDN18.2-positive gastric cancer (SPOTLIGHT, NCCN 3.2025)": "Linia 1, cancer gastric HER2-negativ, CLDN18.2-pozitiv (SPOTLIGHT, NCCN 3.2025)",
@@ -688,6 +691,9 @@
     "Cancer colorectal metastatic cu dMMR/MSI-H, după chimioterapie combinată cu fluoropirimidină (CheckMate 142, RCP Opdivo)": "Cancer colorectal metastatic cu dMMR/MSI-H, după chimioterapie combinată cu fluoropirimidină (CheckMate 142, RCP Opdivo)",
     "Docetaxel 75 mg/m² + cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi × 4, apoi radioterapie + carboplatin AUC 1,5 săptămânal × 7 (NCCP 00323, TAX 324)": "Docetaxel 75 mg/m² + cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi × 4, apoi radioterapie + carboplatin AUC 1,5 săptămânal × 7 (NCCP 00323, TAX 324)",
     "Cancer mamar HER2+ metastatic sau recidivat local nerezecabil, fără tratament anti-HER2 sau chimioterapie anterioară pentru boala metastatică (CLEOPATRA, NCCP 00204)": "Cancer mamar HER2+ metastatic sau recidivat local nerezecabil, fără tratament anti-HER2 sau chimioterapie anterioară pentru boala metastatică (CLEOPATRA, NCCP 00204)",
-    "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)": "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)"
+    "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)": "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)",
+    "NSCLC scuamos metastatic, linia 1, indiferent de PD-L1 (KEYNOTE-407, NCCP 00579)": "NSCLC scuamos metastatic, linia 1, indiferent de PD-L1 (KEYNOTE-407, NCCP 00579)",
+    "NSCLC local avansat nerezecabil, PD-L1 ≥1%, fără progresie după radiochimioterapie cu platină (PACIFIC, RCP UE)": "NSCLC local avansat nerezecabil, PD-L1 ≥1%, fără progresie după radiochimioterapie cu platină (PACIFIC, RCP UE)",
+    "SCLC limitat, fără progresie după radiochimioterapie cu platină (ADRIATIC, RCP UE)": "SCLC limitat, fără progresie după radiochimioterapie cu platină (ADRIATIC, RCP UE)"
   }
 }

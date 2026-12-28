@@ -1078,7 +1078,7 @@
   {
     "id": "esmo-lung-001",
     "date": "2026-12-06",
-    "reason": "Amivantamab după studiul PAPILLON și prospectul Rybrevant (doza de 1050-1400 mg era cea din monoterapie/MARIPOSA-2): variante pe ciclu și greutate (cu avertisment la nepotrivire); ciclul 1 cu 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; durata pe zile după ritmurile din prospect; diluare 250 mL; studiul corectat din MARIPOSA-2 în PAPILLON; întreținerea cu amivantamab + pemetrexed; ordinea ca în RCP: pemetrexed, carboplatin, apoi amivantamab (deciziile utilizatorului, 06.12.2026). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
+    "reason": "Amivantamab după studiul PAPILLON și prospectul Rybrevant (doza de 1050-1400 mg era cea din monoterapie/MARIPOSA-2): variante pe ciclu și greutate (cu avertisment la nepotrivire); ciclul 1 cu 350 mg în ziua 1, restul în ziua 2 (fișă separată), zilele 8 și 15; durata pe zile după ritmurile din prospect; diluare 250 mL; studiul corectat din MARIPOSA-2 în PAPILLON; întreținerea cu amivantamab + pemetrexed; ordinea ca în RCP: pemetrexed, carboplatin, apoi amivantamab (deciziile utilizatorului, 06.12.2026). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026). Fază de întreținere din ciclul 5: amivantamab + pemetrexed, fără carboplatină (PAPILLON; decizia medicului, 28.12.2026).",
     "from": {
       "id": "esmo-lung-001",
       "name": "Amivantamab + Carboplatin + Pemetrexed",
@@ -8709,6 +8709,24 @@
     "id": "breast-kn522-neoadj",
     "date": "2026-12-27",
     "reason": "Schemă nouă: pembrolizumab + chimioterapie neoadjuvantă, apoi adjuvant, triplu negativ (KEYNOTE-522, NCCP 00857; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "lung-kn407",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: pembrolizumab + carboplatină + paclitaxel, NSCLC scuamos (KEYNOTE-407, NCCP 00579; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "lung-durvalumab-pacific",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: durvalumab după radiochimioterapie, NSCLC stadiul III (PACIFIC, RCP Imfinzi 4.2; decizia medicului, 28.12.2026).",
+    "from": null
+  },
+  {
+    "id": "lung-durvalumab-adriatic",
+    "date": "2026-12-27",
+    "reason": "Schemă nouă: durvalumab după radiochimioterapie, SCLC limitat (ADRIATIC, RCP Imfinzi 4.2; decizia medicului, 28.12.2026).",
     "from": null
   }
 ]

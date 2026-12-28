@@ -453,3 +453,6 @@ Deciziile medicului:
 - **Scheme noi la sân** (28.12.2026): `breast-thp-met`, docetaxel 75 + trastuzumab 8→6 mg/kg + pertuzumab 840→420 mg la 21 de zile, docetaxel
   în ciclurile 1–6, apoi trastuzumab + pertuzumab (NCCP 00204); `breast-kn522-neoadj`, pembrolizumab 200 mg + paclitaxel 80 săptămânal +
   carboplatină AUC 5 × 4, pembrolizumab + AC 60/600 × 4, apoi pembrolizumab × 9 după operație (KEYNOTE-522, NCCP 00857).
+- **Plămân** (28.12.2026): `esmo-lung-001` (PAPILLON) are din ciclul 5 faza de întreținere amivantamab + pemetrexed; scheme noi `lung-kn407`
+  (pembrolizumab 200 + paclitaxel 200 + carboplatină AUC 6 × 4, apoi pembrolizumab până la 35 de cicluri, NCCP 00579),
+  `lung-durvalumab-pacific` (1500 mg la 28 de zile, cel mult 12 luni, PD-L1 ≥1%) și `lung-durvalumab-adriatic` (cel mult 24 de luni).

@@ -20,7 +20,7 @@ describe("datele de referință, identice cu versiunea actuală", () => {
     expect(diff(plain(originalCancerTypes()), ref.regimens)).toEqual([]);
     // 195 + 8 scheme noi în release 2 (09.12.2026): TCAP + bevacizumab, lurbinectedină + atezolizumab,
     // CAP, KEYNOTE-B96 cu și fără bevacizumab, VIP, FOLFOXIRI cu și fără bevacizumab
-    expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(212); // THP și KEYNOTE-522 la sân, 28.12.2026; TCF cu cisplatină 100, 28.12.2026; nivolumab 3 mg/kg + ipilimumab, 27.12.2026; + 4 scheme noi, 26.12.2026, și FLOT + durvalumab, 27.12.2026 (decizii: foaia „Decizii”)
+    expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(215); // plămân: KEYNOTE-407, PACIFIC, ADRIATIC, 28.12.2026; THP și KEYNOTE-522 la sân, 28.12.2026; TCF cu cisplatină 100, 28.12.2026; nivolumab 3 mg/kg + ipilimumab, 27.12.2026; + 4 scheme noi, 26.12.2026, și FLOT + durvalumab, 27.12.2026 (decizii: foaia „Decizii”)
     // fiecare schemă schimbată are motivul și data deciziei; celelalte sunt neschimbate
     const changed = new Set(REGIMEN_CHANGES.map((c) => c.id));
     for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-13", "2026-12-26", "2026-12-27"].includes(c.date), c.id).toBe(true);
