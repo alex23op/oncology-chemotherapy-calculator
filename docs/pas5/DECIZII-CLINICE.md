@@ -470,3 +470,10 @@ Deciziile medicului:
   olaparib 300 mg de două ori pe zi (DUO-E). `hn-pembro-periop`: cisplatină 100 mg/m², confirmată de medic (29.12.2026).
 - **Olaparib, avertisment renal** (29.12.2026): 31–50 mL/min: 200 mg de două ori pe zi; la 30 sau mai puțin: nerecomandat (RCP Lynparza, 4.2).
   Doar avertisment, doza nu se modifică.
+
+## Auditul codului și modificările cerute (29.12.2026)
+
+1. **MVAC la 14 zile (`gu-ddmvac`), doza cumulativă:** doxorubicina, dată doar în ziua 2, nu intra în total, pentru că se
+   citeau doar fișele zilei 1. Acum cura zilei 1 marcată „efectuat” adună și medicamentele cumulative aflate doar pe fișele
+   altor zile (30 mg/m² pe ciclu); o vizită anulată sau amânată nu se adună. Curele nemarcate apar în avertisment, iar
+   fișele acestor zile nu se mai șterg la curățare. O doză trecută manual ca „anterioară” pentru aceste cure trebuie ștearsă.

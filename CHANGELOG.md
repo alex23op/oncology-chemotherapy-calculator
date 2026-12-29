@@ -5,6 +5,7 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
 ## 29.12.2026
+- MVAC la 14 zile: doxorubicina din ziua 2 intră în doza cumulativă, și la curele deja efectuate.
 - Teste și CI: `test:scheduler` și `test:dom` își construiesc singure harness-ul oracolului; CI rulează și testele din browser. Aplicația nu se schimbă.
 - Olaparib: avertisment renal după RCP Lynparza (31–50 mL/min: 200 mg de două ori pe zi; 30 sau mai puțin: nerecomandat). Doza nu se modifică.
 - Schemă nouă, endometru pMMR: durvalumab + chimioterapie, apoi durvalumab + olaparib (DUO-E).

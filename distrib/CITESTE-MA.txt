@@ -52,6 +52,10 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Doza cumulativă la MVAC (29.12.2026)
+- MVAC la 14 zile: doxorubicina (ziua 2) intră acum în doza cumulativă, și la curele deja efectuate. Dacă
+  ați trecut-o manual ca doză anterioară, ștergeți acea doză din „Doze cumulative”, altfel se adună de două ori.
+
 Avertismente noi (27.12.2026)
 - La generarea fișei, aplicația cere confirmare când un medicament este contraindicat renal sau când doza
   cumulativă trece de limită. Medicul poate continua.
