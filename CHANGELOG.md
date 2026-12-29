@@ -1,4 +1,70 @@
-# Changelog - Chemotherapy Application Code Review & Improvements
+# Istoricul modificărilor
+
+Cele mai noi sunt primele. Versiunile rescrise se identifică după dată; aplicația nu are încă numere de versiune.
+Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITESTE-MA.txt), iar deciziile medicale, cu sursele lor,
+în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
+
+## 29.12.2026
+- Teste și CI: `test:scheduler` și `test:dom` își construiesc singure harness-ul oracolului; CI rulează și testele din browser. Aplicația nu se schimbă.
+- Olaparib: avertisment renal după RCP Lynparza (31–50 mL/min: 200 mg de două ori pe zi; 30 sau mai puțin: nerecomandat). Doza nu se modifică.
+- Schemă nouă, endometru pMMR: durvalumab + chimioterapie, apoi durvalumab + olaparib (DUO-E).
+
+## 28.12.2026
+- 17 scheme noi: ginecologic, urologic, cap și gât. Paclitaxel + cetuximab continuă până la progresie, nu 6 cicluri.
+- Digestiv: trastuzumab + cisplatină + capecitabină (ToGA), ramucirumab + paclitaxel (RAINBOW), mFOLFIRINOX adjuvant; descrierea BREAKWATER.
+- Plămân: întreținere PAPILLON din ciclul 5; scheme noi KEYNOTE-407, PACIFIC și ADRIATIC.
+- Sân: docetaxel + trastuzumab + pertuzumab și pembrolizumab + chimioterapie neoadjuvantă (KEYNOTE-522).
+- Cap și gât: TCF cu cisplatină 100 mg/m² (TAX 324); schema cu 75 mg/m² rămâne.
+- Colorectal: capecitabină 1000 mg/m² cu bevacizumab; nivolumab 240 mg + ipilimumab trecut la linia 1.
+- La schemele fără număr fix de cicluri, fișa nu mai arată „din 999”.
+
+## 27.12.2026
+- Confirmare la generarea fișei pentru contraindicație renală și pentru depășirea limitei cumulative.
+- Dozele cumulative arată curele trecute cu fișă, nemarcate „efectuat”.
+- Avertismente după RCP: talazoparib la insuficiență renală, bleomicină după vârstă, durvalumab și tremelimumab la greutate mică, darolutamidă la clearance 15–29.
+- Programator: cardul arată ambele fișe ale unei programări și „Efectuat” întreabă; ciclurile viitoare confirmate nu se dublează.
+- Solvent corectat pe fișă: oxaliplatina, trastuzumab deruxtecan și carboplatina în glucoză 5%. Volume corectate la metotrexat (EMA-CO, EMA/EP), topotecan și ipilimumab.
+- Scheme noi: FLOT + durvalumab; nivolumab 3 mg/kg + ipilimumab (colorectal). EMA-CO cerebral: vincristină 1 mg/m².
+- Nota „fără indicație în UE” la schemele la care se aplică.
+
+## 26.12.2026
+- Patru scheme noi: cisplatină 60 + etopozid 120 (SCLC limitat), EMA-CO cu metotrexat 1000 mg/m², metotrexat 8 zile cu 1 mg/kg, toripalimab 3 mg/kg.
+- SCLC limitat: cisplatină 75 + etopozid 100. Ovar, prima linie: bevacizumab din ciclul 2.
+- Selpercatinib sub 50 kg: avertisment cu doza sugerată de 120 mg.
+
+## 23.12.2026
+- Auditul 2: corecturi la trecerea între pacienți, la fișe, la dozele cumulative și în programator.
+- Avertisment când o zi de administrare cade în weekend sau de sărbătoare.
+
+## 13–14.12.2026
+- Auditul extern: fișa nu se mai tipărește după schimbarea datelor sau a dozelor fără o nouă generare; doze pe cicluri la pertuzumab, tremelimumab și goserelin; avertisment pentru același CNP la alt pacient.
+- Fișe pentru zilele lipsă ale ciclului (bevacizumab, fulvestrant, paclitaxel, metotrexat).
+- Fără solvent pe fișă la administrarea orală, intramusculară și subcutanată.
+
+## 07–10.12.2026
+- Verificarea schemelor: 117 scheme corectate; scheme pe faze; fișe separate pentru zilele 8 și 15; scheme noi; dublurile ascunse.
+- „Fișă nouă” și „Nu se administrează”.
+- Limitele se compară pe totalul ciclului; dozele zilnice apar în mg/m²/zi.
+- Auditul terț: avertismente pentru unitatea creatininei, suprafața corporală și antraciclinele asociate; „Total incomplet” la curele fără fișă.
+- Vârsta și sexul se completează din CNP. O singură căsuță de observații pe PEV.
+
+## 04–06.12.2026 – rescrierea aplicației (pasul 5)
+- Aplicația a fost rescrisă ca un singur fișier offline: nucleul clinic în `src/core`, interfața în `src/app`, programatorul în `src/scheduler` și seiful în `src/vault`.
+- Teste față de versiunea anterioară (oracolul), inclusiv compatibilitatea datelor și întoarcerea la versiunea veche.
+- Interfața este doar în română, cu textele clinice verificate de medic.
+- Fișe și vizite pentru zilele 8 și 15 la cetuximab; amivantamab după PAPILLON și prospect.
+- Politică de conținut fără acces la rețea (CSP) și pachetul pentru utilizator (`npm run release`).
+
+## 19.08–10.10.2025
+- Fișa de tratament tabelară, cu exportul în Word în locul celui în PDF.
+- Datele formularului se salvează local; numele și prenumele sunt în câmpuri separate.
+- Premedicația grupată pe PEV.
+- Corecturi la calculul carboplatinei, la valorile AUC și la dublarea dexametazonei.
+- Aplicația primește numele Onco-Cal.
+
+---
+
+# Istoricul vechi (până la 18.08.2025, în engleză, nemodificat)
 
 ## Version 2.5.0 - Restored Dose Calculator Tabs and Patient Fields (2025-08-18)
 ### Enhancements

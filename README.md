@@ -35,6 +35,11 @@ npm run test:sheets    # fișa tipărită și Word, toate schemele, față de ve
 npm run test:scheduler # programatorul (etapa 3)
 npm run test:vault     # seiful și fișierul de date (etapa 4)
 npm run test:stage5    # punctele minore din audit (etapa 5)
+npm run test:stage6    # auditul final și politica de conținut (etapa 6)
+npm run test:audit-tert # auditul terț
+npm run test:audit2    # auditul 2
+npm run test:schemes   # verificarea schemelor (release 1 și 2) și auditul extern
+npm run test:ui        # scenariile U01–U11 față de versiunea actuală
 npm run test:rollback  # versiunea actuală citește tot ce scrie versiunea nouă (regula 6)
 npm run typecheck      # verificarea tipurilor (aplicația și seiful)
 npm run release        # pachetul pentru utilizator: release/Onco-Cal.zip
@@ -42,3 +47,6 @@ npm run release        # pachetul pentru utilizator: release/Onco-Cal.zip
 
 Testele care deschid aplicația în browser folosesc Chrome (`/usr/bin/google-chrome` sau
 variabila `CHROME`).
+
+CI-ul (`.github/workflows/ci.yml`) rulează la fiecare push toate testele de mai sus, pe grupe paralele.
+Modificările se notează în [`CHANGELOG.md`](CHANGELOG.md).
