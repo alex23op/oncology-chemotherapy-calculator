@@ -430,7 +430,7 @@ Deciziile medicului:
 - **Talazoparib + enzalutamidă:** avertisment cu doza din RCP Talzenna: 0,35 mg la clearance 30–59, 0,25 mg la 15–29.
 - **Bleomicină, vârsta** (RCP emc): avertisment când doza totală trece de 300 de unități la 60–69 de ani, 200 la 70–79 și
   100 de la 80 de ani; de la 80 de ani și peste 15 unități pe săptămână. Limita de 400 rămâne; fără confirmare la generare.
-- **Olaparib, ribociclib, vandetanib, lenvatinib, trifluridină/tipiracil** la insuficiență renală: rămâne avertismentul general,
+- (Pentru olaparib, înlocuită de decizia din 29.12.2026, vezi sfârșitul.) **Olaparib, ribociclib, vandetanib, lenvatinib, trifluridină/tipiracil** la insuficiență renală: rămâne avertismentul general,
   fără propunere de doză (decizia medicului).
 - **Fără indicație în UE** (în descrierea schemei, tranșa 2): lurbinectedin singur (`nccn-sclc-2l-002`), sotorasib colorectal
   (`gi-colorectal-040`, `-061`), tucatinib colorectal (`gi-colorectal-057`).
@@ -468,3 +468,5 @@ Deciziile medicului:
 - `00696a` (paclitaxel + cetuximab): până la progresie, nu 6 cicluri (NCCP 00696).
 - `gyn-endometrial-durva-olaparib` (29.12.2026): endometru pMMR, durvalumab + chimioterapie × 6, apoi durvalumab 1500 mg la 28 de zile +
   olaparib 300 mg de două ori pe zi (DUO-E). `hn-pembro-periop`: cisplatină 100 mg/m², confirmată de medic (29.12.2026).
+- **Olaparib, avertisment renal** (29.12.2026): 31–50 mL/min: 200 mg de două ori pe zi; la 30 sau mai puțin: nerecomandat (RCP Lynparza, 4.2).
+  Doar avertisment, doza nu se modifică.

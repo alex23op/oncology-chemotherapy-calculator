@@ -188,6 +188,21 @@
         "kind": "check",
         "text": "RCP Nubeqa: doza de început 300 mg de două ori pe zi, la pacienții fără hemodializă (eGFR 15–29)."
       }
+    ],
+    "Olaparib": [
+      {
+        "max": 30,
+        "kind": "check",
+        "text": "nu este recomandat la 30 mL/min sau mai puțin (RCP Lynparza); doar dacă beneficiul depășește riscul.",
+        "maxInclusive": true
+      },
+      {
+        "min": 30,
+        "max": 50,
+        "kind": "check",
+        "text": "RCP Lynparza: 200 mg de două ori pe zi (clearance 31–50).",
+        "maxInclusive": true
+      }
     ]
   },
   "creatinineForRepeat": {

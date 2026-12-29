@@ -721,6 +721,16 @@ const checks = {
     const m = await pg.locator("main").innerText();
     check("DARORENAL: 300 mg de două ori pe zi la eGFR 15–29", /doza de început 300 mg de două ori pe zi/.test(m), m.slice(0, 2000));
   },
+  async OLARENAL(app) { // 29.12.2026
+    const pg = app.page;
+    await fillPatient(pg);
+    await pg.fill("#creatinine", "2.2");
+    await wait(pg, 600);
+    await go(pg, "#/?regimen=nccn-gu-202");
+    await step(pg, "4.");
+    const m = await pg.locator("main").innerText();
+    check("OLARENAL: 200 mg de două ori pe zi la clearance 31–50, doza rămâne 300", /RCP Lynparza: 200 mg de două ori pe zi/.test(m) && /300 mg/.test(m), m.slice(0, 2000));
+  },
   async NIVOIPI2L(app) {
     const pg = app.page;
     await fillPatient(pg);
