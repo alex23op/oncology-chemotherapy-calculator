@@ -71,6 +71,8 @@ function accepted(x, renal = false) {
       if (/^\d{13}-[a-z0-9]{5}$/.test(v)) return v.slice(0, 14) + "*";
       // id-ul programării propuse: „c” + ceas + 4 caractere aleatoare
       if (/^c[a-z0-9]{8}[a-z0-9]{4}$/.test(v) && key === "id") return v.slice(0, 9) + "*";
+      // numele schemelor redenumite prin decizie (30.12.2026: fără stadiu)
+      if (key === "regimenName" || key === "lastRegimenName") return RENAMES.find(([a]) => a === v + " [")?.[1].slice(0, -2) ?? v;
       if (key === "prot") return RENAMES.reduce((t, [a, b]) => (t.startsWith(a) ? b + t.slice(a.length) : t), v);
       return v;
     }

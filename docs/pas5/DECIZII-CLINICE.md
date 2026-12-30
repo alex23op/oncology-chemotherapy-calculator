@@ -485,3 +485,8 @@ Deciziile medicului:
    elastomerică”. Administrările „bolus”/„push” (și 5-FU în 2–5 minute) sunt precompletate „Bolus”.
 4. **Solvenți nepotriviți** (`solvent-rules.json`): lista după RCP e pregătită, dar inactivă până la confirmarea medicului.
    Cu ea activă: avertisment și confirmare la generare, fără blocare.
+5. **Lista de scheme:** fără etichetele de stadiu (neoadjuvant, adjuvant, metastatic, avansat, întreținere) și linie de tratament;
+   stadiul dispare și din numele a 13 scheme. Descrierile rămân. Schemele identice se unesc: mFOLFOX6 (12 cicluri; ascunse
+   `gi-colorectal-001`, `-002`), AC-T (`ac-t-neoadj`; ascunsă `ac-t-adj`), Dose-Dense AC-T (`dose-dense-ac-t-neoadj`; ascunsă
+   `dose-dense-ac-t-adj`). Cele ascunse rămân în date (`replacedBy`), pentru fișe, programări și pacienții aflați pe ele.
+6. **Căutarea schemelor:** în fiecare categorie și în toate odată (nume, medicamente, descriere, subcategorie).

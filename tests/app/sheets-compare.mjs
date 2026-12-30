@@ -93,13 +93,10 @@ function withExpectedSolvent(g, drugs) {
   let k = 0;
   g.sheetText = g.sheetText.replace(/^(.*\t.*\t)([^\t\n]*)(\t[^\t\n]*\t☐)/gm, (all, a, _, b) => (drugs[k] ? a + expectSolvent(drugs[k++]).cell + b : all));
   const p = g.docx.paragraphs;
-  let at = 0;
-  for (const d of drugs) {
-    const i = p.indexOf(`${d.dosage} ${d.unit}`, at);
-    if (i < 0) continue;
-    p[i + 2] = expectSolvent(d).cell;
-    at = i + 3;
-  }
+  let j = 0; // în Word: celula solventului vine imediat după doza finală
+  p.forEach((x, i) => {
+    if (drugs[j] && /^(NaCl 0,9%|Glucoză 5%)( \d+ mL)?$/.test(x) && /\d (mg|unități|units)(\/\S+)?$/.test(p[i - 1] || "")) p[i] = expectSolvent(drugs[j++]).cell;
+  });
   (g.sheetRecord?.drugs || []).forEach((x, i) => drugs[i] && applyExpected(x, drugs[i]));
 }
 

@@ -132,7 +132,7 @@ const checks = {
     const pg = app.page;
     await put(pg, { [P_KEY]: [MARIA] });
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await step(pg, "3.");
     await pg.locator("main button:visible").filter({ hasText: /^Adaugă PEV nou$/ }).first().click();
     await wait(pg, 400);
@@ -154,7 +154,7 @@ const checks = {
   async OTHERCNP(app) { // grava 1, tastat peste
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     await step(pg, "1.");
     await pg.fill("#lastName", "Ionescu");
@@ -171,7 +171,7 @@ const checks = {
   async OTHERNAME(app) { // grava 1, alt nume după tipărire, fără CNP schimbat
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     await printSheet(pg);
     await step(pg, "1.");
@@ -186,7 +186,7 @@ const checks = {
   async LINKOTHER(app) { // grava 2
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     await put(pg, { [A_KEY]: [...(await ls(pg, A_KEY)), ap({ id: "b3", cod: "Ionescu Maria", da: "2026-12-07", ti: "10:00", loc: 2, prot: "FOLFOXIRI", cn: 3, pid: "gi-colorectal-folfoxiri" })], [P_KEY]: [...(await ls(pg, P_KEY)), MARIA] });
     await go(pg, "#/programari");
@@ -215,7 +215,7 @@ const checks = {
   async REOPEN(app) { // cura redeschisă din programarea ei rămâne la ciclul ei
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     const s = (await ls(pg, S_KEY)).at(-1);
     await put(pg, { [A_KEY]: [ap({ id: "a1", cn: 1, pid: s.regimenId, prot: s.regimenName })] });
@@ -229,12 +229,12 @@ const checks = {
   async CYCLE12(app) { // grava 3
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     await makeDone(pg, ["2026-11-30"]);
     await newSheet(pg);
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await step(pg, "5.");
     await pg.fill("#cycle-number", "2");
     await wait(pg, 600);
@@ -249,12 +249,12 @@ const checks = {
   async DONEOVER(app) { // grava 3: întrebare înainte de a înlocui o cură efectuată
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     await makeDone(pg, ["2026-12-03"]);
     await newSheet(pg);
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     app.answer = false;
     const n = app.dialogs.length;
     await generate(pg);
@@ -268,12 +268,12 @@ const checks = {
   async RECHALLENGE(app) { // grava 4
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await chooseRegimen(pg, BREAST, "AC-T");
     await generate(pg);
     await makeDone(pg, ["2026-03-02", "2026-03-23", "2026-04-14"]);
     await newSheet(pg);
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await chooseRegimen(pg, BREAST, "AC-T");
     await step(pg, "4.");
     const cum = async () => (await pg.locator("main").innerText()).split("\n").find((l) => /Doxorubicin.*(efectuat|planificat)/.test(l)) || "";
     check("RECHALLENGE: 180 efectuat + 60 planificat", /180 efectuat \+ 60 planificat = 240/.test(await cum()), await cum());
@@ -286,7 +286,7 @@ const checks = {
   async BADCNP(app) { // verificarea independentă: alt pacient cu CNP greșit la o cifră
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     await step(pg, "1.");
     await pg.fill("#lastName", "Ionescu");
@@ -300,7 +300,7 @@ const checks = {
   async BYPASS(app) { // CNP incomplet, ocol prin Programări, CNP completat
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await step(pg, "1.");
     await pg.fill("#lastName", "Ionescu");
     await pg.fill("#cnp", "29605154000");
@@ -313,7 +313,7 @@ const checks = {
   },
   async MOVEDONE(app) { // C1 deschis din programare, tipărit, efectuat; apoi ciclul 2
     const pg = app.page;
-    const AC = "Dose-Dense AC-T (Adjuvant)";
+    const AC = "Dose-Dense AC-T";
     await fillPatient(pg);
     await chooseRegimen(pg, BREAST, AC);
     await generate(pg);
@@ -377,7 +377,7 @@ const checks = {
   async REOPEN2(app) { // aceeași programare, deschisă a doua oară
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     const s = (await ls(pg, S_KEY)).at(-1);
     await newSheet(pg);
@@ -399,7 +399,7 @@ const checks = {
     const pg = app.page;
     await put(pg, { [P_KEY]: [{ ...MARIA, id: "1850101400011", cnp: "1850101400011", firstName: "Ion", lastName: "Popescu", sex: "male" }], [A_KEY]: [ap({ id: "h1", cn: 2, pid: "ac-t-neoadj" })] });
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     await go(pg, "#/programari");
     await go(pg, "#/?regimen=ac-t-neoadj&appt=h1&cycle=2");
@@ -409,7 +409,7 @@ const checks = {
   async LOCK(app) { // propunerea debifată nu reapare după reîncărcare
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await step(pg, "4.");
     await pg.getByTestId("add-to-scheduler").first().click();
     await generate(pg);
@@ -426,7 +426,7 @@ const checks = {
   async PASTE(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await step(pg, "4.");
     await pg.getByRole("button", { name: "Editează" }).first().click();
     const f = pg.getByLabel(/Introduceți doza finală pentru/).last();
@@ -889,7 +889,7 @@ const checks = {
   async PHARMACY(app) { // grava 7 + PEV pe listă + română
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     const s = (await ls(pg, S_KEY)).at(-1);
     await put(pg, {
@@ -916,7 +916,7 @@ const checks = {
   async PEVSTORED(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await step(pg, "3.");
     await pg.locator("main button:visible").filter({ hasText: /^Adaugă PEV nou$/ }).first().click();
     await wait(pg, 400);
@@ -935,7 +935,7 @@ const checks = {
   async STALE(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     await step(pg, "1.");
     await pg.fill("#foNumber", "FO-2");
@@ -954,7 +954,7 @@ const checks = {
   async CARRIED(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await chooseRegimen(pg, BREAST, "AC-T");
     await reduceFirst(pg, 25);
     await step(pg, "5.");
     await pg.fill("#cycle-number", "2");
@@ -997,7 +997,7 @@ const checks = {
   async DELETEDPROPOSAL(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);
     const n = (await ls(pg, A_KEY)).length;
     await go(pg, "#/programari");

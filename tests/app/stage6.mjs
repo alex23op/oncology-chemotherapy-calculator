@@ -43,7 +43,7 @@ const checks = {
   async HA_stale_save(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await chooseRegimen(pg, BREAST, "AC-T");
     await step(pg, "4.");
     await pg.getByTestId("save-doses").click();
     await pg.waitForTimeout(500);
@@ -65,7 +65,7 @@ const checks = {
   async MA_next_patient(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await chooseRegimen(pg, BREAST, "AC-T");
     await step(pg, "4.");
     await pg.getByRole("button", { name: "Generează fișa tratament" }).click();
     await pg.waitForTimeout(1500);

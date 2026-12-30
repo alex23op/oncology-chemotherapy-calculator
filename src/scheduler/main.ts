@@ -99,6 +99,11 @@ var CATL = {};
 CAT.forEach(function(r) {
   CATL[r.l] = r;
 });
+// etichetele de dinainte ale schemelor redenumite (30.12.2026): „AC-T (Neoadjuvant) [Breast Cancer]”
+CAT.forEach(function(r) {
+  var o = (r as { o?: string }).o;
+  if (o && !CATL[o]) CATL[o] = r;
+});
 var T = { "Cur\u0103": ["var(--ac)", 120], "Consulta\u021Bie": ["var(--gn)", 30], "Imagistic\u0103": ["var(--am)", 45], "Analize": ["var(--sl)", 15] };
 var A = [];
 var eid = null;
@@ -1014,7 +1019,9 @@ function saveUP() {
   }
 }
 function fillPl() {
-  $("pl").innerHTML = CAT.map(function(r) {
+  $("pl").innerHTML = CAT.filter(function(r) {
+    return !(r as { h?: number }).h;
+  }).map(function(r) {
     return r.l;
   }).concat(Object.keys(PRE), UP).map(function(k) {
     return '<option value="' + esc(k) + '">';

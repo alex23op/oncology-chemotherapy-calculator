@@ -107,6 +107,8 @@ export interface Regimen {
   phases?: RegimenPhase[];
   /** ascunsă din listă (dubluri, indicații retrase); rămâne pentru datele salvate */
   hidden?: boolean;
+  /** numele de dinainte (30.12.2026): programările vechi rămân recunoscute după eticheta lor */
+  formerName?: string;
   /** schema care o înlocuiește în listă, dacă e cazul */
   replacedBy?: string;
   [k: string]: unknown;

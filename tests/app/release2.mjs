@@ -63,7 +63,7 @@ const checks = {
     const pg = app.page;
     await fillPatient(pg);
     await setCycle(pg, 5);
-    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await chooseRegimen(pg, BREAST, "AC-T");
     await step(pg, "2.");
     const box = pg.getByTestId("phase-chooser");
     check("PHASE: alegerea fazei apare la pasul 2", await box.isVisible());

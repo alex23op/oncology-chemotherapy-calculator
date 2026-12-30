@@ -252,8 +252,8 @@
   },
   "cancerSelector": {
     "title": "Selectare tip cancer și regim",
-    "searchLabel": "Căutare tipuri de cancer",
-    "searchPlaceholder": "Căutați după tip de cancer sau categorie...",
+    "searchLabel": "Căutare scheme și tipuri de cancer",
+    "searchPlaceholder": "Căutați o schemă, un medicament sau un tip de cancer (ex. folfox, carbo pembro)",
     "select": "Selectează",
     "selected": "Selectat",
     "subcategory": "Subcategorie Cancer",
@@ -282,10 +282,10 @@
       "Urothelial": "Urotelial"
     },
     "contextualSearch": "Căutare în {subcategory}",
-    "contextualSearchPlaceholder": "Căutați după numele regimului sau medicament (ex. Oxaliplatin, mFOLFOX6)",
+    "contextualSearchPlaceholder": "Căutați după schemă, medicament sau indicație",
     "contextualSearchAria": "Căutați regimuri după nume sau medicament în {subcategory}",
     "contextualSearchHelp": "Căutați regimuri după nume sau medicament în subcategoria selectată",
-    "globalSearchHelp": "Căutați tipuri de cancer și categorii",
+    "globalSearchHelp": "Căutați scheme din toate categoriile, medicamente sau tipuri de cancer",
     "noResults": "Niciun regim găsit pentru \"{term}\" în {subcategory}",
     "noSearchResults": "Niciun regim găsit pentru \"{term}\" în {subcategory}",
     "dataError": "Eroare la încărcarea datelor despre tipurile de cancer",

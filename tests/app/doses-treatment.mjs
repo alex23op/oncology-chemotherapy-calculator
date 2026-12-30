@@ -52,7 +52,7 @@ const BREAST = 0, LUNG = 1;
   const app = await open();
   const pg = app.page;
   await fillPatient(pg);
-  await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+  await chooseRegimen(pg, BREAST, "AC-T");
   await step(pg, "4.");
   check("solventul și volumul apar la fiecare medicament i.v.", (await pg.getByTestId("dose-volume").count()) === 2 && (await pg.getByTestId("dose-solvent").count()) === 2);
   check("volum neclar în schemă (50-100 mL): de ales", (await pg.getByTestId("dose-volume").first().innerText()).trim() === "Alegeți");

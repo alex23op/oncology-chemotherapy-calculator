@@ -4,8 +4,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { Search, Star, StarOff, Stethoscope } from "lucide-react";
-import { toast } from "sonner";
+import { Search, Star, StarOff, Stethoscope, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { CANCER_TYPES, clinicalText, drugDisplayName } from "@/core/data";
+import { buildSearchIndex, searchAll, searchInCancer } from "@/core/regimenSearch";
 import { unitText } from "@/core/sheetView";
 import type { Regimen } from "@/core/types";
 
@@ -24,6 +24,7 @@ const FAVORITES_KEY = "chemo-app-favorite-regimens";
  * actuală le afișează ca atare. Aici se completează și forma cu o singură acoladă.
  */
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+const countText = (n: number) => (n === 1 ? "1 schemă" : `${n}${n === 0 || (n % 100 > 0 && n % 100 < 20) ? "" : " de"} scheme`);
 const WITH_SUBTYPES = new Set(["gyn-all", "lung-all", "gu-all", "gi-all"]);
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -35,12 +36,15 @@ const RegimenCard = memo(function RegimenCard({
   isFavorite,
   onToggleFavorite,
   t,
+  place,
 }: {
   regimen: AnyRegimen;
   onSelect: (r: AnyRegimen) => void;
   isFavorite: boolean;
   onToggleFavorite: (id: string) => void;
   t: TFunction;
+  /** unde e schema („Digestiv · Colorectal”), la căutarea din toate categoriile */
+  place?: string;
 }) {
   const select = useCallback(() => onSelect(regimen), [onSelect, regimen]);
   const toggle = useCallback(
@@ -90,19 +94,11 @@ const RegimenCard = memo(function RegimenCard({
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
-          <div className="flex items-center gap-1 mt-2">
-            <Badge
-              variant={regimen.category === "metastatic" ? "destructive" : regimen.category === "neoadjuvant" ? "default" : "secondary"}
-              className="text-xs"
-            >
-              {t(`cancerSelector.categories.${regimen.category}`, regimen.category)}
-            </Badge>
-            {regimen.lineOfTherapy && (
-              <Badge variant="outline" className="text-xs">
-                {clinicalText("linesOfTherapy", regimen.lineOfTherapy)}
-              </Badge>
-            )}
-          </div>
+          {place && (
+            <p className="text-xs font-medium text-primary mt-1" data-testid="regimen-place">
+              {place}
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-1 ml-2">
           <Button
@@ -142,7 +138,10 @@ const RegimenCard = memo(function RegimenCard({
 function loadFavorites(): Set<string> {
   try {
     const raw = localStorage.getItem(FAVORITES_KEY);
-    return raw ? new Set(JSON.parse(raw)) : new Set();
+    if (!raw) return new Set();
+    // o dublură unită cu altă schemă (30.12.2026): favorita trece la schema rămasă
+    const to = new Map(CANCER_TYPES.flatMap((c) => c.regimens as AnyRegimen[]).filter((r) => r.hidden && r.replacedBy).map((r) => [r.id, String(r.replacedBy)]));
+    return new Set((JSON.parse(raw) as string[]).map((id) => to.get(id) ?? id));
   } catch {
     return new Set();
   }
@@ -152,6 +151,7 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [term, setTerm] = useState("");
+  const [typed, setTyped] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [subtype, setSubtype] = useState("all");
   const [favorites, setFavorites] = useState<Set<string>>(loadFavorites);
@@ -166,22 +166,14 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
   // Ca acum: la prima afișare apare „Se încarcă tipurile de cancer...”.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
-  const regimensOf = useCallback((c: (typeof CANCER_TYPES)[number], sub: string, q: string): AnyRegimen[] => {
-    // schemele ascunse (dubluri, indicații retrase; release 2) nu apar în listă
-    let list = (c.regimens as AnyRegimen[]).filter((r) => !r.hidden);
-    if (WITH_SUBTYPES.has(c.id) && sub !== "all") list = list.filter((r) => r.subtype === sub);
-    if (q.trim() && sub !== "all") {
-      const s = q.toLowerCase();
-      list = list.filter(
-        (r) =>
-          r.name.toLowerCase().includes(s) ||
-          r.description.toLowerCase().includes(s) ||
-          clinicalText("regimenDescriptions", r.description).toLowerCase().includes(s) ||
-          r.drugs.some((d) => d.name.toLowerCase().includes(s) || drugDisplayName(d.name).toLowerCase().includes(s)),
-      );
-    }
-    return list;
-  }, []);
+  const index = useMemo(() => buildSearchIndex(CANCER_TYPES), []);
+  const regimensOf = useCallback(
+    (c: (typeof CANCER_TYPES)[number], sub: string, q: string) => searchInCancer(index, c.id, q, WITH_SUBTYPES.has(c.id) && sub !== "all" ? sub : undefined) as AnyRegimen[],
+    [index],
+  );
+  // Căutarea generală: schemele din toate categoriile, fără să se deschidă una
+  const found = useMemo(() => searchAll(index, query), [index, query]);
+  const placeOf = (c: (typeof CANCER_TYPES)[number], r: Regimen) => [clinicalText("cancerTypes", c.name), r.subtype && clinicalText("subtypes", String(r.subtype))].filter(Boolean).join(" · ");
   const subtypesOf = (c: (typeof CANCER_TYPES)[number]) => [...new Set((c.regimens as AnyRegimen[]).filter((r) => !r.hidden).map((r) => r.subtype))].filter(Boolean) as string[];
   const subtypeLabel = (s: string) => (s === "all" ? t("cancerSelector.subcategories.all") : clinicalText("subtypes", s));
 
@@ -203,35 +195,24 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
       setOpenId(openId === id ? null : id);
       setSubtype("all");
       setTerm("");
+      setTyped("");
     },
     [openId],
   );
-  // Căutarea din subcategorie se aplică la 300 ms după ultima tastă.
+  // Căutarea din categorie se aplică la 200 ms după ultima tastă.
   const debounce = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => () => clearTimeout(debounce.current), []);
   const typeTerm = (v: string) => {
+    setTyped(v);
     clearTimeout(debounce.current);
-    debounce.current = setTimeout(() => setTerm(v), 300);
+    debounce.current = setTimeout(() => setTerm(v), v ? 200 : 0);
   };
   const changeSubtype = useCallback((v: string) => {
-    setSubtype(v);
-    setTerm("");
+    setSubtype(v); // textul căutat rămâne și în subcategoria nouă
   }, []);
 
-  // Fără rezultate la căutarea într-o subcategorie: un mesaj, o dată pentru fiecare căutare
-  // (D6: acum mesajul se repetă la fiecare redesenare a listei goale).
   const open = cancers.find((c) => c.id === openId);
   const openList = open ? regimensOf(open, subtype, term) : [];
-  useEffect(() => {
-    if (!open || openList.length > 0 || !term.trim() || subtype === "all") return;
-    const id = setTimeout(
-      () => toast.error(fill(t("cancerSelector.noResults", 'No regimens found for "{term}" in {subcategory}'), { term, subcategory: subtypeLabel(subtype) })),
-      100,
-    );
-    return () => clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openId, subtype, term, openList.length]);
-
   if (!ready)
     return (
       <Card className="w-full">
@@ -266,6 +247,18 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
             </div>
           </div>
         </div>
+        {found.length > 0 && (
+          <div className="space-y-2" data-testid="global-results">
+            <p className="text-sm font-medium" role="status">
+              {countText(found.length)} din toate categoriile
+            </p>
+            <div className="space-y-2 max-h-96 overflow-y-auto">
+              {found.map(({ cancer, regimen: r }) => (
+                <RegimenCard key={r.id} regimen={r as AnyRegimen} place={placeOf(cancer, r)} onSelect={onRegimenSelect} isFavorite={favorites.has(r.id)} onToggleFavorite={toggleFavorite} t={t} />
+              ))}
+            </div>
+          </div>
+        )}
         <div className="space-y-3">
           {cancers.map((c) => (
             <div key={c.id} className="border rounded-lg p-4">
@@ -308,35 +301,49 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
                       </Select>
                     </div>
                   )}
-                  {subtype !== "all" && (
-                    <div className="mb-4">
-                      <Label htmlFor={`contextual-search-${c.id}`} className="text-sm font-medium">
-                        {fill(t("cancerSelector.contextualSearch", "Search in {subcategory}"), { subcategory: subtypeLabel(subtype) })}:
-                      </Label>
-                      <div className="relative mt-1">
-                        <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                        <Input
-                          id={`contextual-search-${c.id}`}
-                          placeholder={t("cancerSelector.contextualSearchPlaceholder", "Search by regimen name or drug (e.g., Oxaliplatin, mFOLFOX6)")}
-                          onChange={(e) => typeTerm(e.target.value)}
-                          className="pl-10"
-                          aria-label={fill(t("cancerSelector.contextualSearchAria", "Search regimens by name or drug in {subcategory}"), { subcategory: subtypeLabel(subtype) })}
-                          aria-describedby={`contextual-search-help-${c.id}`}
-                        />
-                        <div id={`contextual-search-help-${c.id}`} className="sr-only">
-                          {t("cancerSelector.contextualSearchHelp", "Search for regimens by name or drug within the selected subcategory")}
-                        </div>
-                      </div>
+                  <div className="mb-4">
+                    <Label htmlFor={`contextual-search-${c.id}`} className="text-sm font-medium">
+                      Căutați o schemă în {subtype === "all" ? clinicalText("cancerTypes", c.name) : subtypeLabel(subtype)}:
+                    </Label>
+                    <div className="relative mt-1">
+                      <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        id={`contextual-search-${c.id}`}
+                        autoFocus
+                        autoComplete="off"
+                        value={typed}
+                        placeholder={t("cancerSelector.contextualSearchPlaceholder")}
+                        onChange={(e) => typeTerm(e.target.value)}
+                        className="pl-10 pr-10"
+                      />
+                      {typed && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="absolute right-1 top-1 h-8 w-8 p-0"
+                          aria-label="Goliți căutarea"
+                          onClick={() => {
+                            typeTerm("");
+                            document.getElementById(`contextual-search-${c.id}`)?.focus();
+                          }}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      )}
                     </div>
-                  )}
+                    <p className="mt-1 text-xs text-muted-foreground" role="status" data-testid="regimen-count">
+                      {countText(openList.length)}
+                    </p>
+                  </div>
                   <div className="space-y-2 max-h-96 overflow-y-auto">
                     {openList.map((r) => (
                       <RegimenCard key={r.id} regimen={r} onSelect={onRegimenSelect} isFavorite={favorites.has(r.id)} onToggleFavorite={toggleFavorite} t={t} />
                     ))}
                     {openList.length === 0 && (
                       <div className="text-center py-4 text-muted-foreground text-sm">
-                        {term.trim() && subtype !== "all"
-                          ? fill(t("cancerSelector.noSearchResults", 'No regimens found for "{term}" in {subcategory}'), { term, subcategory: subtypeLabel(subtype) })
+                        {term.trim()
+                          ? fill(t("cancerSelector.noSearchResults", 'No regimens found for "{term}" in {subcategory}'), { term, subcategory: subtype === "all" ? clinicalText("cancerTypes", c.name) : subtypeLabel(subtype) })
                           : t("cancerSelector.meta.noRegimens", "No regimens available")}
                       </div>
                     )}
@@ -346,7 +353,7 @@ export default function RegimenSelector({ onRegimenSelect }: { onRegimenSelect: 
             </div>
           ))}
         </div>
-        {cancers.length === 0 && <div className="text-center py-8 text-muted-foreground">{t("cancerSelector.meta.noResults")}</div>}
+        {cancers.length === 0 && found.length === 0 && <div className="text-center py-8 text-muted-foreground">{t("cancerSelector.meta.noResults")}</div>}
       </CardContent>
     </Card>
   );

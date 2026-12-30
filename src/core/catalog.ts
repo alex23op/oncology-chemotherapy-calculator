@@ -33,6 +33,8 @@ export interface CatalogEntry {
   tr: string; // treatment type
   an: string[]; // recommended analyses
   l: string; // protocol label (unique)
+  o?: string; // eticheta de dinainte, când diferă (programările salvate cu ea rămân recunoscute)
+  h?: 1; // schemă ascunsă (dublură): nu se propune, dar rămâne recunoscută
 }
 
 const re = (s: string) => new RegExp(s, "i");
@@ -76,22 +78,33 @@ export function buildCatalog(types: CancerType[]): CatalogEntry[] {
       tr,
       an,
       l: "",
+      ...(r.hidden ? { h: 1 as const } : {}),
     };
     const k = x.n + "|" + x.s;
-    count[k] = (count[k] || 0) + 1;
+    // o dublură ascunsă nu mai adaugă stadiul și linia la numele celei rămase (30.12.2026)
+    if (!r.hidden) count[k] = (count[k] || 0) + 1;
     x.k = k;
     out.push(x);
   });
   out.forEach((a) => {
     let s = a.n + " [" + a.s + "]";
-    if (count[a.k as string] > 1) s += " (" + [a.ca, a.ln].filter(Boolean).join(", ") + ")";
+    if (count[a.k as string] > 1 || a.h) s += " (" + [a.ca, a.ln].filter(Boolean).join(", ") + ")";
     a.l = s;
     delete a.k;
   });
+  // eticheta de dinainte de 30.12.2026: numele cu stadiu și, la dubluri (și ascunse), categoria și linia
+  const former = all.map(({ r, ct }) => ({ k: ((r.formerName as string) || r.name) + "|" + ((r.subtype as string) || ct), n: (r.formerName as string) || r.name }));
+  const formerCount: Record<string, number> = {};
+  former.forEach((x) => (formerCount[x.k] = (formerCount[x.k] || 0) + 1));
+  const formerLabels = out.map((a, i) => former[i].n + " [" + a.s + "]" + (formerCount[former[i].k] > 1 ? " (" + [a.ca, a.ln].filter(Boolean).join(", ") + ")" : ""));
   const labels: Record<string, number> = {};
   out.forEach((a) => (labels[a.l] = (labels[a.l] || 0) + 1));
   out.forEach((a) => {
     if (labels[a.l] > 1) a.l += " #" + a.id;
+  });
+  formerLabels.forEach((l, i) => {
+    const full = formerLabels.filter((x) => x === l).length > 1 ? l + " #" + out[i].id : l;
+    if (full !== out[i].l) out[i].o = full;
   });
   return out;
 }

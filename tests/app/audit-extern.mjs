@@ -57,7 +57,7 @@ const checks = {
   async STALE(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await chooseRegimen(pg, BREAST, "AC-T");
     await generate(pg);
     const n0 = (await lastSheets(pg)).length;
     await step(pg, "6.");
@@ -94,7 +94,7 @@ const checks = {
     // ce pasul 4 se redeschide (dozele altui ciclu nu contează pentru fișa generată)
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "TC (Adjuvant)");
+    await chooseRegimen(pg, BREAST, "TC");
     await step(pg, "4.");
     await pg.getByText("Salvează dozele").last().click();
     await pg.waitForTimeout(400);

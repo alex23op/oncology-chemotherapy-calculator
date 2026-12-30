@@ -60,6 +60,14 @@ Solventul și volumul (30.12.2026)
 - La ciclul următor al aceluiași pacient, cu aceeași schemă, se propune ce ați ales la ultima fișă.
 - 5-FU în perfuzie lungă (22–120 de ore) este pe pompă elastomerică; 5-FU rapid, „Bolus”. Se pot schimba.
 
+Lista de scheme și căutarea (30.12.2026)
+- Căutarea de sus găsește și scheme, din toate categoriile: scrieți „folfox” sau „carbo pembro”. Fiecare categorie are
+  și caseta ei. Contează toate cuvintele, în orice ordine; diacriticele nu sunt necesare.
+- Etichetele neoadjuvant, adjuvant, metastatic și linia de tratament au dispărut; descrierile rămân.
+- Schemele identice apar o singură dată: mFOLFOX6 (12 cicluri), AC-T și Dose-Dense AC-T. La 6 cicluri neoadjuvante
+  de mFOLFOX6, propunerile de după ultimul ciclu se anulează în programator. Pacienții aflați pe FOLFOX
+  (Neoadjuvant sau Adjuvant) și pe variantele AC-T o continuă normal.
+
 Doza cumulativă la MVAC (29.12.2026)
 - MVAC la 14 zile: doxorubicina (ziua 2) intră acum în doza cumulativă, și la curele deja efectuate. Dacă
   ați trecut-o manual ca doză anterioară, ștergeți acea doză din „Doze cumulative”, altfel se adună de două ori.
