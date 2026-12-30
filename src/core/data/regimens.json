@@ -8317,7 +8317,7 @@
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Antimetabolite",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion, DPD testing recommended"
           }
         ],
@@ -8421,7 +8421,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion"
           }
         ],
@@ -8496,7 +8496,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion, DPD testing recommended"
           }
         ],
@@ -8576,7 +8576,7 @@
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Antimetabolite",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion"
           }
         ],
@@ -8740,7 +8740,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion, no bolus"
           }
         ]
@@ -8797,7 +8797,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion"
           },
           {
@@ -8860,7 +8860,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Panitumumab",
@@ -8930,7 +8930,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Cetuximab",
@@ -9192,7 +9192,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Bevacizumab",
@@ -9250,7 +9250,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Cetuximab",
@@ -9329,7 +9329,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Panitumumab",
@@ -9401,7 +9401,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
         ],
         "biomarkerRequirements": [
@@ -9822,7 +9822,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Perfuzie continuă"
           }
         ],
@@ -9890,7 +9890,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
         ]
       },
@@ -9940,7 +9940,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "No bolus"
           }
         ]
@@ -9988,7 +9988,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Perfuzie continuă"
           }
         ]
@@ -10332,7 +10332,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Ziv-aflibercept",
@@ -10391,7 +10391,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Ramucirumab",
@@ -10461,7 +10461,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
         ],
         "eligibilityCriteria": {
@@ -10523,7 +10523,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "No bolus"
           }
         ]
@@ -10585,7 +10585,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Bevacizumab",
@@ -10650,7 +10650,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "48 h (doza totală, infuzor)",
+            "administrationDuration": "48 h (doza totală, pompă elastomerică)",
             "notes": "Fără bolus; echivalent 1600 mg/m²/zi"
           }
         ]
@@ -10717,7 +10717,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "48 h (doza totală, infuzor)",
+            "administrationDuration": "48 h (doza totală, pompă elastomerică)",
             "notes": "Fără bolus; echivalent 1600 mg/m²/zi"
           }
         ]
@@ -10879,7 +10879,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
         ]
       },
@@ -10950,7 +10950,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Bevacizumab",
@@ -12207,7 +12207,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Cetuximab",
@@ -12297,7 +12297,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Panitumumab",

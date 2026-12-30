@@ -90,6 +90,11 @@ export function solventText(v: unknown): string {
   return e;
 }
 
+/** Solventul cu volumul: „Glucoză 5% 500 mL”; volum neales: „Glucoză 5% ___ mL” (29.12.2026). */
+export function solventCell(d: { solvent?: unknown; volume?: unknown; volumePending?: unknown }): string {
+  return `${solventText(d.solvent)}${d.volume ? ` ${d.volume} mL` : d.volumePending ? " ___ mL" : ""}`.trim();
+}
+
 /** Momentul premedicației („30 minutes before chemotherapy” → „30 min înainte de chimioterapie”). */
 export function timingText(v: unknown): string {
   return v
@@ -196,7 +201,7 @@ function drugRows(list: Any[]): DrugRow[] {
     notes: [noteText(n.notes), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
     schemeDose: `${n.dosage} ${unitText(n.unit)}`,
     finalDose: `${n.finalDose} ${finalUnitText(n.unit)}`,
-    solvent: `${solventText(n.solvent)}${n.volume ? ` ${n.volume} mL` : ""}`.trim() || "–",
+    solvent: solventCell(n) || "–",
     duration: durationText(n.administrationDuration) || "–",
   }));
 }

@@ -85,6 +85,8 @@ const roToast = (s) => Object.entries(DRUGS).reduce((t, [en, ro]) => t.replace(n
 void CLIN;
 
 const PEV_U01 = ["Ondansetron 8 mg", "Dexametazonă 8 mg"];
+import { applyExpected } from "./solvent-expect.mjs";
+const REG_DRUGS = new Map(JSON.parse(fs.readFileSync(new URL("../../src/core/data/regimens.json", import.meta.url), "utf8")).flatMap((x) => x.regimens).map((r) => [r.id, r.drugs]));
 let failures = 0;
 const check = (name, ok, detail = "") => {
   console.log(`${ok ? "ok   " : "EȘEC "} ${name}${ok ? "" : "  " + detail}`);
@@ -262,6 +264,14 @@ for (const f of files) {
   noSolvent(g.storage.form?.doseData?.calculations);
   noSolvent(g.storage.form?.doseData?.treatmentData?.calculatedDrugs);
   for (const x of g.storage.form?.doseData?.treatmentData?.extraSheets || []) noSolvent(x?.calculatedDrugs);
+  // solventul și volumul de pe fișă (decizia din 29.12.2026): valorile așteptate, scrise independent
+  const full = [...(g.storage.form?.doseData?.treatmentData?.calculatedDrugs || [])];
+  // (aplicația rulează cu schema veche a cazului, mai puțin la schemele pe faze; vezi appWith)
+  const usedReg = g.storage.form?.regimenData?.selectedRegimen ?? g.seed.reg;
+  const regDrugs = appWith(usedReg, `${c.id}-s`) === FILE ? REG_DRUGS.get(usedReg.id) || [] : usedReg.drugs;
+  const src = (d) => regDrugs.find((x) => x.name === d.name && (`${x.dosage} ${x.unit}` === (d.schemeDose || `${d.dosage} ${d.unit}`))) || regDrugs.find((x) => x.name === d.name) || d;
+  for (const sh of g.storage.sheets || []) for (const d of sh?.drugs || []) applyExpected(d, src(d));
+  for (const d of [...full, ...(g.storage.form?.doseData?.calculations || [])]) applyExpected(d, src(d));
   // sărbătorile legale (auditul 2, 23.12.2026): propunerea trece de Crăciun și de Anul Nou
   for (const a of g.storage.appts || []) if (a) a.da = { "2026-12-25": "2026-12-28", "2027-01-01": "2027-01-04" }[a.da] || a.da;
   for (const h of g.storage.hist || []) if (h?.a) h.a = h.a.replace("25.12.2026", "28.12.2026").replace("01.01.2027", "04.01.2027");

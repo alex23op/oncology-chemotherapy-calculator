@@ -276,6 +276,8 @@ export interface SheetSource {
     solvent?: string;
     selectedVolume?: number;
     volume?: number;
+    volumePending?: boolean;
+    solventChosen?: boolean;
     administrationDuration?: string;
   }[];
   premedications?: Record<string, unknown>;
@@ -318,6 +320,9 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
       day: l.day || "",
       solvent: l.solvent || "",
       volume: l.selectedVolume ?? l.volume,
+      // volum neales („___ mL” și pe lista pentru farmacie); solvent ales de medic, propus la ciclul următor
+      ...(l.volumePending ? { volumePending: true } : {}),
+      ...(l.solventChosen ? { solventChosen: true } : {}),
       duration: l.administrationDuration || "",
     })),
     premeds,

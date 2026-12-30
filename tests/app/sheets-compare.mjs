@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import JSZip from "jszip";
 import { openApp, stable, vault } from "../oracle/runner.mjs";
+import { applyExpected, expectSolvent } from "./solvent-expect.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dir, "../..");
@@ -85,6 +86,21 @@ function goldenWithTranslations(text, reg) {
     }
   }
   return t;
+}
+
+/** Pune în referință solventul și volumul așteptate acum, pe rândul fiecărui medicament. */
+function withExpectedSolvent(g, drugs) {
+  let k = 0;
+  g.sheetText = g.sheetText.replace(/^(.*\t.*\t)([^\t\n]*)(\t[^\t\n]*\t☐)/gm, (all, a, _, b) => (drugs[k] ? a + expectSolvent(drugs[k++]).cell + b : all));
+  const p = g.docx.paragraphs;
+  let at = 0;
+  for (const d of drugs) {
+    const i = p.indexOf(`${d.dosage} ${d.unit}`, at);
+    if (i < 0) continue;
+    p[i + 2] = expectSolvent(d).cell;
+    at = i + 3;
+  }
+  (g.sheetRecord?.drugs || []).forEach((x, i) => drugs[i] && applyExpected(x, drugs[i]));
 }
 
 async function docxSections(buf) {
@@ -225,6 +241,8 @@ for (const g of golden) {
   g.docx.paragraphs = g.docx.paragraphs.map((p) => p.replace(/ din 999$/, ""));
   check(`${rid}: fără „din 999”`, !/din 999/.test(main + docx.sections.flat().join("\n")));
   g.docx.paragraphs = g.docx.paragraphs.filter((p) => !new RegExp(limitNote.source).test("\n" + p));
+  // solventul și volumul (decizia din 29.12.2026): la schemele neschimbate, celula așteptată se pune în referință
+  if (!CHANGED.has(rid)) withExpectedSolvent(g, drugs1.filter((d) => !d.skipDay1));
   const want = goldenWithTranslations(g.sheetText, reg);
   const got = backToEn(main);
   const d1 = firstLineDiff(want, got);

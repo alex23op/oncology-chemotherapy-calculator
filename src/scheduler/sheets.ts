@@ -4,7 +4,7 @@
 // fișei (8/15). Limitele de doză (pentru cumulative) sunt cele din src/core/data.
 import { drugDisplayName } from "@/core/data";
 import { NO_SOLVENT_ROUTE } from "@/core/doseStep";
-import { dayText, durationText, solventText, unitText } from "@/core/sheetView";
+import { dayText, durationText, solventCell, unitText } from "@/core/sheetView";
 import { isProposed } from "./logic";
 import { otherBoundSheets, sheetDate, unmarkedSheetIds, MAX_SHEETS, SHEETS_KEY, capSheets, cleanSheet, doneSheetIds, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
 
@@ -36,7 +36,7 @@ function pharmacyDrug(d) {
     name: drugDisplayName(String(d.name || "")),
     dose: String(d.dose ?? "") + " " + unitText(String(d.unit || "")) + (perDay ? "/zi" : ""),
     schemeDose: (num + " " + unitText(unit)).trim(),
-    solvent: (solventText(d.solvent) + (d.volume ? " " + d.volume + " mL" : "")).trim() || (NO_SOLVENT_ROUTE.test(String(d.route || "")) ? "\u2013" : ""), // altfel solventul doar nu e notat pe fișă
+    solvent: solventCell(d) || (NO_SOLVENT_ROUTE.test(String(d.route || "")) ? "\u2013" : ""), // altfel solventul doar nu e notat pe fișă
     duration: durationText(d.duration),
     day: dayText(d.day)
   };

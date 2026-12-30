@@ -1,0 +1,60 @@
+{
+  "active": false,
+  "_comment": "Solvenți nepotriviți după RCP. Lista e propusă; avertismentele se activează (active: true) doar după confirmarea medicului.",
+  "drugs": {
+    "Oxaliplatin": {
+      "not": [
+        "ns"
+      ],
+      "source": "RCP oxaliplatină: doar glucoză 5%"
+    },
+    "Trastuzumab deruxtecan": {
+      "not": [
+        "ns"
+      ],
+      "source": "RCP Enhertu: doar glucoză 5%"
+    },
+    "Pegylated Liposomal Doxorubicin": {
+      "not": [
+        "ns"
+      ],
+      "source": "RCP Caelyx: doar glucoză 5%, alt solvent poate precipita"
+    },
+    "Trastuzumab": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP Herceptin: glucoza agregă proteina"
+    },
+    "Pertuzumab": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP Perjeta: instabil în glucoză 5%"
+    },
+    "Trastuzumab emtansine (T-DM1)": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP Kadcyla: nu în glucoză 5%"
+    },
+    "Bevacizumab": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP bevacizumab: nu în glucoză"
+    },
+    "Ramucirumab": {
+      "not": [
+        "d5w"
+      ],
+      "source": "Cyramza: doar NaCl 0,9%, nu în glucoză"
+    },
+    "Cisplatin": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP cisplatină: diluare în NaCl 0,9%"
+    }
+  }
+}

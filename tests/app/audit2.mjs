@@ -566,7 +566,7 @@ const checks = {
   async VOLIPICRC(app) {
     await volumeOnSheet(app, "gi-colorectal-033", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 250 mL/);
     await step(app.page, "4.");
-    check("VOLIPICRC: volumul se poate alege", (await app.page.getByTestId("dose-volume").count()) === 1);
+    check("VOLIPICRC: volumul se poate alege", (await app.page.getByTestId("dose-volume").count()) === 2);
   },
   async VOLIPI(app) {
     const pg = app.page;
@@ -574,8 +574,8 @@ const checks = {
     const ipi = await pg.locator("#protocol-print").innerText();
     check("VOLIPI: carboplatina în glucoză 5%", /Carboplatină[\s\S]{0,120}Glucoză 5%/.test(ipi), ipi.slice(500, 1800));
     await step(pg, "4.");
-    await pg.getByTestId("dose-volume").first().click();
-    await pg.getByRole("option", { name: "50 ml", exact: true }).click();
+    await pg.getByRole("combobox", { name: "Volumul de solvent pentru Ipilimumab" }).click();
+    await pg.getByRole("option", { name: "50 mL", exact: true }).click();
     await generate(pg);
     await step(pg, "6.");
     const t50 = await pg.locator("#protocol-print").innerText();

@@ -4,6 +4,10 @@ Cele mai noi sunt primele. Versiunile rescrise se identifică după dată; aplic
 Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITESTE-MA.txt), iar deciziile medicale, cu sursele lor,
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
+## 30.12.2026
+- Solvent și volum la „Calcul doze”, la fiecare medicament i.v.: tipul precompletat (NaCl 0,9%, glucoză 5%, bolus, pompă elastomerică, fără solvent) și volumul din listă (50–1000 mL). Apar pe fișă, în Word, pe fișele zilelor 8/15 și pe lista pentru farmacie; volumul neales apare „___ mL”. Alegerea se propune la ciclurile următoare.
+- 5-FU în perfuzie de cel puțin 22 h: pompă elastomerică; textul „infuzor” a fost înlocuit.
+
 ## 29.12.2026
 - MVAC la 14 zile: doxorubicina din ziua 2 intră în doza cumulativă, și la curele deja efectuate.
 - Teste și CI: `test:scheduler` și `test:dom` își construiesc singure harness-ul oracolului; CI rulează și testele din browser. Aplicația nu se schimbă.

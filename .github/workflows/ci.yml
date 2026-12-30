@@ -68,6 +68,7 @@ jobs:
           - test:audit-tert
           - test:audit2
           - test:schemes
+          - test:solvent
           - test:ui
     name: ${{ matrix.suite }}
     steps:
