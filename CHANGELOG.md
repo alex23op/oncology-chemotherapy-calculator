@@ -10,6 +10,7 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 - Căutare de scheme în fiecare categorie și în toate odată, după nume, medicamente și descriere, fără diacritice.
 - Programator: fișele și pacienții șterși nu mai revin din fișierul de date; omonimii se deosebesc după CNP; „Toate ciclurile” ține ritmul întreținerii; „Folosește fișierul” face întâi o copie; datele imposibile sunt refuzate.
 - Seif: o bandă roșie rămâne pe ecran cât timp ultimele modificări nu încap în browser; o modificare făcută într-o fereastră nu mai dispare când salvează cealaltă.
+- Fișa cere confirmare la un CNP invalid. Carboplatina: doza orientativă la creatinină foarte mică se calculează corect. Avertisment la doza de încărcare aleasă după primul ciclu.
 - 5-FU în perfuzie de cel puțin 22 h: pompă elastomerică; textul „infuzor” a fost înlocuit.
 
 ## 29.12.2026

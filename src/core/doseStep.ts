@@ -6,7 +6,7 @@ import { cumulativeFor, cumulativeKey, type CumulativeContext } from "./cumulati
 import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
-import { creatinineMgDl, patientIdentity, validatePatientSafe, weightKg } from "./patient";
+import { cnpMessage, creatinineMgDl, patientIdentity, validateCnp, validatePatientSafe, weightKg } from "./patient";
 import { formatDate } from "./sheetView";
 import { NO_SOLVENT_ROUTE, lineSolvent, needsSolvent, solventIssue } from "./solvent";
 import type { DrugCalculation, Regimen } from "./types";
@@ -337,6 +337,10 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     ...extraLines.filter(({ q }) => finalDoseAlert(q, cx)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`),
   ];
   // H1, H3, H5 (auditul terț, 06.12.2026): avertismentele grave ale datelor pacientului cer confirmare
+  // CNP invalid (decizia medicului, 30.12.2026): confirmare, nu blocare – pacienții fără CNP românesc există
+  const cnp = validateCnp(d.cnp);
+  if (cnp.isValid === false && !g.confirm(`${cnpMessage(cnp.reason).replace(/^Vă rugăm să introduceți un CNP valid de 13 cifre$/, "CNP-ul nu are 13 cifre")} (${d.cnp}). Dozele cumulative se leagă de CNP. Dacă pacientul nu are CNP românesc, puteți continua. Generezi totuși fișa?`))
+    return { ok: false, cancelled: true };
   if (pv.critical?.length && !g.confirm(`${pv.critical.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const wrongVariant = (g.shown || []).filter((q) => q.selected !== false && q.variantWarning).map((q) => `${dn(q.drug.name)}: ${q.variantWarning}`);
   // Auditul 2 (23.12.2026): cura cu acest ciclu e deja efectuată; fișa ei intră în dozele cumulative

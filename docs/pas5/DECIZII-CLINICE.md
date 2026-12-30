@@ -497,3 +497,7 @@ Deciziile medicului:
    propuneri, la legarea fișei și la dozele cumulative. O programare veche, fără CNP, la un nume cu mai mulți pacienți e a
    pacientului doar dacă fișa legată de ea o spune. Lista „De programat / de verificat” grupează în continuare după nume.
 9. **Ritmul fazelor:** „Toate ciclurile” și scadența ciclului următor folosesc intervalul fazei (întreținere la 14, 28 sau 42 de zile).
+10. **CNP invalid** la generarea fișei: confirmare, nu blocare (decizia medicului).
+11. **Carboplatina la creatinină sub 0,7 mg/dL:** când clearance-ul măsurat e plafonat la 300 mL/min, cel la 0,7 mg/dL se
+    recalculează cu Cockcroft-Gault din datele pacientului. Rămâne doar orientativ.
+12. **Doza de încărcare după primul ciclu** al schemei sau al fazei: avertisment, fără blocare (poate fi o reluare după pauză).

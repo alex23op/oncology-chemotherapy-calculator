@@ -85,6 +85,12 @@ Seiful (30.12.2026)
 - Cu aplicația deschisă în două ferestre, o modificare făcută într-una nu mai dispare când salvează cealaltă.
   Nu lucrați totuși în ambele la aceeași listă: rămâne ultima salvare.
 
+Fișa și dozele (30.12.2026)
+- CNP invalid: aplicația întreabă înainte să genereze fișa. Nu blochează (pacienți fără CNP românesc).
+- Carboplatină, creatinină sub 0,7 mg/dL: doza orientativă din avertisment ieșea prea mică atunci când clearance-ul
+  calculat depășea 300 mL/min. Doza de pe fișă nu era afectată.
+- Doza de încărcare aleasă după primul ciclu: apare un avertisment. Doza nu se modifică.
+
 Doza cumulativă la MVAC (29.12.2026)
 - MVAC la 14 zile: doxorubicina (ziua 2) intră acum în doza cumulativă, și la curele deja efectuate. Dacă
   ați trecut-o manual ca doză anterioară, ștergeți acea doză din „Doze cumulative”, altfel se adună de două ori.

@@ -2,6 +2,7 @@
 // dose choices (ranges, loading/maintenance), and checks on the final (possibly edited) dose.
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
 import { DRUG_LIMITS, RENAL_RULES, inOriginalLimits, withOriginalLimits } from "./data";
+import { crclCockcroftGault } from "./patient";
 import { renalWarnings } from "./renal";
 import { administrationsPerCycle } from "./text";
 import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, DrugVariant, Regimen } from "./types";
@@ -168,6 +169,8 @@ export interface DosePatient {
   crcl: number; // mL/min, 0 when unknown
   /** creatinina serică în mg/dL, pentru verificarea de la repetarea curei (cisplatină) */
   creatinineMgDl?: number;
+  /** sexul, pentru clearance-ul recalculat la creatinina minimă (Calvert) */
+  sex?: string;
   /** ciclul curent (calculateRegimen îl completează) */
   cycle?: number;
 }
@@ -192,7 +195,9 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
       // doza la 0,7 mg/dL (Cockcroft-Gault e invers proporțional cu creatinina); decide medicul.
       const scr = Number(pt.creatinineMgDl) || 0;
       if (!o.legacy && auc > 0 && scr > 0 && scr < CALVERT_MIN_SCR) {
-        const crcl07 = Math.min(300, (crcl * scr) / CALVERT_MIN_SCR);
+        // clearance-ul e plafonat la 300 mL/min: de acolo nu se mai poate scala (ieșea prea mic, deci și doza
+        // sugerată; auditul din 29.12.2026) și se recalculează cu datele pacientului
+        const crcl07 = crcl >= 300 && pt.sex && weight > 0 && pt.age > 0 ? crclCockcroftGault(pt.age, weight, CALVERT_MIN_SCR, pt.sex) : Math.min(300, (crcl * scr) / CALVERT_MIN_SCR);
         const dose07 = Math.round(calvertDose(d, auc, crcl07) * 10) / 10;
         notes.push(
           `Creatinina serică este sub ${String(CALVERT_MIN_SCR).replace(".", ",")} mg/dL (${String(Math.round(scr * 100) / 100).replace(".", ",")} mg/dL): clearance-ul poate fi supraestimat. Multe protocoale (GOG, NCCN) folosesc minimum ${String(CALVERT_MIN_SCR).replace(".", ",")} mg/dL în formula Calvert: clearance aprox. ${Math.round(crcl07)} mL/min, doza aprox. ${String(dose07).replace(".", ",")} mg. Doza NU a fost modificată; decide medicul.`,
@@ -488,6 +493,15 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
     const pending = (!!vSpec && !variant) || (!!spec && !ok);
     const extra0 = !pending && G.extraDays?.length ? extraAdministrations(G, spec, pt.bsa, Number(pt.weight) || 0, variant) : undefined;
     const base = calculateDrugDose(drug, { ...pt, cycle: Number(cycle) || 1 }, regimen.schedule, o);
+    // Doza de încărcare aleasă după primul ciclu al schemei (sau al fazei): de obicei e deja dată (auditul din
+    // 29.12.2026). Doar avertisment: poate fi corectă la o reluare după o pauză lungă.
+    const c = Number(cycle) || 1;
+    const start = (regimen as { phase?: { fromCycle?: number } }).phase?.fromCycle || 1;
+    if (!o.legacy && ok && spec!.kind === "loading" && c > start) {
+      const [load, keep] = spec!.options;
+      if (chosen === load.value && load.value > keep.value)
+        base.adjustments = [...(base.adjustments || []), `Atenție: este aleasă doza de încărcare (${load.value} ${G.unit}) la ciclul ${c}; doza de întreținere este ${keep.value} ${G.unit}. Verificați dacă încărcarea a fost deja administrată.`];
+    }
     // carboplatina AUC în zilele 1 și 8 (release 2): aceeași doză Calvert ca în ziua 1
     const extra = extra0 && String(G.unit) === "AUC" ? extra0.map((x) => ({ ...x, calculatedDose: base.calculatedDose, finalDose: base.finalDose })) : extra0;
     // ipilimumab la 6 săptămâni în cicluri de 21 de zile: în ciclurile pare, implicit „Nu se administrează”

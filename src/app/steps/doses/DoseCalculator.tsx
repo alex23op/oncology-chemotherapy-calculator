@@ -171,8 +171,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const [carried, setCarried] = useState<CarriedEdits | null>(() => (stored?.saved ? null : (stored?.carried ?? carriedEdits(state.doseWork, workKey))));
 
   const computed: Line[] = useMemo(
-    () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s, creatinineMgDl: crMgDl }, choices, cycle) : []),
-    [t, p, n, i, s, choices, cycle, crMgDl],
+    () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s, creatinineMgDl: crMgDl, sex: a }, choices, cycle) : []),
+    [t, p, n, i, s, a, choices, cycle, crMgDl],
   );
 
   const savedRef = useRef(saved);
