@@ -141,7 +141,7 @@ export const SOLVENT_RULES = rules as unknown as { active: boolean; drugs: Recor
 /** Avertismentul pentru un solvent nepotrivit, sau null. Medicul decide; nimic nu se blochează. */
 export function solventIssue(drug: Pick<Drug, "name" | "notes">, id: SolventId, r: typeof SOLVENT_RULES = SOLVENT_RULES): string | null {
   const { name } = drug;
-  // FOLFOX: folinatul curge odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026). La FOLFIRINOX și
+  // FOLFOX și FLOT: folinatul curge odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026). La FOLFIRINOX și
   // FOLFOXIRI poate merge cu irinotecanul, în NaCl: fără avertisment.
   if (r.active && id === "ns" && /^În glucoză 5%.*oxaliplatina/.test(drug.notes || ""))
     return `${name} dat odată cu oxaliplatina pe conector Y se diluează în glucoză 5%, nu în NaCl 0,9%.`;

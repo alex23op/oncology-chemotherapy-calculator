@@ -6773,7 +6773,7 @@
   {
     "id": "gi-008",
     "date": "2026-12-07",
-    "reason": "FLOT: 5-FU 2600 mg/m² în 24 h din ziua 1. Leucovorin în 2 h. Docetaxel în 500 mL. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "FLOT: 5-FU 2600 mg/m² în 24 h din ziua 1. Leucovorin în 2 h. Docetaxel în 500 mL. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-008",
       "name": "FLOT",
@@ -8229,13 +8229,13 @@
   {
     "id": "gi-colorectal-folfoxiri",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026).",
+    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026). Mențiune: leucovorin în paralel cu irinotecanul; cu oxaliplatina doar în glucoză 5% (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
     "id": "gi-colorectal-folfoxiri-bev",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026).",
+    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026). Mențiune: leucovorin în paralel cu irinotecanul; cu oxaliplatina doar în glucoză 5% (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -8610,7 +8610,7 @@
   {
     "id": "gi-gastric-flot-durvalumab",
     "date": "2026-12-27",
-    "reason": "Schemă nouă: durvalumab 1500 mg în ziua 1 și FLOT în zilele 1 și 15, la 28 de zile; 2 cicluri înainte și 2 după operație, apoi durvalumab singur, cel mult 10 cicluri (RCP Imfinzi 4.2, MATTERHORN; decizia medicului).",
+    "reason": "Schemă nouă: durvalumab 1500 mg în ziua 1 și FLOT în zilele 1 și 15, la 28 de zile; 2 cicluri înainte și 2 după operație, apoi durvalumab singur, cel mult 10 cicluri (RCP Imfinzi 4.2, MATTERHORN; decizia medicului). Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": null
   },
   {

@@ -485,7 +485,7 @@ Deciziile medicului:
    elastomerică”. Administrările „bolus”/„push” (și 5-FU în 2–5 minute) sunt precompletate „Bolus”.
 4. **Solvenți nepotriviți** (`solvent-rules.json`): lista după RCP, confirmată de medic la 30.12.2026 și activă:
    avertisment și confirmare la generare, fără blocare. Lurbinectedina: doar NaCl 0,9% (decizia medicului). Leucovorin:
-   ambii solvenți permiși, implicit NaCl 0,9%, și la FOLFIRINOX/FOLFOXIRI (poate merge în paralel cu irinotecanul). La FOLFOX
+   ambii solvenți permiși, implicit NaCl 0,9%, și la FOLFIRINOX/FOLFOXIRI (poate merge în paralel cu irinotecanul; mențiune pe fișa FOLFOXIRI). La FOLFOX și FLOT
    se dă odată cu oxaliplatina pe conector Y: glucoză 5%, cu mențiune pe fișă; NaCl dă avertisment.
 5. **Lista de scheme:** fără etichetele de stadiu (neoadjuvant, adjuvant, metastatic, avansat, întreținere) și linie de tratament;
    stadiul dispare și din numele a 13 scheme. Descrierile rămân. Schemele identice se unesc: mFOLFOX6 (12 cicluri; ascunse

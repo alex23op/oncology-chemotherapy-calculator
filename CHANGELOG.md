@@ -6,7 +6,7 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 
 ## 30.12.2026
 - Solvent și volum la „Calcul doze”, la fiecare medicament i.v.: tipul precompletat (NaCl 0,9%, glucoză 5%, bolus, pompă elastomerică, fără solvent) și volumul din listă (50–1000 mL). Apar pe fișă, în Word, pe fișele zilelor 8/15 și pe lista pentru farmacie; volumul neales apare „___ mL”. Alegerea se propune la ciclurile următoare.
-- Solvent nepotrivit (de exemplu oxaliplatină în NaCl): avertisment și confirmare la generarea fișei; lista e confirmată de medic. Lurbinectedina doar în NaCl 0,9%; leucovorin: la FOLFOX în glucoză 5%, odată cu oxaliplatina pe conector Y (cu mențiune pe fișă); la celelalte, implicit NaCl.
+- Solvent nepotrivit (de exemplu oxaliplatină în NaCl): avertisment și confirmare la generarea fișei; lista e confirmată de medic. Lurbinectedina doar în NaCl 0,9%; leucovorin: la FOLFOX și FLOT în glucoză 5%, odată cu oxaliplatina pe conector Y (cu mențiune pe fișă); la celelalte, implicit NaCl.
 - Lista de scheme: fără etichetele de stadiu și linie de tratament, nici în nume. Schemele identice au fost unite: mFOLFOX6, AC-T, Dose-Dense AC-T; pacienții aflați pe o variantă ascunsă o continuă.
 - Căutare de scheme în fiecare categorie și în toate odată, după nume, medicamente și descriere, fără diacritice.
 - Programator: fișele și pacienții șterși nu mai revin din fișierul de date; omonimii se deosebesc după CNP; „Toate ciclurile” ține ritmul întreținerii; „Folosește fișierul” face întâi o copie; datele imposibile sunt refuzate.

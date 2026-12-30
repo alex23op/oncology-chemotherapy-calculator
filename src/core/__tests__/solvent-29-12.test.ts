@@ -163,15 +163,19 @@ describe("solvent nepotrivit", () => {
     }
     expect(solventIssue({ name: "Leucovorin" }, "d5w")).toBeNull();
   });
-  it("FOLFOX: leucovorin în glucoză 5%, cu mențiune; NaCl dă avertisment. FOLFIRINOX și FOLFOXIRI rămân pe NaCl", () => {
+  it("FOLFOX și FLOT: leucovorin în glucoză 5%, cu mențiune; NaCl dă avertisment. FOLFIRINOX și FOLFOXIRI rămân pe NaCl", () => {
     const lv = all.flatMap((r) => (r.drugs.some((d) => d.name === "Oxaliplatin") ? r.drugs.filter((d) => d.name === "Leucovorin").map((d) => ({ r, d })) : []));
-    const folfox = lv.filter((x) => /FOLFOX(?!IRI)/.test(x.r.name));
-    expect(folfox).toHaveLength(11);
+    const folfox = lv.filter((x) => /FOLFOX(?!IRI)|FLOT/.test(x.r.name));
+    expect(folfox).toHaveLength(13);
     for (const { r, d } of folfox) {
       expect([r.id, defaultSolvent(d), d.notes]).toEqual([r.id, "d5w", "În glucoză 5%, odată cu oxaliplatina (conector Y)"]);
       expect(solventIssue(d, "ns")).toMatch(/conector Y/);
       expect(solventIssue(d, "d5w")).toBeNull();
     }
+    for (const id of ["gi-colorectal-folfoxiri", "gi-colorectal-folfoxiri-bev"])
+      expect(lv.find((x) => x.r.id === id)!.d.notes).toBe("În paralel cu irinotecanul; cu oxaliplatina doar în glucoză 5%");
+    // medicul poate schimba oricând: alegerea lui trece înaintea celei precompletate
+    for (const { d } of lv) for (const solventChoice of ["ns", "d5w"] as const) expect(lineSolvent({ drug: d, solventChoice }).id).toBe(solventChoice);
     for (const { r, d } of lv.filter((x) => !folfox.includes(x))) expect([r.id, defaultSolvent(d), solventIssue(d, "ns")]).toEqual([r.id, "ns", null]);
   });
 });
