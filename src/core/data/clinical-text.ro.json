@@ -156,6 +156,7 @@
     "NaCl 0,9% 250 mL": "NaCl 0,9% 250 mL",
     "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)": "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)",
     "50 mL NaCl": "NaCl 0,9% 50 mL",
+    "250 mL Glu 5%": "Glucoză 5% 250 mL",
     "250 mL NaCl sau Glu 5%": "NaCl 0,9% sau glucoză 5% 250 mL"
   },
   "categories": {
@@ -438,6 +439,7 @@
     "Cu mesna (vezi mesna, mai sus)": "Cu mesna (vezi mesna, mai sus)",
     "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU",
     "Odată cu oxaliplatina (conector Y)": "Odată cu oxaliplatina (conector Y)",
+    "În glucoză 5%, odată cu oxaliplatina (conector Y)": "În glucoză 5%, odată cu oxaliplatina (conector Y)",
     "Fără bolus; echivalent 1600 mg/m²/zi": "Fără bolus; echivalent 1600 mg/m²/zi",
     "1000 mg la 6 săptămâni, până la 3 ani (RUBY)": "1000 mg la 6 săptămâni, până la 3 ani (RUBY)",
     "30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități": "30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități",

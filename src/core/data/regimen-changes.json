@@ -495,7 +495,7 @@
   {
     "id": "gi-colorectal-008",
     "date": "2026-12-05",
-    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-008",
       "name": "FOLFOX + Cetuximab",
@@ -648,7 +648,7 @@
   {
     "id": "gi-colorectal-058",
     "date": "2026-12-05",
-    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Descriere: BREAKWATER, aprobat în UE pentru linia 1 (decizia medicului, 28.12.2026).",
+    "reason": "Cetuximab în ciclul de 14 zile: alegere la „Calcul doze” între săptămânal (400 mg/m² încărcare, apoi 250; zilele 1 și 8) și 500 mg/m² la 2 săptămâni. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Descriere: BREAKWATER, aprobat în UE pentru linia 1 (decizia medicului, 28.12.2026). Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-058",
       "name": "Encorafenib + FOLFOX + Cetuximab",
@@ -1128,7 +1128,7 @@
   {
     "id": "gi-006",
     "date": "2026-12-06",
-    "reason": "Descriere: studiul corectat din CheckMate 648 (carcinom scuamos esofagian) în CheckMate 649 (adenocarcinom gastric, de joncțiune eso-gastrică sau esofagian, nivolumab + FOLFOX) (decizia utilizatorului, 06.12.2026). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "Descriere: studiul corectat din CheckMate 648 (carcinom scuamos esofagian) în CheckMate 649 (adenocarcinom gastric, de joncțiune eso-gastrică sau esofagian, nivolumab + FOLFOX) (decizia utilizatorului, 06.12.2026). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-006",
       "name": "Nivolumab + mFOLFOX6",
@@ -4758,7 +4758,7 @@
   {
     "id": "gi-colorectal-001",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-001",
       "name": "FOLFOX (Neoadjuvant)",
@@ -4878,7 +4878,7 @@
   {
     "id": "gi-colorectal-002",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-002",
       "name": "FOLFOX (Adjuvant)",
@@ -4965,7 +4965,7 @@
   {
     "id": "gi-colorectal-003",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-003",
       "name": "mFOLFOX6",
@@ -5142,7 +5142,7 @@
   {
     "id": "gi-colorectal-005",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-005",
       "name": "mFOLFOX7",
@@ -5205,7 +5205,7 @@
   {
     "id": "gi-colorectal-006",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi.",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-006",
       "name": "FOLFOX + Bevacizumab",
@@ -5277,7 +5277,7 @@
   {
     "id": "gi-colorectal-007",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-007",
       "name": "FOLFOX + Panitumumab",
@@ -5483,7 +5483,7 @@
   {
     "id": "gi-009",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Zolbetuximab 800 mg/m² încărcare, apoi 400 mg/m² la 14 zile (RCP). Duratele completate. SPOTLIGHT: 5-FU 400 mg/m² bolus adăugat. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Zolbetuximab 800 mg/m² încărcare, apoi 400 mg/m² la 14 zile (RCP). Duratele completate. SPOTLIGHT: 5-FU 400 mg/m² bolus adăugat. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-009",
       "name": "Zolbetuximab + mFOLFOX6",
@@ -6071,7 +6071,7 @@
   {
     "id": "gi-colorectal-059",
     "date": "2026-12-07",
-    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "5-FU: pe fișă „doza totală în 46 h”, ca să nu fie citită pe zi. Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin în glucoză 5%, odată cu oxaliplatina pe conector Y (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-colorectal-059",
       "name": "Encorafenib + FOLFOX + Panitumumab",

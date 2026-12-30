@@ -61,6 +61,8 @@ Solventul și volumul (30.12.2026)
 - Solvent nepotrivit: apare un avertisment și aplicația întreabă înainte să genereze fișa. Nu blochează.
   Nu în NaCl: oxaliplatina, trastuzumab deruxtecan, doxorubicina lipozomală. Nu în glucoză: trastuzumab,
   pertuzumab, T-DM1, bevacizumab, ramucirumab, cisplatina, lurbinectedina.
+- Leucovorinul din schemele FOLFOX este precompletat în glucoză 5%, cu mențiunea pe fișă că se dă odată cu
+  oxaliplatina (conector Y); NaCl dă avertisment. La FOLFIRINOX și FOLFOXIRI rămâne precompletat NaCl 0,9%.
 - 5-FU în perfuzie lungă (22–120 de ore) este pe pompă elastomerică; 5-FU rapid, „Bolus”. Se pot schimba.
 
 Lista de scheme și căutarea (30.12.2026)

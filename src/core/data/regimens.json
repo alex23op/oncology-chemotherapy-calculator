@@ -8302,16 +8302,17 @@
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Folate analog",
             "administrationDuration": "2 h",
-            "dilution": "250 mL NS",
+            "dilution": "250 mL Glu 5%",
             "availableSolvents": [
-              "NS",
-              "D5W"
+              "D5W",
+              "NS"
             ],
             "availableVolumes": [
               100,
               250,
               500
-            ]
+            ],
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)"
           },
           {
             "name": "5-Fluorouracil",
@@ -8413,14 +8414,15 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "availableSolvents": [
-              "NS",
-              "D5W"
+              "D5W",
+              "NS"
             ],
             "availableVolumes": [
               100,
               250,
               500
-            ]
+            ],
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)"
           },
           {
             "name": "5-Fluorouracil",
@@ -8490,14 +8492,15 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "availableSolvents": [
-              "NS",
-              "D5W"
+              "D5W",
+              "NS"
             ],
             "availableVolumes": [
               100,
               250,
               500
-            ]
+            ],
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)"
           },
           {
             "name": "5-Fluorouracil",
@@ -8744,14 +8747,15 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "availableSolvents": [
-              "NS",
-              "D5W"
+              "D5W",
+              "NS"
             ],
             "availableVolumes": [
               100,
               250,
               500
-            ]
+            ],
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)"
           },
           {
             "name": "5-Fluorouracil",
@@ -8798,7 +8802,11 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "5-Fluorouracil",
@@ -8861,7 +8869,11 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "5-Fluorouracil",
@@ -8931,7 +8943,11 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "5-Fluorouracil",
@@ -9404,7 +9420,11 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "5-Fluorouracil",
@@ -9825,7 +9845,11 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "5-Fluorouracil",
@@ -12209,7 +12233,11 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "5-Fluorouracil",
@@ -12299,7 +12327,11 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "administrationDuration": "2 h"
+            "administrationDuration": "2 h",
+            "notes": "În glucoză 5%, odată cu oxaliplatina (conector Y)",
+            "availableSolvents": [
+              "D5W"
+            ]
           },
           {
             "name": "5-Fluorouracil",
