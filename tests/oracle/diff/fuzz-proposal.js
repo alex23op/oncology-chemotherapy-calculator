@@ -19,7 +19,10 @@
     // și numărul de cicluri (release 2: fazele de întreținere, ex. 00716a 6 → 999 de cicluri)
     // și numele (auditul extern, 13.12.2026: 00723a „AUC5” → „AUC4”; numele intră în programare)
     const sameInterval = (r) => now.has(r.id) && now.get(r.id).schedule === r.schedule && now.get(r.id).cycleLength === r.cycleLength && now.get(r.id).cycles === r.cycles && now.get(r.id).name === r.name;
-    const regs = window.__oracle.Ln.flatMap((c) => c.regimens).filter((r, i) => i % 9 === 0 && sameInterval(r));
+    // și eticheta protocolului (30.12.2026: dublurile ascunse nu mai adaugă stadiul și linia la numele celei rămase)
+    const relabeled = new Set();
+    window.__core.catalog.buildCatalog(window.__core.data.CANCER_TYPES).forEach((e) => { if (e.o) relabeled.add(e.id); });
+    const regs = window.__oracle.Ln.flatMap((c) => c.regimens).filter((r, i) => i % 9 === 0 && sameInterval(r) && !relabeled.has(r.id));
     const people = ["Popescu Ion", "popescu  ion", "Ionescu Maria", "Stan Ana", "Ștefan Pop"];
     const days = ["2026-12-04", "2026-12-05", "2026-12-07", "2026-12-25", "2026-12-28", "2027-01-02", "2026-02-30", "x"];
     const stats = {}, fails = {};
@@ -69,7 +72,11 @@
       let ro, rc, eo, ec;
       try {
         Date.now = now; r = i; Math.random = rand;
-        ro = O.N7(t, a, { replaceId });
+        // o dată imposibilă (30 februarie) e acum refuzată, ca orice text care nu e dată (30.12.2026); versiunea veche o
+        // muta în martie, deci primește „x” în locul ei
+        const real = (d) => (d === "2026-02-30" ? "x" : d);
+        const old = t.patient ? { ...t, patient: { ...t.patient, treatmentDate: real(t.patient.treatmentDate), nextCycleDate: real(t.patient.nextCycleDate) } } : t;
+        ro = O.N7(old, a, { replaceId });
       } catch (e) { eo = String(e); } finally { Date.now = keepNow; Math.random = keepRand; }
       try {
         r = i;
