@@ -88,6 +88,24 @@ check("fișa generată de două ori rămâne una pe ciclu", (await sheets(pg)).m
 await next(pg, "gi-colorectal-003", 3);
 t = await notice(pg);
 check("ciclul 3: două cure adunate, o singură dată fiecare", /170 din fișele anterioare \+ 85 planificat = 255/.test(t), t);
+// BEP: bleomicina din zilele 8 și 15 se adună cu doza de pe fișa fiecărei zile; o zi omisă, nu
+await next(pg, "gu-101", 1);
+t = await notice(pg);
+check("BEP: 90 de unități planificate", /Bleomicin[^\n]*90 planificat/.test(t), t);
+await generate(pg);
+const bep = async () => (await sheets(pg)).filter((s) => s.regimenId === "gu-101").map((s) => s.day || 1).sort((a, b) => a - b).join();
+check("BEP: fișe pentru zilele 1, 8 și 15", (await bep()) === "1,8,15", await bep());
+await step(pg, "4.");
+await pg.getByLabel(/^Nu se administrează în ziua 15: Bleomicin/).click();
+await pg.getByTestId("omit-ok").click();
+await pg.waitForTimeout(400);
+t = await notice(pg);
+check("BEP fără ziua 15: 60 planificate", /Bleomicin[^\n]*60 planificat/.test(t), t);
+await generate(pg);
+check("BEP regenerat: fișa zilei 15 a dispărut", (await bep()) === "1,8", await bep());
+await next(pg, "gu-101", 2);
+t = await notice(pg);
+check("ciclul 2: 60 din fișe + 90 planificat", /60 din fișele anterioare \+ 90 planificat = 150/.test(t), t);
 check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
 await app.close();
 console.log(failures ? `\n${failures} verificări eșuate` : "\ntoate verificările au trecut");

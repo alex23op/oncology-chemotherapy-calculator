@@ -241,8 +241,12 @@ export function plannedCumulative(
     // D4 (O14, confirmed 04.12.2026): bleomycin counts in absolute units, as everywhere else.
     const abs = CUMULATIVE_DRUGS.find((c) => c.key === k)?.abs;
     // fiecare administrare din ciclu (etapa 6: bleomicina în zilele 2, 9, 16)
-    const times = administrationsPerCycle(S.drug.day);
-    planned[k] = (planned[k] || 0) + (abs ? S.finalDose : S.finalDose / bsa) * times;
+    // zilele 8/15 cu fișă separată: doza scrisă în ziua lor, fără zilele omise (30.12.2026)
+    const extra = S.extraAdministrations;
+    const mg = extra?.length
+      ? (S.drug.skipDay1 ? 0 : S.finalDose) + extra.reduce((n, x) => n + (x.omitted ? 0 : Number(x.finalDose) || 0), 0)
+      : S.finalDose * administrationsPerCycle(S.drug.day);
+    if (mg > 0) planned[k] = (planned[k] || 0) + (abs ? mg : mg / bsa);
   });
   // fără medicamente cumulative în schemă: doar dacă sunt cure trecute nemarcate (27.12.2026)
   const relevant = Object.keys(planned).length > 0;
@@ -435,6 +439,8 @@ export function generateSheet(g: GenerateInput): GenerateResult {
           administrationDuration: q.administrationDuration || q.drug.administrationDuration,
           ...sheetSolvent(q),
           ...observationOf(q),
+          // dozele cumulative: zilele 8/15 se adună din fișele lor, cu doza scrisă acolo (30.12.2026)
+          ...(q.extraAdministrations?.length && cumulativeKey(q.drug.name) ? { sheetDays: q.extraAdministrations.filter((x) => !x.omitted).map((x) => x.day) } : {}),
         }))
       : [],
     premedications: groupPremedications(sd.selectedAntiemetics || [], sd.selectedPremedications || []),

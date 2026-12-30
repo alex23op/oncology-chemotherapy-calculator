@@ -5,6 +5,8 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
 ## 30.12.2026
+- **Doze cumulative, zilele 8/15:** la BEP (bleomicină) și FLOT + durvalumab (oxaliplatină) se adună doza scrisă pe fișa fiecărei zile. O zi omisă nu se mai numără, iar o doză schimbată intră cu valoarea ei.
+- La regenerarea unei fișe, fișele zilelor 8/15 omise între timp nu mai rămân salvate.
 - **Observații pe fișa de tratament:** la fiecare medicament și una generală, scrise la „Calcul doze”, opționale. Apar pe fișă și în Word, sub medicament și în caseta „Observații”. Nu trec la ciclul următor.
 - **Carboplatina:** doza finală se poate scrie direct după „Editează”, iar procentul se calculează singur. Doza și formula Calvert rămân afișate neschimbate.
 - Fișa: coloana se numește „Doză finală”, doza schemei apare „AUC 6” (nu „AUC6 AUC”), iar volumul de solvent nu se mai rupe pe două rânduri.

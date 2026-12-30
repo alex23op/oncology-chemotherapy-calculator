@@ -61,6 +61,12 @@ Observații pe fișă și doza finală (30.12.2026)
 - Carboplatina: după „Editează”, doza finală se scrie direct, iar procentul se calculează singur.
 - Pe fișă, coloana cu doza de administrat se numește acum „Doză finală”.
 
+Dozele cumulative în zilele 8 și 15 (30.12.2026)
+- La BEP (bleomicină) și FLOT + durvalumab (oxaliplatină), totalul adună doza de pe fișa fiecărei zile. O zi marcată
+  „Nu se administrează” nu se mai numără, iar o doză modificată intră cu valoarea ei.
+- Dacă ziua 8 sau 15 nu s-a dat după ce ați generat fișa: marcați ziua „Nu se administrează” și generați din nou.
+- Fișele generate înainte de această versiune, cu o zi omisă, se numără ca până acum (totalul poate ieși prea mare).
+
 Volumele de solvent, completate automat (30.12.2026)
 - Volumul este precompletat după documentul de referință al secției. La docetaxel (peste 190 mg), etopozidă (de la
   200 mg) și doxorubicină lipozomală (peste 90 mg) se alege singur volumul mai mare, după doza finală.

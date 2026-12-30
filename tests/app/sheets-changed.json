@@ -4060,6 +4060,7 @@
   ],
   "record": [
    ".drugs.0.day: \"Days 2,9,16\" → \"Days 1, 8, 15\"",
+   ".drugs.0.sheetDays: undefined → [8,15]",
    ".drugs.0.volumePending: undefined → true",
    ".drugs.1.schemeDose: \"100 mg/m²\" → \"100 mg/m²/day\"",
    ".drugs.1.volume: undefined → 500",

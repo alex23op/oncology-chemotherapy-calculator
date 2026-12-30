@@ -143,7 +143,7 @@ Modificările de structură decise în tabelul „Verificare scheme”, după re
 ## De discutat
 
 - **Doza cumulativă a bleomicinei** din BEP se socotește din fișa zilei 1 × 3 administrări: o zi 8/15
-  omisă sau cu altă doză nu schimbă totalul (aproximare, ca înainte).
+  omisă sau cu altă doză nu schimbă totalul (aproximare, ca înainte). *Rezolvat la 30.12.2026.*
 - O sesiune salvată înainte de release 2 primește fazele din datele noi; celelalte schimbări
   (zilele 8/15, EMA-CO) apar la o nouă alegere a schemei.
 

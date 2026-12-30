@@ -638,6 +638,9 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
       })();
       const rec = saveSheet(c as SheetSource, link, localStorage, Date.now(), run.sheets);
       mainSavedAt.current = rec.savedAt;
+      // fără programator: fișele zilelor omise acum (8/15), rămase de la generarea dinainte a acestei cure, se scot
+      if (!linkOn())
+        removeStaleDaySheets(c.patient, c.regimen?.id || "", Number(c.patient.cycleNumber) || 1, (c.extraSheets || []).map((x: { day: number }) => Number(x.day)), () => false, localStorage, isIsoDay(c.patient.treatmentDate) ? c.patient.treatmentDate : undefined);
       // Fișele zilelor 8/15 (05.12.2026): salvate separat, cu o oră de salvare înaintea fișei
       // zilei 1, ca programatorul vechi să lege tot fișa zilei 1 de programarea zilei 1.
       saveExtraSheets(c, {});

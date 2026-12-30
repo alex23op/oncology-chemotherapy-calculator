@@ -521,3 +521,6 @@ Deciziile medicului:
     Fac parte din amprenta fișei: schimbate după generare, cer fișă nouă. Rămân doar la corectarea ciclului pe aceeași fișă; după
     tipărire sau export nu trec la ciclul următor și nu se propun. Procentul reducerii nu apare pe fișă și nu se cere un motiv.
 19. **Carboplatina:** doza finală se scrie direct, ca la celelalte medicamente. Doza Calvert și formula rămân afișate alături.
+20. **Dozele cumulative în zilele 8/15:** fiecare administrare se adună cu doza de pe fișa ei (BEP, FLOT + durvalumab, MVAC); fișa zilei 1
+    ține minte zilele neomise (`sheetDays`). Dacă lipsește fișa unei zile neomise sau zilele nu sunt notate (fișe vechi), se numără
+    doza zilei 1: totalul poate ieși prea mare, nu prea mic.
