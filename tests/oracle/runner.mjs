@@ -9,7 +9,7 @@ export const FIXED_NOW = new Date("2026-12-04T09:00:00+02:00"); // Friday
 export const TEST_PASSWORD = "parola-test-123";
 export const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
 
-export async function openApp(htmlPath, { now = FIXED_NOW, profileDir, hash = "", frozen = true, onDialog, fsMock = false, seed = 0x9e3779b9 } = {}) {
+export async function openApp(htmlPath, { now = FIXED_NOW, profileDir, hash = "", frozen = true, onDialog, fsMock = false, seed = 0x9e3779b9, link = true } = {}) {
   const userDataDir = profileDir || fs.mkdtempSync(path.join(os.tmpdir(), "onco-test-profile-"));
   const ctx = await chromium.launchPersistentContext(userDataDir, {
     executablePath: CHROME,
@@ -49,6 +49,9 @@ export async function openApp(htmlPath, { now = FIXED_NOW, profileDir, hash = ""
   // frozen: Date.now() always returns `now` (timers keep running); otherwise time flows from `now`.
   if (frozen) await page.clock.setFixedTime(now);
   else await page.clock.install({ time: now });
+  // Legătura calculator–programator e oprită în aplicație (30.12.2026, src/core/link.ts); testele scrise pentru ea o
+  // pornesc, ca să rămână verificată. `link: null` = aplicația așa cum e livrată.
+  if (link !== null) await ctx.addInitScript((v) => { window.__OC_LINK = v; window.__OC_BOARD = !v; }, link);
   // Deterministic Math.random in every frame (seeded PRNG), so generated ids are reproducible.
   await ctx.addInitScript((seed) => {
     let x = seed >>> 0 || 1;

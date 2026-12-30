@@ -3,6 +3,7 @@
 import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
 import { cleanSheet, matchSheet, otherDaySheets, sameCureDate, sheetDate } from "./sheets";
 import { dmy } from "./appointments";
+import { linkOn } from "./link";
 import { administrationsPerCycle, nameKey, round1 } from "./text";
 import { cnpAgeOn, differentCnp, validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
@@ -394,7 +395,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
 
 /** One line of text for a cumulative row, as shown in the calculator and the scheduler. */
 export function describeCumulativeRow(r: CumulativeRow): string {
-  const parts = [r.done > 0 ? r.done + " efectuat" : "", r.prior > 0 ? r.prior + " anterior" : "", r.planned > 0 ? r.planned + " planificat" : ""].filter(Boolean);
+  const parts = [r.done > 0 ? r.done + (linkOn() ? " efectuat" : " din fișele anterioare") : "", r.prior > 0 ? r.prior + " anterior" : "", r.planned > 0 ? r.planned + " planificat" : ""].filter(Boolean);
   return (
     r.label +
     ": " +
@@ -404,6 +405,18 @@ export function describeCumulativeRow(r: CumulativeRow): string {
     (r.u || "mg/m²") +
     (r.limit ? " (limita " + r.limit + ", " + r.pct + "%)" : " (fără limită setată)")
   );
+}
+
+/**
+ * Fără legătura cu programatorul (30.12.2026): fiecare fișă generată e o cură administrată, în afară de cele bifate
+ * „nu s-a administrat”. O greșeală duce astfel la un total prea mare, nu prea mic.
+ */
+export function sheetsAsCures(all: SheetRecord[]): { appts: Appointment[]; sheets: SheetRecord[] } {
+  const sheets = all.filter((s) => !s.notGiven).map((s): SheetRecord & { apptId: string } => ({ ...s, apptId: "fisa:" + s.id }));
+  const appts = sheets
+    .filter((s) => (Number(s.day) || 1) === 1)
+    .map((s) => ({ id: s.apptId, cod: s.fullName, ...(s.cnp ? { cnp: s.cnp } : {}), tip: "Cură", dur: 0, da: sheetDate(s), ti: "", st: "efectuat", cn: s.cycle, pid: s.regimenId, prot: s.regimenName }));
+  return { appts, sheets };
 }
 
 /** Reads the cumulative context from storage (appointments, sheets, limits, prior doses). */
@@ -425,9 +438,10 @@ export function loadCumulativeContext(storage: Pick<Storage, "getItem"> = localS
     sheets = [];
   }
   const patients = parse<unknown>("onco_patients_v1", []);
+  const fromSheets = !o.legacy && !linkOn() ? sheetsAsCures(sheets) : null;
   return {
-    appts: Array.isArray(appts) ? (appts as Appointment[]) : [],
-    sheets,
+    appts: fromSheets ? fromSheets.appts : Array.isArray(appts) ? (appts as Appointment[]) : [],
+    sheets: fromSheets ? fromSheets.sheets : sheets,
     limits: parse(LIMITS_KEY, {}),
     prior: parse(PRIOR_KEY, {}),
     ...(o.legacy ? {} : { patientCnps: cnpsByName(Array.isArray(patients) ? (patients as never[]) : [], sheets) }),

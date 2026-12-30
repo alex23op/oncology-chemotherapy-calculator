@@ -37,6 +37,8 @@ import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, carriedEdits, generateSheet, plannedCumulative, stableJson, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
+import { linkOn } from "@/core/link";
+import { patientCures, sameCureDate, setNotGiven, sheetDate } from "@/core/sheets";
 import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
 import { SOLVENTS, SOLVENT_VOLUMES, hasVolume, lineSolvent, needsSolvent, previousSolvents, solventIssue, withSolvent, type SolventId } from "@/core/solvent";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
@@ -301,10 +303,17 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const [toOmit, setToOmit] = useState<{ k: number; day?: number } | null>(null);
   const setOmitted = (k: number, omit: boolean, day?: number) => setOmittedMap((m) => ({ ...m, [day ? `${k}@${day}` : String(k)]: omit }));
 
+  // curele din fișele anterioare, cu bifa „nu s-a administrat” (fără legătura cu programatorul, 30.12.2026)
+  const [cureMarks, setCureMarks] = useState(0);
+  const cures = useMemo(
+    () => (linkOn() || !d?.fullName ? [] : patientCures(loadSheets(), d).filter((s) => !(s.regimenId === t?.id && s.cycle === Number(cycle) && sameCureDate(sheetDate(s), d?.treatmentDate)))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [d?.fullName, d?.cnp, d?.treatmentDate, cycle, t?.id, cureMarks],
+  );
   const cumulative = useMemo(
     () => plannedCumulative(d, p, shown, cycle, t?.id, loadCumulativeContext, localToday()),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [shown, d?.fullName, d?.cnp, d?.treatmentDate, d?.age, p, cycle, t?.id],
+    [shown, d?.fullName, d?.cnp, d?.treatmentDate, d?.age, p, cycle, t?.id, cureMarks],
   );
 
   const edit = useCallback(
@@ -618,6 +627,34 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     <p className="font-normal">Dacă au fost administrate, marcați-le „efectuat” în Programări; dacă nu, „anulat”. O cură fără programare se adaugă întâi în Programări, la data ei, cu aceeași schemă și același ciclu. Dacă dozele sunt deja trecute ca „anterioare”, nu le marcați „efectuat”: s-ar aduna de două ori.</p>
                   </div>
                 )}
+                {cures.length > 0 && (
+                  <div className="text-sm mt-2 border-t border-current/20 pt-2" data-testid="cumulative-cures">
+                    <p className="font-medium">Fișele anterioare se socotesc administrate. Bifați ce nu s-a administrat:</p>
+                    {cures.map((s) => {
+                      const twin = cures.some((x) => x.id !== s.id && !x.notGiven && !s.notGiven && x.regimenId === s.regimenId && x.cycle === s.cycle);
+                      return (
+                        <label key={s.id} className="flex items-start gap-2 mt-1 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            className="mt-1"
+                            checked={!!s.notGiven}
+                            onChange={(e) => {
+                              setNotGiven(s.id, e.target.checked);
+                              setCureMarks((n) => n + 1);
+                            }}
+                          />
+                          <span>
+                            <span className={cn(s.notGiven && "line-through opacity-70")}>
+                              {sheetDate(s).split("-").reverse().join(".")}, {s.regimenName}, ciclul {s.cycle}
+                            </span>
+                            {s.notGiven ? " – nu s-a administrat" : ""}
+                            {twin ? <strong> ⚠ același ciclu are două fișe; bifați-o pe cea neadministrată</strong> : null}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                )}
                 {cumulative.noBsa > 0 && <p className="text-xs mt-1">{cumulative.noBsa} fișe vechi nu au BSA salvat și nu sunt incluse.</p>}
                 <p className="text-xs mt-1">Limita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.</p>
               </AlertDescription>
@@ -905,7 +942,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                             → doza pe fișă: <strong data-testid={`extra-final-${k}-${x.day}`}>{x.finalDose.toFixed(1)} mg</strong>
                           </span>
                         )}
-                        <span className="text-blue-800/80">(fișă separată, vizită separată în programator)</span>
+                        <span className="text-blue-800/80">{linkOn() ? "(fișă separată, vizită separată în programator)" : "(fișă separată)"}</span>
                       </div>
                     ))}
                     {(() => {

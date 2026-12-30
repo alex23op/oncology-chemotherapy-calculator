@@ -20,6 +20,7 @@ import { cycleIntervalDays, shownCycles } from "@/core/catalog";
 import type { Regimen } from "@/core/types";
 import { usePersistence } from "../state/persistence";
 import SchedulerBox from "./doses/SchedulerBox";
+import { linkOn } from "@/core/link";
 import { clinicalText } from "@/core/data";
 import { offDays, offDayText } from "@/core/offDays";
 
@@ -205,7 +206,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
           </Popover>
           <p className="text-xs text-muted-foreground">Data poate fi editată manual dacă este necesar</p>
         </div>
-        <SchedulerBox
+        {linkOn() && <SchedulerBox
           regimen={t}
           cycle={o.cycleNumber}
           nextDate={o.nextCycleDate}
@@ -213,7 +214,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
           checked={addToScheduler}
           onChange={(v) => onAddToSchedulerChange?.(v)}
           intervalDays={intervalDays}
-        />
+        />}
         {t && (
           <div className="mt-4 p-3 bg-muted/30 rounded-lg">
             <h4 className="text-sm font-medium mb-2">Informații Protocol</h4>

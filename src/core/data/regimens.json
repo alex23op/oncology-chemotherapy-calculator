@@ -1600,6 +1600,7 @@
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Microtubule stabilizer",
             "administrationDuration": "30 minutes",
+            "notes": "După administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL",
             "monitoring": [
               "Neuropathy",
               "CBC"
@@ -1696,7 +1697,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "1-2 hours",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL NaCl",
             "notes": "Pre and post hydration required"
           },
@@ -1866,7 +1867,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "1-2 hours",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL NaCl"
           },
           {
@@ -2540,7 +2541,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "1-2 hours",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL NaCl",
             "notes": "Concurrent with radiation therapy"
           },
@@ -2570,7 +2571,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 1",
-            "administrationDuration": "1-2 hours",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL NaCl",
             "notes": "Concurrent with radiation therapy"
           },
@@ -4439,7 +4440,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -4569,7 +4570,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "250 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -4634,7 +4635,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -4698,7 +4699,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "500 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -4785,7 +4786,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "500 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -4887,7 +4888,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "500 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -4972,7 +4973,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -5206,7 +5207,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -5448,7 +5449,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Platinum agent (DNA crosslinking)",
-            "administrationDuration": "60 minutes",
+            "administrationDuration": "2 h",
             "dilution": "1000 mL Normal saline 0.9%",
             "monitoring": [
               "CBC",
@@ -5926,7 +5927,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Weekly",
-            "administrationDuration": "1 h"
+            "administrationDuration": "2 h"
           }
         ],
         "subtype": "Cervical Cancer"
@@ -7447,7 +7448,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Day 2",
-            "administrationDuration": "60 min",
+            "administrationDuration": "2 h",
             "dilution": "500 mL NaCl",
             "skipDay1": true,
             "extraDays": [
@@ -10062,6 +10063,7 @@
             "route": "IV",
             "day": "Days 1,8,15",
             "administrationDuration": "30 min",
+            "notes": "După administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL",
             "extraDays": [
               8,
               15

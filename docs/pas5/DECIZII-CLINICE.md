@@ -503,3 +503,17 @@ Deciziile medicului:
 11. **Carboplatina la creatinină sub 0,7 mg/dL:** când clearance-ul măsurat e plafonat la 300 mL/min, cel la 0,7 mg/dL se
     recalculează cu Cockcroft-Gault din datele pacientului. Rămâne doar orientativ.
 12. **Doza de încărcare după primul ciclu** al schemei sau al fazei: avertisment, fără blocare (poate fi o reluare după pauză).
+13. **Legătura calculator–programator, oprită** (decizia medicului; `src/core/link.ts`): aplicația nu programează nimic, calendarul
+    nu arată analize, „De programat” sau lista pentru farmacie (fișele individuale semnate ajung la farmacie). Codul și testele
+    legăturii rămân, ca să poată fi repornită.
+14. **Dozele cumulative fără programator:** fiecare fișă generată e socotită administrată; medicul bifează „nu s-a administrat”
+    (`notGiven`). O uitare duce la un total prea mare, nu prea mic. Aceeași schemă și același ciclu, la cel mult 10 zile: o singură
+    fișă; la mai mult, ambele apar în listă, cu avertisment. Fișele cu medicamente cumulative nu se șterg la curățare.
+15. **Calendarul pe paturi** (`src/scheduler/board.ts`): culoarea e a coloanei, statutul se vede prin bifă sau text tăiat. Copia nu ia
+    numărul ciclului, notele și statutul. Programările „efectuate” nu se trag cu mouse-ul.
+16. **Volumele implicite de solvent** (`src/core/data/solvent-volumes.json`): din documentul de referință al secției (library10.eu, făcut de
+    medic), tabel confirmat la 30.12.2026. Trec înaintea volumului din schemă; alegerea medicului trece înaintea tuturor. Decizii
+    anume: paclitaxel săptămânal 250 mL (500 mL cobora sub 0,3 mg/mL); ipilimumab 100 mL (la 70 kg, 1 mg/kg înseamnă cca 0,6 mg/mL, sub
+    minimul de 1 mg/mL din fișa medicamentului, semnalat medicului); topotecan 250 mL; 5-FU rapid rămâne „Bolus”.
+17. **Cisplatina** cu volumul de 1000 mL (de la 40 mg/m²): 2 ore la toate schemele. **Nab-paclitaxel:** volum liber (suspensia nu se
+    diluează), cu mențiunea spălării liniei cu NaCl 0,9% 250 mL.

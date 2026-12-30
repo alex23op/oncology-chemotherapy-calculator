@@ -1,6 +1,7 @@
 // Saved treatment sheets (storage key onco_sheets_v1): building the record, saving with
 // de-duplication, matching a sheet to an appointment, pruning. Used by the calculator and the scheduler.
 import { cumulativeKey } from "./cumulative";
+import { linkOn } from "./link";
 import { SHEETS_DEL, recordChanges } from "./deletions";
 import { differentCnp, patientIdentity } from "./patient";
 import { nameKey, nameKeySorted, toIsoDay } from "./text";
@@ -74,6 +75,7 @@ const sameSlot = (i: SheetRecord, s: SheetRecord) =>
 
 /** Fișa unei cure deja efectuate pe care o fișă nouă (același ciclu, aceeași cură) ar înlocui-o. */
 export function doneSheetToReplace(sheets: SheetRecord[], appts: unknown, s: { fullName?: string; cnp?: string; regimenId?: string; cycle: number; treatmentDate?: unknown }): SheetRecord | null {
+  if (!linkOn()) return null; // fișa regenerată o înlocuiește pe cea dinainte
   const done = doneSheetIds(sheets, appts);
   const probe = { ...s, fullName: s.fullName || "", regimenId: s.regimenId || "", day: 1 } as unknown as SheetRecord;
   return sheets.find((i) => done.has(i.id) && sameSlot(i, probe) && sameCureDate(i.treatmentDate, s.treatmentDate)) ?? null;
@@ -131,6 +133,19 @@ export function otherDaySheets(sheets: SheetRecord[], s: SheetRecord): SheetReco
   return [...byDay.values()];
 }
 
+/** Curele unui pacient cu medicamente cumulative, din fișele generate (ziua 1), de la cea mai veche. */
+export function patientCures(sheets: SheetRecord[], p: { fullName?: string; cnp?: string }): SheetRecord[] {
+  const me = { fullName: String(p.fullName || ""), cnp: String(p.cnp || "").replace(/\D/g, "") || undefined };
+  return sheets
+    .filter((s) => (Number(s.day) || 1) === 1 && samePatient(s, me) && (cumulativeDrugs(s).length > 0 || otherDaySheets(sheets, s).length > 0))
+    .sort((a, b) => sheetDate(a).localeCompare(sheetDate(b)) || a.savedAt - b.savedAt);
+}
+
+/** „Nu s-a administrat”: fișa rămâne, dar nu se adună. `mk`: momentul bifei, pentru combinarea între calculatoare. */
+export function setNotGiven(id: string, v: boolean, storage: Store = localStorage, now = Date.now()): void {
+  storage.setItem(SHEETS_KEY, JSON.stringify(loadSheets(storage).map((s) => (s.id === id ? { ...s, notGiven: v, mk: Math.max(now, (Number(s.mk) || 0) + 1) } : s))));
+}
+
 /** Celelalte fișe (ziua 1) legate de aceeași programare, la peste 10 zile de fișa ei; vezi `matchSheet`. */
 export function otherBoundSheets(sheets: SheetRecord[], a: Pick<Appointment, "id">, used: SheetRecord | null): SheetRecord[] {
   return used ? sheets.filter((s) => s.apptId === a.id && s.id !== used.id && (Number(s.day) || 1) === (Number(used.day) || 1) && !sameCureDate(sheetDate(s), sheetDate(used))) : [];
@@ -141,6 +156,7 @@ export function otherBoundSheets(sheets: SheetRecord[], a: Pick<Appointment, "id
  * unor doze poate administrate. Nu intră: curele anulate, amânate sau mutate la altă dată.
  */
 export function unmarkedSheetIds(sheets: SheetRecord[], appts: unknown, now = Date.now()): Set<string> {
+  if (!linkOn()) return new Set(); // fără programator nu există „nemarcate”: fișele se socotesc administrate
   const today = localDay(new Date(now));
   const byId = new Map((Array.isArray(appts) ? (appts as Appointment[]) : []).filter((a) => a && typeof a === "object").map((a) => [a.id, a]));
   const done = doneSheetIds(sheets, appts);
@@ -167,6 +183,15 @@ const isDoneCure = (a: Pick<Appointment, "tip" | "st">) => a.tip === "Cură" && 
  */
 export function doneSheetIds(sheets: SheetRecord[], appts: unknown, o: { far?: boolean } = {}): Set<string> {
   const out = new Set<string>();
+  if (!linkOn()) {
+    // fără programator: fișele din care se adună dozele cumulative se păstrează
+    for (const s of sheets) {
+      const other = otherDaySheets(sheets, s);
+      if (cumulativeDrugs(s).length || other.length) out.add(s.id);
+      for (const x of other) out.add(x.id);
+    }
+    return out;
+  }
   if (!Array.isArray(appts)) return out;
   for (const a of appts as Appointment[]) {
     if (!a || typeof a !== "object" || !isDoneCure(a)) continue;
@@ -182,6 +207,7 @@ export function doneSheetIds(sheets: SheetRecord[], appts: unknown, o: { far?: b
 
 /** Programările din stocare (pentru `doneSheetIds`), sau listă goală. */
 export function storedAppts(storage: Pick<Storage, "getItem">): unknown[] {
+  if (!linkOn()) return []; // calculatorul nu citește programările
   try {
     const v = JSON.parse(storage.getItem("onco_programator_v1") || "[]");
     return Array.isArray(v) ? v : [];
@@ -357,7 +383,8 @@ export function createSheetSaver() {
     const rec = buildSheetRecord(t, apptId, now);
     const day = Number(rec.day) || 1;
     const all = loadSheets(storage);
-    const doneIds = doneSheetIds(all, storedAppts(storage));
+    // fără programator, fișa abia generată se poate muta la alt ciclu (nu e „efectuată”)
+    const doneIds = linkOn() ? doneSheetIds(all, storedAppts(storage)) : new Set<string>();
     const who = patientIdentity({ cnp: rec.cnp, fullName: rec.fullName }) + "|" + rec.regimenId;
     // Fișa scrisă de această generare se mută doar dacă e tot a acestui pacient, cu aceeași schemă, și cura
     // ei nu e deja efectuată; altfel fișa nouă se adaugă lângă ea (verificarea independentă, 23.12.2026)

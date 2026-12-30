@@ -1,0 +1,31 @@
+{
+  "_comment": "Volumele implicite din documentul de referință al secției (library10.eu), confirmate de medic la 30.12.2026. Prima treaptă potrivită: maxScheme = doza din schemă (AUC, mg/m²), maxDose = doza finală în mg; fără limită = restul.",
+  "drugs": {
+    "Oxaliplatin": [{ "volume": 500 }],
+    "Carboplatin": [{ "maxScheme": 2, "volume": 250 }, { "volume": 500 }],
+    "Cisplatin": [{ "maxScheme": 25, "volume": 500 }, { "volume": 1000 }],
+    "Irinotecan": [{ "volume": 500 }],
+    "Leucovorin": [{ "volume": 250 }],
+    "Docetaxel": [{ "maxDose": 190, "volume": 250 }, { "volume": 500 }],
+    "Paclitaxel": [{ "maxScheme": 100, "volume": 250 }, { "volume": 500 }],
+    "Etoposide": [{ "maxDose": 199.99, "volume": 500 }, { "volume": 1000 }],
+    "Cyclophosphamide": [{ "volume": 500 }],
+    "Gemcitabine": [{ "volume": 250 }],
+    "Pemetrexed": [{ "volume": 100 }],
+    "Pegylated Liposomal Doxorubicin": [{ "maxDose": 90, "volume": 250 }, { "volume": 500 }],
+    "Trastuzumab": [{ "volume": 250 }],
+    "Pertuzumab": [{ "volume": 250 }],
+    "Ramucirumab": [{ "volume": 250 }],
+    "Trastuzumab deruxtecan": [{ "volume": 100 }],
+    "Bevacizumab": [{ "volume": 100 }],
+    "Panitumumab": [{ "volume": 100 }],
+    "Ziv-aflibercept": [{ "volume": 100 }],
+    "Cetuximab": [{ "volume": 500 }],
+    "Atezolizumab": [{ "volume": 250 }],
+    "Durvalumab": [{ "volume": 250 }],
+    "Nivolumab": [{ "volume": 100 }],
+    "Pembrolizumab": [{ "volume": 100 }],
+    "Ipilimumab": [{ "volume": 100 }],
+    "Topotecan": [{ "volume": 250 }]
+  }
+}

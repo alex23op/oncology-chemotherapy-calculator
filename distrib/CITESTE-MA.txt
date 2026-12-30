@@ -52,9 +52,36 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Volumele de solvent, completate automat (30.12.2026)
+- Volumul este precompletat după documentul de referință al secției. La docetaxel (peste 190 mg), etopozidă (de la
+  200 mg) și doxorubicină lipozomală (peste 90 mg) se alege singur volumul mai mare, după doza finală.
+- Medicul poate schimba oricând solventul și volumul. Medicamentele fără volum în document rămân „___ mL”.
+- Paclitaxelul săptămânal: 250 mL. Cisplatina de la 40 mg/m²: 1000 mL, în 2 ore, la toate schemele.
+- Nab-paclitaxelul nu se diluează după reconstituire: volumul rămâne liber. Pe fișă apare spălarea liniei cu
+  NaCl 0,9% 250 mL.
+
+Calendarul nou și aplicația separată de el (30.12.2026)
+- Calculatorul și calendarul NU mai comunică, deocamdată. Aplicația nu mai pune nimic în calendar: medicul
+  programează singur pacienții. Tot ce scrie mai jos despre propuneri, „Toate ciclurile”, „De programat”,
+  analize, lista pentru farmacie și deschiderea calculatorului din programare nu se aplică în această versiune.
+- Paturile sunt pe coloane (3 la pornire; „+ Adaugă pat” în stânga). Coloana „Alte” este pentru cei care nu
+  ocupă un pat: rețetă, consultație, imagistică. Orele: 08:00–20:00. Culoarea este a coloanei.
+- Programare nouă: clic pe o zonă liberă. Doar numele este obligatoriu; protocolul, ciclul și notițele pot
+  rămâne goale.
+- Mouse: trageți programarea pe alt pat sau la altă oră; trageți marginea de jos ca să o lungiți sau scurtați.
+- Clic dreapta pe o programare: mută în altă dată, copiază în altă dată, duplică, „efectuat”, șterge. Copia
+  păstrează pacientul, patul, ora, durata și protocolul; numărul ciclului rămâne gol.
+- Pat ocupat, zi blocată, sărbătoare sau oră în afara programului: aplicația întreabă. „Revino” anulează.
+- Meniul ☰: tipărirea zilei (fără doze), blocarea zilelor, fișierul de date, copiile, dozele anterioare, Export.
+- DOZELE CUMULATIVE se adună acum din fișele generate: fiecare fișă se socotește administrată. La „Calcul
+  doze” apare lista lor; bifați ce nu s-a administrat. Marcajul „efectuat” din calendar nu mai contează.
+- „Șterge toate datele” (în meniul ☰) golește browserul: programări, pacienți, fișe, copii și parola. Face întâi
+  un export. Fișierul de date și exporturile de pe calculator rămân; dacă reconectați fișierul vechi, datele
+  lui revin. Celelalte calculatoare nu sunt atinse.
+
 Solventul și volumul (30.12.2026)
 - La „Calcul doze”, fiecare medicament i.v. are două liste: solventul (precompletat cu cel preferat) și volumul
-  (50, 100, 250, 500 sau 1000 mL). Volumul e completat doar când schema are unul clar; altfel îl alegeți.
+  (50, 100, 250, 500 sau 1000 mL). Volumul e completat după documentul de referință; unde lipsește, îl alegeți.
 - Pe fișă, în Word și pe lista pentru farmacie apar împreună, de exemplu „Glucoză 5% 500 mL”. Un volum
   neales apare „___ mL”, de completat de mână.
 - La ciclul următor al aceluiași pacient, cu aceeași schemă, se propune ce ați ales la ultima fișă.
