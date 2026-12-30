@@ -740,7 +740,7 @@ const checks = {
     check("NIVOIPI2L: ciclul 2 la 21 de zile", a.some((x) => x.cn === 2 && x.iv === 21), a.map((x) => [x.cn, x.da, x.iv]));
     await step(pg, "6.");
     const d = await pg.locator("#protocol-print").innerText();
-    check("NIVOIPI2L: fișa cu nivolumab 3 mg/kg și ipilimumab în 250 mL", /3 mg\/kg/.test(d) && /Ipilimumab[\s\S]{0,160}250 mL/.test(d) && /Faza 1 din 2/.test(d), d.slice(0, 1200));
+    check("NIVOIPI2L: fișa cu nivolumab 3 mg/kg și ipilimumab în 100 mL", /3 mg\/kg/.test(d) && /Ipilimumab[\s\S]{0,160}100 mL/.test(d) && /Faza 1 din 2/.test(d), d.slice(0, 1200));
   },
   async SANNOI(app) { // 28.12.2026: THP și KEYNOTE-522
     const pg = app.page;
