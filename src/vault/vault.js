@@ -332,7 +332,8 @@
   // L9 (etapa 5): dreptul de a crea seiful se ia printr-o tranzacție IndexedDB, pe care browserul le
   // aplică pe rând între ferestre (localStorage anunță scrierile celorlalte ferestre cu întârziere).
   // Un drept luat de o creare care n-a reușit expiră după un minut.
-  var claimId = Math.random().toString(36).slice(2);
+  // Partea din `crypto` ține identificatorul unic și când Math.random dă aceleași valori în ambele ferestre (testele).
+  var claimId = Math.random().toString(36).slice(2) + "-" + b64(rnd(12));
   function claimCreation() {
     if (!window.indexedDB) return Promise.resolve(true);
     return new Promise(function (res) {
