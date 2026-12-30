@@ -138,6 +138,7 @@
       var v = mem.get(k);
       return encText(DEK, v, PFX + k).then(function (o) {
         if (mem.get(k) !== v) return;
+        if (!unlocked) return; // datele au fost șterse între timp
         try { REAL.setItem(PFX + k, JSON.stringify(o)); } catch (e) { writeFailed(k); return; }
         scheduleUsage(); written(k);
       });
@@ -179,6 +180,8 @@
   window.addEventListener("storage", function (e) {
     // L9 (etapa 5): seiful creat în altă fereastră cât timp aceasta arată „Creează parola”
     if (!unlocked && onSetup && e.key === "oc_vault" && e.newValue && readVault()) { onSetup = false; unlockScreen(); return; }
+    // „Șterge toate datele” în altă fereastră: aceasta nu mai scrie nimic și pornește de la zero
+    if (unlocked && !e.key && e.storageArea === REAL && !readVault()) { unlocked = false; mem.clear(); location.reload(); return; }
     if (!unlocked || !e.key || e.storageArea !== REAL) return;
     if (e.key === "oc_vault") { lock("Parola a fost schimbată în altă fereastră.", true); return; } // true: nu blochează înapoi fereastra care a schimbat-o
     if (e.key.indexOf(PFX) !== 0) {
@@ -325,6 +328,46 @@
           return { bad: bad.length, ignored: ignored, adopted: adopted };
         });
       });
+    });
+  }
+  /** Golește un magazin din IndexedDB; o bază lipsă sau blocată nu oprește ștergerea. */
+  function clearStores(name, ver, stores) {
+    return new Promise(function (res) {
+      if (!window.indexedDB) { res(false); return; }
+      var tm = setTimeout(function () { res(false); }, 4000), r;
+      function end(ok) { clearTimeout(tm); res(ok); }
+      try { r = indexedDB.open(name, ver); } catch (e) { end(false); return; }
+      r.onupgradeneeded = function () { stores.forEach(function (s) { if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }); };
+      r.onerror = function () { end(false); };
+      r.onsuccess = function () {
+        var d = r.result;
+        try {
+          var tx = d.transaction(stores, "readwrite");
+          stores.forEach(function (s) { tx.objectStore(s).clear(); });
+          tx.oncomplete = function () { d.close(); end(true); };
+          tx.onerror = tx.onabort = function () { d.close(); end(false); };
+        } catch (e) { d.close(); end(false); }
+      };
+    });
+  }
+  function isPassword(p) { return unlocked && typeof p === "string" && p === PASS; }
+  /**
+   * „Șterge toate datele” (30.12.2026): programările, pacienții, fișele, copiile din browser, legăturile cu fișierul și
+   * folderul, preferințele și parola. Fișierele de pe calculator nu sunt atinse.
+   */
+  function wipe(p) {
+    if (!isPassword(p)) return Promise.reject(wrongPw());
+    return flush().then(function () {
+      return clearStores("onco_prog", 2, ["h", "b"]);
+    }).then(function (ok) {
+      if (!ok) throw flagged("Copiile din browser nu au putut fi șterse. Închideți celelalte ferestre Onco-Cal și încercați din nou.", { stores: true });
+      return clearStores("oc_vault_claim", 1, ["c"]);
+    }).then(function () {
+      // de aici nimic nu se mai scrie (persist cere `unlocked`)
+      unlocked = false; mem.clear();
+      REAL.clear();
+      try { sessionStorage.clear(); } catch (e) {}
+      location.reload();
     });
   }
   function flush() { return Promise.all(Array.from(pending)).then(function () { return Promise.all(Array.from(pending)); }); }
@@ -724,7 +767,7 @@
   /** @type {any} */ (window).__ocVault = {
     storage: shim, ready: ready, touch: touch, lock: lock, flush: flush,
     sealFile: sealFile, openFile: openFile, isPlainFile: isPlainFile, sealLocal: sealLocal, openLocal: openLocal,
-    isUnlocked: function () { return unlocked; },
+    isUnlocked: function () { return unlocked; }, isPassword: isPassword, wipe: wipe,
     usage: usage, checkUsage: function () { usageWarned = false; checkUsage(); }
   };
 

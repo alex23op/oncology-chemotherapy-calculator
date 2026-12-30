@@ -11,6 +11,8 @@ interface OcVault {
   lock(msg?: string): void;
   flush(): Promise<unknown>;
   isUnlocked(): boolean;
+  isPassword(p: string): boolean;
+  wipe(p: string): Promise<void>;
 }
 interface Window {
   __ocVault: OcVault;

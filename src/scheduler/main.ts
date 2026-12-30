@@ -13,6 +13,13 @@ import { sameCureDate } from "@/core/sheets";
 import { normalizeDecimal } from "@/core/text";
 import { describeUnmarked, ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp, multiAnthraText } from "./cumulative";
 
+import { linkOn, boardOn } from "@/core/link";
+import { CLOSE, OPEN, bedBusy, bedColor, bedInUse, columnOf, copyOf, dayRange, hhmm, monthDays, placeIssues, placeOn, snapTo } from "./board";
+
+// Fără legătura cu calculatorul (30.12.2026): nicio propunere, nicio analiză, nicio fișă în calendar.
+var LINK = linkOn();
+// Calendarul pe paturi (30.12.2026): așezarea nouă; cea veche rămâne pentru testele ei.
+var BOARD = boardOn();
 var KEY = "onco_programator_v1";
 // O8 (etapa 3): id-ul unei programări sau al unei zile blocate = ceasul + un sufix aleator, ca două
 // programări create în aceeași milisecundă (pe calculatoare diferite) să nu aibă același id.
@@ -51,6 +58,7 @@ function undoLast() {
   var it = UD[UD.length - 1];
   if (!it) return;
   UD = UD.slice(0, -1);
+  $("tst").hidden = true;
   var r = undoChange(JSON.parse(it.snap), JSON.parse(it.after || stateJson()), { A, B: BL });
   A = r.A;
   BL = r.B;
@@ -109,6 +117,10 @@ CAT.forEach(function(r) {
   if (o && !CATL[o]) CATL[o] = r;
 });
 var T = { "Cur\u0103": ["var(--ac)", 120], "Consulta\u021Bie": ["var(--gn)", 30], "Imagistic\u0103": ["var(--am)", 45], "Analize": ["var(--sl)", 15] };
+if (BOARD) {
+  delete T["Analize"];
+  T["Re\u021Bet\u0103"] = ["var(--sl)", 15];
+}
 var A = [];
 var eid = null;
 var y;
@@ -119,6 +131,7 @@ var LO = 420;
 var HH = 56;
 var TC = { "Chimioterapie": "#3b78d8", "Imunoterapie": "#8a5cd6", "Terapie \u021Bintit\u0103": "#e0832e", "Anti-HER2": "#d6477f", "Hormonoterapie": "#1a9c8c", "Alt tratament": "#64748b", "Consulta\u021Bie": "#2e9e5b", "Imagistic\u0103": "#b9801a", "Analize": "#6b7a8c" };
 function bgc(a) {
+  if (BOARD) return bedColor(columnOf(a, N()), N());
   return a.tip === "Cur\u0103" ? TC[a.trat] || TC["Alt tratament"] : TC[a.tip] || TC["Analize"];
 }
 function N() {
@@ -347,22 +360,27 @@ function render() {
     hi = Math.max(hi, Math.ceil((mins(a.ti) + +a.dur) / 60) * 60);
   });
   hi = Math.min(hi, 1440);
+  if (BOARD) {
+    var rg = dayRange(D);
+    lo = rg[0];
+    hi = rg[1];
+  }
   LO = lo;
   var tot = (hi - lo) / 60 * H, cols = [];
   for (var b = 1; b <= n; b++) cols.push({ t: "Pat " + b, L: D.filter(function(a) {
-    return a.tip === "Cur\u0103" && +a.loc === b;
+    return BOARD ? columnOf(a, n) === b : a.tip === "Cur\u0103" && +a.loc === b;
   }) });
   cols.push({ t: "Alte", L: D.filter(function(a) {
-    return a.tip !== "Cur\u0103" || !(+a.loc >= 1 && +a.loc <= n);
+    return BOARD ? !columnOf(a, n) : a.tip !== "Cur\u0103" || !(+a.loc >= 1 && +a.loc <= n);
   }) });
-  var g = '<div class="scg" style="grid-template-columns:36px repeat(' + cols.length + ',minmax(86px,1fr))"><div></div>';
-  cols.forEach(function(c) {
+  var g = '<div class="scg" style="grid-template-columns:' + (BOARD ? 52 : 36) + 'px repeat(' + cols.length + ',minmax(' + (BOARD ? 150 : 86) + 'px,1fr))"><div class="cx0"></div>';
+  cols.forEach(function(c, ci) {
     var occ = c.L.filter(function(a) {
       return act(a);
     }).reduce(function(t, a) {
       return t + +a.dur;
     }, 0);
-    g += '<div class="ch">' + c.t + '<div class="cnt">' + (occ ? Math.round(occ / 6) / 10 + " h" : "liber") + "</div></div>";
+    g += '<div class="ch"' + (BOARD ? ' style="border-top-color:' + bedColor(ci < n ? ci + 1 : 0, n) + '"' : "") + ">" + c.t + '<div class="cnt">' + (BOARD ? hoursText(occ) || "liber" : occ ? Math.round(occ / 6) / 10 + " h" : "liber") + "</div></div>";
   });
   g += '<div class="ax" style="height:' + tot + 'px">';
   for (var hh = lo; hh < hi; hh += 60) g += '<span style="top:' + ((hh - lo) / 60 * H + (hh === lo ? 1 : -7)) + 'px">' + p2(hh / 60) + ":00</span>";
@@ -373,6 +391,10 @@ function render() {
     var w = 100 / (lay.lanes || 1);
     g += '<div class="co" data-c="' + ci + '" style="height:' + tot + "px;background-size:100% " + H + 'px">';
     r.forEach(function(x) {
+      if (BOARD) {
+        g += boardEv(x[0], (mins(x[0].ti) - lo) / 60 * H, Math.max(17, +x[0].dur / 60 * H - 2), x[1] * w, w, true);
+        return;
+      }
       var a = x[0], top = (mins(a.ti) - lo) / 60 * H, ht = Math.max(18, +a.dur / 60 * H - 2), pen = a.st === "programat" && a.an && a.an.some(function(q) {
         return !q.d;
       });
@@ -382,17 +404,21 @@ function render() {
     g += "</div>";
   });
   $("sc").innerHTML = g + "</div>";
+  if (BOARD) renderSide(D);
   if (VIEW === "w") renderWeek();
   $("vd").className = VIEW === "d" ? "on" : "";
   $("vw").className = VIEW === "w" ? "on" : "";
   $("undo").hidden = !UD.length;
-  if (UD.length) $("undo").textContent = "\u21B6 Revino: " + UD[UD.length - 1].label;
+  if (UD.length) {
+    $("undo").textContent = "\u21B6 Revino" + (BOARD ? "" : ": " + UD[UD.length - 1].label);
+    $("undo").title = "Anuleaz\u0103: " + UD[UD.length - 1].label;
+  }
   var sa = A.filter(function(a) {
     return a.id === selId && a.da === sel;
   })[0];
   $("ls").innerHTML = sa ? card(sa) : '<p class="mu">Atinge o programare pentru detalii sau o zon\u0103 liber\u0103 din calendar pentru a programa rapid.</p>';
   var al = analysisAlerts(A, today());
-  $("al").hidden = !al.length;
+  $("al").hidden = !LINK || !al.length;
   $("al").innerHTML = "<b>Alerte analize</b>" + al.map(function(a) {
     return '<div class="ln ' + (dd(a.da) <= 1 ? "rd" : "am") + '" data-k="' + a.da + '">' + esc(a.cod) + " \xB7 " + fmt(a.da) + " \xB7 lipsesc: " + a.an.filter(function(x) {
       return !x.d;
@@ -591,7 +617,12 @@ function renderCum() {
     return '<option value="' + x.key + '">' + esc(x.label) + "</option>";
   }).join("");
   var seen = {}, names = [];
-  A.forEach(function(a) {
+  // fără legătura cu calendarul, numele vin din pacienții și fișele calculatorului
+  A.concat(LINK ? [] : loadPatients().map(function(p) {
+    return { cod: (p as { fullName?: string }).fullName || [p.lastName, p.firstName].filter(Boolean).join(" ") };
+  }), LINK ? [] : loadSheets().map(function(s) {
+    return { cod: s.fullName };
+  })).forEach(function(a) {
     var k = pk(a.cod);
     if (a.cod && !seen[k]) {
       seen[k] = 1;
@@ -698,6 +729,10 @@ $("cumd").ontoggle = function() {
   if ((this as El).open) renderCum();
 };
 function openForm(a, d?) {
+  if (BOARD) {
+    boardForm(a, d || {});
+    return;
+  }
   d = d || {};
   eid = a ? a.id : null;
   cb = null;
@@ -751,7 +786,7 @@ $("lg").innerHTML = Object.keys(TC).map(function(k) {
   return '<span><span class="dot" style="display:inline-block;background:' + TC[k] + '"></span> ' + k + "</span>";
 }).join("");
 $("pv").onclick = function() {
-  if (VIEW === "w") {
+  if (VIEW === "w" && !BOARD) {
     setSel(addD(sel, -7));
     return;
   }
@@ -763,7 +798,7 @@ $("pv").onclick = function() {
   render();
 };
 $("nx").onclick = function() {
-  if (VIEW === "w") {
+  if (VIEW === "w" && !BOARD) {
     setSel(addD(sel, 7));
     return;
   }
@@ -792,8 +827,12 @@ $("sc").onclick = function(e) {
     var q = A.filter(function(x) {
       return x.id === selId;
     })[0];
-    if (q && q.da !== sel) setSel(q.da);
+    if (q && q.da !== sel && !(BOARD && VIEW === "w")) setSel(q.da);
     else render();
+    if (BOARD) {
+      if (q) openForm(q);
+      return;
+    }
     $("ls").scrollIntoView({ block: "nearest" });
     return;
   }
@@ -808,15 +847,27 @@ $("sc").onclick = function(e) {
   if (wc) {
     var r2 = wc.getBoundingClientRect(), m2 = Math.min(1425, WLO + Math.floor((e.clientY - r2.top) / WH * 4) * 15);
     setSel(wc.dataset.k);
+    if (BOARD) {
+      openForm(null, { ti: hhmm(m2), loc: freeBed(wc.dataset.k, hhmm(m2)) });
+      return;
+    }
     openForm(null, { ti: p2(Math.floor(m2 / 60)) + ":" + p2(m2 % 60), tip: "Cur\u0103", loc: 0 });
     return;
   }
   var co = tgt(e).closest<HTMLElement>(".co");
   if (!co) return;
   var r = co.getBoundingClientRect(), mn = Math.min(1425, LO + Math.floor((e.clientY - r.top) / HH * 4) * 15), ci = +co.dataset.c;
+  if (BOARD) {
+    openForm(null, { ti: hhmm(mn), loc: ci < N() ? ci + 1 : 0, tip: ci < N() ? "Cur\u0103" : "Re\u021Bet\u0103" });
+    return;
+  }
   openForm(null, { ti: p2(Math.floor(mn / 60)) + ":" + p2(mn % 60), tip: ci < N() ? "Cur\u0103" : "Consulta\u021Bie", loc: ci < N() ? ci + 1 : 0 });
 };
 $("add").onclick = function() {
+  if (BOARD) {
+    openForm(null, { ti: "08:00", first: true });
+    return;
+  }
   openForm(null);
 };
 $("cx").onclick = function() {
@@ -829,6 +880,10 @@ $("cap").onchange = function() {
   render();
 };
 $("sv").onclick = function() {
+  if (BOARD) {
+    boardSave();
+    return;
+  }
   var cod = $("cod").value.trim(), tip = $("tip").value;
   if (!cod || !$("da").value || !$("ti").value) {
     alert("Completeaz\u0103 codul, data \u0219i ora.");
@@ -1583,7 +1638,7 @@ function renderMore() {
     $("bb").value = "";
   }
   var d = dueList2();
-  $("al2").hidden = !d.length;
+  $("al2").hidden = !LINK || !d.length;
   $("al2").innerHTML = "<b>De programat / de verificat</b>" + d.map(function(x) {
     return '<div class="ln ' + (x.r ? "rd" : "am") + '" data-t="' + esc(x.t) + '" data-i="' + esc(x.i) + '" data-d="' + esc(x.d) + '">' + esc(x.c) + " \xB7 " + esc(x.x) + "</div>";
   }).join("");
@@ -1649,7 +1704,7 @@ $("q").oninput = function() {
     })[0];
     var ds = li && li.rv ? addD(li.da, li.rv * 7) : "";
     var sm = "Ultima cur\u0103: " + (lc ? fmtY(lc.da) + (lc.prot ? " (" + esc(lc.prot) + (lc.cn ? " C" + lc.cn : "") + ")" : "") : "\u2013") + " \xB7 Urm\u0103toarea: " + (nc ? fmtY(nc.da) : "neprogramat\u0103") + "<br>Ultima imagistic\u0103: " + (li ? fmtY(li.da) : "\u2013") + " \xB7 Urm\u0103toarea: " + (ni ? fmtY(ni.da) : ds ? "neprogramat\u0103, scadent\u0103 " + fmtY(ds) : "\u2013");
-    return '<div class="pt"><b>' + esc(c) + '</b><div class="mu">' + sm + "</div>" + L.slice(-15).map(function(a) {
+    return '<div class="pt"><b>' + esc(c) + '</b>' + (BOARD ? "" : '<div class="mu">' + sm + "</div>") + L.slice(-15).map(function(a) {
       return '<div class="ln" data-k="' + a.da + '" data-i="' + a.id + '">' + fmtY(a.da) + " " + a.ti + " \xB7 " + esc(a.tip === "Cur\u0103" ? (a.prot || a.trat || "Cur\u0103") + (a.cn ? " C" + a.cn + (a.cyn ? "/" + a.cyn : "") : "") : a.tip) + " \xB7 " + (ST[a.st] || a.st) + "</div>";
     }).join("") + "</div>";
   }).join("");
@@ -1666,6 +1721,7 @@ $("prtb").onclick = function() {
     return a.da === sel;
   }).sort(function(a, b2) {
     function k(x) {
+      if (BOARD) return (columnOf(x, N()) || 99) * 1e4 + mins(x.ti);
       return (x.tip === "Cur\u0103" ? +x.loc || 99 : 100) * 1e4 + mins(x.ti);
     }
     return k(a) - k(b2);
@@ -1674,13 +1730,17 @@ $("prtb").onclick = function() {
   var h = "<h2>Program " + ZILE[(s0.getDay() + 6) % 7] + ", " + fmtY(sel) + "</h2>" + (b ? "<p><b>Zi blocat\u0103" + (b.m ? ": " + esc(b.m) : "") + "</b></p>" : "");
   if (!D.length) h += "<p>Nicio programare.</p>";
   else {
-    h += "<table><tr><th>Ora</th><th>Loc</th><th>Pacient</th><th>Tratament / protocol</th><th>Durat\u0103</th><th>Analize</th><th>Statut</th><th>Note</th></tr>";
+    h += "<table><tr><th>Ora</th><th>Loc</th><th>Pacient</th><th>Tratament / protocol</th><th>Durat\u0103</th>" + (BOARD ? "" : "<th>Analize</th>") + "<th>Statut</th><th>Note</th></tr>";
     D.forEach(function(a) {
       var ms = (a.an || []).filter(function(x) {
         return !x.d;
       }).map(function(x) {
         return x.n;
       });
+      if (BOARD) {
+        h += "<tr><td>" + a.ti + "\u2013" + endT(a) + "</td><td>" + bedName(columnOf(a, N())) + "</td><td>" + esc(a.cod) + "</td><td>" + esc([a.prot || (a.tip === "Cur\u0103" ? "" : a.tip), a.cn ? "ciclul " + a.cn : ""].filter(Boolean).join(", ")) + "</td><td>" + a.dur + " min</td><td>" + esc(ST[a.st] || a.st) + "</td><td>" + esc((a.mo ? a.mo + ". " : "") + (a.nt || "")) + "</td></tr>";
+        return;
+      }
       h += "<tr><td>" + a.ti + "\u2013" + endT(a) + "</td><td>" + (a.tip === "Cur\u0103" ? "Pat " + (a.loc || "\u2013") : esc(a.tip)) + "</td><td>" + esc(a.cod) + "</td><td>" + (a.tip === "Cur\u0103" ? esc((a.prot || a.trat || "") + (a.cn ? " \xB7 C" + a.cn + (a.cyn ? "/" + a.cyn : "") + (a.zi > 1 ? " Z" + a.zi : "") : "")) : "") + "</td><td>" + a.dur + " min</td><td>" + (a.an && a.an.length ? ms.length ? "lips\u0103: " + esc(ms.join(", ")) : "complete" : "\u2013") + "</td><td>" + esc(isProposed(a) ? "de confirmat" : ST[a.st] || a.st) + "</td><td>" + esc((a.mo ? a.mo + ". " : "") + (a.nt || "")) + "</td></tr>";
     });
     h += "</table>";
@@ -1895,17 +1955,24 @@ function renderWeek() {
     }
   });
   hi = Math.min(hi, 1440);
+  if (BOARD) {
+    var rg = dayRange(A.filter(function(a) {
+      return days.indexOf(a.da) > -1;
+    }));
+    lo = rg[0];
+    hi = rg[1];
+  }
   WLO = lo;
   var tot = (hi - lo) / 60 * WH;
   $("dt").textContent = "S\u0103pt\u0103m\xE2na " + fmt(days[0]) + " \u2013 " + fmtY(days[6]);
   var g = '<div class="wkg"><div></div>';
   days.forEach(function(k, i) {
     var cu = dayAppts(A, k).filter(function(a) {
-      return a.tip === "Cur\u0103";
+      return BOARD ? +a.loc > 0 : a.tip === "Cur\u0103";
     }), occ = cu.reduce(function(t, a) {
       return t + +a.dur;
     }, 0), pct = Math.round(occ / (n * 660) * 100);
-    g += '<div class="wh' + (k === td ? " t" : "") + (k === sel ? " s" : "") + '" data-k="' + k + '">' + ZILE[i].slice(0, 2) + " " + k.slice(8) + '<div class="cnt">' + (blAt(k) ? "blocat" : cu.length + " cure \xB7 " + pct + "%") + "</div></div>";
+    g += '<div class="wh' + (k === td ? " t" : "") + (k === sel ? " s" : "") + '" data-k="' + k + '">' + ZILE[i].slice(0, 2) + " " + k.slice(8) + '<div class="cnt">' + (blAt(k) ? "blocat" : BOARD ? cu.length ? cu.length + " \xEEn pat" : "" : cu.length + " cure \xB7 " + pct + "%") + "</div></div>";
   });
   g += '<div class="ax" style="height:' + tot + 'px">';
   for (var hh = lo; hh < hi; hh += 60) g += '<span style="top:' + ((hh - lo) / 60 * WH + (hh === lo ? 1 : -7)) + 'px">' + p2(hh / 60) + ":00</span>";
@@ -1917,6 +1984,10 @@ function renderWeek() {
     })), w = 100 / (lay.lanes || 1);
     g += '<div class="wc' + (isBl(k) ? " bk" : "") + '" data-k="' + k + '" style="height:' + tot + "px;background-size:100% " + WH + 'px">';
     lay.rows.forEach(function(x) {
+      if (BOARD) {
+        g += boardEv(x[0], (mins(x[0].ti) - lo) / 60 * WH, Math.max(16, +x[0].dur / 60 * WH - 2), x[1] * w, w, false);
+        return;
+      }
       var a = x[0], top = (mins(a.ti) - lo) / 60 * WH, ht = Math.max(16, +a.dur / 60 * WH - 2);
       g += '<div class="ev' + (a.id === selId ? " sl" : "") + (!act(a) ? " cx" : "") + (isProposed(a) ? " pr" : "") + '" data-i="' + a.id + '" style="top:' + top + "px;height:" + ht + "px;left:calc(" + x[1] * w + "% + 1px);width:calc(" + w + "% - 3px);background:" + bgc(a) + ';font-size:11px"><b>' + a.ti + "</b> " + esc(a.cod) + (a.tip === "Cur\u0103" && a.loc ? " \xB7 P" + a.loc : "") + "</div>";
     });
@@ -2097,6 +2168,552 @@ window.addEventListener("storage", function(e) {
   }
   render();
 });
+// --------------------------- Calendarul pe paturi (30.12.2026) ---------------------------
+var DAYN = ["L", "Ma", "Mi", "J", "V", "S", "D"];
+function byId(id) {
+  return A.filter(function(x) {
+    return x.id === id;
+  })[0];
+}
+var isDoneAppt = function(a) {
+  return a.st === "efectuat" || a.st === "redus";
+};
+var tstT = null;
+function toast(t) {
+  $("tst").textContent = t;
+  $("tst").hidden = false;
+  clearTimeout(tstT);
+  tstT = setTimeout(function() {
+    $("tst").hidden = true;
+  }, 5000);
+}
+function bedName(loc) {
+  return loc ? "Pat " + loc : "Alte";
+}
+/** O programare desenată în calendar; `day`: vederea pe paturi (se poate trage și redimensiona). */
+function boardEv(a, top, ht, left, w, day) {
+  var what = [a.prot || (a.tip === "Cură" ? "" : a.tip), a.cn ? "ciclul " + a.cn : ""].filter(Boolean).join(", ");
+  var mark = isDoneAppt(a) ? "✓ " : "", when = a.ti + "–" + endT(a), note = (a.nt || "").trim();
+  var tip = [when + " " + a.cod, what, bedName(columnOf(a, N())), a.st !== "programat" ? ST[a.st] : "", a.mo, note].filter(Boolean).join("\n");
+  var h = '<div class="ev' + (a.id === selId ? " sl" : "") + (!act(a) ? " cx" : "") + (isProposed(a) ? " pr" : "") + (isDoneAppt(a) ? " dn" : "") + (ht < 24 ? " jos" : "") + '" tabindex="0" role="button" data-i="' + a.id + '" title="' + esc(tip) + '" style="top:' + top + "px;height:" + ht + "px;left:calc(" + left + "% + 2px);width:calc(" + w + "% - 5px);background:" + bgc(a) + '">';
+  if (!day) return h + "<b>" + mark + a.ti + "</b> " + esc(a.cod) + "</div>";
+  h += ht < 34 ? "<b>" + mark + a.ti + " " + esc(a.cod) + "</b>" + (what ? " · " + esc(what) : "") : "<b>" + mark + esc(a.cod) + "</b>" + (what ? '<div class="s2">' + esc(what) + "</div>" : "") + '<div class="s2">' + when + (!act(a) ? " · " + ST[a.st] : "") + "</div>" + (note && ht > 70 ? '<div class="s2">' + esc(note) + "</div>" : "");
+  return h + (isDoneAppt(a) ? "" : '<span class="rz' + (ht < 40 ? " mic" : "") + '"></span>') + "</div>";
+}
+/** „45 min”, „3 h”, „2 h 30” */
+function hoursText(mn) {
+  return !mn ? "" : mn < 60 ? mn + " min" : Math.floor(mn / 60) + " h" + (mn % 60 ? " " + p2(mn % 60) : "");
+}
+/** Paturile din stânga, cu orele ocupate în ziua aleasă. */
+function renderSide(D) {
+  var n = N(), h = "";
+  for (var b = 1; b <= n + 1; b++) {
+    var bed = b <= n ? b : 0, mn = D.filter(function(a) {
+      return act(a) && columnOf(a, n) === bed;
+    }).reduce(function(t, a) {
+      return t + +a.dur;
+    }, 0);
+    h += '<div class="bd" style="background:' + bedColor(bed, n) + '"><span>' + bedName(bed) + "</span><span>" + hoursText(mn) + (bed === n && n > 1 ? ' <button id="bdx" title="Scoate patul ' + n + '" aria-label="Scoate patul ' + n + '">×</button>' : "") + "</span></div>";
+  }
+  $("beds").innerHTML = h;
+}
+function freeBed(da, ti) {
+  for (var b = 1; b <= N(); b++) if (!bedBusy(A, { id: "__p", da, ti, dur: 120 }, b)) return b;
+  return 1;
+}
+/** Pune programarea `o` (în locul lui `old` sau nouă), după confirmarea a ce e neobișnuit. */
+function applyAppt(o, old, label) {
+  var q = placeIssues(A, o, old, BL);
+  if (q.length && !confirm(o.cod + ", " + fmtY(o.da) + ", " + o.ti + ", " + bedName(o.loc) + "\n\n" + q.join("\n") + "\n\nContinuați?")) {
+    render();
+    return false;
+  }
+  snapPush(label + " " + o.cod);
+  if (old) A = A.map(function(a) {
+    return a.id === o.id ? o : a;
+  });
+  else A.push(o);
+  logH(o, old ? describeChange(old, o) || "salvat fără modificări" : "programare creată (" + fmtY(o.da) + " " + o.ti + (o.cn ? ", ciclul " + o.cn : "") + ")");
+  save();
+  render();
+  return true;
+}
+function boardBeds(v) {
+  var h = "";
+  for (var i = 1; i <= Math.max(N(), v || 0); i++) h += '<option value="' + i + '">Pat ' + i + "</option>";
+  $("lc").innerHTML = h + '<option value="0">Alte (fără pat)</option>';
+  $("lc").value = String(v || 0);
+}
+function boardForm(a, d) {
+  eid = a ? a.id : null;
+  if (d.first) {
+    var p = placeOn(A, { id: "__p", cod: "", da: sel, ti: d.ti, dur: 120, loc: 1 }, sel, N());
+    d = p ? { ti: p.ti, loc: p.loc } : { ti: d.ti, loc: 1 };
+  }
+  var tip = a ? a.tip : d.tip || "Cură", known = Object.keys(T);
+  $("tip").innerHTML = known.concat(known.indexOf(tip) < 0 ? [tip] : []).map(function(k) {
+    return "<option>" + k + "</option>";
+  }).join("");
+  $("tip").value = tip;
+  $("ft").textContent = a ? "Programare" : "Programare nouă";
+  $("cod").value = a ? a.cod : "";
+  $("dur").value = a ? a.dur : T[tip][1];
+  $("da").value = a ? a.da : sel;
+  $("ti").value = a ? a.ti : d.ti || "08:00";
+  $("pr").value = a ? a.prot || "" : "";
+  $("cn").value = a && a.cn ? a.cn : "";
+  $("nt").value = a ? a.nt || "" : "";
+  $("st").value = a ? a.st || "programat" : "programat";
+  $("mo").value = a ? a.mo || "" : "";
+  boardBeds(a ? columnOf(a, N()) : d.loc || 0);
+  $("bfh").innerHTML = a ? histBox(a) : "";
+  $("fdl").hidden = !a;
+  $("menu").hidden = true;
+  $("fb").open = true;
+  if (!a) $("cod").focus();
+}
+function boardSave() {
+  var cod = $("cod").value.trim(), dur = Math.round(+$("dur").value), da = $("da").value, ti = $("ti").value;
+  if (!cod) {
+    alert("Completați numele pacientului.");
+    $("cod").focus();
+    return;
+  }
+  if (!isIsoDay(da) || !RE_TIME.test(ti) || !(dur >= 5 && dur <= 720)) {
+    alert("Verificați data, ora și durata (între 5 și 720 de minute).");
+    return;
+  }
+  var old = eid ? byId(eid) : void 0;
+  if (eid && !old) {
+    alert("Programarea a fost ștearsă între timp, în altă fereastră sau pe alt calculator.");
+    $("fb").open = false;
+    return;
+  }
+  var prot = $("pr").value.trim(), cr = CATL[prot];
+  // ce nu e în formularul scurt (date vechi) rămâne neschimbat
+  var o: Appt = Object.assign({ trat: "", an: [], cln: "" }, old || {}, { id: eid || newId(), cod, tip: $("tip").value, dur, da, ti, loc: +$("lc").value || 0, prot, cn: Math.max(0, Math.floor(+$("cn").value || 0)), nt: $("nt").value.trim(), st: $("st").value, mo: $("mo").value.trim() });
+  if (!old || old.prot !== prot) {
+    delete o.pid;
+    o.cyn = 0;
+    if (cr) o.pid = cr.id;
+  }
+  // un pat scos între timp: programarea rămâne la el cât nu se alege altul
+  if (old && !columnOf(old, N()) && !o.loc) o.loc = +old.loc || 0;
+  if (old && pk(old.cod) !== pk(cod)) delete o.cnp;
+  if (old && old.pr) delete o.pr;
+  if (!applyAppt(o, old, old ? "modificare" : "programare")) return;
+  if (prot) addUP(prot);
+  $("fb").open = false;
+  selId = o.id;
+  setSel(o.da);
+}
+function delAppt(a) {
+  if (!confirm("Ștergeți programarea pentru " + a.cod + " (" + fmtY(a.da) + ", " + a.ti + ")?" + (isDoneAppt(a) ? "\n\nEste marcată „efectuat”." : ""))) return;
+  snapPush("ștearsă " + a.cod);
+  logH(a, "programare ștearsă (" + fmtY(a.da) + " " + a.ti + ")");
+  A = A.filter(function(x) {
+    return x.id !== a.id;
+  });
+  if (eid === a.id) $("fb").open = false;
+  save();
+  render();
+  toast("Programarea a fost ștearsă. „Revino” o pune la loc.");
+}
+/** Mută sau copiază în altă zi: același pat și aceeași oră dacă sunt libere, altfel propune alt loc din acea zi. */
+function toDay(a, da, copy) {
+  var o = copy ? copyOf(a, newId(), da) : Object.assign({}, a, { da });
+  if (!copy && da === a.da) return;
+  var p = act(o) ? placeOn(A, o, da, N()) : { ti: o.ti, loc: columnOf(o, N()) };
+  if (!p) {
+    alert("Nu există loc liber pe " + fmtY(da) + " între " + hhmm(OPEN) + " și " + hhmm(CLOSE) + " pentru " + a.dur + " de minute. Alegeți altă zi.");
+    return;
+  }
+  if ((p.ti !== o.ti || p.loc !== columnOf(o, N())) && !confirm(bedName(columnOf(o, N())) + " la " + o.ti + " nu este liber pe " + fmtY(da) + ".\n\nPrimul loc potrivit: " + bedName(p.loc) + ", ora " + p.ti + ". Îl folosiți?")) return;
+  o.ti = p.ti;
+  o.loc = p.loc;
+  if (applyAppt(o, copy ? void 0 : a, copy ? "copie" : "mutare")) toast(a.cod + (copy ? ": copiată pe " : ": mutată pe ") + fmtY(da) + ", " + o.ti + ", " + bedName(o.loc) + ".");
+}
+function duplicate(a) {
+  var o = copyOf(a, newId(), a.da), p = placeOn(A, Object.assign({}, o, { ti: hhmm(Math.min(mins(a.ti) + +a.dur, CLOSE)) }), a.da, N());
+  if (!p) {
+    alert("Nu mai este loc liber în această zi.");
+    return;
+  }
+  o.ti = p.ti;
+  o.loc = p.loc;
+  if (applyAppt(o, void 0, "copie")) toast(a.cod + ": duplicată la " + o.ti + ", " + bedName(o.loc) + ".");
+}
+function setDone(a) {
+  var o = Object.assign({}, a, { st: isDoneAppt(a) ? "programat" : "efectuat" });
+  delete o.pr;
+  applyAppt(o, a, isDoneAppt(a) ? "programat" : "efectuat");
+}
+// --- meniul de la clic dreapta și calendarul mic
+var CM = null;
+function closeMenus() {
+  $("cm").hidden = true;
+  $("cd2").hidden = true;
+  CM = null;
+}
+function placeBox(el, x, y) {
+  el.hidden = false;
+  el.style.left = Math.max(4, Math.min(x, window.innerWidth - el.offsetWidth - 4)) + "px";
+  el.style.top = Math.max(4, Math.min(y, window.innerHeight - el.offsetHeight - 4)) + "px";
+}
+function openMenu(a, x, y) {
+  closeMenus();
+  CM = { id: a.id };
+  selId = a.id;
+  render();
+  var it = [["open", "Deschide"]];
+  if (!isDoneAppt(a)) it.push(["move", "Mută în altă dată…"]);
+  it.push(["copy", "Copiază în altă dată…"], ["dup", "Duplică în aceeași zi"], ["done", isDoneAppt(a) ? "Anulează marcajul „efectuat”" : "Marchează „efectuat”"], ["del", "Șterge"]);
+  $("cm").innerHTML = it.map(function(i) {
+    return '<button role="menuitem" data-c="' + i[0] + '"' + (i[0] === "del" ? ' class="dl"' : "") + ">" + i[1] + "</button>";
+  }).join("");
+  placeBox($("cm"), x, y);
+  $("cm").querySelector("button").focus();
+}
+function drawPick() {
+  var P = CM.pick, a = byId(CM.id), td = today();
+  $("cd2").innerHTML = '<div class="nav"><button data-m="-1" aria-label="Luna anterioară">‹</button><b>' + LUNI[P.m] + " " + P.y + '</b><button data-m="1" aria-label="Luna următoare">›</button></div><div class="mg">' + DAYN.map(function(z) {
+    return '<span class="dh">' + z + "</span>";
+  }).join("") + monthDays(P.y, P.m).map(function(k) {
+    return '<button data-k="' + k + '" class="' + (+k.slice(5, 7) - 1 !== P.m ? "o " : "") + (k === td ? "t " : "") + (a && k === a.da ? "s " : "") + (isBl(k) || holiday(k) ? "bk" : "") + '"' + (holiday(k) ? ' title="' + esc(holiday(k)) + '"' : "") + ">" + +k.slice(8) + "</button>";
+  }).join("") + '</div><button data-k="' + td + '" class="tdb">Azi</button>';
+}
+function openPick(copy) {
+  var a = byId(CM.id), r = $("cm").getBoundingClientRect(), d = a.da.split("-");
+  CM.pick = { y: +d[0], m: +d[1] - 1, copy };
+  $("cm").hidden = true;
+  drawPick();
+  placeBox($("cd2"), r.left, r.top);
+}
+// --- tragere și redimensionare
+var DR = null, dragged = false;
+function dragMove(e) {
+  if (!DR) return;
+  if (!DR.el.isConnected) {
+    dragEnd(null);
+    return;
+  }
+  if (!DR.on) {
+    if (Math.abs(e.clientX - DR.x) + Math.abs(e.clientY - DR.y) < 5) return;
+    if (isDoneAppt(DR.a)) {
+      toast("Programarea este marcată „efectuat”. O puteți modifica din formular.");
+      dragEnd(null);
+      return;
+    }
+    DR.on = true;
+    DR.el.classList.add("dg");
+    DR.g = document.createElement("div");
+    DR.g.className = "ev gh";
+    document.body.classList.add("drg");
+  }
+  e.preventDefault();
+  var box = $("sc").getBoundingClientRect();
+  if (e.clientY > box.bottom - 24) $("sc").scrollTop += 12;
+  else if (e.clientY < box.top + 60) $("sc").scrollTop -= 12;
+  var cols = Array.prototype.slice.call($("sc").querySelectorAll(".co")), co = DR.co;
+  if (!DR.rz) cols.forEach(function(c) {
+    var r = c.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX < r.right) co = c;
+  });
+  var r = co.getBoundingClientRect(), end = LO + r.height / HH * 60, st = mins(DR.a.ti), dur = +DR.a.dur;
+  if (DR.rz) dur = Math.max(15, Math.min(720, Math.min(end, snapTo(LO + (e.clientY - r.top) / HH * 60)) - st));
+  else st = Math.max(LO, Math.min(end - dur, snapTo(LO + (e.clientY - DR.dy - r.top) / HH * 60)));
+  var ci = +co.dataset.c, loc = ci < N() ? ci + 1 : 0;
+  DR.to = { ti: hhmm(st), dur, loc };
+  if (DR.g.parentNode !== co) co.appendChild(DR.g);
+  DR.g.style.cssText = "top:" + (st - LO) / 60 * HH + "px;height:" + Math.max(17, dur / 60 * HH - 2) + "px;left:2px;right:3px;background:" + bedColor(loc, N());
+  DR.g.innerHTML = "<b>" + esc(DR.a.cod) + '</b><div class="s2">' + hhmm(st) + "–" + hhmm(st + dur) + " · " + bedName(loc) + "</div>";
+}
+function dragEnd(e) {
+  var d = DR;
+  DR = null;
+  window.removeEventListener("pointermove", dragMove);
+  window.removeEventListener("pointerup", dragEnd);
+  window.removeEventListener("pointercancel", dragCancel);
+  document.body.classList.remove("drg");
+  if (!d) return;
+  if (d.g) d.g.remove();
+  d.el.classList.remove("dg");
+  if (!e || !d.on) return;
+  dragged = true;
+  setTimeout(function() {
+    dragged = false;
+  }, 0);
+  // programarea poate fi schimbată între timp din altă fereastră
+  var a = byId(d.a.id), t = d.to;
+  if (!a || !t || a.ti === t.ti && +a.dur === t.dur && columnOf(a, N()) === t.loc) return;
+  applyAppt(Object.assign({}, a, t), a, d.rz ? "durată" : "mutare");
+}
+function dragCancel() {
+  dragEnd(null);
+}
+function closePanels() {
+  $("fb").open = false;
+  $("menu").hidden = true;
+}
+/** Așezarea paginii: stânga (luna, paturile, căutarea), calendarul, formularul și meniul în panouri. */
+function boardInit() {
+  document.body.classList.add("brd");
+  if (!LINK) document.body.classList.add("nolk");
+  $("cap").value = "3"; // la pornire 3 paturi; numărul salvat îl înlocuiește
+  var mk = function(tag, id, html?) {
+    var e = document.createElement(tag);
+    e.id = id;
+    if (html) e.innerHTML = html;
+    return e;
+  };
+  var side = mk("aside", "side"), main = mk("main", "main"), menu = mk("div", "menu");
+  menu.hidden = true;
+  document.body.insertBefore(side, document.body.firstChild);
+  document.body.insertBefore(main, side.nextSibling);
+  document.body.appendChild(menu);
+  var up = function(i) {
+    return $(i).closest(".card") as HTMLElement;
+  };
+  var qc = up("q"), month = up("gr"), day = up("sc"), cfg = up("cap");
+  side.append(month, mk("div", "bedbox", '<b>Paturi</b><div id="beds"></div><button id="bda">+ Adaugă pat</button>'), qc, $("bkn"), $("al2"), $("al"));
+  var bar = mk("div", "tb", '<button id="td2">Azi</button><button id="dp" aria-label="Înapoi">‹</button><button id="dn" aria-label="Înainte">›</button><span id="tbd"></span><span class="sp"></span><span id="tbv"></span><button class="p" id="add2">+ Programare</button><button id="mnu" aria-label="Meniu" aria-expanded="false">☰</button>');
+  main.append(bar, $("bn"), $("sr"), $("sc"));
+  $("tbd").append($("dt"), $("gd"));
+  $("tbv").append($("undo"), $("vd").parentElement);
+  $("vd").textContent = "Paturi";
+  day.hidden = true;
+  $("lg").hidden = true;
+  $("td").parentElement.hidden = true;
+  // meniul
+  var close = mk("button", "mnx", "×");
+  close.setAttribute("aria-label", "Închide meniul");
+  menu.append(close, $("prtb"), $("blk"), cfg);
+  if (LINK) menu.insertBefore($("prf"), $("blk"));
+  $("cap").previousElementSibling.setAttribute("hidden", "");
+  $("cap").hidden = true;
+  cfg.appendChild(mk("div", "wpb", '<button class="dg" id="wpo">Șterge toate datele</button>'));
+  // formularul scurt: restul câmpurilor rămân în pagină, ascunse
+  var fb = $("fb"), bf = mk("div", "bf"), field = function(i, label) {
+    var d = document.createElement("div"), l = document.createElement("label");
+    l.textContent = label;
+    l.htmlFor = i;
+    d.append(l, $(i));
+    return d;
+  }, row = function(...x) {
+    var d = document.createElement("div");
+    d.className = "row";
+    d.append(...x);
+    return d;
+  };
+  $("q").placeholder = "Caută pacient";
+  $("cod").placeholder = "Nume și prenume";
+  $("pr").placeholder = "ex. mFOLFOX6";
+  $("ti").step = "300";
+  bf.append(field("cod", "Pacient"), row(field("tip", "Tip"), field("lc", "Pat")), row(field("da", "Data"), field("ti", "Ora")), field("dur", "Durată (minute)"), $("db"), row(field("pr", "Protocol (opțional)"), field("cn", "Ciclul (opțional)")), field("nt", "Notițe (opțional)"), row(field("st", "Statut"), field("mo", "Motiv (opțional)")));
+  var acts = $("sv").parentElement;
+  acts.appendChild(mk("button", "fdl", "Șterge"));
+  bf.append(acts, mk("div", "bfh"));
+  Array.prototype.slice.call(fb.children).forEach(function(c) {
+    if (c.tagName !== "SUMMARY") c.hidden = true;
+  });
+  fb.append($("pl"), bf);
+  document.body.appendChild(fb);
+  $("tip").onchange = function() {
+    if (!eid) $("dur").value = T[$("tip").value][1];
+    if (!eid && $("tip").value !== "Cură") $("lc").value = "0";
+  };
+  $("cod").oninput = $("da").onchange = $("ti").onchange = $("pr").onchange = null;
+  $("fdl").onclick = function() {
+    var a = byId(eid);
+    if (a) delAppt(a);
+  };
+  $("cx").onclick = function() {
+    $("fb").open = false;
+  };
+  bf.onkeydown = function(e) {
+    if (e.key === "Enter" && tgt(e).tagName === "INPUT") {
+      e.preventDefault();
+      boardSave();
+    }
+  };
+  // bara de sus
+  $("td2").onclick = function() {
+    setSel(today());
+  };
+  $("dp").onclick = function() {
+    setSel(addD(sel, VIEW === "w" ? -7 : -1));
+  };
+  $("dn").onclick = function() {
+    setSel(addD(sel, VIEW === "w" ? 7 : 1));
+  };
+  $("add2").onclick = function() {
+    openForm(null, { ti: "08:00", first: true });
+  };
+  $("mnu").onclick = function() {
+    var o = $("menu").hidden;
+    closePanels();
+    $("menu").hidden = !o;
+    $("mnu").setAttribute("aria-expanded", String(o));
+  };
+  close.onclick = closePanels;
+  // paturile
+  $("bda").onclick = function() {
+    if (N() >= 50) return;
+    $("cap").value = String(N() + 1);
+    save();
+    render();
+  };
+  $("beds").onclick = function(e) {
+    if (tgt(e).id !== "bdx") return;
+    var n = N(), used = bedInUse(A, n, today());
+    if (used) {
+      alert("Patul " + n + " are " + (used === 1 ? "o programare" : used + " programări") + " de azi înainte. Mutați-le întâi.");
+      return;
+    }
+    if (!confirm("Scoateți patul " + n + "? Programările lui trecute rămân, în coloana „Alte”.")) return;
+    $("cap").value = String(n - 1);
+    save();
+    render();
+  };
+  // calendarul
+  var sc = $("sc");
+  sc.addEventListener("pointerdown", function(e) {
+    var ev = tgt(e).closest<HTMLElement>(".ev");
+    if (!ev || e.button !== 0 || VIEW === "w" || e.pointerType === "touch") return;
+    var a = byId(ev.dataset.i);
+    if (!a) return;
+    DR = { a, el: ev, co: ev.closest(".co"), x: e.clientX, y: e.clientY, dy: e.clientY - ev.getBoundingClientRect().top, rz: tgt(e).classList.contains("rz"), on: false };
+    window.addEventListener("pointermove", dragMove);
+    window.addEventListener("pointerup", dragEnd);
+    window.addEventListener("pointercancel", dragCancel);
+  });
+  sc.addEventListener("click", function(e) {
+    if (dragged) e.stopImmediatePropagation();
+  }, true);
+  sc.addEventListener("contextmenu", function(e) {
+    var ev = tgt(e).closest<HTMLElement>(".ev"), a = ev && byId(ev.dataset.i);
+    if (!a) return;
+    e.preventDefault();
+    dragCancel();
+    var r = ev.getBoundingClientRect();
+    openMenu(a, e.clientX || r.left + 12, e.clientY || r.top + 12);
+  });
+  sc.addEventListener("keydown", function(e) {
+    var ev = tgt(e).closest<HTMLElement>(".ev"), a = ev && byId(ev.dataset.i);
+    if (a && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      openForm(a);
+    }
+  });
+  $("cm").onclick = function(e) {
+    var b = tgt(e).closest<HTMLElement>("button"), a = CM && byId(CM.id);
+    if (!b || !a) return closeMenus();
+    var c = b.dataset.c;
+    if (c === "move" || c === "copy") {
+      openPick(c === "copy");
+      return;
+    }
+    closeMenus();
+    if (c === "open") openForm(a);
+    else if (c === "dup") duplicate(a);
+    else if (c === "done") setDone(a);
+    else if (c === "del") delAppt(a);
+  };
+  $("cd2").onclick = function(e) {
+    var b = tgt(e).closest<HTMLElement>("button");
+    if (!b || !CM) return;
+    if (b.dataset.m) {
+      var t = new Date(CM.pick.y, CM.pick.m + +b.dataset.m, 1);
+      CM.pick.y = t.getFullYear();
+      CM.pick.m = t.getMonth();
+      drawPick();
+      return;
+    }
+    var a = byId(CM.id), copy = CM.pick.copy;
+    closeMenus();
+    if (a) toDay(a, b.dataset.k, copy);
+  };
+  document.addEventListener("pointerdown", function(e) {
+    if (CM && !tgt(e).closest("#cm,#cd2")) closeMenus();
+  }, true);
+  document.addEventListener("keydown", function(e) {
+    if (e.key !== "Escape") return;
+    if (DR) dragCancel();
+    else if (CM) closeMenus();
+    else if (!$("wp").hidden) $("wp").hidden = true;
+    else closePanels();
+  });
+  sc.addEventListener("scroll", function() {
+    if (CM) closeMenus();
+  });
+  wipeInit();
+}
+// --- „Șterge toate datele”
+/** Exportul de dinaintea ștergerii: respinge dacă fișierul nu a fost scris. */
+function exportFirst() {
+  if ("showSaveFilePicker" in window) return showSaveFilePicker({ suggestedName: "onco-cal-inainte-de-stergere-" + today() + ".json", types: FT }).then(function(h) {
+    return window.__ocVault.sealFile(payload()).then(function(t) {
+      return h.createWritable().then(function(w) {
+        return w.write(t).then(function() {
+          return w.close();
+        });
+      });
+    });
+  });
+  $("ex").click();
+  return new Promise<void>(function(res, rej) {
+    setTimeout(function() {
+      if (confirm("Exportul a fost descărcat? Verificați în folderul Descărcări, apoi apăsați OK ca să ștergeți datele.")) res();
+      else rej(new Error("export"));
+    }, 1500);
+  });
+}
+function wipeInit() {
+  var err = function(t) {
+    $("wpe").textContent = t;
+  }, empty = function() {
+    return !A.length && !loadPatients().length && !loadSheets().length;
+  }, busy = false;
+  $("wpo").onclick = function() {
+    var c = function(n, one, many) {
+      return n === 1 ? one : n + (n === 0 || n % 100 > 0 && n % 100 < 20 ? " " : " de ") + many;
+    };
+    closePanels();
+    $("wpt").innerHTML = "Se șterg din acest browser: <b>" + c(A.length, "o programare", "programări") + ", " + c(loadPatients().length, "un pacient", "pacienți") + ", " + c(loadSheets().length, "o fișă", "fișe") + "</b>, dozele cumulative, istoricul, copiile automate și parola. Nu se poate anula.<br><br>" + (empty() ? "" : "Întâi se salvează un export, protejat cu parola de acum: păstrați-o, împreună cu codul de recuperare.<br><br>") + "<b>Nu se șterg:</b> fișierul de date" + (FH ? " (" + esc(FH.name) + ")" : "") + ", exporturile și copiile din folderul ales. Dacă reconectați fișierul vechi, datele lui revin.";
+    $("wpg").textContent = empty() ? "Șterge tot" : "Exportă și șterge tot";
+    $("wpw").value = $("wpp").value = "";
+    err("");
+    $("wp").hidden = false;
+    $("wpw").focus();
+  };
+  $("wpx").onclick = function() {
+    if (!busy) $("wp").hidden = true;
+  };
+  $("wpw").oninput = $("wpp").oninput = function() {
+    err("");
+  };
+  $("wpg").onclick = function() {
+    if (busy) return;
+    var V = window.__ocVault, p = $("wpp").value;
+    if (nz($("wpw").value.trim()) !== "sterge") return err("Scrieți cuvântul ȘTERGE.");
+    if (!V.isPassword(p)) return err("Parola nu este corectă.");
+    busy = true;
+    (empty() ? Promise.resolve() : exportFirst()).then(function() {
+      return FQ;
+    }, function() {
+      throw { exp: 1 };
+    }).then(function() {
+      // fișierul de date și folderul rămân cum sunt: nu se scrie nimic gol în ele
+      FH = null;
+      DH = null;
+      return V.wipe(p);
+    }).catch(function(e) {
+      busy = false;
+      err(e && e.exp ? "Exportul nu a fost salvat, deci nu s-a șters nimic." : e && e.message || "Datele nu au putut fi șterse.");
+    });
+  };
+}
+if (BOARD) boardInit();
 load();
 migratePriorOnce();
 setSel(today());

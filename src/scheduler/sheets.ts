@@ -24,7 +24,9 @@ function mergeSheets(local, incoming) {
     if (!s || typeof s !== "object" || !s.id || !Array.isArray(s.drugs) || !(Number(s.cycle) > 0)) return;
     s = Object.assign({}, cleanSheet(s), { id: String(s.id), cycle: Math.floor(Number(s.cycle)), premeds: Array.isArray(s.premeds) ? s.premeds.map(String) : [] });
     const cur = out.get(s.id);
-    if (!cur || (Number(s.savedAt) || 0) > (Number(cur.savedAt) || 0)) out.set(s.id, s);
+    const a = Number(s.savedAt) || 0, b = cur ? Number(cur.savedAt) || 0 : -1;
+    // la aceeași fișă câștigă bifa „nu s-a administrat” pusă ultima
+    if (a > b || (a === b && (Number(s.mk) || 0) > (Number(cur.mk) || 0))) out.set(s.id, s);
   });
   return [...out.values()];
 }

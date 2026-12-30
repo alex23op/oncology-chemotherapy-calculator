@@ -5,6 +5,10 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
 ## 30.12.2026
+- **Calendarul nou al programatorului:** paturile pe coloane (3 la pornire, „+ Adaugă pat”) și coloana „Alte” (rețetă, consultație, imagistică), 08:00–20:00, culoare după coloană. Mutare, lungire și scurtare cu mouse-ul; clic dreapta: mută sau copiază în altă dată, duplică, efectuat, șterge. Formular scurt: doar numele e obligatoriu.
+- **Legătura dintre calculator și programator este oprită:** nicio propunere automată, nicio analiză, fără „De programat” și fără lista pentru farmacie. Se poate reporni (`src/core/link.ts`).
+- **Dozele cumulative se adună din fișele generate**, socotite administrate; ce nu s-a dat se bifează „nu s-a administrat” la „Calcul doze”.
+- „Șterge toate datele” (Programări → ☰): export, confirmare cu parola, apoi browserul e golit, inclusiv parola.
 - Solvent și volum la „Calcul doze”, la fiecare medicament i.v.: tipul precompletat (NaCl 0,9%, glucoză 5%, bolus, pompă elastomerică, fără solvent) și volumul din listă (50–1000 mL). Apar pe fișă, în Word, pe fișele zilelor 8/15 și pe lista pentru farmacie; volumul neales apare „___ mL”. Alegerea se propune la ciclurile următoare.
 - Solvent nepotrivit (de exemplu oxaliplatină în NaCl): avertisment și confirmare la generarea fișei; lista e confirmată de medic. Lurbinectedina doar în NaCl 0,9%; leucovorin: la FOLFOX și FLOT în glucoză 5%, odată cu oxaliplatina pe conector Y (cu mențiune pe fișă); la celelalte, implicit NaCl.
 - Lista de scheme: fără etichetele de stadiu și linie de tratament, nici în nume. Schemele identice au fost unite: mFOLFOX6, AC-T, Dose-Dense AC-T; pacienții aflați pe o variantă ascunsă o continuă.

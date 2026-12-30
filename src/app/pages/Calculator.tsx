@@ -43,6 +43,7 @@ import DoseCalculator from "../steps/doses/DoseCalculator";
 import TreatmentDetails from "../steps/TreatmentDetails";
 import ReviewStep from "../steps/review/ReviewStep";
 import SchedulerBox from "../steps/doses/SchedulerBox";
+import { linkOn } from "@/core/link";
 import StepBoundary from "../components/StepBoundary";
 import { Section, Stepper, WizardProvider, useWizard } from "../wizard/Wizard";
 
@@ -76,7 +77,7 @@ interface Run {
   /** pacientul ultimei fișe salvate (pentru corectarea CNP-ului) */
   saved?: { name: string; cnp: string };
 }
-const newRun = (link?: Run["link"]): Run => ({ sheets: new Map(), proposal: { src: null }, link, addToScheduler: true, visitDates: {}, lastToast: "", done: false, owner: "", sameAs: "" });
+const newRun = (link?: Run["link"]): Run => ({ sheets: new Map(), proposal: { src: null }, link, addToScheduler: linkOn(), visitDates: {}, lastToast: "", done: false, owner: "", sameAs: "" });
 let run: Run = newRun();
 /**
  * Fișele venite din formularul salvat (F5, deblocare, „Reia datele”) sunt deja salvate și propuse: nu se
@@ -672,7 +673,9 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
   }, [sheet, relink]);
 
   // Ciclul următor se propune în programator („de confirmat”); debifarea retrage propunerea.
+  // Fără legătura cu programatorul (30.12.2026) nu se propune nimic.
   useEffect(() => {
+    if (!linkOn()) return;
     const c = sheet;
     if (!c || !Array.isArray(c.calculatedDrugs) || !c.calculatedDrugs.length || !c.patient?.fullName) return;
     // Auditul 2 (N8): aceeași fișă, deja propusă (revenire din Programări) – nu se propune din nou
@@ -1138,7 +1141,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
               goTo("treatment");
             }}
             schedulerOption={
-              <SchedulerBox
+              linkOn() && <SchedulerBox
                 regimen={regimen}
                 cycle={Number(pd?.cycleNumber) || 1}
                 nextDate={pd?.nextCycleDate}

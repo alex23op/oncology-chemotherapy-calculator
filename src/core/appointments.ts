@@ -6,7 +6,7 @@ import { nameKey } from "./text";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type Appt = Record<string, any>;
 
-export const APPT_TYPES = ["Cură", "Consultație", "Imagistică", "Analize"];
+export const APPT_TYPES = ["Cură", "Consultație", "Imagistică", "Analize", "Rețetă"];
 /** Tipurile de tratament (programator) și analizele implicite pentru fiecare. */
 const BASE = ["Hemoleucogramă", "Creatinină/uree", "ALT/AST/bilirubină", "Na/K/Ca"];
 const THYROID = ["TSH", "fT3", "fT4", "Cortizol", "Glicemie"];

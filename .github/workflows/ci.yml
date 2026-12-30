@@ -72,6 +72,8 @@ jobs:
           - test:search
           - test:programator
           - test:seif
+          - test:calendar
+          - test:legatura
           - test:ui
     name: ${{ matrix.suite }}
     steps:

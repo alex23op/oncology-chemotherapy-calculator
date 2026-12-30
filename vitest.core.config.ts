@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/core/**/*.test.ts", "src/scheduler/**/*.test.ts"],
+    setupFiles: ["./tests/core-setup.ts"],
     testTimeout: 120000,
   },
 });
