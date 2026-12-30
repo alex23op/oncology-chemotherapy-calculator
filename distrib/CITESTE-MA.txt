@@ -79,6 +79,12 @@ Programatorul (30.12.2026)
 - „Folosește fișierul” păstrează întâi programările din browser ca o copie automată.
 - Programările cu o dată sau o oră imposibilă dintr-un fișier sunt ignorate, cu mesaj.
 
+Seiful (30.12.2026)
+- Dacă browserul nu mai are loc, o bandă roșie rămâne sus pe ecran până când ultimele modificări sunt salvate.
+  Faceți un Export și ștergeți fișele care nu sunt ale curelor efectuate. Până atunci nu închideți fereastra.
+- Cu aplicația deschisă în două ferestre, o modificare făcută într-una nu mai dispare când salvează cealaltă.
+  Nu lucrați totuși în ambele la aceeași listă: rămâne ultima salvare.
+
 Doza cumulativă la MVAC (29.12.2026)
 - MVAC la 14 zile: doxorubicina (ziua 2) intră acum în doza cumulativă, și la curele deja efectuate. Dacă
   ați trecut-o manual ca doză anterioară, ștergeți acea doză din „Doze cumulative”, altfel se adună de două ori.

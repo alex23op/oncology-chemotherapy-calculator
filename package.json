@@ -24,6 +24,7 @@
     "test:solvent": "node tests/app/solvent.mjs dist-single/oncologie.html",
     "test:search": "node tests/app/cautare-scheme.mjs dist-single/oncologie.html",
     "test:programator": "node tests/app/programator-30-12.mjs dist-single/oncologie.html",
+    "test:seif": "node tests/app/seif-30-12.mjs dist-single/oncologie.html",
     "test:audit2": "node tests/app/audit2.mjs dist-single/oncologie.html",
     "test:ui": "node tests/app/ui-golden.mjs dist-single/oncologie.html",
     "test:audit-tert": "node tests/app/audit-tert.mjs dist-single/oncologie.html",

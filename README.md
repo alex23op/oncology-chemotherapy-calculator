@@ -42,6 +42,7 @@ npm run test:schemes   # verificarea schemelor (release 1 și 2) și auditul ext
 npm run test:solvent   # solventul și volumul la „Calcul doze”
 npm run test:search    # lista de scheme și căutarea
 npm run test:programator # ștergeri, omonimi, ritmul fazelor, copia de siguranță
+npm run test:seif        # spațiu plin, modificări în două ferestre
 npm run test:ui        # scenariile U01–U11 față de versiunea actuală
 npm run test:rollback  # versiunea actuală citește tot ce scrie versiunea nouă (regula 6)
 npm run typecheck      # verificarea tipurilor (aplicația și seiful)
