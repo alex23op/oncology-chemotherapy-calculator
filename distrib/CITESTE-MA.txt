@@ -68,6 +68,17 @@ Lista de scheme și căutarea (30.12.2026)
   de mFOLFOX6, propunerile de după ultimul ciclu se anulează în programator. Pacienții aflați pe FOLFOX
   (Neoadjuvant sau Adjuvant) și pe variantele AC-T o continuă normal.
 
+Programatorul (30.12.2026)
+- Fișele și pacienții șterși rămân șterși: nu mai revin din fișierul de date sau de pe alt calculator cu
+  versiunea nouă. „Șterge fișele” le scoate și din fișierul de date. Fișele curelor efectuate se păstrează în
+  continuare. Importul și copiile restaurate pun la loc ce conțin. Un calculator cu versiunea veche le poate
+  readuce: actualizați-le pe toate.
+- Doi pacienți cu același nume: programările noi țin și CNP-ul, iar cardul îl arată. Propunerile, fișele și
+  dozele cumulative nu se mai amestecă. Programările vechi, fără CNP, rămân după nume.
+- „Toate ciclurile”: la schemele cu întreținere în alt ritm, ciclurile ei se propun la 28 sau 42 de zile.
+- „Folosește fișierul” păstrează întâi programările din browser ca o copie automată.
+- Programările cu o dată sau o oră imposibilă dintr-un fișier sunt ignorate, cu mesaj.
+
 Doza cumulativă la MVAC (29.12.2026)
 - MVAC la 14 zile: doxorubicina (ziua 2) intră acum în doza cumulativă, și la curele deja efectuate. Dacă
   ați trecut-o manual ca doză anterioară, ștergeți acea doză din „Doze cumulative”, altfel se adună de două ori.

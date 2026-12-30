@@ -1,7 +1,8 @@
 // Saved treatment sheets (storage key onco_sheets_v1): building the record, saving with
 // de-duplication, matching a sheet to an appointment, pruning. Used by the calculator and the scheduler.
 import { cumulativeKey } from "./cumulative";
-import { patientIdentity } from "./patient";
+import { SHEETS_DEL, recordChanges } from "./deletions";
+import { differentCnp, patientIdentity } from "./patient";
 import { nameKey, nameKeySorted, toIsoDay } from "./text";
 import type { Appointment, SheetRecord } from "./types";
 
@@ -212,7 +213,7 @@ export function capSheets(list: SheetRecord[], max: number, keep: ReadonlySet<st
  */
 export function matchSheet(
   sheets: SheetRecord[],
-  a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number; da?: string },
+  a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number; da?: string; cnp?: string },
   o: { legacy?: boolean } = {},
 ): (SheetRecord & { mismatch?: true; weak?: true; far?: true; moved?: true }) | null {
   const latest = (l: SheetRecord[]) => l.slice().sort((x, y) => y.savedAt - x.savedAt)[0] || null;
@@ -228,12 +229,15 @@ export function matchSheet(
     const digits = String(a.cod || "").replace(/\D/g, "");
     // `moved`: programarea a fost mutată mult după data fișei (dozele trebuie reconfirmate)
     const s = o.legacy || sameCureDate(byAppt.treatmentDate, a.da) ? byAppt : { ...byAppt, moved: true as const };
+    // programarea ține și CNP-ul (30.12.2026): fișa unui omonim nu e a acestui pacient
+    if (!o.legacy && differentCnp(a.cnp, byAppt.cnp)) return { ...s, mismatch: true };
     return nameKeySorted(byAppt.fullName) === nameKeySorted(a.cod) || ((!!digits || o.legacy) && digits === String(byAppt.cnp || "")) ? s : { ...s, mismatch: true };
   }
   if (!a.cn) return null;
   const candidates = sheets.filter(
       (s) =>
         nameKey(s.fullName) === nameKey(a.cod) &&
+        (!!o.legacy || !differentCnp(a.cnp, s.cnp)) &&
         s.cycle === a.cn &&
         (Number(s.day) || 1) === (Number(a.zi) || 1) && // ziua din ciclu (05.12.2026)
         (a.pid ? s.regimenId === a.pid : !!a.prot && nameKey(s.regimenName) === nameKey(a.prot)),
@@ -258,6 +262,8 @@ export function pruneSheets(days: number, storage: Store = localStorage, now = D
   const all = loadSheets(storage);
   const done = doneSheetIds(all, appts, { far: true }); // la ștergere se păstrează și cele nesigure
   const keep = all.filter((s) => done.has(s.id) || (days > 0 && now - s.savedAt < days * 864e5));
+  const kept = new Set(keep.map((s) => s.id));
+  recordChanges(SHEETS_DEL, { removed: all.filter((s) => !kept.has(s.id)).map((s) => s.id) }, storage, now);
   storage.setItem(SHEETS_KEY, JSON.stringify(keep));
   return keep.length;
 }
@@ -380,6 +386,9 @@ export function createSheetSaver() {
     const next = upsertSheet(others, rec, MAX_SHEETS, new Set([...doneSheetIds(others, storedAppts(storage)), ...unmarked]));
     const kept = new Set(next.map((x) => x.id));
     gen?.set(day, { id: rec.id, who, displaced: others.filter((x) => !kept.has(x.id) && (sameSlot(x, rec) || (!!apptId && x.apptId === apptId))) });
+    // fișa înlocuită (sau mutată la alt ciclu) nu mai revine din fișierul de date; cele puse la loc rămân. Fișele
+    // scoase doar de limita de fișe nu se marchează.
+    recordChanges(SHEETS_DEL, { removed: all.filter((x) => !kept.has(x.id) && (sameSlot(x, rec) || (!!apptId && x.apptId === apptId) || x.id === before?.id)).map((x) => x.id), restored: [...kept] }, storage, now);
     storage.setItem(SHEETS_KEY, JSON.stringify(next));
     return rec;
   };
@@ -407,15 +416,22 @@ export function removeStaleDaySheets(
 ): number[] {
   const me = { fullName: String(p.fullName || ""), cnp: p.cnp };
   const removed: number[] = [];
+  const ids: string[] = [];
   const all = loadSheets(storage);
   // C1: fișa unei cure efectuate (zilele 8/15 incluse) nu se scoate
   const done = doneSheetIds(all, storedAppts(storage));
   const list = all.filter((s) => {
     const day = Number(s.day) || 1;
     const stale = day > 1 && !done.has(s.id) && samePatient(s, me) && s.regimenId === regimenId && s.cycle === cycle && !keepDays.includes(day) && !(s.apptId && keepAppt(s.apptId));
-    if (stale) removed.push(day);
+    if (stale) {
+      removed.push(day);
+      ids.push(s.id);
+    }
     return !stale;
   });
-  if (removed.length) storage.setItem(SHEETS_KEY, JSON.stringify(list));
+  if (removed.length) {
+    recordChanges(SHEETS_DEL, { removed: ids }, storage);
+    storage.setItem(SHEETS_KEY, JSON.stringify(list));
+  }
   return removed;
 }

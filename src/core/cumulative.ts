@@ -4,7 +4,7 @@ import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
 import { cleanSheet, matchSheet, otherDaySheets, sameCureDate, sheetDate } from "./sheets";
 import { dmy } from "./appointments";
 import { administrationsPerCycle, nameKey, round1 } from "./text";
-import { cnpAgeOn, validateCnp } from "./patient";
+import { cnpAgeOn, differentCnp, validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
 
 export const LIMITS_KEY = "onco_programator_v1_lim";
@@ -271,6 +271,8 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   if (!cnp && o.forAppt) {
     const own = matchSheet(ctx.sheets, o.forAppt, o);
     if (own && !own.mismatch && own.cnp) cnp = own.cnp;
+    // programarea ține și CNP-ul (30.12.2026)
+    else if (!o.legacy && validateCnp(o.forAppt.cnp as string).isValid) cnp = String(o.forAppt.cnp);
   }
   const cnps = new Set<string>();
   const done: Record<string, number> = {};
@@ -286,6 +288,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
     // ciclului din ziua schemei („Days 1, 8, 15” → 3; bleomicina din BEP, release 2)
     if ((Number((a as { zi?: unknown }).zi) || 1) > 1) continue;
     const sameName = nameKey(a.cod) === key;
+    if (sameName && !o.legacy && differentCnp(a.cnp, cnp)) continue; // cura unui omonim
     const s = matchSheet(ctx.sheets, a, o);
     if (!sameName) {
       if (!(cnp && s && !s.weak && s.cnp === cnp)) continue;

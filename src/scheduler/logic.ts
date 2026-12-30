@@ -109,14 +109,16 @@ var nextTarget = (done) => addD(done.da, done.iv || 21);
 function planSeries(all, last, total, o) {
   const work = all.slice();
   const out = [];
-  let prev = last;
+  // o.ivFor (30.12.2026): intervalul de după fiecare ciclu, la schemele cu întreținere în alt ritm
+  const ivOf = (cn) => (o.ivFor ? o.ivFor(cn) : last.iv);
+  let prev = o.ivFor ? { ...last, iv: ivOf(last.cn || 0) } : last;
   for (let cn = (last.cn || 0) + 1; cn <= total; cn++) {
     // Auditul 2 (N10): ciclul deja programat (de obicei propus de calculator) nu se mai dublează;
     // următoarele se socotesc de la el
     const exists = o.skipExisting && work.find((a) => a.tip === "Cură" && a.cn === cn && !(a.zi > 1) && act(a) && a.da > last.da && pk(a.cod) === pk(last.cod) && (last.pid ? a.pid === last.pid : pk(a.prot) === pk(last.prot)));
     if (exists) {
       out.push({ cn, appt: null, slot: null, exists });
-      prev = { ...exists, iv: last.iv };
+      prev = { ...exists, iv: ivOf(cn) };
       continue;
     }
     // O3 (etapa 3): cu o.today, un ciclu nu se propune în trecut: cel mult devreme azi, iar
@@ -140,7 +142,7 @@ function planSeries(all, last, total, o) {
       out.push({ cn, appt: null, slot: null });
       break;
     }
-    const appt = { ...last, id: o.newId(), da: slot.da, ti: slot.ti, loc: slot.loc, cn, st: "programat", mo: "", tox: void 0, cln: "", an: (last.an || []).map((x) => ({ n: x.n, d: false })), fin: cn === total };
+    const appt = { ...last, id: o.newId(), da: slot.da, ti: slot.ti, loc: slot.loc, cn, st: "programat", mo: "", tox: void 0, cln: "", an: (last.an || []).map((x) => ({ n: x.n, d: false })), fin: cn === total, ...(o.ivFor ? { iv: ivOf(cn) } : {}) };
     out.push(target !== due ? { cn, appt, slot, late: { due, days: daysFrom(target, due) } } : { cn, appt, slot });
     work.push(appt);
     prev = appt;

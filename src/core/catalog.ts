@@ -34,8 +34,22 @@ export interface CatalogEntry {
   an: string[]; // recommended analyses
   l: string; // protocol label (unique)
   o?: string; // eticheta de dinainte, când diferă (programările salvate cu ea rămân recunoscute)
+  ph?: { f: number; t?: number; iv: number }[]; // fazele cu ritm diferit (întreținere la 28/42 de zile)
   h?: 1; // schemă ascunsă (dublură): nu se propune, dar rămâne recunoscută
 }
+
+/** Intervalul fiecărei faze, doar când nu sunt toate la fel. */
+function phaseIntervals(r: Regimen): Pick<CatalogEntry, "ph"> {
+  const ph = (r.phases || []).map((p) => ({
+    f: p.fromCycle || 1,
+    ...(p.toCycle !== undefined ? { t: p.toCycle } : {}),
+    iv: (p.cycleLength || p.schedule ? cycleIntervalDays({ cycleLength: p.cycleLength, schedule: p.schedule }) : 0) || cycleIntervalDays(r),
+  }));
+  return new Set(ph.map((x) => x.iv)).size > 1 ? { ph } : {};
+}
+/** Faza unui ciclu în catalog (după ultima, ultima), sau undefined la schemele cu un singur ritm. */
+export const catalogPhase = (e: Pick<CatalogEntry, "ph"> | undefined | null, cycle: number) =>
+  e?.ph && (e.ph.find((p) => cycle >= p.f && (p.t === undefined || cycle <= p.t)) ?? e.ph[e.ph.length - 1]);
 
 const re = (s: string) => new RegExp(s, "i");
 
@@ -79,6 +93,7 @@ export function buildCatalog(types: CancerType[]): CatalogEntry[] {
       an,
       l: "",
       ...(r.hidden ? { h: 1 as const } : {}),
+      ...phaseIntervals(r),
     };
     const k = x.n + "|" + x.s;
     // o dublură ascunsă nu mai adaugă stadiul și linia la numele celei rămase (30.12.2026)

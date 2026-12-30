@@ -9,7 +9,7 @@ import { FilePlus2, Info } from "lucide-react";
 import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
 import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
-import { IN_TO_CM, ageOn, cnpBirthInfo, fullName, patientIdentity, validateCnp, weightKg } from "@/core/patient";
+import { IN_TO_CM, ageOn, cnpBirthInfo, differentCnp, fullName, patientIdentity, validateCnp, weightKg } from "@/core/patient";
 import { localIsoDay } from "../dates";
 import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
@@ -126,15 +126,21 @@ const treatmentId = (t: object) => {
   if (!treatmentIds.has(t)) treatmentIds.set(t, ++treatmentSeq);
   return treatmentIds.get(t);
 };
-const apptById = (id: string | undefined) => (id ? (storedAppts(localStorage) as { id?: string; cod?: string; da?: string; st?: string }[]).find((a) => a?.id === id) : undefined);
+const apptById = (id: string | undefined) => (id ? (storedAppts(localStorage) as { id?: string; cod?: string; cnp?: string; da?: string; st?: string }[]).find((a) => a?.id === id) : undefined);
+type LinkAppt = { cod?: string; cnp?: string } | undefined;
 /** Programarea e a acestui pacient (nume, în orice ordine, sau CNP)? */
-const apptIsFor = (cod: unknown, p: { cnp?: unknown; fullName?: unknown } | undefined) => {
+const apptIsFor = (a: LinkAppt, p: { cnp?: unknown; fullName?: unknown } | undefined) => {
   if (!p) return false;
+  const cod = a?.cod;
+  // programarea ține și CNP-ul (30.12.2026): omonimii nu se confundă
+  if (differentCnp(a?.cnp, p.cnp)) return false;
   const digits = String(cod || "").replace(/\D/g, "");
   return (!!nameKeySorted(String(p.fullName || "")) && nameKeySorted(String(p.fullName || "")) === nameKeySorted(String(cod || ""))) || (digits.length === 13 && digits === String(p.cnp || "").replace(/\D/g, ""));
 };
 /** Există mai mulți pacienți (CNP-uri diferite) cu numele din programare? */
-const homonyms = (cod: unknown) => {
+const homonyms = (a: LinkAppt) => {
+  if (a?.cnp) return false; // se știe care e
+  const cod = a?.cod;
   const k = nameKeySorted(String(cod || ""));
   const all = [...loadPatients().map((p) => ({ n: patientName(p), c: p.cnp })), ...loadSheets().map((s) => ({ n: s.fullName, c: s.cnp }))];
   return !!k && new Set(all.filter((x) => x.c && nameKeySorted(x.n) === k).map((x) => x.c)).size > 1;
@@ -858,9 +864,10 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
   const [linkConflict, setLinkConflict] = useState<{ cod: string } | null>(null);
   const openFromLink = () => {
     const p = state.patientData;
-    const cod = apptById(apptParam || undefined)?.cod;
-    const twins = homonyms(cod);
-    const samePatient = !twins && apptIsFor(cod, p);
+    const appt = apptById(apptParam || undefined);
+    const cod = appt?.cod;
+    const twins = homonyms(appt);
+    const samePatient = !twins && apptIsFor(appt, p);
     handledLink = location.key + apptParam;
     run = newRun({ id: apptParam!, who: null });
     startPatient(samePatient ? { ...p, nextCycleDate: undefined, nextCycleManual: false, ...fromLink() } : fromLink());
@@ -884,7 +891,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
       setPatientData(fromLink());
       return;
     }
-    if (!homonyms(appt?.cod) && apptIsFor(appt?.cod, p) && Number(p?.cycleNumber) === linkCycle && baseRegimen?.id === params.get("regimen")) {
+    if (!homonyms(appt) && apptIsFor(appt, p) && Number(p?.cycleNumber) === linkCycle && baseRegimen?.id === params.get("regimen")) {
       // aceeași fișă, redeschisă din programarea ei
       handledLink = location.key + apptParam;
       if (run.link?.id !== apptParam) {
@@ -896,7 +903,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
       return;
     }
     // un formular început și fără fișă generată nu se golește fără întrebare
-    if (!apptIsFor(appt?.cod, p) && !treatment && !state.isSessionComplete && (p?.fullName || p?.cnp)) setLinkConflict({ cod: String(appt?.cod || "altă programare") });
+    if (!apptIsFor(appt, p) && !treatment && !state.isSessionComplete && (p?.fullName || p?.cnp)) setLinkConflict({ cod: String(appt?.cod || "altă programare") });
     else openFromLink();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apptParam, location.key]);
@@ -909,7 +916,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
     if (first) return; // tratat mai sus
     // „Reia datele” cu legătura activă: fișa reluată e a altui pacient – legătura nu i se aplică
     const p = state.patientData;
-    if ((p?.fullName || p?.cnp) && !apptIsFor(apptById(apptParam)?.cod, p)) {
+    if ((p?.fullName || p?.cnp) && !apptIsFor(apptById(apptParam), p)) {
       run.link = undefined;
       setParams({}, { replace: true });
     } else setPatientData(fromLink());
@@ -965,11 +972,11 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
     run = newRun(apptParam ? { id: apptParam, who: null } : undefined);
     startPatient({ ...data, ...fromLink() });
     // programarea pe alt nume (nu un cod): medicul vede imediat
-    if (appt && /\p{L}{2,}\s+\p{L}{2,}/u.test(String(appt.cod || "")) && !apptIsFor(appt.cod, { cnp: p.cnp, fullName: patientName(p) }))
+    if (appt && /\p{L}{2,}\s+\p{L}{2,}/u.test(String(appt.cod || "")) && !apptIsFor(appt, { cnp: p.cnp, fullName: patientName(p) }))
       radixToast({
         variant: "destructive",
         title: "Alt pacient decât în programare",
-        description: `Calculatorul a fost deschis din programarea „${appt.cod}”, iar pacientul ales este ${patientName(p)}. Verificați înainte de a genera fișa.`,
+        description: `Calculatorul a fost deschis din programarea „${appt.cod}”${appt.cnp ? ` (CNP ${appt.cnp})` : ""}, iar pacientul ales este ${patientName(p)}${appt.cnp ? ` (CNP ${p.cnp})` : ""}. Verificați înainte de a genera fișa.`,
       });
     if (!regimenParam && p.lastRegimenId) setParams({ regimen: p.lastRegimenId });
     onNewSheet(p);

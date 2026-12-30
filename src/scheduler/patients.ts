@@ -2,6 +2,7 @@
 // Pacienții salvați (onco_patients_v1): citirea și salvarea din src/core/patients (H9), ca în
 // calculator; combinarea la importul unui fișier e a programatorului.
 
+import { PATIENTS_DEL, fingerprint, isGone, mergeMarks, recordChanges } from "@/core/deletions";
 import { PATIENTS_KEY, cleanPatient, loadPatients, savePatients } from "@/core/patients";
 
 function mergePatients(local, incoming) {
@@ -16,4 +17,15 @@ function mergePatients(local, incoming) {
   return [...out.values()];
 }
 
-export { PATIENTS_KEY, loadPatients, savePatients, mergePatients };
+/** Combină pacienții cu cei din fișier; cei șterși nu revin. `restore`: import sau copie restaurată. */
+function combinePatients(incoming, marks, restore, storage = localStorage) {
+  const known = restore ? null : mergeMarks(PATIENTS_DEL, marks, storage);
+  const all = mergePatients(loadPatients(storage), incoming);
+  if (!known) {
+    recordChanges(PATIENTS_DEL, { restored: all.map((p) => fingerprint(p.id)) }, storage);
+    return all;
+  }
+  return all.filter((p) => !isGone(known, fingerprint(p.id), p.savedAt));
+}
+
+export { PATIENTS_KEY, loadPatients, savePatients, mergePatients, combinePatients };

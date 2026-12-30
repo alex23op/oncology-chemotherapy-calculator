@@ -2,7 +2,10 @@
 // versiunea actuală. Programările se citesc din „onco_programator_v1”; o propunere e o
 // programare „Cură” cu `pr: true`, „de confirmat” până o confirmă medicul în programator.
 // Funcțiile primesc spațiul de stocare, ora și generatorul de id, ca să poată fi testate.
-import { buildCatalog, type CatalogEntry } from "./catalog";
+import { buildCatalog, catalogPhase, type CatalogEntry } from "./catalog";
+import { cnpsByName } from "./cumulative";
+import { differentCnp, validateCnp } from "./patient";
+import { loadPatients } from "./patients";
 import { CANCER_TYPES } from "./data";
 import { nameKey } from "./text";
 
@@ -12,7 +15,7 @@ type Store = Pick<Storage, "getItem" | "setItem">;
 export const APPTS_KEY = "onco_programator_v1";
 export const BEDS_KEY = "onco_programator_cap";
 
-import { localDay, sameCureDate } from "./sheets";
+import { loadSheets, localDay, sameCureDate } from "./sheets";
 import { ANALYSES_BY_TREATMENT, addDays, dmy, findSlot, isIsoDay, isPendingProposal, normalizeAppts, type Appt } from "./appointments";
 export { ANALYSES_BY_TREATMENT, addDays, dmy, findSlot, isIsoDay, isPendingProposal, normalizeAppts, type SlotQuery } from "./appointments";
 export type { Appt };
@@ -38,10 +41,35 @@ const oldCure = (a: Appt, start: string) =>
     // cele care nu au trecut încă rămân ale curei de acum (data tratamentului doar s-a mutat)
     (!isPendingProposal(a) && !sameCureDate(a.da, start) && a.da < localDay(new Date())));
 
+/** Programarea e a pacientului? (numele și, când se știe, CNP-ul) */
+export type Mine = (a: Appt) => boolean;
+/**
+ * Omonimii (auditul din 29.12.2026): programarea ține și CNP-ul. La un nume cu mai mulți pacienți cunoscuți, o
+ * programare fără CNP (veche) e a pacientului doar dacă fișa legată de ea o spune; altfel nu se atinge.
+ */
+function ownerCheck(pt: Record<string, any>, store: Pick<Storage, "getItem">, legacy?: boolean): Mine {
+  const key = nameKey(personName(pt));
+  const byName: Mine = (a) => nameKey(a.cod) === key;
+  const cnp = String(pt.cnp || "").replace(/\D/g, "");
+  if (legacy || !validateCnp(cnp).isValid) return byName;
+  const sheets = loadSheets(store as Storage);
+  const known = cnpsByName(loadPatients(store) as never[], sheets)[key] || [];
+  const twins = known.some((c) => c !== cnp);
+  return (a) => {
+    if (!byName(a)) return false;
+    const owner = validateCnp(a.cnp).isValid ? a.cnp : sheets.find((s) => s.apptId === a.id && nameKey(s.fullName) === key)?.cnp;
+    return validateCnp(owner).isValid ? !differentCnp(owner, cnp) : !twins;
+  };
+}
+const cnpField = (pt: Record<string, any>) => {
+  const c = String(pt.cnp || "").replace(/\D/g, "");
+  return validateCnp(c).isValid ? { cnp: c } : {};
+};
+
 /** Calculul propunerii (fără scriere): ciclul următor, data țintă, locul liber. */
 export function planNextCycle(
   list: Appt[],
-  p: { cod: string; regimenId: string; regimenName: string; cycle: number; treatmentDate: string; nextDate?: string; entry?: CatalogEntry },
+  p: { cod: string; regimenId: string; regimenName: string; cycle: number; treatmentDate: string; nextDate?: string; entry?: CatalogEntry; mine?: Mine; cnp?: string },
   o: { beds: number; blocks?: { a: string; b: string }[]; skipWeekends?: boolean; newId: () => string; /** fără regulile auditului 2 (sărbători, cure vechi): doar pentru comparația exactă din teste */ legacy?: boolean },
 ): ProposalResult {
   const cod = p.cod.trim();
@@ -53,12 +81,16 @@ export function planNextCycle(
   const target = isIsoDay(p.nextDate) ? p.nextDate : interval ? addDays(p.treatmentDate, interval) : null;
   if (!target) return { status: "needDate" };
   const next = cycle + 1;
+  const mine: Mine = p.mine ?? ((a) => nameKey(a.cod) === nameKey(cod));
+  // intervalul de după ciclul propus: al fazei lui (trecerea la întreținere la 28/42 de zile)
+  const phase = catalogPhase(p.entry, next);
+  const nextInterval = !o.legacy && phase && phase !== catalogPhase(p.entry, cycle) ? phase.iv : interval;
   // vizitele din zilele 8/15 (zi > 1, 05.12.2026) nu sunt cicluri: nu se iau în calcul
-  const same = (a: Appt) => nameKey(a.cod) === nameKey(cod) && a.pid === p.regimenId && a.cn === next && a.tip === "Cură" && a.st !== "anulat" && !(a.zi > 1) && (!!o.legacy || !oldCure(a, p.treatmentDate));
+  const same = (a: Appt) => mine(a) && a.pid === p.regimenId && a.cn === next && a.tip === "Cură" && a.st !== "anulat" && !(a.zi > 1) && (!!o.legacy || !oldCure(a, p.treatmentDate));
   const existing = list.find(same);
   if (existing && !(existing.pr && existing.st === "programat")) return { status: "exists", appt: existing };
   const last = list
-    .filter((a) => nameKey(a.cod) === nameKey(cod) && a.tip === "Cură" && a.pid === p.regimenId && a.cn <= cycle && !a.pr && !(a.zi > 1))
+    .filter((a) => mine(a) && a.tip === "Cură" && a.pid === p.regimenId && a.cn <= cycle && !a.pr && !(a.zi > 1))
     .sort((a, b) => (a.da + a.ti < b.da + b.ti ? 1 : -1))[0];
   const dur = last?.dur || 120;
   const ti = last?.ti || "08:00";
@@ -87,9 +119,10 @@ export function planNextCycle(
       an,
       pid: p.regimenId,
       cyn: total || undefined,
-      iv: interval || undefined,
+      iv: nextInterval || undefined,
       fin: total ? next >= total : false,
       pr: true,
+      ...(p.cnp ? { cnp: p.cnp } : {}),
     },
     slot,
     target,
@@ -151,6 +184,8 @@ export function proposeNextCycle(
       cycle: Number(pt.cycleNumber),
       treatmentDate: String(pt.treatmentDate || ""),
       nextDate: pt.nextCycleDate,
+      mine: ownerCheck(pt, store, o.legacy),
+      ...(o.legacy ? {} : cnpField(pt)),
       // intervalul ales prin variantă (pembrolizumab 400 mg → 42 de zile, 05.12.2026)
       entry: ((e) => (e && treatment.intervalDays ? { ...e, iv: treatment.intervalDays } : e))(catalogEntry(reg.id)),
     },
@@ -214,9 +249,10 @@ export function proposeExtraDays(
   const beds = Math.max(1, Math.floor(Number(store.getItem(BEDS_KEY))) || 4);
   const blocks = readJson(store, APPTS_KEY + "_b", []);
   const out: ExtraDayResult[] = [];
+  const isMine = ownerCheck(pt, store, o.legacy);
   for (const x of days) {
     let list = normalizeAppts(readJson(store, APPTS_KEY, []), rand, now).ok;
-    const mine = (a: Appt) => nameKey(a.cod) === nameKey(cod) && a.pid === reg.id && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat";
+    const mine = (a: Appt) => isMine(a) && a.pid === reg.id && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat";
     const existing = list.find((a) => mine(a) && a.zi === x.day && !oldCure(a, start));
     if (existing && !isPendingProposal(existing)) {
       out.push({ day: x.day, status: "exists", appt: existing });
@@ -255,6 +291,7 @@ export function proposeExtraDays(
       an: [],
       pid: reg.id,
       pr: true,
+      ...(o.legacy ? {} : cnpField(pt)),
       upd: now(),
     };
     // M7: versiunea, ca la ciclul următor: 1 la o propunere nouă, peste cea înlocuită la actualizare
@@ -283,9 +320,9 @@ export function staleExtraDays(
   const rid = treatment.regimen?.id;
   const cycle = Math.floor(Number(pt?.cycleNumber));
   if (!pt || !rid || !(cycle >= 1)) return { withdrawn: [], confirmed: [] };
-  const cod = personName(pt);
+  const mine = ownerCheck(pt, store);
   const list = normalizeAppts(readJson(store, APPTS_KEY, []), rand, now).ok;
-  const old = list.filter((a) => nameKey(a.cod) === nameKey(cod) && a.pid === rid && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat" && a.zi > 1 && !keepDays.includes(a.zi) && !oldCure(a, String(pt.treatmentDate || "")));
+  const old = list.filter((a) => mine(a) && a.pid === rid && a.cn === cycle && a.tip === "Cură" && a.st !== "anulat" && a.zi > 1 && !keepDays.includes(a.zi) && !oldCure(a, String(pt.treatmentDate || "")));
   const withdrawn: number[] = [];
   const confirmed: Appt[] = [];
   for (const a of old) {

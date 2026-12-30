@@ -8,6 +8,7 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 - Solvent și volum la „Calcul doze”, la fiecare medicament i.v.: tipul precompletat (NaCl 0,9%, glucoză 5%, bolus, pompă elastomerică, fără solvent) și volumul din listă (50–1000 mL). Apar pe fișă, în Word, pe fișele zilelor 8/15 și pe lista pentru farmacie; volumul neales apare „___ mL”. Alegerea se propune la ciclurile următoare.
 - Lista de scheme: fără etichetele de stadiu și linie de tratament, nici în nume. Schemele identice au fost unite: mFOLFOX6, AC-T, Dose-Dense AC-T; pacienții aflați pe o variantă ascunsă o continuă.
 - Căutare de scheme în fiecare categorie și în toate odată, după nume, medicamente și descriere, fără diacritice.
+- Programator: fișele și pacienții șterși nu mai revin din fișierul de date; omonimii se deosebesc după CNP; „Toate ciclurile” ține ritmul întreținerii; „Folosește fișierul” face întâi o copie; datele imposibile sunt refuzate.
 - 5-FU în perfuzie de cel puțin 22 h: pompă elastomerică; textul „infuzor” a fost înlocuit.
 
 ## 29.12.2026

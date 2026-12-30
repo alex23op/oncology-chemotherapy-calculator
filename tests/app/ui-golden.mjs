@@ -259,6 +259,10 @@ for (const f of files) {
   const vOk = (store.appts || []).every((a) => !a || a.v === 1);
   check(`${c.id}: versiunea programărilor (M7)`, vOk, JSON.stringify((store.appts || []).map((a) => a && a.v)));
   if (vOk && Array.isArray(store.appts)) store.appts = store.appts.map((a) => (a ? (({ v, ...r }) => (void v, r))(a) : a));
+  // programarea ține și CNP-ul pacientului (30.12.2026, omonimi); se verifică și se scoate
+  const cnp = store.sheets?.[0]?.cnp;
+  check(`${c.id}: CNP-ul programărilor`, (store.appts || []).every((a) => !a || a.cnp === cnp), JSON.stringify((store.appts || []).map((a) => a?.cnp)));
+  if (Array.isArray(store.appts)) store.appts = store.appts.map((a) => (a ? (({ cnp: _c, ...r }) => (void _c, r))(a) : a));
   // fără solvent la administrarea orală sau i.m. (decizia din 14.12.2026; și s.c.): așa se așteaptă acum
   const NO_SOLV = /^\s*(po|p\.o\.|oral|im|i\.m\.|sc|s\.c\.|sq)\s*$/i;
   const noSolvent = (list) => (Array.isArray(list) ? list.forEach((d) => d && NO_SOLV.test(String(d.route || "")) && "solvent" in d && (d.solvent = "")) : undefined);

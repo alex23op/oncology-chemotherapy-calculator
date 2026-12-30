@@ -70,6 +70,7 @@ jobs:
           - test:schemes
           - test:solvent
           - test:search
+          - test:programator
           - test:ui
     name: ${{ matrix.suite }}
     steps:

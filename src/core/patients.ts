@@ -2,6 +2,7 @@
 // cheia pacientului e CNP-ul (13 cifre) sau, fără CNP, numele normalizat; se păstrează cel
 // mult 2000 de pacienți, cei mai noi. Căutarea: după CNP (cifre) sau după toate cuvintele
 // din nume, fără diacritice; cele mai recente primele, cel mult 8.
+import { PATIENTS_DEL, fingerprint, recordChanges } from "./deletions";
 import { nameKey } from "./text";
 
 export const PATIENTS_KEY = "onco_patients_v1";
@@ -95,8 +96,16 @@ export function loadPatients(store: Pick<Storage, "getItem"> = localStorage): Sa
 /** Salvează lista (cel mult `max`, cei mai noi). Întoarce pacienții scoși din listă (auditul extern, 13.12.2026). */
 export function savePatients(list: SavedPatient[], store: Pick<Storage, "setItem"> = localStorage, max = 2000): SavedPatient[] {
   const sorted = list.slice().sort((a, b) => a.savedAt - b.savedAt);
+  const dropped = sorted.length > max ? sorted.slice(0, sorted.length - max) : [];
+  // pacienții scoși de medic (sau uniți cu altă înregistrare) rămân scoși și după combinarea cu fișierul de date
+  if ("getItem" in store) {
+    const all = store as Storage;
+    const now = new Set(list.map((p) => p.id));
+    const removed = loadPatients(all).filter((p) => !now.has(p.id)).map((p) => fingerprint(p.id));
+    if (removed.length) recordChanges(PATIENTS_DEL, { removed }, all);
+  }
   store.setItem(PATIENTS_KEY, JSON.stringify(sorted.slice(-max)));
-  return sorted.length > max ? sorted.slice(0, sorted.length - max) : [];
+  return dropped;
 }
 
 /** Mesajul când lista plină a scos pacienți (cei salvați cel mai demult). */

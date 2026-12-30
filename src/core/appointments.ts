@@ -37,11 +37,17 @@ export const minutes = (t: string) => {
   return +p[0] * 60 + +p[1];
 };
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
-export const isIsoDay = (v: unknown): v is string => typeof v == "string" && ISO_DAY.test(v) && !isNaN(new Date(v + "T00:00:00").getTime());
+/** O dată care există în calendar (2026-13-45 și 2026-02-31, nu). */
+export const isIsoDay = (v: unknown): v is string => {
+  if (typeof v != "string" || !ISO_DAY.test(v)) return false;
+  const [y, m, d] = v.split("-").map(Number);
+  const t = new Date(y, m - 1, d);
+  return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d;
+};
 
 // ---- Programări ---------------------------------------------------------------------------------
 export const STATUSES = ["programat", "efectuat", "redus", "amanat", "anulat"];
-const TIME = /^\d{1,2}:\d{2}$/;
+const TIME = /^([01]?\d|2[0-3]):[0-5]\d$/;
 export const TOX = ["nausea", "vomit", "diarrhea", "mucositis", "neuropathy", "neutropenia", "thrombocytopenia", "anemia", "fever", "fatigue", "hfs", "rash", "alopecia"];
 export function cleanTox(t: any): Record<string, number> | undefined {
   if (!t || typeof t != "object") return;
@@ -61,7 +67,7 @@ export function normalizeAppts(list: unknown, rand: () => number = Math.random, 
   for (const x of arr) {
     if (!x || typeof x != "object") continue;
     const a = x as Appt;
-    if (typeof a.da != "string" || !ISO_DAY.test(a.da) || typeof a.ti != "string" || !TIME.test(a.ti)) continue;
+    if (!isIsoDay(a.da) || typeof a.ti != "string" || !TIME.test(a.ti)) continue;
     let id = String(a.id ?? "").replace(/[^\w.-]/g, "");
     if (!id || ids.has(id)) id = "i" + now().toString(36) + rand().toString(36).slice(2, 7);
     ids.add(id);
@@ -88,6 +94,8 @@ export function normalizeAppts(list: unknown, rand: () => number = Math.random, 
       tox: cleanTox(a.tox),
       cln: typeof a.cln == "string" ? a.cln : "",
       pr: a.pr === true ? true : undefined,
+      // CNP-ul pacientului (30.12.2026), ca omonimii să nu se confunde
+      cnp: /^\d{13}$/.test(String(a.cnp ?? "")) ? String(a.cnp) : undefined,
       // M7 (etapa 4): versiunea programării (crește la fiecare modificare)
       v: Number.isSafeInteger(+a.v) && +a.v > 0 && +a.v < 1e12 ? +a.v : undefined,
       an: Array.isArray(a.an) ? a.an.filter((o: any) => o && typeof o.n == "string").map((o: any) => ({ n: o.n, d: !!o.d })) : [],

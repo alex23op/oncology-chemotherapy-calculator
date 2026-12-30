@@ -5,6 +5,7 @@
 import { drugDisplayName } from "@/core/data";
 import { NO_SOLVENT_ROUTE } from "@/core/doseStep";
 import { dayText, durationText, solventCell, unitText } from "@/core/sheetView";
+import { SHEETS_DEL, isGone, mergeMarks, recordChanges } from "@/core/deletions";
 import { isProposed } from "./logic";
 import { otherBoundSheets, sheetDate, unmarkedSheetIds, MAX_SHEETS, SHEETS_KEY, capSheets, cleanSheet, doneSheetIds, loadSheets, matchSheet, pruneSheets } from "@/core/sheets";
 
@@ -28,6 +29,24 @@ function mergeSheets(local, incoming) {
   return [...out.values()];
 }
 
+/**
+ * Combină fișele cu cele din fișier: cele șterse (aici sau pe alt calculator) nu revin, în afară de fișele curelor
+ * efectuate, care se păstrează mereu (C1). `restore`: import sau copie restaurată – fișele din ea se pun la loc.
+ */
+function combineSheets(incoming, marks, appts, restore, storage = localStorage) {
+  const known = restore ? null : mergeMarks(SHEETS_DEL, marks, storage);
+  const all = mergeSheets(loadSheets(storage), incoming);
+  const back = (Array.isArray(incoming) ? incoming : []).filter((s) => s && s.id).map((s) => String(s.id));
+  if (!known) {
+    recordChanges(SHEETS_DEL, { restored: back }, storage);
+    return all;
+  }
+  const done = doneSheetIds(all, appts, { far: true });
+  const saved = all.filter((s) => done.has(s.id) && isGone(known, s.id, s.savedAt)).map((s) => s.id);
+  if (saved.length) recordChanges(SHEETS_DEL, { restored: saved }, storage);
+  return all.filter((s) => done.has(s.id) || !isGone(known, s.id, s.savedAt));
+}
+
 /** Un medicament pe lista pentru farmacie, în română și cu „/zi” (auditul 2, N17). */
 function pharmacyDrug(d) {
   const perDay = /\/day\b/.test(String(d.schemeDose || ""));
@@ -42,4 +61,4 @@ function pharmacyDrug(d) {
   };
 }
 
-export { otherBoundSheets, sheetDate, unmarkedSheetIds, SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets };
+export { otherBoundSheets, sheetDate, unmarkedSheetIds, SHEETS_KEY, loadSheets, matchSheet, pruneSheets, pharmacyRows, pharmacyDrug, saveSheets, mergeSheets, combineSheets };

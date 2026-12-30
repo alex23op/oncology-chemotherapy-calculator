@@ -490,3 +490,10 @@ Deciziile medicului:
    `gi-colorectal-001`, `-002`), AC-T (`ac-t-neoadj`; ascunsă `ac-t-adj`), Dose-Dense AC-T (`dose-dense-ac-t-neoadj`; ascunsă
    `dose-dense-ac-t-adj`). Cele ascunse rămân în date (`replacedBy`), pentru fișe, programări și pacienții aflați pe ele.
 6. **Căutarea schemelor:** în fiecare categorie și în toate odată (nume, medicamente, descriere, subcategorie).
+7. **Ștergerile** (`src/core/deletions.ts`): fișele și pacienții șterși, înlocuiți sau mutați lasă un marcaj (id-ul fișei sau amprenta
+   pacientului, fără CNP, și momentul), scris și în fișierul de date (`XS`, `XQ`). La combinare nu mai revin, în afară de fișele
+   curelor efectuate (C1). Importul și copiile restaurate pun la loc ce conțin. Marcajele se țin 400 de zile.
+8. **Omonimii:** programările propuse din calculator țin CNP-ul (`cnp`). Două CNP-uri valide și diferite înseamnă pacienți diferiți la
+   propuneri, la legarea fișei și la dozele cumulative. O programare veche, fără CNP, la un nume cu mai mulți pacienți e a
+   pacientului doar dacă fișa legată de ea o spune. Lista „De programat / de verificat” grupează în continuare după nume.
+9. **Ritmul fazelor:** „Toate ciclurile” și scadența ciclului următor folosesc intervalul fazei (întreținere la 14, 28 sau 42 de zile).
