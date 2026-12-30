@@ -156,7 +156,7 @@
     "NaCl 0,9% 250 mL": "NaCl 0,9% 250 mL",
     "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)": "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)",
     "50 mL NaCl": "NaCl 0,9% 50 mL",
-    "250 mL Glu 5%": "Glucoză 5% 250 mL"
+    "250 mL NaCl sau Glu 5%": "NaCl 0,9% sau glucoză 5% 250 mL"
   },
   "categories": {
     "Solid Tumor": "Tumori solide",

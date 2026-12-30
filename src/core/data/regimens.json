@@ -2477,7 +2477,7 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL NaCl"
           }
         ],
         "schedule": "Every 21 days",
@@ -2522,7 +2522,7 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%",
+            "dilution": "500 mL NaCl",
             "notes": "Cu profilaxie primară G-CSF (IMforte, RCP UE)"
           }
         ]
@@ -10661,7 +10661,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
-            "dilution": "250 mL Glu 5%",
+            "dilution": "250 mL NaCl sau Glu 5%",
             "notes": "Odată cu oxaliplatina (conector Y)"
           },
           {
@@ -10728,7 +10728,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
-            "dilution": "250 mL Glu 5%",
+            "dilution": "250 mL NaCl sau Glu 5%",
             "notes": "Odată cu oxaliplatina (conector Y)"
           },
           {

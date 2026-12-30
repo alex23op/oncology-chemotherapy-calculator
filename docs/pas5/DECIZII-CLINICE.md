@@ -483,8 +483,9 @@ Deciziile medicului:
    Ce alege medicul se propune la ciclurile următoare (de pe ultima fișă a pacientului, cu aceeași schemă).
 3. **5-FU în perfuzie de cel puțin 22 h** (22–120 h): pompă elastomerică, la toate schemele; textul „infuzor” devine „pompă
    elastomerică”. Administrările „bolus”/„push” (și 5-FU în 2–5 minute) sunt precompletate „Bolus”.
-4. **Solvenți nepotriviți** (`solvent-rules.json`): lista după RCP e pregătită, dar inactivă până la confirmarea medicului.
-   Cu ea activă: avertisment și confirmare la generare, fără blocare.
+4. **Solvenți nepotriviți** (`solvent-rules.json`): lista după RCP, confirmată de medic la 30.12.2026 și activă:
+   avertisment și confirmare la generare, fără blocare. Lurbinectedina: doar NaCl 0,9% (decizia medicului). Leucovorin:
+   ambii solvenți permiși, implicit NaCl 0,9%, și la FOLFOXIRI.
 5. **Lista de scheme:** fără etichetele de stadiu (neoadjuvant, adjuvant, metastatic, avansat, întreținere) și linie de tratament;
    stadiul dispare și din numele a 13 scheme. Descrierile rămân. Schemele identice se unesc: mFOLFOX6 (12 cicluri; ascunse
    `gi-colorectal-001`, `-002`), AC-T (`ac-t-neoadj`; ascunsă `ac-t-adj`), Dose-Dense AC-T (`dose-dense-ac-t-neoadj`; ascunsă

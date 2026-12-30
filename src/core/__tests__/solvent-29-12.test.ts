@@ -1,5 +1,5 @@
 // Solventul și volumul la „Calcul doze” (deciziile medicului din 29.12.2026).
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { CANCER_TYPES } from "../data";
 import { calculateRegimen } from "../dose";
 import { applyPhase } from "../phases";
@@ -130,7 +130,6 @@ describe("propunerea la ciclurile următoare", () => {
 });
 
 describe("solvent nepotrivit", () => {
-  afterEach(() => void (SOLVENT_RULES.active = false));
   it("regulile numesc medicamente din scheme și nu contrazic solventul implicit", () => {
     const names = new Set(all.flatMap(drugsOf).map((d) => d.name));
     for (const [n, r] of Object.entries(SOLVENT_RULES.drugs)) {
@@ -139,7 +138,7 @@ describe("solvent nepotrivit", () => {
     }
   });
   it("cu regulile active: avertisment și confirmare, fără blocare", () => {
-    SOLVENT_RULES.active = true;
+    expect(SOLVENT_RULES.active).toBe(true);
     expect(solventIssue("Oxaliplatin", "ns")).toMatch(/NaCl 0,9%/);
     expect(solventIssue("Oxaliplatin", "d5w")).toBeNull();
     const asked: string[] = [];
@@ -147,5 +146,20 @@ describe("solvent nepotrivit", () => {
     expect(sheet(FOLFOX, 1, c, (m) => (asked.push(m), false))).toMatchObject({ ok: false, cancelled: true });
     expect(asked).toHaveLength(1);
     expect(sheet(FOLFOX, 1, c).ok).toBe(true);
+  });
+  it("solvenții impliciți ai tuturor schemelor nu dau avertismente", () => {
+    for (const d of all.flatMap(drugsOf).filter(needsSolvent)) expect([d.name, solventIssue(d.name, defaultSolvent(d))]).toEqual([d.name, null]);
+  });
+  it("lurbinectedina doar în NaCl; leucovorin implicit NaCl, glucoza permisă (30.12.2026)", () => {
+    for (const id of ["nccn-sclc-2l-002", "lung-lurbinectedin-atezolizumab-maint"]) {
+      const d = drugsOf(reg(id)).find((x) => x.name === "Lurbinectedin")!;
+      expect([defaultSolvent(d), defaultVolume(d), d.dilution]).toEqual(["ns", 500, "500 mL NaCl"]);
+    }
+    expect(solventIssue("Lurbinectedin", "d5w")).toMatch(/doar NaCl/);
+    for (const id of ["gi-colorectal-folfoxiri", "gi-colorectal-folfoxiri-bev"]) {
+      const d = drugsOf(reg(id)).find((x) => x.name === "Leucovorin")!;
+      expect([defaultSolvent(d), defaultVolume(d)]).toEqual(["ns", 250]);
+    }
+    expect(solventIssue("Leucovorin", "d5w")).toBeNull();
   });
 });

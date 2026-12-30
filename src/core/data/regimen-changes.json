@@ -7835,7 +7835,7 @@
   {
     "id": "lung-lurbinectedin-atezolizumab-maint",
     "date": "2026-12-09",
-    "reason": "Schemă nouă: lurbinectedină 3,2 mg/m² + atezolizumab 1200 mg la 21 de zile, cu G-CSF profilactic (IMforte).",
+    "reason": "Schemă nouă: lurbinectedină 3,2 mg/m² + atezolizumab 1200 mg la 21 de zile, cu G-CSF profilactic (IMforte). Lurbinectedina doar în NaCl 0,9% (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -8229,13 +8229,13 @@
   {
     "id": "gi-colorectal-folfoxiri",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
     "id": "gi-colorectal-folfoxiri-bev",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -8660,7 +8660,7 @@
   {
     "id": "nccn-sclc-2l-002",
     "date": "2026-12-27",
-    "reason": "Descriere: fără indicație în UE (decizia medicului, 27.12.2026).",
+    "reason": "Descriere: fără indicație în UE (decizia medicului, 27.12.2026). Lurbinectedina doar în NaCl 0,9% (decizia medicului, 30.12.2026).",
     "from": {
       "id": "nccn-sclc-2l-002",
       "name": "Lurbinectedin",

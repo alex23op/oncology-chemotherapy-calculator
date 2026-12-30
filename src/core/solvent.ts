@@ -135,7 +135,7 @@ interface SolventRule {
   not: SolventId[];
   source: string;
 }
-/** Solvenții nepotriviți (RCP), activi doar după confirmarea listei de către medic. */
+/** Solvenții nepotriviți; lista a fost confirmată de medic la 30.12.2026. */
 export const SOLVENT_RULES = rules as unknown as { active: boolean; drugs: Record<string, SolventRule> };
 
 /** Avertismentul pentru un solvent nepotrivit, sau null. Medicul decide; nimic nu se blochează. */
