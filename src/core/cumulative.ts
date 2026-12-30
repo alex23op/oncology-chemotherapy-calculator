@@ -6,7 +6,7 @@ import { dmy } from "./appointments";
 import { linkOn } from "./link";
 import { administrationsPerCycle, nameKey, round1 } from "./text";
 import { cnpAgeOn, differentCnp, validateCnp } from "./patient";
-import type { Appointment, SheetRecord } from "./types";
+import type { Appointment, SheetDrug, SheetRecord } from "./types";
 
 export const LIMITS_KEY = "onco_programator_v1_lim";
 /** Antraciclinele (și mitoxantrona), pentru semnalarea H2. */
@@ -33,14 +33,17 @@ export function effectiveLimit(key: string, overrides: Record<string, unknown> =
   return d && (d.unit === "mg/m²" || d.unit === "units") && d.maxCumulative ? d.maxCumulative : undefined;
 }
 
-/** Amounts in a sheet: per m² (mg / sheet BSA), or absolute for bleomycin. noBsa when BSA is missing. */
-export function sheetAmounts(s: Pick<SheetRecord, "drugs" | "bsa">): { amounts: Record<string, number>; noBsa: boolean } {
+/**
+ * Amounts in a sheet: per m² (mg / sheet BSA), or absolute for bleomycin. noBsa when BSA is missing.
+ * `timesOf`: de câte ori se numără o linie; implicit, toate administrările din ziua schemei.
+ */
+export function sheetAmounts(s: Pick<SheetRecord, "drugs" | "bsa">, timesOf: (d: SheetDrug) => number = (d) => administrationsPerCycle(d.day)): { amounts: Record<string, number>; noBsa: boolean } {
   const amounts: Record<string, number> = {};
   let noBsa = false;
   for (const d of s.drugs || []) {
     const k = cumulativeKey(d.name);
     // fiecare administrare din ciclu (bleomicina în zilele 2, 9, 16: de 3 ori)
-    const times = administrationsPerCycle((d as { day?: unknown }).day);
+    const times = timesOf(d);
     if (k && d.dose > 0 && CUMULATIVE_DRUGS.find((a) => a.key === k)!.abs) {
       amounts[k] = (amounts[k] || 0) + d.dose * times;
       continue;
@@ -56,13 +59,18 @@ export function sheetAmounts(s: Pick<SheetRecord, "drugs" | "bsa">): { amounts: 
 }
 
 /**
- * Dozele cumulative ale unei cure: fișa zilei 1 și, pentru medicamentele care nu sunt pe ea, fișele celorlalte
- * zile (doxorubicina din MVAC, ziua 2; 29.12.2026). O vizită anulată sau amânată nu se adună.
+ * Dozele cumulative ale unei cure: fișa zilei 1 și fișele celorlalte zile, fiecare cu doza scrisă pe ea
+ * (doxorubicina din MVAC, ziua 2; bleomicina din BEP, zilele 8 și 15; 30.12.2026). O zi omisă, o vizită anulată
+ * sau amânată nu se adună. Fișa unei zile neomise, dar ștearsă, se numără cu doza zilei 1. O fișă
+ * veche, fără `sheetDays`, are atâtea administrări câte spune schema: o zi omisă atunci se numără în continuare.
  */
 function cureAmounts(ctx: Pick<CumulativeContext, "appts" | "sheets">, s: SheetRecord, o: { legacy?: boolean }): { amounts: Record<string, number>; noBsa: boolean } {
-  const r = sheetAmounts(s);
-  if (o.legacy) return r;
-  for (const x of otherDaySheets(ctx.sheets, s)) {
+  if (o.legacy) return sheetAmounts(s);
+  const others = otherDaySheets(ctx.sheets, s);
+  // administrările din alte zile fără fișa lor se numără cu doza zilei 1: totalul nu iese prea mic
+  const ownSheets = (d: SheetDrug) => others.filter((x) => x.drugs.some((y) => cumulativeKey(y.name) === cumulativeKey(d.name))).length;
+  const r = sheetAmounts(s, (d) => Math.max(1, (d.sheetDays ? 1 + d.sheetDays.length : administrationsPerCycle(d.day)) - ownSheets(d)));
+  for (const x of others) {
     const st = x.apptId ? ctx.appts.find((a) => a.id === x.apptId)?.st : undefined;
     if (st === "anulat" || st === "amanat") continue;
     const more = sheetAmounts(x);
@@ -285,8 +293,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   let otherName = 0;
   for (const a of ctx.appts) {
     if (a.tip !== "Cură" || !isDone(a) || a.id === o.excludeApptId) continue;
-    // vizitele din zilele 8/15 nu se adună separat: cura zilei 1 numără deja toate administrările
-    // ciclului din ziua schemei („Days 1, 8, 15” → 3; bleomicina din BEP, release 2)
+    // vizitele din zilele 8/15 nu se adună separat: cura zilei 1 adună și fișele lor (`cureAmounts`)
     if ((Number((a as { zi?: unknown }).zi) || 1) > 1) continue;
     const sameName = nameKey(a.cod) === key;
     if (sameName && !o.legacy && differentCnp(a.cnp, cnp)) continue; // cura unui omonim

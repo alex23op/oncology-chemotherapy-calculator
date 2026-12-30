@@ -5,6 +5,12 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
 ## 30.12.2026
+- **Doze cumulative, zilele 8/15:** la BEP (bleomicină) și FLOT + durvalumab (oxaliplatină) se adună doza scrisă pe fișa fiecărei zile. O zi omisă nu se mai numără, iar o doză schimbată intră cu valoarea ei.
+- La regenerarea unei fișe, fișele zilelor 8/15 omise între timp nu mai rămân salvate.
+- **Observații pe fișa de tratament:** la fiecare medicament și una generală, scrise la „Calcul doze”, opționale. Apar pe fișă și în Word, sub medicament și în caseta „Observații”. Nu trec la ciclul următor.
+- **Carboplatina:** doza finală se poate scrie direct după „Editează”, iar procentul se calculează singur. Doza și formula Calvert rămân afișate neschimbate.
+- Fișa: coloana se numește „Doză finală”, doza schemei apare „AUC 6” (nu „AUC6 AUC”), iar volumul de solvent nu se mai rupe pe două rânduri.
+- La corectarea ciclului pe aceeași fișă, solventul și volumul alese nu se mai pierd când se redeschide „Calcul doze”.
 - **Calendarul nou al programatorului:** paturile pe coloane (3 la pornire, „+ Adaugă pat”) și coloana „Alte” (rețetă, consultație, imagistică), 08:00–20:00, culoare după coloană. Mutare, lungire și scurtare cu mouse-ul; clic dreapta: mută sau copiază în altă dată, duplică, efectuat, șterge. Formular scurt: doar numele e obligatoriu.
 - **Legătura dintre calculator și programator este oprită:** nicio propunere automată, nicio analiză, fără „De programat” și fără lista pentru farmacie. Se poate reporni (`src/core/link.ts`).
 - **Dozele cumulative se adună din fișele generate**, socotite administrate; ce nu s-a dat se bifează „nu s-a administrat” la „Calcul doze”.

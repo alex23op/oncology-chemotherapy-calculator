@@ -100,6 +100,9 @@ function premedTable(v: SheetView, width: number) {
   return new Table({ ...fixedTable([6, 34, 16, 10, 34], width), rows });
 }
 
+/** Textul medicului pe rânduri, cu un început îngroșat. */
+const textLines = (t: string, label = ""): TextRun[][] => t.split(/\r?\n/).map((x, i) => [...(label && !i ? [run(label, { bold: true })] : []), run(x)]);
+
 function drugTable(v: SheetView, width: number) {
   const head = new TableRow({
     tableHeader: true,
@@ -107,18 +110,18 @@ function drugTable(v: SheetView, width: number) {
       cell("Nr.", { head: true, w: 4, center: true }),
       cell("Medicament", { head: true, w: 30 }),
       cell("Doză schemă", { head: true, w: 12, center: true }),
-      cell("Doză calculată", { head: true, w: 12, center: true }),
+      cell("Doză finală", { head: true, w: 12, center: true }),
       cell("Solvent", { head: true, w: 14 }),
       cell("Durată", { head: true, w: 8, center: true }),
       cell("Adm.", { head: true, w: 5, center: true }),
       cell("Ora început / sfârșit", { head: true, w: 12, center: true }),
     ],
   });
-  const rows = v.drugs.map((d) => {
+  const rows = v.drugs.flatMap((d) => {
     const name: TextRun[][] = [[run(d.name, { bold: true })]];
     if (d.sub) name.push([run(d.sub, { size: 15 })]);
     if (d.notes) name.push([run(d.notes, { size: 15, italics: true })]);
-    return new TableRow({
+    const line = new TableRow({
       cantSplit: true,
       children: [
         cell(String(d.nr), { center: true }),
@@ -131,6 +134,8 @@ function drugTable(v: SheetView, width: number) {
         cell("…… / ……", { center: true }),
       ],
     });
+    // observația medicului, pe un rând întreg sub medicament (30.12.2026)
+    return d.observation ? [line, new TableRow({ cantSplit: true, children: [cell(""), cell(textLines(d.observation, "Observații: "), { span: 7 })] })] : [line];
   });
   return new Table({ ...fixedTable([4, 29, 12, 12, 14, 9, 6, 14], width), rows: [head, ...rows] });
 }
@@ -138,7 +143,7 @@ function drugTable(v: SheetView, width: number) {
 function notesTable(text: string) {
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
-    rows: (text ? [text, "", ""] : ["", "", ""]).map((t) => new TableRow({ height: { value: 380, rule: "atLeast" }, children: [cell(t)] })),
+    rows: (text ? [text, "", ""] : ["", "", ""]).map((t) => new TableRow({ height: { value: 380, rule: "atLeast" }, children: [cell(t ? textLines(t) : t)] })),
   });
 }
 

@@ -207,6 +207,8 @@ export interface SheetDrug {
   /** solventul sau volumul a fost ales de medic: se propune la ciclul următor */
   solventChosen?: boolean;
   duration?: string;
+  /** medicament cumulativ dat și în zilele 8/15: zilele cu fișa lor, fără cele omise (30.12.2026) */
+  sheetDays?: number[];
 }
 
 /** A saved treatment sheet (storage key onco_sheets_v1). */

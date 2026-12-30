@@ -111,19 +111,20 @@ export function sheetDate(s: Pick<SheetRecord, "treatmentDate" | "savedAt">): st
 const cumulativeDrugs = (s: SheetRecord) => (s.drugs || []).filter((d) => d.dose > 0 && cumulativeKey(d.name));
 
 /**
- * Fișele altor zile ale aceleiași cure cu medicamente cumulative care NU sunt pe fișa zilei 1 (doxorubicina
- * din MVAC, dată doar în ziua 2; 29.12.2026). Medicamentele de pe fișa zilei 1 nu intră: ea numără deja
- * toate administrările lor din ciclu. Câte o fișă pe zi (ultima), doar cu medicamentele de adunat.
+ * Fișele altor zile ale aceleiași cure cu medicamente cumulative (doxorubicina din MVAC, ziua 2; bleomicina
+ * din BEP, zilele 8 și 15; 30.12.2026). Un medicament de pe fișa zilei 1 se ia doar din zilele trecute pe ea
+ * (`sheetDays`): o fișă rămasă dintr-o generare veche, pentru o zi omisă acum, nu se adună.
+ * Câte o fișă pe zi (ultima), doar cu medicamentele de adunat.
  */
 export function otherDaySheets(sheets: SheetRecord[], s: SheetRecord): SheetRecord[] {
   if ((Number(s.day) || 1) > 1) return [];
-  const covered = new Set(cumulativeDrugs(s).map((d) => cumulativeKey(d.name)));
+  const days = new Map(cumulativeDrugs(s).map((d) => [cumulativeKey(d.name), d.sheetDays]));
   const start = sheetDate(s);
   const byDay = new Map<number, SheetRecord>();
   for (const x of sheets) {
     const day = Number(x.day) || 1;
     if (day < 2 || x.regimenId !== s.regimenId || x.cycle !== s.cycle || !samePatient(x, s)) continue;
-    const drugs = cumulativeDrugs(x).filter((d) => !covered.has(cumulativeKey(d.name)));
+    const drugs = cumulativeDrugs(x).filter((d) => days.get(cumulativeKey(d.name))?.includes(day) ?? true);
     if (!drugs.length) continue;
     const gap = signedDays(start, sheetDate(x));
     if (gap !== null && Math.abs(gap - (day - 1)) > SAME_CURE_DAYS) continue; // altă cură (schema reluată)
@@ -310,6 +311,7 @@ export interface SheetSource {
     volume?: number;
     volumePending?: boolean;
     solventChosen?: boolean;
+    sheetDays?: number[];
     administrationDuration?: string;
   }[];
   premedications?: Record<string, unknown>;
@@ -355,6 +357,7 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
       // volum neales („___ mL” și pe lista pentru farmacie); solvent ales de medic, propus la ciclul următor
       ...(l.volumePending ? { volumePending: true } : {}),
       ...(l.solventChosen ? { solventChosen: true } : {}),
+      ...(l.sheetDays ? { sheetDays: l.sheetDays } : {}),
       duration: l.administrationDuration || "",
     })),
     premeds,
@@ -432,6 +435,8 @@ export function dayLink(sheets: SheetRecord[], p: { fullName?: string; cnp?: str
 /**
  * Scoate fișele zilelor 8/15 care nu mai sunt pe fișa nouă (de ex. cetuximab trecut la 2 săptămâni),
  * în afara celor legate de o vizită care rămâne în programator (`keepAppt`). Întoarce zilele scoase.
+ * Fără programator, fișa se regenerează liber: rămân doar fișele altei cure cu același ciclu (schema reluată),
+ * recunoscute după `date`, ziua 1 a curei de acum (30.12.2026).
  */
 export function removeStaleDaySheets(
   p: { fullName?: string; cnp?: string },
@@ -440,16 +445,21 @@ export function removeStaleDaySheets(
   keepDays: number[],
   keepAppt: (id: string) => boolean,
   storage: Store = localStorage,
+  date?: string,
 ): number[] {
   const me = { fullName: String(p.fullName || ""), cnp: p.cnp };
   const removed: number[] = [];
   const ids: string[] = [];
   const all = loadSheets(storage);
   // C1: fișa unei cure efectuate (zilele 8/15 incluse) nu se scoate
-  const done = doneSheetIds(all, storedAppts(storage));
+  const done = linkOn() ? doneSheetIds(all, storedAppts(storage)) : new Set<string>();
+  const otherCure = (s: SheetRecord, day: number) => {
+    const gap = linkOn() ? null : signedDays(date, sheetDate(s));
+    return gap !== null && Math.abs(gap - (day - 1)) > SAME_CURE_DAYS;
+  };
   const list = all.filter((s) => {
     const day = Number(s.day) || 1;
-    const stale = day > 1 && !done.has(s.id) && samePatient(s, me) && s.regimenId === regimenId && s.cycle === cycle && !keepDays.includes(day) && !(s.apptId && keepAppt(s.apptId));
+    const stale = day > 1 && !done.has(s.id) && !otherCure(s, day) && samePatient(s, me) && s.regimenId === regimenId && s.cycle === cycle && !keepDays.includes(day) && !(s.apptId && keepAppt(s.apptId));
     if (stale) {
       removed.push(day);
       ids.push(s.id);

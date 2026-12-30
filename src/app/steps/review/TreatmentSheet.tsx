@@ -67,16 +67,27 @@ function Premeds({ rows }: { rows: SheetView["premeds"] }) {
   );
 }
 
+/** „Glucoză 5% 500 mL”: volumul rămâne pe un singur rând. */
+function Solvent({ text }: { text: string }) {
+  const m = /^(.*) (\S+ mL)$/.exec(text);
+  return m ? (
+    <>
+      {m[1]} <span className="ms-nowrap">{m[2]}</span>
+    </>
+  ) : (
+    <>{text}</>
+  );
+}
+
 function Drugs({ v }: { v: SheetView }) {
   return (
-    <>
       <table className="ms-table">
         <thead>
           <tr>
             <th className="ms-w-nr">Nr.</th>
             <th>Medicament</th>
             <th className="ms-w-dose">Doză schemă</th>
-            <th className="ms-w-dose">Doză calculată</th>
+            <th className="ms-w-dose">Doză finală</th>
             <th className="ms-w-solv">Solvent</th>
             <th className="ms-w-dur">Durată</th>
             <th className="ms-chk">Adm.</th>
@@ -85,7 +96,8 @@ function Drugs({ v }: { v: SheetView }) {
         </thead>
         <tbody>
           {v.drugs.map((d) => (
-            <tr key={d.nr}>
+            <Fragment key={d.nr}>
+            <tr className={d.observation ? "ms-has-note" : undefined}>
               <td className="ms-c">{d.nr}</td>
               <td>
                 <strong>{d.name}</strong>
@@ -96,20 +108,27 @@ function Drugs({ v }: { v: SheetView }) {
               <td className="ms-c">
                 <strong>{d.finalDose}</strong>
               </td>
-              <td>{d.solvent}</td>
+              <td>
+                <Solvent text={d.solvent} />
+              </td>
               <td className="ms-c">{d.duration}</td>
               <td className="ms-chk">☐</td>
               <td className="ms-time">…… / ……</td>
             </tr>
+            {d.observation && (
+              <tr className="ms-drug-note">
+                <td />
+                <td colSpan={7}>
+                  <div>
+                    <strong>Observații:</strong> {d.observation}
+                  </div>
+                </td>
+              </tr>
+            )}
+            </Fragment>
           ))}
         </tbody>
       </table>
-      {v.clinicalNotes && (
-        <div className="ms-notes">
-          <strong>Notificări clinice:</strong> {v.clinicalNotes}
-        </div>
-      )}
-    </>
   );
 }
 
@@ -151,7 +170,16 @@ function OneSheet({ v, generatedAt, pageBreak }: { v: SheetView; generatedAt: st
       </section>
       <section className="ms-sec ms-keep">
         <h2>Observații</h2>
-        <div className="ms-obs" />
+        {v.clinicalNotes ? (
+          // textul medicului, apoi două rânduri libere pentru scris de mână (30.12.2026)
+          <div className="ms-obs ms-obs-text" data-testid="sheet-note">
+            <div>{v.clinicalNotes}</div>
+            <div className="ms-obs-line" />
+            <div className="ms-obs-line" />
+          </div>
+        ) : (
+          <div className="ms-obs" />
+        )}
       </section>
       <section className="ms-sec ms-keep">
         <h2>Certificare și validare</h2>

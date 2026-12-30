@@ -68,7 +68,7 @@ const checks = {
     await pg.waitForTimeout(600);
     await step(pg, "6.");
     check("STALE: după schimbarea greutății, fișa nu mai apare", (await pg.locator("#protocol-print").count()) === 0);
-    check("STALE: mesajul „Generați din nou fișa”", (await pg.getByTestId("sheet-stale").isVisible()) && /Datele pacientului, schema, premedicația sau dozele s-au schimbat/.test(await pg.getByTestId("sheet-stale").innerText()));
+    check("STALE: mesajul „Generați din nou fișa”", (await pg.getByTestId("sheet-stale").isVisible()) && /Datele pacientului, schema, premedicația, dozele sau observațiile s-au schimbat/.test(await pg.getByTestId("sheet-stale").innerText()));
     check("STALE: nu se salvează o fișă nouă", (await lastSheets(pg)).length === n0);
     await generate(pg);
     await step(pg, "6.");

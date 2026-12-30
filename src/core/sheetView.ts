@@ -138,6 +138,8 @@ export interface DrugRow {
   sub: string;
   /** notele schemei, notele dozei, lipsa limitei */
   notes: string;
+  /** observația scrisă de medic la „Calcul doze” (30.12.2026); goală: rândul nu apare */
+  observation: string;
   schemeDose: string;
   finalDose: string;
   solvent: string;
@@ -193,13 +195,20 @@ function premedRows(premedications: Any | undefined, solventGroups: Any | undefi
 
 const noLimit = (name: unknown) => !(DRUG_LIMITS as Any)[String(name || "")];
 
+/** Doza din schemă; carboplatina: „AUC 5”, nu „AUC5 AUC” (30.12.2026). */
+export function schemeDoseText(dosage: unknown, unit: unknown): string {
+  const d = String(dosage ?? "");
+  return unit === "AUC" ? `AUC ${d.replace(/^\s*AUC\s*/i, "")}` : `${d} ${unitText(unit as string)}`;
+}
+
 function drugRows(list: Any[]): DrugRow[] {
   return (list || []).map((n, i) => ({
     nr: i + 1,
     name: drugDisplayName(String(n.name ?? "")),
     sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
     notes: [noteText(n.notes), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
-    schemeDose: `${n.dosage} ${unitText(n.unit)}`,
+    observation: String(n.observation ?? "").trim(),
+    schemeDose: schemeDoseText(n.dosage, n.unit),
     finalDose: `${n.finalDose} ${finalUnitText(n.unit)}`,
     solvent: solventCell(n) || "–",
     duration: durationText(n.administrationDuration) || "–",

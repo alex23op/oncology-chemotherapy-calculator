@@ -242,6 +242,10 @@ for (const g of golden) {
   g.docx.paragraphs = g.docx.paragraphs.filter((p) => !new RegExp(limitNote.source).test("\n" + p));
   // solventul și volumul (decizia din 29.12.2026): la schemele neschimbate, celula așteptată se pune în referință
   if (!CHANGED.has(rid)) withExpectedSolvent(g, drugs1.filter((d) => !d.skipDay1));
+  // 30.12.2026: coloana „Doză finală” și „AUC 6” în loc de „AUC6 AUC”
+  const labels = (t) => t.replace(/DOZĂ CALCULATĂ/g, "DOZĂ FINALĂ").replace(/Doză calculată/g, "Doză finală").replace(/\bAUC([\d.,–-]+) AUC\b/g, "AUC $1");
+  g.sheetText = labels(g.sheetText);
+  g.docx.paragraphs = g.docx.paragraphs.map(labels);
   const want = goldenWithTranslations(g.sheetText, reg);
   const got = backToEn(main);
   const d1 = firstLineDiff(want, got);
