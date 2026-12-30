@@ -19,6 +19,8 @@ import { fileURLToPath } from "node:url";
 import JSZip from "jszip";
 import { openApp, stable, vault } from "../oracle/runner.mjs";
 import { applyExpected, expectSolvent } from "./solvent-expect.mjs";
+/** Doza din celula fișei („1234,5 mg”). */
+const mg = (t) => Number((/[\d.,]+/.exec(String(t || "")) || ["0"])[0].replace(",", "."));
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dir, "../..");
@@ -91,11 +93,11 @@ function goldenWithTranslations(text, reg) {
 /** Pune în referință solventul și volumul așteptate acum, pe rândul fiecărui medicament. */
 function withExpectedSolvent(g, drugs) {
   let k = 0;
-  g.sheetText = g.sheetText.replace(/^(.*\t.*\t)([^\t\n]*)(\t[^\t\n]*\t☐)/gm, (all, a, _, b) => (drugs[k] ? a + expectSolvent(drugs[k++]).cell + b : all));
+  g.sheetText = g.sheetText.replace(/^(.*\t.*\t)([^\t\n]*)(\t[^\t\n]*\t☐)/gm, (all, a, _, b) => (drugs[k] ? a + expectSolvent(drugs[k++], mg(a.split("\t").at(-2))).cell + b : all));
   const p = g.docx.paragraphs;
   let j = 0; // în Word: celula solventului vine imediat după doza finală
   p.forEach((x, i) => {
-    if (drugs[j] && /^(NaCl 0,9%|Glucoză 5%)( \d+ mL)?$/.test(x) && /\d (mg|unități|units)(\/\S+)?$/.test(p[i - 1] || "")) p[i] = expectSolvent(drugs[j++]).cell;
+    if (drugs[j] && /^(NaCl 0,9%|Glucoză 5%)( \d+ mL)?$/.test(x) && /\d (mg|unități|units)(\/\S+)?$/.test(p[i - 1] || "")) p[i] = expectSolvent(drugs[j++], mg(p[i - 1])).cell;
   });
   (g.sheetRecord?.drugs || []).forEach((x, i) => drugs[i] && applyExpected(x, drugs[i]));
 }

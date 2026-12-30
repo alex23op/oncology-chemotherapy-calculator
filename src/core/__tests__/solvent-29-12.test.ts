@@ -74,8 +74,9 @@ describe("valorile precompletate", () => {
 describe("fișa", () => {
   it("volumul neales apare „___ mL”, iar fișa se generează fără întrebare", () => {
     const asked: string[] = [];
-    const s = ok(sheet(FOLFOX, 1, undefined, (m) => (asked.push(m), true)));
-    expect(cells(s)).toEqual(["Glucoză 5% ___ mL", "Glucoză 5% ___ mL", "Bolus", "Pompă elastomerică"]);
+    // doxorubicina nu are volum în documentul de referință
+    expect(cells(ok(sheet("ac-t-neoadj", 1, undefined, (m) => (asked.push(m), true))))).toEqual(["NaCl 0,9% ___ mL", "NaCl 0,9% 500 mL"]);
+    expect(cells(ok(sheet(FOLFOX, 1, undefined, (m) => (asked.push(m), true))))).toEqual(["Glucoză 5% 500 mL", "Glucoză 5% 250 mL", "Bolus", "Pompă elastomerică"]);
     expect(asked).toEqual([]);
   });
   it("alegerile medicului, și înapoi la „neales”", () => {
@@ -94,9 +95,42 @@ describe("fișa", () => {
   it("fișa salvată și lista pentru farmacie", () => {
     const st = mem();
     createSheetSaver()(ok(sheet(FOLFOX, 1, { solvents: {}, volumes: { 0: 500 } })), undefined, st);
-    expect(loadSheets(st)[0].drugs.map((d) => pharmacyDrug(d).solvent)).toEqual(["Glucoză 5% 500 mL", "Glucoză 5% ___ mL", "Bolus", "Pompă elastomerică"]);
+    expect(loadSheets(st)[0].drugs.map((d) => pharmacyDrug(d).solvent)).toEqual(["Glucoză 5% 500 mL", "Glucoză 5% 250 mL", "Bolus", "Pompă elastomerică"]);
     // fișele vechi, fără volum, rămân cum erau
     expect(solventCell({ solvent: "D5W" })).toBe("Glucoză 5%");
+  });
+});
+
+describe("volumele din documentul de referință (confirmate la 30.12.2026)", () => {
+  const v = (name: string, dosage: string, unit: string, dose = 100) => defaultVolume({ name, dosage, unit } as Drug, dose);
+  it("treptele după doza din schemă", () => {
+    expect([v("Carboplatin", "AUC5", "AUC"), v("Carboplatin", "AUC4", "AUC"), v("Carboplatin", "AUC2", "AUC"), v("Carboplatin", "AUC1.5", "AUC"), v("Carboplatin", "70", "mg/m²/day")]).toEqual([500, 500, 250, 250, 250]);
+    expect([v("Cisplatin", "20", "mg/m²/day"), v("Cisplatin", "25", "mg/m²"), v("Cisplatin", "40", "mg/m²"), v("Cisplatin", "75", "mg/m²")]).toEqual([500, 500, 1000, 1000]);
+    expect([v("Paclitaxel", "80", "mg/m²"), v("Paclitaxel", "175", "mg/m²")]).toEqual([250, 500]);
+  });
+  it("treptele după doza finală", () => {
+    expect([v("Docetaxel", "75", "mg/m²", 190), v("Docetaxel", "75", "mg/m²", 191)]).toEqual([250, 500]);
+    expect([v("Etoposide", "100", "mg/m²/day", 199), v("Etoposide", "100", "mg/m²/day", 200)]).toEqual([500, 1000]);
+    expect([v("Pegylated Liposomal Doxorubicin", "30", "mg/m²", 90), v("Pegylated Liposomal Doxorubicin", "30", "mg/m²", 91)]).toEqual([250, 500]);
+    expect(defaultVolume({ name: "Docetaxel", dosage: "75", unit: "mg/m²" } as Drug)).toBeUndefined();
+  });
+  it("alegerea medicului trece înaintea lor", () => {
+    expect(lineSolvent({ drug: { name: "Docetaxel", dosage: "75", unit: "mg/m²" }, finalDose: 150, selectedVolume: 1000, volumeChosen: true })).toMatchObject({ volume: 1000 });
+    expect(lineSolvent({ drug: { name: "Docetaxel", dosage: "75", unit: "mg/m²" }, finalDose: 150, selectedVolume: 0, volumeChosen: true }).pending).toBe(true);
+  });
+  it("fiecare volum e în lista de ales", () => {
+    for (const d of all.flatMap(drugsOf).filter(needsSolvent)) {
+      const x = defaultVolume(d, 150);
+      if (x !== undefined) expect(SOLVENT_VOLUMES).toContain(x);
+    }
+  });
+  it("cisplatina la 1000 mL durează 2 ore, în toate schemele", () => {
+    const c = all.flatMap((r) => drugsOf(r).map((d) => ({ r, d }))).filter((x) => x.d.name === "Cisplatin" && defaultVolume(x.d, 100) === 1000);
+    expect(c.length).toBeGreaterThan(20);
+    for (const { r, d } of c) expect([r.id, d.administrationDuration]).toEqual([r.id, expect.stringMatching(/^2 (h|ore)$/)]);
+  });
+  it("nab-paclitaxel: volum liber (nu se diluează), cu mențiunea spălării liniei", () => {
+    for (const d of all.flatMap(drugsOf).filter((x) => x.name === "nab-Paclitaxel")) expect([defaultVolume(d, 200), d.notes]).toEqual([undefined, "După administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL"]);
   });
 });
 

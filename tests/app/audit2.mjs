@@ -564,13 +564,13 @@ const checks = {
   async VOLTOPO(app) { await volumeOnSheet(app, "nccn-sclc-2l-001", /Topotecan[\s\S]{0,160}NaCl 0,9% 250 mL/); },
   async VOLEMAEP(app) { await volumeOnSheet(app, "nccn-gtn-003", /Metotrexat[\s\S]{0,200}NaCl 0,9% 1000 mL/); },
   async VOLIPICRC(app) {
-    await volumeOnSheet(app, "gi-colorectal-033", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 250 mL/);
+    await volumeOnSheet(app, "gi-colorectal-033", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 100 mL/);
     await step(app.page, "4.");
     check("VOLIPICRC: volumul se poate alege", (await app.page.getByTestId("dose-volume").count()) === 2);
   },
   async VOLIPI(app) {
     const pg = app.page;
-    await volumeOnSheet(app, "nccn-lung-met-002", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 250 mL/);
+    await volumeOnSheet(app, "nccn-lung-met-002", /Ipilimumab[\s\S]{0,220}NaCl 0,9% 100 mL/);
     const ipi = await pg.locator("#protocol-print").innerText();
     check("VOLIPI: carboplatina în glucoză 5%", /Carboplatină[\s\S]{0,120}Glucoză 5%/.test(ipi), ipi.slice(500, 1800));
     await step(pg, "4.");

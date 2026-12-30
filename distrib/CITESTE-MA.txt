@@ -52,6 +52,14 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Volumele de solvent, completate automat (30.12.2026)
+- Volumul este precompletat după documentul de referință al secției. La docetaxel (peste 190 mg), etopozidă (de la
+  200 mg) și doxorubicină lipozomală (peste 90 mg) se alege singur volumul mai mare, după doza finală.
+- Medicul poate schimba oricând solventul și volumul. Medicamentele fără volum în document rămân „___ mL”.
+- Paclitaxelul săptămânal: 250 mL. Cisplatina de la 40 mg/m²: 1000 mL, în 2 ore, la toate schemele.
+- Nab-paclitaxelul nu se diluează după reconstituire: volumul rămâne liber. Pe fișă apare spălarea liniei cu
+  NaCl 0,9% 250 mL.
+
 Calendarul nou și aplicația separată de el (30.12.2026)
 - Calculatorul și calendarul NU mai comunică, deocamdată. Aplicația nu mai pune nimic în calendar: medicul
   programează singur pacienții. Tot ce scrie mai jos despre propuneri, „Toate ciclurile”, „De programat”,
@@ -73,7 +81,7 @@ Calendarul nou și aplicația separată de el (30.12.2026)
 
 Solventul și volumul (30.12.2026)
 - La „Calcul doze”, fiecare medicament i.v. are două liste: solventul (precompletat cu cel preferat) și volumul
-  (50, 100, 250, 500 sau 1000 mL). Volumul e completat doar când schema are unul clar; altfel îl alegeți.
+  (50, 100, 250, 500 sau 1000 mL). Volumul e completat după documentul de referință; unde lipsește, îl alegeți.
 - Pe fișă, în Word și pe lista pentru farmacie apar împreună, de exemplu „Glucoză 5% 500 mL”. Un volum
   neales apare „___ mL”, de completat de mână.
 - La ciclul următor al aceluiași pacient, cu aceeași schemă, se propune ce ați ales la ultima fișă.

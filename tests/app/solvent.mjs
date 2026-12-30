@@ -66,7 +66,7 @@ const printed = async (pg) => {
   await pg.waitForTimeout(900);
   await step(pg, "4.");
   check("fiecare medicament i.v. are casetă de solvent", (await pg.getByTestId("dose-solvent").count()) === 4);
-  check("oxaliplatina: glucoză 5% precompletată, volum de ales", (await solv(pg, "Oxaliplatină").innerText()).trim() === "Glucoză 5%" && (await vol(pg, "Oxaliplatină").innerText()).trim() === "Alegeți");
+  check("oxaliplatina: glucoză 5% și 500 mL, din documentul de referință", (await solv(pg, "Oxaliplatină").innerText()).trim() === "Glucoză 5%" && (await vol(pg, "Oxaliplatină").innerText()).trim() === "500 mL");
   const fu = [await solv(pg, "5-Fluorouracil").nth(0).innerText(), await solv(pg, "5-Fluorouracil").nth(1).innerText()].map((x) => x.trim());
   check("5-FU: bolus și pompă elastomerică", fu.join() === "Bolus,Pompă elastomerică", fu.join());
   await vol(pg, "Oxaliplatină").click();
@@ -77,17 +77,18 @@ const printed = async (pg) => {
   const types = (await pg.getByRole("option").allInnerTexts()).join("|");
   check("tipurile din listă", types === "NaCl 0,9%|Glucoză 5%|Bolus|Pompă elastomerică|Fără solvent", types);
   await pg.keyboard.press("Escape");
+  await pick(pg, vol(pg, "Oxaliplatină"), "Alegeți");
   await generate(pg);
   let t = await printed(pg);
   check("volum neales: „___ mL” pe fișă, fără întrebare", /Oxaliplatină[\s\S]{0,200}Glucoză 5% ___ mL/.test(t) && app.dialogs.length === 0, t.slice(500, 1500));
   check("5-FU pe pompă, pe fișă", /2400 mg\/m²[\s\S]{0,40}Pompă elastomerică\s+46 h \(doza totală, pompă elastomerică\)/.test(t), t.slice(500, 1800));
   await step(pg, "4.");
-  await pick(pg, vol(pg, "Oxaliplatină"), "500 mL");
+  await pick(pg, vol(pg, "Oxaliplatină"), "1000 mL");
   await pick(pg, solv(pg, "Leucovorin").or(solv(pg, "Folinat de calciu")).or(pg.getByTestId("solvent-1").getByTestId("dose-solvent")).first(), "Glucoză 5%");
-  await pick(pg, pg.getByTestId("solvent-1").getByTestId("dose-volume"), "250 mL");
+  await pick(pg, pg.getByTestId("solvent-1").getByTestId("dose-volume"), "100 mL");
   await generate(pg);
   t = await printed(pg);
-  check("alegerile medicului pe fișă", /Glucoză 5% 500 mL/.test(t) && /Glucoză 5% 250 mL/.test(t), t.slice(500, 1500));
+  check("alegerile medicului pe fișă", /Glucoză 5% 1000 mL/.test(t) && /Glucoză 5% 100 mL/.test(t), t.slice(500, 1500));
   // ciclul următor, în altă sesiune: „Fișă nouă”, același pacient
   await step(pg, "1.");
   await pg.getByTestId("new-sheet").click();
@@ -100,14 +101,14 @@ const printed = async (pg) => {
   await pg.fill("#cycle-number", "2");
   await pg.waitForTimeout(900);
   await step(pg, "4.");
-  check("ciclul 2: volumul de la ciclul 1 e propus", (await vol(pg, "Oxaliplatină").innerText()).trim() === "500 mL" && (await pg.getByTestId("solvent-1").getByTestId("dose-volume").innerText()).trim() === "250 mL");
+  check("ciclul 2: volumul de la ciclul 1 e propus", (await vol(pg, "Oxaliplatină").innerText()).trim() === "1000 mL" && (await pg.getByTestId("solvent-1").getByTestId("dose-volume").innerText()).trim() === "100 mL");
   check("ciclul 2: scrie de unde vine", /Ca pe fișa anterioară \(ciclul 1/.test(await pg.getByTestId("solvent-0").innerText()), await pg.getByTestId("solvent-0").innerText());
   if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT, fullPage: true });
   await generate(pg);
   t = await printed(pg);
-  check("ciclul 2: pe fișă, fără altă alegere", /Glucoză 5% 500 mL/.test(t) && /CICLUL\s*2\s*din 12/i.test(t), t.slice(0, 900));
+  check("ciclul 2: pe fișă, fără altă alegere", /Glucoză 5% 1000 mL/.test(t) && /CICLUL\s*2\s*din 12/i.test(t), t.slice(0, 900));
   const last = (await sheets(pg)).filter((s) => s.cycle === 2).at(-1);
-  check("fișa salvată păstrează alegerea pentru ciclul 3", last?.drugs?.[0]?.solventChosen === true && last.drugs[0].volume === 500, JSON.stringify(last?.drugs?.[0]));
+  check("fișa salvată păstrează alegerea pentru ciclul 3", last?.drugs?.[0]?.solventChosen === true && last.drugs[0].volume === 1000, JSON.stringify(last?.drugs?.[0]));
   check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
   await app.close();
 }

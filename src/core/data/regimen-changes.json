@@ -854,7 +854,7 @@
   {
     "id": "00417a",
     "date": "2026-12-05",
-    "reason": "Schema EXTREME: cetuximab săptămânal în ciclul de 21 de zile – ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei.",
+    "reason": "Schema EXTREME: cetuximab săptămânal în ciclul de 21 de zile – ziua 1 (400 mg/m² la ciclul 1, apoi 250), zilele 8 și 15 cu 250 mg/m², fiecare cu fișa ei. Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "00417a",
       "name": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
@@ -3518,7 +3518,7 @@
   {
     "id": "00615a",
     "date": "2026-12-07",
-    "reason": "Cisplatină în monoterapie: schemă locală, fără protocol NCCP.",
+    "reason": "Cisplatină în monoterapie: schemă locală, fără protocol NCCP. Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "00615a",
       "name": "Cisplatin monotherapy q21d",
@@ -6941,7 +6941,7 @@
   {
     "id": "00280a",
     "date": "2026-12-08",
-    "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică).",
+    "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "00280a",
       "name": "Cisplatin 75 mg/m² + Etoposide 100 mg/m²",
@@ -7000,7 +7000,7 @@
   {
     "id": "nccn-sclc-lim-001",
     "date": "2026-12-08",
-    "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică). SCLC limitat: cisplatină 75 + etopozid 100 mg/m² (NCCP 00279); perechea 60 + 120 e schemă separată (26.12.2026).",
+    "reason": "Etopozid 100 mg/m²/zi, zilele 1-3 (doză zilnică). SCLC limitat: cisplatină 75 + etopozid 100 mg/m² (NCCP 00279); perechea 60 + 120 e schemă separată (26.12.2026). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "nccn-sclc-lim-001",
       "name": "Cisplatin + Etoposide + RT",
@@ -7416,7 +7416,7 @@
   {
     "id": "breast-pembrolizumab-chemo-tnbc",
     "date": "2026-12-09",
-    "reason": "KEYNOTE-355: nab-paclitaxel zilele 1, 8, 15 la 28 de zile. Fișe separate pentru zilele 8 și 15. Pembrolizumab 200 mg la 21 de zile pe calendarul lui: pe fișă în ziua 1 și, la alegere, în zilele 8, 15, 22 (implicit „Nu se administrează”).",
+    "reason": "KEYNOTE-355: nab-paclitaxel zilele 1, 8, 15 la 28 de zile. Fișe separate pentru zilele 8 și 15. Pembrolizumab 200 mg la 21 de zile pe calendarul lui: pe fișă în ziua 1 și, la alegere, în zilele 8, 15, 22 (implicit „Nu se administrează”). Nab-paclitaxel: mențiunea spălării liniei cu NaCl 0,9% 250 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "breast-pembrolizumab-chemo-tnbc",
       "name": "Pembrolizumab + Chemotherapy (TNBC)",
@@ -7525,7 +7525,7 @@
   {
     "id": "nccn-lung-neo-002",
     "date": "2026-12-09",
-    "reason": "Faza 2, după chirurgie: 13 cicluri de pembrolizumab 200 mg la 21 de zile (KEYNOTE-671).",
+    "reason": "Faza 2, după chirurgie: 13 cicluri de pembrolizumab 200 mg la 21 de zile (KEYNOTE-671). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "nccn-lung-neo-002",
       "name": "Pembrolizumab + Cisplatin + Pemetrexed",
@@ -7897,7 +7897,7 @@
   {
     "id": "00517a",
     "date": "2026-12-09",
-    "reason": "Fișă separată pentru ziua 8.",
+    "reason": "Fișă separată pentru ziua 8. Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "00517a",
       "name": "Gemcitabine + Cisplatin 80 mg/m² (21d)",
@@ -7984,7 +7984,7 @@
   {
     "id": "00706a",
     "date": "2026-12-09",
-    "reason": "Faza de întreținere: pembrolizumab 200 mg la 21 de zile, până la 24 de luni (KEYNOTE-048).",
+    "reason": "Faza de întreținere: pembrolizumab 200 mg la 21 de zile, până la 24 de luni (KEYNOTE-048). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "00706a",
       "name": "Pembrolizumab + Cisplatin + 5-FU",
@@ -8092,7 +8092,7 @@
   {
     "id": "00615a-cap",
     "date": "2026-12-09",
-    "reason": "Schemă nouă CAP (NCCP 00615): ciclofosfamidă 500 + doxorubicină 50 + cisplatină 50 mg/m², ziua 1, la 21 de zile × 6.",
+    "reason": "Schemă nouă CAP (NCCP 00615): ciclofosfamidă 500 + doxorubicină 50 + cisplatină 50 mg/m², ziua 1, la 21 de zile × 6. Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -8241,7 +8241,7 @@
   {
     "id": "gi-012",
     "date": "2026-12-09",
-    "reason": "Fișe separate pentru zilele 8 și 15.",
+    "reason": "Fișe separate pentru zilele 8 și 15. Nab-paclitaxel: mențiunea spălării liniei cu NaCl 0,9% 250 mL (decizia medicului, 30.12.2026).",
     "from": {
       "id": "gi-012",
       "name": "Gemcitabine + nab-Paclitaxel",
@@ -8417,7 +8417,7 @@
   {
     "id": "lung-sclc-lim-60-120",
     "date": "2026-12-26",
-    "reason": "Schemă nouă: cisplatină 60 + etopozid 120 mg/m², zilele 1–3, la 21 de zile, cu radioterapie (SCLC limitat; decizia medicului).",
+    "reason": "Schemă nouă: cisplatină 60 + etopozid 120 mg/m², zilele 1–3, la 21 de zile, cu radioterapie (SCLC limitat; decizia medicului). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -8874,7 +8874,7 @@
   {
     "id": "gu-ddmvac",
     "date": "2026-12-27",
-    "reason": "Schemă nouă: MVAC la 14 zile (NCCP 00333; decizia medicului, 28.12.2026).",
+    "reason": "Schemă nouă: MVAC la 14 zile (NCCP 00333; decizia medicului, 28.12.2026). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -8922,13 +8922,13 @@
   {
     "id": "hn-gp-induction",
     "date": "2026-12-27",
-    "reason": "Schemă nouă: gemcitabină 1000 + cisplatină 80, inducție nazofaringe (NCCP 00903; decizia medicului, 28.12.2026).",
+    "reason": "Schemă nouă: gemcitabină 1000 + cisplatină 80, inducție nazofaringe (NCCP 00903; decizia medicului, 28.12.2026). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
     "id": "hn-pembro-periop",
     "date": "2026-12-27",
-    "reason": "Schemă nouă: pembrolizumab perioperator (KEYNOTE-689; decizia medicului, 28.12.2026).",
+    "reason": "Schemă nouă: pembrolizumab perioperator (KEYNOTE-689; decizia medicului, 28.12.2026). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -9014,6 +9014,169 @@
       ],
       "schedule": "Every 21 days",
       "cycles": 16
+    }
+  },
+  {
+    "id": "00385c",
+    "date": "2026-12-30",
+    "reason": "Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
+    "from": {
+      "id": "00385c",
+      "name": "Cisplatin 40 mg/m² weekly + RT",
+      "description": "Weekly cisplatin with concurrent radiotherapy",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "schedule": "Weekly × 6-7 with RT",
+      "cycles": 7,
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "40",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "250 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "contraindications": [
+          "Severe renal impairment",
+          "Hearing loss"
+        ]
+      }
+    }
+  },
+  {
+    "id": "00387a",
+    "date": "2026-12-30",
+    "reason": "Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
+    "from": {
+      "id": "00387a",
+      "name": "Cisplatin 100 mg/m² + RT",
+      "description": "High-dose cisplatin with concurrent radiotherapy",
+      "category": "advanced",
+      "lineOfTherapy": "first-line",
+      "schedule": "q21d × 3 with RT",
+      "cycles": 3,
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "100",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "chemotherapy",
+          "mechanismOfAction": "Platinum agent (DNA crosslinking)",
+          "administrationDuration": "60 minutes",
+          "dilution": "1000 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "Renal function",
+            "Hearing",
+            "Electrolytes"
+          ]
+        }
+      ],
+      "premedications": [
+        {
+          "name": "Ondansetron",
+          "dosage": "8",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "antiemetic",
+          "indication": "Prevention of nausea/vomiting",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "5 minutes"
+        },
+        {
+          "name": "Dexamethasone",
+          "dosage": "12",
+          "unit": "mg",
+          "route": "IV",
+          "timing": "30 minutes before",
+          "category": "corticosteroid",
+          "indication": "Prevention of delayed CINV",
+          "isRequired": true,
+          "isStandard": true,
+          "administrationDuration": "15 minutes"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "contraindications": [
+          "Severe renal impairment",
+          "Hearing loss"
+        ]
+      }
+    }
+  },
+  {
+    "id": "nccn-cervical-003",
+    "date": "2026-12-30",
+    "reason": "Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
+    "from": {
+      "id": "nccn-cervical-003",
+      "name": "Cisplatin + Radiotherapy",
+      "category": "neoadjuvant",
+      "description": "Locally advanced cervical cancer with concurrent radiotherapy (NCCN 1.2025)",
+      "schedule": "Weekly during radiotherapy",
+      "cycles": 5,
+      "drugs": [
+        {
+          "name": "Cisplatin",
+          "dosage": "40",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Weekly",
+          "administrationDuration": "1 h"
+        }
+      ],
+      "subtype": "Cervical Cancer"
     }
   }
 ]

@@ -111,8 +111,8 @@ describe("zilele 8/15 de cetuximab", () => {
     expect([d8.visitMinutes, d15.visitMinutes]).toEqual([60, 120]);
     expect([d8.drugNames, d15.drugNames]).toEqual([["Paclitaxel"], ["Paclitaxel", "Cetuximab"]]);
     // volumul paclitaxelului, ca în ziua 1
-    expect(d8.calculatedDrugs[0].volume).toBe(500);
-    expect(r.sheet.calculatedDrugs[0].volume).toBe(500);
+    expect(d8.calculatedDrugs[0].volume).toBe(250); // paclitaxel săptămânal (30.12.2026)
+    expect(r.sheet.calculatedDrugs[0].volume).toBe(250);
     const store = new Mem();
     store.setItem(APPTS_KEY, JSON.stringify([{ id: "d1", cod: "Popescu Ion", tip: "Cură", dur: 240, da: "2026-12-07", ti: "09:30", st: "programat", pid: "00696a", cn: 2, loc: 1 }]));
     let n = 0;

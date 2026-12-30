@@ -2,6 +2,7 @@
 // cu cel preferat, volumul din listă; medicul le poate schimba. Aplicația nu alege singură un volum care nu e clar
 // în schemă: pe fișă apare atunci „___ mL”.
 import rules from "./data/solvent-rules.json";
+import volumes from "./data/solvent-volumes.json";
 import { sheetDate } from "./sheets";
 import { nameKey } from "./text";
 import type { Drug, DrugCalculation, SheetDrug, SheetRecord } from "./types";
@@ -50,11 +51,35 @@ export function defaultSolvent(d: Partial<Drug>): SolventId {
   return solventId(d.availableSolvents?.[0]) ?? "ns";
 }
 
+type VolumeStep = { maxScheme?: number; maxDose?: number; volume: number };
+const VOLUMES = (volumes as unknown as { drugs: Record<string, VolumeStep[]> }).drugs;
 /**
- * Volumul schemei, doar când e clar: o singură valoare în textul diluției sau în lista de volume. „250-500 mL”
+ * Volumul din documentul de referință al secției (30.12.2026); la unele medicamente depinde de doza finală (mg).
+ * Fără doză cunoscută, un volum care depinde de ea rămâne de ales.
+ */
+export function referenceVolume(d: Partial<Drug>, dose?: number): number | undefined {
+  const steps = VOLUMES[String(d.name)];
+  if (!steps) return undefined;
+  // carboplatina în mg/m² pe zi, cu radioterapie: ca dozele mici
+  if (d.name === "Carboplatin" && !/AUC/i.test(`${d.unit} ${d.dosage}`)) return steps[0].volume;
+  const scheme = parseFloat((/\d+(?:[.,]\d+)?/.exec(String(d.dosage ?? "")) || [""])[0].replace(",", "."));
+  for (const s of steps) {
+    if (s.maxDose !== undefined) {
+      if (!(Number(dose) > 0)) return undefined;
+      if (Number(dose) > s.maxDose) continue;
+    }
+    if (s.maxScheme !== undefined && !(scheme <= s.maxScheme)) continue;
+    return s.volume;
+  }
+  return undefined;
+}
+
+/**
+ * Volumul implicit: cel din documentul de referință, altfel cel al schemei, doar când e clar: o singură valoare în textul diluției sau în lista de volume. „250-500 mL”
  * și mai multe volume posibile rămân de ales de medic.
  */
-export function defaultVolume(d: Partial<Drug>): number | undefined {
+export function defaultVolume(d: Partial<Drug>, dose?: number): number | undefined {
+  if (VOLUMES[String(d.name)]) return referenceVolume(d, dose);
   const text = String(d.dilution || "");
   const ml = [...text.matchAll(/(\d+(?:\s*[-–]\s*\d+)?)\s*mL/gi)].map((m) => m[1]);
   if (ml.length === 1 && /^\d+$/.test(ml[0])) return Number(ml[0]);
@@ -74,7 +99,7 @@ export function lineSolvent(q: Line): { id: SolventId; value: string; volume?: n
   const own = q.drug.availableSolvents?.[0];
   const value = own && solventId(own) === id ? own : s.value;
   if (!s.volume) return { id, value, pending: false };
-  const v = q.volumeChosen ? Number(q.selectedVolume) || 0 : defaultVolume(q.drug) || 0;
+  const v = q.volumeChosen ? Number(q.selectedVolume) || 0 : defaultVolume(q.drug, q.finalDose) || 0;
   return { id, value, ...(v > 0 ? { volume: v } : {}), pending: !(v > 0) };
 }
 
