@@ -1173,7 +1173,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
             hasRegimen={!!regimen}
             staleMessage={
               basisBlocked
-                ? "Datele pacientului, schema, premedicația sau dozele s-au schimbat după generarea fișei. Generați din nou fișa la „Calcul doze”."
+                ? "Datele pacientului, schema, premedicația, dozele sau observațiile s-au schimbat după generarea fișei. Generați din nou fișa la „Calcul doze”."
                 : cycleBlocked
                   ? "Ciclul s-a schimbat după generarea fișei, iar dozele acestei scheme depind de ciclu. Generați din nou fișa la „Calcul doze”."
                   : undefined

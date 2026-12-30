@@ -52,6 +52,15 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Observații pe fișă și doza finală (30.12.2026)
+- La „Calcul doze”, fiecare medicament are o casetă „Observații”, iar deasupra butonului „Generează fișa tratament”
+  este una pentru toată fișa. Sunt opționale și se scriu fără „Editează”. Goale, nu apar pe fișă.
+- Pe fișă și în Word, observația apare imediat sub medicament, pe fiecare fișă pe care se află el (zilele 1, 8, 15).
+  Cea generală apare în caseta „Observații”, cu loc pentru scris de mână.
+- Dacă schimbați o observație după generare, generați din nou fișa. Observațiile nu trec la ciclul următor.
+- Carboplatina: după „Editează”, doza finală se scrie direct, iar procentul se calculează singur.
+- Pe fișă, coloana cu doza de administrat se numește acum „Doză finală”.
+
 Volumele de solvent, completate automat (30.12.2026)
 - Volumul este precompletat după documentul de referință al secției. La docetaxel (peste 190 mg), etopozidă (de la
   200 mg) și doxorubicină lipozomală (peste 90 mg) se alege singur volumul mai mare, după doza finală.

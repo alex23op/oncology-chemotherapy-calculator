@@ -82,7 +82,13 @@ function reducer(s: FormState, a: Action): FormState {
     case "SET_DOSE_WORK":
       return same(a.payload, s.doseWork) ? s : { ...s, doseWork: a.payload, ...touched() };
     case "MARK_SESSION_COMPLETE":
-      return { ...s, isSessionComplete: true, lastUpdated: new Date().toISOString() };
+      return {
+        ...s,
+        // fișa e făcută: observațiile ei nu trec la ciclul următor
+        ...(s.doseWork ? { doseWork: { ...s.doseWork, closed: true } } : {}),
+        isSessionComplete: true,
+        lastUpdated: new Date().toISOString(),
+      };
     case "LOAD_FROM_STORAGE":
       return a.payload;
     case "RESET_ALL":

@@ -219,6 +219,40 @@
     #ccc calc(6.2mm + 1px)
   );
 }
+.ms-obs-text {
+  background-image: none;
+  padding: 0;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+.ms-obs-text > div:first-child {
+  padding: 5px 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ms-obs-line {
+  height: 6.8mm;
+  border-top: 1px solid #ccc;
+}
+.ms-nowrap {
+  white-space: nowrap;
+}
+/* observația unui medicament: un rând întreg sub el, fără linie între ele (30.12.2026) */
+.ms-table tr.ms-has-note > td {
+  border-bottom-style: hidden;
+}
+.ms-table tr.ms-has-note {
+  break-after: avoid;
+}
+.ms-table tr.ms-drug-note > td {
+  padding: 2px 8px 6px;
+}
+.ms-drug-note div {
+  border-left: 3px solid #111;
+  padding-left: 7px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .ms-sign {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

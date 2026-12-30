@@ -35,8 +35,10 @@ import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { unitText } from "@/core/sheetView";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
-import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, carriedEdits, generateSheet, plannedCumulative, stableJson, type CarriedEdits } from "@/core/doseStep";
+import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, carriedEdits, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
+import { Textarea } from "@/components/ui/textarea";
+import { schemeDoseText } from "@/core/sheetView";
 import { linkOn } from "@/core/link";
 import { patientCures, sameCureDate, setNotGiven, sheetDate } from "@/core/sheets";
 import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
@@ -46,7 +48,7 @@ import { dmy } from "@/core/appointments";
 import type { Drug, DrugCalculation, Regimen } from "@/core/types";
 import { usePersistence } from "../../state/persistence";
 
-type Line = DrugCalculation & { volumeChosen?: boolean; solventChoice?: SolventId };
+type Line = DrugCalculation & { volumeChosen?: boolean; solventChoice?: SolventId; observation?: string };
 
 export interface DoseCalculatorProps {
   regimen: Regimen | null;
@@ -153,13 +155,20 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const legacyKey = doseWorkKey(d, t?.id);
   const drugNames = (t?.drugs || []).map((x) => x.name);
   const stored = storedWorkFor(state.doseWork, workKey, legacyKey, drugNames);
+  // pasul redeschis după corectarea ciclului: rămân solventul, volumul și observațiile
+  const [series] = useState(() => (stored ? {} : sameSeriesWork(state.doseWork, workKey)));
+  const closed = !!state.doseWork?.closed && state.doseWork?.key === workKey;
   const [saved, setSaved] = useState<Line[] | null>(stored?.saved ?? null);
   const [choices, setChoices] = useState<Record<string, number>>(stored?.choices ?? {});
   const [savedInputs, setSavedInputs] = useState<string>(stored?.inputsKey ?? inputsKey);
   // O15: volumele alese, după poziția medicamentului în schemă
-  const [volumes, setVolumes] = useState<Record<string, number>>(stored?.volumes ?? {});
+  const [volumes, setVolumes] = useState<Record<string, number>>(stored?.volumes ?? series.volumes ?? {});
   // tipul de solvent ales, tot după poziție (29.12.2026)
-  const [solvents, setSolvents] = useState<Record<string, SolventId>>(stored?.solvents ?? {});
+  const [solvents, setSolvents] = useState<Record<string, SolventId>>(stored?.solvents ?? series.solvents ?? {});
+  // observațiile (30.12.2026): la fiecare medicament, după poziție, și cea generală; separat de doze, deci se scriu
+  // fără „Editează” și rămân după „Recalculează”
+  const [notes, setNotes] = useState<Record<string, string>>(stored?.notes ?? series.notes ?? {});
+  const [sheetNote, setSheetNote] = useState<string>(stored?.sheetNote ?? series.sheetNote ?? "");
   // „Nu se administrează” (07.12.2026), după poziția medicamentului în schemă, ca volumele: separat de
   // doze, ca să rămână bifat după „Recalculează” și să nu facă dozele „salvate” (și apoi vechi).
   // valori explicite: true = omis, false = administrat (și când schema îl omite implicit:
@@ -218,6 +227,9 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     setSavedInputs(w?.inputsKey ?? inputsKey);
     setVolumes((v) => w?.volumes ?? (sameSeries ? v : {}));
     setSolvents((v) => w?.solvents ?? (sameSeries ? v : {}));
+    // ciclul corectat pe aceeași fișă nu pierde ce s-a scris; altă schemă sau alt pacient pornesc goale
+    setNotes((v) => w?.notes ?? (sameSeries && !state.doseWork?.closed ? v : {}));
+    setSheetNote((v) => w?.sheetNote ?? (sameSeries && !state.doseWork?.closed ? v : ""));
     setOmittedMap(w?.omitted ?? {});
     setEditing(false);
     setCarried(w?.saved ? null : (w?.carried ?? carriedEdits(state.doseWork, workKey)));
@@ -246,17 +258,19 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       saved: sv,
       ...(Object.keys(volumes).length ? { volumes } : {}),
       ...(Object.keys(solvents).length ? { solvents } : {}),
+      ...writtenNotes({ notes, sheetNote }),
       ...(Object.keys(omitted).length ? { omitted } : {}),
       ...(carried ? { carried } : {}),
+      ...(closed ? { closed } : {}),
     }),
-    [workKey, choices, volumes, solvents, omitted, carried],
+    [closed, workKey, choices, volumes, solvents, notes, sheetNote, omitted, carried],
   );
   useEffect(() => {
     if (!t || keyRef.current !== workKey) return;
-    if (!(Object.keys(choices).length > 0 || saved || Object.keys(volumes).length > 0 || Object.keys(solvents).length > 0 || Object.keys(omitted).length > 0) && !state.doseWork) return;
+    if (!(Object.keys(choices).length > 0 || saved || Object.keys(volumes).length > 0 || Object.keys(solvents).length > 0 || Object.keys(omitted).length > 0 || Object.keys(writtenNotes({ notes, sheetNote })).length > 0) && !state.doseWork) return;
     setDoseWork(work(saved, savedInputs));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [choices, saved, savedInputs, workKey, volumes, solvents, omitted, carried]);
+  }, [choices, saved, savedInputs, workKey, volumes, solvents, notes, sheetNote, omitted, carried]);
 
   const choose = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [choiceKey(t.id, index)]: value })), [t]);
   const chooseVariant = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [variantKey(t.id, index)]: value })), [t]);
@@ -280,13 +294,14 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     () =>
       base
         .map((q, k) => withSolvent(q as Line & { drug: Drug }, k, chosenSolvents) as Line)
+        .map((q, k) => (notes[k] ? { ...q, observation: notes[k] } : q))
         .map((q, k) => (String(k) in omitted ? { ...q, selected: !omitted[k] } : q))
         .map((q, k) =>
           q.extraAdministrations?.some((x) => `${k}@${x.day}` in omitted)
             ? { ...q, extraAdministrations: q.extraAdministrations.map((x) => (`${k}@${x.day}` in omitted ? { ...x, omitted: omitted[`${k}@${x.day}`] } : x)) }
             : q,
         ),
-    [base, chosenSolvents, omitted],
+    [base, chosenSolvents, notes, omitted],
   );
   const chooseVolume = (k: number, v: number) => setVolumes((m) => ({ ...m, [k]: v }));
   const chooseSolvent = (k: number, v: SolventId) => setSolvents((m) => ({ ...m, [k]: v }));
@@ -426,6 +441,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       displayText: drugNamesInText,
       // intervalul variantei sau al fazei (întreținere la 28/42 de zile; release 2)
       intervalDays: chosenIntervalDays(t, choices) ?? phaseIntervalDays(t),
+      sheetNote,
       replacesDone: replacesDone(),
       // recitite acum: o cură poate fi marcată între timp în programator
       cumulative: plannedCumulative(d, p, shown, cycle, t.id, loadCumulativeContext, localToday()),
@@ -675,7 +691,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 <div>
                   <h4 className={cn("font-medium", off && "line-through text-muted-foreground")}>{name(q)}</h4>
                   <p className="text-sm text-muted-foreground">
-                    {q.pendingChoice ? q.originalDosage : q.drug.dosage} {unitText(q.drug.unit)}
+                    {schemeDoseText(q.pendingChoice ? q.originalDosage : q.drug.dosage, q.drug.unit)}
                     {" • "}
                     {q.drug.route}
                     {q.drug.day && ` • ${clinicalText("days", q.drug.day)}`}
@@ -814,10 +830,10 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 {q.drug.unit === "AUC" ? (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                     <div>
-                      <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză calculată (Calvert)")}</Label>
-                      <p className="font-medium text-lg text-accent">{q.finalDose.toFixed(1)} mg</p>
+                      <Label className="text-muted-foreground">Doză calculată (Calvert)</Label>
+                      <p className="font-medium text-lg">{q.calculatedDose.toFixed(1)} mg</p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        {q.drug.dosage} × (GFR + 25) = {q.finalDose.toFixed(1)} mg
+                        {schemeDoseText(q.drug.dosage, "AUC")} × (GFR + 25) = {q.calculatedDose.toFixed(1)} mg
                       </p>
                     </div>
                     <div>
@@ -841,8 +857,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                       )}
                     </div>
                     <div>
-                      <Label className="text-muted-foreground">{tr("doseCalculator.adjustedDose", "Doză ajustată")}</Label>
-                      {editing && q.reductionPercentage !== 0 ? (
+                      <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză finală")}</Label>
+                      {editing ? (
                         <DecimalInput
                           value={q.finalDose}
                           onValueChange={(v) => edit(k, "finalDose", v)}
@@ -852,7 +868,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           aria-label={tr("doseCalculator.finalDoseAria", "Introduceți doza finală pentru {{drug}}", { drug: name(q) })}
                         />
                       ) : (
-                        <p className="font-medium text-lg">{q.reductionPercentage !== 0 ? `${q.finalDose.toFixed(1)} mg` : "-"}</p>
+                        <p className="font-medium text-lg text-accent">{q.finalDose.toFixed(1)} mg</p>
                       )}
                     </div>
                   </div>
@@ -910,6 +926,23 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                   </>
                 )}
                 <SolventBox q={q} k={k} from={solventFrom(k)} onSolvent={(v) => chooseSolvent(k, v)} onVolume={(v) => chooseVolume(k, v)} />
+                {q.selected !== false && (
+                  <div className="mt-3 text-sm">
+                    <Label htmlFor={`drug-note-${k}`} className="text-muted-foreground">
+                      Observații (opțional, apar pe fișă la acest medicament)
+                    </Label>
+                    <Textarea
+                      id={`drug-note-${k}`}
+                      data-testid={`drug-note-${k}`}
+                      rows={1}
+                      maxLength={400}
+                      className="mt-1 min-h-9 py-1.5 bg-background"
+                      placeholder="ex. reacție anterioară, motivul reducerii dozei"
+                      value={notes[k] ?? ""}
+                      onChange={(e) => setNotes((m) => ({ ...m, [k]: e.target.value }))}
+                    />
+                  </div>
+                )}
                 {Array.isArray(q.extraAdministrations) && q.extraAdministrations.length > 0 && (
                   // Zilele 8/15 de cetuximab: doza de întreținere, cu fișă separată (05.12.2026).
                   <div className="mt-4 rounded-md border border-blue-300 bg-blue-50 p-3 text-sm text-blue-900" data-testid={`extra-days-${k}`}>
@@ -961,6 +994,13 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           })}
         </div>
         {schedulerOption}
+        <div className="rounded-lg border border-blue-200 bg-blue-50/60 p-4">
+          <Label htmlFor="sheet-note" className="text-base font-medium">
+            Observații pe fișa de tratament
+          </Label>
+          <p className="text-sm text-muted-foreground mb-2">Apar în caseta „Observații” de la finalul fișei. Opțional.</p>
+          <Textarea id="sheet-note" data-testid="sheet-note-input" rows={3} maxLength={1500} className="bg-background" value={sheetNote} onChange={(e) => setSheetNote(e.target.value)} />
+        </div>
         <div className="flex flex-col sm:flex-row gap-2 sm:justify-end pt-4 border-t">
           {editButtons}
           <div className="flex items-center gap-2">

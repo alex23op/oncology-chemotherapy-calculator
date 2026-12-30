@@ -517,3 +517,7 @@ Deciziile medicului:
     minimul de 1 mg/mL din fișa medicamentului, semnalat medicului); topotecan 250 mL; 5-FU rapid rămâne „Bolus”.
 17. **Cisplatina** cu volumul de 1000 mL (de la 40 mg/m²): 2 ore la toate schemele. **Nab-paclitaxel:** volum liber (suspensia nu se
     diluează), cu mențiunea spălării liniei cu NaCl 0,9% 250 mL.
+18. **Observațiile medicului** pe fișă, la medicament și generale: text liber, opțional, pe fiecare fișă pe care se află medicamentul.
+    Fac parte din amprenta fișei: schimbate după generare, cer fișă nouă. Rămân doar la corectarea ciclului pe aceeași fișă; după
+    tipărire sau export nu trec la ciclul următor și nu se propun. Procentul reducerii nu apare pe fișă și nu se cere un motiv.
+19. **Carboplatina:** doza finală se scrie direct, ca la celelalte medicamente. Doza Calvert și formula rămân afișate alături.

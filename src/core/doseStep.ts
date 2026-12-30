@@ -60,6 +60,13 @@ function sheetSolvent(q: DrugCalculation): { solvent: string; volume?: number; v
 export const stableJson = (x: unknown): string =>
   JSON.stringify(x, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v));
 
+/** Observațiile scrise la „Calcul doze” (30.12.2026), fără cele goale: la medicamente și cea generală. */
+export function writtenNotes(w: { notes?: Record<string, string>; sheetNote?: string } | null | undefined): { notes?: Record<string, string>; sheetNote?: string } {
+  const notes = Object.fromEntries(Object.entries(w?.notes || {}).map(([k, v]) => [k, String(v ?? "").trim()]).filter(([, v]) => v));
+  const sheetNote = String(w?.sheetNote ?? "").trim();
+  return { ...(Object.keys(notes).length ? { notes } : {}), ...(sheetNote ? { sheetNote } : {}) };
+}
+
 /**
  * Auditul extern C2 (13.12.2026): amprenta datelor din care s-a generat fișa – datele pacientului
  * folosite la doze (aceleași ca la „Calcul doze”) și dozele de la pasul 4 (alegerile, dozele
@@ -86,7 +93,7 @@ export function sheetBasis(pd: any, work: any, support?: any): string {
         }
       : {}),
     key: w.key ?? null,
-    work: { choices: w.choices || {}, saved: w.saved ?? null, volumes: w.volumes || {}, omitted: w.omitted || {}, ...(w.solvents && Object.keys(w.solvents).length ? { solvents: w.solvents } : {}) },
+    work: { choices: w.choices || {}, saved: w.saved ?? null, volumes: w.volumes || {}, omitted: w.omitted || {}, ...(w.solvents && Object.keys(w.solvents).length ? { solvents: w.solvents } : {}), ...writtenNotes(w) },
   });
 }
 
@@ -108,7 +115,9 @@ export function sheetBasisChanged(atGeneration: string | null | undefined, now: 
     const w = b.work || {};
     // solventul și volumul rămân la schimbarea ciclului (29.12.2026): aceleași alegeri nu schimbă fișa
     const kept = (k: "volumes" | "solvents") => !Object.keys(w[k] || {}).length || stableJson(w[k]) === stableJson(a.work?.[k] || {});
-    const empty = !Object.keys(w.choices || {}).length && w.saved == null && kept("volumes") && kept("solvents") && !Object.keys(w.omitted || {}).length;
+    const empty = !Object.keys(w.choices || {}).length && w.saved == null && kept("volumes") && kept("solvents") && !Object.keys(w.omitted || {}).length &&
+      // observațiile rămân și ele la schimbarea ciclului; modificate după generare, cer fișă nouă
+      stableJson(writtenNotes(w)) === stableJson(writtenNotes(a.work));
     return !empty && stableJson(a.work) !== stableJson(b.work);
   } catch {
     return false;
@@ -144,6 +153,23 @@ export function carriedEdits(work: any, workKey: string): CarriedEdits | null {
   const omitted: Record<string, boolean> = Object.fromEntries(Object.entries((work.omitted || {}) as Record<string, boolean>).filter(([, v]) => v));
   if (!edits.length && !extraDays.length && !Object.keys(omitted).length) return null;
   return { cycle: from.slice(from.lastIndexOf("|") + 1), edits, omitted, extraDays };
+}
+
+/**
+ * Ce rămâne când se schimbă doar numărul ciclului (același pacient, aceeași schemă și fază): solventul și
+ * volumul alese (29.12.2026) și observațiile scrise (30.12.2026). După o fișă tipărită sau exportată
+ * (`closed`), ciclul nou pornește fără observații: nu se preiau de la o cură la alta (decizia medicului).
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function sameSeriesWork(work: any, workKey: string): { volumes?: Record<string, number>; solvents?: Record<string, any>; notes?: Record<string, string>; sheetNote?: string } {
+  const from = String(work?.key ?? "");
+  const cut = (k: string) => k.slice(0, k.lastIndexOf("|"));
+  if (!from || cut(from) !== cut(workKey)) return {};
+  return {
+    ...(work.volumes ? { volumes: work.volumes } : {}),
+    ...(work.solvents ? { solvents: work.solvents } : {}),
+    ...(from !== workKey && work.closed ? {} : writtenNotes(work)),
+  };
 }
 
 /** Datele din care s-au calculat dozele salvate; când se schimbă, dozele salvate sunt vechi. */
@@ -259,6 +285,12 @@ export function groupPremedications(antiemetics: PremedItem[], selected: PremedI
   };
 }
 
+/** Observația medicului la un medicament, pe fiecare fișă pe care se află el; lipsă când e goală. */
+const observationOf = (q: DrugCalculation): { observation?: string } => {
+  const t = String((q as { observation?: unknown }).observation ?? "").trim();
+  return t ? { observation: t } : {};
+};
+
 export interface GenerateInput {
   patient: Record<string, any> | null | undefined; // eslint-disable-line @typescript-eslint/no-explicit-any -- stored form data
   /** Liniile calculate acum (pentru „nu există calcule” și dozele nealese). */
@@ -286,6 +318,8 @@ export interface GenerateInput {
   displayName?: (name: string) => string;
   /** Textul notelor de pe fișă, cu numele afișate (implicit, neschimbat). */
   displayText?: (text: string) => string;
+  /** observațiile generale, în caseta „Observații” a fișei (30.12.2026) */
+  sheetNote?: string;
   /** intervalul ciclului ales prin variantă (pembrolizumab 400 mg → 42 de zile) */
   intervalDays?: number | null;
   /** fișa curei deja efectuate pe care fișa nouă o înlocuiește (auditul 2) */
@@ -400,11 +434,12 @@ export function generateSheet(g: GenerateInput): GenerateResult {
           preparationInstructions: q.preparationInstructions,
           administrationDuration: q.administrationDuration || q.drug.administrationDuration,
           ...sheetSolvent(q),
+          ...observationOf(q),
         }))
       : [],
     premedications: groupPremedications(sd.selectedAntiemetics || [], sd.selectedPremedications || []),
     solventGroups: sd.groupedPremedications || { groups: [], individual: [] },
-    clinicalNotes: "",
+    clinicalNotes: String(g.sheetNote ?? "").trim(),
     preparingPharmacist: "",
     verifyingNurse: "",
     bsaCapEnabled: d.bsaCapEnabled,
@@ -551,6 +586,7 @@ function extraSheetsFor(
         administrationDuration: duration,
         // solventul și volumul ca în ziua 1 (paclitaxel 500 mL)
         ...sheetSolvent(q),
+        ...observationOf(q),
       });
       // medicamentele zilei se administrează unul după altul (ziua 15: paclitaxel, apoi cetuximab)
       // perfuzia prelungită (5-FU 24 h la FLOT) continuă pe pompă: nu ține locul în programator
