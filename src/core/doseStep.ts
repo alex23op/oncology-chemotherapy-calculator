@@ -365,7 +365,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   ];
   if (risks.length && !g.confirm(`${risks.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   // Solvent nepotrivit (29.12.2026): cere confirmare, nu blochează
-  const wrongSolvent = [...new Set(given.filter((q) => needsSolvent(q.drug)).map((q) => solventIssue(q.drug.name, lineSolvent(q as Parameters<typeof lineSolvent>[0]).id)).filter(Boolean))];
+  const wrongSolvent = [...new Set(given.filter((q) => needsSolvent(q.drug)).map((q) => solventIssue(q.drug, lineSolvent(q as Parameters<typeof lineSolvent>[0]).id)).filter(Boolean))];
   if (wrongSolvent.length && !g.confirm(`${(g.displayText ?? ((x: string) => x))(wrongSolvent.join(" "))} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};
   // Zilele 8/15 (05.12.2026): o fișă separată pe zi; o zi fără premedicație cere confirmare.

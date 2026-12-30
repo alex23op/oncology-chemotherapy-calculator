@@ -87,7 +87,7 @@ const localToday = () => {
 function SolventBox({ q, k, from, onSolvent, onVolume }: { q: Line; k: number; from?: string; onSolvent: (v: SolventId) => void; onVolume: (v: number) => void }) {
   if (!needsSolvent(q.drug)) return null;
   const s = lineSolvent(q as Parameters<typeof lineSolvent>[0]);
-  const issue = solventIssue(q.drug.name, s.id);
+  const issue = solventIssue(q.drug, s.id);
   const volumes = [...new Set([...SOLVENT_VOLUMES, ...(s.volume ? [s.volume] : [])])].sort((a, b) => a - b);
   return (
     <div className="mt-4 text-sm" data-testid={`solvent-${k}`}>
