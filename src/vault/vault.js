@@ -107,17 +107,41 @@
     showUsageWarning(Math.round(u * 100));
   }
   function scheduleUsage() { if (!usageWarned && !usageTimer) usageTimer = Number(setTimeout(checkUsage, 2000)) || 1; }
+  // Auditul din 29.12.2026: cât timp o cheie nu a putut fi scrisă (spațiu plin), banda roșie rămâne pe ecran;
+  // înainte, doar prima salvare eșuată era anunțată. O scriere reușită încearcă din nou cheile rămase.
+  var failed = new Set();
+  function writeFailed(k) { failed.add(k); showFull(); quota(); }
+  function written(k) {
+    failed.delete(k);
+    if (!failed.size) { hideFull(); quotaWarned = false; return; }
+    var rest = Array.from(failed), i = 0;
+    // pe rând: o reușită reia lista, un eșec trece la cheia următoare
+    if (retrying) return;
+    retrying = true;
+    (function next() {
+      if (i >= rest.length) { retrying = false; if (!failed.size) { hideFull(); quotaWarned = false; } return; }
+      var x = rest[i++];
+      persist(x);
+      chains[x].then(next, next);
+    })();
+  }
+  var retrying = false;
+  // `ver`: a câta modificare locală a cheii; `writing`: scrieri locale încă neajunse în stocare
+  var ver = {}, writing = {};
+  function touched(k) { ver[k] = (ver[k] || 0) + 1; }
   function persist(k) {
     if (!unlocked) return;
+    writing[k] = (writing[k] || 0) + 1;
     var prev = chains[k] || Promise.resolve();
     chains[k] = track(prev.then(function () {
-      if (!mem.has(k)) { REAL.removeItem(PFX + k); return; }
+      if (!mem.has(k)) { REAL.removeItem(PFX + k); written(k); return; }
       var v = mem.get(k);
       return encText(DEK, v, PFX + k).then(function (o) {
         if (mem.get(k) !== v) return;
-        try { REAL.setItem(PFX + k, JSON.stringify(o)); scheduleUsage(); } catch (e) { quota(); }
+        try { REAL.setItem(PFX + k, JSON.stringify(o)); } catch (e) { writeFailed(k); return; }
+        scheduleUsage(); written(k);
       });
-    }).catch(function () {}));
+    }).catch(function () { writeFailed(k); }).then(function () { writing[k]--; }));
   }
   function allKeys() {
     var out = [];
@@ -127,8 +151,8 @@
   }
   var base = {
     getItem: function (k) { k = String(k); if (PLAIN[k]) return REAL.getItem(k); return mem.has(k) ? mem.get(k) : null; },
-    setItem: function (k, v) { k = String(k); v = String(v); if (PLAIN[k]) return REAL.setItem(k, v); mem.set(k, v); persist(k); },
-    removeItem: function (k) { k = String(k); if (PLAIN[k]) return REAL.removeItem(k); mem.delete(k); persist(k); },
+    setItem: function (k, v) { k = String(k); v = String(v); if (PLAIN[k]) return REAL.setItem(k, v); mem.set(k, v); touched(k); persist(k); },
+    removeItem: function (k) { k = String(k); if (PLAIN[k]) return REAL.removeItem(k); mem.delete(k); touched(k); persist(k); },
     clear: function () { allKeys().forEach(function (k) { if (!PLAIN[k]) base.removeItem(k); }); },
     key: function (i) { var a = allKeys(); return i >= 0 && i < a.length ? a[i] : null; },
     get length() { return allKeys().length; }
@@ -164,7 +188,14 @@
     }
     var k = e.key.slice(PFX.length), oldV = mem.has(k) ? mem.get(k) : null;
     if (k === META) return;
+    // o modificare făcută aici, încă nescrisă sau făcută cât se decriptează cealaltă, e mai nouă: ea se scrie ultima
+    // și ajunge și în cealaltă fereastră (înainte se pierdea fără mesaj; auditul din 29.12.2026)
+    if (writing[k] > 0) return;
+    if (failed.has(k)) { persist(k); return; }              // nesalvată aici din lipsă de spațiu: se încearcă din nou
+    if (REAL.getItem(PFX + k) !== e.newValue) return;       // anunț întârziat: între timp s-a scris altceva
+    var at = ver[k] || 0;
     (e.newValue ? decText(DEK, JSON.parse(e.newValue), PFX + k) : Promise.resolve(null)).then(function (nv) {
+      if ((ver[k] || 0) !== at) return;
       if (nv === null) mem.delete(k); else mem.set(k, nv);
       fire(k, oldV, nv);
     }).catch(function () {});
@@ -301,7 +332,8 @@
   // L9 (etapa 5): dreptul de a crea seiful se ia printr-o tranzacție IndexedDB, pe care browserul le
   // aplică pe rând între ferestre (localStorage anunță scrierile celorlalte ferestre cu întârziere).
   // Un drept luat de o creare care n-a reușit expiră după un minut.
-  var claimId = Math.random().toString(36).slice(2);
+  // Partea din `crypto` ține identificatorul unic și când Math.random dă aceleași valori în ambele ferestre (testele).
+  var claimId = Math.random().toString(36).slice(2) + "-" + b64(rnd(12));
   function claimCreation() {
     if (!window.indexedDB) return Promise.resolve(true);
     return new Promise(function (res) {
@@ -485,7 +517,8 @@
     "#oc-lock a{color:hsl(217 89% 42%);font-size:13px;cursor:pointer}#oc-lock .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}" +
     "#oc-bar{position:fixed;left:10px;bottom:10px;z-index:2147482000;display:flex;gap:6px;font-family:system-ui,Arial,sans-serif}#oc-bar button{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid hsl(217 20% 80%);background:#fff;cursor:pointer;color:hsl(215 25% 25%)}" +
     "#oc-warn{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147482500;width:min(640px,94vw);box-sizing:border-box;background:hsl(45 100% 94%);border:2px solid hsl(32 95% 44%);border-radius:10px;padding:12px 14px;font:14px/1.45 system-ui,Arial,sans-serif;color:hsl(25 80% 20%);box-shadow:0 6px 20px rgba(0,0,0,.12)}#oc-warn button{margin-top:8px;padding:6px 12px;border-radius:8px;border:1px solid hsl(32 95% 44%);background:#fff;cursor:pointer}" +
-    "@media print{#oc-bar,#oc-lock,#oc-warn{display:none!important}}";
+    "#oc-full{position:fixed;left:0;right:0;top:0;z-index:2147482600;box-sizing:border-box;background:hsl(0 72% 42%);color:#fff;padding:10px 16px;text-align:center;font:600 14px/1.45 system-ui,Arial,sans-serif}" +
+    "@media print{#oc-bar,#oc-lock,#oc-warn,#oc-full{display:none!important}}";
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
   function showUsageWarning(pct) {
     if (document.getElementById("oc-warn")) return;
@@ -497,6 +530,14 @@
     w.querySelector("button").onclick = function () { w.remove(); };
     document.body.appendChild(w);
   }
+  /** Banda roșie: cât timp există date care nu au putut fi salvate; nu se poate închide. */
+  function showFull() {
+    if (document.getElementById("oc-full")) return;
+    ensureCss();
+    document.body.appendChild(el('<div id="oc-full" role="alert">⚠ Spațiul de stocare este plin: ultimele modificări NU sunt salvate în browser și se pierd la închidere. ' +
+      "Faceți acum un Export (Programări → Export), apoi ștergeți fișele care nu sunt ale curelor efectuate (Programări → Copii de siguranță).</div>"));
+  }
+  function hideFull() { var f = document.getElementById("oc-full"); if (f) f.remove(); }
   var box, cssDone = false;
   function ensureCss() { if (cssDone) return; cssDone = true; var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); }
   function screen(html, bind) {

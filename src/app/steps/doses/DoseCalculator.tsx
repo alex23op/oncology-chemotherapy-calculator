@@ -3,8 +3,8 @@
 // finală, timp de administrare), dozele cumulative, „Salvează dozele” și generarea fișei.
 //
 // Schimbări decise (docs/pas5/PLAN.md):
-// - O15: la medicamentele cu mai multe volume de solvent, volumul se alege aici; verificarea
-//   concentrației și fișa folosesc volumul ales. Implicit rămâne primul volum.
+// - O15, extinsă pe 29.12.2026: la fiecare medicament i.v. se aleg aici tipul de solvent și volumul;
+//   verificarea concentrației și fișa folosesc volumul ales (src/core/solvent.ts).
 // - O12: eticheta pentru cititorul de ecran a câmpului „Doză finală” conține numele medicamentului.
 // - Numele medicamentelor, zilele și duratele se afișează în română (doar afișare; datele rămân),
 //   inclusiv în mesajele alarmelor și în notele renale (decizia din 05.12.2026).
@@ -38,11 +38,13 @@ import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNo
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, carriedEdits, generateSheet, plannedCumulative, stableJson, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
 import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
+import { SOLVENTS, SOLVENT_VOLUMES, hasVolume, lineSolvent, needsSolvent, previousSolvents, solventIssue, withSolvent, type SolventId } from "@/core/solvent";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
-import type { DrugCalculation, Regimen } from "@/core/types";
+import { dmy } from "@/core/appointments";
+import type { Drug, DrugCalculation, Regimen } from "@/core/types";
 import { usePersistence } from "../../state/persistence";
 
-type Line = DrugCalculation & { volumeChosen?: boolean };
+type Line = DrugCalculation & { volumeChosen?: boolean; solventChoice?: SolventId };
 
 export interface DoseCalculatorProps {
   regimen: Regimen | null;
@@ -78,25 +80,57 @@ const localToday = () => {
   return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
 };
 
-/** Volumul de solvent (O15): doar la medicamentele cu mai multe volume posibile. */
-function VolumeChoice({ q, onChange }: { q: Line; onChange: (v: number) => void }) {
-  const vols = q.drug.availableVolumes;
-  if (!Array.isArray(vols) || vols.length < 2) return null;
+/**
+ * Solventul și volumul (decizia medicului, 29.12.2026): tipul precompletat cu cel preferat, volumul din listă.
+ * Volum neales: pe fișă apare „___ mL”. Alegerile de la ultima fișă a pacientului se propun singure.
+ */
+function SolventBox({ q, k, from, onSolvent, onVolume }: { q: Line; k: number; from?: string; onSolvent: (v: SolventId) => void; onVolume: (v: number) => void }) {
+  if (!needsSolvent(q.drug)) return null;
+  const s = lineSolvent(q as Parameters<typeof lineSolvent>[0]);
+  const issue = solventIssue(q.drug.name, s.id);
+  const volumes = [...new Set([...SOLVENT_VOLUMES, ...(s.volume ? [s.volume] : [])])].sort((a, b) => a - b);
   return (
-    <div className="mt-4 flex items-center gap-2 text-sm">
-      <Label className="text-muted-foreground">Volum solvent</Label>
-      <Select value={String(q.selectedVolume)} onValueChange={(v) => onChange(Number(v))}>
-        <SelectTrigger className="h-8 w-32" aria-label={`Volumul de solvent pentru ${name(q)}`} data-testid="dose-volume">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {vols.map((v) => (
-            <SelectItem key={v} value={String(v)}>
-              {v} ml
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+    <div className="mt-4 text-sm" data-testid={`solvent-${k}`}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Label className="text-muted-foreground">Solvent</Label>
+        <Select value={s.id} onValueChange={(v) => onSolvent(v as SolventId)}>
+          <SelectTrigger className="h-8 w-48" aria-label={`Solventul pentru ${name(q)}`} data-testid="dose-solvent">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {SOLVENTS.map((x) => (
+              <SelectItem key={x.id} value={x.id}>
+                {x.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        {hasVolume(s.id) && (
+          <>
+            <Label className="text-muted-foreground">Volum</Label>
+            <Select value={String(s.volume ?? 0)} onValueChange={(v) => onVolume(Number(v))}>
+              <SelectTrigger className={cn("h-8 w-32", s.pending && "border-amber-500")} aria-label={`Volumul de solvent pentru ${name(q)}`} data-testid="dose-volume">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="0">Alegeți</SelectItem>
+                {volumes.map((v) => (
+                  <SelectItem key={v} value={String(v)}>
+                    {v} mL
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </>
+        )}
+      </div>
+      {s.pending && <p className="mt-1 text-xs text-muted-foreground">Volum neales: pe fișă apare „___ mL”.</p>}
+      {from && <p className="mt-1 text-xs text-muted-foreground" data-testid={`solvent-from-${k}`}>{from}</p>}
+      {issue && (
+        <p className="mt-1 text-xs font-semibold text-red-700" role="alert" data-testid={`solvent-warning-${k}`}>
+          ⚠ {drugNamesInText(issue)}
+        </p>
+      )}
     </div>
   );
 }
@@ -122,6 +156,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const [savedInputs, setSavedInputs] = useState<string>(stored?.inputsKey ?? inputsKey);
   // O15: volumele alese, după poziția medicamentului în schemă
   const [volumes, setVolumes] = useState<Record<string, number>>(stored?.volumes ?? {});
+  // tipul de solvent ales, tot după poziție (29.12.2026)
+  const [solvents, setSolvents] = useState<Record<string, SolventId>>(stored?.solvents ?? {});
   // „Nu se administrează” (07.12.2026), după poziția medicamentului în schemă, ca volumele: separat de
   // doze, ca să rămână bifat după „Recalculează” și să nu facă dozele „salvate” (și apoi vechi).
   // valori explicite: true = omis, false = administrat (și când schema îl omite implicit:
@@ -135,8 +171,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const [carried, setCarried] = useState<CarriedEdits | null>(() => (stored?.saved ? null : (stored?.carried ?? carriedEdits(state.doseWork, workKey))));
 
   const computed: Line[] = useMemo(
-    () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s, creatinineMgDl: crMgDl }, choices, cycle) : []),
-    [t, p, n, i, s, choices, cycle, crMgDl],
+    () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s, creatinineMgDl: crMgDl, sex: a }, choices, cycle) : []),
+    [t, p, n, i, s, a, choices, cycle, crMgDl],
   );
 
   const savedRef = useRef(saved);
@@ -170,12 +206,16 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   // Alt pacient, altă schemă sau alt ciclu: se încarcă dozele salvate pentru acestea (sau nimic).
   useEffect(() => {
     if (keyRef.current === workKey) return;
+    // același pacient, aceeași schemă și fază, alt ciclu: solventul și volumul alese rămân (29.12.2026)
+    const cut = (x: string) => x.slice(0, x.lastIndexOf("|"));
+    const sameSeries = cut(keyRef.current) === cut(workKey);
     keyRef.current = workKey;
     const w = storedWorkFor(state.doseWork, workKey, legacyKey, drugNames);
     setChoices(w?.choices ?? {});
     setSaved(w?.saved ?? null);
     setSavedInputs(w?.inputsKey ?? inputsKey);
-    setVolumes(w?.volumes ?? {});
+    setVolumes((v) => w?.volumes ?? (sameSeries ? v : {}));
+    setSolvents((v) => w?.solvents ?? (sameSeries ? v : {}));
     setOmittedMap(w?.omitted ?? {});
     setEditing(false);
     setCarried(w?.saved ? null : (w?.carried ?? carriedEdits(state.doseWork, workKey)));
@@ -203,20 +243,33 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       choices,
       saved: sv,
       ...(Object.keys(volumes).length ? { volumes } : {}),
+      ...(Object.keys(solvents).length ? { solvents } : {}),
       ...(Object.keys(omitted).length ? { omitted } : {}),
       ...(carried ? { carried } : {}),
     }),
-    [workKey, choices, volumes, omitted, carried],
+    [workKey, choices, volumes, solvents, omitted, carried],
   );
   useEffect(() => {
     if (!t || keyRef.current !== workKey) return;
-    if (!(Object.keys(choices).length > 0 || saved || Object.keys(volumes).length > 0 || Object.keys(omitted).length > 0) && !state.doseWork) return;
+    if (!(Object.keys(choices).length > 0 || saved || Object.keys(volumes).length > 0 || Object.keys(solvents).length > 0 || Object.keys(omitted).length > 0) && !state.doseWork) return;
     setDoseWork(work(saved, savedInputs));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [choices, saved, savedInputs, workKey, volumes, omitted, carried]);
+  }, [choices, saved, savedInputs, workKey, volumes, solvents, omitted, carried]);
 
   const choose = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [choiceKey(t.id, index)]: value })), [t]);
   const chooseVariant = useCallback((index: number, value: number) => t && setChoices((c) => ({ ...c, [variantKey(t.id, index)]: value })), [t]);
+
+  // Solventul și volumul (29.12.2026): ce a ales medicul acum, altfel ce a ales la ultima fișă a pacientului
+  const previous = useMemo(() => {
+    try {
+      return previousSolvents(loadSheets(), { fullName: d?.fullName, cnp: d?.cnp }, t);
+    } catch {
+      return { solvents: {}, volumes: {} } as ReturnType<typeof previousSolvents>;
+    }
+    // `cycle`: fișa ciclului dinainte poate fi salvată între timp
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [d?.fullName, d?.cnp, t, cycle]);
+  const chosenSolvents = useMemo(() => ({ solvents: { ...previous.solvents, ...solvents }, volumes: { ...previous.volumes, ...volumes } }), [previous, solvents, volumes]);
 
   // Liniile afișate: în editare, ciorna; altfel cele salvate sau cele calculate. Volumul ales
   // (O15) se aplică peste ele.
@@ -224,16 +277,21 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const shown: Line[] = useMemo(
     () =>
       base
-        .map((q, k) => (volumes[k] !== undefined && volumes[k] !== q.selectedVolume ? { ...q, selectedVolume: volumes[k], volumeChosen: true } : volumes[k] !== undefined ? { ...q, volumeChosen: true } : q))
+        .map((q, k) => withSolvent(q as Line & { drug: Drug }, k, chosenSolvents) as Line)
         .map((q, k) => (String(k) in omitted ? { ...q, selected: !omitted[k] } : q))
         .map((q, k) =>
           q.extraAdministrations?.some((x) => `${k}@${x.day}` in omitted)
             ? { ...q, extraAdministrations: q.extraAdministrations.map((x) => (`${k}@${x.day}` in omitted ? { ...x, omitted: omitted[`${k}@${x.day}`] } : x)) }
             : q,
         ),
-    [base, volumes, omitted],
+    [base, chosenSolvents, omitted],
   );
   const chooseVolume = (k: number, v: number) => setVolumes((m) => ({ ...m, [k]: v }));
+  const chooseSolvent = (k: number, v: SolventId) => setSolvents((m) => ({ ...m, [k]: v }));
+  const solventFrom = (k: number) =>
+    previous.from && !(k in volumes) && !(k in solvents) && (k in previous.solvents || k in previous.volumes)
+      ? `Ca pe fișa anterioară (ciclul ${previous.from.cycle}${previous.from.date ? `, ${dmy(previous.from.date)}` : ""}).`
+      : undefined;
   // o doză de ales nu blochează fișa dacă medicamentul nu se administrează
   const pending = computed.filter((q, k) => q.pendingChoice && shown[k]?.selected !== false);
 
@@ -814,7 +872,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 )}
                   </>
                 )}
-                <VolumeChoice q={q} onChange={(v) => chooseVolume(k, v)} />
+                <SolventBox q={q} k={k} from={solventFrom(k)} onSolvent={(v) => chooseSolvent(k, v)} onVolume={(v) => chooseVolume(k, v)} />
                 {Array.isArray(q.extraAdministrations) && q.extraAdministrations.length > 0 && (
                   // Zilele 8/15 de cetuximab: doza de întreținere, cu fișă separată (05.12.2026).
                   <div className="mt-4 rounded-md border border-blue-300 bg-blue-50 p-3 text-sm text-blue-900" data-testid={`extra-days-${k}`}>

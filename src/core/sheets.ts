@@ -1,7 +1,8 @@
 // Saved treatment sheets (storage key onco_sheets_v1): building the record, saving with
 // de-duplication, matching a sheet to an appointment, pruning. Used by the calculator and the scheduler.
 import { cumulativeKey } from "./cumulative";
-import { patientIdentity } from "./patient";
+import { SHEETS_DEL, recordChanges } from "./deletions";
+import { differentCnp, patientIdentity } from "./patient";
 import { nameKey, nameKeySorted, toIsoDay } from "./text";
 import type { Appointment, SheetRecord } from "./types";
 
@@ -51,6 +52,12 @@ export function daysApart(a: unknown, b: unknown): number | null {
   const y = dayNo(b);
   return x === null || y === null ? null : Math.abs(x - y);
 }
+/** Zilele de la `a` la `b` (negativ dacă `b` e înainte), sau null când o dată lipsește. */
+const signedDays = (a: unknown, b: unknown): number | null => {
+  const x = dayNo(a);
+  const y = dayNo(b);
+  return x === null || y === null ? null : y - x;
+};
 /**
  * Auditul 2 (23.12.2026): două fișe cu același pacient, aceeași schemă și același ciclu sunt ale
  * aceleiași cure doar dacă datele lor sunt la cel mult atâtea zile. Altfel e o cură veche (schema
@@ -99,6 +106,31 @@ export function sheetDate(s: Pick<SheetRecord, "treatmentDate" | "savedAt">): st
   return Number(s.savedAt) > 0 && !Number.isNaN(t.getTime()) ? localDay(t) : "";
 }
 
+const cumulativeDrugs = (s: SheetRecord) => (s.drugs || []).filter((d) => d.dose > 0 && cumulativeKey(d.name));
+
+/**
+ * Fișele altor zile ale aceleiași cure cu medicamente cumulative care NU sunt pe fișa zilei 1 (doxorubicina
+ * din MVAC, dată doar în ziua 2; 29.12.2026). Medicamentele de pe fișa zilei 1 nu intră: ea numără deja
+ * toate administrările lor din ciclu. Câte o fișă pe zi (ultima), doar cu medicamentele de adunat.
+ */
+export function otherDaySheets(sheets: SheetRecord[], s: SheetRecord): SheetRecord[] {
+  if ((Number(s.day) || 1) > 1) return [];
+  const covered = new Set(cumulativeDrugs(s).map((d) => cumulativeKey(d.name)));
+  const start = sheetDate(s);
+  const byDay = new Map<number, SheetRecord>();
+  for (const x of sheets) {
+    const day = Number(x.day) || 1;
+    if (day < 2 || x.regimenId !== s.regimenId || x.cycle !== s.cycle || !samePatient(x, s)) continue;
+    const drugs = cumulativeDrugs(x).filter((d) => !covered.has(cumulativeKey(d.name)));
+    if (!drugs.length) continue;
+    const gap = signedDays(start, sheetDate(x));
+    if (gap !== null && Math.abs(gap - (day - 1)) > SAME_CURE_DAYS) continue; // altă cură (schema reluată)
+    const cur = byDay.get(day);
+    if (!cur || x.savedAt > cur.savedAt) byDay.set(day, { ...x, drugs });
+  }
+  return [...byDay.values()];
+}
+
 /** Celelalte fișe (ziua 1) legate de aceeași programare, la peste 10 zile de fișa ei; vezi `matchSheet`. */
 export function otherBoundSheets(sheets: SheetRecord[], a: Pick<Appointment, "id">, used: SheetRecord | null): SheetRecord[] {
   return used ? sheets.filter((s) => s.apptId === a.id && s.id !== used.id && (Number(s.day) || 1) === (Number(used.day) || 1) && !sameCureDate(sheetDate(s), sheetDate(used))) : [];
@@ -116,10 +148,12 @@ export function unmarkedSheetIds(sheets: SheetRecord[], appts: unknown, now = Da
   for (const s of sheets) {
     const date = sheetDate(s);
     if (done.has(s.id) || (Number(s.day) || 1) > 1 || !date || !(date < today)) continue;
-    if (!(s.drugs || []).some((d) => d.dose > 0 && cumulativeKey(d.name))) continue;
+    const other = otherDaySheets(sheets, s);
+    if (!cumulativeDrugs(s).length && !other.length) continue;
     const a = s.apptId ? byId.get(s.apptId) : undefined;
     if (a && (a.st === "anulat" || a.st === "amanat" || !sameCureDate(a.da, date))) continue;
     out.add(s.id);
+    for (const x of other) out.add(x.id);
   }
   return out;
 }
@@ -138,7 +172,10 @@ export function doneSheetIds(sheets: SheetRecord[], appts: unknown, o: { far?: b
     if (!a || typeof a !== "object" || !isDoneCure(a)) continue;
     const s = matchSheet(sheets, a);
     // fișa altei cure (`far`, auditul 2) nu e a acesteia
-    if (s && (!s.far || o.far)) out.add(s.id);
+    if (!s || (s.far && !o.far)) continue;
+    out.add(s.id);
+    // și fișa altei zile, când doar ea are medicamentul cumulativ (MVAC, ziua 2)
+    if (!s.mismatch) for (const x of otherDaySheets(sheets, s)) out.add(x.id);
   }
   return out;
 }
@@ -176,7 +213,7 @@ export function capSheets(list: SheetRecord[], max: number, keep: ReadonlySet<st
  */
 export function matchSheet(
   sheets: SheetRecord[],
-  a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number; da?: string },
+  a: Pick<Appointment, "id" | "cod" | "cn" | "pid" | "prot"> & { zi?: number; da?: string; cnp?: string },
   o: { legacy?: boolean } = {},
 ): (SheetRecord & { mismatch?: true; weak?: true; far?: true; moved?: true }) | null {
   const latest = (l: SheetRecord[]) => l.slice().sort((x, y) => y.savedAt - x.savedAt)[0] || null;
@@ -192,12 +229,15 @@ export function matchSheet(
     const digits = String(a.cod || "").replace(/\D/g, "");
     // `moved`: programarea a fost mutată mult după data fișei (dozele trebuie reconfirmate)
     const s = o.legacy || sameCureDate(byAppt.treatmentDate, a.da) ? byAppt : { ...byAppt, moved: true as const };
+    // programarea ține și CNP-ul (30.12.2026): fișa unui omonim nu e a acestui pacient
+    if (!o.legacy && differentCnp(a.cnp, byAppt.cnp)) return { ...s, mismatch: true };
     return nameKeySorted(byAppt.fullName) === nameKeySorted(a.cod) || ((!!digits || o.legacy) && digits === String(byAppt.cnp || "")) ? s : { ...s, mismatch: true };
   }
   if (!a.cn) return null;
   const candidates = sheets.filter(
       (s) =>
         nameKey(s.fullName) === nameKey(a.cod) &&
+        (!!o.legacy || !differentCnp(a.cnp, s.cnp)) &&
         s.cycle === a.cn &&
         (Number(s.day) || 1) === (Number(a.zi) || 1) && // ziua din ciclu (05.12.2026)
         (a.pid ? s.regimenId === a.pid : !!a.prot && nameKey(s.regimenName) === nameKey(a.prot)),
@@ -222,6 +262,8 @@ export function pruneSheets(days: number, storage: Store = localStorage, now = D
   const all = loadSheets(storage);
   const done = doneSheetIds(all, appts, { far: true }); // la ștergere se păstrează și cele nesigure
   const keep = all.filter((s) => done.has(s.id) || (days > 0 && now - s.savedAt < days * 864e5));
+  const kept = new Set(keep.map((s) => s.id));
+  recordChanges(SHEETS_DEL, { removed: all.filter((s) => !kept.has(s.id)).map((s) => s.id) }, storage, now);
   storage.setItem(SHEETS_KEY, JSON.stringify(keep));
   return keep.length;
 }
@@ -240,6 +282,8 @@ export interface SheetSource {
     solvent?: string;
     selectedVolume?: number;
     volume?: number;
+    volumePending?: boolean;
+    solventChosen?: boolean;
     administrationDuration?: string;
   }[];
   premedications?: Record<string, unknown>;
@@ -282,6 +326,9 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
       day: l.day || "",
       solvent: l.solvent || "",
       volume: l.selectedVolume ?? l.volume,
+      // volum neales („___ mL” și pe lista pentru farmacie); solvent ales de medic, propus la ciclul următor
+      ...(l.volumePending ? { volumePending: true } : {}),
+      ...(l.solventChosen ? { solventChosen: true } : {}),
       duration: l.administrationDuration || "",
     })),
     premeds,
@@ -339,6 +386,9 @@ export function createSheetSaver() {
     const next = upsertSheet(others, rec, MAX_SHEETS, new Set([...doneSheetIds(others, storedAppts(storage)), ...unmarked]));
     const kept = new Set(next.map((x) => x.id));
     gen?.set(day, { id: rec.id, who, displaced: others.filter((x) => !kept.has(x.id) && (sameSlot(x, rec) || (!!apptId && x.apptId === apptId))) });
+    // fișa înlocuită (sau mutată la alt ciclu) nu mai revine din fișierul de date; cele puse la loc rămân. Fișele
+    // scoase doar de limita de fișe nu se marchează.
+    recordChanges(SHEETS_DEL, { removed: all.filter((x) => !kept.has(x.id) && (sameSlot(x, rec) || (!!apptId && x.apptId === apptId) || x.id === before?.id)).map((x) => x.id), restored: [...kept] }, storage, now);
     storage.setItem(SHEETS_KEY, JSON.stringify(next));
     return rec;
   };
@@ -366,15 +416,22 @@ export function removeStaleDaySheets(
 ): number[] {
   const me = { fullName: String(p.fullName || ""), cnp: p.cnp };
   const removed: number[] = [];
+  const ids: string[] = [];
   const all = loadSheets(storage);
   // C1: fișa unei cure efectuate (zilele 8/15 incluse) nu se scoate
   const done = doneSheetIds(all, storedAppts(storage));
   const list = all.filter((s) => {
     const day = Number(s.day) || 1;
     const stale = day > 1 && !done.has(s.id) && samePatient(s, me) && s.regimenId === regimenId && s.cycle === cycle && !keepDays.includes(day) && !(s.apptId && keepAppt(s.apptId));
-    if (stale) removed.push(day);
+    if (stale) {
+      removed.push(day);
+      ids.push(s.id);
+    }
     return !stale;
   });
-  if (removed.length) storage.setItem(SHEETS_KEY, JSON.stringify(list));
+  if (removed.length) {
+    recordChanges(SHEETS_DEL, { removed: ids }, storage);
+    storage.setItem(SHEETS_KEY, JSON.stringify(list));
+  }
   return removed;
 }

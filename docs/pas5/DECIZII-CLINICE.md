@@ -470,3 +470,35 @@ Deciziile medicului:
   olaparib 300 mg de două ori pe zi (DUO-E). `hn-pembro-periop`: cisplatină 100 mg/m², confirmată de medic (29.12.2026).
 - **Olaparib, avertisment renal** (29.12.2026): 31–50 mL/min: 200 mg de două ori pe zi; la 30 sau mai puțin: nerecomandat (RCP Lynparza, 4.2).
   Doar avertisment, doza nu se modifică.
+
+## Auditul codului și modificările cerute (29.12.2026)
+
+1. **MVAC la 14 zile (`gu-ddmvac`), doza cumulativă:** doxorubicina, dată doar în ziua 2, nu intra în total, pentru că se
+   citeau doar fișele zilei 1. Acum cura zilei 1 marcată „efectuat” adună și medicamentele cumulative aflate doar pe fișele
+   altor zile (30 mg/m² pe ciclu); o vizită anulată sau amânată nu se adună. Curele nemarcate apar în avertisment, iar
+   fișele acestor zile nu se mai șterg la curățare. O doză trecută manual ca „anterioară” pentru aceste cure trebuie ștearsă.
+2. **Solventul și volumul la „Calcul doze”** (înlocuiește O15): la fiecare medicament i.v., tipul (NaCl 0,9%, glucoză 5%, bolus,
+   pompă elastomerică, fără solvent) și volumul (50/100/250/500/1000 mL). Tipul e precompletat cu cel de până acum;
+   volumul, doar când schema are unul singur. Neales: „___ mL”, fără întrebare. Zilele 8/15 le iau pe cele din ziua 1.
+   Ce alege medicul se propune la ciclurile următoare (de pe ultima fișă a pacientului, cu aceeași schemă).
+3. **5-FU în perfuzie de cel puțin 22 h** (22–120 h): pompă elastomerică, la toate schemele; textul „infuzor” devine „pompă
+   elastomerică”. Administrările „bolus”/„push” (și 5-FU în 2–5 minute) sunt precompletate „Bolus”.
+4. **Solvenți nepotriviți** (`solvent-rules.json`): lista după RCP, confirmată de medic la 30.12.2026 și activă:
+   avertisment și confirmare la generare, fără blocare. Lurbinectedina: doar NaCl 0,9% (decizia medicului). Leucovorin:
+   ambii solvenți permiși, implicit NaCl 0,9%, și la FOLFOXIRI.
+5. **Lista de scheme:** fără etichetele de stadiu (neoadjuvant, adjuvant, metastatic, avansat, întreținere) și linie de tratament;
+   stadiul dispare și din numele a 13 scheme. Descrierile rămân. Schemele identice se unesc: mFOLFOX6 (12 cicluri; ascunse
+   `gi-colorectal-001`, `-002`), AC-T (`ac-t-neoadj`; ascunsă `ac-t-adj`), Dose-Dense AC-T (`dose-dense-ac-t-neoadj`; ascunsă
+   `dose-dense-ac-t-adj`). Cele ascunse rămân în date (`replacedBy`), pentru fișe, programări și pacienții aflați pe ele.
+6. **Căutarea schemelor:** în fiecare categorie și în toate odată (nume, medicamente, descriere, subcategorie).
+7. **Ștergerile** (`src/core/deletions.ts`): fișele și pacienții șterși, înlocuiți sau mutați lasă un marcaj (id-ul fișei sau amprenta
+   pacientului, fără CNP, și momentul), scris și în fișierul de date (`XS`, `XQ`). La combinare nu mai revin, în afară de fișele
+   curelor efectuate (C1). Importul și copiile restaurate pun la loc ce conțin. Marcajele se țin 400 de zile.
+8. **Omonimii:** programările propuse din calculator țin CNP-ul (`cnp`). Două CNP-uri valide și diferite înseamnă pacienți diferiți la
+   propuneri, la legarea fișei și la dozele cumulative. O programare veche, fără CNP, la un nume cu mai mulți pacienți e a
+   pacientului doar dacă fișa legată de ea o spune. Lista „De programat / de verificat” grupează în continuare după nume.
+9. **Ritmul fazelor:** „Toate ciclurile” și scadența ciclului următor folosesc intervalul fazei (întreținere la 14, 28 sau 42 de zile).
+10. **CNP invalid** la generarea fișei: confirmare, nu blocare (decizia medicului).
+11. **Carboplatina la creatinină sub 0,7 mg/dL:** când clearance-ul măsurat e plafonat la 300 mL/min, cel la 0,7 mg/dL se
+    recalculează cu Cockcroft-Gault din datele pacientului. Rămâne doar orientativ.
+12. **Doza de încărcare după primul ciclu** al schemei sau al fazei: avertisment, fără blocare (poate fi o reluare după pauză).

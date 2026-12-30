@@ -52,6 +52,52 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Solventul și volumul (30.12.2026)
+- La „Calcul doze”, fiecare medicament i.v. are două liste: solventul (precompletat cu cel preferat) și volumul
+  (50, 100, 250, 500 sau 1000 mL). Volumul e completat doar când schema are unul clar; altfel îl alegeți.
+- Pe fișă, în Word și pe lista pentru farmacie apar împreună, de exemplu „Glucoză 5% 500 mL”. Un volum
+  neales apare „___ mL”, de completat de mână.
+- La ciclul următor al aceluiași pacient, cu aceeași schemă, se propune ce ați ales la ultima fișă.
+- Solvent nepotrivit: apare un avertisment și aplicația întreabă înainte să genereze fișa. Nu blochează.
+  Nu în NaCl: oxaliplatina, trastuzumab deruxtecan, doxorubicina lipozomală. Nu în glucoză: trastuzumab,
+  pertuzumab, T-DM1, bevacizumab, ramucirumab, cisplatina, lurbinectedina.
+- 5-FU în perfuzie lungă (22–120 de ore) este pe pompă elastomerică; 5-FU rapid, „Bolus”. Se pot schimba.
+
+Lista de scheme și căutarea (30.12.2026)
+- Căutarea de sus găsește și scheme, din toate categoriile: scrieți „folfox” sau „carbo pembro”. Fiecare categorie are
+  și caseta ei. Contează toate cuvintele, în orice ordine; diacriticele nu sunt necesare.
+- Etichetele neoadjuvant, adjuvant, metastatic și linia de tratament au dispărut; descrierile rămân.
+- Schemele identice apar o singură dată: mFOLFOX6 (12 cicluri), AC-T și Dose-Dense AC-T. La 6 cicluri neoadjuvante
+  de mFOLFOX6, propunerile de după ultimul ciclu se anulează în programator. Pacienții aflați pe FOLFOX
+  (Neoadjuvant sau Adjuvant) și pe variantele AC-T o continuă normal.
+
+Programatorul (30.12.2026)
+- Fișele și pacienții șterși rămân șterși: nu mai revin din fișierul de date sau de pe alt calculator cu
+  versiunea nouă. „Șterge fișele” le scoate și din fișierul de date. Fișele curelor efectuate se păstrează în
+  continuare. Importul și copiile restaurate pun la loc ce conțin. Un calculator cu versiunea veche le poate
+  readuce: actualizați-le pe toate.
+- Doi pacienți cu același nume: programările noi țin și CNP-ul, iar cardul îl arată. Propunerile, fișele și
+  dozele cumulative nu se mai amestecă. Programările vechi, fără CNP, rămân după nume.
+- „Toate ciclurile”: la schemele cu întreținere în alt ritm, ciclurile ei se propun la 28 sau 42 de zile.
+- „Folosește fișierul” păstrează întâi programările din browser ca o copie automată.
+- Programările cu o dată sau o oră imposibilă dintr-un fișier sunt ignorate, cu mesaj.
+
+Seiful (30.12.2026)
+- Dacă browserul nu mai are loc, o bandă roșie rămâne sus pe ecran până când ultimele modificări sunt salvate.
+  Faceți un Export și ștergeți fișele care nu sunt ale curelor efectuate. Până atunci nu închideți fereastra.
+- Cu aplicația deschisă în două ferestre, o modificare făcută într-una nu mai dispare când salvează cealaltă.
+  Nu lucrați totuși în ambele la aceeași listă: rămâne ultima salvare.
+
+Fișa și dozele (30.12.2026)
+- CNP invalid: aplicația întreabă înainte să genereze fișa. Nu blochează (pacienți fără CNP românesc).
+- Carboplatină, creatinină sub 0,7 mg/dL: doza orientativă din avertisment ieșea prea mică atunci când clearance-ul
+  calculat depășea 300 mL/min. Doza de pe fișă nu era afectată.
+- Doza de încărcare aleasă după primul ciclu: apare un avertisment. Doza nu se modifică.
+
+Doza cumulativă la MVAC (29.12.2026)
+- MVAC la 14 zile: doxorubicina (ziua 2) intră acum în doza cumulativă, și la curele deja efectuate. Dacă
+  ați trecut-o manual ca doză anterioară, ștergeți acea doză din „Doze cumulative”, altfel se adună de două ori.
+
 Avertismente noi (27.12.2026)
 - La generarea fișei, aplicația cere confirmare când un medicament este contraindicat renal sau când doza
   cumulativă trece de limită. Medicul poate continua.
@@ -168,7 +214,7 @@ Verificarea schemelor, partea 2 (09.12.2026)
 Verificarea schemelor (07.12.2026, partea 1)
 - 117 scheme corectate după verificarea medicului: doze, unități, intervale, diluții, durate,
   note, descrieri și ordinea medicamentelor pe fișă. Carboplatina în 60 de minute peste tot; la 5-FU
-  în 46 de ore fișa scrie „doza totală, infuzor”. Dozele zilnice (cisplatina și etopozidul din BEP/EP,
+  în 46 de ore fișa scrie „doza totală, pompă elastomerică”. Dozele zilnice (cisplatina și etopozidul din BEP/EP,
   etopozidul din schemele de cancer pulmonar cu celule mici și din EMA-CO, ifosfamida din VeIP, 5-FU și
   leucovorinul din schema Mayo) apar în mg/m²/zi.
 - Buton „Fișă nouă” (sus și la „Revizuire & Print”): după confirmare golește pacientul, schema,

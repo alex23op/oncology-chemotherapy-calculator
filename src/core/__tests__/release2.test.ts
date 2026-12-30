@@ -80,7 +80,7 @@ describe("fazele", () => {
     const X = calculateRegimen(t, PT, {}, 5);
     const r = gen(t, X, 5);
     expect(r.ok).toBe(true);
-    expect(sheetViews(r.sheet)[0].regimenLine).toBe("AC-T (Neoadjuvant) · Faza 2 din 2: Paclitaxel (ciclurile 5–8)");
+    expect(sheetViews(r.sheet)[0].regimenLine).toBe("AC-T · Faza 2 din 2: Paclitaxel (ciclurile 5–8)");
   });
   it("dozele salvate înainte de faze: păstrate în faza 1 doar pentru medicamentele fazei", () => {
     const line = (name: string) => ({ drug: { name }, finalDose: 1 });
@@ -219,7 +219,7 @@ describe("schemele ascunse și cele noi", () => {
   it("dublurile și indicațiile retrase sunt ascunse; rămân în date", () => {
     const hidden = [...REG.values()].filter((r) => r.hidden).map((r) => r.id).sort();
     expect(hidden).toEqual(
-      ["00689a", "esmo-ovarian-004", "lung-alectinib-alk", "lung-capmatinib-met", "lung-osimertinib-egfr", "lung-pembrolizumab-mono", "lung-sotorasib-krasg12c", "nccn-gu-003"].sort(),
+      ["00689a", "ac-t-adj", "dose-dense-ac-t-adj", "esmo-ovarian-004", "gi-colorectal-001", "gi-colorectal-002", "lung-alectinib-alk", "lung-capmatinib-met", "lung-osimertinib-egfr", "lung-pembrolizumab-mono", "lung-sotorasib-krasg12c", "nccn-gu-003"].sort(),
     );
     for (const id of hidden) {
       const to = reg(id).replacedBy as string | undefined;

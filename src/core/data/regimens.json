@@ -6,8 +6,8 @@
     "regimens": [
       {
         "id": "ac-t-neoadj",
-        "name": "AC-T (Neoadjuvant)",
-        "description": "Doxorubicin/Cyclophosphamide followed by Paclitaxel",
+        "name": "AC-T",
+        "description": "Doxorubicină + ciclofosfamidă × 4, apoi paclitaxel × 4; neoadjuvant sau adjuvant",
         "category": "neoadjuvant",
         "cycleLength": 21,
         "premedications": [
@@ -104,11 +104,12 @@
               2
             ]
           }
-        ]
+        ],
+        "formerName": "AC-T (Neoadjuvant)"
       },
       {
         "id": "breast-kn522-neoadj",
-        "name": "Pembrolizumab + Chemotherapy (Neoadjuvant TNBC, KEYNOTE-522)",
+        "name": "Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522)",
         "description": "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)",
         "category": "neoadjuvant",
         "lineOfTherapy": "first-line",
@@ -292,12 +293,13 @@
             ],
             "note": "Pembrolizumab 200 mg la 21 de zile, cel mult 9 cicluri"
           }
-        ]
+        ],
+        "formerName": "Pembrolizumab + Chemotherapy (Neoadjuvant TNBC, KEYNOTE-522)"
       },
       {
         "id": "dose-dense-ac-t-neoadj",
-        "name": "Dose-Dense AC-T (Neoadjuvant)",
-        "description": "Dose-dense doxorubicin/cyclophosphamide followed by paclitaxel",
+        "name": "Dose-Dense AC-T",
+        "description": "AC × 4, apoi paclitaxel × 4, la 14 zile, cu G-CSF; neoadjuvant sau adjuvant",
         "category": "neoadjuvant",
         "drugs": [
           {
@@ -368,11 +370,12 @@
             ]
           }
         ],
-        "cycleLength": 14
+        "cycleLength": 14,
+        "formerName": "Dose-Dense AC-T (Neoadjuvant)"
       },
       {
         "id": "tcap-neoadj",
-        "name": "TCAP (Neoadjuvant)",
+        "name": "TCAP",
         "description": "Paclitaxel săptămânal + carboplatină (CALGB 40603), urmat de AC dose-dense; fără bevacizumab",
         "category": "neoadjuvant",
         "drugs": [
@@ -410,11 +413,12 @@
         ],
         "schedule": "Weekly paclitaxel x 12 weeks, carboplatin q3wk x 4 cycles",
         "cycles": 4,
-        "cycleLength": 21
+        "cycleLength": 21,
+        "formerName": "TCAP (Neoadjuvant)"
       },
       {
         "id": "tcap-bev-neoadj",
-        "name": "TCAP + Bevacizumab (Neoadjuvant)",
+        "name": "TCAP + Bevacizumab",
         "description": "Paclitaxel săptămânal + carboplatină, cu bevacizumab (CALGB 40603, brațul cu bevacizumab); urmat de AC dose-dense",
         "category": "neoadjuvant",
         "drugs": [
@@ -467,7 +471,8 @@
         ],
         "schedule": "Weekly paclitaxel x 12 weeks, carboplatin q3wk x 4 cycles",
         "cycles": 4,
-        "cycleLength": 21
+        "cycleLength": 21,
+        "formerName": "TCAP + Bevacizumab (Neoadjuvant)"
       },
       {
         "id": "ac-t-adj",
@@ -532,11 +537,13 @@
             ]
           }
         ],
-        "cycleLength": 21
+        "cycleLength": 21,
+        "hidden": true,
+        "replacedBy": "ac-t-neoadj"
       },
       {
         "id": "tc-adj",
-        "name": "TC (Adjuvant)",
+        "name": "TC",
         "description": "Docetaxel/Cyclophosphamide",
         "category": "adjuvant",
         "drugs": [
@@ -569,7 +576,8 @@
           }
         ],
         "schedule": "Every 3 weeks",
-        "cycles": 4
+        "cycles": 4,
+        "formerName": "TC (Adjuvant)"
       },
       {
         "id": "dose-dense-ac-t-adj",
@@ -645,7 +653,9 @@
             ]
           }
         ],
-        "cycleLength": 14
+        "cycleLength": 14,
+        "hidden": true,
+        "replacedBy": "dose-dense-ac-t-neoadj"
       },
       {
         "id": "paclitaxel-weekly-met",
@@ -792,7 +802,7 @@
       },
       {
         "id": "breast-ribociclib-ai-adj",
-        "name": "Ribociclib + AI (Adjuvant)",
+        "name": "Ribociclib + AI",
         "description": "Ribociclib with aromatase inhibitor for high-risk HR+/HER2- early breast cancer",
         "category": "adjuvant",
         "lineOfTherapy": "first-line",
@@ -876,7 +886,8 @@
         "responseRates": {
           "overall": 85,
           "progressionFreeSurvival": "Not reached (3-year iDFS: 90.4%)"
-        }
+        },
+        "formerName": "Ribociclib + AI (Adjuvant)"
       },
       {
         "id": "breast-sacituzumab-govitecan-tnbc",
@@ -1056,7 +1067,7 @@
       },
       {
         "id": "breast-tcph-adj",
-        "name": "TCPH (Neoadjuvant HER2+)",
+        "name": "TCPH (HER2+)",
         "description": "Docetaxel, Carboplatin, Trastuzumab, Pertuzumab for adjuvant HER2+ breast cancer",
         "category": "adjuvant",
         "lineOfTherapy": "first-line",
@@ -1160,11 +1171,12 @@
         "responseRates": {
           "overall": 85,
           "progressionFreeSurvival": "Not reached at 5 years"
-        }
+        },
+        "formerName": "TCPH (Neoadjuvant HER2+)"
       },
       {
         "id": "breast-thp-met",
-        "name": "Docetaxel + Trastuzumab + Pertuzumab (Metastatic HER2+)",
+        "name": "Docetaxel + Trastuzumab + Pertuzumab (HER2+)",
         "description": "Cancer mamar HER2+ metastatic sau recidivat local nerezecabil, fără tratament anti-HER2 sau chimioterapie anterioară pentru boala metastatică (CLEOPATRA, NCCP 00204)",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -1269,11 +1281,12 @@
             ],
             "note": "La 21 de zile, până la progresie sau toxicitate"
           }
-        ]
+        ],
+        "formerName": "Docetaxel + Trastuzumab + Pertuzumab (Metastatic HER2+)"
       },
       {
         "id": "breast-tdm1-met",
-        "name": "T-DM1 (Metastatic HER2+)",
+        "name": "T-DM1 (HER2+)",
         "description": "Trastuzumab emtansine for HER2+ metastatic breast cancer",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
@@ -1326,7 +1339,8 @@
         "responseRates": {
           "overall": 44,
           "progressionFreeSurvival": "9.6 months"
-        }
+        },
+        "formerName": "T-DM1 (Metastatic HER2+)"
       },
       {
         "id": "breast-palbociclib-fulv",
@@ -1912,7 +1926,7 @@
       },
       {
         "id": "nccn-lung-adj-001",
-        "name": "Atezolizumab (Adjuvant)",
+        "name": "Atezolizumab",
         "subtype": "NSCLC",
         "description": "Post-surgery adjuvant for stage II-IIIA, PD-L1 ≥1%, IMpower010 (NCCN 3.2025)",
         "category": "adjuvant",
@@ -1928,11 +1942,12 @@
           }
         ],
         "schedule": "Every 21 days",
-        "cycles": 16
+        "cycles": 16,
+        "formerName": "Atezolizumab (Adjuvant)"
       },
       {
         "id": "nccn-lung-adj-002",
-        "name": "Pembrolizumab (Adjuvant)",
+        "name": "Pembrolizumab",
         "subtype": "NSCLC",
         "description": "Post-surgery adjuvant for stage IB-IIIA, PEARLS/KEYNOTE-091 (NCCN 3.2025)",
         "category": "adjuvant",
@@ -1949,7 +1964,8 @@
           }
         ],
         "schedule": "Every 21 days",
-        "cycles": 18
+        "cycles": 18,
+        "formerName": "Pembrolizumab (Adjuvant)"
       },
       {
         "id": "nccn-lung-met-001",
@@ -2461,7 +2477,7 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%"
+            "dilution": "500 mL NaCl"
           }
         ],
         "schedule": "Every 21 days",
@@ -2506,7 +2522,7 @@
             "route": "IV",
             "day": "Day 1",
             "administrationDuration": "60 min",
-            "dilution": "500 mL Glu 5%",
+            "dilution": "500 mL NaCl",
             "notes": "Cu profilaxie primară G-CSF (IMforte, RCP UE)"
           }
         ]
@@ -8317,7 +8333,7 @@
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Antimetabolite",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion, DPD testing recommended"
           }
         ],
@@ -8355,7 +8371,9 @@
             "isRequired": true,
             "isStandard": true
           }
-        ]
+        ],
+        "hidden": true,
+        "replacedBy": "gi-colorectal-003"
       },
       {
         "id": "gi-colorectal-002",
@@ -8421,7 +8439,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion"
           }
         ],
@@ -8431,7 +8449,9 @@
             1,
             2
           ]
-        }
+        },
+        "hidden": true,
+        "replacedBy": "gi-colorectal-003"
       },
       {
         "id": "gi-colorectal-003",
@@ -8439,7 +8459,7 @@
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
-        "description": "Colorectal metastatic first-line (HSE/NCCP, NCCN 3.2025)",
+        "description": "Cancer colorectal: metastatic, linia 1; adjuvant în cancerul de colon stadiul III (12 cicluri); neoadjuvant în cancerul rectal local avansat (6 cicluri) (HSE/NCCP, NCCN 3.2025)",
         "schedule": "q14d",
         "cycles": 12,
         "drugs": [
@@ -8496,7 +8516,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion, DPD testing recommended"
           }
         ],
@@ -8576,7 +8596,7 @@
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
             "mechanismOfAction": "Antimetabolite",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion"
           }
         ],
@@ -8740,7 +8760,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion, no bolus"
           }
         ]
@@ -8797,7 +8817,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion"
           },
           {
@@ -8860,7 +8880,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Panitumumab",
@@ -8930,7 +8950,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Cetuximab",
@@ -9192,7 +9212,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Bevacizumab",
@@ -9250,7 +9270,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Cetuximab",
@@ -9329,7 +9349,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Panitumumab",
@@ -9401,7 +9421,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
         ],
         "biomarkerRequirements": [
@@ -9822,7 +9842,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Perfuzie continuă"
           }
         ],
@@ -9890,13 +9910,13 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
         ]
       },
       {
         "id": "gi-pancreas-mfolfirinox-adj",
-        "name": "Modified FOLFIRINOX (Adjuvant)",
+        "name": "Modified FOLFIRINOX",
         "subtype": "Pancreatic",
         "category": "adjuvant",
         "description": "Adenocarcinom ductal pancreatic, adjuvant după rezecție (NCCP 00515)",
@@ -9940,10 +9960,11 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "No bolus"
           }
-        ]
+        ],
+        "formerName": "Modified FOLFIRINOX (Adjuvant)"
       },
       {
         "id": "gi-011",
@@ -9988,7 +10009,7 @@
             "unit": "mg/m²",
             "route": "IV",
             "day": "Days 1-3",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Perfuzie continuă"
           }
         ]
@@ -10332,7 +10353,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Ziv-aflibercept",
@@ -10391,7 +10412,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Ramucirumab",
@@ -10461,7 +10482,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
         ],
         "eligibilityCriteria": {
@@ -10523,7 +10544,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)",
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "No bolus"
           }
         ]
@@ -10585,7 +10606,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Bevacizumab",
@@ -10640,7 +10661,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
-            "dilution": "250 mL Glu 5%",
+            "dilution": "250 mL NaCl sau Glu 5%",
             "notes": "Odată cu oxaliplatina (conector Y)"
           },
           {
@@ -10650,7 +10671,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "48 h (doza totală, infuzor)",
+            "administrationDuration": "48 h (doza totală, pompă elastomerică)",
             "notes": "Fără bolus; echivalent 1600 mg/m²/zi"
           }
         ]
@@ -10707,7 +10728,7 @@
             "day": "Day 1",
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
-            "dilution": "250 mL Glu 5%",
+            "dilution": "250 mL NaCl sau Glu 5%",
             "notes": "Odată cu oxaliplatina (conector Y)"
           },
           {
@@ -10717,7 +10738,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "48 h (doza totală, infuzor)",
+            "administrationDuration": "48 h (doza totală, pompă elastomerică)",
             "notes": "Fără bolus; echivalent 1600 mg/m²/zi"
           }
         ]
@@ -10879,7 +10900,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
         ]
       },
@@ -10950,7 +10971,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Bevacizumab",
@@ -12207,7 +12228,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Cetuximab",
@@ -12297,7 +12318,7 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "administrationDuration": "46 h (doza totală, infuzor)"
+            "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           },
           {
             "name": "Panitumumab",

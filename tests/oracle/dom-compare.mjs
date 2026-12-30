@@ -69,7 +69,7 @@ async function openCancer(pg, cancerOriginal) {
 async function chooseRegimen(pg, cancerOriginal, name) {
   await step(pg, "2.");
   await openCancer(pg, cancerOriginal);
-  await pg.locator(`xpath=//h4[normalize-space(text())="${name}"]/ancestor::div[contains(@class,"p-3")][1]//button[normalize-space()="Calculează dozele"]`).first().click();
+  await pg.locator(`xpath=//h4[normalize-space(text())="${name}" or normalize-space(text())="${name.replace(/ \((Neoa|A)djuvant\)$/, "")}"]/ancestor::div[contains(@class,"p-3")][1]//button[normalize-space()="Calculează dozele"]`).first().click();
   await pg.waitForTimeout(800);
 }
 async function addPev(pg, solventLabel, meds) {
@@ -337,7 +337,8 @@ function applyAccepted(name, lines) {
 // O15: alegerea volumului de solvent (nouă) nu există în versiunea actuală; se scoate din
 // ecranul nou înainte de comparație (testată separat).
 function withoutVolumeChoice(lines) {
-  return withoutBlock(lines, /^\s*div\.flex\.gap-2\.items-center\.mt-4\.text-sm/, '"Volum solvent"');
+  // extinsă la toate medicamentele i.v., cu tipul de solvent (29.12.2026)
+  return withoutBlock(lines, /data-testid="solvent-\d+"/, '"Solvent"');
 }
 // Schemele schimbate prin decizia medicului (regimen-changes.json, 05.12.2026): cardurile lor din
 // lista de scheme se scot de pe ambele părți; conținutul nou e verificat în

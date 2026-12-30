@@ -71,6 +71,8 @@ function accepted(x, renal = false) {
       if (/^\d{13}-[a-z0-9]{5}$/.test(v)) return v.slice(0, 14) + "*";
       // id-ul programării propuse: „c” + ceas + 4 caractere aleatoare
       if (/^c[a-z0-9]{8}[a-z0-9]{4}$/.test(v) && key === "id") return v.slice(0, 9) + "*";
+      // numele schemelor redenumite prin decizie (30.12.2026: fără stadiu)
+      if (key === "regimenName" || key === "lastRegimenName") return RENAMES.find(([a]) => a === v + " [")?.[1].slice(0, -2) ?? v;
       if (key === "prot") return RENAMES.reduce((t, [a, b]) => (t.startsWith(a) ? b + t.slice(a.length) : t), v);
       return v;
     }
@@ -85,6 +87,8 @@ const roToast = (s) => Object.entries(DRUGS).reduce((t, [en, ro]) => t.replace(n
 void CLIN;
 
 const PEV_U01 = ["Ondansetron 8 mg", "Dexametazonă 8 mg"];
+import { applyExpected } from "./solvent-expect.mjs";
+const REG_DRUGS = new Map(JSON.parse(fs.readFileSync(new URL("../../src/core/data/regimens.json", import.meta.url), "utf8")).flatMap((x) => x.regimens).map((r) => [r.id, r.drugs]));
 let failures = 0;
 const check = (name, ok, detail = "") => {
   console.log(`${ok ? "ok   " : "EȘEC "} ${name}${ok ? "" : "  " + detail}`);
@@ -255,6 +259,10 @@ for (const f of files) {
   const vOk = (store.appts || []).every((a) => !a || a.v === 1);
   check(`${c.id}: versiunea programărilor (M7)`, vOk, JSON.stringify((store.appts || []).map((a) => a && a.v)));
   if (vOk && Array.isArray(store.appts)) store.appts = store.appts.map((a) => (a ? (({ v, ...r }) => (void v, r))(a) : a));
+  // programarea ține și CNP-ul pacientului (30.12.2026, omonimi); se verifică și se scoate
+  const cnp = store.sheets?.[0]?.cnp;
+  check(`${c.id}: CNP-ul programărilor`, (store.appts || []).every((a) => !a || a.cnp === cnp), JSON.stringify((store.appts || []).map((a) => a?.cnp)));
+  if (Array.isArray(store.appts)) store.appts = store.appts.map((a) => (a ? (({ cnp: _c, ...r }) => (void _c, r))(a) : a));
   // fără solvent la administrarea orală sau i.m. (decizia din 14.12.2026; și s.c.): așa se așteaptă acum
   const NO_SOLV = /^\s*(po|p\.o\.|oral|im|i\.m\.|sc|s\.c\.|sq)\s*$/i;
   const noSolvent = (list) => (Array.isArray(list) ? list.forEach((d) => d && NO_SOLV.test(String(d.route || "")) && "solvent" in d && (d.solvent = "")) : undefined);
@@ -262,6 +270,14 @@ for (const f of files) {
   noSolvent(g.storage.form?.doseData?.calculations);
   noSolvent(g.storage.form?.doseData?.treatmentData?.calculatedDrugs);
   for (const x of g.storage.form?.doseData?.treatmentData?.extraSheets || []) noSolvent(x?.calculatedDrugs);
+  // solventul și volumul de pe fișă (decizia din 29.12.2026): valorile așteptate, scrise independent
+  const full = [...(g.storage.form?.doseData?.treatmentData?.calculatedDrugs || [])];
+  // (aplicația rulează cu schema veche a cazului, mai puțin la schemele pe faze; vezi appWith)
+  const usedReg = g.storage.form?.regimenData?.selectedRegimen ?? g.seed.reg;
+  const regDrugs = appWith(usedReg, `${c.id}-s`) === FILE ? REG_DRUGS.get(usedReg.id) || [] : usedReg.drugs;
+  const src = (d) => regDrugs.find((x) => x.name === d.name && (`${x.dosage} ${x.unit}` === (d.schemeDose || `${d.dosage} ${d.unit}`))) || regDrugs.find((x) => x.name === d.name) || d;
+  for (const sh of g.storage.sheets || []) for (const d of sh?.drugs || []) applyExpected(d, src(d));
+  for (const d of [...full, ...(g.storage.form?.doseData?.calculations || [])]) applyExpected(d, src(d));
   // sărbătorile legale (auditul 2, 23.12.2026): propunerea trece de Crăciun și de Anul Nou
   for (const a of g.storage.appts || []) if (a) a.da = { "2026-12-25": "2026-12-28", "2027-01-01": "2027-01-04" }[a.da] || a.da;
   for (const h of g.storage.hist || []) if (h?.a) h.a = h.a.replace("25.12.2026", "28.12.2026").replace("01.01.2027", "04.01.2027");

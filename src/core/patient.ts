@@ -202,6 +202,13 @@ export function validatePatientSafe(
 
 // ---- CNP ----------------------------------------------------------------------------------
 
+/** Două CNP-uri valide și diferite: sigur alți pacienți, chiar cu același nume. */
+export function differentCnp(a: unknown, b: unknown): boolean {
+  const x = String(a || "").replace(/\D/g, "");
+  const y = String(b || "").replace(/\D/g, "");
+  return x !== y && validateCnp(x).isValid && validateCnp(y).isValid;
+}
+
 /** Digits only, at most 13. */
 export function sanitizeCnp(s: string | null | undefined): string {
   return s ? s.replace(/\D/g, "").slice(0, 13) : "";

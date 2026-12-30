@@ -4,7 +4,18 @@ Cele mai noi sunt primele. Versiunile rescrise se identifică după dată; aplic
 Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITESTE-MA.txt), iar deciziile medicale, cu sursele lor,
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
+## 30.12.2026
+- Solvent și volum la „Calcul doze”, la fiecare medicament i.v.: tipul precompletat (NaCl 0,9%, glucoză 5%, bolus, pompă elastomerică, fără solvent) și volumul din listă (50–1000 mL). Apar pe fișă, în Word, pe fișele zilelor 8/15 și pe lista pentru farmacie; volumul neales apare „___ mL”. Alegerea se propune la ciclurile următoare.
+- Solvent nepotrivit (de exemplu oxaliplatină în NaCl): avertisment și confirmare la generarea fișei; lista e confirmată de medic. Lurbinectedina doar în NaCl 0,9%; leucovorin la FOLFOXIRI: implicit NaCl, glucoza permisă.
+- Lista de scheme: fără etichetele de stadiu și linie de tratament, nici în nume. Schemele identice au fost unite: mFOLFOX6, AC-T, Dose-Dense AC-T; pacienții aflați pe o variantă ascunsă o continuă.
+- Căutare de scheme în fiecare categorie și în toate odată, după nume, medicamente și descriere, fără diacritice.
+- Programator: fișele și pacienții șterși nu mai revin din fișierul de date; omonimii se deosebesc după CNP; „Toate ciclurile” ține ritmul întreținerii; „Folosește fișierul” face întâi o copie; datele imposibile sunt refuzate.
+- Seif: o bandă roșie rămâne pe ecran cât timp ultimele modificări nu încap în browser; o modificare făcută într-o fereastră nu mai dispare când salvează cealaltă.
+- Fișa cere confirmare la un CNP invalid. Carboplatina: doza orientativă la creatinină foarte mică se calculează corect. Avertisment la doza de încărcare aleasă după primul ciclu.
+- 5-FU în perfuzie de cel puțin 22 h: pompă elastomerică; textul „infuzor” a fost înlocuit.
+
 ## 29.12.2026
+- MVAC la 14 zile: doxorubicina din ziua 2 intră în doza cumulativă, și la curele deja efectuate.
 - Teste și CI: `test:scheduler` și `test:dom` își construiesc singure harness-ul oracolului; CI rulează și testele din browser. Aplicația nu se schimbă.
 - Olaparib: avertisment renal după RCP Lynparza (31–50 mL/min: 200 mg de două ori pe zi; 30 sau mai puțin: nerecomandat). Doza nu se modifică.
 - Schemă nouă, endometru pMMR: durvalumab + chimioterapie, apoi durvalumab + olaparib (DUO-E).

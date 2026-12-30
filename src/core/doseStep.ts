@@ -6,8 +6,9 @@ import { cumulativeFor, cumulativeKey, type CumulativeContext } from "./cumulati
 import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
-import { creatinineMgDl, patientIdentity, validatePatientSafe, weightKg } from "./patient";
+import { cnpMessage, creatinineMgDl, patientIdentity, validateCnp, validatePatientSafe, weightKg } from "./patient";
 import { formatDate } from "./sheetView";
+import { NO_SOLVENT_ROUTE, lineSolvent, needsSolvent, solventIssue } from "./solvent";
 import type { DrugCalculation, Regimen } from "./types";
 
 /** BSA-ul folosit la doze: limitat la 2 m² când limita e activă. */
@@ -43,13 +44,16 @@ export function doseWorkKey(patient: { cnp?: string; fullName?: string; cycleNum
   return `${patientIdentity(patient)}|${regimenId ?? ""}|${cycle}`;
 }
 
-/** Fără solvent pe fișă la administrarea orală, intramusculară sau subcutanată (deciziile medicului, 14.12.2026). */
-export const NO_SOLVENT_ROUTE = /^\s*(po|p\.o\.|oral|im|i\.m\.|sc|s\.c\.|sq)\s*$/i;
+export { NO_SOLVENT_ROUTE };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function sheetSolvent(q: any): string {
-  if (NO_SOLVENT_ROUTE.test(String(q?.drug?.route || ""))) return "";
-  return q.selectedSolventType || q.solvent || "Normal Saline 0.9%";
+/**
+ * Solventul și volumul de pe fișă (29.12.2026): alegerea medicului sau cele ale schemei. `volumePending`: volum
+ * neales, pe fișă „___ mL”. `solventChosen`: ales de medic, deci propus la ciclul următor.
+ */
+function sheetSolvent(q: DrugCalculation): { solvent: string; volume?: number; volumePending?: true; solventChosen?: true } {
+  if (!needsSolvent(q.drug)) return { solvent: "", volume: undefined };
+  const s = lineSolvent(q as Parameters<typeof lineSolvent>[0]);
+  return { solvent: s.value, volume: s.volume, ...(s.pending ? { volumePending: true as const } : {}), ...(q.solventChoice || q.volumeChosen ? { solventChosen: true as const } : {}) };
 }
 
 /** JSON cu cheile sortate, pentru comparații care nu depind de ordinea câmpurilor. */
@@ -82,7 +86,7 @@ export function sheetBasis(pd: any, work: any, support?: any): string {
         }
       : {}),
     key: w.key ?? null,
-    work: { choices: w.choices || {}, saved: w.saved ?? null, volumes: w.volumes || {}, omitted: w.omitted || {} },
+    work: { choices: w.choices || {}, saved: w.saved ?? null, volumes: w.volumes || {}, omitted: w.omitted || {}, ...(w.solvents && Object.keys(w.solvents).length ? { solvents: w.solvents } : {}) },
   });
 }
 
@@ -102,7 +106,9 @@ export function sheetBasisChanged(atGeneration: string | null | undefined, now: 
     // altă cheie (de obicei alt ciclu): pasul 4 doar redeschis, fără nimic ales sau salvat, nu
     // schimbă fișa; dozele alese sau salvate pentru noul ciclu trebuie să fie aceleași
     const w = b.work || {};
-    const empty = !Object.keys(w.choices || {}).length && w.saved == null && !Object.keys(w.volumes || {}).length && !Object.keys(w.omitted || {}).length;
+    // solventul și volumul rămân la schimbarea ciclului (29.12.2026): aceleași alegeri nu schimbă fișa
+    const kept = (k: "volumes" | "solvents") => !Object.keys(w[k] || {}).length || stableJson(w[k]) === stableJson(a.work?.[k] || {});
+    const empty = !Object.keys(w.choices || {}).length && w.saved == null && kept("volumes") && kept("solvents") && !Object.keys(w.omitted || {}).length;
     return !empty && stableJson(a.work) !== stableJson(b.work);
   } catch {
     return false;
@@ -331,6 +337,10 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     ...extraLines.filter(({ q }) => finalDoseAlert(q, cx)).map(({ q, x }) => `${dn(q.drug.name)} (ziua ${x.day})`),
   ];
   // H1, H3, H5 (auditul terț, 06.12.2026): avertismentele grave ale datelor pacientului cer confirmare
+  // CNP invalid (decizia medicului, 30.12.2026): confirmare, nu blocare – pacienții fără CNP românesc există
+  const cnp = validateCnp(d.cnp);
+  if (cnp.isValid === false && !g.confirm(`${cnpMessage(cnp.reason).replace(/^Vă rugăm să introduceți un CNP valid de 13 cifre$/, "CNP-ul nu are 13 cifre")} (${d.cnp}). Dozele cumulative se leagă de CNP. Dacă pacientul nu are CNP românesc, puteți continua. Generezi totuși fișa?`))
+    return { ok: false, cancelled: true };
   if (pv.critical?.length && !g.confirm(`${pv.critical.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const wrongVariant = (g.shown || []).filter((q) => q.selected !== false && q.variantWarning).map((q) => `${dn(q.drug.name)}: ${q.variantWarning}`);
   // Auditul 2 (23.12.2026): cura cu acest ciclu e deja efectuată; fișa ei intră în dozele cumulative
@@ -354,6 +364,9 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     ...(g.cumulative?.overWithUnmarked || []).map((r) => `Cu dozele curelor trecute nemarcate „efectuat”, ${r.label} ajunge la ${r.total} ${r.u} și depășește limita de ${r.limit}.`),
   ];
   if (risks.length && !g.confirm(`${risks.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
+  // Solvent nepotrivit (29.12.2026): cere confirmare, nu blochează
+  const wrongSolvent = [...new Set(given.filter((q) => needsSolvent(q.drug)).map((q) => solventIssue(q.drug.name, lineSolvent(q as Parameters<typeof lineSolvent>[0]).id)).filter(Boolean))];
+  if (wrongSolvent.length && !g.confirm(`${(g.displayText ?? ((x: string) => x))(wrongSolvent.join(" "))} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const sd = g.supportiveData || {};
   // Zilele 8/15 (05.12.2026): o fișă separată pe zi; o zi fără premedicație cere confirmare.
   const extra = extraSheetsFor(g.shown || [], sd, g.displayText, cx);
@@ -386,10 +399,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
           adjustmentNotes: ((n) => (n && g.displayText ? g.displayText(n) : n))(sheetNote(q, cx)),
           preparationInstructions: q.preparationInstructions,
           administrationDuration: q.administrationDuration || q.drug.administrationDuration,
-          solvent: sheetSolvent(q),
-          // Volumul pe fișă: singurul volum al schemei; la mai multe volume, doar cel ales explicit
-          // la „Calcul doze” (O15). Fără alegere, ca acum: nu se tipărește.
-          volume: sheetVolume(q),
+          ...sheetSolvent(q),
         }))
       : [],
     premedications: groupPremedications(sd.selectedAntiemetics || [], sd.selectedPremedications || []),
@@ -456,14 +466,6 @@ export interface ExtraSheet {
 
 const hasPremed = (x: ExtraSheet) =>
   Object.values(x.premedications).some((l) => Array.isArray(l) && l.length > 0) || x.solventGroups.groups.length > 0 || x.solventGroups.individual.length > 0;
-
-/** Volumul pe fișă: singurul volum al schemei; la mai multe volume, cel ales explicit (O15) sau primul, dacă schema o cere. */
-function sheetVolume(q: DrugCalculation): number | undefined {
-  const v = q.drug.availableVolumes;
-  if (!Array.isArray(v)) return undefined;
-  if (v.length === 1) return v[0];
-  return (q.volumeChosen || q.drug.printDefaultVolume) && v.length > 1 ? q.selectedVolume : undefined;
-}
 
 /** Minutele administrării de întreținere din textul duratei („60 minutes (maintenance)”), altfel 60. */
 export function maintenanceMinutes(text: unknown): number {
@@ -547,12 +549,11 @@ function extraSheetsFor(
         finalDose: x.finalDose,
         adjustmentNotes: notes && displayText ? displayText(notes) : notes,
         administrationDuration: duration,
-        solvent: sheetSolvent(q),
-        // volumul ca în ziua 1 (paclitaxel 500 mL)
-        volume: sheetVolume(q),
+        // solventul și volumul ca în ziua 1 (paclitaxel 500 mL)
+        ...sheetSolvent(q),
       });
       // medicamentele zilei se administrează unul după altul (ziua 15: paclitaxel, apoi cetuximab)
-      // perfuzia prelungită (5-FU 24 h la FLOT) continuă pe infuzor: nu ține locul în programator
+      // perfuzia prelungită (5-FU 24 h la FLOT) continuă pe pompă: nu ține locul în programator
       const min = maintenanceMinutes(duration);
       e.visitMinutes += min >= 12 * 60 ? 0 : min;
       e.drugNames.push(displayText ? displayText(q.drug.name) : q.drug.name);

@@ -1,0 +1,66 @@
+{
+  "active": true,
+  "_comment": "Solvenți nepotriviți: avertisment și confirmare, fără blocare. Lista a fost confirmată de medic la 30.12.2026.",
+  "drugs": {
+    "Oxaliplatin": {
+      "not": [
+        "ns"
+      ],
+      "source": "RCP oxaliplatină: doar glucoză 5%"
+    },
+    "Trastuzumab deruxtecan": {
+      "not": [
+        "ns"
+      ],
+      "source": "RCP Enhertu: doar glucoză 5%"
+    },
+    "Pegylated Liposomal Doxorubicin": {
+      "not": [
+        "ns"
+      ],
+      "source": "RCP Caelyx: doar glucoză 5%, alt solvent poate precipita"
+    },
+    "Trastuzumab": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP Herceptin: glucoza agregă proteina"
+    },
+    "Pertuzumab": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP Perjeta: instabil în glucoză 5%"
+    },
+    "Trastuzumab emtansine (T-DM1)": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP Kadcyla: nu în glucoză 5%"
+    },
+    "Bevacizumab": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP bevacizumab: nu în glucoză"
+    },
+    "Ramucirumab": {
+      "not": [
+        "d5w"
+      ],
+      "source": "Cyramza: doar NaCl 0,9%, nu în glucoză"
+    },
+    "Cisplatin": {
+      "not": [
+        "d5w"
+      ],
+      "source": "RCP cisplatină: diluare în NaCl 0,9%"
+    },
+    "Lurbinectedin": {
+      "not": [
+        "d5w"
+      ],
+      "source": "decizia medicului: doar NaCl 0,9%"
+    }
+  }
+}

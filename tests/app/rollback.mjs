@@ -49,7 +49,7 @@ try {
   await step(pg, "2.");
   await pg.locator("main .border.rounded-lg.p-4").nth(0).locator("button").first().click();
   await pg.waitForTimeout(500);
-  await pg.locator(`xpath=//h4[normalize-space(text())="AC-T (Neoadjuvant)"]/ancestor::div[contains(@class,"p-3")][1]//button[normalize-space()="Calculează dozele"]`).first().click();
+  await pg.locator(`xpath=//h4[normalize-space(text())="AC-T"]/ancestor::div[contains(@class,"p-3")][1]//button[normalize-space()="Calculează dozele"]`).first().click();
   await pg.waitForTimeout(800);
   await step(pg, "4.");
   await pg.getByRole("button", { name: "Generează fișa tratament" }).click();

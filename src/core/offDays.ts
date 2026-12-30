@@ -7,12 +7,12 @@ import type { Drug } from "./types";
 
 type DayDrug = Pick<Drug, "name" | "day" | "route"> & { extraDays?: number[]; administrationDuration?: string };
 
-/** Zilele în care se vine la administrare: „Days 1-3” → 1, 2, 3. Fără medicația orală și fără infuzorul de 46–48 h. */
+/** Zilele în care se vine la administrare: „Days 1-3” → 1, 2, 3. Fără medicația orală și fără pompa de 46–48 h. */
 export function visitDaysOf(d: DayDrug): number[] {
   if (/^\s*(po|p\.o\.|oral)/i.test(String(d.route || ""))) return [];
   const out = new Set<number>(d.extraDays || []);
   const m = /^\s*(?:days?|zilele|ziua)?\s*(\d[\d\s,–-]*)/i.exec(String(d.day || ""));
-  const pump = /infuzor/i.test(String(d.administrationDuration || ""));
+  const pump = /infuzor|elastomeric/i.test(String(d.administrationDuration || ""));
   for (const part of (m?.[1] || "").split(",")) {
     const [a, b] = part.split(/[-–]/).map((x) => parseInt(x, 10));
     if (!(a >= 1)) continue;

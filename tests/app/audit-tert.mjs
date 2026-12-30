@@ -140,7 +140,7 @@ const checks = {
     check("H1: avertismentul dispare cu valoarea corectă", (await pg.getByTestId("patient-critical").count()) === 0);
     await pg.locator("#bsaCapEnabled").click();
     await pg.waitForTimeout(500);
-    await chooseRegimen(pg, BREAST, "AC-T (Neoadjuvant)");
+    await chooseRegimen(pg, BREAST, "AC-T");
     await step(pg, "4.");
     await pg.getByRole("button", { name: "Generează fișa tratament" }).click();
     await pg.waitForTimeout(1500);

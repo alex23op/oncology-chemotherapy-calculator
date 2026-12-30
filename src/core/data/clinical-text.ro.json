@@ -113,11 +113,11 @@
     "120 min": "120 min",
     "2 ore": "2 ore",
     "IM injection": "Injecție i.m.",
-    "46 h (doza totală, infuzor)": "46 h (doza totală, infuzor)",
+    "46 h (doza totală, pompă elastomerică)": "46 h (doza totală, pompă elastomerică)",
     "24 h, din ziua 1": "24 h, din ziua 1",
     "≥ 2 h (ritm crescut treptat)": "≥ 2 h (ritm crescut treptat)",
     "Bolus": "Bolus",
-    "48 h (doza totală, infuzor)": "48 h (doza totală, infuzor)",
+    "48 h (doza totală, pompă elastomerică)": "48 h (doza totală, pompă elastomerică)",
     "24 h infusion": "Perfuzie de 24 de ore",
     "Bolus IV": "Bolus IV"
   },
@@ -156,7 +156,7 @@
     "NaCl 0,9% 250 mL": "NaCl 0,9% 250 mL",
     "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)": "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)",
     "50 mL NaCl": "NaCl 0,9% 50 mL",
-    "250 mL Glu 5%": "Glucoză 5% 250 mL"
+    "250 mL NaCl sau Glu 5%": "NaCl 0,9% sau glucoză 5% 250 mL"
   },
   "categories": {
     "Solid Tumor": "Tumori solide",
@@ -727,6 +727,9 @@
     "Carcinom scuamos rezecabil, local avansat, PD-L1 CPS ≥1: 2 cicluri înainte de operație, 15 după (KEYNOTE-689)": "Carcinom scuamos rezecabil, local avansat, PD-L1 CPS ≥1: 2 cicluri înainte de operație, 15 după (KEYNOTE-689)",
     "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00483, RCP Opdivo)": "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00483, RCP Opdivo)",
     "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00484)": "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00484)",
-    "Cancer endometrial avansat sau recidivat, pMMR, linia 1 (DUO-E)": "Cancer endometrial avansat sau recidivat, pMMR, linia 1 (DUO-E)"
+    "Cancer endometrial avansat sau recidivat, pMMR, linia 1 (DUO-E)": "Cancer endometrial avansat sau recidivat, pMMR, linia 1 (DUO-E)",
+    "Doxorubicină + ciclofosfamidă × 4, apoi paclitaxel × 4; neoadjuvant sau adjuvant": "Doxorubicină + ciclofosfamidă × 4, apoi paclitaxel × 4; neoadjuvant sau adjuvant",
+    "AC × 4, apoi paclitaxel × 4, la 14 zile, cu G-CSF; neoadjuvant sau adjuvant": "AC × 4, apoi paclitaxel × 4, la 14 zile, cu G-CSF; neoadjuvant sau adjuvant",
+    "Cancer colorectal: metastatic, linia 1; adjuvant în cancerul de colon stadiul III (12 cicluri); neoadjuvant în cancerul rectal local avansat (6 cicluri) (HSE/NCCP, NCCN 3.2025)": "Cancer colorectal: metastatic, linia 1; adjuvant în cancerul de colon stadiul III (12 cicluri); neoadjuvant în cancerul rectal local avansat (6 cicluri) (HSE/NCCP, NCCN 3.2025)"
   }
 }

@@ -1,3 +1,4 @@
+import { solventText } from "../sheetView";
 import { describe, expect, it } from "vitest";
 import { originalCancerTypes } from "../data";
 import { calculateRegimen } from "../dose";
@@ -112,7 +113,20 @@ describe("dose step equals the oracle", () => {
         for (const d of want.calculatedDrugs) if (NO_SOLVENT_ROUTE.test(String(d.route || ""))) d.solvent = "";
         noSolvent++;
       }
-      diff(plain(r.ok ? r.sheet : null), want, `${c.label} sheet`, errors);
+      // volumul solventului apare mereu pe fișă sau e marcat „neales” (29.12.2026; vezi solvent-29-12.test.ts)
+      const got = plain(r.ok ? r.sheet : null) as any;
+      if (got?.calculatedDrugs && want) {
+        want = clone(want);
+        for (const [k, d] of got.calculatedDrugs.entries()) {
+          expect(!!d.volume || !!d.volumePending || !d.solvent || /^(Bolus|Pomp)/.test(d.solvent)).toBe(true);
+          for (const y of [d, want.calculatedDrugs[k]]) for (const f of ["volume", "volumePending"]) if (y) delete y[f];
+          // 5-FU: bolus sau pompă elastomerică (29.12.2026); aceeași scriere a solventului („D5W” = „Glucoză 5%”)
+          const w = want.calculatedDrugs[k];
+          if (w?.name === "5-Fluorouracil" && w.solvent === "Normal Saline 0.9%") w.solvent = /^2-5/.test(w.administrationDuration) ? "Bolus" : "Pompă elastomerică";
+          for (const y of [d, w]) if (y) y.solvent = solventText(y.solvent);
+        }
+      }
+      diff(got, want, `${c.label} sheet`, errors);
     }
     expect(errors).toEqual([]);
     expect(omitted).toBeGreaterThan(0);

@@ -1,10 +1,10 @@
 // Cumulative doses (anthracyclines, oxaliplatin, bleomycin, mitomycin): done + prior + planned,
 // against lifetime limits. One implementation for the calculator and the scheduler (H9).
 import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
-import { cleanSheet, matchSheet, sameCureDate, sheetDate } from "./sheets";
+import { cleanSheet, matchSheet, otherDaySheets, sameCureDate, sheetDate } from "./sheets";
 import { dmy } from "./appointments";
 import { administrationsPerCycle, nameKey, round1 } from "./text";
-import { cnpAgeOn, validateCnp } from "./patient";
+import { cnpAgeOn, differentCnp, validateCnp } from "./patient";
 import type { Appointment, SheetRecord } from "./types";
 
 export const LIMITS_KEY = "onco_programator_v1_lim";
@@ -52,6 +52,23 @@ export function sheetAmounts(s: Pick<SheetRecord, "drugs" | "bsa">): { amounts: 
     amounts[k] = (amounts[k] || 0) + (d.dose * times) / Number(s.bsa);
   }
   return { amounts, noBsa };
+}
+
+/**
+ * Dozele cumulative ale unei cure: fișa zilei 1 și, pentru medicamentele care nu sunt pe ea, fișele celorlalte
+ * zile (doxorubicina din MVAC, ziua 2; 29.12.2026). O vizită anulată sau amânată nu se adună.
+ */
+function cureAmounts(ctx: Pick<CumulativeContext, "appts" | "sheets">, s: SheetRecord, o: { legacy?: boolean }): { amounts: Record<string, number>; noBsa: boolean } {
+  const r = sheetAmounts(s);
+  if (o.legacy) return r;
+  for (const x of otherDaySheets(ctx.sheets, s)) {
+    const st = x.apptId ? ctx.appts.find((a) => a.id === x.apptId)?.st : undefined;
+    if (st === "anulat" || st === "amanat") continue;
+    const more = sheetAmounts(x);
+    r.noBsa = r.noBsa || more.noBsa;
+    for (const [k, v] of Object.entries(more.amounts)) r.amounts[k] = (r.amounts[k] || 0) + v;
+  }
+  return r;
 }
 
 export interface CumulativeContext {
@@ -198,7 +215,7 @@ function unmarkedCures(ctx: CumulativeContext, key: string, cnp: string | undefi
     if (used.has(s.id) || (Number(s.day) || 1) > 1) return false;
     if (cnp && s.cnp ? s.cnp !== cnp : nameKey(s.fullName) !== key) return false;
     const date = sheetDate(s);
-    if (!date || !(date < today) || !(s.drugs || []).some((d) => d.dose > 0 && cumulativeKey(d.name))) return false;
+    if (!date || !(date < today) || (!(s.drugs || []).some((d) => d.dose > 0 && cumulativeKey(d.name)) && !otherDaySheets(ctx.sheets, s).length)) return false;
     return !(o.excludeCycle && s.cycle === Number(o.excludeCycle) && (!o.excludeRegimen || s.regimenId === o.excludeRegimen) && (!o.excludeDate || sameCureDate(date, o.excludeDate)));
   });
   if (!candidates.length) return [];
@@ -224,7 +241,8 @@ function unmarkedCures(ctx: CumulativeContext, key: string, cnp: string | undefi
     const id = `${s.cnp || ""}|${s.regimenId}|${s.cycle}|${date}`;
     if (seen.has(id)) continue;
     seen.add(id);
-    const { amounts, noBsa } = sheetAmounts(s);
+    const { amounts, noBsa } = cureAmounts(ctx, s, o);
+    if (!noBsa && !Object.keys(amounts).length) continue; // vizita cu medicamentul cumulativ e anulată
     out.push({ date, regimenName: s.regimenName, cycle: s.cycle, amounts, ...(noBsa ? { noBsa } : {}), ...(s.cnp ? { cnp: s.cnp } : {}) });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));
@@ -253,6 +271,8 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   if (!cnp && o.forAppt) {
     const own = matchSheet(ctx.sheets, o.forAppt, o);
     if (own && !own.mismatch && own.cnp) cnp = own.cnp;
+    // programarea ține și CNP-ul (30.12.2026)
+    else if (!o.legacy && validateCnp(o.forAppt.cnp as string).isValid) cnp = String(o.forAppt.cnp);
   }
   const cnps = new Set<string>();
   const done: Record<string, number> = {};
@@ -264,10 +284,11 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   let otherName = 0;
   for (const a of ctx.appts) {
     if (a.tip !== "Cură" || !isDone(a) || a.id === o.excludeApptId) continue;
-    // vizitele din zilele 8/15 nu se adună separat: fișa zilei 1 numără deja toate administrările
+    // vizitele din zilele 8/15 nu se adună separat: cura zilei 1 numără deja toate administrările
     // ciclului din ziua schemei („Days 1, 8, 15” → 3; bleomicina din BEP, release 2)
     if ((Number((a as { zi?: unknown }).zi) || 1) > 1) continue;
     const sameName = nameKey(a.cod) === key;
+    if (sameName && !o.legacy && differentCnp(a.cnp, cnp)) continue; // cura unui omonim
     const s = matchSheet(ctx.sheets, a, o);
     if (!sameName) {
       if (!(cnp && s && !s.weak && s.cnp === cnp)) continue;
@@ -294,7 +315,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       !!o.excludeCycle && s!.cycle === o.excludeCycle && (!o.excludeRegimen || s!.regimenId === o.excludeRegimen) && (!o.excludeDate || sameCureDate(s!.treatmentDate || a.da, o.excludeDate));
     if (used.has(s!.id) || beingRedone) continue;
     used.add(s!.id);
-    const r = sheetAmounts(s!);
+    const r = cureAmounts(ctx, s!, o);
     if (r.noBsa) noBsa++;
     for (const [k, v] of Object.entries(r.amounts)) done[k] = (done[k] || 0) + v;
   }
@@ -303,7 +324,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   if (!o.planned && o.forAppt && !isDone(o.forAppt) && !((Number((o.forAppt as { zi?: unknown }).zi) || 1) > 1)) {
     const s = matchSheet(ctx.sheets, o.forAppt, o);
     if (s && s.mismatch && !o.legacy && !(cnp && s.cnp && s.cnp === cnp)) otherName++;
-    else if (s && !(s.far && !o.legacy)) planned = sheetAmounts(s).amounts; // fișa altei cure nu e „planificat” (auditul 2)
+    else if (s && !(s.far && !o.legacy)) planned = cureAmounts(ctx, s, o).amounts; // fișa altei cure nu e „planificat” (auditul 2)
   }
   // O4: dozele anterioare după CNP (cel dat, cel al fișei, sau singurul CNP cunoscut pentru nume)
   let prior: Record<string, number> = ctx.prior[key] || {};

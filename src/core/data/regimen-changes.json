@@ -1468,7 +1468,13 @@
         "overall": 85,
         "progressionFreeSurvival": "Not reached (3-year iDFS: 90.4%)"
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "breast-trastuzumab-deruxtecan-her2low",
@@ -1646,7 +1652,13 @@
         "overall": 85,
         "progressionFreeSurvival": "Not reached at 5 years"
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "breast-tdm1-met",
@@ -1707,7 +1719,13 @@
         "overall": 44,
         "progressionFreeSurvival": "9.6 months"
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "tcap-neoadj",
@@ -1751,6 +1769,10 @@
       {
         "date": "2026-12-09",
         "reason": "Paclitaxel săptămânal: fișe separate pentru zilele 8 și 15 (ciclu de 21 de zile). Ciclu de 21 de zile (carboplatina în ziua 1)."
+      },
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
       }
     ]
   },
@@ -2787,7 +2809,13 @@
       ],
       "schedule": "Every 21 days",
       "cycles": 18
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "nccn-lung-met-004",
@@ -4839,7 +4867,13 @@
           "isStandard": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Ascunsă din listă: aceeași schemă cu gi-colorectal-003 (decizia medicului). Rămâne pentru datele salvate."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-002",
@@ -4920,7 +4954,13 @@
           2
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Ascunsă din listă: aceeași schemă cu gi-colorectal-003 (decizia medicului). Rămâne pentru datele salvate."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-003",
@@ -5000,7 +5040,13 @@
           2
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) și descrierea cu toate indicațiile: dublurile s-au unit (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-004",
@@ -7070,7 +7116,13 @@
       ],
       "schedule": "AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles",
       "cycles": 8
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) și descrierea cu toate indicațiile: dublurile s-au unit (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "ac-t-adj",
@@ -7118,7 +7170,13 @@
       ],
       "schedule": "AC q3wk x 4 cycles → Paclitaxel q3wk x 4 cycles",
       "cycles": 8
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Ascunsă din listă: aceeași schemă cu ac-t-neoadj (decizia medicului). Rămâne pentru datele salvate."
+      }
+    ]
   },
   {
     "id": "dose-dense-ac-t-neoadj",
@@ -7175,7 +7233,13 @@
       ],
       "schedule": "AC q2wk x 4 cycles → Paclitaxel q2wk x 4 cycles with G-CSF support",
       "cycles": 8
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) și descrierea cu toate indicațiile: dublurile s-au unit (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "dose-dense-ac-t-adj",
@@ -7232,7 +7296,13 @@
       ],
       "schedule": "AC q2wk x 4 cycles → Paclitaxel q2wk x 4 cycles",
       "cycles": 8
-    }
+    },
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Ascunsă din listă: aceeași schemă cu dose-dense-ac-t-neoadj (decizia medicului). Rămâne pentru datele salvate."
+      }
+    ]
   },
   {
     "id": "breast-sacituzumab-govitecan-tnbc",
@@ -7444,7 +7514,13 @@
     "id": "tcap-bev-neoadj",
     "date": "2026-12-09",
     "reason": "Schemă nouă: TCAP + bevacizumab 15 mg/kg în ziua 1, la 21 de zile (în studiu 10 mg/kg la 2 săptămâni; aceeași intensitate a dozei). Notă despre doza din studiu (rămâne 15 mg/kg) (26.12.2026). Carboplatina în glucoză 5% pe fișă (decizia medicului, 27.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "nccn-lung-neo-002",
@@ -7759,7 +7835,7 @@
   {
     "id": "lung-lurbinectedin-atezolizumab-maint",
     "date": "2026-12-09",
-    "reason": "Schemă nouă: lurbinectedină 3,2 mg/m² + atezolizumab 1200 mg la 21 de zile, cu G-CSF profilactic (IMforte).",
+    "reason": "Schemă nouă: lurbinectedină 3,2 mg/m² + atezolizumab 1200 mg la 21 de zile, cu G-CSF profilactic (IMforte). Lurbinectedina doar în NaCl 0,9% (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -8153,13 +8229,13 @@
   {
     "id": "gi-colorectal-folfoxiri",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
     "id": "gi-colorectal-folfoxiri-bev",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026).",
+    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026).",
     "from": null
   },
   {
@@ -8584,7 +8660,7 @@
   {
     "id": "nccn-sclc-2l-002",
     "date": "2026-12-27",
-    "reason": "Descriere: fără indicație în UE (decizia medicului, 27.12.2026).",
+    "reason": "Descriere: fără indicație în UE (decizia medicului, 27.12.2026). Lurbinectedina doar în NaCl 0,9% (decizia medicului, 30.12.2026).",
     "from": {
       "id": "nccn-sclc-2l-002",
       "name": "Lurbinectedin",
@@ -8703,13 +8779,25 @@
     "id": "breast-thp-met",
     "date": "2026-12-27",
     "reason": "Schemă nouă: docetaxel + trastuzumab + pertuzumab, HER2+ metastatic (NCCP 00204; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "breast-kn522-neoadj",
     "date": "2026-12-27",
     "reason": "Schemă nouă: pembrolizumab + chimioterapie neoadjuvantă, apoi adjuvant, triplu negativ (KEYNOTE-522, NCCP 00857; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "lung-kn407",
@@ -8745,7 +8833,13 @@
     "id": "gi-pancreas-mfolfirinox-adj",
     "date": "2026-12-27",
     "reason": "Schemă nouă: FOLFIRINOX modificat, adjuvant în cancerul pancreatic (NCCP 00515; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2026-12-30",
+        "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      }
+    ]
   },
   {
     "id": "gyn-ovarian-carbo-pld",
@@ -8854,5 +8948,72 @@
     "date": "2026-12-27",
     "reason": "Schemă nouă: durvalumab + carboplatină + paclitaxel, apoi durvalumab + olaparib, endometru pMMR (DUO-E; decizia medicului, 29.12.2026).",
     "from": null
+  },
+  {
+    "id": "tc-adj",
+    "date": "2026-12-30",
+    "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului).",
+    "from": {
+      "id": "tc-adj",
+      "name": "TC (Adjuvant)",
+      "description": "Docetaxel/Cyclophosphamide",
+      "category": "adjuvant",
+      "drugs": [
+        {
+          "name": "Docetaxel",
+          "dosage": "75",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 250mL",
+          "administrationDuration": "1 hour"
+        },
+        {
+          "name": "Cyclophosphamide",
+          "dosage": "600",
+          "unit": "mg/m²",
+          "route": "IV",
+          "day": "Day 1",
+          "dilution": "Normal saline 250mL",
+          "administrationDuration": "30-60 minutes",
+          "availableSolvents": [
+            "NS",
+            "D5W"
+          ],
+          "availableVolumes": [
+            100,
+            250,
+            500
+          ]
+        }
+      ],
+      "schedule": "Every 3 weeks",
+      "cycles": 4
+    }
+  },
+  {
+    "id": "nccn-lung-adj-001",
+    "date": "2026-12-30",
+    "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului).",
+    "from": {
+      "id": "nccn-lung-adj-001",
+      "name": "Atezolizumab (Adjuvant)",
+      "subtype": "NSCLC",
+      "description": "Post-surgery adjuvant for stage II-IIIA, PD-L1 ≥1%, IMpower010 (NCCN 3.2025)",
+      "category": "adjuvant",
+      "drugs": [
+        {
+          "name": "Atezolizumab",
+          "dosage": "1200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "administrationDuration": "60 min",
+          "dilution": "250 mL NaCl"
+        }
+      ],
+      "schedule": "Every 21 days",
+      "cycles": 16
+    }
   }
 ]

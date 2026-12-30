@@ -23,7 +23,7 @@ describe("datele de referință, identice cu versiunea actuală", () => {
     expect(CANCER_TYPES.reduce((n, g) => n + g.regimens.length, 0)).toBe(236); // DUO-E pMMR, 29.12.2026; 17 scheme ginecologic, urologic, cap și gât, 28.12.2026; digestiv: ToGA, RAINBOW, mFOLFIRINOX adjuvant, 28.12.2026; plămân: KEYNOTE-407, PACIFIC, ADRIATIC, 28.12.2026; THP și KEYNOTE-522 la sân, 28.12.2026; TCF cu cisplatină 100, 28.12.2026; nivolumab 3 mg/kg + ipilimumab, 27.12.2026; + 4 scheme noi, 26.12.2026, și FLOT + durvalumab, 27.12.2026 (decizii: foaia „Decizii”)
     // fiecare schemă schimbată are motivul și data deciziei; celelalte sunt neschimbate
     const changed = new Set(REGIMEN_CHANGES.map((c) => c.id));
-    for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-13", "2026-12-26", "2026-12-27"].includes(c.date), c.id).toBe(true);
+    for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-13", "2026-12-26", "2026-12-27", "2026-12-30"].includes(c.date), c.id).toBe(true);
     const now = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
     for (const g of ref.regimens) for (const r of g.regimens) if (!changed.has(r.id)) expect(plain(now.get(r.id)), r.id).toEqual(r);
   });

@@ -107,6 +107,8 @@ export interface Regimen {
   phases?: RegimenPhase[];
   /** ascunsă din listă (dubluri, indicații retrase); rămâne pentru datele salvate */
   hidden?: boolean;
+  /** numele de dinainte (30.12.2026): programările vechi rămân recunoscute după eticheta lor */
+  formerName?: string;
   /** schema care o înlocuiește în listă, dacă e cazul */
   replacedBy?: string;
   [k: string]: unknown;
@@ -200,6 +202,10 @@ export interface SheetDrug {
   day?: string;
   solvent?: string;
   volume?: number;
+  /** volumul solventului nu a fost ales: „___ mL” (29.12.2026) */
+  volumePending?: boolean;
+  /** solventul sau volumul a fost ales de medic: se propune la ciclul următor */
+  solventChosen?: boolean;
   duration?: string;
 }
 
