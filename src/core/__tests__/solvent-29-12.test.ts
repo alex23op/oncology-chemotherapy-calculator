@@ -80,7 +80,7 @@ describe("fișa", () => {
   });
   it("alegerile medicului, și înapoi la „neales”", () => {
     expect(cells(ok(sheet(FOLFOX, 1, { solvents: { 1: "d5w", 3: "ns" }, volumes: { 0: 500, 1: 250, 3: 1000 } })))).toEqual(["Glucoză 5% 500 mL", "Glucoză 5% 250 mL", "Bolus", "NaCl 0,9% 1000 mL"]);
-    expect(cells(ok(sheet("ac-t-neoadj", 1, { solvents: {}, volumes: { 1: 0 } })))[1]).toBe("Glucoză 5% ___ mL");
+    expect(cells(ok(sheet("ac-t-neoadj", 1, { solvents: {}, volumes: { 1: 0 } })))[1]).toBe("NaCl 0,9% ___ mL");
     expect(cells(ok(sheet(FOLFOX, 1, { solvents: { 0: "none" }, volumes: { 0: 500 } })))[0]).toBe("fără solvent");
   });
   it("zilele 8/15 au solventul și volumul din ziua 1", () => {
