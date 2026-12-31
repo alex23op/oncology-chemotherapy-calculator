@@ -140,6 +140,8 @@
   "strict.form.doseScreen: + ",
   "strict.form.doseScreen: + Faza 1 din 2: AC: doxorubicină + ciclofosfamidă (ciclurile 1–4)",
   "strict.form.doseScreen: + ",
+  "strict.form.doseScreen: + Suprafață corporală folosită: 1.98 m²",
+  "strict.form.doseScreen: + ",
   "strict.form.doseScreen: - Calcul Doze - AC-T (Neoadjuvant)",
   "strict.form.doseScreen: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.",
   "strict.form.doseScreen: + ",
@@ -198,6 +200,8 @@
   "strict.form.doseScreen: + ",
   "strict.form.doseScreen: + Faza 1 din 2: AC: doxorubicină + ciclofosfamidă (ciclurile 1–4)",
   "strict.form.doseScreen: + ",
+  "strict.form.doseScreen: + Suprafață corporală folosită: 1.98 m²",
+  "strict.form.doseScreen: + ",
   "strict.form.doseScreen: - Calcul Doze - AC-T (Neoadjuvant)",
   "strict.form.doseScreen: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.",
   "strict.form.doseScreen: + ",
@@ -242,6 +246,8 @@
   "strict.form.doseScreen: - "
  ],
  "profile-vault-v2-corrupt-entry": [
+  "strict.data.onco_patients_v1.0.creatinine: \"\" → \"1\"",
+  "strict.data.onco_patients_v1.0.creatinineDate: undefined → \"2026-12-04\"",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
   "strict.data.onco_programator_v1.0.dur: 180 → 120",
