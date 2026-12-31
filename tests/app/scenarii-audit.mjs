@@ -267,7 +267,8 @@ const S = {
       check(`${schema}: fiecare pagină are pacientul, CNP-ul, F.O. și „pagina X din Y” pe fișă`, rele.length === 0, rele);
       const a2 = pagini[1].replace(/\s+/g, " ");
       check(`${schema}: pagina 2 începe cu pacientul, apoi schema, ciclul, ziua și data`, a2.trim().startsWith(cine.nume) && /Ciclul 1 · Ziua 1 · 04\.12\.2026/.test(a2.slice(0, 260)), a2.slice(0, 260));
-      check(`${schema}: capul de tabel se repetă`, /\(continuare\)\s+NR\.\s+MEDICAMENT/i.test(a2), a2.slice(0, 400));
+      // la fișa lungă, medicamentele continuă pe pagina 2; la cealaltă, acolo rămân doar observațiile și semnăturile
+      if (schema === "gi-colorectal-folfoxiri-bev") check(`${schema}: capul de tabel se repetă`, /\(continuare\)\s+NR\.\s+MEDICAMENT/i.test(a2), a2.slice(0, 400));
       // niciun rând pierdut sau dublat la împărțire
       const tot = pagini.join(" ").replace(/\s+/g, " ");
       const premed = tot.split("Dexametazonă").length - 1;
