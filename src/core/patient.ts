@@ -93,10 +93,16 @@ const LEGACY_TEXT: Record<string, string> = {
 
 const fmt2 = (x: number) => String(Math.round(x * 100) / 100).replace(".", ",");
 
+/** Sub aceste valori, aplicația întreabă înainte de a genera fișa (decizia medicului, 31.12.2026). */
+export const ADULT_MIN = { kg: 40, cm: 130, age: 18 } as const;
+const dot = (x: number) => String(Math.round(x * 100) / 100);
+
 /**
  * Avertismentele grave ale datelor pacientului; fiecare cere confirmare la generarea fișei.
  * - H1: unitatea creatininei pare greșită (peste 20 mg/dL – probabil µmol/L; sub 15 µmol/L – probabil mg/dL);
- * - H3: suprafața corporală în afara intervalului 0,3–3,5 m².
+ * - H3: suprafața corporală în afara intervalului 0,3–3,5 m²;
+ * - auditul din 30.12.2026 (P-01, P-02, P-03): greutatea și înălțimea inversate, greutatea sub 40 kg, înălțimea sub
+ *   130 cm, vârsta sub 18 ani (pragurile sunt alese de medic, 31.12.2026).
  * Medicul decide: nimic nu se blochează.
  */
 export function criticalPatientWarnings(t: PatientInput | null | undefined): string[] {
@@ -115,6 +121,16 @@ export function criticalPatientWarnings(t: PatientInput | null | undefined): str
   }
   if (b > 0 && (b < BSA_RANGE.min || b > BSA_RANGE.max))
     out.push(`Suprafața corporală calculată (${fmt2(b)} m²) este în afara intervalului 0,3–3,5 m²: verificați greutatea și înălțimea.`);
+  const w = parseFloat(String(t.weight ?? "")), h = parseFloat(String(t.height ?? ""));
+  const kg = t.weightUnit === "lbs" ? w * LB_TO_KG : w;
+  const cm = t.heightUnit === "inches" ? h * IN_TO_CM : h;
+  if (kg > 0 && cm > 0 && kg > cm) out.push(`Greutatea (${dot(kg)} kg) este mai mare decât înălțimea (${dot(cm)} cm): par inversate. Verificați-le.`);
+  else {
+    if (kg > 0 && kg < ADULT_MIN.kg) out.push(`Greutatea de ${dot(kg)} kg este sub ${ADULT_MIN.kg} kg: verificați-o.`);
+    if (cm > 0 && cm < ADULT_MIN.cm) out.push(`Înălțimea de ${dot(cm)} cm este sub ${ADULT_MIN.cm} cm: verificați-o.`);
+  }
+  const age = parseFloat(String(t.age ?? ""));
+  if (age >= 0 && age < ADULT_MIN.age) out.push(`Vârsta de ${dot(age)} ani: aplicația este făcută numai pentru adulți.`);
   return out;
 }
 

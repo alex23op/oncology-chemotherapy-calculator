@@ -1,10 +1,5 @@
 [
   {"cheie": "B-14", "suita": "core", "pas": 12, "titlu": "calcul rotunjit pe parcurs"},
-  {"cheie": "B-03", "suita": "scenarii", "pas": 4, "titlu": "doza finală mult mai mică decât cea calculată trece fără întrebare"},
-  {"cheie": "P-01", "suita": "scenarii", "pas": 4, "titlu": "greutatea și înălțimea inversate trec fără confirmare"},
-  {"cheie": "P-02", "suita": "scenarii", "pas": 4, "titlu": "greutatea neverosimilă trece fără confirmare"},
-  {"cheie": "P-03", "suita": "scenarii", "pas": 4, "titlu": "vârsta sub 18 ani trece fără confirmare"},
-  {"cheie": "P-05", "suita": "scenarii", "pas": 4, "titlu": "ziua 1 redusă, zilele 8 și 15 întregi: fără întrebare la generare"},
   {"cheie": "B-04", "suita": "scenarii", "pas": 5, "titlu": "paginile următoare ale fișei nu au datele pacientului"},
   {"cheie": "B-05", "suita": "scenarii", "pas": 6, "titlu": "pe ecran, bleomicina apare în mg"},
   {"cheie": "B-11 pe ecran", "suita": "scenarii", "pas": 6, "titlu": "plafonul de 125 mL/min nu apare la „Calcul doze”"},

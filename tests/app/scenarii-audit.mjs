@@ -14,7 +14,8 @@ const ONLY = process.argv[3];
 const { check, defect, gata } = verificari("scenarii");
 const SCHEME = new Map(JSON.parse(fs.readFileSync(path.join(root, "src/core/data/regimens.json"), "utf8")).flatMap((g) => g.regimens.map((r) => [r.id, r])));
 
-const app = await openApp(FILE, { link: null, frozen: false });
+let raspuns = true; // răspunsul la întrebările aplicației
+const app = await openApp(FILE, { link: null, frozen: false, onDialog: () => raspuns });
 const pg = app.page;
 await pg.setViewportSize({ width: 1300, height: 1800 });
 await vault(pg);
@@ -229,6 +230,18 @@ const S = {
       // corect: medicul e întrebat sau avertizat despre doză (pragul îl alege medicul), ori fișa nu iese
       if (v === "1.500") defect("B-03", !ok || /gemcitabin/i.test(intrebari() + avertisment), peFisa[v] === "1.5 mg", [peFisa[v], intrebari()]);
     }
+    // decizia medicului (31.12.2026): scădere de 50% fără întrebare, de 51% cu întrebare; „Anulează” oprește fișa
+    for (const [pct, intreaba] of [["50", false], ["51", true]]) {
+      await start("tc-adj", {}, { premedicatie: pev([med("Dexametazonă", "8", "mg")]) });
+      await editeaza();
+      await pg.getByLabel(/procentul de reducere/i).first().fill(pct);
+      await wait(200);
+      await salveaza();
+      raspuns = !intreaba;
+      await genereaza();
+      raspuns = true;
+      check(`reducere de ${pct}%: ${intreaba ? "întreabă, iar „Anulează” oprește fișa" : "fără întrebare"}`, /mai mică decât cea calculată/.test(intrebari()) === intreaba && (await ls("onco_sheets_v1")).length === (intreaba ? 0 : 1), intrebari());
+    }
     check("„1500” și „1.234,5” ajung întregi pe fișă", peFisa["1500"] === "1500 mg" && peFisa["1.234,5"] === "1234.5 mg", peFisa);
   },
   async "B-04 paginile fișei tipărite"() {
@@ -363,6 +376,16 @@ const S = {
       const ok = await genereaza();
       defect(cheie, !ok || cuvant.test(intrebari()), ok, intrebari());
     }
+  },
+  async "creatinina necompletată"() {
+    for (const creatinine of ["", "0"]) {
+      await start("tc-adj", { creatinine });
+      await genereaza();
+      check(`creatinina „${creatinine}”: întreabă înainte de fișă`, /Creatinina nu este completată/.test(intrebari()), intrebari());
+    }
+    await start("tc-adj", {}, { premedicatie: pev([med("Dexametazonă", "8", "mg")]) });
+    await genereaza();
+    check("un adult obișnuit, doze întregi: nicio întrebare", app.dialogs.length === 0, intrebari());
   },
   async "P-05 ziua 1 redusă, zilele 8 și 15 întregi"() {
     await start("tcap-neoadj");

@@ -120,6 +120,9 @@ Lista de scheme și căutarea (30.12.2026)
   (Neoadjuvant sau Adjuvant) și pe variantele AC-T o continuă normal.
 
 Programatorul (30.12.2026)
+- Înainte de fișă, aplicația întreabă la valori neobișnuite (31.12.2026): doza cu peste 50% mai mică decât cea
+  calculată, ziua 1 redusă și zilele 8/15 întregi, greutatea și înălțimea inversate, sub 40 kg, sub 130 cm, sub
+  18 ani, creatinina necompletată. Nu blochează: „OK” generează fișa, „Anulează” vă lasă să corectați.
 - Pacient ales din listă (31.12.2026): creatinina se completează din nou la fiecare ciclu; ultima valoare și data ei
   apar sub câmp. Plafonul de 2 m² rămâne cum l-ați ales, iar fereastra de confirmare arată dacă e pornit.
 - Fișele și pacienții șterși rămân șterși: nu mai revin din fișierul de date sau de pe alt calculator cu
