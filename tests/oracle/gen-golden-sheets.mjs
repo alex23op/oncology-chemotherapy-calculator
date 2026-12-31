@@ -37,7 +37,7 @@ for (const rid of ids) {
     for (const k of ["onco_programator_v1", "onco_programator_v1_hist", "onco_sheets_v1", "onco_patients_v1"]) localStorage.removeItem(k);
     const reg = O.Ln.flatMap((g) => g.regimens).find((r) => r.id === rid);
     const pd = {
-      firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400012", foNumber: "F-1",
+      firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400004", foNumber: "F-1",
       weight: "80", height: "178", age: "60", sex: "male", creatinine: "1", weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL",
       cycleNumber: 1, treatmentDate: "2026-12-04", bsa: 1.98, creatinineClearance: 88.89, effectiveBsa: 1.98,
     };

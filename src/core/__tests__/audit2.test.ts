@@ -11,7 +11,7 @@ import { cleanTS, flatExtras, mergeStamped, undoChange } from "../../scheduler/m
 import { pharmacyDrug, pharmacyRows } from "../../scheduler/sheets";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const CNP = "1960515400012";
+const CNP = "1960515400004";
 const sheet = (o: any = {}): any => ({
   id: "s1", savedAt: 1, fullName: "Popescu Ion", cnp: CNP, regimenId: "ac", regimenName: "AC", cycle: 1, treatmentDate: "2026-03-02", bsa: 2,
   drugs: [{ name: "Doxorubicin", dose: "120", unit: "mg", schemeDose: "60 mg/m²", day: "Day 1" }], ...o,
@@ -64,13 +64,13 @@ describe("fișele (grave 3 și 4)", () => {
     const save = createSheetSaver();
     const g: SavedByGeneration = new Map();
     save(gen(), "a1", store, 10, g);
-    save(gen({ fullName: "Ionescu Maria", cnp: "2960515400015" }), undefined, store, 11, g);
+    save(gen({ fullName: "Ionescu Maria", cnp: "2960515400007" }), undefined, store, 11, g);
     expect(loadSheets(store).map((s) => s.fullName)).toEqual(["Popescu Ion", "Ionescu Maria"]);
     // ciclul 1 al Mariei e marcat efectuat, apoi se trece la ciclul 2, chiar cu aceeași programare
     const id = loadSheets(store)[1].id;
     mem.onco_sheets_v1 = JSON.stringify(loadSheets(store).map((s) => (s.id === id ? { ...s, apptId: "m1" } : s)));
     mem.onco_programator_v1 = JSON.stringify([appt({ id: "m1", cod: "Ionescu Maria", da: "2026-12-04" })]);
-    save(gen({ fullName: "Ionescu Maria", cnp: "2960515400015", cycleNumber: 2 }), "m1", store, 12, g);
+    save(gen({ fullName: "Ionescu Maria", cnp: "2960515400007", cycleNumber: 2 }), "m1", store, 12, g);
     expect(loadSheets(store).map((s) => s.cycle)).toEqual([1, 1, 2]);
   });
   it("istoric suprascris de versiunile vechi: total incomplet, nu mai mic fără avertisment", () => {

@@ -73,8 +73,8 @@
     const pick = (a) => a[Math.floor(R() * a.length)];
     const chance = (p) => R() < p;
     const stats = {}, fails = {}, d1 = { count: 0, examples: [] };
-    const names = ["Popescu Ion", "Ion Popescu", "popescu  ion", "Popescu Ion ", "Ionescu Maria", "Ștefan Ana", "Stefan Ana", "1960515400012", ""];
-    const cnps = ["1960515400012", "2851231123454", "", undefined, "1960515400013"];
+    const names = ["Popescu Ion", "Ion Popescu", "popescu  ion", "Popescu Ion ", "Ionescu Maria", "Ștefan Ana", "Stefan Ana", "1960515400004", ""];
+    const cnps = ["1960515400004", "2851231120002", "", undefined, "1960515400005"];
     const regs = ["ac-t-neoadj", "folfox", "x", ""];
     const regNames = ["AC-T (Neoadjuvant) [Breast Cancer]", "FOLFOX", "ac-t (neoadjuvant) [breast cancer]", ""];
     const drugNames = ["Doxorubicin", "Epirubicin", "Pegylated Liposomal Doxorubicin", "Oxaliplatin", "Bleomycin", "Mitomycin C", "Cyclophosphamide", "Idarubicin", "Mitoxantrone", "doxorubicin hcl", "Daunorubicin", "Caelyx"];

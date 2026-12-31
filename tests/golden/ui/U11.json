@@ -107,7 +107,7 @@
    "age": "50",
    "bsa": 2.28,
    "bsaCapEnabled": false,
-   "cnp": "1760202400015",
+   "cnp": "1760202400007",
    "creatinine": "0.9",
    "creatinineClearance": 166.67,
    "creatinineUnit": "mg/dL",
@@ -132,7 +132,7 @@
    "doseWork": {
     "choices": {},
     "inputsKey": "2280|120|50|166.67",
-    "key": "1760202400015|ac-t-neoadj|1",
+    "key": "1760202400007|ac-t-neoadj|1",
     "saved": [
      {
       "administrationDuration": "5-10 minutes",
@@ -226,7 +226,7 @@
     "age": "50",
     "bsa": 2.28,
     "bsaCapEnabled": false,
-    "cnp": "1760202400015",
+    "cnp": "1760202400007",
     "creatinine": "0.9",
     "creatinineClearance": 166.67,
     "creatinineUnit": "mg/dL",

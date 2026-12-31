@@ -149,15 +149,15 @@ const misc = await page.evaluate(() => {
   const ck = (s12) => { const e = W.reduce((n, r, i) => n + r * Number(s12[i]), 0) % 11; return e === 10 ? 1 : e; };
   const mk = (s12) => s12 + ck(s12);
   const cnps = [
-    mk("196051540001"), mk("285123112345"), mk("500022900011"), mk("600022900011"), mk("700022952001"), mk("800022952001"), mk("900022946001"),
-    mk("319990101001"), mk("419990101001"), mk("100022940001"), mk("196022940001"), mk("196051500001"), mk("196051547001"),
-    mk("196051551001"), mk("196051552001"), mk("196051553001"), mk("196131540001"), mk("196000040001"), mk("196043140001"),
-    "1960515400010", "0960515400013", "196051540001", "19605154000123", "1960-515-40001x", "", "abc",
+    mk("196051540000"), mk("285123112000"), mk("500022900000"), mk("600022900000"), mk("700022952000"), mk("800022952000"), mk("900022946000"),
+    mk("319990101000"), mk("419990101000"), mk("100022940000"), mk("196022940000"), mk("196051500000"), mk("196051547000"),
+    mk("196051551000"), mk("196051552000"), mk("196051553000"), mk("196131540000"), mk("196000040000"), mk("196043140000"),
+    "1960515400002", "0960515400005", "196051540000", "19605154000043", "1960-515-40000x", "", "abc",
   ];
   const cnp = cnps.map((c) => ({ input: c, sanitized: O.JA(c), out: O.ch(c), message: O.ch(c).isValid ? null : O.px(O.ch(c).reason) }));
   const names = ["  Popescu   Ion ", "<b>Ion</b>", "javascript:alert(1)", "Ana-Maria onclick=x", "Ștefan Țăranu", ""].map((s) => ({ input: s, o9: O.o9(s), s9: O.s9(s) }));
   const full = [["Ion", "Popescu"], ["", "Popescu"], ["Ion", ""], ["  Ana Maria ", " Ionescu "]].map(([f, l]) => ({ first: f, last: l, out: O.Wf(f, l) }));
-  const who = [{ cnp: "1960515400010", fullName: "X" }, { cnp: "", fullName: "Popescu  Ion" }, { fullName: "Ștefan Țăranu" }, null].map((d) => ({ input: d, out: O.__ocWho(d) }));
+  const who = [{ cnp: "1960515400002", fullName: "X" }, { cnp: "", fullName: "Popescu  Ion" }, { fullName: "Ștefan Țăranu" }, null].map((d) => ({ input: d, out: O.__ocWho(d) }));
   const nd = [[70, "kg"], [154.3, "lbs"], [0, "kg"]].map(([v, u]) => ({ input: [v, u], out: O.nd(v, u) }));
   return { bsa, crcl, validation, cnp, names, full, who, nd };
 });

@@ -16,7 +16,7 @@ beforeAll(() => void delete G.__OC_LINK);
 afterAll(() => void (G.__OC_LINK = true));
 
 const all = CANCER_TYPES.flatMap((t) => t.regimens);
-const CNP = "1960515400012";
+const CNP = "1960515400004";
 const mem = () => {
   const m = new Map<string, string>();
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) } as unknown as Storage;
@@ -108,7 +108,7 @@ describe("dozele cumulative fără programator", () => {
   });
   it("omonimul cu alt CNP nu se adună", () => {
     const st = mem();
-    cure(st, AC, 1, "2026-11-01", { cnp: "2850101400013" });
+    cure(st, AC, 1, "2026-11-01", { cnp: "2850101400004" });
     expect(doxo(st, AC, 1, "2026-11-22").row).toMatchObject({ done: 0, total: 60 });
     expect(patientCures(loadSheets(st), { fullName: "Popescu Ion", cnp: CNP })).toEqual([]);
   });

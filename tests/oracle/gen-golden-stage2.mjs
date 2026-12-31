@@ -17,7 +17,7 @@ const HARNESS = process.env.TARGET ? path.resolve(process.env.TARGET) : path.joi
 const OUT = process.env.OUT ? path.resolve(process.env.OUT) : path.join(root, "tests/golden/ui-stage2");
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const STEPS = ["1. Date pacient", "2. Selectare regim", "3. Îngrijiri suportive", "4. Calcul doze", "5. Detalii tratament", "6. Revizuire & Print"];
-const P = { last: "Popescu", first: "Ion", cnp: "1960515400012", fo: "F-77", weight: "80", height: "178", age: "60", sex: "Masculin", creat: "1" };
+const P = { last: "Popescu", first: "Ion", cnp: "1960515400004", fo: "F-77", weight: "80", height: "178", age: "60", sex: "Masculin", creat: "1" };
 
 async function docxText(file) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file));
@@ -124,7 +124,7 @@ const flows = {
     for (let i = 0; i < 6; i++) { await step(pg, i); r.empty[STEPS[i]] = await screen(pg); }
     // Validation messages: invalid values typed into step 1, then cleared.
     await step(pg, 0);
-    await fillPatient(pg, { ...P, cnp: "1960515400013", weight: "500", height: "20", age: "130", creat: "0" });
+    await fillPatient(pg, { ...P, cnp: "1960515400005", weight: "500", height: "20", age: "130", creat: "0" });
     await pg.locator("#lastName").focus();
     await pg.waitForTimeout(500);
     r.invalidPatient = await screen(pg);
@@ -169,7 +169,7 @@ const flows = {
     await pg.getByTestId("patient-save-current").click();
     await pg.waitForTimeout(600);
     r.afterSave = { toasts: await toasts(pg), patients: (await store(pg)).patients };
-    await fillPatient(pg, { ...P, last: "Ionescu", first: "Maria", cnp: "2851231123454", sex: "Feminin", weight: "62", height: "160", age: "41", creat: "0.7" });
+    await fillPatient(pg, { ...P, last: "Ionescu", first: "Maria", cnp: "2851231120002", sex: "Feminin", weight: "62", height: "160", age: "41", creat: "0.7" });
     await pg.getByTestId("patient-save-current").click();
     await pg.waitForTimeout(600);
     r.afterSave2 = { patients: (await store(pg)).patients };

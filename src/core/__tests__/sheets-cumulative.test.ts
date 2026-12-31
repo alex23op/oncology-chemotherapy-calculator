@@ -76,7 +76,7 @@ describe("sheets", () => {
 
   it("sheet record builder equals the oracle", () => {
     const sheetData = {
-      patient: { fullName: "Popescu Ion", cnp: "1960515400012", cycleNumber: 3, bsa: 1.98, treatmentDate: "2026-12-04" },
+      patient: { fullName: "Popescu Ion", cnp: "1960515400004", cycleNumber: 3, bsa: 1.98, treatmentDate: "2026-12-04" },
       regimen: { id: "ac-t-neoadj", name: "AC-T (Neoadjuvant)" },
       calculatedDrugs: [
         { name: "Doxorubicin", dosage: "60", unit: "mg/m²", route: "IV", day: "Day 1", finalDose: 118.8, calculatedDose: 118.8, solvent: "NS", selectedVolume: 100, administrationDuration: "5-10 minutes" },

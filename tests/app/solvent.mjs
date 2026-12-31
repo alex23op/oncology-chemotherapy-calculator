@@ -19,7 +19,7 @@ async function open(hash = "") {
   await app.page.waitForTimeout(800);
   return app;
 }
-const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-2026/123", weight: "80", height: "178", age: "60", creatinine: "1" };
+const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "FO-2026/123", weight: "80", height: "178", age: "60", creatinine: "1" };
 async function fillPatient(pg) {
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
   // sexul se completează din CNP (10.12.2026); se alege doar dacă nu e deja „Masculin”

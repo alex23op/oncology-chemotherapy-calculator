@@ -29,7 +29,7 @@ describe("bleomicina după vârstă", () => {
     expect([total(270, 75).limit, total(270, 75).over]).toEqual([400, false]);
   });
   it("vârsta din CNP, când nu e dată (programator)", () => {
-    expect(total(270, undefined, { cnp: "1500515400018" }).ageText ?? "").toMatch(/la 76 ani/);
+    expect(total(270, undefined, { cnp: "1500515400001" }).ageText ?? "").toMatch(/la 76 ani/);
   });
   it("doza pe săptămână: 30 de unități de la 80 de ani", () => {
     const n = (age: number) => (line("gu-101", "Bleomycin", { age }).adjustments || []).join(" ");

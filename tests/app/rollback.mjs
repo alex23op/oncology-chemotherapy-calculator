@@ -23,7 +23,7 @@ function check(name, ok, detail = "") {
 }
 const at = (min) => new Date(FIXED_NOW.getTime() + min * 60e3);
 const appts = (f) => f.evaluate(() => JSON.parse(localStorage.getItem("onco_programator_v1") || "[]"));
-const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-2026/123", weight: "80", height: "178", age: "60", creatinine: "1" };
+const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "FO-2026/123", weight: "80", height: "178", age: "60", creatinine: "1" };
 const step = async (pg, label) => {
   await pg.locator("nav[aria-label=progress] button").filter({ hasText: label }).click();
   await pg.waitForTimeout(500);
@@ -95,7 +95,7 @@ try {
   await pg.waitForTimeout(1500);
   const calc = await calculatorProbe(pg);
   check("versiunea veche: găsește pacientul salvat după nume", /Popescu/.test(calc["patientSearch:Popescu"] || ""), String(calc["patientSearch:Popescu"]).slice(0, 200));
-  check("versiunea veche: găsește pacientul după CNP", /Popescu/.test(calc["patientSearch:1960515400012"] || ""), String(calc["patientSearch:1960515400012"]).slice(0, 200));
+  check("versiunea veche: găsește pacientul după CNP", /Popescu/.test(calc["patientSearch:1960515400004"] || ""), String(calc["patientSearch:1960515400004"]).slice(0, 200));
   const form = await formRestoreProbe(pg);
   check("versiunea veche: oferă reluarea formularului neterminat", form.resumePrompt === true, JSON.stringify(form).slice(0, 200));
   check("versiunea veche: formularul reluat are pacientul", (form.patientInputs || []).some((x) => x === "lastName=Ionescu") && (form.patientInputs || []).some((x) => x === "weight=64"), JSON.stringify(form.patientInputs));

@@ -274,7 +274,7 @@ const checks = {
   // H5: o cheie necriptată pusă din afară (alt program) e mutată deoparte, nu folosită.
   async H5_plain_injection(app) {
     const { page } = app;
-    await rawSet(page, "onco_patients_v1", JSON.stringify([{ id: "x", lastName: "Injectat", firstName: "P", cnp: "1960515400012" }]));
+    await rawSet(page, "onco_patients_v1", JSON.stringify([{ id: "x", lastName: "Injectat", firstName: "P", cnp: "1960515400004" }]));
     await rawSet(page, "onco_programator_v1_lim", JSON.stringify({ Doxorubicin: 99999 }));
     await page.click("#oc-lk");
     await page.waitForTimeout(2500);

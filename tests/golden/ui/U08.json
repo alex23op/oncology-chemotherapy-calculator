@@ -18,7 +18,7 @@
    "Nr. F.O.",
    "F-breast-tcph-adj",
    "CNP",
-   "1960515400012",
+   "1960515400004",
    "Diagnostic",
    "Vârstă · sex",
    "60 ani · Masculin",
@@ -90,7 +90,7 @@
    "Semnătură și parafă",
    "Generat 04.12.2026 · TCPH (Adjuvant HER2+) · Ciclul 2. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
-  "suggestedFilename": "fisa-tratament-1960515400012-tcph-adjuvant-her2--ciclul2-2026-12-04.docx"
+  "suggestedFilename": "fisa-tratament-1960515400004-tcph-adjuvant-her2--ciclul2-2026-12-04.docx"
  },
  "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - TCPH (Adjuvant HER2+)\nCalculele de doze\nEditează\nDocetaxel\n\n75 mg/m² • IV • 1\n\nDoză calculată\n\n148.5 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n148.5 mg\n\nTimp de administrare\n\n60 minutes\n\nCarboplatin\n\nAUC6 AUC • IV • 1\n\nDoză finală\n\n683.3 mg\n\nAUC6 × (GFR + 25) = 683.3 mg\n\nAjustare (%)\n\n0%\n\nDoză ajustată\n\n-\n\nTimp de administrare\n\n30-60 minutes\n\nTrastuzumab\n\n6 mg/kg • IV • 1\n\nDoză de încărcare și doză de întreținere. Alegeți doza pentru acest ciclu (ciclul 2).\n\nÎncărcare: 8 mg/kg\nÎntreținere: 6 mg/kg (recomandat pentru ciclul 2)\n\nDoză aleasă: 6 mg/kg\n\nDoză calculată\n\n480.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n480.0 mg\n\nTimp de administrare\n\n90 minutes first dose, then 30 minutes\n\nPertuzumab\n\n420 mg • IV • 1\n\nFără verificare de doză maximă în aplicație pentru acest medicament.\n\nDoză de încărcare și doză de întreținere. Alegeți doza pentru acest ciclu (ciclul 2).\n\nÎncărcare: 840 mg\nÎntreținere: 420 mg (recomandat pentru ciclul 2)\n\nDoză aleasă: 420 mg\n\nDoză calculată\n\n420.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n420.0 mg\n\nTimp de administrare\n\n60 minutes first dose, then 30 minutes\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 3 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
  "generateEnabled": true,
@@ -237,7 +237,7 @@
    "age": "60",
    "bsa": 1.98,
    "bsaCapEnabled": false,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "creatinine": "1",
    "creatinineClearance": 88.89,
    "creatinineUnit": "mg/dL",
@@ -255,7 +255,7 @@
    "weightUnit": "kg"
   }
  },
- "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTCPH (Adjuvant HER2+)\nCICLUL\n2\ndin 6\nDATE PACIENT\nPacient\tPacient Testbreast\tNr. F.O.\tF-breast-tcph-adj\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDocetaxel\nIV · 1\n\t75 mg/m²\t148.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\n2\tCarboplatin\nIV · 1\n\tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……\n3\tTrastuzumab\nIV · 1\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t90 min first dose, apoi 30 min\t☐\t…… / ……\n4\tPertuzumab\nIV · 1\nfără verificare de doză maximă în aplicație\n\t420 mg\t420 mg\tNaCl 0,9%\t60 min first dose, apoi 30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · TCPH (Adjuvant HER2+) · Ciclul 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTCPH (Adjuvant HER2+)\nCICLUL\n2\ndin 6\nDATE PACIENT\nPacient\tPacient Testbreast\tNr. F.O.\tF-breast-tcph-adj\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDocetaxel\nIV · 1\n\t75 mg/m²\t148.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\n2\tCarboplatin\nIV · 1\n\tAUC6 AUC\t683.3 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……\n3\tTrastuzumab\nIV · 1\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t90 min first dose, apoi 30 min\t☐\t…… / ……\n4\tPertuzumab\nIV · 1\nfără verificare de doză maximă în aplicație\n\t420 mg\t420 mg\tNaCl 0,9%\t60 min first dose, apoi 30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · TCPH (Adjuvant HER2+) · Ciclul 2 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
  "storage": {
   "appts": [
    {
@@ -439,7 +439,7 @@
      "patient": {
       "age": 60,
       "bsa": 1.98,
-      "cnp": "1960515400012",
+      "cnp": "1960515400004",
       "creatinineClearance": 88.89,
       "cycleNumber": 2,
       "foNumber": "F-breast-tcph-adj",
@@ -572,7 +572,7 @@
      "breast-tcph-adj|3": 420
     },
     "inputsKey": "1980|80|60|88.89",
-    "key": "1960515400012|breast-tcph-adj|2",
+    "key": "1960515400004|breast-tcph-adj|2",
     "saved": [
      {
       "administrationDuration": "60 minutes",
@@ -714,7 +714,7 @@
     "age": "60",
     "bsa": 1.98,
     "bsaCapEnabled": false,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinine": "1",
     "creatinineClearance": 88.89,
     "creatinineUnit": "mg/dL",
@@ -855,14 +855,14 @@
    {
     "age": "60",
     "bsaCapEnabled": false,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinine": "",
     "creatinineUnit": "mg/dL",
     "firstName": "Testbreast",
     "foNumber": "F-breast-tcph-adj",
     "height": "178",
     "heightUnit": "cm",
-    "id": "1960515400012",
+    "id": "1960515400004",
     "lastCycle": 2,
     "lastName": "Pacient",
     "lastRegimenId": "breast-tcph-adj",
@@ -877,7 +877,7 @@
   "sheets": [
    {
     "bsa": 1.98,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "cycle": 2,
     "drugs": [
      {

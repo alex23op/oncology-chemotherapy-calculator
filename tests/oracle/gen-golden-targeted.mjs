@@ -30,7 +30,7 @@ const out = await app.page.evaluate(() => {
     [0, -0, 5, 2.5].map((v) => ({ spec: sp, v, out: O.mh(sp, v) })),
   );
   // 4. cumulative: total exactly at the limit; override present but undefined; Caelyx; AUC line
-  const sheet = (id, drugs, o = {}) => ({ id, savedAt: 1, fullName: "Popescu Ion", cnp: "1960515400012", cycle: 1, regimenId: "r", regimenName: "R", bsa: 2, apptId: "a-" + id, drugs, ...o });
+  const sheet = (id, drugs, o = {}) => ({ id, savedAt: 1, fullName: "Popescu Ion", cnp: "1960515400004", cycle: 1, regimenId: "r", regimenName: "R", bsa: 2, apptId: "a-" + id, drugs, ...o });
   const appt = (id, o = {}) => ({ id, cod: "Popescu Ion", tip: "Cură", dur: 60, da: "2026-11-01", ti: "08:00", st: "efectuat", cn: 1, ...o });
   const ctxs = [
     { appts: [], sheets: [], limits: { Doxorubicin: 400 }, prior: { "popescu ion": { Doxorubicin: 400 } } },
@@ -59,7 +59,7 @@ const out = await app.page.evaluate(() => {
   const t = O.Ln.flatMap((g) => g.regimens).find((r) => r.id === "ac-t-neoadj");
   const X = O.drugs(t, 1.98, 80, 60, 88.89, {}, 1);
   const gen = [undefined, 0, "3", ""].map((cn) => {
-    const d = { fullName: "Popescu Ion", cnp: "1960515400012", weight: "80", height: "178", age: "60", creatinine: "1", cycleNumber: cn };
+    const d = { fullName: "Popescu Ion", cnp: "1960515400004", weight: "80", height: "178", age: "60", creatinine: "1", cycleNumber: cn };
     const sheets = [];
     O.generateSheet(d, X, false, X, 1.98, 80, 88.89, t, { supportiveData: null }, "60", "178", "male", (V) => sheets.push(V), m, { error() {}, warning() {}, success() {} }, { confirm: () => true });
     return { cycleNumber: cn === undefined ? "__undefined__" : cn, patient: sheets[0] && sheets[0].patient };

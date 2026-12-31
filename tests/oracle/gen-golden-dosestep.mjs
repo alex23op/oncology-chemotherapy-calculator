@@ -48,7 +48,7 @@ const out = await app.page.evaluate((sched) => {
   const ctx = { appts: sched.appts, sheets: sched.sheets, limits: sched.limits, prior: sched.prior };
   const F = () => clone(ctx);
   const planned = [];
-  const patients = [{ fullName: "Popescu Ion", cnp: "1960515400012" }, { fullName: "Popescu Ion" }, { fullName: "Popescu  ion", cnp: "196-0515-400012" }, { fullName: "" }, null, { fullName: "Stan Elena" }, { fullName: "Nou Pacient", cnp: "2851231123454" }];
+  const patients = [{ fullName: "Popescu Ion", cnp: "1960515400004" }, { fullName: "Popescu Ion" }, { fullName: "Popescu  ion", cnp: "196-0515-400004" }, { fullName: "" }, null, { fullName: "Stan Elena" }, { fullName: "Nou Pacient", cnp: "2851231120002" }];
   for (const rid of RIDS) for (const pt of PTS) for (const d of patients) for (const I of [1, 2, "2"]) for (const p of [pt.bsa, 0]) {
     const X = O.drugs(reg(rid), p, pt.w, pt.a, pt.c, {}, 1);
     planned.push({ regimen: rid, pt, d, I, p, out: O.plannedCumulative(d, p, X, I, reg(rid), F) });
@@ -60,7 +60,7 @@ const out = await app.page.evaluate((sched) => {
   }
   // 3. generate-sheet checks and data
   const baseD = {
-    firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400012", foNumber: "F-9", cycleNumber: 2,
+    firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400004", foNumber: "F-9", cycleNumber: 2,
     treatmentDate: "2026-12-04", nextCycleDate: "2026-12-25", weight: "80", height: "178", age: "60", sex: "male", creatinine: "1",
     weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL", bsa: 1.98, creatinineClearance: 88.89, bsaCapEnabled: false,
   };

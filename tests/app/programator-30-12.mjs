@@ -11,7 +11,7 @@ const check = (name, ok, detail = "") => {
   console.log(`${ok ? "ok   " : "EȘEC "} ${name}${ok ? "" : "  " + detail}`);
   if (!ok) failures++;
 };
-const A1 = "1960515400012", A2 = "2851231123454";
+const A1 = "1960515400004", A2 = "2851231120002";
 const get = (pg, k) => pg.evaluate((k) => JSON.parse(localStorage.getItem(k) || "[]"), k);
 async function start(data, o = {}) {
   const app = await openApp(FILE, { fsMock: true, ...o });

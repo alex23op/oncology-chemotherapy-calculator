@@ -18,8 +18,8 @@ const check = (name, ok, detail = "") => {
   console.log(`${ok ? "ok   " : "EȘEC "} ${name}${ok ? "" : "  " + detail}`);
   if (!ok) failures++;
 };
-const POP = "1960515400012";
-const POP2 = "2851231123454";
+const POP = "1960515400004";
+const POP2 = "2851231120002";
 const get = (f, k) => f.evaluate((k) => JSON.parse(localStorage.getItem(k) || "null"), k);
 /** Pornește programatorul cu datele date (scrise prin seif, apoi pagina reîncărcată). */
 async function start(data = {}, onDialog) {
@@ -116,7 +116,7 @@ const ap = (o) => ({ id: o.id, cod: "Popescu Ion", tip: "Cură", dur: 180, da: o
   const patients = [
     { id: "p1", fullName: "Popescu Ion", firstName: "Ion", lastName: "Popescu", cnp: POP, savedAt: 1 },
     { id: "p2", fullName: "Popescu Ion", firstName: "Ion", lastName: "Popescu", cnp: POP2, savedAt: 2 },
-    { id: "p3", fullName: "Stan Elena", firstName: "Elena", lastName: "Stan", cnp: "2700101400011", savedAt: 3 },
+    { id: "p3", fullName: "Stan Elena", firstName: "Elena", lastName: "Stan", cnp: "2700101400003", savedAt: 3 },
   ];
   const { app, page, f } = await start(
     { onco_patients_v1: patients, onco_programator_v1_prior: { "popescu ion": { Doxorubicin: 120 }, "stan elena": { Epirubicin: 90 }, "fara cnp": { Doxorubicin: 50 } } },
@@ -126,7 +126,7 @@ const ap = (o) => ({ id: o.id, cod: "Popescu Ion", tip: "Cură", dur: 180, da: o
   check("O4: la pornire se întreabă pentru omonimi", prompts.length === 1 && prompts[0].includes("popescu ion") && prompts[0].includes(POP2), JSON.stringify(prompts));
   check(
     "O4: dozele legate de CNP-ul ales și de singurul CNP; intrările pe nume rămân (pentru versiunea veche)",
-    JSON.stringify(P) === JSON.stringify({ "popescu ion": { Doxorubicin: 120 }, "stan elena": { Epirubicin: 90 }, "fara cnp": { Doxorubicin: 50 }, [`cnp:${POP2}`]: { Doxorubicin: 120 }, "cnp:2700101400011": { Epirubicin: 90 } }),
+    JSON.stringify(P) === JSON.stringify({ "popescu ion": { Doxorubicin: 120 }, "stan elena": { Epirubicin: 90 }, "fara cnp": { Doxorubicin: 50 }, [`cnp:${POP2}`]: { Doxorubicin: 120 }, "cnp:2700101400003": { Epirubicin: 90 } }),
     JSON.stringify(P),
   );
   check("O4: mesaj despre legarea automată", alerts.some((m) => m.includes("legate de CNP-ul pacientului pentru: popescu ion, stan elena")), JSON.stringify(alerts));

@@ -7,7 +7,7 @@ import { generateSheet, sameSeriesWork, sheetBasis, sheetBasisChanged, writtenNo
 import { schemeDoseText, sheetViews } from "../sheetView";
 
 const reg = (id: string) => CANCER_TYPES.flatMap((t) => t.regimens).find((r) => r.id === id)!;
-const PT = { fullName: "Popescu Ion", cnp: "1960515400012", treatmentDate: "2026-12-01", weight: "80", height: "180", age: "50" };
+const PT = { fullName: "Popescu Ion", cnp: "1960515400004", treatmentDate: "2026-12-01", weight: "80", height: "180", age: "50" };
 
 /** fișa schemei, cu observații după numele medicamentului */
 const views = (id: string, notes: Record<string, string> = {}, sheetNote?: string) => {

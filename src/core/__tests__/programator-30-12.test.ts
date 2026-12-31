@@ -14,8 +14,8 @@ import { planSeries } from "../../scheduler/logic";
 import type { Appointment, SheetRecord } from "../types";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const A1 = "1960515400012";
-const A2 = "2851231123454";
+const A1 = "1960515400004";
+const A2 = "2851231120002";
 const mem = (init: Record<string, unknown> = {}) => {
   const m = new Map(Object.entries(init).map(([k, v]) => [k, JSON.stringify(v)]));
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) } as unknown as Storage;

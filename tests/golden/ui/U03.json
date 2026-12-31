@@ -15,7 +15,7 @@
    "Nr. F.O.",
    "F-00280a",
    "CNP",
-   "2460404400010",
+   "2460404400002",
    "Diagnostic",
    "Vârstă · sex",
    "80 ani · Feminin",
@@ -70,7 +70,7 @@
    "Semnătură și parafă",
    "Generat 04.12.2026 · Cisplatin 75 mg/m² + Etoposide 100 mg/m² · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
-  "suggestedFilename": "fisa-tratament-2460404400010-cisplatin-75-mg-m-etoposide-100-mg-m--ciclul1-2026-12-04.docx"
+  "suggestedFilename": "fisa-tratament-2460404400002-cisplatin-75-mg-m-etoposide-100-mg-m--ciclul1-2026-12-04.docx"
  },
  "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - Cisplatin 75 mg/m² + Etoposide 100 mg/m²\nCalculele de doze\nEditează\nCisplatin\n\n75 mg/m² • IV • Day 1\n\n⚠ Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.\n\nDoză calculată\n\n121.5 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n121.5 mg\n\nTimp de administrare\n\n1-2 hours\n\nEtoposide\n\n100 mg/m² • IV • Days 1-3\n\n⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul.\n\nDoză calculată\n\n162.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n162.0 mg\n\nTimp de administrare\n\n60 min\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
  "generateEnabled": true,
@@ -135,7 +135,7 @@
    "age": "80",
    "bsa": 1.62,
    "bsaCapEnabled": false,
-   "cnp": "2460404400010",
+   "cnp": "2460404400002",
    "creatinine": "2.5",
    "creatinineClearance": 17,
    "creatinineUnit": "mg/dL",
@@ -153,7 +153,7 @@
    "weightUnit": "kg"
   }
  },
- "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCisplatin 75 mg/m² + Etoposide 100 mg/m²\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPacient Test00280a\tNr. F.O.\tF-00280a\nCNP\t2460404400010\tDiagnostic\t\nVârstă · sex\t80 ani · Feminin\tGreutate · înălțime\t60 kg · 160 cm\nSuprafață corporală\t1.62 m²\tClearance creatinină\t17 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCisplatin\nIV · Ziua 1\nPre and post hydration required · ⚠ Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.\n\t75 mg/m²\t121.5 mg\tNaCl 0,9%\t1–2 h\t☐\t…… / ……\n2\tEtoposide\nIV · Zilele 1–3\n⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul.\n\t100 mg/m²\t162 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Cisplatin 75 mg/m² + Etoposide 100 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCisplatin 75 mg/m² + Etoposide 100 mg/m²\nCICLUL\n1\ndin 4\nDATE PACIENT\nPacient\tPacient Test00280a\tNr. F.O.\tF-00280a\nCNP\t2460404400002\tDiagnostic\t\nVârstă · sex\t80 ani · Feminin\tGreutate · înălțime\t60 kg · 160 cm\nSuprafață corporală\t1.62 m²\tClearance creatinină\t17 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCisplatin\nIV · Ziua 1\nPre and post hydration required · ⚠ Atenție: medicamentul este contraindicat la clearance-ul creatininei de 17 mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.\n\t75 mg/m²\t121.5 mg\tNaCl 0,9%\t1–2 h\t☐\t…… / ……\n2\tEtoposide\nIV · Zilele 1–3\n⚠ Aplicația nu are regulă renală pentru Etoposide; la clearance-ul creatininei de 17 mL/min verifică RCP/protocolul.\n\t100 mg/m²\t162 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Cisplatin 75 mg/m² + Etoposide 100 mg/m² · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
  "storage": {
   "appts": [
    {
@@ -267,7 +267,7 @@
      "patient": {
       "age": 80,
       "bsa": 1.62,
-      "cnp": "2460404400010",
+      "cnp": "2460404400002",
       "creatinineClearance": 17,
       "cycleNumber": 1,
       "foNumber": "F-00280a",
@@ -349,7 +349,7 @@
    "doseWork": {
     "choices": {},
     "inputsKey": "1620|60|80|17",
-    "key": "2460404400010|00280a|1",
+    "key": "2460404400002|00280a|1",
     "saved": [
      {
       "adjustments": [
@@ -412,7 +412,7 @@
     "age": "80",
     "bsa": 1.62,
     "bsaCapEnabled": false,
-    "cnp": "2460404400010",
+    "cnp": "2460404400002",
     "creatinine": "2.5",
     "creatinineClearance": 17,
     "creatinineUnit": "mg/dL",
@@ -505,14 +505,14 @@
    {
     "age": "80",
     "bsaCapEnabled": false,
-    "cnp": "2460404400010",
+    "cnp": "2460404400002",
     "creatinine": "",
     "creatinineUnit": "mg/dL",
     "firstName": "Test00280a",
     "foNumber": "F-00280a",
     "height": "160",
     "heightUnit": "cm",
-    "id": "2460404400010",
+    "id": "2460404400002",
     "lastCycle": 1,
     "lastName": "Pacient",
     "lastRegimenId": "00280a",
@@ -527,7 +527,7 @@
   "sheets": [
    {
     "bsa": 1.62,
-    "cnp": "2460404400010",
+    "cnp": "2460404400002",
     "cycle": 1,
     "drugs": [
      {

@@ -136,9 +136,9 @@ describe("O2: fișă pe alt nume", () => {
     expect(planned.otherName).toBe(1);
   });
   it("același CNP pe fișă: același pacient (numele scris altfel), dozele se adună", () => {
-    const s2 = { ...sheet("s2", "a2", "Popescu Ion Vasile"), cnp: "1960515400012" };
+    const s2 = { ...sheet("s2", "a2", "Popescu Ion Vasile"), cnp: "1960515400004" };
     const ctx = { appts: [appt("a1", "efectuat", "2026-11-01"), appt("a2", "efectuat", "2026-11-22")], sheets: [sheet("s1", "a1", "Popescu Ion"), s2], prior: {}, limits: {} };
-    const r = C.cumulativeFor(ctx, "Popescu Ion", { cnp: "1960515400012" });
+    const r = C.cumulativeFor(ctx, "Popescu Ion", { cnp: "1960515400004" });
     expect(r.rows[0].done).toBe(120);
     expect(r.otherName).toBeUndefined();
     // fără CNP dat: nu se știe, deci avertisment

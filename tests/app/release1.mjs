@@ -18,7 +18,7 @@ const step = async (pg, label) => {
   await pg.waitForTimeout(500);
 };
 async function fillPatient(pg) {
-  const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1" };
+  const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1" };
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
   // sexul se completează din CNP (10.12.2026); se alege doar dacă nu e deja „Masculin”
   const sexBox = pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first();

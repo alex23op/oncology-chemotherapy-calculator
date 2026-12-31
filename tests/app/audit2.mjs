@@ -14,7 +14,7 @@ function check(name, ok, detail = "") {
 const A_KEY = "onco_programator_v1", S_KEY = "onco_sheets_v1", P_KEY = "onco_patients_v1";
 const GEN = "Generează fișa tratament";
 const BREAST = 0;
-const CNP_A = "1960515400012", CNP_B = "2960515400014";
+const CNP_A = "1960515400004", CNP_B = "2960515400006";
 const ls = (pg, k) => pg.evaluate((k) => JSON.parse(localStorage.getItem(k) || "[]"), k);
 const put = async (pg, o) => {
   await pg.evaluate((o) => Object.entries(o).forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v))), o);
@@ -290,7 +290,7 @@ const checks = {
     await generate(pg);
     await step(pg, "1.");
     await pg.fill("#lastName", "Ionescu");
-    await pg.fill("#cnp", "2960515400015");
+    await pg.fill("#cnp", "2960515400007");
     await wait(pg, 600);
     check("BADCNP: întreabă și la un CNP invalid", await visible(pg, "other-patient"));
     await pg.getByTestId("other-patient-same").click();
@@ -363,7 +363,7 @@ const checks = {
     await go(pg, "#/?regimen=tc-adj&appt=a1&cycle=1");
     await fillPatient(pg);
     await step(pg, "1.");
-    await pg.fill("#cnp", "1960515400013");
+    await pg.fill("#cnp", "1960515400005");
     await wait(pg, 500);
     await generate(pg);
     await step(pg, "1.");
@@ -397,7 +397,7 @@ const checks = {
   },
   async HOMONYM(app) {
     const pg = app.page;
-    await put(pg, { [P_KEY]: [{ ...MARIA, id: "1850101400011", cnp: "1850101400011", firstName: "Ion", lastName: "Popescu", sex: "male" }], [A_KEY]: [ap({ id: "h1", cn: 2, pid: "ac-t-neoadj" })] });
+    await put(pg, { [P_KEY]: [{ ...MARIA, id: "1850101400003", cnp: "1850101400003", firstName: "Ion", lastName: "Popescu", sex: "male" }], [A_KEY]: [ap({ id: "h1", cn: 2, pid: "ac-t-neoadj" })] });
     await fillPatient(pg);
     await chooseRegimen(pg, BREAST, "TC");
     await generate(pg);

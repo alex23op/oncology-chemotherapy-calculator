@@ -20,7 +20,7 @@ const step = async (pg, label) => {
   await pg.waitForTimeout(500);
 };
 async function fillPatient(pg, o = {}) {
-  const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1", ...o };
+  const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1", ...o };
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
   // sexul se completează din CNP (10.12.2026); se alege doar dacă nu e deja „Masculin”
   const sexBox = pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first();
@@ -76,7 +76,7 @@ const checks = {
     await step(pg, "1.");
     await pg.fill("#lastName", "Ionescu");
     await pg.fill("#firstName", "Maria");
-    await pg.fill("#cnp", "2850101400016");
+    await pg.fill("#cnp", "2850101400007");
     await pg.waitForTimeout(800);
     // auditul 2: aplicația întreabă dacă e alt pacient; și la răspunsul greșit fișa veche rămâne
     await pg.getByTestId("other-patient-same").click();

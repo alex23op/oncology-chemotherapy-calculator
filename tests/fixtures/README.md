@@ -26,7 +26,9 @@ with toxicity, proposals, postponed, imaging, analyses and homonyms; 8 sheets; a
 doses, a user protocol, the calculator address, a deletion marker, week view, 3 beds, favourites,
 the saved form with saved doses, history, and one automatic snapshot.
 
-The fixture CNPs have valid checksums (the app requires valid CNPs); they are generated, not real people's.
+The fixture CNPs have valid checksums (the app requires valid CNPs), but the serial number (digits 10-12) is
+always `000`, which real CNPs do not use. `src/core/__tests__/cnp-fictive.test.ts` rejects any other CNP in the
+project. On 31.12.2026 the older test CNPs were replaced; the encrypted files were re-encrypted with the same keys.
 
 The scenarios that use these fixtures are in `tests/oracle/run-compat.mjs`; their expected
 outcomes are in `tests/golden/compat/`.

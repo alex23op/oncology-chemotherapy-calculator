@@ -41,7 +41,7 @@ async function schedulerFrame(page) {
 async function generateSheet(page, { encrypted }) {
   // Patient + regimen via the app's own persisted form state, then the real UI flow.
   const pd = {
-    firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400012", foNumber: "F-123",
+    firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400004", foNumber: "F-123",
     weight: "80", height: "178", age: "60", sex: "male", creatinine: "1", weightUnit: "kg", heightUnit: "cm",
     creatinineUnit: "mg/dL", cycleNumber: 3, treatmentDate: "2026-12-04", bsa: 1.98, creatinineClearance: 88.89, effectiveBsa: 1.98,
   };

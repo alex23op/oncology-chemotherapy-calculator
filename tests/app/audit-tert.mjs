@@ -22,7 +22,7 @@ const step = async (pg, label) => {
   await pg.waitForTimeout(500);
 };
 async function fillPatient(pg, o = {}) {
-  const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1", ...o };
+  const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1", ...o };
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
   // sexul se completează din CNP (10.12.2026); se alege doar dacă nu e deja „Masculin”
   const sexBox = pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first();
@@ -50,7 +50,7 @@ async function schedWith(app, data) {
 const BREAST = 0;
 const OLD = Date.parse("2025-01-10T09:00:00+02:00");
 const ap = (o) => ({ cod: "Popescu Ion", tip: "Cură", dur: 180, ti: "08:00", st: "efectuat", loc: 1, trat: "Chimioterapie", prot: "AC-T (Neoadjuvant) [Breast Cancer]", pid: "ac-t-neoadj", an: [], nt: "", mo: "", cln: "", ...o });
-const sh = (o) => ({ fullName: "Popescu Ion", cnp: "1960515400012", regimenId: "ac-t-neoadj", regimenName: "AC-T (Neoadjuvant)", bsa: 2, savedAt: OLD, premeds: [], ...o });
+const sh = (o) => ({ fullName: "Popescu Ion", cnp: "1960515400004", regimenId: "ac-t-neoadj", regimenName: "AC-T (Neoadjuvant)", bsa: 2, savedAt: OLD, premeds: [], ...o });
 
 const checks = {
   async C1_delete_buttons(app) {
@@ -167,7 +167,7 @@ const checks = {
     await pg.evaluate(() => {
       const k = "clinical-treatment-data";
       const d = JSON.parse(localStorage.getItem(k) || "{}");
-      d.patientData = { ...(d.patientData || {}), lastName: "Popescu", firstName: "Ion", fullName: "Popescu Ion", cnp: "1960515400012", weight: "80", height: "178", age: "60", sex: "male", creatinine: "88", creatinineUnit: "mg/dL" };
+      d.patientData = { ...(d.patientData || {}), lastName: "Popescu", firstName: "Ion", fullName: "Popescu Ion", cnp: "1960515400004", weight: "80", height: "178", age: "60", sex: "male", creatinine: "88", creatinineUnit: "mg/dL" };
       d.isSessionComplete = false;
       d.lastUpdated = new Date(Date.now() - 10 * 60000).toISOString(); // „Reia datele” după 5 minute
       localStorage.setItem(k, JSON.stringify(d));

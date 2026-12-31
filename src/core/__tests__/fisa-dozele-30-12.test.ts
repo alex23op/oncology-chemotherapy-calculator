@@ -22,9 +22,9 @@ describe("CNP invalid la generarea fișei", () => {
     });
     return { r, asked: asked.filter((m) => /CNP/.test(m)) };
   };
-  it("valid: nicio întrebare", () => expect(gen("1960515400012").asked).toEqual([]));
+  it("valid: nicio întrebare", () => expect(gen("1960515400004").asked).toEqual([]));
   it("invalid: întreabă; „da” generează fișa, „nu” o oprește", () => {
-    for (const bad of ["1960515400013", "12345"]) {
+    for (const bad of ["1960515400005", "12345"]) {
       const yes = gen(bad);
       expect(yes.asked).toHaveLength(1);
       expect(yes.asked[0]).toContain(bad);

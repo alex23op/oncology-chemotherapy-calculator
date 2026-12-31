@@ -147,7 +147,7 @@
       "patient": {
        "age": 60,
        "bsa": 1.98,
-       "cnp": "1960515400012",
+       "cnp": "1960515400004",
        "creatinineClearance": 88.89,
        "cycleNumber": 3,
        "foNumber": "F-123",
@@ -309,7 +309,7 @@
     "doseWork": {
      "choices": {},
      "inputsKey": "1980|80|60|88.89",
-     "key": "1960515400012|ac-t-neoadj|3",
+     "key": "1960515400004|ac-t-neoadj|3",
      "saved": [
       {
        "administrationDuration": "5-10 minutes",
@@ -402,7 +402,7 @@
      "age": "60",
      "bsa": 1.98,
      "bsaCapEnabled": false,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinine": "1",
      "creatinineClearance": 88.89,
      "creatinineUnit": "mg/dL",
@@ -570,14 +570,14 @@
     {
      "age": "60",
      "bsaCapEnabled": false,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinine": "",
      "creatinineUnit": "mg/dL",
      "firstName": "Ion",
      "foNumber": "F-123",
      "height": "178",
      "heightUnit": "cm",
-     "id": "1960515400012",
+     "id": "1960515400004",
      "lastCycle": 3,
      "lastName": "Popescu",
      "lastRegimenId": "ac-t-neoadj",
@@ -1231,7 +1231,7 @@
     {
      "apptId": "a1",
      "bsa": 1.8,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "cycle": 1,
      "drugs": [
       {
@@ -1255,7 +1255,7 @@
     {
      "apptId": "a2",
      "bsa": 1.8,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "cycle": 2,
      "drugs": [
       {
@@ -1297,7 +1297,7 @@
     {
      "apptId": "zz",
      "bsa": 1.8,
-     "cnp": "2851231123454",
+     "cnp": "2851231120002",
      "cycle": 1,
      "drugs": [
       {
@@ -1392,7 +1392,7 @@
     },
     {
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "cycle": 3,
      "drugs": [
       {
@@ -1444,7 +1444,7 @@
     "Caută pacient salvat după nume sau CNP=",
     "lastName=Popescu",
     "firstName=Ion",
-    "cnp=1960515400012",
+    "cnp=1960515400004",
     "foNumber=F-123",
     "weight=80",
     "height=178",

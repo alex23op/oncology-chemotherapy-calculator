@@ -22,7 +22,7 @@
    "Nr. F.O.",
    "F-gi-colorectal-003",
    "CNP",
-   "1960515400012",
+   "1960515400004",
    "Diagnostic",
    "Vârstă · sex",
    "60 ani · Masculin",
@@ -112,7 +112,7 @@
    "Semnătură și parafă",
    "Generat 04.12.2026 · mFOLFOX6 · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
-  "suggestedFilename": "fisa-tratament-1960515400012-mfolfox6-ciclul1-2026-12-04.docx"
+  "suggestedFilename": "fisa-tratament-1960515400004-mfolfox6-ciclul1-2026-12-04.docx"
  },
  "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - mFOLFOX6\nCalculele de doze\nEditează\n\nDoze cumulative (antracicline, oxaliplatin, bleomicină, mitomicină)\n\nOxaliplatină: 85 planificat mg/m² (limita 850, 10%)\n\nLimita este cea din aplicație sau cea setată în Programări → Doze cumulative; decizia îți aparține.\n\nOxaliplatin\n\n85 mg/m² • IV • Day 1\n\nDoză calculată\n\n168.3 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n168.3 mg\n\nTimp de administrare\n\n2 h\n\nLeucovorin\n\n400 mg/m² • IV • Day 1\n\nFără verificare de doză maximă în aplicație pentru acest medicament.\n\nDoză calculată\n\n792.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n792.0 mg\n\nTimp de administrare\n\n2 h\n\n5-Fluorouracil\n\n400 mg/m² • IV • Day 1\n\nDoză calculată\n\n792.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n792.0 mg\n\nTimp de administrare\n\n2-5 minutes\n\n5-Fluorouracil\n\n2400 mg/m² • IV • Days 1-3\n\nDoză calculată\n\n4752.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n4752.0 mg\n\nTimp de administrare\n\n46 h\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 18/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
  "generateEnabled": true,
@@ -236,7 +236,7 @@
    "age": "60",
    "bsa": 1.98,
    "bsaCapEnabled": false,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "creatinine": "1",
    "creatinineClearance": 88.89,
    "creatinineUnit": "mg/dL",
@@ -254,7 +254,7 @@
    "weightUnit": "kg"
   }
  },
- "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nmFOLFOX6\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPacient Testgicolo\tNr. F.O.\tF-gi-colorectal-003\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nADM.\tMEDICAMENT\tDOZĂ\tCALE\tMOMENT / OBSERVAȚII\nPEV 1 · NaCl 0,9% 100 mL\n☐\tOndansetron\t8 mg\tIV\tcu 30 min înainte de chimioterapie\n☐\tDexametazonă\t8 mg\tIV\tcu 30 min înainte de chimioterapie\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\nUse only Glucose 5%, neurotoxicity monitoring\n\t85 mg/m²\t168.3 mg\tGlucoză 5%\t2 h\t☐\t…… / ……\n2\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Ziua 1\nBolus, omit if hematologic toxicity\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\nContinuous infusion, DPD testing recommended\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · mFOLFOX6 · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nmFOLFOX6\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPacient Testgicolo\tNr. F.O.\tF-gi-colorectal-003\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nADM.\tMEDICAMENT\tDOZĂ\tCALE\tMOMENT / OBSERVAȚII\nPEV 1 · NaCl 0,9% 100 mL\n☐\tOndansetron\t8 mg\tIV\tcu 30 min înainte de chimioterapie\n☐\tDexametazonă\t8 mg\tIV\tcu 30 min înainte de chimioterapie\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\nUse only Glucose 5%, neurotoxicity monitoring\n\t85 mg/m²\t168.3 mg\tGlucoză 5%\t2 h\t☐\t…… / ……\n2\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Ziua 1\nBolus, omit if hematologic toxicity\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\nContinuous infusion, DPD testing recommended\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · mFOLFOX6 · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
  "storage": {
   "appts": [
    {
@@ -450,7 +450,7 @@
      "patient": {
       "age": 60,
       "bsa": 1.98,
-      "cnp": "1960515400012",
+      "cnp": "1960515400004",
       "creatinineClearance": 88.89,
       "cycleNumber": 1,
       "foNumber": "F-gi-colorectal-003",
@@ -606,7 +606,7 @@
    "doseWork": {
     "choices": {},
     "inputsKey": "1980|80|60|88.89",
-    "key": "1960515400012|gi-colorectal-003|1",
+    "key": "1960515400004|gi-colorectal-003|1",
     "saved": [
      {
       "administrationDuration": "2 h",
@@ -728,7 +728,7 @@
     "age": "60",
     "bsa": 1.98,
     "bsaCapEnabled": false,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinine": "1",
     "creatinineClearance": 88.89,
     "creatinineUnit": "mg/dL",
@@ -904,14 +904,14 @@
    {
     "age": "60",
     "bsaCapEnabled": false,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinine": "",
     "creatinineUnit": "mg/dL",
     "firstName": "Testgicolo",
     "foNumber": "F-gi-colorectal-003",
     "height": "178",
     "heightUnit": "cm",
-    "id": "1960515400012",
+    "id": "1960515400004",
     "lastCycle": 1,
     "lastName": "Pacient",
     "lastRegimenId": "gi-colorectal-003",
@@ -926,7 +926,7 @@
   "sheets": [
    {
     "bsa": 1.98,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "cycle": 1,
     "drugs": [
      {

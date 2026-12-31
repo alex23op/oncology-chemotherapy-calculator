@@ -125,7 +125,7 @@
   "strict.scheduler.search:popescu: - 28.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat"
  ],
  "form-restore-3h-vault-v2": [
-  "strict.data.clinical-treatment-data.doseWork.key: \"1960515400012|ac-t-neoadj|3\" → \"1960515400012|ac-t-neoadj#ac|3\"",
+  "strict.data.clinical-treatment-data.doseWork.key: \"1960515400004|ac-t-neoadj|3\" → \"1960515400004|ac-t-neoadj#ac|3\"",
   "strict.data.clinical-treatment-data.doseWork.saved.2: {\"administrationDuration\":\"3 ore\",\"calculatedDose\":346.5,\"choiceSpec\":null,\"drug\":{\"administrationDuration\":\"3 hours\",\"availableSolvents\":[\"NS\"],\"availableVolumes\":[500],\"day\":\"Day 1\",\"dilution\":\"NaCl 0,9% 500 mL\",\"dosage\":\"175\",\"name\":\"Paclitaxel\",\"route\":\"IV\",\"unit\":\"mg/m²\"},\"finalDose\":346.5,\"notes\":\"\",\"originalDosage\":\"175\",\"pendingChoice\":false,\"reductionPercentage\":0,\"selected\":true,\"selectedSolventType\":\"NS\",\"selectedVolume\":500,\"solvent\":\"Normal Saline 0.9%\"} → undefined",
   "strict.data.onco_patients_v1.0.savedAt: 1796378400000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
@@ -184,7 +184,7 @@
   "strict.form.doseScreen: - "
  ],
  "form-restore-3h-original": [
-  "strict.data.clinical-treatment-data.doseWork.key: \"1960515400012|ac-t-neoadj|3\" → \"1960515400012|ac-t-neoadj#ac|3\"",
+  "strict.data.clinical-treatment-data.doseWork.key: \"1960515400004|ac-t-neoadj|3\" → \"1960515400004|ac-t-neoadj#ac|3\"",
   "strict.data.onco_patients_v1.0.savedAt: 1796378400000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",

@@ -8,7 +8,7 @@ import { generateSheet } from "../doseStep";
 import { dayText, docxFileName, durationText, footerLine, formatDate, sexText, sheetViews, solventText, timingText } from "../sheetView";
 
 const REG = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
-const patient = { fullName: "Popescu Ion", cnp: "1960515400012", foNumber: "F-1", weight: "80", height: "178", age: "60", creatinine: "1", sex: "male", cycleNumber: 2, treatmentDate: "2026-12-07", nextCycleDate: "2026-12-28" };
+const patient = { fullName: "Popescu Ion", cnp: "1960515400004", foNumber: "F-1", weight: "80", height: "178", age: "60", creatinine: "1", sex: "male", cycleNumber: 2, treatmentDate: "2026-12-07", nextCycleDate: "2026-12-28" };
 const PT = { bsa: 1.98, weight: 80, age: 60, crcl: 88.89 };
 const dex = { name: "Dexametazonă", dosage: "8", unit: "mg", route: "IV", category: "antiemetic", timing: "30 minutes before chemotherapy" };
 

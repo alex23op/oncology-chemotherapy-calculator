@@ -36,7 +36,7 @@ describe("targeted boundaries equal the oracle", () => {
     const X = calculateRegimen(t, { bsa: 1.98, weight: 80, age: 60, crcl: 88.89 }, {}, 1);
     for (const c of g.gen) {
       const cn = c.cycleNumber === "__undefined__" ? undefined : c.cycleNumber;
-      const d = { fullName: "Popescu Ion", cnp: "1960515400012", weight: "80", height: "178", age: "60", creatinine: "1", cycleNumber: cn };
+      const d = { fullName: "Popescu Ion", cnp: "1960515400004", weight: "80", height: "178", age: "60", creatinine: "1", cycleNumber: cn };
       const r = generateSheet({ patient: d, computed: X, shown: X, stale: false, regimen: t, bsa: 1.98, weight: 80, crcl: 88.89, age: "60", height: "178", sex: "male", supportiveData: null, confirm: () => true });
       // O17 (decis 04.12.2026): numărul ciclului ajunge pe fișă ca număr („3” -> 3).
       const want = { ...c.patient, cycleNumber: Number(c.patient.cycleNumber) || 1 };

@@ -10,7 +10,7 @@ import { planNextCycle } from "../proposal";
 import { createSheetSaver, matchSheet } from "../sheets";
 import type { Appointment, SheetRecord } from "../types";
 
-const CNP = "1960515400012";
+const CNP = "1960515400004";
 const today = "2026-12-04";
 const sheet = (id: string, date: string, cycle: number, x: Partial<SheetRecord> = {}): SheetRecord =>
   ({ id, fullName: "Popescu Ion", cnp: CNP, regimenId: "ac-t-neoadj", regimenName: "AC-T", cycle, bsa: 2, treatmentDate: date, savedAt: 1, drugs: [{ name: "Doxorubicin", dose: 120, unit: "mg", day: "Day 1" }], ...x }) as SheetRecord;
@@ -30,7 +30,7 @@ describe("curele trecute nemarcate", () => {
     expect(run([sheet("s1", today, 1)], []).unmarked).toBeUndefined();
   });
   it("omonim cu alt CNP, cura în lucru, ziua 8 și medicamentele fără limită: nu se semnalează", () => {
-    expect(run([sheet("s1", "2026-11-13", 1, { cnp: "2960515400014" })], []).unmarked).toBeUndefined();
+    expect(run([sheet("s1", "2026-11-13", 1, { cnp: "2960515400006" })], []).unmarked).toBeUndefined();
     expect(run([sheet("s1", "2026-12-01", 1)], [], { excludeCycle: 1, excludeRegimen: "ac-t-neoadj", excludeDate: today }).unmarked).toBeUndefined();
     expect(run([sheet("s1", "2026-11-20", 1, { day: 8 })], []).unmarked).toBeUndefined();
     expect(run([sheet("s1", "2026-11-13", 1, { drugs: [{ name: "Paclitaxel", dose: 300, unit: "mg" }] as never })], []).unmarked).toBeUndefined();
@@ -85,7 +85,7 @@ describe("curele trecute nemarcate", () => {
     expect(run([sheet("s1", "2026-11-13", 1, { bsa: undefined })], []).unmarked?.map(describeUnmarked)[0]).toMatch(/doză necunoscută/);
   });
   it("omonimi fără CNP dat: semnalul de omonimi", () => {
-    const r = run([sheet("s1", "2026-11-13", 1), sheet("s2", "2026-11-13", 1, { cnp: "2960515400014" })], [], { cnp: undefined });
+    const r = run([sheet("s1", "2026-11-13", 1), sheet("s2", "2026-11-13", 1, { cnp: "2960515400006" })], [], { cnp: undefined });
     expect([r.unmarked?.length, r.homonym]).toEqual([2, true]);
   });
   it("viteză: 500 de fișe și 2000 de programări", () => {

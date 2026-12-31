@@ -18,7 +18,7 @@ const mem = () => {
   const m = new Map<string, string>();
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) } as unknown as Storage;
 };
-const PT = { fullName: "Popescu Ion", cnp: "1960515400012", treatmentDate: "2026-12-01", weight: "80", height: "180", age: "50" };
+const PT = { fullName: "Popescu Ion", cnp: "1960515400004", treatmentDate: "2026-12-01", weight: "80", height: "180", age: "50" };
 function sheet(id: string, cycle: number, c: SolventChoices = { solvents: {}, volumes: {} }, confirm: (m: string) => boolean = () => true) {
   const regimen = applyPhase(reg(id), cycle);
   const lines = calculateRegimen(regimen, { bsa: 2, weight: 80, age: 50, crcl: 100 }, {}, cycle);
@@ -146,7 +146,7 @@ describe("propunerea la ciclurile următoare", () => {
     createSheetSaver()(ok(sheet(FOLFOX, 2, p)), undefined, st, 2);
     expect(previousSolvents(loadSheets(st), PT, reg(FOLFOX))).toMatchObject({ volumes: { 0: 500, 3: 1000 }, from: { cycle: 2 } });
     expect(previousSolvents(sheets, { ...PT, fullName: "Alt Om" }, reg(FOLFOX))).toEqual({ solvents: {}, volumes: {} });
-    expect(previousSolvents(sheets, { ...PT, cnp: "2851231123454" }, reg(FOLFOX))).toEqual({ solvents: {}, volumes: {} });
+    expect(previousSolvents(sheets, { ...PT, cnp: "2851231120002" }, reg(FOLFOX))).toEqual({ solvents: {}, volumes: {} });
     expect(previousSolvents(sheets, PT, reg("gi-colorectal-005"))).toEqual({ solvents: {}, volumes: {} });
   });
   it("cele două linii de 5-FU nu se confundă", () => {
