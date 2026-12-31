@@ -8,6 +8,10 @@ import { phaseLine } from "./phases";
 import { clinicalText, DRUG_LIMITS, drugDisplayName } from "./data";
 import { addDays } from "./proposal";
 
+/** Suprafața folosită la doze; cu plafonul activ, și cea calculată: „2.00 m² (plafon 2.0 m²; calculată 2.33 m²)”. */
+export const bsaText = (used: unknown, calculated?: unknown): string =>
+  used ? `${fixed(used, 2)} m²${Number(calculated) > Number(used) ? ` (plafon 2.0 m²; calculată ${fixed(calculated, 2)} m²)` : ""}` : "";
+
 /** Data în format românesc (zz.ll.aaaa); textul nerecunoscut rămâne neschimbat. */
 export function formatDate(v: unknown): string {
   if (!v) return "";
@@ -232,7 +236,7 @@ function patientRows(t: Any, treatmentDate: unknown): [string, string][][] {
       ["Greutate · înălțime", wh],
     ],
     [
-      ["Suprafață corporală", t.bsa ? `${fixed(t.bsa, 2)} m²${Number(t.calculatedBsa) > Number(t.bsa) ? ` (plafon 2.0 m²; calculată ${fixed(t.calculatedBsa, 2)} m²)` : ""}` : ""],
+      ["Suprafață corporală", bsaText(t.bsa, t.calculatedBsa)],
       ["Clearance creatinină", t.creatinineClearance ? `${fixed(t.creatinineClearance)} mL/min` : ""],
     ],
     [

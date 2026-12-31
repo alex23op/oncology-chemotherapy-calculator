@@ -283,6 +283,11 @@ for (const f of files) {
   for (const h of g.storage.hist || []) if (h?.a) h.a = h.a.replace("25.12.2026", "28.12.2026").replace("01.01.2027", "04.01.2027");
   // premedicația din PEV ajunge și pe fișa salvată (lista pentru farmacie; auditul 2, N13)
   if (c.id === "U01" && g.storage.sheets?.[0]) g.storage.sheets[0].premeds = PEV_U01;
+  // pacientul salvat ține și creatinina, cu ziua ei, și plafonul de 2 m² (B-02, 31.12.2026); înainte se pierdeau
+  for (const p of g.storage.patients || []) {
+    const f = g.storage.form?.patientData || {};
+    Object.assign(p, { creatinine: f.creatinine || "", creatinineUnit: f.creatinineUnit || "mg/dL", bsaCapEnabled: !!f.bsaCapEnabled }, f.creatinine ? { creatinineDate: "2026-12-04" } : {});
+  }
   if (process.env.SHOW) console.log(c.id, JSON.stringify(store.sheets?.[0]?.premeds), JSON.stringify(g.storage.form?.supportiveData?.groupedPremedications)?.slice(0, 700));
   for (const k of ["sheets", "patients", "appts", "hist"]) check(`${c.id}: stocarea ${k}`, !firstDiff(N(g.storage[k]), N(store[k])), firstDiff(N(g.storage[k]), N(store[k])));
   const gf = g.storage.form || {}, nf = store.form || {};

@@ -172,22 +172,33 @@ const S = {
   async "B-02 plafonul de 2 m² și creatinina pacientului salvat"() {
     await start("docetaxel-met", { weight: "110", height: "185", bsaCapEnabled: true });
     await primaDoza();
-    await pas("pacient");
-    await pg.getByTestId("patient-save-current").click();
-    await wait(400);
-    await pas("doze");
     await genereaza();
     const [p] = await ls("onco_patients_v1");
-    defect("B-02 creatinina rămâne la pacientul salvat", p?.creatinine === "1", p?.creatinine === "", p?.creatinine);
+    defect("B-02 creatinina rămâne la pacientul salvat", p?.creatinine === "1" && p?.creatinineDate === "2026-12-04", p?.creatinine === "", p);
     const [f1] = await fise();
     check("plafonul de 2 m²: docetaxel 150 mg, scris pe fișă", dozaPeFisa(f1, "75 mg/m²") === "150 mg" && /plafon 2\.0 m²; calculată 2\.33 m²/.test(f1), f1.slice(0, 600));
+    // ciclul următor: pacientul se alege din lista salvată
     await fisaNoua();
     const text = await alegePacientul();
-    if (!(await pg.locator("#weight").count())) await pas("pacient");
-    const activ = (await pg.locator("#bsaCapEnabled").getAttribute("aria-checked")) === "true";
-    // plafonul rămâne ales sau medicul e întrebat; oricum, fereastra îl pomenește
-    defect("B-02 fereastra de confirmare arată plafonul", /plafon|2[.,]0? ?m²/i.test(text), /Greutate: 110 kg/.test(text), text);
-    defect("B-02 plafonul nu se pierde după generare", activ, (await pg.inputValue("#weight")) === "110", "plafonul s-a oprit");
+    defect("B-02 fereastra de confirmare arată plafonul", /Plafon de 2 m²[^\n]*pornit/.test(text), /Greutate: 110 kg/.test(text), text);
+    check("fereastra arată ultima creatinină, cu data ei", /Creatinină: 1 mg\/dL \(04\.12\.2026\)/.test(text), text);
+    check("rămâne la pasul 1, cu cursorul pe creatinină", (await pg.locator("#creatinine").count()) === 1 && (await pg.evaluate(() => document.activeElement?.id)) === "creatinine");
+    check("creatinina e goală, iar ultima valoare apare alături", (await pg.inputValue("#creatinine")) === "" && /Completați valoarea de azi.*1 mg\/dL, din 04\.12\.2026/.test(await pg.getByTestId("previous-creatinine").innerText()));
+    defect("B-02 plafonul nu se pierde după generare", (await pg.locator("#bsaCapEnabled").getAttribute("aria-checked")) === "true", (await pg.inputValue("#weight")) === "110", "plafonul s-a oprit");
+    // salvat cu creatinina goală: ultima valoare nu se șterge
+    await pg.getByTestId("patient-save-current").click();
+    await wait(400);
+    check("salvat fără creatinină, pacientul păstrează ultima valoare", (await ls("onco_patients_v1"))[0]?.creatinine === "1");
+    await pg.fill("#creatinine", "1.4");
+    await wait(600);
+    check("după completare, avertismentul dispare", !/Completați/.test(await pg.getByTestId("previous-creatinine").innerText()));
+    await pas("doze");
+    await primaDoza();
+    await genereaza();
+    const [f2] = await fise();
+    check("ciclul 2: tot 150 mg", dozaPeFisa(f2, "75 mg/m²") === "150 mg" && /CICLUL\n2/.test(f2), f2.slice(0, 300));
+    const q = await ls("onco_patients_v1");
+    check("un singur pacient salvat, cu creatinina nouă și plafonul", q.length === 1 && q[0].creatinine === "1.4" && q[0].bsaCapEnabled === true, q);
   },
   async "plafonul de 2 m², sub și peste"() {
     for (const [kg, cm, plafon, sc, doza] of [["80", "180", true, "2.00 m²", "150 mg"], ["83", "178", false, "2.01 m²", "150.7 mg"], ["83", "178", true, "2.00 m² (plafon 2.0 m²; calculată 2.01 m²)", "150 mg"], ["110", "185", false, "2.33 m²", "174.8 mg"]]) {
@@ -198,7 +209,8 @@ const S = {
       const [f] = await fise();
       const d = [(/Suprafață corporală\t([^\t]+)/.exec(f) || [])[1], dozaPeFisa(f, "75 mg/m²")];
       check(`${kg} kg, ${cm} cm, plafon ${plafon ? "pornit" : "oprit"}`, d[0] === sc && d[1] === doza, d);
-      if (kg === "110") defect("P-07", /suprafa|SC |m² *\(/i.test(ecran), /174\.8/.test(ecran), "SC nu apare la „Calcul doze”");
+      if (kg === "110") defect("P-07", ecran.includes(`Suprafață corporală folosită: ${sc}`), /174\.8/.test(ecran), ecran.slice(0, 200));
+      else check(`„Calcul doze” arată suprafața: ${sc}`, ecran.includes(`Suprafață corporală folosită: ${sc}`), ecran.slice(0, 200));
     }
   },
   async "B-03 doza finală „1.500”"() {

@@ -120,6 +120,8 @@ Lista de scheme și căutarea (30.12.2026)
   (Neoadjuvant sau Adjuvant) și pe variantele AC-T o continuă normal.
 
 Programatorul (30.12.2026)
+- Pacient ales din listă (31.12.2026): creatinina se completează din nou la fiecare ciclu; ultima valoare și data ei
+  apar sub câmp. Plafonul de 2 m² rămâne cum l-ați ales, iar fereastra de confirmare arată dacă e pornit.
 - Fișele și pacienții șterși rămân șterși: nu mai revin din fișierul de date sau de pe alt calculator cu
   versiunea nouă. „Șterge fișele” le scoate și din fișierul de date. Fișele curelor efectuate se păstrează în
   continuare. Importul și copiile restaurate pun la loc ce conțin. Un calculator cu versiunea veche le poate

@@ -37,7 +37,8 @@ import {
   IN_TO_CM,
   weightKg,
 } from "@/core/patient";
-import { cnpOwnedByOther, loadPatients, patientName } from "@/core/patients";
+import { cnpOwnedByOther, loadPatients, patientName, type PreviousCreatinine } from "@/core/patients";
+import { formatDate } from "@/core/sheetView";
 import { localIsoDay } from "../dates";
 import { usePersistence } from "../state/persistence";
 import i18n from "../i18n";
@@ -266,6 +267,8 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
   }, [cnpValid, form.cnp, form.lastName, form.firstName]);
   const bsa = form.weight && form.height ? bsaOf(form) : 0;
   const ok = validation.isValid;
+  /** creatinina de la ciclul dinainte, la un pacient reluat */
+  const last: PreviousCreatinine | null = state.patientData?.previousCreatinine || null;
   const tone = ok ? "text-success" : "text-warning";
   const box = `p-4 rounded-lg border ${ok ? "bg-success/10 border-success/20" : "bg-warning/10 border-warning/20"}`;
 
@@ -403,6 +406,12 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
                   </SelectContent>
                 </Select>
               </div>
+              {last && (
+                <p className={`text-sm ${form.creatinine ? "text-muted-foreground" : "text-amber-700"}`} role={form.creatinine ? undefined : "alert"} data-testid="previous-creatinine">
+                  {form.creatinine ? "" : "⚠ Completați valoarea de azi. "}Ultima valoare salvată: {last.value} {last.unit}
+                  {last.date ? `, din ${formatDate(last.date)}` : ""}.
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -530,3 +530,7 @@ Deciziile medicului:
 1. **Modificările preluate de la alt ciclu (B-01):** se aplică numai pe rândul cu același medicament, aceeași doză din schemă și aceeași
    zi. Fără un rând sigur nu se aplică, iar medicul vede ce a rămas de făcut (decizia medicului: „mai bine nu aplică și spune, decât
    să ghicească”).
+2. **Creatinina la ciclul următor (B-02):** câmpul rămâne gol la pacientul ales din listă, ca să se introducă valoarea de azi; ultima
+   valoare se arată alături, cu data la care a fost salvată (decizia medicului). La schimbarea numărului de ciclu pe aceeași fișă,
+   creatinina din formular rămâne.
+3. **Plafonul de 2 m²** ales la un pacient rămâne la el; la pacienții noi e oprit. Starea lui apare în fereastra de confirmare.

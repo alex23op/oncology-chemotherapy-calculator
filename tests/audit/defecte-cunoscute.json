@@ -1,9 +1,5 @@
 [
   {"cheie": "B-14", "suita": "core", "pas": 12, "titlu": "calcul rotunjit pe parcurs"},
-  {"cheie": "B-02 creatinina rămâne la pacientul salvat", "suita": "scenarii", "pas": 3, "titlu": "creatinina dispare din pacientul salvat după generare"},
-  {"cheie": "B-02 fereastra de confirmare arată plafonul", "suita": "scenarii", "pas": 3, "titlu": "fereastra de confirmare nu pomenește plafonul de 2 m²"},
-  {"cheie": "B-02 plafonul nu se pierde după generare", "suita": "scenarii", "pas": 3, "titlu": "plafonul de 2 m² dispare din pacientul salvat după generare"},
-  {"cheie": "P-07", "suita": "scenarii", "pas": 3, "titlu": "suprafața corporală folosită nu apare la „Calcul doze”"},
   {"cheie": "B-03", "suita": "scenarii", "pas": 4, "titlu": "doza finală mult mai mică decât cea calculată trece fără întrebare"},
   {"cheie": "P-01", "suita": "scenarii", "pas": 4, "titlu": "greutatea și înălțimea inversate trec fără confirmare"},
   {"cheie": "P-02", "suita": "scenarii", "pas": 4, "titlu": "greutatea neverosimilă trece fără confirmare"},
