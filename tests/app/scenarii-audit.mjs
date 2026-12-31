@@ -121,6 +121,54 @@ const S = {
     const d = [(/400 mg\/m²\t([\d.]+ mg)\tBolus/.exec(f) || [])[1], (/2400 mg\/m²\t([\d.]+ mg)/.exec(f) || [])[1]];
     defect("B-01", d[0] === "740 mg" && d[1] === "3330 mg", d[0] === "555 mg" && d[1] === "4440 mg", d);
   },
+  async "B-01 reducerea fără rând sigur nu se aplică"() {
+    // trastuzumabul are altă doză de la ciclul 2 (încărcare, apoi întreținere); docetaxelul, aceeași
+    await start("breast-tcph-adj");
+    for (let k = 0; k < 8; k++) {
+      const b = pg.getByTestId(`dose-choice-${k}`);
+      if (await b.count()) await b.getByRole("button", { name: /recomandat/ }).first().click();
+      await wait(100);
+    }
+    await editeaza();
+    await pg.getByLabel(/procentul de reducere pentru Docetaxel/i).first().fill("25");
+    await pg.getByLabel(/procentul de reducere pentru Trastuzumab/i).first().fill("10");
+    await wait(200);
+    await salveaza();
+    await pas("detalii");
+    await pg.fill("#cycle-number", "2");
+    await pg.locator("#cycle-number").blur();
+    await wait(600);
+    await pas("doze");
+    const anunt = await pg.getByTestId("dose-carried").innerText();
+    check("anunțul spune medicamentul și doza din schemă", /Docetaxel 75 mg\/m² −25%/.test(anunt) && /Trastuzumab 8 mg\/kg −10%/.test(anunt), anunt);
+    await pg.getByTestId("dose-carried-apply").click();
+    await wait(400);
+    const ramas = await pg.getByTestId("dose-carried-left").innerText();
+    check("trastuzumab: nu se aplică, medicul vede ce a rămas de făcut", /Trastuzumab 8 mg\/kg −10%/.test(ramas) && !/Docetaxel/.test(ramas), ramas);
+    const rand = (n) => doze().then((d) => d.find((x) => x.startsWith(n)) || "");
+    check("docetaxel: reducerea se aplică", /Reducere: 25%/.test(await rand("Docetaxel")), await rand("Docetaxel"));
+    check("trastuzumab: fără reducere", !/Reducere: \d/.test(await rand("Trastuzumab")), await rand("Trastuzumab"));
+    // mesajul rămâne după reîncărcarea paginii, până la „Am văzut” (formularul se salvează cu o mică întârziere)
+    await wait(1500);
+    await pg.evaluate(() => window.__ocVault.flush());
+    await pg.reload();
+    await vault(pg);
+    if (await pg.getByText("Reia datele").count()) await pg.getByText("Reia datele").click();
+    await wait(500);
+    await pas("doze");
+    check("mesajul rămâne după reîncărcare", (await pg.getByTestId("dose-carried-left").count()) === 1);
+    await pg.getByTestId("dose-carried-left-ok").click();
+    await wait(300);
+    check("„Am văzut” închide mesajul", (await pg.getByTestId("dose-carried-left").count()) === 0);
+    for (let k = 0; k < 8; k++) {
+      const b = pg.getByTestId(`dose-choice-${k}`);
+      if (await b.count()) await b.getByRole("button", { name: /recomandat/ }).first().click();
+      await wait(100);
+    }
+    await genereaza();
+    const [f] = await fise();
+    check("pe fișă: docetaxel 104.1 mg, trastuzumab 420 mg", dozaPeFisa(f, "75 mg/m²") === "104.1 mg" && dozaPeFisa(f, "6 mg/kg") === "420 mg", f);
+  },
   async "B-02 plafonul de 2 m² și creatinina pacientului salvat"() {
     await start("docetaxel-met", { weight: "110", height: "185", bsaCapEnabled: true });
     await primaDoza();
