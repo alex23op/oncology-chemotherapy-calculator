@@ -107,6 +107,7 @@ function Drugs({ v }: { v: SheetView }) {
               <td className="ms-c">{d.schemeDose}</td>
               <td className="ms-c">
                 <strong>{d.finalDose}</strong>
+                {d.doseTotal && <div className={d.doseTotal.pump ? "ms-total ms-pump" : "ms-total"}>{d.doseTotal.text}</div>}
               </td>
               <td>
                 <Solvent text={d.solvent} />

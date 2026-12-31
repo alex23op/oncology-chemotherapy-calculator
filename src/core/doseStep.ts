@@ -7,8 +7,9 @@ import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
 import { cnpMessage, creatinineMgDl, patientIdentity, validateCnp, validatePatientSafe, weightKg } from "./patient";
+import { dayDoseText } from "./doseBasis";
 import { amountText, doseText } from "./format";
-import { formatDate } from "./sheetView";
+import { formatDate, schemeDoseText } from "./sheetView";
 import { NO_SOLVENT_ROUTE, lineSolvent, needsSolvent, solventIssue } from "./solvent";
 import type { DrugCalculation, Regimen } from "./types";
 
@@ -387,7 +388,7 @@ export function doseQuestions(lines: DrugCalculation[], dn: (name: string) => st
     // jumătate de zecime: o doză redusă exact cu 50% și rotunjită la 0,1 mg nu e o scădere mai mare
     if (!(calc > 0) || !(percent !== null ? percent > ASK_BELOW_PERCENT : fin < calc * (1 - ASK_BELOW_PERCENT / 100) - 0.05)) return;
     const pct = Math.round((1 - fin / calc) * 1000) / 10;
-    const mg = (x: number) => doseText(x, q.drug.unit);
+    const mg = (x: number) => (day ? doseText(x, q.drug.unit) : dayDoseText(q.drug, x));
     out.push(`${dn(q.drug.name)}${day ? ` (ziua ${day})` : ""}: doza finală, ${mg(fin)}, este cu ${pct}% mai mică decât cea calculată, ${mg(calc)}.`);
   };
   for (const q of lines) {
@@ -642,7 +643,7 @@ function extraSheetsFor(
       const changed = Math.abs(Number(x.finalDose) - Number(line.calculatedDose)) > 0.05;
       const base = sheetNote(line, cx);
       const parts = [
-        changed ? `Doză modificată de medic; doza calculată: ${line.calculatedDose} mg (${x.dosage} ${q.drug.unit})` : "",
+        changed ? `Doză modificată de medic; doza calculată: ${doseText(line.calculatedDose, q.drug.unit)} (${schemeDoseText(x.dosage, q.drug.unit)})` : "",
         base ? base.replace(/^⚠ /, "") : "",
       ].filter(Boolean);
       const notes = parts.length ? "⚠ " + parts.join(" • ") : undefined;

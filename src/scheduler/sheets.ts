@@ -4,7 +4,7 @@
 // fișei (8/15). Limitele de doză (pentru cumulative) sunt cele din src/core/data.
 import { drugDisplayName } from "@/core/data";
 import { NO_SOLVENT_ROUTE } from "@/core/doseStep";
-import { doseText } from "@/core/format";
+import { basisUnit, dayDoseText, doseTotal, pumpDuration } from "@/core/doseBasis";
 import { dayText, durationText, schemeDoseText, solventCell, unitText } from "@/core/sheetView";
 import { SHEETS_DEL, isGone, mergeMarks, recordChanges } from "@/core/deletions";
 import { isProposed } from "./logic";
@@ -52,14 +52,16 @@ function combineSheets(incoming, marks, appts, restore, storage = localStorage) 
 
 /** Un medicament pe lista pentru farmacie, în română și cu „/zi” (auditul 2, N17). */
 function pharmacyDrug(d) {
-  const perDay = /\/day\b/.test(String(d.schemeDose || ""));
   const [, num, unit] = /^(\S+)\s+(.*)$/.exec(String(d.schemeDose || "")) || [null, String(d.schemeDose || ""), ""];
+  // doza pe zi și totalul, ca pe fișă (B-06, 31.12.2026)
+  const row = { name: d.name, unit: unit || d.unit, day: d.day, route: d.route };
+  const total = doseTotal(row, d.dose, d.solvent);
   return {
     name: drugDisplayName(String(d.name || "")),
-    dose: /^(mg|units)$/.test(String(d.unit || "")) ? doseText(d.dose, d.unit + (perDay ? "/day" : "")) : String(d.dose ?? "") + " " + unitText(String(d.unit || "")) + (perDay ? "/zi" : ""),
-    schemeDose: schemeDoseText(num, unit).trim(),
+    dose: /^(mg|units)$/.test(String(d.unit || "")) ? dayDoseText(row, d.dose) + (total ? (total.text.startsWith("×") ? " " : ", ") + total.text : "") : String(d.dose ?? "") + " " + unitText(String(d.unit || "")) + (/\/day\b/.test(unit || "") ? "/zi" : ""),
+    schemeDose: schemeDoseText(num, unit && basisUnit(row)).trim(),
     solvent: solventCell(d) || (NO_SOLVENT_ROUTE.test(String(d.route || "")) ? "\u2013" : ""), // altfel solventul doar nu e notat pe fișă
-    duration: durationText(d.duration),
+    duration: pumpDuration(durationText(d.duration), row, d.solvent),
     day: dayText(d.day)
   };
 }

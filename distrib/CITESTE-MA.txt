@@ -52,6 +52,13 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Doza pe zi și doza totală (31.12.2026)
+- La tratamentele pe mai multe zile, ecranul, fișa și Word-ul arată și totalul: „1850 mg/zi × 4 zile = 7400 mg”.
+  La 5-FU pe 4-5 zile scrie „7400 mg în pompă”: pompa se pregătește pentru toate zilele.
+- 5-FU în 46 h, 48 h sau 24 h (FLOT): „doza totală”. Mesna: „444 mg × 3 pe zi”. Topotecan i.v., vinblastină și
+  dactinomicină: „mg/zi”.
+- Când schimbați doza, câmpul spune ce se scrie: „mg/zi” (doza unei zile, nu a pompei), „mg, doza totală” etc.
+
 Bleomicina în UI și scrierea numerelor (31.12.2026)
 - Bleomicina apare în UI pe ecran, pe fișă, în Word și la dozele cumulative: „30 000 UI” (înainte „30 unități”).
   Când schimbați doza, scrieți în UI: 30000, nu 30. La fel la dozele anterioare și la limite (Programări → Doze

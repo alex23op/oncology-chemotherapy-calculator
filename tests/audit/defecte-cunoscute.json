@@ -12,6 +12,5 @@
   {"cheie": "B-18", "suita": "scenarii", "pas": 14, "titlu": "închiderea dialogului de tipărire șterge formularul nesalvat"},
   {"cheie": "B-19", "suita": "scenarii", "pas": 14, "titlu": "rândul „Diagnostic” este mereu gol"},
   {"cheie": "P-14", "suita": "scenarii", "pas": 14, "titlu": "data tratamentului din trecutul îndepărtat trece fără întrebare"},
-  {"cheie": "B-06", "suita": "fise", "pas": 7, "titlu": "doza pe mai multe zile, fără „/zi” sau „doza totală”"},
   {"cheie": "B-20", "suita": "fise", "pas": 14, "titlu": "cuvinte în engleză pe fișă"}
 ]

@@ -144,9 +144,16 @@ const toate = [...rezultate].flatMap(([k, x]) => x.fise.map((f) => [k, f]));
 check("niciun NaN, null sau undefined pe fișe", !toate.some(([, f]) => /\bNaN\b|\bnull\b|undefined/.test(f.text)));
 
 if (!ONLY) {
-  // B-06: rândurile i.v. cu mai multe zile spun dacă doza e pe zi sau totală
-  const faraZi = toate.flatMap(([k, f]) => f.medicamente.filter((m) => /Zilele \d+–\d+/.test(m[1]) && !/ PO |PO ·/.test(m[1]) && !/\/zi/.test(m[3]) && !/total/i.test(m[3] + m[5])).map((m) => `${k}: ${m[1].split("\n")[0]} ${m[3]}`));
-  defect("B-06", faraZi.length === 0, faraZi.length > 0, faraZi.slice(0, 5));
+  // B-06 (31.12.2026): rândurile i.v. cu „Zilele a–b” spun dacă doza e pe zi (cu totalul corect), pe administrare sau totală
+  const zile = toate.flatMap(([k, f]) => f.medicamente.filter((m) => /Zilele \d+–\d+/.test(m[1]) && !/ PO |PO ·/.test(m[1])).map((m) => [k, m]));
+  const gresite = zile.map(([k, m]) => [k, m.map((c) => c.replace(/\u00a0/g, " "))]).filter(([, m]) => {
+    const [, a, b] = /Zilele (\d+)–(\d+)/.exec(m[1]), n = b - a + 1;
+    const pe = /^([\d.]+) mg\/zi\s+× (\d+) zile = ([\d.]+) mg( în pompă)?$/.exec(m[3].trim());
+    if (/^Mesna/i.test(m[1])) return !/^[\d.]+ mg × 3 pe zi$/.test(m[3].trim());
+    if (!pe) return !(/^5-Fluorouracil/.test(m[1]) && /^[\d.]+ mg\s+doza totală$/.test(m[3].trim()) && !/\/zi/.test(m[2]));
+    return Number(pe[2]) !== n || Math.abs(pe[1] * n - pe[3]) > 0.01 || !/\/zi$/.test(m[2]) || !!pe[4] !== /Pompă/.test(m[4]) || (!!pe[4] && !new RegExp(`${n} zile|${24 * n} de ore`).test(m[5]));
+  }).map(([k, m]) => `${k}: ${m.slice(1, 6).join(" | ")}`);
+  check(`doza pe zi, pe administrare sau totală, la toate cele ${zile.length} rânduri pe mai multe zile (B-06)`, zile.length > 50 && gresite.length === 0, gresite.slice(0, 8));
   const engleza = toate.filter(([, f]) => /\b(weekly|dose-dense|days?)\b/i.test(f.text)).map(([k]) => k);
   defect("B-20", engleza.length === 0, engleza.length > 0, engleza.slice(0, 5));
 }

@@ -171,6 +171,14 @@
   font-size: 8.5pt;
   color: #333;
 }
+/* doza totală sub doza pe zi; conținutul pompei e la fel de vizibil ca doza (B-06, 31.12.2026) */
+.ms-total {
+  font-size: 8.5pt;
+}
+.ms-pump {
+  font-size: inherit;
+  font-weight: 700;
+}
 .ms-it {
   font-style: italic;
 }
