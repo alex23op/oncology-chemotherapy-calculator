@@ -24,3 +24,27 @@ export async function paginiPdf(pg) {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 }
+
+/**
+ * B-04 (31.12.2026): fiecare pagină are pacientul, CNP-ul și F.O., iar „pagina 2 din 3” e corect, separat pentru fiecare fișă.
+ * `fise`: numărul de fișe (ziua 1, 8, 15). @returns {string[]} problemele găsite
+ */
+export function paginiGresite(pagini, { nume, cnp, fo }, fise) {
+  const out = [];
+  const lipit = (t) => String(t).replace(/\s+/g, "");
+  const nr = pagini.map((t, i) => {
+    for (const v of [nume, cnp, fo]) if (!lipit(t).includes(lipit(v))) out.push(`pagina ${i + 1} fără „${v}”`);
+    const m = [...t.matchAll(/Ziua\s+(\d+)\s+·\s+pagina\s+(\d+)\s+din\s+(\d+)/g)];
+    if (m.length !== 1) out.push(`pagina ${i + 1}: ${m.length} numerotări`);
+    return m[0] ? m[0].slice(1).map(Number) : [0, 0, 0];
+  });
+  let k = 0, gasite = 0;
+  while (k < nr.length) {
+    const [zi, , total] = nr[k];
+    gasite++;
+    for (let j = 0; j < Math.max(total, 1); j++) if (String(nr[k + j]) !== String([zi, j + 1, total])) out.push(`numerotare: ${JSON.stringify(nr)}`);
+    k += Math.max(total, 1);
+  }
+  if (gasite !== fise) out.push(`${gasite} fișe numerotate, ${fise} pe ecran`);
+  return out;
+}

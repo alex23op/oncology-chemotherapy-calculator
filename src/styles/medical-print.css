@@ -336,3 +336,77 @@
   break-before: page;
   page-break-before: always;
 }
+
+/* Paginile de tipărit (printPages.ts; B-04, 31.12.2026): o copie a fișei, împărțită pe pagini. Pe ecran e ascunsă și
+   are lățimea hârtiei, ca înălțimile măsurate să fie cele tipărite. */
+.ms-pages {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 186mm;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ms-pages .ms {
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+/* spațiile dintre secțiuni fac loc rândului de jos, ca fișele de o pagină să rămână pe o pagină */
+.ms-pages .ms-sec,
+.ms-pages .ms-foot {
+  margin-top: 6px;
+}
+.ms-pages .ms-sign {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+.ms-run {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.ms-run > thead {
+  display: table-header-group;
+}
+.ms-run > tfoot {
+  display: table-footer-group;
+}
+.ms-run-body {
+  padding: 0;
+  vertical-align: top;
+}
+.ms-run-body > .ms-sec:first-child {
+  margin-top: 0;
+}
+.ms-run-head {
+  font-size: 9.5pt;
+  padding: 0 0 4px;
+  border-bottom: 2px solid #111;
+}
+.ms-run-foot {
+  font-size: 8pt;
+  color: #111;
+  padding-top: 5px;
+  text-align: right;
+}
+.ms-run > thead + tfoot + tbody > tr > .ms-run-body {
+  padding-top: 8px;
+}
+@media print {
+  .ms-pages {
+    position: static;
+    width: auto;
+    visibility: visible;
+  }
+  .ms-paged > .ms {
+    display: none !important;
+  }
+  .ms-pp + .ms-pp {
+    break-before: page;
+    page-break-before: always;
+  }
+}

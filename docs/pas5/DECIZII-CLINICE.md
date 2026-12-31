@@ -539,3 +539,5 @@ Deciziile medicului:
    suprafața corporală de peste 3,5 m², care întreba și înainte. Doza finală cu peste 10% mai mare rămâne doar cu avertisment.
 5. **Fără prag clinic:** greutatea în kg mai mare decât înălțimea în cm (par inversate); ziua 1 redusă, zilele 8/15 întregi; creatinina
    necompletată sau 0.
+6. **Datele pacientului pe fiecare pagină (B-04):** numele, CNP-ul, Nr. F.O., schema, ciclul, ziua și data tratamentului, plus „pagina X din Y”
+   pe fiecare fișă. Semnăturile pot rămâne singure pe ultima pagină (decizia medicului).

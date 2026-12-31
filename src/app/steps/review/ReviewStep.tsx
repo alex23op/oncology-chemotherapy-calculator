@@ -1,10 +1,12 @@
 // Pasul 6, „Revizuire & Print”: fișa de tratament (cu fișele zilelor 8/15), orientarea Word-ului,
 // exportul Word și tipărirea. Ca acum: după export sau tipărire sesiunea se încheie (formularul
 // salvat se șterge) și aplicația revine la pasul 1.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { sheetViews } from "@/core/sheetView";
+import { buildPrintPages } from "./printPages";
 import TreatmentSheet from "./TreatmentSheet";
 
 const ORIENTATION_KEY = "pdfOrientation";
@@ -37,6 +39,39 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
   }, [orientation]);
 
   const ready = hasRegimen && !!sheet && Array.isArray(sheet.calculatedDrugs) && sheet.calculatedDrugs.length > 0;
+  // Chiar înainte de tipărire (butonul „Print” sau Ctrl+P), fișa se împarte pe pagini care au toate datele pacientului.
+  const printRoot = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ready) return;
+    let cleanup: (() => void) | null = null;
+    const before = () => {
+      cleanup?.();
+      cleanup = null;
+      if (!printRoot.current) return;
+      try {
+        cleanup = buildPrintPages(printRoot.current, sheetViews(sheet));
+      } catch (e) {
+        console.error("Împărțirea fișei pe pagini a eșuat", e);
+        toast({
+          title: "Verificați paginile tipărite",
+          description: "Datele pacientului nu au putut fi puse pe fiecare pagină. Dacă fișa are mai multe pagini, scrieți numele de mână.",
+          variant: "destructive",
+        });
+      }
+    };
+    const after = () => {
+      cleanup?.();
+      cleanup = null;
+    };
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+      after();
+    };
+  }, [ready, sheet]);
+
   if (!ready && staleMessage)
     return (
       <div className="rounded-md border border-destructive bg-destructive/10 p-3 text-sm text-destructive" role="alert" data-testid="sheet-stale">
@@ -78,7 +113,7 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
 
   return (
     <div className="space-y-4">
-      <div id="protocol-print">
+      <div id="protocol-print" ref={printRoot}>
         <TreatmentSheet treatmentData={sheet} />
       </div>
       <div className="flex flex-col sm:flex-row gap-2 sm:justify-end">

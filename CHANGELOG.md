@@ -14,6 +14,7 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 - **Plafonul de 2 m² nu se mai pierde:** la generarea fișei, pacientul salvat rămâne cu plafonul ales și cu ultima creatinină; înainte se ștergeau fără mesaj (auditul din 30.12.2026, B-02).
 - **Creatinina se completează la fiecare ciclu:** la un pacient ales din listă câmpul e gol, cu ultima valoare și data ei alături. Aplicația rămâne la pasul 1, cu cursorul pe creatinină.
 - Fereastra „Confirmați datele pacientului” arată și dacă plafonul e pornit sau oprit. „Calcul doze” arată suprafața folosită („2.00 m² (plafon 2.0 m²; calculată 2.33 m²)”).
+- **Fiecare pagină a fișei are datele pacientului** (auditul din 30.12.2026, B-04), la tipărire, în PDF și în Word. Paginile următoare încep cu numele, CNP-ul, Nr. F.O., schema, ciclul, ziua și data tratamentului; jos, pe toate paginile, apar pacientul și „pagina 2 din 3”, numărate separat pentru fiecare fișă (ziua 1, 8, 15). Un medicament sau un PEV nu se mai rupe între pagini, iar capul de tabel se repetă.
 - Teste noi din audit (`tests/audit/README.md`); CNP-urile din teste sunt evident fictive (numărul de ordine 000).
 
 ## 30.12.2026

@@ -2,10 +2,11 @@
 // Defectele încă nereparate sunt în tests/audit/defecte-cunoscute.json (vezi tests/audit/README.md).
 //   node tests/app/scenarii-audit.mjs [dist-single/oncologie.html] [filtru, de ex. B-01]
 import fs from "node:fs";
+import JSZip from "jszip";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { verificari } from "../audit/defecte.mjs";
-import { paginiPdf } from "../audit/pdf.mjs";
+import { paginiGresite, paginiPdf } from "../audit/pdf.mjs";
 import { openApp, vault } from "../oracle/runner.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -245,13 +246,41 @@ const S = {
     check("„1500” și „1.234,5” ajung întregi pe fișă", peFisa["1500"] === "1500 mg" && peFisa["1.234,5"] === "1234.5 mg", peFisa);
   },
   async "B-04 paginile fișei tipărite"() {
-    const lung = { firstName: "Alexandru-Constantin Mihail Ștefan", lastName: "Fictivescu-Popîrțăceanu", fullName: "Fictivescu-Popîrțăceanu Alexandru-Constantin Mihail Ștefan" };
-    await start("gi-colorectal-folfoxiri-bev", lung, { premedicatie: pev([med("Dexametazonă", "8", "mg"), med("Ondansetron", "8", "mg"), med("Famotidină", "20", "mg")], 4, "Observație fictivă, pentru o fișă lungă.") });
-    await genereaza();
-    await pas("fisa");
-    const pagini = await paginiPdf(pg);
-    check("fișa lungă are cel puțin 2 pagini", pagini.length >= 2, pagini.length);
-    defect("B-04", pagini.every((t) => t.includes(PACIENT.cnp)), pagini[0]?.includes(PACIENT.cnp), pagini.map((t) => t.includes(PACIENT.cnp)));
+    const lung = { firstName: "Alexandru-Constantin Mihail Ștefan", lastName: "Fictivescu-Popîrțăceanu", fullName: "Fictivescu-Popîrțăceanu Alexandru-Constantin Mihail Ștefan", foNumber: "F-12345" };
+    const cine = { nume: lung.fullName, cnp: PACIENT.cnp, fo: "F.O. F-12345" };
+    const meds = [med("Dexametazonă", "8", "mg"), med("Ondansetron", "8", "mg"), med("Famotidină", "20", "mg")];
+    const parti = async (f) => {
+      const zip = await JSZip.loadAsync(fs.readFileSync(f));
+      const text = async (n) => (await zip.file(n).async("string")).replace(/<w:instrText[^>]*>/g, " ").replace(/<[^>]+>/g, "").replace(/\u00a0/g, " ");
+      const nume = Object.keys(zip.files);
+      return { antet: await Promise.all(nume.filter((n) => /word\/header\d+\.xml/.test(n)).map(text)), subsol: await Promise.all(nume.filter((n) => /word\/footer\d+\.xml/.test(n)).map(text)) };
+    };
+    // o fișă lungă, apoi o schemă cu trei fișe (zilele 1, 8, 15), și pe ecran îngust
+    for (const [schema, nPev, fiseAsteptate, latime] of [["gi-colorectal-folfoxiri-bev", 4, 1, 1300], ["tcap-neoadj", 5, 3, 700]]) {
+      await pg.setViewportSize({ width: latime, height: 1800 });
+      await start(schema, lung, { premedicatie: pev(meds, nPev, "Observație fictivă, pentru o fișă lungă.") });
+      await genereaza();
+      const ecran = await fise();
+      const pagini = await paginiPdf(pg);
+      check(`${schema}: ${fiseAsteptate} fișe, prima pe cel puțin 2 pagini`, ecran.length === fiseAsteptate && pagini.length > fiseAsteptate, [ecran.length, pagini.length]);
+      const rele = paginiGresite(pagini, cine, fiseAsteptate);
+      check(`${schema}: fiecare pagină are pacientul, CNP-ul, F.O. și „pagina X din Y” pe fișă`, rele.length === 0, rele);
+      const a2 = pagini[1].replace(/\s+/g, " ");
+      check(`${schema}: pagina 2 începe cu pacientul, apoi schema, ciclul, ziua și data`, a2.trim().startsWith(cine.nume) && /Ciclul 1 · Ziua 1 · 04\.12\.2026/.test(a2.slice(0, 260)), a2.slice(0, 260));
+      check(`${schema}: capul de tabel se repetă`, /\(continuare\)\s+NR\.\s+MEDICAMENT/i.test(a2), a2.slice(0, 400));
+      // niciun rând pierdut sau dublat la împărțire
+      const tot = pagini.join(" ").replace(/\s+/g, " ");
+      const premed = tot.split("Dexametazonă").length - 1;
+      check(`${schema}: premedicația apare o singură dată`, premed === nPev, premed);
+      check(`${schema}: după tipărire, ecranul e ca înainte`, (await pg.locator(".ms-pages").count()) === 0 && JSON.stringify(await pg.evaluate(() => [...document.querySelectorAll("#protocol-print .ms")].map((e) => e.innerText))) === JSON.stringify(ecran));
+      const [dl] = await Promise.all([pg.waitForEvent("download"), pg.getByText("Exportă DOCX").click()]);
+      const w = await parti(await dl.path());
+      check(`${schema}: Word, antetul paginilor următoare`, w.antet.filter((t) => t.includes(cine.nume) && t.includes(cine.cnp) && t.includes(cine.fo) && /Ciclul 1 · /.test(t) && /\.12\.2026/.test(t)).length === fiseAsteptate, w.antet);
+      const total = fiseAsteptate === 1 ? "NUMPAGES" : "SECTIONPAGES";
+      check(`${schema}: Word, subsolul fiecărei pagini`, w.subsol.length === 2 * fiseAsteptate && w.subsol.every((t) => t.includes(cine.cnp) && new RegExp(`pagina\\s+PAGE\\s+din\\s+${total}`).test(t)), w.subsol);
+      await wait(1500);
+    }
+    await pg.setViewportSize({ width: 1300, height: 1800 });
   },
   async "B-05 unitatea bleomicinei"() {
     await start("gu-101");
