@@ -29,6 +29,8 @@
     "test:legatura": "node tests/app/fara-legatura.mjs dist-single/oncologie.html",
     "test:observatii": "node tests/app/observatii.mjs dist-single/oncologie.html",
     "test:audit2": "node tests/app/audit2.mjs dist-single/oncologie.html",
+    "test:audit-scenarii": "node tests/app/scenarii-audit.mjs dist-single/oncologie.html",
+    "test:audit-fise": "node tests/app/fise-audit.mjs dist-single/oncologie.html",
     "test:ui": "node tests/app/ui-golden.mjs dist-single/oncologie.html",
     "test:audit-tert": "node tests/app/audit-tert.mjs dist-single/oncologie.html",
     "test:stage5": "node tests/app/stage5.mjs dist-single/oncologie.html",
