@@ -7,7 +7,8 @@ import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
 import { cnpMessage, creatinineMgDl, patientIdentity, validateCnp, validatePatientSafe, weightKg } from "./patient";
-import { finalUnitText, formatDate } from "./sheetView";
+import { amountText, doseText } from "./format";
+import { formatDate } from "./sheetView";
 import { NO_SOLVENT_ROUTE, lineSolvent, needsSolvent, solventIssue } from "./solvent";
 import type { DrugCalculation, Regimen } from "./types";
 
@@ -386,7 +387,7 @@ export function doseQuestions(lines: DrugCalculation[], dn: (name: string) => st
     // jumătate de zecime: o doză redusă exact cu 50% și rotunjită la 0,1 mg nu e o scădere mai mare
     if (!(calc > 0) || !(percent !== null ? percent > ASK_BELOW_PERCENT : fin < calc * (1 - ASK_BELOW_PERCENT / 100) - 0.05)) return;
     const pct = Math.round((1 - fin / calc) * 1000) / 10;
-    const mg = (x: number) => `${Math.round(x * 1000) / 1000} ${finalUnitText(q.drug.unit)}`;
+    const mg = (x: number) => doseText(x, q.drug.unit);
     out.push(`${dn(q.drug.name)}${day ? ` (ziua ${day})` : ""}: doza finală, ${mg(fin)}, este cu ${pct}% mai mică decât cea calculată, ${mg(calc)}.`);
   };
   for (const q of lines) {
@@ -465,10 +466,10 @@ export function generateSheet(g: GenerateInput): GenerateResult {
     ...new Set(
       given
         .filter((q) => !q.pendingChoice && (!q.drug.skipDay1 || (q.extraAdministrations || []).some((x) => !x.omitted)) && renalBand(q.drug, g.crcl)?.kind === "contraindicated")
-        .map((q) => `${dn(q.drug.name)} este contraindicat la clearance-ul creatininei de ${String(Math.floor(g.crcl * 10) / 10).replace(".", ",")} mL/min, conform datelor din aplicație.`),
+        .map((q) => `${dn(q.drug.name)} este contraindicat la clearance-ul creatininei de ${Math.floor(g.crcl * 10) / 10} mL/min, conform datelor din aplicație.`),
     ),
-    ...(g.cumulative?.rows || []).filter((r) => r.over && r.planned > 0).map((r) => `Doza cumulativă de ${r.label} ajunge la ${r.total} ${r.u} și depășește limita de ${r.limit}.`),
-    ...(g.cumulative?.overWithUnmarked || []).map((r) => `Cu dozele curelor trecute nemarcate „efectuat”, ${r.label} ajunge la ${r.total} ${r.u} și depășește limita de ${r.limit}.`),
+    ...(g.cumulative?.rows || []).filter((r) => r.over && r.planned > 0).map((r) => `Doza cumulativă de ${r.label} ajunge la ${amountText(r.total, r.u)} și depășește limita de ${amountText(r.limit, r.u)}.`),
+    ...(g.cumulative?.overWithUnmarked || []).map((r) => `Cu dozele curelor trecute nemarcate „efectuat”, ${r.label} ajunge la ${amountText(r.total, r.u)} și depășește limita de ${amountText(r.limit, r.u)}.`),
   ];
   if (risks.length && !g.confirm(`${risks.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   // Solvent nepotrivit (29.12.2026): cere confirmare, nu blochează

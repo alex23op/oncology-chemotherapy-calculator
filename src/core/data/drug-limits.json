@@ -154,7 +154,7 @@
       "value": 1.5,
       "when": "ivDailyRange",
       "label": "topotecan i.v. zilnic",
-      "action": "RCP Hycamtin: 1,5 mg/m²/zi i.v., zilele 1–5. Limita de 4 mg/m² este pentru schema săptămânală. Verificați doza."
+      "action": "RCP Hycamtin: 1.5 mg/m²/zi i.v., zilele 1–5. Limita de 4 mg/m² este pentru schema săptămânală. Verificați doza."
     }
   },
   "Etoposide": {

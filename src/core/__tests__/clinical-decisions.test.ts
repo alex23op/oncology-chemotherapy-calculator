@@ -18,11 +18,11 @@ describe("reguli renale (05.12.2026)", () => {
     expect(notes(d, 59)).toContain(CONTRA);
     expect(notes(d, 59.4)).toContain(CONTRA);
     expect(notes(d, 59.6)).toContain(CONTRA); // orice valoare sub prag (decizia din 05.12.2026)
-    expect(notes(d, 59.6)).toContain("59,6 mL/min");
-    expect(notes(d, 59.96)).toContain("59,9 mL/min"); // trunchiat, nu „60”
+    expect(notes(d, 59.6)).toContain("59.6 mL/min");
+    expect(notes(d, 59.96)).toContain("59.9 mL/min"); // trunchiat, nu „60”
     expect(notes(d, 60)).toBe("");
     expect(notes(d, 25)).toContain(CONTRA);
-    expect(notes(d, 80, { cycle: 2, creatinineMgDl: 1.5 })).toContain("Pentru repetarea curei: creatinina < 1,5 mg/dL și BUN < 25 mg/dL. Verificați.");
+    expect(notes(d, 80, { cycle: 2, creatinineMgDl: 1.5 })).toContain("Pentru repetarea curei: creatinina < 1.5 mg/dL și BUN < 25 mg/dL. Verificați.");
     expect(notes(d, 80, { cycle: 2, creatinineMgDl: 1.49 })).toBe("");
     expect(notes(d, 80, { cycle: 1, creatinineMgDl: 2 })).toBe("");
   });
@@ -49,16 +49,16 @@ describe("reguli renale (05.12.2026)", () => {
   });
   it("topotecan i.v.: 20–39 → 0,75 mg/m²/zi; sub 20 nerecomandat; de la 40 nimic", () => {
     const d = drug("Topotecan", "1.5");
-    expect(notes(d, 39)).toContain("0,75 mg/m²/zi (aprox. 1,4 mg/zi)");
-    expect(notes(d, 20)).toContain("0,75 mg/m²/zi");
+    expect(notes(d, 39)).toContain("0.75 mg/m²/zi (aprox. 1.4 mg/zi)");
+    expect(notes(d, 20)).toContain("0.75 mg/m²/zi");
     expect(notes(d, 19)).toContain(NOT_REC);
     expect(notes(d, 40)).toBe("");
     expect(notes(d, 59)).toBe("");
   });
   it("topotecan oral: 30–49 → 1,9 mg/m²/zi; sub 30 fără doză stabilită", () => {
     const d = drug("Topotecan", "2.3", "mg/m²", "PO");
-    expect(notes(d, 49)).toContain("1,9 mg/m²/zi");
-    expect(notes(d, 30)).toContain("1,9 mg/m²/zi");
+    expect(notes(d, 49)).toContain("1.9 mg/m²/zi");
+    expect(notes(d, 30)).toContain("1.9 mg/m²/zi");
     expect(notes(d, 29)).toContain("nu există doză stabilită pentru forma orală");
     expect(notes(d, 50)).toBe("");
   });
@@ -91,7 +91,7 @@ describe("reguli renale (05.12.2026)", () => {
     expect(notes(d, 50)).toContain("reducere de 25%");
     expect(notes(d, 10)).toContain("reducere de 25%");
     expect(notes(d, 9)).toContain("reducere de 50%");
-    expect(notes(d, 40)).toContain("aprox. 22,5 unități"); // bleomicina e în unități, nu în mg
+    expect(notes(d, 40)).toContain("aprox. 22\u00a0500\u00a0UI"); // bleomicina e în UI, nu în mg
   });
   it("ciclofosfamidă: sub 10 → 50%; 10–50 avertismentul general", () => {
     const d = drug("Cyclophosphamide", "600");

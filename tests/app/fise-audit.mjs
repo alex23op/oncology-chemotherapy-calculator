@@ -101,10 +101,10 @@ function nepotriviri(x) {
       const q = s[k];
       if (!q) return;
       for (const c of [m[2], m[3]]) if (!pdf.includes(lipit(c))) out.push(`${m[1]}: PDF fără „${c}”`);
-      if (parseFloat(m[3]) !== Number(q.dose)) out.push(`${m[1]}: ${m[3]} pe fișă, ${q.dose} salvat`);
+      if ((/UI$/.test(m[3]) ? Number(m[3].replace(/\D/g, "")) / 1000 : parseFloat(m[3])) !== Number(q.dose)) out.push(`${m[1]}: ${m[3]} pe fișă, ${q.dose} salvat`);
       if (!m[1].startsWith(NUME[q.name] || q.name)) out.push(`${m[1]} pe fișă, ${q.name} salvat`);
       if (q.volume && !m[4].includes(String(q.volume))) out.push(`${m[1]}: ${m[4]} pe fișă, ${q.volume} mL salvat`);
-      if (!x.ecran.includes(String(q.dose))) out.push(`${m[1]}: ${q.dose} nu apare la „Calcul doze”`);
+      if (!x.ecran.includes(/UI$/.test(m[3]) ? m[3] : String(q.dose))) out.push(`${m[1]}: ${q.dose} nu apare la „Calcul doze”`);
     });
   });
   return out;
@@ -136,6 +136,10 @@ check("ecranul, PDF-ul, Word-ul și fișa salvată spun același lucru", rele.le
 const pag = [...rezultate].flatMap(([k, x]) => paginiGresite(x.pagini, { nume: "Fictiv Test", cnp: "1660515400005", fo: "F-1" }, x.fise.length).map((n) => `${k}: ${n}`));
 check("fiecare pagină tipărită are pacientul, CNP-ul, F.O. și numărul corect (B-04)", pag.length === 0, pag.slice(0, 10));
 console.log(`fișe pe mai multe pagini: ${[...rezultate].filter(([, x]) => x.pagini.length > x.fise.length).length} din ${rezultate.size}`);
+// B-12 (31.12.2026): punct zecimal, fără zero la final, fără mii cu punct; „NaCl 0,9%” rămâne cu virgulă
+const numere = [...rezultate].flatMap(([k, x]) => [x.ecran, ...x.fise.map((f) => f.text), ...x.intrebari].flatMap((t) =>
+  (t.replace(/NaCl 0,9%/g, "").replace(/\bDays? [\d,]+|\bd\d+(,\d+)+/g, "").match(/\d+,\d+(?!,?\d* ?\()|\b\d+\.\d*0 (?:mg|m²|UI|unități|mL)|\d\.\d{3}\b(?!\d)/g) || []).map((m) => `${k}: ${m}`)));
+check("numerele sunt scrise la fel peste tot (B-12)", numere.length === 0, [...new Set(numere)].slice(0, 20));
 const toate = [...rezultate].flatMap(([k, x]) => x.fise.map((f) => [k, f]));
 check("niciun NaN, null sau undefined pe fișe", !toate.some(([, f]) => /\bNaN\b|\bnull\b|undefined/.test(f.text)));
 

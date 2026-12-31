@@ -4,7 +4,7 @@ import { originalCancerTypes } from "../data";
 import { calculateRegimen } from "../dose";
 import { administrationsPerCycle } from "../text";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, NO_SOLVENT_ROUTE, plannedCumulative } from "../doseStep";
-import { diff, plain, readGolden, withoutO4 } from "./golden";
+import { diff, plain, readGolden, withoutO4, numereNoi } from "./golden";
 
 const g = readGolden("engine/dose-step.json");
 // comparația cu versiunea veche: schemele în forma veche (cele schimbate prin decizie revin la „from”)
@@ -126,7 +126,7 @@ describe("dose step equals the oracle", () => {
           for (const y of [d, w]) if (y) y.solvent = solventText(y.solvent);
         }
       }
-      diff(got, want, `${c.label} sheet`, errors);
+      diff(got, numereNoi(want), `${c.label} sheet`, errors);
     }
     expect(errors).toEqual([]);
     expect(omitted).toBeGreaterThan(0);

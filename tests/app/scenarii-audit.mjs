@@ -178,7 +178,7 @@ const S = {
     const [p] = await ls("onco_patients_v1");
     defect("B-02 creatinina rămâne la pacientul salvat", p?.creatinine === "1" && p?.creatinineDate === "2026-12-04", p?.creatinine === "", p);
     const [f1] = await fise();
-    check("plafonul de 2 m²: docetaxel 150 mg, scris pe fișă", dozaPeFisa(f1, "75 mg/m²") === "150 mg" && /plafon 2\.0 m²; calculată 2\.33 m²/.test(f1), f1.slice(0, 600));
+    check("plafonul de 2 m²: docetaxel 150 mg, scris pe fișă", dozaPeFisa(f1, "75 mg/m²") === "150 mg" && /plafon 2 m²; calculată 2\.33 m²/.test(f1), f1.slice(0, 600));
     // ciclul următor: pacientul se alege din lista salvată
     await fisaNoua();
     const text = await alegePacientul();
@@ -203,7 +203,7 @@ const S = {
     check("un singur pacient salvat, cu creatinina nouă și plafonul", q.length === 1 && q[0].creatinine === "1.4" && q[0].bsaCapEnabled === true, q);
   },
   async "plafonul de 2 m², sub și peste"() {
-    for (const [kg, cm, plafon, sc, doza] of [["80", "180", true, "2.00 m²", "150 mg"], ["83", "178", false, "2.01 m²", "150.7 mg"], ["83", "178", true, "2.00 m² (plafon 2.0 m²; calculată 2.01 m²)", "150 mg"], ["110", "185", false, "2.33 m²", "174.8 mg"]]) {
+    for (const [kg, cm, plafon, sc, doza] of [["80", "180", true, "2 m²", "150 mg"], ["83", "178", false, "2.01 m²", "150.7 mg"], ["83", "178", true, "2 m² (plafon 2 m²; calculată 2.01 m²)", "150 mg"], ["110", "185", false, "2.33 m²", "174.8 mg"]]) {
       await start("docetaxel-met", { weight: kg, height: cm, bsaCapEnabled: plafon });
       await primaDoza();
       const ecran = await ecranDoze();
@@ -288,8 +288,32 @@ const S = {
     const rand = (await doze())[0];
     await genereaza();
     const [f] = await fise();
-    check("pe fișă: 30 unități", dozaPeFisa(f, "30 unități") === "30 unități", f);
-    defect("B-05", !/Doză finală \| [\d.]+ mg/.test(rand), /Doză finală \| 30\.0 mg/.test(rand), rand.slice(0, 200));
+    // decizia medicului (31.12.2026): UI; 30 de unități USP = 30 000 UI
+    check("B-05 pe fișă: 30 000 UI, la doza din schemă și la doza finală", dozaPeFisa(f, "30\u00a0000\u00a0UI") === "30\u00a0000\u00a0UI", f);
+    check("B-05 pe ecran: aceeași unitate", /Doză calculată \| 30\s000\sUI/.test(rand) && /Doză finală \| 30\s000\sUI/.test(rand) && !/\d mg/.test(rand) && !/unități(?! USP)/.test(rand), rand.slice(0, 300));
+    check("B-05 fișa salvată rămâne în unități (ca fișele vechi)", (await ls("onco_sheets_v1")).every((s) => s.drugs.some((d) => d.name === "Bleomycin" && d.dose === 30 && d.unit === "units")));
+    // doza se scrie în UI, și în zilele 8 și 15
+    await start("gu-101");
+    await editeaza();
+    const camp = pg.getByLabel(/doza finală pentru/i).first();
+    check("B-05 câmpul dozei e în UI", (await camp.inputValue()) === "30000" && /Doză finală \(UI\)/.test((await doze())[0]), await camp.inputValue());
+    await camp.fill("22500");
+    for (const z of [8, 15]) await pg.getByTestId(`extra-dose-0-${z}`).fill("22 500");
+    await wait(200);
+    await salveaza();
+    await genereaza();
+    const f3 = await fise();
+    check("B-05 22 500 UI pe toate cele trei fișe", f3.length === 3 && f3.every((x) => dozaPeFisa(x, "30\u00a0000\u00a0UI") === "22\u00a0500\u00a0UI"), f3.map((x) => dozaPeFisa(x, "30\u00a0000\u00a0UI")));
+    // „30”, din obișnuință: aplicația întreabă, iar „Anulează” oprește fișa
+    await start("gu-101");
+    await editeaza();
+    await pg.getByLabel(/doza finală pentru/i).first().fill("30");
+    await wait(200);
+    await salveaza();
+    raspuns = false;
+    await genereaza();
+    raspuns = true;
+    check("B-05 „30” scris în loc de 30000: întrebare, iar fișa nu se generează", /doza finală, 30\sUI, este cu 99\.9% mai mică decât cea calculată, 30\s000\sUI/.test(intrebari()) && (await ls("onco_sheets_v1")).length === 0, intrebari());
   },
   async "B-07, B-08 volumul"() {
     await start("gi-colorectal-folfoxiri", { weight: "35", height: "145" });
@@ -328,16 +352,16 @@ const S = {
     await genereaza();
     const [f] = await fise();
     check("carboplatina la clearance 181: 900 mg", dozaPeFisa(f, "AUC 6") === "900 mg", dozaPeFisa(f, "AUC 6"));
-    defect("B-11 pe ecran", /125/.test(rand), /AUC 6 × \(GFR \+ 25\) = 900/.test(rand), rand.slice(0, 200));
-    defect("B-11 pe fișă", /125/.test(f), /181 mL\/min/.test(f), "");
+    check("B-11 pe ecran", /AUC 6 × \(125 \+ 25\); clearance 181, plafonat la 125 mL\/min/.test(rand), rand.slice(0, 300));
+    check("B-11 pe fișă", /AUC 6 × \(125 \+ 25\); clearance 181, plafonat la 125 mL\/min/.test(f) && /181 mL\/min/.test(f), f);
   },
   async "B-12 numerele de pe ecran și de pe fișă"() {
     await start("gu-101");
     const rand = (await doze()).join("\n");
     await genereaza();
     const [f] = await fise();
-    defect("B-12 mii fără punct", !/\d\.000 UI/.test(f), /30\.000 UI/.test(f), (/\S+ UI/.exec(f) || [])[0]);
-    defect("B-12 fără zero la final", !/\d\.0 mg/.test(rand), true, (/[\d.]+\.0 mg/.exec(rand) || [])[0]);
+    check("B-12 mii fără punct", !/\d\.000/.test(f) && /30\s000\sUI/.test(f), f);
+    check("B-12 fără zero la final", !/\d\.\d*0 (mg|m²)/.test(rand + f) && /740 mg|185 mg|\d mg/.test(rand), (/[\d.]+0 mg/.exec(rand) || [])[0]);
   },
   async "B-13 fișa care nu se poate salva"() {
     await start("tc-adj");

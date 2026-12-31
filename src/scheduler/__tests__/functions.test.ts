@@ -2,7 +2,7 @@
 // Funcțiile programatorului (src/scheduler) față de versiunea actuală: aceleași apeluri ca în
 // tests/oracle/gen-golden-scheduler.mjs, cu rezultatele din tests/golden/scheduler.
 import { describe, expect, it } from "vitest";
-import { diff, plain, readGolden, withO2, withoutO4 } from "../../core/__tests__/golden";
+import { diff, numereNoi, plain, readGolden, withO2, withoutO4 } from "../../core/__tests__/golden";
 import * as L from "../logic";
 import * as S from "../sheets";
 import * as C from "../cumulative";
@@ -74,7 +74,7 @@ describe("programatorul: funcțiile, identice cu versiunea actuală", () => {
     const ctx = () => ({ appts: clone(appts), sheets: clone(sheets), prior, limits });
     for (const r of R.cumulative) {
       const out = withoutO4(C.cumulativeFor(ctx(), r.cod, clone(r.o)));
-      check(`cumulative ${r.cod}`, { out, text: out.rows.map(C.describeRow) }, { out: r.out, text: r.text });
+      check(`cumulative ${r.cod}`, { out, text: out.rows.map(C.describeRow) }, { out: r.out, text: numereNoi(r.text) });
     }
     const h = R.cumulativeHelpers;
     check("anthraKey", h.anthraKey.map(([x]: any) => [x, C.anthraKey(x)]), h.anthraKey);

@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Calculator, Calendar, CircleCheckBig, TriangleAlert, User } from "lucide-react";
 import { toast } from "sonner";
+import { num } from "@/core/format";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -426,12 +427,12 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
               <div className="flex items-center space-x-2 p-3 bg-muted/30 rounded-lg">
                 <Checkbox id="bsaCapEnabled" checked={form.bsaCapEnabled} onCheckedChange={(c) => change("bsaCapEnabled", c === true)} />
                 <Label htmlFor="bsaCapEnabled" className="text-sm font-medium">
-                  Aplică prag BSA 2.0 m²
+                  Aplică prag BSA 2 m²
                 </Label>
               </div>
               {form.weight && form.height && (
                 <div className="text-sm text-muted-foreground pl-3">
-                  BSA calculată: {bsa.toFixed(2)} m² | BSA folosită: {(form.bsaCapEnabled ? Math.min(bsa, 2) : bsa).toFixed(2)} m²
+                  BSA calculată: {num(bsa, 2)} m² | BSA folosită: {num(form.bsaCapEnabled ? Math.min(bsa, 2) : bsa, 2)} m²
                 </div>
               )}
             </div>

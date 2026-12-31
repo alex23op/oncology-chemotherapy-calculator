@@ -32,13 +32,13 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
-import { unitText } from "@/core/sheetView";
+import { amountText, doseFromInput, doseText, doseToInput, num } from "@/core/format";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, applyCarriedEdits, carriedEdits, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdit, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
 import { Textarea } from "@/components/ui/textarea";
-import { bsaText, schemeDoseText } from "@/core/sheetView";
+import { bsaText, calvertCapText, schemeDoseText, unitText } from "@/core/sheetView";
 import { linkOn } from "@/core/link";
 import { patientCures, sameCureDate, setNotGiven, sheetDate } from "@/core/sheets";
 import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
@@ -68,7 +68,7 @@ const duration = (q: Line) => clinicalText("durations", (q.administrationDuratio
 
 /** „5-Fluorouracil 2400 mg/m² −25%”: doza din schemă spune care rând, când medicamentul are mai multe. */
 const editText = (e: CarriedEdit) =>
-  `${drugDisplayName(e.name)}${e.dosage ? " " + schemeDoseText(e.dosage, e.unit ?? "") : ""} ${e.pct > 0 ? "−" : "+"}${String(Math.abs(e.pct)).replace(".", ",")}%`;
+  `${drugDisplayName(e.name)}${e.dosage ? " " + schemeDoseText(e.dosage, e.unit ?? "") : ""} ${e.pct > 0 ? "−" : "+"}${num(Math.abs(e.pct))}%`;
 
 /** „Docetaxel 75 mg/m² −25%, Ciclofosfamidă: nu se administrează”. */
 function carriedText(c: CarriedEdits, t: Regimen): string {
@@ -658,7 +658,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     ))}
                     {cumulative.overWithUnmarked?.map((r) => (
                       <p key={r.key}>
-                        Cu ele, {r.label} ajunge la {r.total} {r.u} și depășește limita de {r.limit}.
+                        Cu ele, {r.label} ajunge la {amountText(r.total, r.u)} și depășește limita de {amountText(r.limit, r.u)}.
                       </p>
                     ))}
                     <p className="font-normal">Dacă au fost administrate, marcați-le „efectuat” în Programări; dacă nu, „anulat”. O cură fără programare se adaugă întâi în Programări, la data ei, cu aceeași schemă și același ciclu. Dacă dozele sunt deja trecute ca „anterioare”, nu le marcați „efectuat”: s-ar aduna de două ori.</p>
@@ -804,9 +804,9 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                         const on = !q.pendingChoice && Number(q.drug.dosage) === o.value;
                         return (
                           <Button key={o.id} type="button" size="sm" variant={on ? "default" : "outline"} onClick={() => choose(k, o.value)} aria-pressed={on}>
-                            {tr(`doseCalculator.choice.${o.id}`, o.id)}
+                            {String(tr(`doseCalculator.choice.${o.id}`, o.id))}
                             {": "}
-                            {o.value} {unitText(q.drug.unit)}
+                            {schemeDoseText(o.value, q.drug.unit)}
                             {spec.kind === "loading" &&
                               spec.suggestedId === o.id &&
                               ` (${tr("doseCalculator.choice.recommended", "recomandat pentru ciclul {{cycle}}", { cycle })})`}
@@ -852,9 +852,9 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                     <div>
                       <Label className="text-muted-foreground">Doză calculată (Calvert)</Label>
-                      <p className="font-medium text-lg">{q.calculatedDose.toFixed(1)} mg</p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {schemeDoseText(q.drug.dosage, "AUC")} × (GFR + 25) = {q.calculatedDose.toFixed(1)} mg
+                      <p className="font-medium text-lg">{doseText(q.calculatedDose, q.drug.unit, 1)}</p>
+                      <p className="text-xs text-muted-foreground mt-1" data-testid={`calvert-${k}`}>
+                        {calvertCapText(q.drug, s) || `${schemeDoseText(q.drug.dosage, "AUC")} × (GFR + 25) = ${doseText(q.calculatedDose, q.drug.unit, 1)}`}
                       </p>
                     </div>
                     <div>
@@ -881,15 +881,15 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                       <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză finală")}</Label>
                       {editing ? (
                         <DecimalInput
-                          value={q.finalDose}
-                          onValueChange={(v) => edit(k, "finalDose", v)}
+                          value={doseToInput(q.finalDose, q.drug.unit)}
+                          onValueChange={(v) => edit(k, "finalDose", doseFromInput(v, q.drug.unit))}
                           className="mt-1 h-8"
                           min="0"
                           step="0.1"
                           aria-label={tr("doseCalculator.finalDoseAria", "Introduceți doza finală pentru {{drug}}", { drug: name(q) })}
                         />
                       ) : (
-                        <p className="font-medium text-lg text-accent">{q.finalDose.toFixed(1)} mg</p>
+                        <p className="font-medium text-lg text-accent">{doseText(q.finalDose, q.drug.unit)}</p>
                       )}
                     </div>
                   </div>
@@ -897,7 +897,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
                     <div>
                       <Label className="text-muted-foreground">{tr("doseCalculator.calculatedDose", "Doză calculată")}</Label>
-                      <p className="font-medium text-lg">{(Math.round(q.calculatedDose * 10) / 10).toFixed(1)} mg</p>
+                      <p className="font-medium text-lg">{doseText(q.calculatedDose, q.drug.unit, 1)}</p>
                     </div>
                     <div>
                       <Label className="text-muted-foreground">Reducere (%)</Label>
@@ -918,18 +918,18 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                       )}
                     </div>
                     <div>
-                      <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză finală")}</Label>
+                      <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză finală")}{editing && q.drug.unit === "units" && " (UI)"}</Label>
                       {editing ? (
                         <DecimalInput
-                          value={q.finalDose}
-                          onValueChange={(v) => edit(k, "finalDose", v)}
+                          value={doseToInput(q.finalDose, q.drug.unit)}
+                          onValueChange={(v) => edit(k, "finalDose", doseFromInput(v, q.drug.unit))}
                           className="mt-1 h-8"
                           min="0"
                           step="0.1"
                           aria-label={tr("doseCalculator.finalDoseAria", "Introduceți doza finală pentru {{drug}}", { drug: name(q) })}
                         />
                       ) : (
-                        <p className="font-medium text-lg text-accent">{q.finalDose.toFixed(1)} mg</p>
+                        <p className="font-medium text-lg text-accent">{doseText(q.finalDose, q.drug.unit)}</p>
                       )}
                     </div>
                     <div>
@@ -979,21 +979,24 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           <span className="text-xs">Nu se administrează</span>
                         </label>
                         <span>
-                          Ziua {x.day}: {x.dosage} {unitText(q.drug.unit)} = {(x.calculatedDose ?? x.finalDose).toFixed(1)} mg calculat
+                          Ziua {x.day}: {schemeDoseText(x.dosage, q.drug.unit)} = {doseText(x.calculatedDose ?? x.finalDose, q.drug.unit, 1)} calculat
                         </span>
                         {editing ? (
+                          <>
                           <DecimalInput
-                            value={x.finalDose}
-                            onValueChange={(v) => editExtra(k, x.day, v)}
+                            value={doseToInput(x.finalDose, q.drug.unit)}
+                            onValueChange={(v) => editExtra(k, x.day, doseFromInput(v, q.drug.unit))}
                             className="h-8 w-28"
                             min="0"
                             step="0.1"
                             data-testid={`extra-dose-${k}-${x.day}`}
                             aria-label={`Doza finală pentru ${name(q)}, ziua ${x.day}`}
                           />
+                          {q.drug.unit === "units" && " UI"}
+                          </>
                         ) : (
                           <span>
-                            → doza pe fișă: <strong data-testid={`extra-final-${k}-${x.day}`}>{x.finalDose.toFixed(1)} mg</strong>
+                            → doza pe fișă: <strong data-testid={`extra-final-${k}-${x.day}`}>{doseText(x.finalDose, q.drug.unit)}</strong>
                           </span>
                         )}
                         <span className="text-blue-800/80">{linkOn() ? "(fișă separată, vizită separată în programator)" : "(fișă separată)"}</span>

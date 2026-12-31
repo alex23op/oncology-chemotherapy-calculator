@@ -1,10 +1,5 @@
 [
   {"cheie": "B-14", "suita": "core", "pas": 12, "titlu": "calcul rotunjit pe parcurs"},
-  {"cheie": "B-05", "suita": "scenarii", "pas": 6, "titlu": "pe ecran, bleomicina apare în mg"},
-  {"cheie": "B-11 pe ecran", "suita": "scenarii", "pas": 6, "titlu": "plafonul de 125 mL/min nu apare la „Calcul doze”"},
-  {"cheie": "B-11 pe fișă", "suita": "scenarii", "pas": 6, "titlu": "plafonul de 125 mL/min nu apare pe fișă"},
-  {"cheie": "B-12 mii fără punct", "suita": "scenarii", "pas": 6, "titlu": "„30.000 UI”: punctul poate fi citit ca separator zecimal"},
-  {"cheie": "B-12 fără zero la final", "suita": "scenarii", "pas": 6, "titlu": "„740.0 mg”: zero inutil la final"},
   {"cheie": "B-07", "suita": "scenarii", "pas": 8, "titlu": "două volume pentru oxaliplatină pe aceeași fișă"},
   {"cheie": "B-08", "suita": "scenarii", "pas": 8, "titlu": "volumul doxorubicinei lipozomale la exact 90 mg"},
   {"cheie": "B-09 doza pe m² este și calculată", "suita": "scenarii", "pas": 9, "titlu": "premedicația pe m² apare fără doza în mg"},

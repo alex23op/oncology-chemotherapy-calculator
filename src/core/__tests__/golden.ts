@@ -64,3 +64,19 @@ export function withoutO4<T>(r: T): T {
   void _p;
   return rest as T;
 }
+
+/**
+ * Scrierea nouă a numerelor (B-05, B-12; decizia din 31.12.2026), aplicată textelor din versiunea veche: fără zerouri la
+ * final („90.0 mg/m²” → „90 mg/m²”), iar bleomicina în UI („30 efectuat unități” → „30 000 UI efectuat”).
+ */
+export function numereNoi<T>(x: T): T {
+  if (typeof x === "string") {
+    let t: string = x.replace(/(\d)\.0+(?= (?:mg|g)\b)/g, "$1").replace(/(\d\.\d*[1-9])0+(?= (?:mg|g)\b)/g, "$1");
+    if (/^Bleomicină: .*unități/.test(t))
+      t = t.replace(" unități", "").replace(/\d+(?:\.\d+)?(?!\d|%|\.)/g, (n) => String(Math.round(Number(n) * 1000)).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0UI");
+    return t as T;
+  }
+  if (Array.isArray(x)) return x.map(numereNoi) as T;
+  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, numereNoi(v)])) as T;
+  return x;
+}

@@ -1,6 +1,7 @@
 // Patient-level calculations and validation: BSA (DuBois), creatinine clearance (Cockcroft-Gault),
 // input validation, Romanian CNP validation, name helpers.
 import { VALIDATION_LIMITS as L, VALIDATION_MESSAGES } from "./data";
+import { num } from "./format";
 import { nameKey } from "./text";
 
 const LB_TO_KG = 0.453592;
@@ -91,11 +92,10 @@ const LEGACY_TEXT: Record<string, string> = {
   bsaHigh: "ASC ridicată - luați în considerare limitarea dozei la 2.2 m² pentru unele medicamente",
 };
 
-const fmt2 = (x: number) => String(Math.round(x * 100) / 100).replace(".", ",");
+const fmt2 = (x: number) => num(x, 2);
 
 /** Sub aceste valori, aplicația întreabă înainte de a genera fișa (decizia medicului, 31.12.2026). */
 export const ADULT_MIN = { kg: 40, cm: 130, age: 18 } as const;
-const dot = (x: number) => String(Math.round(x * 100) / 100);
 
 /**
  * Avertismentele grave ale datelor pacientului; fiecare cere confirmare la generarea fișei.
@@ -120,17 +120,17 @@ export function criticalPatientWarnings(t: PatientInput | null | undefined): str
     b = w > 0 && h > 0 ? bsaDuBois(w, h, t.weightUnit, t.heightUnit) : 0;
   }
   if (b > 0 && (b < BSA_RANGE.min || b > BSA_RANGE.max))
-    out.push(`Suprafața corporală calculată (${fmt2(b)} m²) este în afara intervalului 0,3–3,5 m²: verificați greutatea și înălțimea.`);
+    out.push(`Suprafața corporală calculată (${fmt2(b)} m²) este în afara intervalului 0.3–3.5 m²: verificați greutatea și înălțimea.`);
   const w = parseFloat(String(t.weight ?? "")), h = parseFloat(String(t.height ?? ""));
   const kg = t.weightUnit === "lbs" ? w * LB_TO_KG : w;
   const cm = t.heightUnit === "inches" ? h * IN_TO_CM : h;
-  if (kg > 0 && cm > 0 && kg > cm) out.push(`Greutatea (${dot(kg)} kg) este mai mare decât înălțimea (${dot(cm)} cm): par inversate. Verificați-le.`);
+  if (kg > 0 && cm > 0 && kg > cm) out.push(`Greutatea (${fmt2(kg)} kg) este mai mare decât înălțimea (${fmt2(cm)} cm): par inversate. Verificați-le.`);
   else {
-    if (kg > 0 && kg < ADULT_MIN.kg) out.push(`Greutatea de ${dot(kg)} kg este sub ${ADULT_MIN.kg} kg: verificați-o.`);
-    if (cm > 0 && cm < ADULT_MIN.cm) out.push(`Înălțimea de ${dot(cm)} cm este sub ${ADULT_MIN.cm} cm: verificați-o.`);
+    if (kg > 0 && kg < ADULT_MIN.kg) out.push(`Greutatea de ${fmt2(kg)} kg este sub ${ADULT_MIN.kg} kg: verificați-o.`);
+    if (cm > 0 && cm < ADULT_MIN.cm) out.push(`Înălțimea de ${fmt2(cm)} cm este sub ${ADULT_MIN.cm} cm: verificați-o.`);
   }
   const age = parseFloat(String(t.age ?? ""));
-  if (age >= 0 && age < ADULT_MIN.age) out.push(`Vârsta de ${dot(age)} ani: aplicația este făcută numai pentru adulți.`);
+  if (age >= 0 && age < ADULT_MIN.age) out.push(`Vârsta de ${fmt2(age)} ani: aplicația este făcută numai pentru adulți.`);
   return out;
 }
 
@@ -353,7 +353,7 @@ export function bmiWarning(weight: number, height: number, weightUnit?: string, 
   // Pragul se compară cu valoarea exactă (IMC 30,04 e peste 30); afișarea e rotunjită.
   if (!(bmiExact(weight, height, weightUnit, heightUnit) > 30 + 1e-9)) return null; // toleranță pentru rotunjirea în virgulă mobilă
   const v = bmi(weight, height, weightUnit, heightUnit);
-  return `IMC ${v.toFixed(1).replace(".", ",")} kg/m² (peste 30). Dozele se calculează cu greutatea reală.`;
+  return `IMC ${num(v, 1)} kg/m² (peste 30). Dozele se calculează cu greutatea reală.`;
 }
 
 /** Creatinina serică în mg/dL (0 când lipsește sau nu e un număr). */

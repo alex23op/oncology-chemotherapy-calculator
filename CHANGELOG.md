@@ -15,6 +15,10 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 - **Creatinina se completează la fiecare ciclu:** la un pacient ales din listă câmpul e gol, cu ultima valoare și data ei alături. Aplicația rămâne la pasul 1, cu cursorul pe creatinină.
 - Fereastra „Confirmați datele pacientului” arată și dacă plafonul e pornit sau oprit. „Calcul doze” arată suprafața folosită („2.00 m² (plafon 2.0 m²; calculată 2.33 m²)”).
 - **Fiecare pagină a fișei are datele pacientului** (auditul din 30.12.2026, B-04), la tipărire, în PDF și în Word. Paginile următoare încep cu numele, CNP-ul, Nr. F.O., schema, ciclul, ziua și data tratamentului; jos, pe toate paginile, apar pacientul și „pagina 2 din 3”, numărate separat pentru fiecare fișă (ziua 1, 8, 15). Un medicament sau un PEV nu se mai rupe între pagini, iar capul de tabel se repetă.
+- **Bleomicina este în UI peste tot** (auditul din 30.12.2026, B-05): pe ecran, pe fișă, în Word și la dozele cumulative, „30 000 UI” în loc de „30.0 mg” sau „30 unități”. La „Editează”, la dozele anterioare și la limite se scrie în UI; dacă cineva scrie „30” din obișnuință, aplicația întreabă. În fișele salvate valoarea rămâne în unități (1 unitate USP = 1000 UI), deci fișele vechi se adună corect.
+- **Dozele pe zi** au „mg/zi” și la „Calcul doze”, ca pe fișă.
+- **Plafonul de 125 mL/min la carboplatină se vede** (B-11), pe ecran și pe fișă: „AUC 6 × (125 + 25); clearance 181, plafonat la 125 mL/min”. Doza nu s-a schimbat.
+- **Un singur fel de a scrie numerele** (B-12): punct zecimal, cel mult 3 zecimale, fără zero la final („740 mg”, nu „740.0 mg”), mii cu spațiu („30 000 UI”). „NaCl 0,9%” rămâne cu virgulă.
 - Teste noi din audit (`tests/audit/README.md`); CNP-urile din teste sunt evident fictive (numărul de ordine 000).
 
 ## 30.12.2026

@@ -111,12 +111,12 @@ describe("M1: creatinina sub 0,7 mg/dL în formula Calvert (doar avertisment)", 
     expect(r.finalDose).toBeCloseTo(5 * (crcl + 25), 0); // nemodificată
     const at07 = (60 * 45 * 0.85) / (72 * 0.7);
     const note = (r.adjustments || []).join(" ");
-    expect(note).toContain("sub 0,7 mg/dL");
+    expect(note).toContain("sub 0.7 mg/dL");
     expect(note).toContain(`clearance aprox. ${Math.round(at07)} mL/min`);
-    expect(note).toContain(`doza aprox. ${String(Math.round(5 * (at07 + 25) * 10) / 10).replace(".", ",")} mg`);
+    expect(note).toContain(`doza aprox. ${String(Math.round(5 * (at07 + 25) * 10) / 10)} mg`);
     expect(note).toContain("Doza NU a fost modificată");
     // la 0,7 și peste: fără avertisment
-    expect((calculateDrugDose(d, { bsa: 1.4, weight: 45, age: 80, crcl: 45, creatinineMgDl: 0.7 }).adjustments || []).join(" ")).not.toContain("sub 0,7");
+    expect((calculateDrugDose(d, { bsa: 1.4, weight: 45, age: 80, crcl: 45, creatinineMgDl: 0.7 }).adjustments || []).join(" ")).not.toContain("sub 0.7");
     // doza Calvert la clearance plafonat
     expect(calvertDose(d, 5, 200)).toBe(750);
   });

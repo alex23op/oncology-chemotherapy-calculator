@@ -3,7 +3,7 @@
 //       avertismentul de spațiu la 70%;
 //   H1  creatinina în unitate greșită: avertisment roșu și confirmare la generare;
 //   H2  mai multe antracicline: semnalare în programator;
-//   H3  plafonul de 2,0 m² apare pe fișă;
+//   H3  plafonul de 2 m² apare pe fișă;
 //   H5  eroarea din lista „De programat / de verificat” e arătată.
 //   node tests/app/audit-tert.mjs [dist-single/oncologie.html]
 import path from "node:path";
@@ -148,7 +148,7 @@ const checks = {
     check("H3: datele fișei au suprafața calculată", td && td.bsa === 2 && td.calculatedBsa > 2, JSON.stringify(td && [td.bsa, td.calculatedBsa]));
     await step(pg, "6.");
     const body = (await pg.locator("#protocol-print").first().textContent()) || "";
-    check("H3: fișa arată plafonul și suprafața calculată", /2\.00 m² \(plafon 2\.0 m²; calculată 2\.\d\d m²\)/.test(body), body.slice(body.indexOf("Suprafa"), body.indexOf("Suprafa") + 120) + " / " + (await pg.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("onco_sheets_v1") || "[]").map((s) => s.bsa)))));
+    check("H3: fișa arată plafonul și suprafața calculată", /2 m² \(plafon 2 m²; calculată 2\.\d{1,2} m²\)/.test(body), body.slice(body.indexOf("Suprafa"), body.indexOf("Suprafa") + 120) + " / " + (await pg.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("onco_sheets_v1") || "[]").map((s) => s.bsa)))));
     // H1 la generare: creatinina greșită cere confirmare
     await step(pg, "1.");
     await pg.fill("#creatinine", "88");

@@ -536,7 +536,7 @@
   "sheet": [
    "+ Ribociclib + AI",
    "- Ribociclib + AI (Adjuvant)",
-   "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
+   "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2.5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
    "+ \t400 mg\t400 mg\t–\t–\t☐\t…… / ……",
    "- Take with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație",
    "- \t400 mg\t400 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
@@ -548,7 +548,7 @@
   "word": [
    "+ Ribociclib + AI      Ciclul 1 din 36",
    "- Ribociclib + AI (Adjuvant)      Ciclul 1 din 36",
-   "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
+   "+ Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2.5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP). · fără verificare de doză maximă în aplicație",
    "- Take with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație",
    "+ –",
    "- NaCl 0,9%",
@@ -3755,13 +3755,13 @@
  },
  "nccn-ovarian-003": {
   "sheet": [
-   "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
+   "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150 000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
    "+ \t200 mg\t200 mg\t–\t–\t☐\t…… / ……",
    "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație",
    "- \t200 mg\t200 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
   ],
   "word": [
-   "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150.000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
+   "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150 000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
    "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație",
    "+ –",
    "- NaCl 0,9%"
@@ -4028,8 +4028,8 @@
  "gu-101": {
   "sheet": [
    "+ IV · Zilele 1, 8, 15",
-   "+ 30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități",
-   "+ \t30 unități\t30 unități\tNaCl 0,9% ___ mL\t10 min\t☐\t…… / ……",
+   "+ 30 000 UI = 30 unități USP. 3 cicluri BEP = 270 000 UI; limita cumulativă: 400 000 UI",
+   "+ \t30 000 UI\t30 000 UI\tNaCl 0,9% ___ mL\t10 min\t☐\t…… / ……",
    "- IV · Zilele 2,9,16",
    "- Maximum cumulative dose: 270 units",
    "- \t30 unități\t30 unități\tNaCl 0,9%\t10 min\t☐\t…… / ……",
@@ -4040,10 +4040,14 @@
   ],
   "word": [
    "+ IV · Zilele 1, 8, 15",
-   "+ 30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități",
+   "+ 30 000 UI = 30 unități USP. 3 cicluri BEP = 270 000 UI; limita cumulativă: 400 000 UI",
+   "+ 30 000 UI",
+   "+ 30 000 UI",
+   "+ NaCl 0,9% ___ mL",
    "- IV · Zilele 2,9,16",
    "- Maximum cumulative dose: 270 units",
-   "+ NaCl 0,9% ___ mL",
+   "- 30 unități",
+   "- 30 unități",
    "- NaCl 0,9%",
    "+ 100 mg/m²/zi",
    "+ 198 mg/zi",
@@ -4069,12 +4073,12 @@
   ],
   "fileName": [],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 8\nCICLUL\n1\ndin 3\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBleomicină\nIV · Ziua 8\n30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități\n\t30 unități\t30 unități\tNaCl 0,9% ___ mL\t10 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 15\nCICLUL\n1\ndin 3\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBleomicină\nIV · Ziua 15\n30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități\n\t30 unități\t30 unități\tNaCl 0,9% ___ mL\t10 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 8\nCICLUL\n1\ndin 3\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBleomicină\nIV · Ziua 8\n30 000 UI = 30 unități USP. 3 cicluri BEP = 270 000 UI; limita cumulativă: 400 000 UI\n\t30 000 UI\t30 000 UI\tNaCl 0,9% ___ mL\t10 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 15\nCICLUL\n1\ndin 3\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tBleomicină\nIV · Ziua 15\n30 000 UI = 30 unități USP. 3 cicluri BEP = 270 000 UI; limita cumulativă: 400 000 UI\n\t30 000 UI\t30 000 UI\tNaCl 0,9% ___ mL\t10 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 8      Ciclul 1 din 3\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBleomicină\nIV · Ziua 8\n30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități\n30 unități\n30 unități\nNaCl 0,9% ___ mL\n10 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 15      Ciclul 1 din 3\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBleomicină\nIV · Ziua 15\n30 unități = 30.000 UI (30 mg). 3 cicluri BEP = 270 unități; limita cumulativă: 400 unități\n30 unități\n30 unități\nNaCl 0,9% ___ mL\n10 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 8      Ciclul 1 din 3\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBleomicină\nIV · Ziua 8\n30 000 UI = 30 unități USP. 3 cicluri BEP = 270 000 UI; limita cumulativă: 400 000 UI\n30 000 UI\n30 000 UI\nNaCl 0,9% ___ mL\n10 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nBEP (Bleomycin + Etoposide + Cisplatin) · Ziua 15      Ciclul 1 din 3\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nFără premedicație.\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nBleomicină\nIV · Ziua 15\n30 000 UI = 30 unități USP. 3 cicluri BEP = 270 000 UI; limita cumulativă: 400 000 UI\n30 000 UI\n30 000 UI\nNaCl 0,9% ___ mL\n10 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · BEP (Bleomycin + Etoposide + Cisplatin) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {

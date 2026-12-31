@@ -10,6 +10,7 @@ import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
 import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, patientName, patientRecord, previousCreatinine, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { IN_TO_CM, ageOn, cnpBirthInfo, differentCnp, fullName, patientIdentity, validateCnp, weightKg } from "@/core/patient";
+import { num } from "@/core/format";
 import { formatDate } from "@/core/sheetView";
 import { localIsoDay } from "../dates";
 import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
@@ -161,12 +162,11 @@ type AnyRegimen = Regimen & Record<string, any>;
 function SavedValues({ p }: { p: SavedPatient }) {
   const n = (v: string) => parseFloat(v);
   // Valorile în kg/cm se arată exact cum sunt salvate; doar cele convertite se rotunjesc.
-  const comma = (x: number | string) => String(x).replace(".", ",");
-  const one = (x: number) => comma(Math.round(x * 10) / 10);
-  const w = n(p.weight) > 0 ? `${p.weightUnit === "lbs" ? one(weightKg(n(p.weight), "lbs")) : comma(n(p.weight))} kg` : "necompletată";
-  const h = n(p.height) > 0 ? `${p.heightUnit === "inches" ? one(n(p.height) * IN_TO_CM) : comma(n(p.height))} cm` : "necompletată";
+  const one = (x: number) => num(x, 1);
+  const w = n(p.weight) > 0 ? `${p.weightUnit === "lbs" ? one(weightKg(n(p.weight), "lbs")) : n(p.weight)} kg` : "necompletată";
+  const h = n(p.height) > 0 ? `${p.heightUnit === "inches" ? one(n(p.height) * IN_TO_CM) : n(p.height)} cm` : "necompletată";
   const last = previousCreatinine(p);
-  const c = last ? `${last.value.replace(".", ",")} ${last.unit}${last.date ? ` (${formatDate(last.date)})` : ""}; completați valoarea de azi` : "necompletată";
+  const c = last ? `${last.value.replace(",", ".")} ${last.unit}${last.date ? ` (${formatDate(last.date)})` : ""}; completați valoarea de azi` : "necompletată";
   return (
     <ul className="list-disc pl-5 text-foreground">
       <li>Greutate: {w}</li>

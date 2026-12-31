@@ -79,12 +79,12 @@
 <!-- L6 (etapa 5): adresa calculatorului nu se mai folosește; câmpul rămâne ascuns, ca valoarea să rămână în fișier pentru versiunea veche -->
 <input id="cu" type="hidden">
 <details style="margin-top:10px" id="cumd"><summary style="cursor:pointer;color:var(--ac);font-size:13px">Doze cumulative: antracicline, oxaliplatin, bleomicină, mitomicină (limite și doze anterioare)</summary>
-<div class="mu" style="margin-top:6px">Doza cumulativă se calculează din fișele curelor marcate „efectuat” (doza finală ÷ BSA). Fiecare medicament se adună separat, fără echivalări. Bleomicina se adună în unități (fără împărțire la BSA). Limita este cea din aplicația ta sau valoarea pe care o setezi aici; fără limită nu se face nicio comparație.</div>
-<div style="margin-top:8px"><b>Limite (mg/m²; bleomicină: unități)</b> – gol = valoarea din aplicație, 0 = fără limită</div>
+<div class="mu" style="margin-top:6px">Doza cumulativă se calculează din fișele curelor marcate „efectuat” (doza finală ÷ BSA). Fiecare medicament se adună separat, fără echivalări. Bleomicina se adună în UI (fără împărțire la BSA). Limita este cea din aplicația ta sau valoarea pe care o setezi aici; fără limită nu se face nicio comparație.</div>
+<div style="margin-top:8px"><b>Limite (mg/m²; bleomicină: UI)</b> – gol = valoarea din aplicație, 0 = fără limită</div>
 <div id="cuml" class="toxg"></div>
 <div style="margin-top:10px"><b>Doză anterioară din afara aplicației</b> (mg/m², se adaugă la total)</div>
 <div class="row"><div><label>Pacient (același nume ca în programări)</label><input id="cpn" list="cpl"><datalist id="cpl"></datalist></div><div><label>Medicament</label><select id="cpk"></select></div></div>
-<div class="row"><div><label>Doză anterioară (mg/m²; bleomicină: unități)</label><input id="cpv" type="text" inputmode="decimal"></div><div class="bar" style="align-self:end"><button id="cpa">Salvează doza anterioară</button></div></div>
+<div class="row"><div><label>Doză anterioară (mg/m²; bleomicină: UI, de ex. 270000)</label><input id="cpv" type="text" inputmode="decimal"></div><div class="bar" style="align-self:end"><button id="cpa">Salvează doza anterioară</button></div></div>
 <div id="cpr"></div>
 </details>
 <details style="margin-top:10px" id="bkd"><summary style="cursor:pointer;color:var(--ac);font-size:13px">Copii de siguranță</summary>
