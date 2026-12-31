@@ -297,7 +297,11 @@
       // intră în joc (nicio fișă pe alt nume, fără CNP dat; avertismentele O4 nu se compară)
       const mism = (a) => { const m = C.sheets.matchSheet(sheets, a); return !!(m && m.mismatch); };
       if (!o.cnp && !appts.some(mism) && !(o.forAppt && mism(o.forAppt))) cmp("cumulativeFor(nou, fără O2/O4)", ro, run(() => { const r = C.cumulative.cumulativeFor(ctx, cod, o); delete r.priorByName; delete r.priorOtherCnp; delete r.priorDiffers; delete r.multiAnthra; return r; }), { cod, o, appts, sheets, prior, limits }, stats, fails);
-      if (ro.v && rc.v) for (let i = 0; i < Math.min(ro.v.rows.length, rc.v.rows.length); i++) cmp("describeRow(M$)", run(() => O.M$(ro.v.rows[i])), run(() => C.cumulative.describeCumulativeRow(rc.v.rows[i])), ro.v.rows[i], stats, fails);
+      if (ro.v && rc.v) for (let i = 0; i < Math.min(ro.v.rows.length, rc.v.rows.length); i++) cmp("describeRow(M$)", run(() => {
+        // bleomicina în UI, cu unitatea lângă fiecare număr (decizia din 31.12.2026); restul, exact ca înainte
+        const t = O.M$(ro.v.rows[i]);
+        return ro.v.rows[i].u !== "unități" ? t : t.replace(" unități", "").replace(/\d+(?:\.\d+)?(?!\d|%|\.)/g, (n) => String(Math.round(Number(n) * 1000)).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0UI");
+      }), run(() => C.cumulative.describeCumulativeRow(rc.v.rows[i])), ro.v.rows[i], stats, fails);
       // upsert (A$) — D1 intended
       const s = mkSheet(100); s.id = "new";
       if (chance(0.5) && sheets.length) { const b = pick(sheets); s.fullName = chance(0.5) ? b.fullName : s.fullName; s.regimenId = b.regimenId; s.cycle = b.cycle; if (chance(0.5)) s.apptId = b.apptId; }

@@ -5,7 +5,7 @@ import { calculateRegimen, finalDoseChecks, isValidChoice } from "../dose";
 import { generateSheet, plannedCumulative } from "../doseStep";
 import { cumulativeFor, cumulativeKey, effectiveLimit } from "../cumulative";
 import { upsertSheet } from "../sheets";
-import { diff, plain, readGolden } from "./golden";
+import { diff, numereNoi, plain, readGolden } from "./golden";
 
 const g = readGolden("engine/targeted.json");
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -13,7 +13,7 @@ const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 describe("targeted boundaries equal the oracle", () => {
   it("oral fixed dose and edited dose exactly 0.05 apart", () => {
     for (const c of g.oral) expect(finalDoseChecks(c.G, null)).toEqual(c.checks);
-    for (const c of g.near) expect(finalDoseChecks(c.G, c.cx)).toEqual(c.checks);
+    for (const c of g.near) expect(finalDoseChecks(c.G, c.cx)).toEqual(numereNoi(c.checks));
   });
   it("dose choice of 0", () => {
     for (const c of g.zero) expect(isValidChoice(c.spec, c.v)).toBe(c.out);

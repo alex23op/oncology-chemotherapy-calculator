@@ -2,12 +2,13 @@
 // dose choices (ranges, loading/maintenance), and checks on the final (possibly edited) dose.
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
 import { DRUG_LIMITS, RENAL_RULES, inOriginalLimits, withOriginalLimits } from "./data";
+import { iuText, num } from "./format";
 import { crclCockcroftGault } from "./patient";
 import { renalWarnings } from "./renal";
 import { administrationsPerCycle } from "./text";
 import type { ChoiceSpec, DoseAlert, DoseContext, Drug, DrugCalculation, DrugVariant, Regimen } from "./types";
 
-const GFR_CAP = 125; // Calvert: GFR capped at 125 mL/min
+export const GFR_CAP = 125; // Calvert: GFR capped at 125 mL/min
 /** creatinina minimă folosită de multe protocoale în formula Calvert (auditul extern M1) */
 export const CALVERT_MIN_SCR = 0.7;
 
@@ -46,10 +47,12 @@ export function checkMaxDose(name: string, value: number, schedule?: string, dru
       max = mp[k] ?? Math.max(...Object.values(mp));
     } else max = Math.max(...Object.values(mp));
   } else return { isExceeded: false };
+  // versiunea veche (doar pentru comparația exactă din teste) scria mereu o zecimală și unitatea din date
+  const inUnit = (x: number) => (inOriginalLimits() ? `${x.toFixed(1)} ${r.unit}` : r.unit === "units" ? iuText(num(x, 1)) : `${num(x, 1)} ${r.unit}`);
   return value > max
     ? {
         isExceeded: true,
-        warning: `Doza calculată de ${name} (${value.toFixed(1)} ${r.unit}) depășește limita recomandată de ${max} ${r.unit}`,
+        warning: `Doza calculată de ${name} (${inUnit(value)}) depășește limita recomandată de ${inOriginalLimits() ? `${max} ${r.unit}` : inUnit(max)}`,
         suggestedAction: r.warnings || "Verificați doza și considerați reducerea sau consultați ghidurile locale",
       }
     : { isExceeded: false };
@@ -200,7 +203,7 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
         const crcl07 = crcl >= 300 && pt.sex && weight > 0 && pt.age > 0 ? crclCockcroftGault(pt.age, weight, CALVERT_MIN_SCR, pt.sex) : Math.min(300, (crcl * scr) / CALVERT_MIN_SCR);
         const dose07 = Math.round(calvertDose(d, auc, crcl07) * 10) / 10;
         notes.push(
-          `Creatinina serică este sub ${String(CALVERT_MIN_SCR).replace(".", ",")} mg/dL (${String(Math.round(scr * 100) / 100).replace(".", ",")} mg/dL): clearance-ul poate fi supraestimat. Multe protocoale (GOG, NCCN) folosesc minimum ${String(CALVERT_MIN_SCR).replace(".", ",")} mg/dL în formula Calvert: clearance aprox. ${Math.round(crcl07)} mL/min, doza aprox. ${String(dose07).replace(".", ",")} mg. Doza NU a fost modificată; decide medicul.`,
+          `Creatinina serică este sub ${CALVERT_MIN_SCR} mg/dL (${num(scr, 2)} mg/dL): clearance-ul poate fi supraestimat. Multe protocoale (GOG, NCCN) folosesc minimum ${CALVERT_MIN_SCR} mg/dL în formula Calvert: clearance aprox. ${Math.round(crcl07)} mL/min, doza aprox. ${dose07} mg. Doza NU a fost modificată; decide medicul.`,
         );
       }
     } else
@@ -220,7 +223,7 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
     // doza pe săptămână după vârstă (bleomicina de la 80 de ani; decizia medicului, 27.12.2026)
     const byAge = ageLimitFor(d.name, pt.age);
     if (byAge && d.unit === "units" && dose > byAge.weekly)
-      notes.push(`Atenție: la vârsta de ${Number(pt.age)} ani, RCP-ul recomandă cel mult ${byAge.weekly} unități pe săptămână pentru ${d.name}. Doza NU a fost modificată; decide dacă o reduci.`);
+      notes.push(`Atenție: la vârsta de ${Number(pt.age)} ani, RCP-ul recomandă cel mult ${iuText(byAge.weekly)} pe săptămână pentru ${d.name}. Doza NU a fost modificată; decide dacă o reduci.`);
     if (!(dose > 0)) dose = 0;
     return withLimitAlert(d, dose, pt, schedule, notes);
   }
@@ -292,7 +295,7 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
       if (times > 1)
         return {
           ...A,
-          warning: A.warning.replace(/^Doza calculată de (.+?) \(/, `Doza calculată de $1 pe ciclu (${times} administrări × ${dose.toFixed(1)} mg = ${(dose * times).toFixed(1)} mg, adică `),
+          warning: A.warning.replace(/^Doza calculată de (.+?) \(/, `Doza calculată de $1 pe ciclu (${times} administrări × ${num(dose, 1)} mg = ${num(dose * times, 1)} mg, adică `),
         };
       return A;
     }
@@ -309,7 +312,7 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
       const u = String(lim?.unit || "").replace(/\/day$/, "");
       return {
         isExceeded: true,
-        warning: `Doza calculată de ${d.name} (${per.toFixed(2)} ${u}/zi) depășește limita pe zi de ${daily.max} ${u}/zi (${daily.label})`,
+        warning: `Doza calculată de ${d.name} (${num(per, 2)} ${u}/zi) depășește limita pe zi de ${daily.max} ${u}/zi (${daily.label})`,
         suggestedAction: daily.action,
       };
     }
@@ -318,7 +321,7 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
   if (typeof total === "number" && dose - ROUNDING_STEP_MG > total)
     return {
       isExceeded: true,
-      warning: `Doza calculată de ${d.name} (${dose.toFixed(1)} mg) depășește doza totală maximă recomandată de ${total} mg`,
+      warning: `Doza calculată de ${d.name} (${num(dose, 1)} mg) depășește doza totală maximă recomandată de ${total} mg`,
       suggestedAction: lim.warnings || "Verificați doza și considerați reducerea sau consultați ghidurile locale",
     };
   // Doza maximă din RCP, pe medicamentul din schemă (tisotumab 200 mg, enfortumab 125 mg,
@@ -327,7 +330,7 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
   if (cap > 0 && dose - ROUNDING_STEP_MG > cap)
     return {
       isExceeded: true,
-      warning: `Doza calculată de ${d.name} (${dose.toFixed(1)} mg) depășește doza maximă de ${cap} mg din RCP`,
+      warning: `Doza calculată de ${d.name} (${num(dose, 1)} mg) depășește doza maximă de ${cap} mg din RCP`,
       suggestedAction: `RCP-ul plafonează doza la ${cap} mg. Verificați doza.`,
     };
   // Doza după greutate din RCP (selpercatinib: sub 50 kg, 120 mg de două ori pe zi; decizia medicului,
@@ -597,7 +600,7 @@ export function finalDoseChecks(G: Line | null | undefined, cx: DoseContext | nu
     const v = Number(G.selectedVolume ?? G.volume);
     if (v > 0 && fd > 0 && fd / v > lim.maxConcentration)
       w.push(
-        `Concentrație ${(fd / v).toFixed(2)} ${lim.concentrationUnit || "mg/mL"} în ${v} mL: depășește ${lim.maxConcentration} ${lim.concentrationUnit || "mg/mL"}. Alege un volum de solvent mai mare.`,
+        `Concentrație ${o.legacy ? (fd / v).toFixed(2) : num(fd / v, 2)} ${lim.concentrationUnit || "mg/mL"} în ${v} mL: depășește ${lim.maxConcentration} ${lim.concentrationUnit || "mg/mL"}. Alege un volum de solvent mai mare.`,
       );
   }
   return w;

@@ -167,13 +167,13 @@
         "min": 15,
         "max": 30,
         "kind": "check",
-        "text": "RCP Talzenna: 0,25 mg o dată pe zi în asociere cu enzalutamida (clearance 15–29)."
+        "text": "RCP Talzenna: 0.25 mg o dată pe zi în asociere cu enzalutamida (clearance 15–29)."
       },
       {
         "min": 30,
         "max": 60,
         "kind": "check",
-        "text": "RCP Talzenna: 0,35 mg o dată pe zi în asociere cu enzalutamida (clearance 30–59)."
+        "text": "RCP Talzenna: 0.35 mg o dată pe zi în asociere cu enzalutamida (clearance 30–59)."
       }
     ],
     "Darolutamide": [
@@ -209,7 +209,7 @@
     "Cisplatin": {
       "fromCycle": 2,
       "atLeastMgDl": 1.5,
-      "text": "Pentru repetarea curei: creatinina < 1,5 mg/dL și BUN < 25 mg/dL. Verificați."
+      "text": "Pentru repetarea curei: creatinina < 1.5 mg/dL și BUN < 25 mg/dL. Verificați."
     }
   },
   "generalWarningBelow": 50,

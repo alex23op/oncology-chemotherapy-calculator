@@ -541,3 +541,9 @@ Deciziile medicului:
    necompletată sau 0.
 6. **Datele pacientului pe fiecare pagină (B-04):** numele, CNP-ul, Nr. F.O., schema, ciclul, ziua și data tratamentului, plus „pagina X din Y”
    pe fiecare fișă. Semnăturile pot rămâne singure pe ultima pagină (decizia medicului).
+7. **Bleomicina în UI (B-05):** unitatea de pe ecran, fișă, Word și dozele cumulative este UI (decizia medicului). 1 unitate USP = 1000 UI
+   (Ph. Eur.): RCP Bleomedac 15000 IU/30000 IU, pct. 2 (sukl.sk, SPC00466457) și ficha técnica 49313, pct. 2 (cima.aemps.es). Nota BEP nu mai
+   dă echivalentul în mg: RCP-ul (emc 15505, pct. 4.2) recomandă dozarea în UI, nu în mg. Doza din schemă, limitele și pragurile după vârstă
+   sunt aceleași, scrise în UI (30 → 30 000; 400 → 400 000). În date și în fișele salvate rămân unitățile.
+8. **Scrierea numerelor (B-12):** punct zecimal, fără zerouri la final, mii cu spațiu la UI; „NaCl 0,9%” rămâne cu virgulă (decizia medicului).
+9. **Plafonul de 125 mL/min la carboplatină (B-11)** se scrie pe ecran și pe fișă când schimbă doza. Calculul este cel dinainte.

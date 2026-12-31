@@ -1,6 +1,7 @@
 // Cumulative doses (anthracyclines, oxaliplatin, bleomycin, mitomycin): done + prior + planned,
 // against lifetime limits. One implementation for the calculator and the scheduler (H9).
 import { CUMULATIVE_DRUGS, DRUG_LIMITS } from "./data";
+import { amountNumber, amountText, num } from "./format";
 import { cleanSheet, matchSheet, otherDaySheets, sameCureDate, sheetDate } from "./sheets";
 import { dmy } from "./appointments";
 import { linkOn } from "./link";
@@ -259,7 +260,7 @@ function unmarkedCures(ctx: CumulativeContext, key: string, cnp: string | undefi
 
 /** „12.11.2026, AC-T, ciclul 1 (Doxorubicină 60 mg/m²)” */
 export function describeUnmarked(u: UnmarkedCure): string {
-  const doses = CUMULATIVE_DRUGS.filter((c) => u.amounts[c.key] > 0).map((c) => `${c.label} ${round1(u.amounts[c.key])} ${c.abs ? "unități" : "mg/m²"}`);
+  const doses = CUMULATIVE_DRUGS.filter((c) => u.amounts[c.key] > 0).map((c) => `${c.label} ${amountText(round1(u.amounts[c.key]), c.abs ? "unități" : "mg/m²")}`);
   return `${dmy(u.date)}, ${u.regimenName}, ciclul ${u.cycle}${doses.length ? ` (${doses.join(", ")})` : ""}${u.noBsa ? " (doză necunoscută: fișa nu are suprafața corporală)" : ""}`;
 }
 
@@ -383,7 +384,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       limit,
       pct: limit ? Math.round((total / limit) * 100) : undefined,
       over: !!limit && total > limit,
-      ...(byAge && total > byAge.total ? { ageText: `la ${age} ani, RCP-ul recomandă o doză totală de ${byAge.range} ${abs ? "unități" : "mg/m²"}` } : {}),
+      ...(byAge && total > byAge.total ? { ageText: `la ${age} ani, RCP-ul recomandă o doză totală de ${abs ? byAge.range.split("–").map((x) => amountNumber(x, "unități")).join("–") + "\u00a0UI" : `${byAge.range} mg/m²`}` } : {}),
     });
   }
   const unmarked = o.today && !o.legacy ? unmarkedCures(ctx, key, cnp, used, o) : [];
@@ -402,15 +403,17 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
 
 /** One line of text for a cumulative row, as shown in the calculator and the scheduler. */
 export function describeCumulativeRow(r: CumulativeRow): string {
-  const parts = [r.done > 0 ? r.done + (linkOn() ? " efectuat" : " din fișele anterioare") : "", r.prior > 0 ? r.prior + " anterior" : "", r.planned > 0 ? r.planned + " planificat" : ""].filter(Boolean);
+  // la bleomicină, fiecare număr are unitatea lângă el („60 000 UI din fișele anterioare + 90 000 UI planificat”)
+  const iu = r.u === "unități";
+  const n = (v: number) => (iu ? amountText(v, r.u) : num(v));
+  const parts = [r.done > 0 ? n(r.done) + (linkOn() ? " efectuat" : " din fișele anterioare") : "", r.prior > 0 ? n(r.prior) + " anterior" : "", r.planned > 0 ? n(r.planned) + " planificat" : ""].filter(Boolean);
   return (
     r.label +
     ": " +
     parts.join(" + ") +
-    (parts.length > 1 ? " = " + r.total : "") +
-    " " +
-    (r.u || "mg/m²") +
-    (r.limit ? " (limita " + r.limit + ", " + r.pct + "%)" : " (fără limită setată)")
+    (parts.length > 1 ? " = " + n(r.total) : "") +
+    (iu ? "" : " " + (r.u || "mg/m²")) +
+    (r.limit ? " (limita " + n(r.limit) + ", " + r.pct + "%)" : " (fără limită setată)")
   );
 }
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cumulativeFor, cumulativeKey, describeCumulativeRow, effectiveLimit, sheetAmounts } from "../cumulative";
 import { buildSheetRecord, matchSheet, pruneSheets, upsertSheet } from "../sheets";
 import { toIsoDay } from "../text";
-import { diff, plain, readGolden, withO2, withoutO4 } from "./golden";
+import { diff, numereNoi, plain, readGolden, withO2, withoutO4 } from "./golden";
 
 const G = readGolden("scheduler/scheduler-functions.json");
 const { appts, sheets, prior, limits } = G.inputs;
@@ -19,7 +19,7 @@ describe("cumulative doses: one implementation for both sides", () => {
     for (const q of R.cumulative) {
       const r = cumulativeFor(ctx(), q.cod, fixOpts(q.o));
       diff(plain(withoutO4(r)), q.out, `sched ${q.cod} ${JSON.stringify(q.o).slice(0, 60)}`, errors);
-      diff(r.rows.map(describeCumulativeRow), q.text, `sched-text ${q.cod}`, errors);
+      diff(r.rows.map(describeCumulativeRow), numereNoi(q.text), `sched-text ${q.cod}`, errors);
     }
     expect(errors).toEqual([]);
   });
@@ -31,7 +31,7 @@ describe("cumulative doses: one implementation for both sides", () => {
     for (const q of R.calculator.cumulative) {
       const r = cumulativeFor(ctx(), q.cod, fixOpts(q.o));
       diff(plain(withoutO4(r)), q.out, `calc ${q.cod} ${JSON.stringify(q.o).slice(0, 60)}`, errors);
-      diff(r.rows.map(describeCumulativeRow), q.text, `calc-text ${q.cod}`, errors);
+      diff(r.rows.map(describeCumulativeRow), numereNoi(q.text), `calc-text ${q.cod}`, errors);
     }
     expect(errors).toEqual([]);
   });

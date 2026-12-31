@@ -87,13 +87,13 @@ describe("cisplatină și etopozid: limita pe totalul ciclului (08.12.2026)", ()
   it("BEP: 20 mg/m²/zi × 5 = 100 nu depășește; 25 × 5 = 125 depășește, cu totalul în mesaj", () => {
     expect(limitAlert(drug("gu-101", "Cisplatin"), 40, P)).toBeNull();
     const a = limitAlert(drug("gu-101", "Cisplatin"), 50, P);
-    expect(a?.warning).toMatch(/^Doza calculată de Cisplatin pe ciclu \(5 administrări × 50\.0 mg = 250\.0 mg, adică 125\.0 mg\/m²\) depășește limita recomandată de 100 mg\/m²/);
+    expect(a?.warning).toMatch(/^Doza calculată de Cisplatin pe ciclu \(5 administrări × 50 mg = 250 mg, adică 125 mg\/m²\) depășește limita recomandată de 100 mg\/m²/);
     expect(limitAlert(drug("gu-101", "Etoposide"), 200, P)).toBeNull();
     expect(limitAlert(drug("gu-101", "Etoposide"), 220, P)).not.toBeNull();
   });
   it("cu doza finală modificată la generarea fișei; rotunjirea nu e depășire", () => {
     const c = { ...P, schedule: reg("gu-101").schedule } as never;
-    expect(finalDoseAlert({ drug: drug("gu-101", "Cisplatin"), finalDose: 44 }, c)?.warning).toMatch(/^Doza calculată de Cisplatin pe ciclu \(5 administrări × 44\.0 mg = 220\.0 mg, adică 110\.0 mg\/m²\)/);
+    expect(finalDoseAlert({ drug: drug("gu-101", "Cisplatin"), finalDose: 44 }, c)?.warning).toMatch(/^Doza calculată de Cisplatin pe ciclu \(5 administrări × 44 mg = 220 mg, adică 110 mg\/m²\)/);
     expect(finalDoseAlert({ drug: drug("gu-101", "Cisplatin"), finalDose: 40.04 }, c)).toBeNull();
   });
   it("zilele 1 și 8 se adună; o singură zi rămâne ca înainte", () => {
@@ -105,7 +105,7 @@ describe("cisplatină și etopozid: limita pe totalul ciclului (08.12.2026)", ()
   });
   it("ifosfamidă (VeIP): 1200 × 5 = 6000 nu depășește; 1300 × 5 = 6500 depășește", () => {
     expect(limitAlert(drug("nccn-gu-101", "Ifosfamide"), 2400, P)).toBeNull();
-    expect(limitAlert(drug("nccn-gu-101", "Ifosfamide"), 2600, P)?.warning).toMatch(/pe ciclu \(5 administrări × 2600\.0 mg = 13000\.0 mg, adică 6500\.0 mg\/m²\) depășește limita recomandată de 6000 mg\/m²/);
+    expect(limitAlert(drug("nccn-gu-101", "Ifosfamide"), 2600, P)?.warning).toMatch(/pe ciclu \(5 administrări × 2600 mg = 13000 mg, adică 6500 mg\/m²\) depășește limita recomandată de 6000 mg\/m²/);
   });
   it("regulile vechi (withOriginalLimits) nu cunosc totalul pe ciclu", () => {
     expect(withOriginalLimits(() => limitAlert(drug("gu-101", "Cisplatin"), 50, P))).toBeNull();

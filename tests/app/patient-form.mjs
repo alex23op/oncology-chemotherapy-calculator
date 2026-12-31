@@ -95,7 +95,7 @@ async function typeSlowly(pg, sel, text) {
   await pg.getByTestId("patient-result").first().click();
   await pg.waitForTimeout(600);
   const txt2 = (await dlg.innerText()).replace(/\s+/g, " ");
-  check("datele vechi în lbs/inch apar în kg/cm", /Greutate: 80 kg/.test(txt2) && /Înălțime: 177,8 cm/.test(txt2), txt2);
+  check("datele vechi în lbs/inch apar în kg/cm", /Greutate: 80 kg/.test(txt2) && /Înălțime: 177\.8 cm/.test(txt2), txt2);
   await pg.getByTestId("confirm-patient-ok").click();
   await pg.waitForTimeout(800);
   const s = await saved(pg);
@@ -127,7 +127,7 @@ for (const answer of ["edit", "ok"]) {
   const openSection = () => pg.evaluate(() => [...document.querySelectorAll("[data-state=open] > h3 button, h3 button[data-state=open]")].map((b) => b.innerText.trim()).join("|"));
   check(`[${answer}] cât timp fereastra e deschisă, schema nu e aleasă`, (await regimen()) === null);
   const txt = (await pg.getByTestId("confirm-patient-values").innerText()).replace(/\s+/g, " ");
-  check(`[${answer}] greutatea în kg apare exact (72,25)`, /Greutate: 72,25 kg/.test(txt), txt);
+  check(`[${answer}] greutatea în kg apare exact (72.25)`, /Greutate: 72\.25 kg/.test(txt), txt);
   if (answer === "edit") {
     await pg.getByTestId("confirm-patient-edit").click();
     await pg.waitForTimeout(1500);

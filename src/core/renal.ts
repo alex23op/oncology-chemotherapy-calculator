@@ -3,6 +3,7 @@
 // doar un avertisment. Regulile versiunii vechi (renal-rules.json, renalSuggestedDose,
 // renalNotes din dose.ts) rămân doar pentru comparația exactă cu versiunea veche (`legacy`).
 import decisions from "./data/renal-decisions.json";
+import { doseText, num } from "./format";
 import type { Drug } from "./types";
 
 export type RenalKind = "contraindicated" | "notRecommended" | "reduce" | "dosePerM2" | "check" | "general";
@@ -27,7 +28,6 @@ export const RENAL_DECISIONS = decisions as unknown as {
 /** Are reguli medicamentul? (altfel se aplică avertismentul general sub 50 mL/min) */
 export const hasRenalRule = (name: string): boolean => Object.prototype.hasOwnProperty.call(RENAL_DECISIONS.rules, name);
 
-const num = (x: number, digits = 1) => String(Math.round(x * 10 ** digits) / 10 ** digits).replace(".", ",");
 
 function applies(b: RenalBand, d: Pick<Drug, "dosage" | "unit" | "route">, c: number): boolean {
   if (!((b.min === undefined || c >= b.min) && (b.maxInclusive ? c <= b.max : c < b.max))) return false;
@@ -73,8 +73,8 @@ export function renalWarnings(d: Drug, calculated: number, p: RenalInput): strin
         `Clearance-ul creatininei este necunoscut: ajustarea renală pentru ${d.name} nu a fost evaluată. Completează creatinina, vârsta, greutatea și sexul.`,
       );
   } else if (calculated > 0) {
-    // trunchiat la o zecimală, ca mesajul să nu arate pragul (49,96 → 49,9, nu 50)
-    const c = String(Math.floor(p.crcl * 10) / 10).replace(".", ",");
+    // trunchiat la o zecimală, ca mesajul să nu arate pragul (49.96 → 49.9, nu 50)
+    const c = String(Math.floor(p.crcl * 10) / 10);
     const b = renalBand(d, p.crcl);
     if (b) {
       switch (b.kind) {
@@ -87,13 +87,13 @@ export function renalWarnings(d: Drug, calculated: number, p: RenalInput): strin
         case "reduce": {
           const f = b.factor ?? 1;
           w.push(
-            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică o reducere de ${Math.round((1 - f) * 100)}% (aprox. ${num(calculated * f)} ${d.unit === "units" ? "unități" : "mg"}). Doza NU a fost modificată; decide dacă o reduci.`,
+            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică o reducere de ${Math.round((1 - f) * 100)}% (aprox. ${d.unit === "units" ? doseText(calculated * f, d.unit, 1) : `${num(calculated * f, 1)} mg`}). Doza NU a fost modificată; decide dacă o reduci.`,
           );
           break;
         }
         case "dosePerM2":
           w.push(
-            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică ${num(b.value ?? 0, 2)} mg/m²/zi${p.bsa > 0 ? ` (aprox. ${num((b.value ?? 0) * p.bsa)} mg/zi)` : ""}. Doza NU a fost modificată; decide dacă o reduci.`,
+            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică ${num(b.value ?? 0, 2)} mg/m²/zi${p.bsa > 0 ? ` (aprox. ${num((b.value ?? 0) * p.bsa, 1)} mg/zi)` : ""}. Doza NU a fost modificată; decide dacă o reduci.`,
           );
           break;
         case "check":

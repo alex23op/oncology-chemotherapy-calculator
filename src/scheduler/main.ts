@@ -11,6 +11,7 @@ import { cleanTS, flatExtras, mergeStamped, undoChange } from "./merge";
 import { holiday, isIsoDay } from "@/core/appointments";
 import { sameCureDate } from "@/core/sheets";
 import { normalizeDecimal } from "@/core/text";
+import { amountText, doseFromInput, doseToInput, iuText, num } from "@/core/format";
 import { describeUnmarked, ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp, multiAnthraText } from "./cumulative";
 
 import { linkOn, boardOn } from "@/core/link";
@@ -539,7 +540,7 @@ function cumLine(a) {
   if (r.otherName) h += '<div class="mu"><b>\u26A0 ' + (r.otherName === 1 ? "O fi\u0219\u0103 legat\u0103 de programare este" : r.otherName + " fi\u0219e legate de program\u0103ri sunt") + " pe alt nume: dozele nu sunt adunate la cumulative. Verific\u0103 pacientul.</b></div>";
   if (r.missingSheets) h += '<div class="mu"><span class="pill am">Total incomplet</span> <b>\u26A0 ' + (r.missingSheets === 1 ? "O cur\u0103 efectuat\u0103 nu are fi\u0219\u0103 salvat\u0103: dozele ei nu sunt incluse \xEEn total. Dac\u0103 a con\u021Binut" : r.missingSheets + " cure efectuate nu au fi\u0219\u0103 salvat\u0103: dozele lor nu sunt incluse \xEEn total. Dac\u0103 au con\u021Binut") + " aceste medicamente, adaug\u0103 dozele ca \u201Eanterioare\u201D (\u201EDoze cumulative\u201D).</b></div>";
   if (r.unmarked) h += '<div class="mu" data-unmarked><span class="pill am">Cure nemarcate</span> <b>\u26A0 Cure trecute nemarcate „efectuat”, neincluse în total: ' + esc(r.unmarked.map(describeUnmarked).join("; ")) + "." + (r.overWithUnmarked ? " Cu ele, " + esc(r.overWithUnmarked.map(function(x) {
-    return x.label + " ajunge la " + x.total + " " + x.u + " și depășește limita de " + x.limit;
+    return x.label + " ajunge la " + amountText(x.total, x.u) + " și depășește limita de " + amountText(x.limit, x.u);
   }).join("; ")) + "." : "") + "</b> Dacă au fost administrate, marchează-le „efectuat”; dacă nu, „anulat”. O cură fără programare se adaugă întâi la data ei, cu aceeași schemă și același ciclu.</div>";
   if (r.noBsa) h += '<div class="mu">' + r.noBsa + " fi\u0219e vechi nu au BSA salvat \u0219i nu sunt incluse; regenereaz\u0103 fi\u0219a sau adaug\u0103 doza ca \u201Eanterioar\u0103\u201D.</div>";
   return h;
@@ -611,7 +612,7 @@ function renderCum() {
   var L = lsGet(LIM_KEY, {}), P = lsGet(PRIOR_KEY, {});
   $("cuml").innerHTML = ANTHRA.map(function(x) {
     var d = effectiveLimit(x.key, {});
-    return "<div><label>" + esc(x.label) + (d ? " (aplica\u021Bie: " + d + ")" : " (f\u0103r\u0103 limit\u0103 \xEEn aplica\u021Bie)") + '</label><input type="text" inputmode="decimal" data-lim="' + x.key + '" value="' + esc(Object.prototype.hasOwnProperty.call(L, x.key) ? L[x.key] : "") + '"></div>';
+    return "<div><label>" + esc(x.label) + (d ? " (aplica\u021Bie: " + (x.abs ? iuText(d) : d) + ")" : " (f\u0103r\u0103 limit\u0103 \xEEn aplica\u021Bie)") + '</label><input type="text" inputmode="decimal" data-lim="' + x.key + '" value="' + esc(Object.prototype.hasOwnProperty.call(L, x.key) ? doseToInput(L[x.key], x.abs && "units") : "") + '"></div>';
   }).join("");
   $("cpk").innerHTML = ANTHRA.map(function(x) {
     return '<option value="' + x.key + '">' + esc(x.label) + "</option>";
@@ -643,19 +644,33 @@ function renderCum() {
       var lbl = ANTHRA.filter(function(x) {
         return x.key === k;
       })[0];
-      rows.push('<div class="ln">' + esc(priorLabel(pn)) + " \xB7 " + esc(lbl ? lbl.label : k) + ": " + esc(P[pn][k]) + " " + (lbl && lbl.abs ? "unit\u0103\u021Bi" : "mg/m\xB2") + ' <button data-p="' + esc(pn) + '" data-k="' + esc(k) + '">\u0218terge</button></div>');
+      rows.push('<div class="ln">' + esc(priorLabel(pn)) + " \xB7 " + esc(lbl ? lbl.label : k) + ": " + esc(amountText(P[pn][k], lbl && lbl.abs ? "unități" : "mg/m²")) + ' <button data-p="' + esc(pn) + '" data-k="' + esc(k) + '">\u0218terge</button></div>');
     });
   });
   $("cpr").innerHTML = rows.join("") || '<div class="mu">Nicio doz\u0103 anterioar\u0103 introdus\u0103.</div>';
+}
+// Bleomicina se scrie în UI și se ține în unități USP (format.ts; 31.12.2026)
+function isAbs(k) {
+  return ANTHRA.some(function(x) {
+    return x.key === k && x.abs;
+  });
+}
+/** O valoare sub 1000 UI (o unitate) e, cel mai probabil, scrisă în unități, ca înainte: se întreabă. */
+function okIu(v, what) {
+  return !(v > 0 && v < 1000) || confirm(what + " la bleomicină se scrie în UI: " + num(v) + " UI înseamnă doar " + num(v / 1000) + " unități (" + num(v) + " unități = " + iuText(v) + "). Păstrați " + num(v) + " UI?");
 }
 $("cuml").onchange = function(e) {
   var i = tgt(e);
   if (!i.dataset.lim) return;
   var L = lsGet(LIM_KEY, {});
-  var lv = normalizeDecimal(i.value);
+  var lv = normalizeDecimal(i.value.replace(/\s/g, "")), abs = isAbs(i.dataset.lim);
+  if (abs && !okIu(+lv, "Limita")) {
+    renderCum();
+    return;
+  }
   i.value = lv;
   if (lv === "") delete L[i.dataset.lim];
-  else L[i.dataset.lim] = +lv;
+  else L[i.dataset.lim] = +doseFromInput(lv, abs && "units");
   try {
     localStorage.setItem(LIM_KEY, JSON.stringify(L));
   } catch (x) {
@@ -664,11 +679,12 @@ $("cuml").onchange = function(e) {
   render();
 };
 $("cpa").onclick = function() {
-  var raw = $("cpn").value.trim(), n = pk(raw), v = +normalizeDecimal($("cpv").value);
-  if (!n || !(v >= 0) || normalizeDecimal($("cpv").value) === "") {
-    alert("Completeaz\u0103 pacientul \u0219i doza anterioar\u0103 (mg/m\xB2; bleomicin\u0103: unit\u0103\u021Bi).");
+  var raw = $("cpn").value.trim(), n = pk(raw), vt = normalizeDecimal($("cpv").value.replace(/\s/g, "")), abs = isAbs($("cpk").value), v = +doseFromInput(vt, abs && "units");
+  if (!n || !(v >= 0) || vt === "") {
+    alert("Completeaz\u0103 pacientul \u0219i doza anterioar\u0103 (mg/m\xB2; bleomicin\u0103: UI).");
     return;
   }
+  if (abs && !okIu(+vt, "Doza anterioară")) return;
   // O4: pe CNP (scris direct, singurul cunoscut pentru nume, sau ales la omonimi); altfel pe nume
   var kc = knownCnps(), digits = raw.replace(/\D/g, ""), cnp = null, name = n;
   if (/^\d{13}$/.test(raw.replace(/\s/g, ""))) {

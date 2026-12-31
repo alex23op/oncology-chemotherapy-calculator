@@ -126,17 +126,17 @@ describe("H3: suprafața corporală", () => {
     expect(bsaDuBois(250, 230, "kg", "cm", { legacy: true })).toBe(3.5);
     expect(bsaDuBois(2, 50)).toBeLessThan(0.3);
     expect(bsaDuBois(70, 175)).toBe(bsaDuBois(70, 175, "kg", "cm", { legacy: true }));
-    expect(criticalPatientWarnings({ weight: "250", height: "230" })[0]).toMatch(/în afara intervalului 0,3–3,5/);
+    expect(criticalPatientWarnings({ weight: "250", height: "230" })[0]).toMatch(/în afara intervalului 0\.3–3\.5/);
     expect(criticalPatientWarnings({ weight: "70", height: "175" })).toEqual([]);
-    expect(criticalPatientWarnings({ weight: "2", height: "50" })[0]).toMatch(/\(0,1\d m²\) este în afara intervalului/);
+    expect(criticalPatientWarnings({ weight: "2", height: "50" })[0]).toMatch(/\(0\.1\d m²\) este în afara intervalului/);
     expect(criticalPatientWarnings({ bsa: 0.29 })).toHaveLength(1);
     expect(criticalPatientWarnings({ bsa: 0.3 })).toEqual([]);
   });
   it("plafonul e 2,0 m² în toate mesajele", () => {
     expect(BSA_CAP).toBe(2);
     const w = validatePatient({ weight: "160", bsa: 3.6 }).warnings.join(" ");
-    expect(w).toMatch(/ASC > 2,0 m²/);
-    expect(w).toMatch(/limitarea dozei la 2,0 m²/);
+    expect(w).toMatch(/ASC > 2 m²/);
+    expect(w).toMatch(/limitarea dozei la 2 m²/);
     expect(w).not.toMatch(/2\.2/);
   });
 });
@@ -172,12 +172,12 @@ describe("confirmarea la generarea fișei (H1, H3, H5)", () => {
   it("suprafața în afara intervalului: întrebare", () => {
     const asked: string[] = [];
     run({ ...base, bsa: 3.8 }, (m) => (asked.push(m), true));
-    expect(asked[0]).toMatch(/Suprafața corporală calculată \(3,8 m²\)/);
+    expect(asked[0]).toMatch(/Suprafața corporală calculată \(3\.8 m²\)/);
   });
   it("cu plafonul activ, fișa arată și suprafața calculată", () => {
     const r = run({ ...base, bsa: 2.3, bsaCapEnabled: true }, () => true, 2);
     expect(r.ok).toBe(true);
-    expect(JSON.stringify(sheetViews(r.sheet)[0])).toMatch(/2\.00 m² \(plafon 2\.0 m²; calculată 2\.30 m²\)/);
+    expect(JSON.stringify(sheetViews(r.sheet)[0])).toMatch(/2 m² \(plafon 2 m²; calculată 2\.3 m²\)/);
     const r2 = run({ ...base, bsa: 1.9, bsaCapEnabled: true }, () => true, 1.9);
     expect(JSON.stringify(sheetViews(r2.sheet)[0])).not.toMatch(/plafon/);
   });

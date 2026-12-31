@@ -4,7 +4,8 @@ import { cleanSheet, loadSheets } from "../sheets";
 import { cleanPatient, loadPatients, searchPatients } from "../patients";
 import { cumulativeFor, sheetAmounts } from "../cumulative";
 import { administrationsPerCycle } from "../text";
-import { finalUnitText, unitText } from "../sheetView";
+import { schemeDoseText, unitText } from "../sheetView";
+import { doseText } from "../format";
 
 const mem = (o: Record<string, string>) => ({ getItem: (k: string) => (k in o ? o[k] : null) });
 
@@ -46,11 +47,11 @@ describe("M-D: dozele cumulative numără fiecare administrare din ciclu", () =>
 });
 
 describe("unitățile pe fișă", () => {
-  it("unități la bleomicină, pe zi la dozele pe zi, mg în rest", () => {
-    expect([unitText("units"), finalUnitText("units")]).toEqual(["unități", "unități"]);
-    expect([unitText("mg/m²/day"), finalUnitText("mg/m²/day")]).toEqual(["mg/m²/zi", "mg/zi"]);
-    expect([unitText("mg/m²"), finalUnitText("mg/m²")]).toEqual(["mg/m²", "mg"]);
-    expect([unitText("AUC"), finalUnitText("AUC")]).toEqual(["AUC", "mg"]);
+  it("UI la bleomicină (31.12.2026), pe zi la dozele pe zi, mg în rest", () => {
+    expect([schemeDoseText("30", "units"), doseText(30, "units")]).toEqual(["30\u00a0000\u00a0UI", "30\u00a0000\u00a0UI"]);
+    expect([unitText("mg/m²/day"), doseText(1850, "mg/m²/day")]).toEqual(["mg/m²/zi", "1850 mg/zi"]);
+    expect([unitText("mg/m²"), doseText(740, "mg/m²")]).toEqual(["mg/m²", "740 mg"]);
+    expect([unitText("AUC"), doseText(616.7, "AUC")]).toEqual(["AUC", "616.7 mg"]);
   });
 });
 

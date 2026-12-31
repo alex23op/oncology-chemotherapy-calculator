@@ -594,7 +594,7 @@ const checks = {
     await pg.getByRole("button", { name: GEN }).click();
     await wait(pg, 800);
     const m = app.dialogs.map((d) => d.message).join(" | ");
-    check("RENALCONFIRM: întrebarea numește medicamentul și clearance-ul", /Cisplatină este contraindicat la clearance-ul creatininei de \d+(,\d)? mL\/min/.test(m), m);
+    check("RENALCONFIRM: întrebarea numește medicamentul și clearance-ul", /Cisplatină este contraindicat la clearance-ul creatininei de \d+(\.\d)? mL\/min/.test(m), m);
     check("RENALCONFIRM: la „nu”, fișa nu se generează", (await ls(pg, S_KEY)).length === 0);
     app.answer = true;
     await generate(pg);
@@ -688,7 +688,7 @@ const checks = {
     await go(pg, "#/?regimen=gu-101");
     await step(pg, "4.");
     const m = await pg.locator("main").innerText();
-    check("AGERENAL: bleomicina, cel mult 15 pe săptămână la 82 de ani", /la vârsta de 82 ani, RCP-ul recomandă cel mult 15 unități pe săptămână pentru Bleomicină/.test(m), m.slice(0, 1500));
+    check("AGERENAL: bleomicina, cel mult 15 pe săptămână la 82 de ani", /la vârsta de 82 ani, RCP-ul recomandă cel mult 15\s000\sUI pe săptămână pentru Bleomicină/.test(m), m.slice(0, 1500));
   },
   async AGETOTAL(app) {
     const pg = app.page;
@@ -699,7 +699,7 @@ const checks = {
     await go(pg, "#/?regimen=gu-101");
     await step(pg, "4.");
     const t = (await visible(pg, "cumulative-age")) ? await pg.getByTestId("cumulative-age").innerText() : "";
-    check("AGETOTAL: doza totală după vârstă", /la 75 ani, RCP-ul recomandă o doză totală de 150–200 unități/.test(t), t || (await pg.locator("main").innerText()).slice(0, 1500));
+    check("AGETOTAL: doza totală după vârstă", /la 75 ani, RCP-ul recomandă o doză totală de 150\s000–200\s000\sUI/.test(t), t || (await pg.locator("main").innerText()).slice(0, 1500));
   },
   async RCPGREUTATE(app) { // 27.12.2026: tremelimumab și durvalumab la greutate mică; darolutamidă
     const pg = app.page;
@@ -859,7 +859,7 @@ const checks = {
     await go(pg, "#/?regimen=nccn-gu-203");
     await step(pg, "4.");
     const m = await pg.locator("main").innerText();
-    check("TALARENAL: 0,35 mg la clearance 30–59", /0,35 mg o dată pe zi/.test(m), m.slice(0, 1500));
+    check("TALARENAL: 0.35 mg la clearance 30–59", /0\.35 mg o dată pe zi/.test(m), m.slice(0, 1500));
   },
   async COPYPID(app) { // „Propune următoarea” păstrează schema, și cu numele vechi
     const pg = app.page;
@@ -1076,6 +1076,23 @@ const checks = {
     await setPrior("300,5");
     const p1 = JSON.stringify(await prior());
     check("PRIOR: virgula zecimală", /300\.5/.test(p1), p1);
+    // bleomicina se scrie în UI și se ține în unități (B-05, 31.12.2026)
+    const bleo = async (v) => {
+      await f.evaluate(() => { document.getElementById("cpk").value = "Bleomycin"; });
+      await setPrior(v);
+    };
+    await bleo("270 000");
+    const pb = Object.values(await prior())[0];
+    const lista = await f.locator("#cpr").innerText();
+    check("PRIOR: bleomicina scrisă în UI, ținută în unități", pb.Bleomycin === 270 && /Bleomicină: 270\s000\sUI/.test(lista), JSON.stringify(pb) + lista);
+    app.dialogs.length = 0;
+    await bleo("270");
+    check("PRIOR: „270” din obișnuință: întrebare", app.dialogs.some((d) => /270 UI înseamnă doar 0\.27 unități \(270 unități = 270\s000 UI|270 UI înseamnă doar 0\.27 unități \(270 unități = 270\s000\sUI/.test(d.message)), JSON.stringify(app.dialogs));
+    await bleo("0");
+    await f.evaluate(() => { const i = document.querySelector('[data-lim="Bleomycin"]'); i.value = "300000"; i.dispatchEvent(new Event("change", { bubbles: true })); });
+    const lim = await pg.evaluate(() => JSON.parse(localStorage.getItem("onco_programator_v1_lim") || "{}"));
+    check("PRIOR: limita bleomicinei, scrisă în UI", lim.Bleomycin === 300 && /aplicație: 400\s000\sUI/.test(await f.locator("#cuml").innerText()), JSON.stringify(lim));
+    await f.evaluate(() => { const i = document.querySelector('[data-lim="Bleomycin"]'); i.value = ""; i.dispatchEvent(new Event("change", { bubbles: true })); document.getElementById("cpk").selectedIndex = 0; });
     await f.evaluate(() => { document.getElementById("bkd").open = true; document.getElementById("fnew").click(); });
     await wait(pg, 1200);
     const old = { data: app.vfile.data };

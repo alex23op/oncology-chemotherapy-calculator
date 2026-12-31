@@ -45,11 +45,11 @@ const RENAL_EXPECT = {
     1: [/^Atenție: la clearance-ul creatininei de 17 mL\/min datele din aplicație indică o reducere de 25%/],
   },
   // U06, 37,6 mL/min: oxaliplatină 30–60 → nimic; capecitabină 1000 mg/m² la 30–50 → doar verificare
-  U06: { 0: [], 1: [/^Atenție: la clearance-ul creatininei de 37,6 mL\/min, Capecitabine: la doza de start de 1000 mg\/m² nu se reduce doza/] },
+  U06: { 0: [], 1: [/^Atenție: la clearance-ul creatininei de 37.6 mL\/min, Capecitabine: la doza de start de 1000 mg\/m² nu se reduce doza/] },
   // U10, 49,3 mL/min: cisplatină contraindicată sub 60 (era reducere 50%); etopozid → reducere 25%
   U10: {
-    0: [/^Atenție: medicamentul este contraindicat la clearance-ul creatininei de 49,3 mL\/min/],
-    1: [/^Atenție: la clearance-ul creatininei de 49,3 mL\/min datele din aplicație indică o reducere de 25%/],
+    0: [/^Atenție: medicamentul este contraindicat la clearance-ul creatininei de 49.3 mL\/min/],
+    1: [/^Atenție: la clearance-ul creatininei de 49.3 mL\/min datele din aplicație indică o reducere de 25%/],
   },
 };
 // Schemele redenumite prin decizie (regimen-changes.json, de ex. „TCPH (Adjuvant HER2+)” →
@@ -256,7 +256,7 @@ for (const f of files) {
   check(`${c.id}: dozele salvate`, !firstDiff(N(g.savedDoses), N(saved)), firstDiff(N(g.savedDoses), N(saved)));
   check(`${c.id}: butonul „Generează fișa” (${g.generateEnabled ? "activ" : "inactiv"})`, g.generateEnabled === generateEnabled);
   // Contraindicația renală cere confirmare (decizia medicului, 27.12.2026): fereastră nouă, exact aceasta
-  const RENAL_CONFIRM = { U03: "17", U10: "49,3" }[c.id];
+  const RENAL_CONFIRM = { U03: "17", U10: "49.3" }[c.id];
   const wantDialogs = g.dialogs.map((d) => roToast(d.message)).concat(RENAL_CONFIRM ? [`Cisplatină este contraindicat la clearance-ul creatininei de ${RENAL_CONFIRM} mL/min, conform datelor din aplicație. Generezi totuși fișa?`] : []);
   check(`${c.id}: ferestrele de confirmare`, JSON.stringify(wantDialogs) === JSON.stringify(app.dialogs.map((d) => d.message)), JSON.stringify(app.dialogs));
   check(`${c.id}: mesajele`, JSON.stringify(g.toasts.map(roToast).sort()) === JSON.stringify([...toasts].sort()), JSON.stringify({ acum: g.toasts, nou: toasts }));

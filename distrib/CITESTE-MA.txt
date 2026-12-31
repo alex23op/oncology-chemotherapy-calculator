@@ -52,6 +52,13 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Bleomicina în UI și scrierea numerelor (31.12.2026)
+- Bleomicina apare în UI pe ecran, pe fișă, în Word și la dozele cumulative: „30 000 UI” (înainte „30 unități”).
+  Când schimbați doza, scrieți în UI: 30000, nu 30. La fel la dozele anterioare și la limite (Programări → Doze
+  cumulative): 270000, nu 270. La o valoare prea mică, aplicația întreabă. Fișele vechi se adună corect.
+- Numerele au punct zecimal și nu mai au zero la final: „740 mg”, nu „740.0 mg”. „NaCl 0,9%” a rămas cu virgulă.
+- Carboplatina: când clearance-ul trece de 125 mL/min, ecranul și fișa arată plafonul folosit la calcul.
+
 Datele pacientului pe fiecare pagină (31.12.2026)
 - Când fișa are mai multe pagini, fiecare pagină următoare începe cu numele, CNP-ul, Nr. F.O., schema, ciclul, ziua
   și data tratamentului. Jos, pe toate paginile: pacientul și „pagina 2 din 3”, numărate separat pentru fișa fiecărei
@@ -298,7 +305,7 @@ Calcul doze și fișa
 - Zilele 8 și 15 (cetuximab; paclitaxel + cetuximab): fișe separate, doze modificabile, vizite
   propuse în programator.
 - Dozele cumulative numără fiecare administrare din ciclu (bleomicina din BEP, zilele 1, 8 și 15:
-  de trei ori pe ciclu). Pe fișă, bleomicina apare în unități, iar dozele pe zi (5-FU) în mg/zi.
+  de trei ori pe ciclu). Pe fișă, bleomicina apare în unități (din 31.12.2026, în UI), iar dozele pe zi (5-FU) în mg/zi.
 - După schimbarea datelor pacientului, dozele salvate nu se mai pot salva din nou fără
   „Recalculează”. Dacă se schimbă ciclul după generare la o schemă cu doze pe cicluri, fișa se
   generează din nou.

@@ -181,10 +181,10 @@
       "value": 1.5,
       "when": "ivDailyRange",
       "label": "topotecan i.v. zilnic",
-      "action": "RCP Hycamtin: 1,5 mg/m²/zi i.v., zilele 1–5. Limita de 4 mg/m² este pentru schema săptămânală. Verificați doza."
+      "action": "RCP Hycamtin: 1.5 mg/m²/zi i.v., zilele 1–5. Limita de 4 mg/m² este pentru schema săptămânală. Verificați doza."
     },
     "date": "2026-12-13",
-    "reason": "Auditul extern M4: topotecan i.v. zilnic (zilele 1–5) se compara cu limita de 4 mg/m² a schemei săptămânale; 3 mg/m²/zi × 5 trecea fără avertisment. Limita pe zi: 1,5 mg/m²/zi (RCP Hycamtin). Decizia medicului din 13.12.2026."
+    "reason": "Auditul extern M4: topotecan i.v. zilnic (zilele 1–5) se compara cu limita de 4 mg/m² a schemei săptămânale; 3 mg/m²/zi × 5 trecea fără avertisment. Limita pe zi: 1.5 mg/m²/zi (RCP Hycamtin). Decizia medicului din 13.12.2026."
   },
   {
     "drug": "Paclitaxel",

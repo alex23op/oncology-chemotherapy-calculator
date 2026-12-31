@@ -4,13 +4,15 @@
 // plus diferențele decise: numele medicamentelor în română (O16), textele clinice traduse
 // (ziua, durata) și fișele separate ale zilelor 8/15 (05.12.2026).
 import { shownCycles } from "./catalog";
+import { doseText, iuText, num } from "./format";
+import { GFR_CAP } from "./dose";
 import { phaseLine } from "./phases";
 import { clinicalText, DRUG_LIMITS, drugDisplayName } from "./data";
 import { addDays } from "./proposal";
 
-/** Suprafața folosită la doze; cu plafonul activ, și cea calculată: „2.00 m² (plafon 2.0 m²; calculată 2.33 m²)”. */
+/** Suprafața folosită la doze; cu plafonul activ, și cea calculată: „2 m² (plafon 2 m²; calculată 2.33 m²)”. */
 export const bsaText = (used: unknown, calculated?: unknown): string =>
-  used ? `${fixed(used, 2)} m²${Number(calculated) > Number(used) ? ` (plafon 2.0 m²; calculată ${fixed(calculated, 2)} m²)` : ""}` : "";
+  used ? `${num(used, 2)} m²${Number(calculated) > Number(used) ? ` (plafon 2 m²; calculată ${num(calculated, 2)} m²)` : ""}` : "";
 
 /** Data în format românesc (zz.ll.aaaa); textul nerecunoscut rămâne neschimbat. */
 export function formatDate(v: unknown): string {
@@ -53,16 +55,12 @@ const NOTE_TEXT: Record<string, string> = { "continuous infusion": "Perfuzie con
 const noteText = (v: unknown) => (v ? (NOTE_TEXT[String(v).trim().toLowerCase()] ?? clinicalText("drugNotes", String(v))) : "");
 
 /**
- * Unitățile pe fișă, în română (etapa 6): „units” → „unități”, „/day” → „/zi”. Doza finală e în
- * mg, în unități la bleomicină și pe zi la dozele pe zi (5-FU în mg/m²/zi).
+ * Unitățile pe fișă, în română (etapa 6): „units” → „unități”, „/day” → „/zi”. Dozele bleomicinei se scriu în UI,
+ * cu tot cu număr: `schemeDoseText` și `doseText` (format.ts).
  */
 export function unitText(u: unknown): string {
   const t = String(u ?? "");
   return t === "units" ? "unități" : t.replace(/\/day$/, "/zi");
-}
-export function finalUnitText(u: unknown): string {
-  const t = String(u ?? "");
-  return t === "units" ? "unități" : /\/day$/.test(t) ? "mg/zi" : "mg";
 }
 
 /** Numărul cu `digits` zecimale; gol dacă nu e număr. */
@@ -202,18 +200,29 @@ const noLimit = (name: unknown) => !(DRUG_LIMITS as Any)[String(name || "")];
 /** Doza din schemă; carboplatina: „AUC 5”, nu „AUC5 AUC” (30.12.2026). */
 export function schemeDoseText(dosage: unknown, unit: unknown): string {
   const d = String(dosage ?? "");
+  if (unit === "units" && /^\s*\d+(\.\d+)?\s*$/.test(d)) return iuText(d);
   return unit === "AUC" ? `AUC ${d.replace(/^\s*AUC\s*/i, "")}` : `${d} ${unitText(unit as string)}`;
 }
 
-function drugRows(list: Any[]): DrugRow[] {
+/**
+ * Formula Calvert, când clearance-ul trece de plafonul de 125 mL/min (B-11, 31.12.2026): cine reface calculul cu
+ * clearance-ul de pe fișă vede de ce doza e mai mică. Gol, dacă plafonul nu a intervenit.
+ */
+export function calvertCapText(d: { unit?: unknown; dosage?: unknown }, crcl: unknown): string {
+  const c = Number(crcl);
+  if (d.unit !== "AUC" || !(c > GFR_CAP)) return "";
+  return `${schemeDoseText(d.dosage, "AUC")} × (${GFR_CAP} + 25); clearance ${num(c, c < GFR_CAP + 0.5 ? 1 : 0)}, plafonat la ${GFR_CAP} mL/min`;
+}
+
+function drugRows(list: Any[], crcl?: unknown): DrugRow[] {
   return (list || []).map((n, i) => ({
     nr: i + 1,
     name: drugDisplayName(String(n.name ?? "")),
     sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
-    notes: [noteText(n.notes), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
+    notes: [noteText(n.notes), calvertCapText(n, crcl), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
     observation: String(n.observation ?? "").trim(),
     schemeDose: schemeDoseText(n.dosage, n.unit),
-    finalDose: `${n.finalDose} ${finalUnitText(n.unit)}`,
+    finalDose: doseText(n.finalDose, n.unit),
     solvent: solventCell(n) || "–",
     duration: durationText(n.administrationDuration) || "–",
   }));
@@ -269,7 +278,7 @@ export function sheetViews(td: Any): SheetView[] {
     regimenLine: line,
     patientRows: patientRows(p, p.treatmentDate),
     premeds: premedRows(td?.premedications, td?.solventGroups),
-    drugs: drugRows(td?.calculatedDrugs || []),
+    drugs: drugRows(td?.calculatedDrugs || [], p.creatinineClearance),
   };
   const extra = (Array.isArray(td?.extraSheets) ? td.extraSheets : []).map(
     (x: Any): SheetView => ({
@@ -279,7 +288,7 @@ export function sheetViews(td: Any): SheetView[] {
       // data vizitei propuse în programator, dacă diferă de ziua teoretică (sâmbătă → luni; auditul 2)
       patientRows: patientRows(p, /^\d{4}-\d{2}-\d{2}$/.test(String(x.visitDate || "")) ? x.visitDate : /^\d{4}-\d{2}-\d{2}$/.test(String(p.treatmentDate || "")) ? addDays(p.treatmentDate, Number(x.day) - 1) : ""),
       premeds: premedRows(x.premedications, x.solventGroups),
-      drugs: drugRows(x.calculatedDrugs || []),
+      drugs: drugRows(x.calculatedDrugs || [], p.creatinineClearance),
     }),
   );
   return [main, ...extra];
