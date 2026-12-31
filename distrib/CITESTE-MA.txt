@@ -52,6 +52,14 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Datele pacientului pe fiecare pagină (31.12.2026)
+- Când fișa are mai multe pagini, fiecare pagină următoare începe cu numele, CNP-ul, Nr. F.O., schema, ciclul, ziua
+  și data tratamentului. Jos, pe toate paginile: pacientul și „pagina 2 din 3”, numărate separat pentru fișa fiecărei
+  zile (1, 8, 15). La fel la tipărire, în PDF și în Word.
+- Un medicament sau un PEV nu se mai rupe între două pagini, iar capul de tabel se repetă.
+- În fereastra de tipărire lăsați „Margini: Implicit” și „Scară: Implicit”; altfel numerotarea poate fi greșită (datele
+  pacientului rămân pe fiecare pagină).
+
 Observații pe fișă și doza finală (30.12.2026)
 - La „Calcul doze”, fiecare medicament are o casetă „Observații”, iar deasupra butonului „Generează fișa tratament”
   este una pentru toată fișa. Sunt opționale și se scriu fără „Editează”. Goale, nu apar pe fișă.

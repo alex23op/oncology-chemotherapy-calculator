@@ -285,6 +285,20 @@ export function sheetViews(td: Any): SheetView[] {
   return [main, ...extra];
 }
 
+/**
+ * Datele care apar pe fiecare pagină a fișei (B-04; decizia medicului, 31.12.2026):
+ * `who`: pacientul, CNP-ul și F.O.; `what`: schema, ciclul, ziua și data tratamentului.
+ */
+export function pageIdentity(v: SheetView): { who: string; what: string } {
+  const val = (label: string) => v.patientRows.flat().find(([l]) => l === label)?.[1] || "";
+  const cnp = val("CNP"), fo = val("Nr. F.O."), date = val("Data tratamentului");
+  return {
+    who: [val("Pacient"), cnp && `CNP ${cnp}`, fo && `F.O. ${fo}`].filter(Boolean).join(" · "),
+    // spațiu care nu se rupe: „Ziua” și numărul rămân pe același rând (la zilele 8/15, ziua e deja în numele schemei)
+    what: [v.regimenLine, `Ciclul\u00a0${v.cycle}`, v.day > 1 ? "" : "Ziua\u00a01", date].filter(Boolean).join(" · "),
+  };
+}
+
 /** Numele fișierului Word, ca acum. */
 export function docxFileName(td: Any, today: string): string {
   return `fisa-tratament-${td.patient.cnp}-${String(td.regimen.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-ciclul${td.patient.cycleNumber}-${today}.docx`;

@@ -4,7 +4,10 @@ import {
   AlignmentType,
   BorderStyle,
   Document,
+  Footer,
+  Header,
   Packer,
+  PageNumber,
   PageOrientation,
   Paragraph,
   ShadingType,
@@ -17,7 +20,7 @@ import {
   WidthType,
 } from "docx";
 import { toIsoDay } from "@/core/text";
-import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, formatDate, sheetViews, type SheetView } from "@/core/sheetView";
+import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, formatDate, pageIdentity, sheetViews, type SheetView } from "@/core/sheetView";
 
 const FONT = "Arial";
 const LINE = { style: BorderStyle.SINGLE, size: 4, color: "555555" };
@@ -29,18 +32,20 @@ const clean = (s: string) => String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C
 const run = (text: string, o: { size?: number; bold?: boolean; italics?: boolean; color?: string } = {}) =>
   new TextRun({ text: clean(text), font: FONT, size: o.size ?? 18, bold: o.bold, italics: o.italics, color: o.color });
 
-const para = (children: string | TextRun[], o: { align?: (typeof AlignmentType)[keyof typeof AlignmentType]; before?: number; after?: number } = {}) =>
-  new Paragraph({ children: typeof children === "string" ? [run(children)] : children, alignment: o.align, spacing: { before: o.before ?? 0, after: o.after ?? 0 } });
+const para = (children: string | TextRun[], o: { align?: (typeof AlignmentType)[keyof typeof AlignmentType]; before?: number; after?: number; keep?: boolean } = {}) =>
+  new Paragraph({ children: typeof children === "string" ? [run(children)] : children, alignment: o.align, keepNext: o.keep || undefined, spacing: { before: o.before ?? 0, after: o.after ?? 0 } });
 
 const heading = (text: string) =>
   new Paragraph({
     children: [run(text.toUpperCase(), { bold: true, size: 18 })],
+    // titlul nu rămâne singur la sfârșitul paginii
+    keepNext: true,
     spacing: { before: 200, after: 80 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "222222", space: 1 } },
   });
 
 type CellContent = string | TextRun[][];
-const cell = (content: CellContent, o: { w?: number; span?: number; rows?: number; head?: boolean; bold?: boolean; center?: boolean } = {}) =>
+const cell = (content: CellContent, o: { w?: number; span?: number; rows?: number; head?: boolean; bold?: boolean; center?: boolean; keep?: boolean } = {}) =>
   new TableCell({
     borders: BORDERS,
     width: o.w ? { size: o.w, type: WidthType.PERCENTAGE } : undefined,
@@ -50,7 +55,7 @@ const cell = (content: CellContent, o: { w?: number; span?: number; rows?: numbe
     margins: { top: 50, bottom: 50, left: 80, right: 80 },
     shading: o.head ? { type: ShadingType.CLEAR, fill: "E8ECF1", color: "auto" } : undefined,
     children: (Array.isArray(content) ? content : [content]).map((r) =>
-      para(typeof r === "string" ? [run(r, { bold: o.bold || o.head, size: o.head ? 16 : 18 })] : r, { align: o.center ? AlignmentType.CENTER : undefined }),
+      para(typeof r === "string" ? [run(r, { bold: o.bold || o.head, size: o.head ? 16 : 18 })] : r, { align: o.center ? AlignmentType.CENTER : undefined, keep: o.keep }),
     ),
   });
 
@@ -124,8 +129,9 @@ function drugTable(v: SheetView, width: number) {
     const line = new TableRow({
       cantSplit: true,
       children: [
-        cell(String(d.nr), { center: true }),
-        cell(name),
+        // medicamentul și observația lui rămân pe aceeași pagină
+        cell(String(d.nr), { center: true, keep: !!d.observation }),
+        cell(name, { keep: !!d.observation }),
         cell(d.schemeDose, { center: true }),
         cell([[run(d.finalDose, { bold: true })]], { center: true }),
         cell(d.solvent),
@@ -189,15 +195,51 @@ function sectionChildren(v: SheetView, width: number, today: string) {
   ];
 }
 
+/** Datele pacientului pe fiecare pagină, ca la tipărire (B-04, 31.12.2026); numerele le calculează Word, pe secțiune. */
+function pageMarks(v: SheetView, single: boolean) {
+  const id = pageIdentity(v);
+  const next = new Header({
+    children: [
+      new Paragraph({
+        children: [run(id.who, { bold: true }), run(` · ${id.what}`)],
+        spacing: { after: 120 },
+        border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: "111111", space: 3 } },
+      }),
+    ],
+  });
+  const field = (f: (typeof PageNumber)[keyof typeof PageNumber]) => new TextRun({ font: FONT, size: 16, bold: true, children: [f] });
+  const footer = () =>
+    new Footer({
+      children: [
+        new Paragraph({
+          alignment: AlignmentType.RIGHT,
+          children: [
+            run(`${id.who} · Ziua ${v.day} · `, { size: 16 }),
+            run("pagina ", { size: 16, bold: true }),
+            field(PageNumber.CURRENT),
+            run(" din ", { size: 16, bold: true }),
+            // la o singură fișă, numărul de pagini al documentului: îl arată și programele care nu numără pe secțiuni (LibreOffice)
+            field(single ? PageNumber.TOTAL_PAGES : PageNumber.TOTAL_PAGES_IN_SECTION),
+          ],
+        }),
+      ],
+    });
+  return { headers: { first: new Header({ children: [] }), default: next }, footers: { first: footer(), default: footer() } };
+}
+
 /** Construiește documentul Word (fără descărcare); folosit și de teste. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function buildTreatmentDocx(td: any, today = toIsoDay(new Date())): Document {
   const landscape = td.orientation === "landscape";
   const width = landscape ? 15238 : 10306;
+  const views = sheetViews(td);
   return new Document({
-    sections: sheetViews(td).map((v) => ({
+    sections: views.map((v) => ({
+      ...pageMarks(v, views.length === 1),
       properties: {
+        titlePage: true,
         page: {
+          pageNumbers: { start: 1 },
           size: { orientation: landscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT },
           margin: { top: 700, bottom: 700, left: 800, right: 800 },
         },

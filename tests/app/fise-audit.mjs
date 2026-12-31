@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import JSZip from "jszip";
 import { verificari } from "../audit/defecte.mjs";
-import { paginiPdf } from "../audit/pdf.mjs";
+import { paginiGresite, paginiPdf } from "../audit/pdf.mjs";
 import { openApp, vault } from "../oracle/runner.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -133,6 +133,9 @@ await Promise.all([0, 1].map(async () => {
 check(`fișe generate pentru toate cele ${DE_FACUT.length} combinații`, rezultate.size === DE_FACUT.length && !erori.length, erori.slice(0, 5));
 const rele = [...rezultate].flatMap(([k, x]) => nepotriviri(x).map((n) => `${k}: ${n}`));
 check("ecranul, PDF-ul, Word-ul și fișa salvată spun același lucru", rele.length === 0, rele.slice(0, 10));
+const pag = [...rezultate].flatMap(([k, x]) => paginiGresite(x.pagini, { nume: "Fictiv Test", cnp: "1660515400005", fo: "F-1" }, x.fise.length).map((n) => `${k}: ${n}`));
+check("fiecare pagină tipărită are pacientul, CNP-ul, F.O. și numărul corect (B-04)", pag.length === 0, pag.slice(0, 10));
+console.log(`fișe pe mai multe pagini: ${[...rezultate].filter(([, x]) => x.pagini.length > x.fise.length).length} din ${rezultate.size}`);
 const toate = [...rezultate].flatMap(([k, x]) => x.fise.map((f) => [k, f]));
 check("niciun NaN, null sau undefined pe fișe", !toate.some(([, f]) => /\bNaN\b|\bnull\b|undefined/.test(f.text)));
 
