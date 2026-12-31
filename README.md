@@ -46,6 +46,8 @@ npm run test:seif        # spațiu plin, modificări în două ferestre
 npm run test:calendar    # calendarul pe paturi, „Șterge toate datele”
 npm run test:legatura    # calculatorul fără legătura cu programatorul
 npm run test:observatii  # observațiile pe fișă, doza finală a carboplatinei
+npm run test:audit-scenarii # defectele găsite la auditul din 30.12.2026 (tests/audit/README.md)
+npm run test:audit-fise # fișa fiecărei scheme: ecran, PDF, Word, fișa salvată
 npm run test:ui        # scenariile U01–U11 față de versiunea actuală
 npm run test:rollback  # versiunea actuală citește tot ce scrie versiunea nouă (regula 6)
 npm run typecheck      # verificarea tipurilor (aplicația și seiful)

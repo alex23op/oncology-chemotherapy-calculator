@@ -76,6 +76,8 @@ jobs:
           - test:legatura
           - test:observatii
           - test:ui
+          - test:audit-scenarii
+          - test:audit-fise
     name: ${{ matrix.suite }}
     steps:
       - name: Descărcare cod
@@ -95,6 +97,10 @@ jobs:
         with:
           name: oncologie-html
           path: dist-single
+
+      - name: pdftotext, pentru fișele tipărite
+        if: startsWith(matrix.suite, 'test:audit-')
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
       - name: Testul ${{ matrix.suite }}
         run: npm run ${{ matrix.suite }}

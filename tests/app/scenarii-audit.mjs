@@ -1,0 +1,369 @@
+// Scenariile din auditul din 30.12.2026, pe aplicația exact cum e livrată (fără legătura cu programatorul).
+// Defectele încă nereparate sunt în tests/audit/defecte-cunoscute.json (vezi tests/audit/README.md).
+//   node tests/app/scenarii-audit.mjs [dist-single/oncologie.html] [filtru, de ex. B-01]
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { verificari } from "../audit/defecte.mjs";
+import { paginiPdf } from "../audit/pdf.mjs";
+import { openApp, vault } from "../oracle/runner.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const FILE = path.resolve(process.argv[2] || "dist-single/oncologie.html");
+const ONLY = process.argv[3];
+const { check, defect, gata } = verificari("scenarii");
+const SCHEME = new Map(JSON.parse(fs.readFileSync(path.join(root, "src/core/data/regimens.json"), "utf8")).flatMap((g) => g.regimens.map((r) => [r.id, r])));
+
+const app = await openApp(FILE, { link: null, frozen: false });
+const pg = app.page;
+await pg.setViewportSize({ width: 1300, height: 1800 });
+await vault(pg);
+
+// ---- ajutoare -------------------------------------------------------------------------------
+const wait = (ms) => pg.waitForTimeout(ms);
+const PAS = { pacient: "Date pacient", detalii: "Detalii tratament", doze: "Calcul doze", fisa: "Revizuire & Print" };
+const pas = async (nume) => {
+  await pg.getByText(PAS[nume]).first().click();
+  await wait(700);
+};
+const ls = (k) => pg.evaluate((k) => JSON.parse(localStorage.getItem(k) || "[]"), k);
+const intrebari = () => app.dialogs.map((d) => d.message).join("\n");
+// 60 de ani la 04.12.2026
+const PACIENT = {
+  firstName: "Test", lastName: "Fictiv", fullName: "Fictiv Test", cnp: "1660515400005", foNumber: "F-1", weight: "70", height: "175", age: "60",
+  sex: "male", creatinine: "1", weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL", cycleNumber: 1, treatmentDate: "2026-12-04",
+};
+/** Pornește de la un formular completat (reluat după 3 ore) și ajunge la „Calcul doze”. */
+async function start(schema, pacient = {}, { pastreaza = false, premedicatie } = {}) {
+  app.dialogs.length = 0;
+  await pg.evaluate(({ p, r, pastreaza, premedicatie }) => {
+    if (!pastreaza) for (const k of ["onco_sheets_v1", "onco_patients_v1"]) localStorage.removeItem(k);
+    localStorage.setItem("clinical-treatment-data", JSON.stringify({
+      patientData: p, regimenData: { selectedRegimen: r }, ...(premedicatie ? { supportiveData: premedicatie } : {}),
+      isSessionComplete: false, lastUpdated: new Date(Date.now() - 3 * 3600e3).toISOString(),
+    }));
+  }, { p: { ...PACIENT, ...pacient }, r: SCHEME.get(schema), pastreaza, premedicatie });
+  await pg.evaluate(() => window.__ocVault.flush());
+  await pg.reload();
+  await vault(pg);
+  await pg.getByText("Reia datele").click();
+  await wait(400);
+  await pas("doze");
+}
+/** Textul rândurilor de medicamente de la „Calcul doze”. */
+const doze = () => pg.evaluate(() => [...document.querySelectorAll("h4.font-medium")].map((h) => h.closest(".border.rounded-lg")?.innerText.replace(/\n+/g, " | ")).filter(Boolean));
+const ecranDoze = () => pg.evaluate(() => document.querySelector('[data-testid="save-doses"]').closest(".w-full").innerText);
+const genereaza = async () => {
+  const b = pg.getByText("Generează fișa tratament").last();
+  if (!(await b.isEnabled())) return false;
+  await b.click();
+  await wait(700);
+  return true;
+};
+const fise = async () => {
+  await pas("fisa");
+  return pg.evaluate(() => [...document.querySelectorAll("#protocol-print .ms")].map((e) => e.innerText));
+};
+const salveaza = async () => {
+  await pg.getByText("Salvează dozele").last().click();
+  await wait(400);
+};
+const editeaza = async () => {
+  await pg.getByText("Editează").first().click();
+  await wait(200);
+};
+const primaDoza = async () => {
+  await pg.getByTestId("dose-choice-0").getByRole("button").first().click();
+  await wait(200);
+};
+/** Doza finală din rândul de fișă care are doza de schemă dată. */
+const dozaPeFisa = (fisa, schema) => (fisa.match(new RegExp(`\\t${schema.replace(/[/.]/g, "\\$&")}\\t([^\\t]+)`)) || [])[1];
+const fisaNoua = async () => {
+  await pg.getByTestId("new-sheet-review").click();
+  await wait(200);
+  await pg.getByTestId("new-sheet-ok").click();
+  await wait(700);
+};
+/** Alege pacientul salvat; întoarce textul ferestrei de confirmare. */
+const alegePacientul = async () => {
+  await pg.getByTestId("patient-search-input").fill("Fictiv");
+  await wait(300);
+  await pg.getByTestId("patient-result").first().click();
+  await wait(600);
+  const text = await pg.getByTestId("confirm-patient-values").innerText();
+  await pg.getByTestId("confirm-patient-ok").click();
+  await wait(700);
+  return text;
+};
+const pev = (medicamente, n = 1, note = "") => ({
+  emetogenicRiskLevel: "high", selectedPremedications: [], selectedAntiemetics: [],
+  groupedPremedications: { individual: [], groups: Array.from({ length: n }, (_, i) => ({ id: `group-${i + 1}`, solvent: "Normal Saline 0.9% 100 mL", notes: note, medications: medicamente })) },
+});
+const med = (name, dosage, unit, extra = {}) => ({ name, dosage, unit, route: "IV", timing: "", category: "other", ...extra });
+
+// ---- scenarii -------------------------------------------------------------------------------
+const S = {
+  async "B-01 reducerea preluată la ciclul următor"() {
+    await start("gi-colorectal-003");
+    await editeaza();
+    await pg.getByLabel(/procentul de reducere pentru 5-Fluorouracil/i).nth(1).fill("25");
+    await wait(200);
+    await salveaza();
+    await pas("detalii");
+    await pg.fill("#cycle-number", "2");
+    await pg.locator("#cycle-number").blur();
+    await wait(600);
+    await pas("doze");
+    await pg.getByTestId("dose-carried-apply").click();
+    await wait(400);
+    await genereaza();
+    const [f] = await fise();
+    const d = [(/400 mg\/m²\t([\d.]+ mg)\tBolus/.exec(f) || [])[1], (/2400 mg\/m²\t([\d.]+ mg)/.exec(f) || [])[1]];
+    defect("B-01", d[0] === "740 mg" && d[1] === "3330 mg", d[0] === "555 mg" && d[1] === "4440 mg", d);
+  },
+  async "B-02 plafonul de 2 m² și creatinina pacientului salvat"() {
+    await start("docetaxel-met", { weight: "110", height: "185", bsaCapEnabled: true });
+    await primaDoza();
+    await pas("pacient");
+    await pg.getByTestId("patient-save-current").click();
+    await wait(400);
+    await pas("doze");
+    await genereaza();
+    const [p] = await ls("onco_patients_v1");
+    defect("B-02 creatinina rămâne la pacientul salvat", p?.creatinine === "1", p?.creatinine === "", p?.creatinine);
+    const [f1] = await fise();
+    check("plafonul de 2 m²: docetaxel 150 mg, scris pe fișă", dozaPeFisa(f1, "75 mg/m²") === "150 mg" && /plafon 2\.0 m²; calculată 2\.33 m²/.test(f1), f1.slice(0, 600));
+    await fisaNoua();
+    const text = await alegePacientul();
+    if (!(await pg.locator("#weight").count())) await pas("pacient");
+    const activ = (await pg.locator("#bsaCapEnabled").getAttribute("aria-checked")) === "true";
+    // plafonul rămâne ales sau medicul e întrebat; oricum, fereastra îl pomenește
+    defect("B-02 fereastra de confirmare arată plafonul", /plafon|2[.,]0? ?m²/i.test(text), /Greutate: 110 kg/.test(text), text);
+    defect("B-02 plafonul nu se pierde după generare", activ, (await pg.inputValue("#weight")) === "110", "plafonul s-a oprit");
+  },
+  async "plafonul de 2 m², sub și peste"() {
+    for (const [kg, cm, plafon, sc, doza] of [["80", "180", true, "2.00 m²", "150 mg"], ["83", "178", false, "2.01 m²", "150.7 mg"], ["83", "178", true, "2.00 m² (plafon 2.0 m²; calculată 2.01 m²)", "150 mg"], ["110", "185", false, "2.33 m²", "174.8 mg"]]) {
+      await start("docetaxel-met", { weight: kg, height: cm, bsaCapEnabled: plafon });
+      await primaDoza();
+      const ecran = await ecranDoze();
+      await genereaza();
+      const [f] = await fise();
+      const d = [(/Suprafață corporală\t([^\t]+)/.exec(f) || [])[1], dozaPeFisa(f, "75 mg/m²")];
+      check(`${kg} kg, ${cm} cm, plafon ${plafon ? "pornit" : "oprit"}`, d[0] === sc && d[1] === doza, d);
+      if (kg === "110") defect("P-07", /suprafa|SC |m² *\(/i.test(ecran), /174\.8/.test(ecran), "SC nu apare la „Calcul doze”");
+    }
+  },
+  async "B-03 doza finală „1.500”"() {
+    const peFisa = {};
+    for (const v of ["1.500", "1500", "1.234,5"]) {
+      await start("gemcitabine-carboplatin-met");
+      await editeaza();
+      const c = pg.getByLabel(/doza finală pentru Gemcitabin/i).first();
+      await c.fill(v);
+      await c.blur();
+      await wait(300);
+      const avertisment = await pg.evaluate(() => [...document.querySelectorAll("[data-sonner-toast], [role=alert]")].map((x) => x.innerText).join("\n"));
+      await salveaza();
+      const ok = await genereaza();
+      peFisa[v] = ok ? dozaPeFisa((await fise())[0], "1000 mg/m²") : "negenerată";
+      // corect: medicul e întrebat sau avertizat despre doză (pragul îl alege medicul), ori fișa nu iese
+      if (v === "1.500") defect("B-03", !ok || /gemcitabin/i.test(intrebari() + avertisment), peFisa[v] === "1.5 mg", [peFisa[v], intrebari()]);
+    }
+    check("„1500” și „1.234,5” ajung întregi pe fișă", peFisa["1500"] === "1500 mg" && peFisa["1.234,5"] === "1234.5 mg", peFisa);
+  },
+  async "B-04 paginile fișei tipărite"() {
+    const lung = { firstName: "Alexandru-Constantin Mihail Ștefan", lastName: "Fictivescu-Popîrțăceanu", fullName: "Fictivescu-Popîrțăceanu Alexandru-Constantin Mihail Ștefan" };
+    await start("gi-colorectal-folfoxiri-bev", lung, { premedicatie: pev([med("Dexametazonă", "8", "mg"), med("Ondansetron", "8", "mg"), med("Famotidină", "20", "mg")], 4, "Observație fictivă, pentru o fișă lungă.") });
+    await genereaza();
+    await pas("fisa");
+    const pagini = await paginiPdf(pg);
+    check("fișa lungă are cel puțin 2 pagini", pagini.length >= 2, pagini.length);
+    defect("B-04", pagini.every((t) => t.includes(PACIENT.cnp)), pagini[0]?.includes(PACIENT.cnp), pagini.map((t) => t.includes(PACIENT.cnp)));
+  },
+  async "B-05 unitatea bleomicinei"() {
+    await start("gu-101");
+    const rand = (await doze())[0];
+    await genereaza();
+    const [f] = await fise();
+    check("pe fișă: 30 unități", dozaPeFisa(f, "30 unități") === "30 unități", f);
+    defect("B-05", !/Doză finală \| [\d.]+ mg/.test(rand), /Doză finală \| 30\.0 mg/.test(rand), rand.slice(0, 200));
+  },
+  async "B-07, B-08 volumul"() {
+    await start("gi-colorectal-folfoxiri", { weight: "35", height: "145" });
+    await genereaza();
+    const [f] = await fise();
+    const nota = /250 mL glucoză 5% dacă doza ≤ 104 mg/.test(f);
+    const [, mg, vol] = /85 mg\/m²\t([\d.]+) mg\tGlucoză 5% (\d+) mL/.exec(f) || [];
+    defect("B-07", !(nota && Number(mg) <= 104 && vol !== "250"), mg === "102" && vol === "500", [mg, vol]);
+    await start("gyn-ovarian-carbo-pld");
+    await editeaza();
+    const v = {};
+    for (const x of ["89.9", "90", "90.1"]) {
+      await pg.getByLabel(/doza finală pentru/i).first().fill(x);
+      await wait(250);
+      v[x] = (await pg.getByTestId("dose-volume").first().innerText()).trim();
+    }
+    check("doxorubicină lipozomală: sub 90 mg 250 mL, peste 90 mg 500 mL", v["89.9"] === "250 mL" && v["90.1"] === "500 mL", v);
+    defect("B-08", v["90"] === "500 mL", v["90"] === "250 mL", v);
+  },
+  async "B-09 dozele premedicației"() {
+    await start("gu-vip", {}, { premedicatie: pev([med("Dexrazoxan", "300", "mg/m²"), med("Dexametazonă", "8", "mg", { unitCount: 2, unitType: "fiole" })]) });
+    await genereaza();
+    const [f] = await fise();
+    const rand = (n) => f.split("\n").find((l) => l.includes(n)) || "";
+    defect("B-09 doza pe m² este și calculată", /555/.test(rand("Dexrazoxan")), /300 mg\/m²/.test(rand("Dexrazoxan")), rand("Dexrazoxan"));
+    defect("B-09 lângă fiole rămâne doza în mg", /8 mg/.test(rand("Dexametazonă")), /2 fiole/.test(rand("Dexametazonă")), rand("Dexametazonă"));
+  },
+  async "B-10 fără premedicație în ziua 1"() {
+    await start("carboplatin-paclitaxel-met");
+    const ok = await genereaza();
+    defect("B-10", !ok || /premedica/i.test(intrebari()), ok, intrebari());
+  },
+  async "B-11 plafonul de 125 mL/min"() {
+    await start("carboplatin-paclitaxel-met", { age: "30", weight: "95", creatinine: "0.8" });
+    const rand = (await doze()).find((x) => /Carboplat/.test(x)) || "";
+    await genereaza();
+    const [f] = await fise();
+    check("carboplatina la clearance 181: 900 mg", dozaPeFisa(f, "AUC 6") === "900 mg", dozaPeFisa(f, "AUC 6"));
+    defect("B-11 pe ecran", /125/.test(rand), /AUC 6 × \(GFR \+ 25\) = 900/.test(rand), rand.slice(0, 200));
+    defect("B-11 pe fișă", /125/.test(f), /181 mL\/min/.test(f), "");
+  },
+  async "B-12 numerele de pe ecran și de pe fișă"() {
+    await start("gu-101");
+    const rand = (await doze()).join("\n");
+    await genereaza();
+    const [f] = await fise();
+    defect("B-12 mii fără punct", !/\d\.000 UI/.test(f), /30\.000 UI/.test(f), (/\S+ UI/.exec(f) || [])[0]);
+    defect("B-12 fără zero la final", !/\d\.0 mg/.test(rand), true, (/[\d.]+\.0 mg/.exec(rand) || [])[0]);
+  },
+  async "B-13 fișa care nu se poate salva"() {
+    await start("tc-adj");
+    await pg.evaluate(() => {
+      const scrie = localStorage.setItem.bind(localStorage);
+      Object.defineProperty(localStorage, "setItem", { configurable: true, value: (k, v) => {
+        if (/onco_sheets/.test(k)) throw new Error("eroare de test");
+        return scrie(k, v);
+      } });
+    });
+    await genereaza();
+    const text = await pg.evaluate(() => document.body.innerText);
+    check("eroarea de test chiar oprește salvarea", (await ls("onco_sheets_v1")).length === 0);
+    defect("B-13", /fișa[^.\n]*nu (a|s-a)[^.\n]*salvat/i.test(text), /generată cu succes/.test(text), "niciun mesaj");
+  },
+  async "B-15 ora generării"() {
+    await start("tc-adj");
+    await genereaza();
+    const ora = (f) => (/Generat ([^·]+)/.exec(f) || [])[1];
+    const a = ora((await fise())[0]);
+    await wait(2500);
+    await pas("detalii");
+    const b = ora((await fise())[0]);
+    defect("B-15", !!a && a === b, !!a && !!b && a !== b, [a, b]);
+  },
+  async "B-16, B-17 câmpurile obligatorii"() {
+    await start("tc-adj", { foNumber: "" });
+    const ok = await genereaza();
+    await pas("pacient");
+    const marcat = await pg.evaluate(() => /\*/.test(document.querySelector('label[for="foNumber"]')?.innerText || ""));
+    defect("B-16", !(ok && marcat && !/F\.?O\.?/.test(intrebari())), true, { generata: ok, marcat });
+    await start("tc-adj", { cnp: "" });
+    check("fără CNP, fișa nu se generează", !(await genereaza()));
+    const text = await pg.evaluate(() => {
+      const b = [...document.querySelectorAll("button")].filter((x) => /Generează fișa tratament/.test(x.innerText)).pop();
+      return b.parentElement.innerText + " " + (b.title || "");
+    });
+    defect("B-17", /CNP/.test(text), /Generează fișa/.test(text), text);
+  },
+  async "B-18 dialogul de tipărire închis"() {
+    await start("tc-adj");
+    await genereaza();
+    await pas("fisa");
+    await pg.evaluate(() => { window.print = () => { window.__tiparit = (window.__tiparit || 0) + 1; }; });
+    await pg.getByRole("button", { name: /^(Print|Tip[aă]r|Imprim)/i }).last().click();
+    await wait(1800);
+    check("tipărirea a fost cerută o dată", (await pg.evaluate(() => window.__tiparit)) === 1);
+    const intreaba = await pg.getByText(/s-a tipărit\?/i).count();
+    defect("B-18", intreaba > 0 || (await pg.evaluate(() => !!localStorage.getItem("clinical-treatment-data"))), true, "formularul nesalvat s-a șters");
+  },
+  async "B-19 diagnosticul"() {
+    await start("tc-adj");
+    await genereaza();
+    const [f] = await fise();
+    await pas("pacient");
+    const camp = await pg.evaluate(() => /diagnostic/i.test([...document.querySelectorAll("label")].map((l) => l.innerText).join("\n")));
+    defect("B-19", !/Diagnostic\t/.test(f) || camp, /Diagnostic\t\s*(\n|$)/.test(f), "rând gol pe fișă, fără câmp în formular");
+  },
+  async "P-01, P-02, P-03 valori neverosimile"() {
+    for (const [cheie, pacient, cuvant] of [
+      ["P-01", { weight: "170", height: "70" }, /înălțime|greutate/i],
+      ["P-02", { weight: "7" }, /greutate/i],
+      ["P-03", { age: "9" }, /vârst|minor|adul|18/i],
+    ]) {
+      await start("carboplatin-paclitaxel-met", pacient);
+      const ok = await genereaza();
+      defect(cheie, !ok || cuvant.test(intrebari()), ok, intrebari());
+    }
+  },
+  async "P-05 ziua 1 redusă, zilele 8 și 15 întregi"() {
+    await start("tcap-neoadj");
+    await editeaza();
+    await pg.getByLabel(/procentul de reducere/i).first().fill("30");
+    await wait(200);
+    await salveaza();
+    check("avertisment pe ecran", /redusă cu 30%/.test(await pg.getByTestId("extra-reduction-warning-0").innerText()));
+    await genereaza();
+    const d = (await fise()).map((f) => dozaPeFisa(f, "80 mg/m²"));
+    check("trei fișe: 103.6, 148 și 148 mg", d.join() === "103.6 mg,148 mg,148 mg", d);
+    defect("P-05", /redus/i.test(intrebari()), d.length === 3, intrebari());
+  },
+  async "P-14 data din trecut"() {
+    await start("tc-adj", { treatmentDate: "2025-01-10" });
+    const ok = await genereaza();
+    defect("P-14", !ok || /dat[aă]|trecut/i.test(intrebari()), ok, intrebari());
+  },
+  // ---- comportamente corecte la audit, care trebuie să rămână așa
+  async "dublu clic, date schimbate, reîncărcare, doi pacienți"() {
+    await start("tc-adj");
+    await pg.getByText("Generează fișa tratament").last().dblclick();
+    await wait(900);
+    check("dublu clic: o singură fișă", (await ls("onco_sheets_v1")).length === 1);
+    await pas("pacient");
+    await pg.fill("#weight", "90");
+    await wait(600);
+    await pas("fisa");
+    check("greutatea schimbată: fișa veche nu se mai poate tipări", (await pg.locator("#protocol-print").count()) === 0 && (await pg.getByTestId("sheet-stale").count()) === 1);
+
+    await start("tc-adj");
+    await editeaza();
+    await pg.getByLabel(/procentul de reducere/i).first().fill("20");
+    await wait(200);
+    await salveaza();
+    await genereaza();
+    await pg.evaluate(() => window.__ocVault.flush());
+    await pg.reload();
+    await vault(pg);
+    if (await pg.getByText("Reia datele").count()) await pg.getByText("Reia datele").click();
+    await wait(500);
+    await pas("doze");
+    check("reîncărcare: reducerea de 20% se păstrează", /Doză finală \| 111\.0? mg|Doză finală \| 111 mg/.test((await doze())[0]), (await doze())[0]);
+
+    await start("tc-adj");
+    await genereaza();
+    await start("tc-adj", { cnp: "2850101400000", sex: "female", age: "41", weight: "50" }, { pastreaza: true });
+    await genereaza();
+    const s = await ls("onco_sheets_v1");
+    check("același nume, CNP-uri diferite: două fișe și doi pacienți", s.length === 2 && new Set(s.map((x) => x.cnp)).size === 2 && (await ls("onco_patients_v1")).length === 2, s.map((x) => x.bsa));
+  },
+};
+
+for (const [nume, f] of Object.entries(S)) {
+  if (ONLY && !nume.includes(ONLY)) continue;
+  try {
+    await f();
+  } catch (e) {
+    check(`${nume}: testul s-a oprit`, false, String(e).slice(0, 400));
+  }
+}
+check("fără erori pe pagină", app.errors.length === 0, app.errors.join(" | "));
+await app.close();
+process.exit(gata({ partial: !!ONLY }));
