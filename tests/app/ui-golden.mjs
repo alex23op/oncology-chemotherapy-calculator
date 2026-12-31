@@ -224,18 +224,23 @@ for (const f of files) {
   }
   await pg.getByText("Calcul doze").first().click();
   await pg.waitForTimeout(1200);
+  const readToasts = () => pg.evaluate(() => [...document.querySelectorAll("[data-sonner-toast]")].map((t) => t.innerText.trim()));
+  const older = await readToasts();
   await pg.getByText("Salvează dozele").last().click();
   await pg.waitForTimeout(600);
   const afterSave = await pg.evaluate(() => JSON.parse(localStorage.getItem("clinical-treatment-data")));
   const saved = (afterSave.doseWork && afterSave.doseWork.saved) || [];
   const genBtn = pg.getByText("Generează fișa tratament").last();
   const generateEnabled = await genBtn.isEnabled();
-  // Sonner păstrează mesajele cât sunt vizibile; se citesc imediat după generare.
+  // Sonner păstrează mesajele doar cât sunt vizibile (4 secunde); se citesc după salvare și după generare, ca un
+  // calculator încărcat să nu le piardă pe cele dintâi.
+  const early = (await readToasts()).filter((t) => !older.includes(t));
   if (generateEnabled) {
     await genBtn.click();
     await pg.waitForTimeout(2000);
   }
-  const toasts = await pg.evaluate(() => [...document.querySelectorAll("[data-sonner-toast]")].map((t) => t.innerText.trim()));
+  const late = await readToasts();
+  const toasts = late.concat(early.filter((t) => !late.includes(t)));
   const store = await pg.evaluate(() => {
     const j = (k) => {
       try {
