@@ -35,7 +35,7 @@ import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { unitText } from "@/core/sheetView";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
-import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, carriedEdits, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdits } from "@/core/doseStep";
+import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, applyCarriedEdits, carriedEdits, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdit, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
 import { Textarea } from "@/components/ui/textarea";
 import { schemeDoseText } from "@/core/sheetView";
@@ -66,10 +66,14 @@ export interface DoseCalculatorProps {
 const name = (q: { drug: { name: string } }) => drugDisplayName(q.drug.name);
 const duration = (q: Line) => clinicalText("durations", (q.administrationDuration || q.drug.administrationDuration || "") as string);
 
-/** „Docetaxel −25%, Ciclofosfamidă: nu se administrează”. */
+/** „5-Fluorouracil 2400 mg/m² −25%”: doza din schemă spune care rând, când medicamentul are mai multe. */
+const editText = (e: CarriedEdit) =>
+  `${drugDisplayName(e.name)}${e.dosage ? " " + schemeDoseText(e.dosage, e.unit ?? "") : ""} ${e.pct > 0 ? "−" : "+"}${String(Math.abs(e.pct)).replace(".", ",")}%`;
+
+/** „Docetaxel 75 mg/m² −25%, Ciclofosfamidă: nu se administrează”. */
 function carriedText(c: CarriedEdits, t: Regimen): string {
   return [
-    ...c.edits.map((e) => `${drugDisplayName(e.name)} ${e.pct > 0 ? "−" : "+"}${String(Math.abs(e.pct)).replace(".", ",")}%`),
+    ...c.edits.map(editText),
     ...Object.entries(c.omitted).map(([k, off]) => {
       const [i, day] = k.split("@");
       return `${drugDisplayName(t.drugs[Number(i)]?.name ?? "")}${day ? ` ziua ${day}` : ""}: ${off ? "nu se administrează" : "se administrează"}`;
@@ -179,7 +183,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
   const stale = !!saved && savedInputs !== inputsKey;
   const keyRef = useRef(workKey);
   // Auditul 2 (N11): reducerile făcute la alt număr de ciclu, propuse la cel curent
-  const [carried, setCarried] = useState<CarriedEdits | null>(() => (stored?.saved ? null : (stored?.carried ?? carriedEdits(state.doseWork, workKey))));
+  const carriedFor = (w: typeof stored) => (w?.saved ? (w.carried?.left ? w.carried : null) : (w?.carried ?? carriedEdits(state.doseWork, workKey)));
+  const [carried, setCarried] = useState<CarriedEdits | null>(() => carriedFor(stored));
 
   const computed: Line[] = useMemo(
     () => (t ? calculateRegimen(t, { bsa: p, weight: n, age: i, crcl: s, creatinineMgDl: crMgDl, sex: a }, choices, cycle) : []),
@@ -232,22 +237,19 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     setSheetNote((v) => w?.sheetNote ?? (sameSeries && !state.doseWork?.closed ? v : ""));
     setOmittedMap(w?.omitted ?? {});
     setEditing(false);
-    setCarried(w?.saved ? null : (w?.carried ?? carriedEdits(state.doseWork, workKey)));
+    setCarried(carriedFor(w));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workKey]);
   const applyCarried = () => {
     if (!carried) return;
-    let lines = computed;
-    for (const e of carried.edits) {
-      const k = lines.findIndex((q) => q.drug.name === e.name && !q.pendingChoice);
-      if (k >= 0) lines = applyDoseEdit(lines, k, "reductionPercentage", String(e.pct)).lines;
-    }
-    if (carried.edits.length) {
+    const { lines, left } = applyCarriedEdits(computed, carried.edits);
+    if (carried.edits.length > left.length) {
       setSaved(lines);
       setSavedInputs(inputsKey);
     }
     if (Object.keys(carried.omitted).length) setOmittedMap(carried.omitted);
-    setCarried(null);
+    // ce nu s-a putut pune sigur pe rândul lui rămâne scris, până când medicul confirmă că a văzut
+    setCarried(left.length ? { cycle: carried.cycle, edits: [], omitted: {}, extraDays: [], left } : null);
   };
 
   const work = useCallback(
@@ -534,7 +536,21 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
               </AlertDescription>
             </Alert>
           )}
-          {carried && !saved && !editing && (
+          {carried?.left && (
+            <Alert className="border-red-500 bg-red-50 text-red-900" role="alert" data-testid="dose-carried-left">
+              <TriangleAlert className="h-4 w-4" />
+              <AlertDescription className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <span>
+                  Nu s-a aplicat modificarea de la ciclul {carried.cycle}: {carried.left.map(editText).join(", ")}. Doza din schemă este alta la
+                  ciclul {cycle} sau nu a fost aleasă încă. Modificați doza cu butonul „Editează”, dacă e cazul.
+                </span>
+                <Button size="sm" variant="outline" onClick={() => setCarried(null)} data-testid="dose-carried-left-ok">
+                  Am văzut
+                </Button>
+              </AlertDescription>
+            </Alert>
+          )}
+          {carried && !carried.left && !saved && !editing && (
             <Alert className="border-amber-500 bg-amber-50 text-amber-900" role="alert" data-testid="dose-carried">
               <TriangleAlert className="h-4 w-4 !text-amber-700" />
               <AlertDescription className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

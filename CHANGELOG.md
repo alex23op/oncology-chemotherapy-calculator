@@ -4,6 +4,10 @@ Cele mai noi sunt primele. Versiunile rescrise se identifică după dată; aplic
 Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITESTE-MA.txt), iar deciziile medicale, cu sursele lor,
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
+## 31.12.2026
+- **„Aplică aceleași modificări” la ciclul următor:** reducerea ajunge pe rândul pe care a fost făcută. La FOLFOX, o reducere a perfuziei de 5-FU ajungea pe bolus, iar perfuzia rămânea la doza întreagă (auditul din 30.12.2026, B-01). Dacă doza din schemă e alta la ciclul nou sau nu e aleasă încă, modificarea nu se aplică, iar un mesaj roșu spune ce a rămas de făcut. Anunțul arată și doza din schemă („5-Fluorouracil 2400 mg/m² −25%”).
+- Teste noi din audit (`tests/audit/README.md`); CNP-urile din teste sunt evident fictive (numărul de ordine 000).
+
 ## 30.12.2026
 - **Doze cumulative, zilele 8/15:** la BEP (bleomicină) și FLOT + durvalumab (oxaliplatină) se adună doza scrisă pe fișa fiecărei zile. O zi omisă nu se mai numără, iar o doză schimbată intră cu valoarea ei.
 - La regenerarea unei fișe, fișele zilelor 8/15 omise între timp nu mai rămân salvate.

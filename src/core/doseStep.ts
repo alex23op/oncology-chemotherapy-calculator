@@ -124,11 +124,24 @@ export function sheetBasisChanged(atGeneration: string | null | undefined, now: 
   }
 }
 
+/**
+ * O reducere (pct > 0) sau o majorare (pct < 0) și rândul din schemă pe care a fost făcută. Numele nu ajunge:
+ * 5-FU are două rânduri la FOLFOX, bolus și perfuzie (auditul din 30.12.2026, B-01).
+ */
+export interface CarriedEdit {
+  name: string;
+  pct: number;
+  dosage?: string;
+  unit?: string;
+  day?: string;
+}
 /** Modificările făcute la alt număr de ciclu, care se pot aplica și la ciclul curent. */
 export interface CarriedEdits {
   cycle: string;
-  /** reducerile (pct > 0) sau majorările (pct < 0) dozelor din ziua 1 */
-  edits: { name: string; pct: number }[];
+  /** modificările dozelor din ziua 1 */
+  edits: CarriedEdit[];
+  /** după „Aplică”: modificările al căror rând nu s-a găsit sigur; medicul le face de mână */
+  left?: CarriedEdit[];
   /** marcajele „Nu se administrează” puse de medic (cheile din pasul 4) */
   omitted: Record<string, boolean>;
   /** doze din zilele 8/15 modificate: nu se copiază, doar se semnalează */
@@ -145,7 +158,13 @@ export function carriedEdits(work: any, workKey: string): CarriedEdits | null {
   const cut = (k: string) => k.slice(0, k.lastIndexOf("|"));
   if (!from || from === workKey || cut(from) !== cut(workKey)) return null;
   const saved: DrugCalculation[] = Array.isArray(work.saved) ? work.saved : [];
-  const edits = saved.filter((q) => q?.drug?.name && Math.abs(Number(q.reductionPercentage) || 0) >= 0.1).map((q) => ({ name: q.drug.name, pct: Number(q.reductionPercentage) }));
+  const edits = saved.filter((q) => q?.drug?.name && Math.abs(Number(q.reductionPercentage) || 0) >= 0.1).map((q) => ({
+    name: q.drug.name,
+    pct: Number(q.reductionPercentage),
+    dosage: String(q.drug.dosage),
+    unit: q.drug.unit,
+    day: q.drug.day,
+  }));
   const extraDays = saved.flatMap((q) =>
     (q?.extraAdministrations || []).filter((x) => x.calculatedDose !== undefined && Math.abs(Number(x.finalDose) - Number(x.calculatedDose)) > 0.05).map((x) => `${q.drug.name}|${x.day}`),
   );
@@ -153,6 +172,24 @@ export function carriedEdits(work: any, workKey: string): CarriedEdits | null {
   const omitted: Record<string, boolean> = Object.fromEntries(Object.entries((work.omitted || {}) as Record<string, boolean>).filter(([, v]) => v));
   if (!edits.length && !extraDays.length && !Object.keys(omitted).length) return null;
   return { cycle: from.slice(from.lastIndexOf("|") + 1), edits, omitted, extraDays };
+}
+
+/**
+ * Aplică modificările de la alt ciclu, fiecare pe rândul ei: același medicament, aceeași doză din schemă, aceeași zi.
+ * Dacă rândul nu se găsește sigur (altă doză la ciclul nou, doză încă nealeasă, date salvate de o versiune mai veche),
+ * modificarea NU se aplică și se întoarce în `left`.
+ */
+export function applyCarriedEdits(lines: DrugCalculation[], edits: CarriedEdit[]): { lines: DrugCalculation[]; left: CarriedEdit[] } {
+  let out = lines;
+  const left: CarriedEdit[] = [];
+  for (const e of edits) {
+    const hits = lines.flatMap((q, k) =>
+      !q.pendingChoice && q.drug.name === e.name && String(q.drug.dosage) === e.dosage && q.drug.unit === e.unit && q.drug.day === e.day ? [k] : [],
+    );
+    if (hits.length === 1) out = applyDoseEdit(out, hits[0], "reductionPercentage", String(e.pct)).lines;
+    else left.push(e);
+  }
+  return { lines: out, left };
 }
 
 /**

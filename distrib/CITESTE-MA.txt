@@ -99,6 +99,9 @@ Solventul și volumul (30.12.2026)
   (50, 100, 250, 500 sau 1000 mL). Volumul e completat după documentul de referință; unde lipsește, îl alegeți.
 - Pe fișă, în Word și pe lista pentru farmacie apar împreună, de exemplu „Glucoză 5% 500 mL”. Un volum
   neales apare „___ mL”, de completat de mână.
+- „Aplică aceleași modificări” (31.12.2026): reducerea de la ciclul dinainte ajunge pe rândul pe care ați făcut-o
+  (la FOLFOX: bolus sau perfuzie). Dacă doza din schemă e alta la ciclul nou, reducerea NU se aplică, iar un
+  mesaj roșu vă spune ce rămâne de modificat.
 - La ciclul următor al aceluiași pacient, cu aceeași schemă, se propune ce ați ales la ultima fișă.
 - Solvent nepotrivit: apare un avertisment și aplicația întreabă înainte să genereze fișa. Nu blochează.
   Nu în NaCl: oxaliplatina, trastuzumab deruxtecan, doxorubicina lipozomală. Nu în glucoză: trastuzumab,

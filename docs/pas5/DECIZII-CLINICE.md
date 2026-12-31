@@ -524,3 +524,9 @@ Deciziile medicului:
 20. **Dozele cumulative în zilele 8/15:** fiecare administrare se adună cu doza de pe fișa ei (BEP, FLOT + durvalumab, MVAC); fișa zilei 1
     ține minte zilele neomise (`sheetDays`). Dacă lipsește fișa unei zile neomise sau zilele nu sunt notate (fișe vechi), se numără
     doza zilei 1: totalul poate ieși prea mare, nu prea mic.
+
+## 31.12.2026, remedierea auditului din 30.12.2026
+
+1. **Modificările preluate de la alt ciclu (B-01):** se aplică numai pe rândul cu același medicament, aceeași doză din schemă și aceeași
+   zi. Fără un rând sigur nu se aplică, iar medicul vede ce a rămas de făcut (decizia medicului: „mai bine nu aplică și spune, decât
+   să ghicească”).
