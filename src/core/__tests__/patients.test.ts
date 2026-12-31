@@ -8,7 +8,7 @@ const mem = () => {
 
 describe("Pacienții salvați", () => {
   it("cheia e CNP-ul, altfel numele normalizat", () => {
-    expect(patientRecord({ firstName: "Ion", lastName: "Popescu", cnp: "196-0515-400012" }, undefined, 1)!.id).toBe("1960515400012");
+    expect(patientRecord({ firstName: "Ion", lastName: "Popescu", cnp: "196-0515-400004" }, undefined, 1)!.id).toBe("1960515400004");
     expect(patientRecord({ firstName: "Ștefan", lastName: "  Ionescu " }, undefined, 1)!.id).toBe("ionescu stefan");
     expect(patientRecord({ fullName: "Popa Maria Ana" }, undefined, 1)).toMatchObject({ lastName: "Popa", firstName: "Maria Ana", id: "popa maria ana" });
     expect(patientRecord({}, undefined, 1)).toBeNull();
@@ -20,14 +20,14 @@ describe("Pacienții salvați", () => {
   });
   it("cu CNP înlocuiește înregistrarea fără CNP cu același nume", () => {
     const fara = patientRecord({ firstName: "Ion", lastName: "Popescu" }, undefined, 1)!;
-    const alt = patientRecord({ firstName: "Ion", lastName: "Popescu", cnp: "1960515400012" }, undefined, 2)!;
-    const omonim = patientRecord({ firstName: "Ion", lastName: "Popescu", cnp: "1700101400017" }, undefined, 3)!;
+    const alt = patientRecord({ firstName: "Ion", lastName: "Popescu", cnp: "1960515400004" }, undefined, 2)!;
+    const omonim = patientRecord({ firstName: "Ion", lastName: "Popescu", cnp: "1700101400007" }, undefined, 3)!;
     let l = upsertPatient([], fara);
     l = upsertPatient(l, alt);
-    expect(l.map((p) => p.id)).toEqual(["1960515400012"]);
+    expect(l.map((p) => p.id)).toEqual(["1960515400004"]);
     l = upsertPatient(l, omonim);
-    expect(l.map((p) => p.id)).toEqual(["1960515400012", "1700101400017"]);
-    expect(removePatient(l, "1960515400012").map((p) => p.id)).toEqual(["1700101400017"]);
+    expect(l.map((p) => p.id)).toEqual(["1960515400004", "1700101400007"]);
+    expect(removePatient(l, "1960515400004").map((p) => p.id)).toEqual(["1700101400007"]);
   });
   it("salvează cel mult 2000, cei mai noi; citește doar înregistrări valide", () => {
     const s = mem();
@@ -43,8 +43,8 @@ describe("Pacienții salvați", () => {
   });
   it("caută după nume (toate cuvintele, fără diacritice) sau după CNP", () => {
     const l = [
-      patientRecord({ firstName: "Ion", lastName: "Popescu", cnp: "1960515400012" }, undefined, 1)!,
-      patientRecord({ firstName: "Maria", lastName: "Ionescu", cnp: "2700101400019" }, undefined, 2)!,
+      patientRecord({ firstName: "Ion", lastName: "Popescu", cnp: "1960515400004" }, undefined, 1)!,
+      patientRecord({ firstName: "Maria", lastName: "Ionescu", cnp: "2700101400001" }, undefined, 2)!,
       patientRecord({ firstName: "Ștefan", lastName: "Popa" }, undefined, 3)!,
     ];
     expect(searchPatients(l, "pop").map((p) => p.lastName)).toEqual(["Popa", "Popescu"]);

@@ -69,7 +69,7 @@
     "Caută pacient salvat după nume sau CNP | Caută pacient salvat după nume sau CNP |  |  | ",
     "lastName | Introduceți numele de familie | Popescu |  | ",
     "firstName | Introduceți prenumele | Ion |  | ",
-    "cnp | Introduceți CNP-ul de 13 cifre | 1960515400012 |  | ",
+    "cnp | Introduceți CNP-ul de 13 cifre | 1960515400004 |  | ",
     "foNumber | Introduceți numărul foii de observație | F-77 |  | ",
     "weight | Introduceți greutatea | 80 |  | ",
     "button |  | kg | closed | ",
@@ -110,7 +110,7 @@
    "controls": [
     "button |  | Portret | closed | "
    ],
-   "text": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n✓\n4. Calcul doze\n✓\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nRevizuire & Print expanded\nFIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAC-T (Neoadjuvant)\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-77\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDoxorubicin\nIV · Ziua 1\n\t60 mg/m²\t118.8 mg\tNaCl 0,9%\t5–10 min\t☐\t…… / ……\n2\tCyclophosphamide\nIV · Ziua 1\n\t600 mg/m²\t1188 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……\n3\tPaclitaxel\nIV · Ziua 1\n\t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · AC-T (Neoadjuvant) · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.\nPortret\nExportă DOCX\nPrintează\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei."
+   "text": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n✓\n4. Calcul doze\n✓\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nDetalii tratament\nRevizuire & Print\nRevizuire & Print expanded\nFIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAC-T (Neoadjuvant)\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-77\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDoxorubicin\nIV · Ziua 1\n\t60 mg/m²\t118.8 mg\tNaCl 0,9%\t5–10 min\t☐\t…… / ……\n2\tCyclophosphamide\nIV · Ziua 1\n\t600 mg/m²\t1188 mg\tNaCl 0,9%\t30–60 min\t☐\t…… / ……\n3\tPaclitaxel\nIV · Ziua 1\n\t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t3 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · AC-T (Neoadjuvant) · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.\nPortret\nExportă DOCX\nPrintează\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei."
   },
   "6. Revizuire & Print (before generating)": {
    "controls": [],
@@ -122,7 +122,7 @@
    "Caută pacient salvat după nume sau CNP | Caută pacient salvat după nume sau CNP |  |  | ",
    "lastName | Introduceți numele de familie | Popescu |  | ",
    "firstName | Introduceți prenumele | Ion |  | ",
-   "cnp | Introduceți CNP-ul de 13 cifre | 1960515400013 |  | ",
+   "cnp | Introduceți CNP-ul de 13 cifre | 1960515400005 |  | ",
    "foNumber | Introduceți numărul foii de observație | F-77 |  | ",
    "weight | Introduceți greutatea | 500 |  | ",
    "button |  | kg | closed | ",
@@ -309,7 +309,7 @@
      "patient": {
       "age": 60,
       "bsa": 1.98,
-      "cnp": "1960515400012",
+      "cnp": "1960515400004",
       "creatinineClearance": 88.89,
       "cycleNumber": 1,
       "foNumber": "F-77",
@@ -419,7 +419,7 @@
    "doseWork": {
     "choices": {},
     "inputsKey": "1980|80|60|88.89",
-    "key": "1960515400012|ac-t-neoadj|1",
+    "key": "1960515400004|ac-t-neoadj|1",
     "saved": [
      {
       "administrationDuration": "5-10 minutes",
@@ -512,7 +512,7 @@
     "age": "60",
     "bsa": 1.98,
     "bsaCapEnabled": false,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinine": "1",
     "creatinineClearance": 88.89,
     "creatinineUnit": "mg/dL",
@@ -627,14 +627,14 @@
    {
     "age": "60",
     "bsaCapEnabled": false,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinine": "",
     "creatinineUnit": "mg/dL",
     "firstName": "Ion",
     "foNumber": "F-77",
     "height": "178",
     "heightUnit": "cm",
-    "id": "1960515400012",
+    "id": "1960515400004",
     "lastCycle": 1,
     "lastName": "Popescu",
     "lastRegimenId": "ac-t-neoadj",
@@ -649,7 +649,7 @@
   "sheets": [
    {
     "bsa": 1.98,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "cycle": 1,
     "drugs": [
      {

@@ -10,8 +10,8 @@ const root = path.resolve(dir, "../..");
 const HARNESS = path.join(dir, ".cache/harness.html");
 const OUT = path.join(root, "tests/golden/scheduler");
 
-const CNP_POP = "1960515400012";
-const CNP_POP2 = "2851231123454";
+const CNP_POP = "1960515400004";
+const CNP_POP2 = "2851231120002";
 const sheet = (o) => ({
   id: o.id, savedAt: o.savedAt ?? 1764000000000, fullName: o.fullName, cnp: o.cnp ?? "", cycle: o.cycle,
   regimenId: o.regimenId ?? "ac-t-neoadj", regimenName: o.regimenName ?? "AC-T (Neoadjuvant) [Breast Cancer]",
@@ -193,7 +193,7 @@ res.calculator = await app.page.evaluate(({ appts, sheets, prior, limits, CNP_PO
   const clone = (x) => JSON.parse(JSON.stringify(x));
   const ctx = { appts: clone(appts), sheets: clone(sheets), prior, limits };
   const cq = [
-    ["Popescu Ion", {}], ["Popescu Ion", { cnp: CNP_POP }], ["Ion Popescu", { cnp: CNP_POP }], ["Popescu Ion", { cnp: "2851231123454" }],
+    ["Popescu Ion", {}], ["Popescu Ion", { cnp: CNP_POP }], ["Ion Popescu", { cnp: CNP_POP }], ["Popescu Ion", { cnp: "2851231120002" }],
     ["Popescu Ion", { planned: { Doxorubicin: 60 }, excludeCycle: 2, excludeRegimen: "ac-t-neoadj", cnp: CNP_POP }],
     ["Popescu Ion", { forAppt: appts[1] }], ["Dumitru Vasile", {}], ["Stan Elena", {}], ["Georgescu Ana", { forAppt: appts[6] }],
     ["Nimeni", {}], ["Popescu Ion", { excludeApptId: "a1" }],

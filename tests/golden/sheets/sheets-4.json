@@ -11,7 +11,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -56,14 +56,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Tislelizumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-tislelizumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-tislelizumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-020",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -85,7 +85,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTislelizumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTislelizumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t200 mg\t200 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Tislelizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTislelizumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTislelizumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t200 mg\t200 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Tislelizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -104,7 +104,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -187,14 +187,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · FOLFIRI + Ziv-aflibercept · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-folfiri-ziv-aflibercept-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-folfiri-ziv-aflibercept-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-016",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -256,7 +256,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRI + Ziv-aflibercept\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n5\tZiv-aflibercept\nIV · Ziua 1\nMonitor for hypertension, proteinuria · fără verificare de doză maximă în aplicație\n\t4 mg/kg\t320 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · FOLFIRI + Ziv-aflibercept · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRI + Ziv-aflibercept\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n5\tZiv-aflibercept\nIV · Ziua 1\nMonitor for hypertension, proteinuria · fără verificare de doză maximă în aplicație\n\t4 mg/kg\t320 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · FOLFIRI + Ziv-aflibercept · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -275,7 +275,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -358,14 +358,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · FOLFIRI + Ramucirumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-folfiri-ramucirumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-folfiri-ramucirumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-017",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -427,7 +427,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRI + Ramucirumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n5\tRamucirumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · FOLFIRI + Ramucirumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRI + Ramucirumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n5\tRamucirumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · FOLFIRI + Ramucirumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -446,7 +446,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -528,14 +528,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · FOLFIRINOX · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-folfirinox-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-folfirinox-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-018",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -597,7 +597,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRINOX\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n5\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · FOLFIRINOX · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRINOX\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n5\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · FOLFIRINOX · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -616,7 +616,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -690,14 +690,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Modified FOLFIRINOX · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-modified-folfirinox-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-modified-folfirinox-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-019",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -749,7 +749,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nModified FOLFIRINOX\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\tIrinotecan\nIV · Ziua 1\nReduced dose\n\t150 mg/m²\t297 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\nNo bolus\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Modified FOLFIRINOX · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nModified FOLFIRINOX\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\tIrinotecan\nIV · Ziua 1\nReduced dose\n\t150 mg/m²\t297 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Zilele 1–3\nNo bolus\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Modified FOLFIRINOX · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -768,7 +768,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -859,14 +859,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · FOLFIRINOX + Bevacizumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-folfirinox-bevacizumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-folfirinox-bevacizumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-020",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -938,7 +938,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRINOX + Bevacizumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n5\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n6\tBevacizumab\nIV · Ziua 1\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · FOLFIRINOX + Bevacizumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFOLFIRINOX + Bevacizumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n5\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n6\tBevacizumab\nIV · Ziua 1\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · FOLFIRINOX + Bevacizumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -957,7 +957,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1010,14 +1010,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · IROX · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-irox-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-irox-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-021",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1049,7 +1049,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIROX\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t200 mg/m²\t396 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · IROX · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIROX\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t200 mg/m²\t396 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · IROX · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -1068,7 +1068,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1130,14 +1130,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · IROX + Bevacizumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-irox-bevacizumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-irox-bevacizumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-022",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1179,7 +1179,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIROX + Bevacizumab\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t200 mg/m²\t396 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\tBevacizumab\nIV · Ziua 1\n\t7.5 mg/kg\t600 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · IROX + Bevacizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIROX + Bevacizumab\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t200 mg/m²\t396 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\tBevacizumab\nIV · Ziua 1\n\t7.5 mg/kg\t600 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · IROX + Bevacizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -1198,7 +1198,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1253,14 +1253,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · 5-FU/Leucovorin (Roswell Park) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-5-fu-leucovorin-roswell-park--ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-5-fu-leucovorin-roswell-park--ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-023",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1292,7 +1292,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park)\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 1\nStart 1 hour after leucovorin\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t1 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Următorul ciclu 11.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Roswell Park)\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 1\nStart 1 hour after leucovorin\n\t500 mg/m²\t990 mg\tNaCl 0,9%\t1 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · 5-FU/Leucovorin (Roswell Park) · Ciclul 1 · Următorul ciclu 11.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -1311,7 +1311,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1375,14 +1375,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · 5-FU/Leucovorin (sLV5FU2) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-5-fu-leucovorin-slv5fu2--ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-5-fu-leucovorin-slv5fu2--ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-024",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1424,7 +1424,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (sLV5FU2)\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · 5-FU/Leucovorin (sLV5FU2) · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (sLV5FU2)\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · 5-FU/Leucovorin (sLV5FU2) · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -1443,7 +1443,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1498,14 +1498,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · 5-FU/Leucovorin (Weekly) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-5-fu-leucovorin-weekly--ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-5-fu-leucovorin-weekly--ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-025",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1537,7 +1537,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Weekly)\nCICLUL\n1\ndin 24\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t20 mg/m²\t39.6 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 1\nDaily x 5, repeat weekly\n\t425 mg/m²\t841.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · 5-FU/Leucovorin (Weekly) · Ciclul 1 · Următorul ciclu 11.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU/Leucovorin (Weekly)\nCICLUL\n1\ndin 24\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t20 mg/m²\t39.6 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 1\nDaily x 5, repeat weekly\n\t425 mg/m²\t841.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · 5-FU/Leucovorin (Weekly) · Ciclul 1 · Următorul ciclu 11.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -1556,7 +1556,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1629,14 +1629,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · 5-FU + Bevacizumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-5-fu-bevacizumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-5-fu-bevacizumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-026",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1688,7 +1688,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU + Bevacizumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n4\tBevacizumab\nIV · Ziua 1\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · 5-FU + Bevacizumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\n5-FU + Bevacizumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n2\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n3\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n4\tBevacizumab\nIV · Ziua 1\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · 5-FU + Bevacizumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -1707,7 +1707,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1752,14 +1752,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Capecitabine · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-capecitabine-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-capecitabine-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-027",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1781,7 +1781,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCapecitabine\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCapecitabine\nPO · Zilele 1–14\nTwice daily with food, DPD testing recommended\n\t1250 mg/m²\t2475 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Capecitabine · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCapecitabine\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCapecitabine\nPO · Zilele 1–14\nTwice daily with food, DPD testing recommended\n\t1250 mg/m²\t2475 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Capecitabine · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -1800,7 +1800,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1854,14 +1854,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Capecitabine + Bevacizumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-capecitabine-bevacizumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-capecitabine-bevacizumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-028",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1893,7 +1893,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCapecitabine + Bevacizumab\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCapecitabine\nPO · Zilele 1–14\nTwice daily with food\n\t1250 mg/m²\t2475 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tBevacizumab\nIV · Ziua 1\n\t7.5 mg/kg\t600 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Capecitabine + Bevacizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCapecitabine + Bevacizumab\nCICLUL\n1\ndin 8\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCapecitabine\nPO · Zilele 1–14\nTwice daily with food\n\t1250 mg/m²\t2475 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tBevacizumab\nIV · Ziua 1\n\t7.5 mg/kg\t600 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Capecitabine + Bevacizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -1912,7 +1912,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -1957,14 +1957,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Regorafenib · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-regorafenib-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-regorafenib-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-029",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -1986,7 +1986,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nRegorafenib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tRegorafenib\nPO · Zilele 1–21\nDaily x 3 weeks, then 1 week off. Take with low-fat meal · fără verificare de doză maximă în aplicație\n\t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Regorafenib · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nRegorafenib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tRegorafenib\nPO · Zilele 1–21\nDaily x 3 weeks, then 1 week off. Take with low-fat meal · fără verificare de doză maximă în aplicație\n\t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Regorafenib · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2005,7 +2005,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2050,14 +2050,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Trifluridine + Tipiracil · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-trifluridine-tipiracil-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-trifluridine-tipiracil-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-030",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2079,7 +2079,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrifluridine + Tipiracil\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrifluridine + Tipiracil\nPO · Zilele 1–5, 8–12\nTwice daily within 1 hour of eating · fără verificare de doză maximă în aplicație\n\t35 mg/m²\t69.3 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trifluridine + Tipiracil · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrifluridine + Tipiracil\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrifluridine + Tipiracil\nPO · Zilele 1–5, 8–12\nTwice daily within 1 hour of eating · fără verificare de doză maximă în aplicație\n\t35 mg/m²\t69.3 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trifluridine + Tipiracil · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2098,7 +2098,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2152,14 +2152,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Trifluridine + Tipiracil + Bevacizumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-trifluridine-tipiracil-bevacizumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-trifluridine-tipiracil-bevacizumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-031",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2191,7 +2191,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrifluridine + Tipiracil + Bevacizumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrifluridine + Tipiracil\nPO · Zilele 1–5, 8–12\nTwice daily within 1 hour of eating · fără verificare de doză maximă în aplicație\n\t35 mg/m²\t69.3 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tBevacizumab\nIV · Zilele 1, 15\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trifluridine + Tipiracil + Bevacizumab · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrifluridine + Tipiracil + Bevacizumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrifluridine + Tipiracil\nPO · Zilele 1–5, 8–12\nTwice daily within 1 hour of eating · fără verificare de doză maximă în aplicație\n\t35 mg/m²\t69.3 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tBevacizumab\nIV · Zilele 1, 15\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trifluridine + Tipiracil + Bevacizumab · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2210,7 +2210,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2254,14 +2254,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Nivolumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-nivolumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-nivolumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-032",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2283,7 +2283,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nNivolumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tNivolumab\nIV · Ziua 1\n\t240 mg\t240 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Nivolumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nNivolumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tNivolumab\nIV · Ziua 1\n\t240 mg\t240 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Nivolumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2302,7 +2302,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2356,14 +2356,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Nivolumab + Ipilimumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-nivolumab-ipilimumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-nivolumab-ipilimumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-033",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2395,7 +2395,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nNivolumab + Ipilimumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tNivolumab\nIV · Ziua 1\n\t3 mg/kg\t240 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\n2\tIpilimumab\nIV · Ziua 1\nFor first 4 cycles only · fără verificare de doză maximă în aplicație\n\t1 mg/kg\t80 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Nivolumab + Ipilimumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nNivolumab + Ipilimumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tNivolumab\nIV · Ziua 1\n\t3 mg/kg\t240 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\n2\tIpilimumab\nIV · Ziua 1\nFor first 4 cycles only · fără verificare de doză maximă în aplicație\n\t1 mg/kg\t80 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Nivolumab + Ipilimumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2414,7 +2414,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2459,14 +2459,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Dostarlimab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-dostarlimab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-dostarlimab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-034",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2488,7 +2488,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nDostarlimab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDostarlimab\nIV · Ziua 1\n500mg q3w x 4, then 1000mg q6w · fără verificare de doză maximă în aplicație\n\t500 mg\t500 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Dostarlimab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nDostarlimab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tDostarlimab\nIV · Ziua 1\n500mg q3w x 4, then 1000mg q6w · fără verificare de doză maximă în aplicație\n\t500 mg\t500 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Dostarlimab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2507,7 +2507,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2552,14 +2552,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Cemiplimab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-cemiplimab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-cemiplimab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-035",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2581,7 +2581,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCemiplimab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCemiplimab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t350 mg\t350 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Cemiplimab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCemiplimab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCemiplimab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t350 mg\t350 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Cemiplimab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2600,7 +2600,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2655,14 +2655,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Trastuzumab + Pertuzumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-trastuzumab-pertuzumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-trastuzumab-pertuzumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-036",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2694,7 +2694,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrastuzumab + Pertuzumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrastuzumab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 6 mg/kg la 3 săptămâni\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tPertuzumab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 420 mg la 3 săptămâni · fără verificare de doză maximă în aplicație\n\t840 mg\t840 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trastuzumab + Pertuzumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrastuzumab + Pertuzumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrastuzumab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 6 mg/kg la 3 săptămâni\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tPertuzumab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 420 mg la 3 săptămâni · fără verificare de doză maximă în aplicație\n\t840 mg\t840 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trastuzumab + Pertuzumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2713,7 +2713,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2758,14 +2758,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Fam-trastuzumab deruxtecan · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-fam-trastuzumab-deruxtecan-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-fam-trastuzumab-deruxtecan-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-037",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2787,7 +2787,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFam-trastuzumab deruxtecan\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrastuzumab deruxtecan\nIV · Ziua 1\nMonitor for ILD/pneumonitis · fără verificare de doză maximă în aplicație\n\t6.4 mg/kg\t512 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Fam-trastuzumab deruxtecan · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nFam-trastuzumab deruxtecan\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrastuzumab deruxtecan\nIV · Ziua 1\nMonitor for ILD/pneumonitis · fără verificare de doză maximă în aplicație\n\t6.4 mg/kg\t512 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Fam-trastuzumab deruxtecan · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2806,7 +2806,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2861,14 +2861,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Encorafenib + Panitumumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-encorafenib-panitumumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-encorafenib-panitumumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-038",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -2900,7 +2900,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEncorafenib + Panitumumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEncorafenib\nPO · Daily\nDaily continuous dosing · fără verificare de doză maximă în aplicație\n\t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Encorafenib + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEncorafenib + Panitumumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEncorafenib\nPO · Daily\nDaily continuous dosing · fără verificare de doză maximă în aplicație\n\t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Encorafenib + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -2919,7 +2919,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -2973,14 +2973,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Adagrasib + Cetuximab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-adagrasib-cetuximab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-adagrasib-cetuximab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": false,
   "regimen": "gi-colorectal-039",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3012,7 +3012,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAdagrasib + Cetuximab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAdagrasib\nPO · Twice daily\nWith food · fără verificare de doză maximă în aplicație\n\t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Adagrasib + Cetuximab · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAdagrasib + Cetuximab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAdagrasib\nPO · Twice daily\nWith food · fără verificare de doză maximă în aplicație\n\t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Adagrasib + Cetuximab · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3031,7 +3031,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3085,14 +3085,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Sotorasib + Cetuximab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-sotorasib-cetuximab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-sotorasib-cetuximab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": false,
   "regimen": "gi-colorectal-040",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3124,7 +3124,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nSotorasib + Cetuximab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tSotorasib\nPO · Daily\nWithout food · fără verificare de doză maximă în aplicație\n\t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Sotorasib + Cetuximab · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nSotorasib + Cetuximab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tSotorasib\nPO · Daily\nWithout food · fără verificare de doză maximă în aplicație\n\t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Sotorasib + Cetuximab · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3143,7 +3143,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3187,14 +3187,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Larotrectinib · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-larotrectinib-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-larotrectinib-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": false,
   "regimen": "gi-colorectal-041",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3216,7 +3216,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nLarotrectinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLarotrectinib\nPO · Twice daily\nWith or without food · fără verificare de doză maximă în aplicație\n\t100 mg\t100 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Larotrectinib · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nLarotrectinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tLarotrectinib\nPO · Twice daily\nWith or without food · fără verificare de doză maximă în aplicație\n\t100 mg\t100 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Larotrectinib · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3235,7 +3235,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3279,14 +3279,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Entrectinib · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-entrectinib-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-entrectinib-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": false,
   "regimen": "gi-colorectal-042",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3308,7 +3308,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEntrectinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEntrectinib\nPO · Daily\nWith food · fără verificare de doză maximă în aplicație\n\t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Entrectinib · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEntrectinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEntrectinib\nPO · Daily\nWith food · fără verificare de doză maximă în aplicație\n\t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Entrectinib · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3327,7 +3327,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3371,14 +3371,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Repotrectinib · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-repotrectinib-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-repotrectinib-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": false,
   "regimen": "gi-colorectal-043",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3400,7 +3400,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nRepotrectinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tRepotrectinib\nPO · Daily\nWith food · fără verificare de doză maximă în aplicație\n\t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Repotrectinib · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nRepotrectinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tRepotrectinib\nPO · Daily\nWith food · fără verificare de doză maximă în aplicație\n\t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Repotrectinib · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3419,7 +3419,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3463,14 +3463,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Selpercatinib · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-selpercatinib-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-selpercatinib-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": false,
   "regimen": "gi-colorectal-044",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3492,7 +3492,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nSelpercatinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tSelpercatinib\nPO · Twice daily\nWithout food (2h before or 1h after meals) · fără verificare de doză maximă în aplicație\n\t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Selpercatinib · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nSelpercatinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tSelpercatinib\nPO · Twice daily\nWithout food (2h before or 1h after meals) · fără verificare de doză maximă în aplicație\n\t160 mg\t160 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Selpercatinib · Ciclul 1\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3511,7 +3511,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3556,14 +3556,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Irinotecan · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-irinotecan-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-irinotecan-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-045",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3585,7 +3585,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\nUGT1A1*28 testing recommended\n\t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\nUGT1A1*28 testing recommended\n\t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3604,7 +3604,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3658,14 +3658,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Irinotecan + Cetuximab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-irinotecan-cetuximab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-irinotecan-cetuximab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-046",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3697,7 +3697,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Cetuximab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Cetuximab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Cetuximab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Cetuximab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3716,7 +3716,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3770,14 +3770,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Irinotecan + Panitumumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-irinotecan-panitumumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-irinotecan-panitumumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-047",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3809,7 +3809,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Panitumumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Panitumumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Panitumumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Panitumumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3828,7 +3828,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3881,14 +3881,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Irinotecan + Bevacizumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-irinotecan-bevacizumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-irinotecan-bevacizumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-048",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -3920,7 +3920,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Bevacizumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tBevacizumab\nIV · Ziua 1\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Bevacizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Bevacizumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t350 mg/m²\t693 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tBevacizumab\nIV · Ziua 1\n\t5 mg/kg\t400 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Bevacizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -3939,7 +3939,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -3993,14 +3993,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Irinotecan + Ramucirumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-irinotecan-ramucirumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-irinotecan-ramucirumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-049",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4032,7 +4032,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Ramucirumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tRamucirumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Ramucirumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Ramucirumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tRamucirumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Ramucirumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4051,7 +4051,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4105,14 +4105,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Irinotecan + Ziv-aflibercept · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-irinotecan-ziv-aflibercept-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-irinotecan-ziv-aflibercept-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-050",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4144,7 +4144,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Ziv-aflibercept\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tZiv-aflibercept\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t4 mg/kg\t320 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Ziv-aflibercept · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nIrinotecan + Ziv-aflibercept\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tIrinotecan\nIV · Ziua 1\n\t180 mg/m²\t356.4 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tZiv-aflibercept\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t4 mg/kg\t320 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Irinotecan + Ziv-aflibercept · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4163,7 +4163,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4208,14 +4208,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Cetuximab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-cetuximab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-cetuximab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-051",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4237,7 +4237,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Cetuximab · Ciclul 1 · Următorul ciclu 11.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Cetuximab · Ciclul 1 · Următorul ciclu 11.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4256,7 +4256,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4301,14 +4301,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Panitumumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-panitumumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-panitumumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-052",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4330,7 +4330,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPanitumumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPanitumumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4349,7 +4349,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4394,14 +4394,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Retifanlimab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-retifanlimab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-retifanlimab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-053",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4423,7 +4423,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nRetifanlimab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tRetifanlimab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t500 mg\t500 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Retifanlimab · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nRetifanlimab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tRetifanlimab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t500 mg\t500 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Retifanlimab · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4442,7 +4442,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4487,14 +4487,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Tislelizumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-tislelizumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-tislelizumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-054",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4516,7 +4516,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTislelizumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTislelizumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t200 mg\t200 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Tislelizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTislelizumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTislelizumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t200 mg\t200 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Tislelizumab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4535,7 +4535,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4580,14 +4580,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Toripalimab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-toripalimab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-toripalimab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-055",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4609,7 +4609,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nToripalimab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tToripalimab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t240 mg\t240 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Toripalimab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nToripalimab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tToripalimab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t240 mg\t240 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Toripalimab · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4628,7 +4628,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4683,14 +4683,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Trastuzumab + Lapatinib · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-trastuzumab-lapatinib-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-trastuzumab-lapatinib-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-056",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4722,7 +4722,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrastuzumab + Lapatinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrastuzumab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 6 mg/kg la 3 săptămâni\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tLapatinib\nPO · Daily\n1 hour before or after food · fără verificare de doză maximă în aplicație\n\t1250 mg\t1250 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trastuzumab + Lapatinib · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrastuzumab + Lapatinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrastuzumab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 6 mg/kg la 3 săptămâni\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tLapatinib\nPO · Daily\n1 hour before or after food · fără verificare de doză maximă în aplicație\n\t1250 mg\t1250 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trastuzumab + Lapatinib · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4741,7 +4741,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4796,14 +4796,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Trastuzumab + Tucatinib · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-trastuzumab-tucatinib-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-trastuzumab-tucatinib-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-057",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -4835,7 +4835,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrastuzumab + Tucatinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrastuzumab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 6 mg/kg la 3 săptămâni\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tTucatinib\nPO · Twice daily\nWith or without food · fără verificare de doză maximă în aplicație\n\t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trastuzumab + Tucatinib · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nTrastuzumab + Tucatinib\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tTrastuzumab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 6 mg/kg la 3 săptămâni\n\t8 mg/kg\t640 mg\tNaCl 0,9%\t90 min\t☐\t…… / ……\n2\tTucatinib\nPO · Twice daily\nWith or without food · fără verificare de doză maximă în aplicație\n\t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Trastuzumab + Tucatinib · Ciclul 1 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -4854,7 +4854,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -4947,14 +4947,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Encorafenib + FOLFOX + Cetuximab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-encorafenib-folfox-cetuximab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-encorafenib-folfox-cetuximab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-058",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -5026,7 +5026,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEncorafenib + FOLFOX + Cetuximab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEncorafenib\nPO · Daily\nfără verificare de doză maximă în aplicație\n\t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n5\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n6\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Encorafenib + FOLFOX + Cetuximab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEncorafenib + FOLFOX + Cetuximab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEncorafenib\nPO · Daily\nfără verificare de doză maximă în aplicație\n\t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n5\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n6\tCetuximab\nIV · Ziua 1 cycle 1\nDoză inițială, apoi 250 mg/m² săptămânal\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Encorafenib + FOLFOX + Cetuximab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -5045,7 +5045,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -5138,14 +5138,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Encorafenib + FOLFOX + Panitumumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-encorafenib-folfox-panitumumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-encorafenib-folfox-panitumumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-059",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -5217,7 +5217,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEncorafenib + FOLFOX + Panitumumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEncorafenib\nPO · Daily\nfără verificare de doză maximă în aplicație\n\t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n5\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n6\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Encorafenib + FOLFOX + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nEncorafenib + FOLFOX + Panitumumab\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tEncorafenib\nPO · Daily\nfără verificare de doză maximă în aplicație\n\t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tOxaliplatin\nIV · Ziua 1\n\t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n3\tLeucovorin\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2 h\t☐\t…… / ……\n4\t5-Fluorouracil\nIV · Ziua 1\nBolus\n\t400 mg/m²\t792 mg\tNaCl 0,9%\t2–5 min\t☐\t…… / ……\n5\t5-Fluorouracil\nIV · Zilele 1–3\n\t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……\n6\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Encorafenib + FOLFOX + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -5236,7 +5236,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -5291,14 +5291,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Adagrasib + Panitumumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-adagrasib-panitumumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-adagrasib-panitumumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-060",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -5330,7 +5330,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAdagrasib + Panitumumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAdagrasib\nPO · Twice daily\nWith food · fără verificare de doză maximă în aplicație\n\t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Adagrasib + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nAdagrasib + Panitumumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tAdagrasib\nPO · Twice daily\nWith food · fără verificare de doză maximă în aplicație\n\t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Adagrasib + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",
@@ -5349,7 +5349,7 @@
     "Nr. F.O.",
     "F-1",
     "CNP",
-    "1960515400012",
+    "1960515400004",
     "Diagnostic",
     "Vârstă · sex",
     "60 ani · Masculin",
@@ -5404,14 +5404,14 @@
     "Semnătură și parafă",
     "Generat 04.12.2026 · Sotorasib + Panitumumab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
-   "suggestedFilename": "fisa-tratament-1960515400012-sotorasib-panitumumab-ciclul1-2026-12-04.docx"
+   "suggestedFilename": "fisa-tratament-1960515400004-sotorasib-panitumumab-ciclul1-2026-12-04.docx"
   },
   "generateEnabled": true,
   "landedOnReview": true,
   "regimen": "gi-colorectal-061",
   "sheetRecord": {
    "bsa": 1.98,
-   "cnp": "1960515400012",
+   "cnp": "1960515400004",
    "cycle": 1,
    "drugs": [
     {
@@ -5443,7 +5443,7 @@
    "savedAt": 1796367600000,
    "treatmentDate": "2026-12-04"
   },
-  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nSotorasib + Panitumumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400012\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tSotorasib\nPO · Daily\nWithout food · fără verificare de doză maximă în aplicație\n\t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Sotorasib + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+  "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nSotorasib + Panitumumab\nCICLUL\n1\ndin 999\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tSotorasib\nPO · Daily\nWithout food · fără verificare de doză maximă în aplicație\n\t960 mg\t960 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tPanitumumab\nIV · Ziua 1\nfără verificare de doză maximă în aplicație\n\t6 mg/kg\t480 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Sotorasib + Panitumumab · Ciclul 1 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
   "toasts": [
    "Fișa de tratament a fost generată cu succes",
    "Dozele au fost salvate",

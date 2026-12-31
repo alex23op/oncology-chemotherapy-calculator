@@ -4,7 +4,7 @@
  "doseWorkAfter": {
   "choices": {},
   "inputsKey": "2080|90|60|100",
-  "key": "1960515400012|ac-t-neoadj|1",
+  "key": "1960515400004|ac-t-neoadj|1",
   "saved": null
  },
  "generateEnabledAfterRecalc": true,
@@ -14,7 +14,7 @@
  "saved": {
   "choices": {},
   "inputsKey": "1980|80|60|88.89",
-  "key": "1960515400012|ac-t-neoadj|1",
+  "key": "1960515400004|ac-t-neoadj|1",
   "saved": [
    {
     "administrationDuration": "5-10 minutes",

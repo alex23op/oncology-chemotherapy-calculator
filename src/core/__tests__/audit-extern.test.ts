@@ -176,10 +176,10 @@ describe("M3: paclitaxelul săptămânal recunoscut după zile", () => {
 describe("M10 și minorele", () => {
   const P = (cnp: string, lastName: string, firstName: string, savedAt = 1): SavedPatient => ({ id: cnp, cnp, lastName, firstName, savedAt }) as SavedPatient;
   it("același CNP la alt nume", () => {
-    const list = [P("1960515400012", "Popescu", "Ion")];
-    expect(cnpOwnedByOther(list, "1960515400012", { lastName: "Ionescu", firstName: "Maria" })?.lastName).toBe("Popescu");
-    expect(cnpOwnedByOther(list, "1960515400012", { lastName: "POPESCU", firstName: "ion" })).toBeNull();
-    expect(cnpOwnedByOther(list, "2960515400014", { lastName: "Ionescu", firstName: "Maria" })).toBeNull();
+    const list = [P("1960515400004", "Popescu", "Ion")];
+    expect(cnpOwnedByOther(list, "1960515400004", { lastName: "Ionescu", firstName: "Maria" })?.lastName).toBe("Popescu");
+    expect(cnpOwnedByOther(list, "1960515400004", { lastName: "POPESCU", firstName: "ion" })).toBeNull();
+    expect(cnpOwnedByOther(list, "2960515400006", { lastName: "Ionescu", firstName: "Maria" })).toBeNull();
   });
   it("lista plină: pacienții scoși sunt raportați", () => {
     const store = { setItem: () => {} };
@@ -195,9 +195,9 @@ describe("M10 și minorele", () => {
       const r = [...s12].reduce((a, c, i) => a + Number(c) * Number(k[i]), 0) % 11;
       return s12 + (r === 10 ? 1 : r);
     };
-    expect(validateCnp(check("140051547001"))).toEqual({ isValid: true });
-    expect(validateCnp(check("240051548001"))).toEqual({ isValid: true });
-    expect(validateCnp(check("140051549001"))).toEqual({ isValid: false, reason: "county" });
+    expect(validateCnp(check("140051547000"))).toEqual({ isValid: true });
+    expect(validateCnp(check("240051548000"))).toEqual({ isValid: true });
+    expect(validateCnp(check("140051549000"))).toEqual({ isValid: false, reason: "county" });
   });
   it("sexul „F” din datele vechi: factorul 0,85 în Cockcroft-Gault", () => {
     expect(crclCockcroftGault(60, 70, 1, "F")).toBe(crclCockcroftGault(60, 70, 1, "female"));

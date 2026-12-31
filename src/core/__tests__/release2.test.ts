@@ -13,7 +13,7 @@ import type { Drug, Regimen } from "../types";
 
 const REG = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
 const reg = (id: string) => REG.get(id)! as Regimen;
-const patient = { fullName: "Popescu Ion", cnp: "1960515400012", weight: "80", height: "178", age: "60", creatinine: "1", sex: "male", cycleNumber: 1, treatmentDate: "2026-12-09" };
+const patient = { fullName: "Popescu Ion", cnp: "1960515400004", weight: "80", height: "178", age: "60", creatinine: "1", sex: "male", cycleNumber: 1, treatmentDate: "2026-12-09" };
 const PT = { bsa: 2, weight: 80, age: 60, crcl: 100 };
 const gen = (t: Regimen, shown: any[], cycle = 1) =>
   generateSheet({
@@ -133,10 +133,10 @@ describe("fișele zilelor 8/15 pentru medicamentele obișnuite", () => {
     expect(sheetAmounts({ drugs: [{ name: "Bleomycin", dose: 30, unit: "units", day: "Days 1, 8, 15" }], bsa: 2 } as any).amounts).toEqual({ Bleomycin: 90 });
   });
   it("vizitele zilelor 8/15 nu se adună separat la doza cumulativă", () => {
-    const sheet = (id: string, day: number, dose: number) => ({ id, savedAt: 1, fullName: "Popescu Ion", cnp: "1960515400012", regimenId: "gu-101", regimenName: "BEP", cycle: 1, day, bsa: 2, apptId: id, drugs: [{ name: "Bleomycin", dose, unit: "units", day: day === 1 ? "Days 1, 8, 15" : `Day ${day}` }] });
+    const sheet = (id: string, day: number, dose: number) => ({ id, savedAt: 1, fullName: "Popescu Ion", cnp: "1960515400004", regimenId: "gu-101", regimenName: "BEP", cycle: 1, day, bsa: 2, apptId: id, drugs: [{ name: "Bleomycin", dose, unit: "units", day: day === 1 ? "Days 1, 8, 15" : `Day ${day}` }] });
     const appt = (id: string, zi: number) => ({ id, cod: "Popescu Ion", tip: "Cură", st: "efectuat", cn: 1, pid: "gu-101", zi, da: "2026-12-01" });
     const ctx = { appts: [appt("a1", 1), appt("a8", 8), appt("a15", 15)], sheets: [sheet("a1", 1, 30), sheet("a8", 8, 30), sheet("a15", 15, 30)], limits: {}, prior: {}, patientCnps: {} } as any;
-    const c = cumulativeFor(ctx, "Popescu Ion", { cnp: "1960515400012" }) as any;
+    const c = cumulativeFor(ctx, "Popescu Ion", { cnp: "1960515400004" }) as any;
     expect(c.rows.map((r: any) => [r.key, r.done])).toEqual([["Bleomycin", 90]]);
     expect(c.missingSheets).toBe(0);
   });

@@ -14,7 +14,7 @@ const lines = (rid: string, pt: any, choices = {}) => calculateRegimen(reg(rid),
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 // Same inputs as tests/oracle/gen-golden-dosestep.mjs
 const BASE_D = {
-  firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400012", foNumber: "F-9", cycleNumber: 2,
+  firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400004", foNumber: "F-9", cycleNumber: 2,
   treatmentDate: "2026-12-04", nextCycleDate: "2026-12-25", weight: "80", height: "178", age: "60", sex: "male", creatinine: "1",
   weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL", bsa: 1.98, creatinineClearance: 88.89, bsaCapEnabled: false,
 };
@@ -137,7 +137,7 @@ describe("dose step equals the oracle", () => {
     expect(effectiveBsa(2.4, true)).toBe(2);
     expect(effectiveBsa(1.8, true)).toBe(1.8);
     expect(effectiveBsa(2.4, false)).toBe(2.4);
-    expect(doseWorkKey({ cnp: "196-0515-400012", fullName: "X", cycleNumber: 3 }, "r1")).toBe("1960515400012|r1|3");
+    expect(doseWorkKey({ cnp: "196-0515-400004", fullName: "X", cycleNumber: 3 }, "r1")).toBe("1960515400004|r1|3");
     expect(doseWorkKey({ fullName: " Ștefan  Ion ", cycleNumber: undefined }, undefined)).toBe("stefan ion||1");
     expect(doseWorkKey(null, "r")).toBe("|r|1");
     expect(doseInputsKey(1.9799, 80, 60, 88.89)).toBe("1980|80|60|88.89");

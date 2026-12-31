@@ -72,7 +72,7 @@
    "age": "60",
    "bsa": 1.81,
    "bsaCapEnabled": false,
-   "cnp": "2660505400011",
+   "cnp": "2660505400001",
    "creatinine": "",
    "creatinineClearance": 0,
    "creatinineUnit": "mg/dL",
@@ -97,7 +97,7 @@
    "doseWork": {
     "choices": {},
     "inputsKey": "1810|70|60|0",
-    "key": "2660505400011|carboplatin-paclitaxel-met|1",
+    "key": "2660505400001|carboplatin-paclitaxel-met|1",
     "saved": [
      {
       "adjustments": [
@@ -162,7 +162,7 @@
     "age": "60",
     "bsa": 1.81,
     "bsaCapEnabled": false,
-    "cnp": "2660505400011",
+    "cnp": "2660505400001",
     "creatinine": "",
     "creatinineClearance": 0,
     "creatinineUnit": "mg/dL",

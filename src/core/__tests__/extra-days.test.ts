@@ -8,7 +8,7 @@ import { APPTS_KEY, proposeExtraDays, proposeNextCycle } from "../proposal";
 import { buildSheetRecord, matchSheet, upsertSheet } from "../sheets";
 
 const REG = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
-const patient = { fullName: "Popescu Ion", cnp: "1960515400012", weight: "80", height: "178", age: "60", creatinine: "1", sex: "male", cycleNumber: 2, treatmentDate: "2026-12-07" };
+const patient = { fullName: "Popescu Ion", cnp: "1960515400004", weight: "80", height: "178", age: "60", creatinine: "1", sex: "male", cycleNumber: 2, treatmentDate: "2026-12-07" };
 const PT = { bsa: 1.98, weight: 80, age: 60, crcl: 88.89 };
 const dex = { name: "Dexametazonă", dosage: "8", unit: "mg", route: "IV", category: "antiemetic" };
 function gen(id: string, choices: Record<string, number>, supportiveData: any = null, confirm: (m: string) => boolean = () => true) {
@@ -210,7 +210,7 @@ describe("zilele 8/15 de cetuximab", () => {
     expect(next.status === "ok" && [next.appt.dur, next.appt.ti, next.appt.cn]).toEqual([240, "09:30", 3]);
   });
   it("fișele: a zilei 8 nu o înlocuiește pe a zilei 1; programarea zilei 8 primește fișa zilei 8", () => {
-    const base = { patient: { fullName: "Popescu Ion", cnp: "1960515400012", cycleNumber: 2 }, regimen: { id: "r", name: "R" }, calculatedDrugs: [{ name: "Cetuximab", finalDose: 495 }] };
+    const base = { patient: { fullName: "Popescu Ion", cnp: "1960515400004", cycleNumber: 2 }, regimen: { id: "r", name: "R" }, calculatedDrugs: [{ name: "Cetuximab", finalDose: 495 }] };
     const s1 = buildSheetRecord(base, undefined, 100);
     const s8 = buildSheetRecord({ ...base, day: 8 }, undefined, 99);
     expect(s8.day).toBe(8);

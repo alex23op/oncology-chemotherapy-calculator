@@ -10,7 +10,7 @@ import { cumulativeKey } from "../cumulative";
 import type { Appointment, SheetRecord } from "../types";
 
 const all = CANCER_TYPES.flatMap((t) => t.regimens);
-const CNP = "1960515400012";
+const CNP = "1960515400004";
 const mem = () => {
   const m = new Map<string, string>();
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) } as unknown as Storage;

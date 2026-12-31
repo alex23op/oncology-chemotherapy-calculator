@@ -22,7 +22,7 @@ const step = async (pg, label) => {
   await pg.waitForTimeout(500);
 };
 async function fillPatient(pg) {
-  const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1" };
+  const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "FO-1", weight: "80", height: "178", age: "60", creatinine: "1" };
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
   // sexul se completează din CNP (10.12.2026); se alege doar dacă nu e deja „Masculin”
   const sexBox = pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first();
@@ -172,10 +172,10 @@ const checks = {
   },
   async CNP(app) {
     const pg = app.page;
-    // 1960515400012: bărbat, născut 15.05.1996; vârsta la data de azi
+    // 1960515400004: bărbat, născut 15.05.1996; vârsta la data de azi
     const now = new Date();
     const age = now.getFullYear() - 1996 - (now.getMonth() + 1 < 5 || (now.getMonth() + 1 === 5 && now.getDate() < 15) ? 1 : 0);
-    await pg.fill("#cnp", "1960515400012");
+    await pg.fill("#cnp", "1960515400004");
     await pg.waitForTimeout(400);
     check("CNP: vârsta completată din CNP", (await pg.inputValue("#age")) === String(age), await pg.inputValue("#age"));
     const sexText = await pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first().innerText();
@@ -185,7 +185,7 @@ const checks = {
     await pg.waitForTimeout(400);
     check("CNP: vârsta scrisă de medic rămâne, cu avertisment", (await pg.inputValue("#age")) === String(age + 5) && (await pg.getByTestId("age-cnp-mismatch").isVisible()));
     // alt CNP: vârsta deja scrisă nu se schimbă
-    await pg.fill("#cnp", "2960515400014");
+    await pg.fill("#cnp", "2960515400006");
     await pg.waitForTimeout(400);
     check("CNP: la alt CNP, vârsta și sexul scrise nu se schimbă; avertismente", (await pg.inputValue("#age")) === String(age + 5) && (await pg.getByTestId("sex-cnp-mismatch").isVisible()));
   },

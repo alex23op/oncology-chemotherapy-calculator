@@ -61,7 +61,7 @@ export async function schedulerProbe(page, f) {
   await f.click("#vd");
   await f.fill("#gd", "2026-12-04");
   await f.dispatchEvent("#gd", "change");
-  for (const q of ["popescu", "marinescu", "1960515400012"]) {
+  for (const q of ["popescu", "marinescu", "1960515400004"]) {
     await f.fill("#q", q);
     await f.dispatchEvent("#q", "input");
     await page.waitForTimeout(150);
@@ -90,7 +90,7 @@ export async function calculatorProbe(page) {
   const r = { resumePrompt: await page.getByText("Reia datele").isVisible().catch(() => false) };
   const box = page.getByPlaceholder("Caută pacient salvat după nume sau CNP");
   if (await box.count()) {
-    for (const q of ["Popescu", "1960515400012", "Marinescu"]) {
+    for (const q of ["Popescu", "1960515400004", "Marinescu"]) {
       await box.fill(q);
       await page.waitForTimeout(300);
       r["patientSearch:" + q] = await box.evaluate((el) => {

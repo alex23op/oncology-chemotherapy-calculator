@@ -48,7 +48,7 @@ const SERIALIZE = (sel) => {
   return out;
 };
 
-const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "FO-2026/123", weight: "80", height: "178", age: "60", creatinine: "1" };
+const P = { lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "FO-2026/123", weight: "80", height: "178", age: "60", creatinine: "1" };
 async function fillPatient(pg) {
   for (const [k, v] of Object.entries(P)) await pg.fill("#" + k, v);
   await pg.locator("main button[role=combobox]").filter({ hasText: /^(Selectați sexul|Masculin|Feminin)$/ }).first().click();
@@ -97,7 +97,7 @@ const SCREENS = {
   },
   async step1_invalid(pg) {
     await fillPatient(pg);
-    await pg.fill("#cnp", "1960515400013");
+    await pg.fill("#cnp", "1960515400005");
     await pg.fill("#weight", "500");
     await pg.locator("#lastName").focus();
     await pg.waitForTimeout(700);

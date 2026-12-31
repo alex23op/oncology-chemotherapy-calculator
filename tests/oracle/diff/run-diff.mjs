@@ -58,7 +58,7 @@ const saver = await page.evaluate(() => {
   const pick = (a) => a[Math.floor(R() * a.length)];
   const mk = () => { const m = {}; return { m, st: { getItem: (k) => m[k] ?? null, setItem: (k, v) => (m[k] = v) } }; };
   const a = mk(), b = mk(), save = C.sheets.createSheetSaver(), keep = Math.random;
-  const people = [{ fullName: "Popescu Ion", cnp: "1960515400012" }, { fullName: "popescu ion", cnp: "1960515400012" }, { fullName: "Ionescu Maria", cnp: "" }, { fullName: "Stan Ana", cnp: "2851231123454" }];
+  const people = [{ fullName: "Popescu Ion", cnp: "1960515400004" }, { fullName: "popescu ion", cnp: "1960515400004" }, { fullName: "Ionescu Maria", cnp: "" }, { fullName: "Stan Ana", cnp: "2851231120002" }];
   let n = 0, bad = 0;
   for (let i = 0; i < 3000; i++) {
     const src = { patient: { ...pick(people), cycleNumber: pick([1, 2]), bsa: 1.8, treatmentDate: "2026-12-04" }, regimen: { id: pick(["r1", "r2"]), name: "R" }, calculatedDrugs: [{ name: "Doxorubicin", dosage: "60", unit: "mg/m²", finalDose: 100 + i }] };

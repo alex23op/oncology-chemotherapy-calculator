@@ -15,7 +15,7 @@ const mem = (init: Record<string, string> = {}) => {
   return { m, getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) };
 };
 const sheet = (id: string, savedAt: number, extra: any = {}) =>
-  ({ id, fullName: "Pop Ana", cnp: "2850101400019", regimenId: "r1", regimenName: "AC", cycle: 1, savedAt, drugs: [], ...extra }) as any;
+  ({ id, fullName: "Pop Ana", cnp: "2850101400000", regimenId: "r1", regimenName: "AC", cycle: 1, savedAt, drugs: [], ...extra }) as any;
 const appt = (id: string, st: string, extra: any = {}) => ({ id, cod: "Pop Ana", tip: "Cură", st, da: "2026-01-01", ti: "08:00", dur: 60, cn: 1, ...extra });
 
 describe("C1: fișele curelor efectuate nu se mai șterg", () => {
@@ -56,7 +56,7 @@ describe("C1: fișele curelor efectuate nu se mai șterg", () => {
     const full = Array.from({ length: MAX_SHEETS }, (_, i) => sheet("x" + i, i + 1, { fullName: "Q" + i, apptId: "q" + i }));
     const appts = [appt("q0", "efectuat", { cod: "Q0" }), appt("q1", "redus", { cod: "Q1" })];
     const st = mem({ onco_sheets_v1: JSON.stringify(full), onco_programator_v1: JSON.stringify(appts) });
-    createSheetSaver()({ patient: { fullName: "Nou Pacient", cnp: "1960515400012", cycleNumber: 1 }, regimen: { id: "r9", name: "R" }, calculatedDrugs: [] }, undefined, st, 9e12);
+    createSheetSaver()({ patient: { fullName: "Nou Pacient", cnp: "1960515400004", cycleNumber: 1 }, regimen: { id: "r9", name: "R" }, calculatedDrugs: [] }, undefined, st, 9e12);
     const ids = JSON.parse(st.m.get("onco_sheets_v1")!).map((x: any) => x.id);
     expect(ids.length).toBe(MAX_SHEETS);
     expect(ids.slice(0, 2)).toEqual(["x0", "x1"]);
@@ -71,13 +71,13 @@ describe("C1: fișele curelor efectuate nu se mai șterg", () => {
     const d8 = sheet("d8", 1, { day: 8, cycle: 2, regimenId: "cx" });
     const appts = [appt("v8", "efectuat", { cn: 2, zi: 8, pid: "cx" })];
     const st = mem({ onco_sheets_v1: JSON.stringify([d8]), onco_programator_v1: JSON.stringify(appts) });
-    expect(removeStaleDaySheets({ fullName: "Pop Ana", cnp: "2850101400019" }, "cx", 2, [], () => false, st)).toEqual([]);
+    expect(removeStaleDaySheets({ fullName: "Pop Ana", cnp: "2850101400000" }, "cx", 2, [], () => false, st)).toEqual([]);
     const st2 = mem({ onco_sheets_v1: JSON.stringify([d8]) });
-    expect(removeStaleDaySheets({ fullName: "Pop Ana", cnp: "2850101400019" }, "cx", 2, [], () => false, st2)).toEqual([8]);
+    expect(removeStaleDaySheets({ fullName: "Pop Ana", cnp: "2850101400000" }, "cx", 2, [], () => false, st2)).toEqual([8]);
   });
   it("totalul incomplet se numără (cură efectuată fără fișă)", () => {
     const ctx = { appts: [appt("b1", "efectuat"), appt("b2", "efectuat", { cn: 2 })], sheets: [sheet("d1", 1, { apptId: "b1", bsa: 1.8, drugs: [{ name: "Doxorubicin", dose: 108, unit: "mg" }] })], limits: {}, prior: {} } as any;
-    const r = cumulativeFor(ctx, "Pop Ana", { cnp: "2850101400019" });
+    const r = cumulativeFor(ctx, "Pop Ana", { cnp: "2850101400000" });
     expect(r.rows[0]).toMatchObject({ key: "Doxorubicin", done: 60 });
     expect(r.missingSheets).toBe(1);
   });
@@ -152,7 +152,7 @@ describe("H5: eroarea neașteptată a verificării nu mai e ascunsă", () => {
 describe("confirmarea la generarea fișei (H1, H3, H5)", () => {
   const REG = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
   const t = REG.get("gi-colorectal-011")!;
-  const base = { fullName: "Pop Ana", cnp: "2850101400019", weight: "80", height: "178", age: "60", creatinine: "1", sex: "female", cycleNumber: 1 };
+  const base = { fullName: "Pop Ana", cnp: "2850101400000", weight: "80", height: "178", age: "60", creatinine: "1", sex: "female", cycleNumber: 1 };
   const run = (patient: any, confirm: (m: string) => boolean, bsa = 1.98) => {
     const X = calculateRegimen(t, { bsa, weight: 80, age: 60, crcl: 80 }, { [choiceKey(t.id, t.drugs.findIndex((d) => d.name === "Cetuximab"))]: 250 }, 1);
     return generateSheet({ patient, computed: X, shown: X, stale: false, regimen: t, bsa, weight: 80, crcl: 80, age: "60", height: "178", sex: "female", supportiveData: null, confirm }) as any;

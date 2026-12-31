@@ -20,8 +20,8 @@ describe("M3: fișe și pacienți stricați dintr-un import nu mai opresc aplica
     expect(() => cumulativeFor({ appts: [], sheets: list, limits: {}, prior: {} }, "Popescu Ion")).not.toThrow();
   });
   it("pacientul cu CNP numeric: căutarea după cifre nu mai aruncă eroare", () => {
-    const L = loadPatients(mem({ onco_patients_v1: JSON.stringify([{ id: "p1", firstName: "Ion", lastName: "Popescu", cnp: 1960515400012, savedAt: 1 }, { id: "p2", firstName: "Ana", lastName: "Pop", savedAt: 2 }]) }));
-    expect(L[0].cnp).toBe("1960515400012");
+    const L = loadPatients(mem({ onco_patients_v1: JSON.stringify([{ id: "p1", firstName: "Ion", lastName: "Popescu", cnp: 1960515400004, savedAt: 1 }, { id: "p2", firstName: "Ana", lastName: "Pop", savedAt: 2 }]) }));
+    expect(L[0].cnp).toBe("1960515400004");
     expect(() => searchPatients(L, "19605")).not.toThrow();
     expect(searchPatients(L, "19605").map((p) => p.id)).toEqual(["p1"]);
     const p = { id: "x", firstName: "A", lastName: "B", cnp: "1" } as never;
@@ -57,8 +57,8 @@ describe("unitățile pe fișă", () => {
 import { priorCnpKey, setPrior } from "../cumulative";
 describe("doza anterioară pe un CNP fără nume cunoscut", () => {
   it("se salvează pe CNP, fără oglindă pe numele gol", () => {
-    const P = setPrior({}, "", [], "1960515400012", "Doxorubicin", 120);
-    expect(P).toEqual({ [priorCnpKey("1960515400012")]: { Doxorubicin: 120 } });
+    const P = setPrior({}, "", [], "1960515400004", "Doxorubicin", 120);
+    expect(P).toEqual({ [priorCnpKey("1960515400004")]: { Doxorubicin: 120 } });
     expect("" in P).toBe(false);
   });
 });

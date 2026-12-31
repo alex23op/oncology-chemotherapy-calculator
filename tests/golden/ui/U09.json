@@ -15,7 +15,7 @@
    "Nr. F.O.",
    "F-breast-ribociclib-ai-adj",
    "CNP",
-   "2560606400011",
+   "2560606400001",
    "Diagnostic",
    "Vârstă · sex",
    "70 ani · Feminin",
@@ -70,7 +70,7 @@
    "Semnătură și parafă",
    "Generat 04.12.2026 · Ribociclib + AI (Adjuvant) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
-  "suggestedFilename": "fisa-tratament-2560606400011-ribociclib-ai-adjuvant--ciclul1-2026-12-04.docx"
+  "suggestedFilename": "fisa-tratament-2560606400001-ribociclib-ai-adjuvant--ciclul1-2026-12-04.docx"
  },
  "doseScreen": "✓\n1. Date pacient\n✓\n2. Selectare regim\n✓\n3. Îngrijiri suportive\n4\n4. Calcul doze\n5\n5. Detalii tratament\n6\n6. Revizuire & Print\nDate pacient\nSelectare regim\nÎngrijiri suportive\nCalcul doze\nCalcul doze expanded\nCalcul Doze - Ribociclib + AI (Adjuvant)\nCalculele de doze\nEditează\nRibociclib\n\n400 mg • PO • 1-21\n\nFără verificare de doză maximă în aplicație pentru acest medicament.\n\nDoză calculată\n\n400.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n400.0 mg\n\nTimp de administrare\n\n-\n\nAnastrozole\n\n1 mg • PO • 1-28\n\nFără verificare de doză maximă în aplicație pentru acest medicament.\n\nDoză calculată\n\n1.0 mg\n\nReducere (%)\n\n0%\n\nDoză finală\n\n1.0 mg\n\nTimp de administrare\n\n-\n\nPropune ciclul următor în programator (de confirmat)\n\nCiclul 2 va fi propus în programator pe 01/01/2027 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.\n\nEditează\nSalvează dozele\nGenerează fișa tratament\nDetalii tratament\nRevizuire & Print\nVersiune alpha – avertisment clinic\n\nAplicație în versiune alpha (în testare). Este un instrument de suport decizional; toate calculele trebuie verificate independent, iar dozele trebuie revizuite de specialiști înainte de administrare. Întotdeauna luați în considerare factorii specifici pacientului, contraindicațiile și protocoalele instituționale la prescrierea chimioterapiei.",
  "generateEnabled": true,
@@ -138,7 +138,7 @@
    "age": "70",
    "bsa": 1.88,
    "bsaCapEnabled": false,
-   "cnp": "2560606400011",
+   "cnp": "2560606400001",
    "creatinine": "1.1",
    "creatinineClearance": 56.34,
    "creatinineUnit": "mg/dL",
@@ -156,7 +156,7 @@
    "weightUnit": "kg"
   }
  },
- "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nRibociclib + AI (Adjuvant)\nCICLUL\n1\ndin 36\nDATE PACIENT\nPacient\tPacient Testbreast\tNr. F.O.\tF-breast-ribociclib-ai-adj\nCNP\t2560606400011\tDiagnostic\t\nVârstă · sex\t70 ani · Feminin\tGreutate · înălțime\t75 kg · 172 cm\nSuprafață corporală\t1.88 m²\tClearance creatinină\t56 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tRibociclib\nPO · 1-21\nTake with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație\n\t400 mg\t400 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tAnastrozole\nPO · 1-28\nDaily, can be taken with or without food · fără verificare de doză maximă în aplicație\n\t1 mg\t1 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Ribociclib + AI (Adjuvant) · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+ "sheetText": "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nRibociclib + AI (Adjuvant)\nCICLUL\n1\ndin 36\nDATE PACIENT\nPacient\tPacient Testbreast\tNr. F.O.\tF-breast-ribociclib-ai-adj\nCNP\t2560606400001\tDiagnostic\t\nVârstă · sex\t70 ani · Feminin\tGreutate · înălțime\t75 kg · 172 cm\nSuprafață corporală\t1.88 m²\tClearance creatinină\t56 mL/min\nData tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nFără premedicație.\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ CALCULATĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tRibociclib\nPO · 1-21\nTake with food, 21 days on/7 days off · fără verificare de doză maximă în aplicație\n\t400 mg\t400 mg\tNaCl 0,9%\t–\t☐\t…… / ……\n2\tAnastrozole\nPO · 1-28\nDaily, can be taken with or without food · fără verificare de doză maximă în aplicație\n\t1 mg\t1 mg\tNaCl 0,9%\t–\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat 04.12.2026, 09:00:00 · Ribociclib + AI (Adjuvant) · Ciclul 1 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
  "storage": {
   "appts": [
    {
@@ -284,7 +284,7 @@
      "patient": {
       "age": 70,
       "bsa": 1.88,
-      "cnp": "2560606400011",
+      "cnp": "2560606400001",
       "creatinineClearance": 56.34,
       "cycleNumber": 1,
       "foNumber": "F-breast-ribociclib-ai-adj",
@@ -400,7 +400,7 @@
    "doseWork": {
     "choices": {},
     "inputsKey": "1880|75|70|56.34",
-    "key": "2560606400011|breast-ribociclib-ai-adj|1",
+    "key": "2560606400001|breast-ribociclib-ai-adj|1",
     "saved": [
      {
       "calculatedDose": 400,
@@ -466,7 +466,7 @@
     "age": "70",
     "bsa": 1.88,
     "bsaCapEnabled": false,
-    "cnp": "2560606400011",
+    "cnp": "2560606400001",
     "creatinine": "1.1",
     "creatinineClearance": 56.34,
     "creatinineUnit": "mg/dL",
@@ -593,14 +593,14 @@
    {
     "age": "70",
     "bsaCapEnabled": false,
-    "cnp": "2560606400011",
+    "cnp": "2560606400001",
     "creatinine": "",
     "creatinineUnit": "mg/dL",
     "firstName": "Testbreast",
     "foNumber": "F-breast-ribociclib-ai-adj",
     "height": "172",
     "heightUnit": "cm",
-    "id": "2560606400011",
+    "id": "2560606400001",
     "lastCycle": 1,
     "lastName": "Pacient",
     "lastRegimenId": "breast-ribociclib-ai-adj",
@@ -615,7 +615,7 @@
   "sheets": [
    {
     "bsa": 1.88,
-    "cnp": "2560606400011",
+    "cnp": "2560606400001",
     "cycle": 1,
     "drugs": [
      {

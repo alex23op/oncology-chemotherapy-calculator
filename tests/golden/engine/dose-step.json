@@ -33211,7 +33211,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -33423,7 +33423,7 @@
      "age": "60",
      "bsa": 1.98,
      "bsaCapEnabled": false,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinine": "1",
      "creatinineClearance": 88.89,
      "creatinineUnit": "mg/dL",
@@ -33509,7 +33509,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -33626,7 +33626,7 @@
      "age": "60",
      "bsa": 1.98,
      "bsaCapEnabled": false,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinine": "1",
      "creatinineClearance": 88.89,
      "creatinineUnit": "mg/dL",
@@ -33908,7 +33908,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -34227,7 +34227,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -34505,7 +34505,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -34735,7 +34735,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -34850,7 +34850,7 @@
      "age": "60",
      "bsa": 1.98,
      "bsaCapEnabled": true,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinine": "1",
      "creatinineClearance": 88.89,
      "creatinineUnit": "mg/dL",
@@ -34935,7 +34935,7 @@
     "patient": {
      "age": "60",
      "bsa": 2,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -35251,7 +35251,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -35464,7 +35464,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -35667,7 +35667,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -35862,7 +35862,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -36045,7 +36045,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -36237,7 +36237,7 @@
     "patient": {
      "age": "60",
      "bsa": 1.98,
-     "cnp": "1960515400012",
+     "cnp": "1960515400004",
      "creatinineClearance": 88.89,
      "cycleNumber": 2,
      "foNumber": "F-9",
@@ -36446,7 +36446,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -36480,7 +36480,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -36496,7 +36496,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -36530,7 +36530,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -36546,7 +36546,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -36580,7 +36580,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -36740,7 +36740,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -36774,7 +36774,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -36790,7 +36790,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -36824,7 +36824,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -36840,7 +36840,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -36874,7 +36874,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -37238,7 +37238,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -37272,7 +37272,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -37288,57 +37288,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 15,
-      "planned": 60,
-      "prior": 0,
-      "total": 60,
-      "u": "mg/m²"
-     }
-    ]
-   },
-   "p": 1.98,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "ac-t-neoadj"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "ac-t-neoadj"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -37370,9 +37320,59 @@
    "regimen": "ac-t-neoadj"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "ac-t-neoadj"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 15,
+      "planned": 60,
+      "prior": 0,
+      "total": 60,
+      "u": "mg/m²"
+     }
+    ]
+   },
+   "p": 1.98,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "ac-t-neoadj"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -37388,7 +37388,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -37422,7 +37422,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -37438,7 +37438,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -37472,7 +37472,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -37488,7 +37488,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -37522,7 +37522,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -37682,7 +37682,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -37716,7 +37716,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -37732,7 +37732,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -37766,7 +37766,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -37782,7 +37782,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -37816,7 +37816,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -38180,7 +38180,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -38214,7 +38214,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -38230,57 +38230,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 15,
-      "planned": 60,
-      "prior": 0,
-      "total": 60,
-      "u": "mg/m²"
-     }
-    ]
-   },
-   "p": 2.4,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "ac-t-neoadj"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "ac-t-neoadj"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -38312,9 +38262,59 @@
    "regimen": "ac-t-neoadj"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "ac-t-neoadj"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 15,
+      "planned": 60,
+      "prior": 0,
+      "total": 60,
+      "u": "mg/m²"
+     }
+    ]
+   },
+   "p": 2.4,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "ac-t-neoadj"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -38330,7 +38330,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -38364,7 +38364,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -38380,7 +38380,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -38414,7 +38414,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -38430,7 +38430,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -38464,7 +38464,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -38624,7 +38624,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -38658,7 +38658,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -38674,7 +38674,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -38708,7 +38708,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -38724,7 +38724,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -38758,7 +38758,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -39122,7 +39122,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -39156,7 +39156,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -39172,57 +39172,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 15,
-      "planned": 60,
-      "prior": 0,
-      "total": 60,
-      "u": "mg/m²"
-     }
-    ]
-   },
-   "p": 1.62,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "ac-t-neoadj"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "ac-t-neoadj"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -39254,9 +39204,59 @@
    "regimen": "ac-t-neoadj"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "ac-t-neoadj"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 15,
+      "planned": 60,
+      "prior": 0,
+      "total": 60,
+      "u": "mg/m²"
+     }
+    ]
+   },
+   "p": 1.62,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "ac-t-neoadj"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -39272,7 +39272,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -39306,7 +39306,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -39322,7 +39322,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -39356,7 +39356,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -39372,7 +39372,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -39406,7 +39406,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -39566,7 +39566,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -39600,7 +39600,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -39616,7 +39616,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -39650,7 +39650,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -39666,7 +39666,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -39700,7 +39700,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -40064,7 +40064,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -40098,7 +40098,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -40114,7 +40114,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -40148,7 +40148,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -40164,7 +40164,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -40198,7 +40198,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -40214,7 +40214,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -40258,7 +40258,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -40274,184 +40274,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 15.2,
-      "prior": 0,
-      "total": 15.2,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.98,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 15.2,
-      "prior": 0,
-      "total": 15.2,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.98,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 15.2,
-      "prior": 0,
-      "total": 15.2,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.98,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -40495,6 +40318,183 @@
   {
    "I": 2,
    "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 15.2,
+      "prior": 0,
+      "total": 15.2,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.98,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 1,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 15.2,
+      "prior": 0,
+      "total": 15.2,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.98,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 1,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 15.2,
+      "prior": 0,
+      "total": 15.2,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.98,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -40568,7 +40568,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -40612,7 +40612,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -40628,67 +40628,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
-    "fullName": "Popescu  ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 15.2,
-      "prior": 0,
-      "total": 15.2,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.98,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "196-0515-400012",
-    "fullName": "Popescu  ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -40730,9 +40670,69 @@
    "regimen": "gu-101"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "196-0515-400004",
+    "fullName": "Popescu  ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
+    "fullName": "Popescu  ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 15.2,
+      "prior": 0,
+      "total": 15.2,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.98,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -40915,64 +40915,6 @@
   },
   {
    "I": 1,
-   "d": {
-    "fullName": "Stan Elena"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 1,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 15.2,
-      "prior": 0,
-      "total": 15.2,
-      "u": "unități"
-     },
-     {
-      "done": 10,
-      "key": "Mitomycin C",
-      "label": "Mitomicină C",
-      "limit": 60,
-      "over": false,
-      "pct": 33,
-      "planned": 0,
-      "prior": 10,
-      "total": 20,
-      "u": "mg/m²"
-     }
-    ]
-   },
-   "p": 1.98,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Stan Elena"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
    "d": {
     "fullName": "Stan Elena"
    },
@@ -41015,6 +40957,64 @@
    "regimen": "gu-101"
   },
   {
+   "I": 1,
+   "d": {
+    "fullName": "Stan Elena"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
+    "fullName": "Stan Elena"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 1,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 15.2,
+      "prior": 0,
+      "total": 15.2,
+      "u": "unități"
+     },
+     {
+      "done": 10,
+      "key": "Mitomycin C",
+      "label": "Mitomicină C",
+      "limit": 60,
+      "over": false,
+      "pct": 33,
+      "planned": 0,
+      "prior": 10,
+      "total": 20,
+      "u": "mg/m²"
+     }
+    ]
+   },
+   "p": 1.98,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
    "I": 2,
    "d": {
     "fullName": "Stan Elena"
@@ -41090,7 +41090,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -41122,7 +41122,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -41138,55 +41138,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 15.2,
-      "prior": 0,
-      "total": 15.2,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.98,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 60,
-    "bsa": 1.98,
-    "c": 88.89,
-    "w": 80
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -41216,9 +41168,57 @@
    "regimen": "gu-101"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 15.2,
+      "prior": 0,
+      "total": 15.2,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.98,
+   "pt": {
+    "a": 60,
+    "bsa": 1.98,
+    "c": 88.89,
+    "w": 80
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -41234,7 +41234,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -41278,7 +41278,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -41294,184 +41294,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 12.5,
-      "prior": 0,
-      "total": 12.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 2.4,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 12.5,
-      "prior": 0,
-      "total": 12.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 2.4,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 12.5,
-      "prior": 0,
-      "total": 12.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 2.4,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -41515,6 +41338,183 @@
   {
    "I": 2,
    "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 12.5,
+      "prior": 0,
+      "total": 12.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 2.4,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 1,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 12.5,
+      "prior": 0,
+      "total": 12.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 2.4,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 1,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 12.5,
+      "prior": 0,
+      "total": 12.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 2.4,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -41588,7 +41588,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -41632,7 +41632,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -41648,67 +41648,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
-    "fullName": "Popescu  ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 12.5,
-      "prior": 0,
-      "total": 12.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 2.4,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "196-0515-400012",
-    "fullName": "Popescu  ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -41750,9 +41690,69 @@
    "regimen": "gu-101"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "196-0515-400004",
+    "fullName": "Popescu  ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
+    "fullName": "Popescu  ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 12.5,
+      "prior": 0,
+      "total": 12.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 2.4,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -41935,64 +41935,6 @@
   },
   {
    "I": 1,
-   "d": {
-    "fullName": "Stan Elena"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 1,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 12.5,
-      "prior": 0,
-      "total": 12.5,
-      "u": "unități"
-     },
-     {
-      "done": 10,
-      "key": "Mitomycin C",
-      "label": "Mitomicină C",
-      "limit": 60,
-      "over": false,
-      "pct": 33,
-      "planned": 0,
-      "prior": 10,
-      "total": 20,
-      "u": "mg/m²"
-     }
-    ]
-   },
-   "p": 2.4,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Stan Elena"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
    "d": {
     "fullName": "Stan Elena"
    },
@@ -42035,6 +41977,64 @@
    "regimen": "gu-101"
   },
   {
+   "I": 1,
+   "d": {
+    "fullName": "Stan Elena"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
+    "fullName": "Stan Elena"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 1,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 12.5,
+      "prior": 0,
+      "total": 12.5,
+      "u": "unități"
+     },
+     {
+      "done": 10,
+      "key": "Mitomycin C",
+      "label": "Mitomicină C",
+      "limit": 60,
+      "over": false,
+      "pct": 33,
+      "planned": 0,
+      "prior": 10,
+      "total": 20,
+      "u": "mg/m²"
+     }
+    ]
+   },
+   "p": 2.4,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
    "I": 2,
    "d": {
     "fullName": "Stan Elena"
@@ -42110,7 +42110,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -42142,7 +42142,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -42158,55 +42158,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 12.5,
-      "prior": 0,
-      "total": 12.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 2.4,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 50,
-    "bsa": 2.4,
-    "c": 150,
-    "w": 120
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -42236,9 +42188,57 @@
    "regimen": "gu-101"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 12.5,
+      "prior": 0,
+      "total": 12.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 2.4,
+   "pt": {
+    "a": 50,
+    "bsa": 2.4,
+    "c": 150,
+    "w": 120
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -42254,7 +42254,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -42298,7 +42298,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -42314,184 +42314,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 18.5,
-      "prior": 0,
-      "total": 18.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.62,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 18.5,
-      "prior": 0,
-      "total": 18.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.62,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "1960515400012",
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Popescu Ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 18.5,
-      "prior": 0,
-      "total": 18.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.62,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Popescu Ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -42535,6 +42358,183 @@
   {
    "I": 2,
    "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 18.5,
+      "prior": 0,
+      "total": 18.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.62,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "1960515400004",
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 1,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 18.5,
+      "prior": 0,
+      "total": 18.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.62,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 1,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
+    "fullName": "Popescu Ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 18.5,
+      "prior": 0,
+      "total": 18.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.62,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -42608,7 +42608,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -42652,7 +42652,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -42668,67 +42668,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
-    "fullName": "Popescu  ion"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 108,
-      "key": "Doxorubicin",
-      "label": "Doxorubicină",
-      "limit": 400,
-      "over": false,
-      "pct": 57,
-      "planned": 0,
-      "prior": 120,
-      "total": 228,
-      "u": "mg/m²"
-     },
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 18.5,
-      "prior": 0,
-      "total": 18.5,
-      "u": "unități"
-     }
-    ]
-   },
-   "p": 1.62,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "196-0515-400012",
-    "fullName": "Popescu  ion"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -42770,9 +42710,69 @@
    "regimen": "gu-101"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "196-0515-400004",
+    "fullName": "Popescu  ion"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
+    "fullName": "Popescu  ion"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 108,
+      "key": "Doxorubicin",
+      "label": "Doxorubicină",
+      "limit": 400,
+      "over": false,
+      "pct": 57,
+      "planned": 0,
+      "prior": 120,
+      "total": 228,
+      "u": "mg/m²"
+     },
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 18.5,
+      "prior": 0,
+      "total": 18.5,
+      "u": "unități"
+     }
+    ]
+   },
+   "p": 1.62,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -42955,64 +42955,6 @@
   },
   {
    "I": 1,
-   "d": {
-    "fullName": "Stan Elena"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 1,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Bleomycin",
-      "label": "Bleomicină",
-      "over": false,
-      "planned": 18.5,
-      "prior": 0,
-      "total": 18.5,
-      "u": "unități"
-     },
-     {
-      "done": 10,
-      "key": "Mitomycin C",
-      "label": "Mitomicină C",
-      "limit": 60,
-      "over": false,
-      "pct": 33,
-      "planned": 0,
-      "prior": 10,
-      "total": 20,
-      "u": "mg/m²"
-     }
-    ]
-   },
-   "p": 1.62,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 1,
-   "d": {
-    "fullName": "Stan Elena"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gu-101"
-  },
-  {
-   "I": 2,
    "d": {
     "fullName": "Stan Elena"
    },
@@ -43055,6 +42997,64 @@
    "regimen": "gu-101"
   },
   {
+   "I": 1,
+   "d": {
+    "fullName": "Stan Elena"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
+   "I": 2,
+   "d": {
+    "fullName": "Stan Elena"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 1,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Bleomycin",
+      "label": "Bleomicină",
+      "over": false,
+      "planned": 18.5,
+      "prior": 0,
+      "total": 18.5,
+      "u": "unități"
+     },
+     {
+      "done": 10,
+      "key": "Mitomycin C",
+      "label": "Mitomicină C",
+      "limit": 60,
+      "over": false,
+      "pct": 33,
+      "planned": 0,
+      "prior": 10,
+      "total": 20,
+      "u": "mg/m²"
+     }
+    ]
+   },
+   "p": 1.62,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gu-101"
+  },
+  {
    "I": 2,
    "d": {
     "fullName": "Stan Elena"
@@ -43130,7 +43130,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -43162,7 +43162,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -43178,7 +43178,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -43210,7 +43210,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -43226,7 +43226,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -43258,7 +43258,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -43274,7 +43274,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -43318,7 +43318,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -43334,7 +43334,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -43378,7 +43378,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -43394,7 +43394,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -43438,7 +43438,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -43628,7 +43628,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -43672,7 +43672,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -43688,7 +43688,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -43732,7 +43732,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -43748,7 +43748,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -43792,7 +43792,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -44150,7 +44150,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -44182,7 +44182,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44198,7 +44198,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -44230,7 +44230,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44246,7 +44246,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -44278,7 +44278,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44294,7 +44294,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44310,7 +44310,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44326,7 +44326,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44342,7 +44342,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44358,7 +44358,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44374,7 +44374,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44480,7 +44480,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -44496,7 +44496,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -44512,7 +44512,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -44528,7 +44528,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -44544,7 +44544,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -44560,7 +44560,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -44834,7 +44834,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44850,7 +44850,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44866,7 +44866,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44882,7 +44882,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44898,7 +44898,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44914,7 +44914,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -44930,7 +44930,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44946,7 +44946,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44962,7 +44962,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44978,7 +44978,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -44994,7 +44994,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -45010,7 +45010,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -45116,7 +45116,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45132,7 +45132,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45148,7 +45148,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45164,7 +45164,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45180,7 +45180,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45196,7 +45196,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45470,7 +45470,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -45486,7 +45486,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -45502,7 +45502,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -45518,7 +45518,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -45534,7 +45534,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -45550,7 +45550,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -45566,7 +45566,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -45582,7 +45582,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -45598,7 +45598,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -45614,7 +45614,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -45630,7 +45630,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -45646,7 +45646,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -45752,7 +45752,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45768,7 +45768,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45784,7 +45784,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45800,7 +45800,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45816,7 +45816,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -45832,7 +45832,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -46106,7 +46106,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46122,7 +46122,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46138,7 +46138,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46154,7 +46154,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46170,7 +46170,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46186,7 +46186,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46202,7 +46202,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46218,7 +46218,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46234,7 +46234,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46250,7 +46250,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46266,7 +46266,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46282,7 +46282,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46388,7 +46388,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -46404,7 +46404,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -46420,7 +46420,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -46436,7 +46436,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -46452,7 +46452,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -46468,7 +46468,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -46742,7 +46742,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46758,7 +46758,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46774,7 +46774,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46790,7 +46790,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46806,7 +46806,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46822,7 +46822,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -46838,7 +46838,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46854,7 +46854,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46870,7 +46870,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46886,7 +46886,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46902,7 +46902,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -46918,7 +46918,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -47024,7 +47024,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47040,7 +47040,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47056,7 +47056,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47072,7 +47072,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47088,7 +47088,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47104,7 +47104,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47378,7 +47378,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -47394,7 +47394,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -47410,7 +47410,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -47426,7 +47426,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -47442,7 +47442,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -47458,7 +47458,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -47474,7 +47474,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -47490,7 +47490,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -47506,7 +47506,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -47522,7 +47522,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -47538,7 +47538,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -47554,7 +47554,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -47660,7 +47660,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47676,7 +47676,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47692,7 +47692,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47708,7 +47708,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47724,7 +47724,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -47740,7 +47740,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48014,7 +48014,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48030,7 +48030,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48046,7 +48046,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48062,7 +48062,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48078,7 +48078,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48094,7 +48094,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48110,7 +48110,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48126,7 +48126,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48142,7 +48142,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48158,7 +48158,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48174,7 +48174,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48190,7 +48190,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48296,7 +48296,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48312,7 +48312,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48328,7 +48328,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48344,7 +48344,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48360,7 +48360,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48376,7 +48376,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48650,7 +48650,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48666,7 +48666,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48682,7 +48682,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48698,7 +48698,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48714,7 +48714,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48730,7 +48730,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -48746,7 +48746,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48762,7 +48762,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48778,7 +48778,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48794,7 +48794,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48810,7 +48810,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48826,7 +48826,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -48932,7 +48932,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48948,7 +48948,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48964,7 +48964,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48980,7 +48980,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -48996,7 +48996,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -49012,7 +49012,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -49286,7 +49286,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49302,7 +49302,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49318,7 +49318,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49334,7 +49334,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49350,7 +49350,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49366,7 +49366,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49382,7 +49382,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -49398,7 +49398,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -49414,7 +49414,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -49430,7 +49430,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -49446,7 +49446,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -49462,7 +49462,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -49568,7 +49568,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -49584,7 +49584,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -49600,7 +49600,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -49616,7 +49616,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -49632,7 +49632,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -49648,7 +49648,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -49922,7 +49922,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49938,7 +49938,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49954,7 +49954,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49970,7 +49970,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -49986,7 +49986,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -50002,7 +50002,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -50018,7 +50018,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50034,7 +50034,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50050,7 +50050,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50066,7 +50066,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50082,7 +50082,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50098,7 +50098,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50204,7 +50204,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50220,7 +50220,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50236,7 +50236,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50252,7 +50252,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50268,7 +50268,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50284,7 +50284,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50558,7 +50558,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -50574,7 +50574,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -50590,7 +50590,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -50606,7 +50606,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -50622,7 +50622,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -50638,7 +50638,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -50654,7 +50654,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50670,7 +50670,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50686,7 +50686,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50702,7 +50702,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50718,7 +50718,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50734,7 +50734,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -50840,7 +50840,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50856,7 +50856,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50872,7 +50872,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50888,7 +50888,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50904,7 +50904,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -50920,7 +50920,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -51194,7 +51194,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51210,7 +51210,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51226,7 +51226,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51242,7 +51242,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51258,7 +51258,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51274,7 +51274,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51290,7 +51290,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51306,7 +51306,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51322,7 +51322,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51338,7 +51338,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51354,7 +51354,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51370,7 +51370,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51476,7 +51476,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -51492,7 +51492,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -51508,7 +51508,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -51524,7 +51524,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -51540,7 +51540,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -51556,7 +51556,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -51830,7 +51830,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51846,7 +51846,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51862,7 +51862,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51878,7 +51878,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51894,7 +51894,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51910,7 +51910,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -51926,7 +51926,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51942,7 +51942,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51958,7 +51958,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51974,7 +51974,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -51990,7 +51990,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -52006,7 +52006,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -52112,7 +52112,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52128,7 +52128,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52144,7 +52144,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52160,7 +52160,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52176,7 +52176,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52192,7 +52192,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52466,7 +52466,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -52482,7 +52482,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -52498,7 +52498,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -52514,7 +52514,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -52530,7 +52530,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -52546,7 +52546,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -52562,7 +52562,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -52578,7 +52578,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -52594,7 +52594,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -52610,7 +52610,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -52626,7 +52626,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -52642,7 +52642,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -52748,7 +52748,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52764,7 +52764,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52780,7 +52780,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52796,7 +52796,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52812,7 +52812,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -52828,7 +52828,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -53102,7 +53102,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53118,7 +53118,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53134,7 +53134,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53150,7 +53150,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53166,7 +53166,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53182,7 +53182,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53198,7 +53198,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53214,7 +53214,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53230,7 +53230,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53246,7 +53246,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53262,7 +53262,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53278,7 +53278,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53384,7 +53384,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -53400,7 +53400,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -53416,7 +53416,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -53432,7 +53432,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -53448,7 +53448,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -53464,7 +53464,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -53738,7 +53738,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53754,7 +53754,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53770,7 +53770,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53786,7 +53786,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53802,7 +53802,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53818,7 +53818,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -53834,7 +53834,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53850,7 +53850,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53866,7 +53866,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53882,7 +53882,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53898,7 +53898,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -53914,7 +53914,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -54020,7 +54020,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54036,7 +54036,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54052,7 +54052,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54068,7 +54068,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54084,7 +54084,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54100,7 +54100,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54374,7 +54374,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -54390,7 +54390,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -54406,7 +54406,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -54422,7 +54422,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -54438,7 +54438,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -54454,7 +54454,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -54470,7 +54470,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -54486,7 +54486,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -54502,7 +54502,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -54518,7 +54518,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -54534,7 +54534,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -54550,7 +54550,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -54656,7 +54656,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54672,7 +54672,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54688,7 +54688,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54704,7 +54704,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54720,7 +54720,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -54736,7 +54736,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55010,7 +55010,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55026,7 +55026,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55042,7 +55042,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55058,7 +55058,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55074,7 +55074,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55090,7 +55090,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55106,7 +55106,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55122,7 +55122,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55138,7 +55138,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55154,7 +55154,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55170,7 +55170,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55186,7 +55186,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55292,7 +55292,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55308,7 +55308,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55324,7 +55324,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55340,7 +55340,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55356,7 +55356,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55372,7 +55372,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55646,7 +55646,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55662,7 +55662,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55678,7 +55678,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55694,7 +55694,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55710,7 +55710,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55726,7 +55726,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -55742,7 +55742,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55758,7 +55758,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55774,7 +55774,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55790,7 +55790,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55806,7 +55806,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55822,7 +55822,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -55928,7 +55928,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55944,7 +55944,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55960,7 +55960,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55976,7 +55976,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -55992,7 +55992,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -56008,7 +56008,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -56282,7 +56282,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56298,7 +56298,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56314,7 +56314,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56330,7 +56330,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56346,7 +56346,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56362,7 +56362,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56378,7 +56378,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -56394,7 +56394,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -56410,7 +56410,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -56426,7 +56426,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -56442,7 +56442,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -56458,7 +56458,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -56564,7 +56564,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -56580,7 +56580,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -56596,7 +56596,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -56612,7 +56612,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -56628,7 +56628,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -56644,7 +56644,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -56918,7 +56918,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56934,7 +56934,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56950,7 +56950,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56966,7 +56966,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56982,7 +56982,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -56998,7 +56998,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -57014,7 +57014,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -57060,7 +57060,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -57076,7 +57076,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -57122,7 +57122,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -57138,7 +57138,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -57184,7 +57184,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -57380,7 +57380,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -57426,7 +57426,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -57442,7 +57442,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -57488,7 +57488,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -57504,7 +57504,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -57550,7 +57550,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -57914,7 +57914,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -57948,7 +57948,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -57964,7 +57964,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -57998,7 +57998,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -58014,7 +58014,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -58048,7 +58048,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -58064,7 +58064,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -58110,7 +58110,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -58126,7 +58126,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -58172,7 +58172,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -58188,7 +58188,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -58234,7 +58234,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -58430,7 +58430,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -58476,7 +58476,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -58492,7 +58492,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -58538,7 +58538,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -58554,7 +58554,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -58600,7 +58600,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -58964,7 +58964,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -58998,7 +58998,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -59014,7 +59014,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -59048,7 +59048,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -59064,7 +59064,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -59098,7 +59098,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -59114,7 +59114,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -59160,7 +59160,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -59176,7 +59176,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -59222,7 +59222,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -59238,7 +59238,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -59284,7 +59284,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -59480,7 +59480,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -59526,7 +59526,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -59542,7 +59542,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -59588,7 +59588,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -59604,7 +59604,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -59650,7 +59650,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -60014,7 +60014,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -60048,7 +60048,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -60064,57 +60064,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": {
-    "homonym": false,
-    "missingSheets": 0,
-    "noBsa": 0,
-    "rows": [
-     {
-      "done": 0,
-      "key": "Oxaliplatin",
-      "label": "Oxaliplatină",
-      "limit": 850,
-      "over": false,
-      "pct": 10,
-      "planned": 85,
-      "prior": 0,
-      "total": 85,
-      "u": "mg/m²"
-     }
-    ]
-   },
-   "p": 1.62,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gi-colorectal-003"
-  },
-  {
-   "I": 2,
-   "d": {
-    "cnp": "2851231123454",
-    "fullName": "Nou Pacient"
-   },
-   "out": null,
-   "p": 0,
-   "pt": {
-    "a": 80,
-    "bsa": 1.62,
-    "c": 18.13,
-    "w": 60
-   },
-   "regimen": "gi-colorectal-003"
-  },
-  {
-   "I": "2",
-   "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -60146,9 +60096,59 @@
    "regimen": "gi-colorectal-003"
   },
   {
+   "I": 2,
+   "d": {
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": null,
+   "p": 0,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gi-colorectal-003"
+  },
+  {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
+    "fullName": "Nou Pacient"
+   },
+   "out": {
+    "homonym": false,
+    "missingSheets": 0,
+    "noBsa": 0,
+    "rows": [
+     {
+      "done": 0,
+      "key": "Oxaliplatin",
+      "label": "Oxaliplatină",
+      "limit": 850,
+      "over": false,
+      "pct": 10,
+      "planned": 85,
+      "prior": 0,
+      "total": 85,
+      "u": "mg/m²"
+     }
+    ]
+   },
+   "p": 1.62,
+   "pt": {
+    "a": 80,
+    "bsa": 1.62,
+    "c": 18.13,
+    "w": 60
+   },
+   "regimen": "gi-colorectal-003"
+  },
+  {
+   "I": "2",
+   "d": {
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -60164,7 +60164,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -60210,7 +60210,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -60226,7 +60226,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -60272,7 +60272,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -60288,7 +60288,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": {
@@ -60334,7 +60334,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "out": null,
@@ -60530,7 +60530,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -60576,7 +60576,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -60592,7 +60592,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -60638,7 +60638,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -60654,7 +60654,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": {
@@ -60700,7 +60700,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "196-0515-400012",
+    "cnp": "196-0515-400004",
     "fullName": "Popescu  ion"
    },
    "out": null,
@@ -61064,7 +61064,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -61098,7 +61098,7 @@
   {
    "I": 1,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -61114,7 +61114,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -61148,7 +61148,7 @@
   {
    "I": 2,
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -61164,7 +61164,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": {
@@ -61198,7 +61198,7 @@
   {
    "I": "2",
    "d": {
-    "cnp": "2851231123454",
+    "cnp": "2851231120002",
     "fullName": "Nou Pacient"
    },
    "out": null,
@@ -61214,7 +61214,7 @@
   {
    "I": 3,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "edited": true,
@@ -61243,7 +61243,7 @@
   {
    "I": 3,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "edited": true,
@@ -61282,7 +61282,7 @@
   {
    "I": 3,
    "d": {
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "fullName": "Popescu Ion"
    },
    "edited": true,

@@ -15,7 +15,7 @@ beforeAll(() => void delete G.__OC_LINK); // ca în aplicația livrată: totalul
 afterAll(() => void (G.__OC_LINK = true));
 
 const all = CANCER_TYPES.flatMap((t) => t.regimens);
-const CNP = "1960515400012";
+const CNP = "1960515400004";
 const mem = () => {
   const m = new Map<string, string>();
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) } as unknown as Storage;

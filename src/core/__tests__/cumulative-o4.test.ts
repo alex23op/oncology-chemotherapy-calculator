@@ -4,9 +4,9 @@
 import { describe, expect, it } from "vitest";
 import { cnpsByName, cumulativeFor, migratePrior, priorCnpKey, priorMirror, setPrior } from "../cumulative";
 
-const POP = "1960515400012";
-const POP2 = "2851231123454";
-const STAN = "2700101400011";
+const POP = "1960515400004";
+const POP2 = "2851231120002";
+const STAN = "2700101400003";
 const ctx = (prior: Record<string, Record<string, number>>, patientCnps?: Record<string, string[]>) => ({ appts: [], sheets: [], limits: {}, prior, ...(patientCnps ? { patientCnps } : {}) });
 const priorOf = (r: ReturnType<typeof cumulativeFor>) => r.rows.find((x) => x.key === "Doxorubicin")?.prior ?? 0;
 

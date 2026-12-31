@@ -15,7 +15,7 @@ const OUT = path.join(root, "tests/golden/ui");
 const patients = Object.fromEntries(
   JSON.parse(fs.readFileSync(path.join(root, "tests/golden/inputs/patients.json"), "utf8")).map((p) => [p.id, p]),
 );
-const CNP = {P01: "2690304400014", P02: "1960515400012", P03: "2510101400017", P04: "1760202400015", P05: "1480303400019", P06: "2460404400010", P07: "2660505400011", P09: "2560606400011"};
+const CNP = {P01: "2690304400006", P02: "1960515400004", P03: "2510101400009", P04: "1760202400007", P05: "1480303400000", P06: "2460404400002", P07: "2660505400001", P09: "2560606400001"};
 
 const CASES = [
   { id: "U01", patient: "P02-std-m", regimen: "gi-colorectal-003", pev: { meds: ["Ondansetron", "Dexametazonă"], solvent: "Ser fiziologic 0.9% 100ml" } },

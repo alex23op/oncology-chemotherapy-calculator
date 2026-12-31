@@ -72,7 +72,7 @@ await pg.waitForTimeout(300);
 check("nimic găsit: mesaj", (await pg.getByText("Nu s-au găsit", { exact: false }).count()) >= 1);
 // alegerea din rezultate
 await step("1.");
-for (const [k, v] of Object.entries({ lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "F1", weight: "80", height: "178", creatinine: "1" })) await pg.fill("#" + k, v);
+for (const [k, v] of Object.entries({ lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "F1", weight: "80", height: "178", creatinine: "1" })) await pg.fill("#" + k, v);
 await pg.waitForTimeout(600);
 await step("2.");
 await pg.fill("#global-search", "folfox");
@@ -85,7 +85,7 @@ check("schema aleasă din căutarea generală", /mFOLFOX6/.test(await pg.locator
 await pg.getByTestId("new-sheet").click();
 await pg.getByTestId("new-sheet-ok").click();
 await pg.waitForTimeout(600);
-for (const [k, v] of Object.entries({ lastName: "Popescu", firstName: "Ion", cnp: "1960515400012", foNumber: "F1", weight: "80", height: "178", creatinine: "1" })) await pg.fill("#" + k, v);
+for (const [k, v] of Object.entries({ lastName: "Popescu", firstName: "Ion", cnp: "1960515400004", foNumber: "F1", weight: "80", height: "178", creatinine: "1" })) await pg.fill("#" + k, v);
 await pg.waitForTimeout(500);
 await pg.evaluate(() => { location.hash = "#/?regimen=gi-colorectal-002"; });
 await pg.waitForTimeout(900);

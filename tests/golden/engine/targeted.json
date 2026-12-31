@@ -90,7 +90,7 @@
      {
       "apptId": "a-1",
       "bsa": 2,
-      "cnp": "1960515400012",
+      "cnp": "1960515400004",
       "cycle": 1,
       "drugs": [
        {
@@ -147,7 +147,7 @@
      {
       "apptId": "a-1",
       "bsa": 2,
-      "cnp": "1960515400012",
+      "cnp": "1960515400004",
       "cycle": 1,
       "drugs": [
        {
@@ -183,7 +183,7 @@
    "patient": {
     "age": "60",
     "bsa": 1.98,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinineClearance": 88.89,
     "cycleNumber": 1,
     "fullName": "Popescu Ion",
@@ -197,7 +197,7 @@
    "patient": {
     "age": "60",
     "bsa": 1.98,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinineClearance": 88.89,
     "cycleNumber": 1,
     "fullName": "Popescu Ion",
@@ -211,7 +211,7 @@
    "patient": {
     "age": "60",
     "bsa": 1.98,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinineClearance": 88.89,
     "cycleNumber": "3",
     "fullName": "Popescu Ion",
@@ -225,7 +225,7 @@
    "patient": {
     "age": "60",
     "bsa": 1.98,
-    "cnp": "1960515400012",
+    "cnp": "1960515400004",
     "creatinineClearance": 88.89,
     "cycleNumber": 1,
     "fullName": "Popescu Ion",

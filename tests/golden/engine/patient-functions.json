@@ -147,211 +147,211 @@
  ],
  "cnp": [
   {
-   "input": "1960515400012",
+   "input": "1960515400004",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "1960515400012"
+   "sanitized": "1960515400004"
   },
   {
-   "input": "2851231123454",
+   "input": "2851231120002",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "2851231123454"
+   "sanitized": "2851231120002"
   },
   {
-   "input": "5000229000117",
+   "input": "5000229000002",
    "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
    "out": {
     "isValid": false,
     "reason": "county"
    },
-   "sanitized": "5000229000117"
+   "sanitized": "5000229000002"
   },
   {
-   "input": "6000229000119",
+   "input": "6000229000004",
    "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
    "out": {
     "isValid": false,
     "reason": "county"
    },
-   "sanitized": "6000229000119"
+   "sanitized": "6000229000004"
   },
   {
-   "input": "7000229520011",
+   "input": "7000229520003",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "7000229520011"
+   "sanitized": "7000229520003"
   },
   {
-   "input": "8000229520013",
+   "input": "8000229520005",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "8000229520013"
+   "sanitized": "8000229520005"
   },
   {
-   "input": "9000229460011",
+   "input": "9000229460001",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "9000229460011"
+   "sanitized": "9000229460001"
   },
   {
-   "input": "3199901010015",
+   "input": "3199901010007",
    "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
    "out": {
     "isValid": false,
     "reason": "date"
    },
-   "sanitized": "3199901010015"
+   "sanitized": "3199901010007"
   },
   {
-   "input": "4199901010017",
+   "input": "4199901010009",
    "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
    "out": {
     "isValid": false,
     "reason": "date"
    },
-   "sanitized": "4199901010017"
+   "sanitized": "4199901010009"
   },
   {
-   "input": "1000229400011",
+   "input": "1000229400003",
    "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
    "out": {
     "isValid": false,
     "reason": "date"
    },
-   "sanitized": "1000229400011"
+   "sanitized": "1000229400003"
   },
   {
-   "input": "1960229400018",
+   "input": "1960229400001",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "1960229400018"
+   "sanitized": "1960229400001"
   },
   {
-   "input": "1960515000014",
+   "input": "1960515000006",
    "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
    "out": {
     "isValid": false,
     "reason": "county"
    },
-   "sanitized": "1960515000014"
+   "sanitized": "1960515000006"
   },
   {
-   "input": "1960515470013",
+   "input": "1960515470005",
    "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
    "out": {
     "isValid": false,
     "reason": "county"
    },
-   "sanitized": "1960515470013"
+   "sanitized": "1960515470005"
   },
   {
-   "input": "1960515510014",
+   "input": "1960515510006",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "1960515510014"
+   "sanitized": "1960515510006"
   },
   {
-   "input": "1960515520011",
+   "input": "1960515520003",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "1960515520011"
+   "sanitized": "1960515520003"
   },
   {
-   "input": "1960515530019",
+   "input": "1960515530000",
    "message": "CNP invalid: codul județului (cifrele 8–9) nu este valid",
    "out": {
     "isValid": false,
     "reason": "county"
    },
-   "sanitized": "1960515530019"
+   "sanitized": "1960515530000"
   },
   {
-   "input": "1961315400016",
+   "input": "1961315400008",
    "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
    "out": {
     "isValid": false,
     "reason": "date"
    },
-   "sanitized": "1961315400016"
+   "sanitized": "1961315400008"
   },
   {
-   "input": "1960000400015",
+   "input": "1960000400007",
    "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
    "out": {
     "isValid": false,
     "reason": "date"
    },
-   "sanitized": "1960000400015"
+   "sanitized": "1960000400007"
   },
   {
-   "input": "1960431400019",
+   "input": "1960431400000",
    "message": "CNP invalid: data nașterii din CNP nu este o dată reală. Verificați cifrele 2–7",
    "out": {
     "isValid": false,
     "reason": "date"
    },
-   "sanitized": "1960431400019"
+   "sanitized": "1960431400000"
   },
   {
-   "input": "1960515400010",
+   "input": "1960515400002",
    "message": "CNP invalid: cifra de control nu corespunde. Verificați dacă ați introdus corect toate cifrele",
    "out": {
     "isValid": false,
     "reason": "checksum"
    },
-   "sanitized": "1960515400010"
+   "sanitized": "1960515400002"
   },
   {
-   "input": "0960515400013",
+   "input": "0960515400005",
    "message": "CNP invalid: prima cifră trebuie să fie între 1 și 9",
    "out": {
     "isValid": false,
     "reason": "sex"
    },
-   "sanitized": "0960515400013"
+   "sanitized": "0960515400005"
   },
   {
-   "input": "196051540001",
+   "input": "196051540000",
    "message": "Vă rugăm să introduceți un CNP valid de 13 cifre",
    "out": {
     "isValid": false,
     "reason": "length"
    },
-   "sanitized": "196051540001"
+   "sanitized": "196051540000"
   },
   {
-   "input": "19605154000123",
+   "input": "19605154000043",
    "message": null,
    "out": {
     "isValid": true
    },
-   "sanitized": "1960515400012"
+   "sanitized": "1960515400004"
   },
   {
-   "input": "1960-515-40001x",
+   "input": "1960-515-40000x",
    "message": "Vă rugăm să introduceți un CNP valid de 13 cifre",
    "out": {
     "isValid": false,
     "reason": "length"
    },
-   "sanitized": "196051540001"
+   "sanitized": "196051540000"
   },
   {
    "input": "",
@@ -1967,10 +1967,10 @@
  "who": [
   {
    "input": {
-    "cnp": "1960515400010",
+    "cnp": "1960515400002",
     "fullName": "X"
    },
-   "out": "1960515400010"
+   "out": "1960515400002"
   },
   {
    "input": {
