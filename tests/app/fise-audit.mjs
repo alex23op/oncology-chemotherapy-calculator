@@ -78,6 +78,9 @@ async function oFisa(app, { r, ciclu, v }) {
   const salvate = await pg.evaluate(() => JSON.parse(localStorage.getItem("onco_sheets_v1") || "[]"));
   const pagini = await paginiPdf(pg);
   const [dl] = await Promise.all([pg.waitForEvent("download"), pg.getByText("Exportă DOCX").click()]);
+  // după export, aplicația golește formularul cu o mică întârziere; altfel ar șterge datele schemei următoare
+  // (waitForFunction nu merge: politica de conținut a paginii oprește eval)
+  for (let i = 0; i < 100 && (await pg.evaluate(() => !!localStorage.getItem("clinical-treatment-data"))); i++) await pg.waitForTimeout(100);
   return { intrebari: app.dialogs.map((d) => d.message), numeWord: dl.suggestedFilename(), word: await textWord(await dl.path()), ecran, fise, salvate: salvate.sort((a, b) => a.treatmentDate.localeCompare(b.treatmentDate)), pagini };
 }
 
