@@ -224,18 +224,23 @@ for (const f of files) {
   }
   await pg.getByText("Calcul doze").first().click();
   await pg.waitForTimeout(1200);
+  const readToasts = () => pg.evaluate(() => [...document.querySelectorAll("[data-sonner-toast]")].map((t) => t.innerText.trim()));
+  const older = await readToasts();
   await pg.getByText("Salvează dozele").last().click();
   await pg.waitForTimeout(600);
   const afterSave = await pg.evaluate(() => JSON.parse(localStorage.getItem("clinical-treatment-data")));
   const saved = (afterSave.doseWork && afterSave.doseWork.saved) || [];
   const genBtn = pg.getByText("Generează fișa tratament").last();
   const generateEnabled = await genBtn.isEnabled();
-  // Sonner păstrează mesajele cât sunt vizibile; se citesc imediat după generare.
+  // Sonner păstrează mesajele doar cât sunt vizibile (4 secunde); se citesc după salvare și după generare, ca un
+  // calculator încărcat să nu le piardă pe cele dintâi.
+  const early = (await readToasts()).filter((t) => !older.includes(t));
   if (generateEnabled) {
     await genBtn.click();
     await pg.waitForTimeout(2000);
   }
-  const toasts = await pg.evaluate(() => [...document.querySelectorAll("[data-sonner-toast]")].map((t) => t.innerText.trim()));
+  const late = await readToasts();
+  const toasts = late.concat(early.filter((t) => !late.includes(t)));
   const store = await pg.evaluate(() => {
     const j = (k) => {
       try {
@@ -283,6 +288,11 @@ for (const f of files) {
   for (const h of g.storage.hist || []) if (h?.a) h.a = h.a.replace("25.12.2026", "28.12.2026").replace("01.01.2027", "04.01.2027");
   // premedicația din PEV ajunge și pe fișa salvată (lista pentru farmacie; auditul 2, N13)
   if (c.id === "U01" && g.storage.sheets?.[0]) g.storage.sheets[0].premeds = PEV_U01;
+  // pacientul salvat ține și creatinina, cu ziua ei, și plafonul de 2 m² (B-02, 31.12.2026); înainte se pierdeau
+  for (const p of g.storage.patients || []) {
+    const f = g.storage.form?.patientData || {};
+    Object.assign(p, { creatinine: f.creatinine || "", creatinineUnit: f.creatinineUnit || "mg/dL", bsaCapEnabled: !!f.bsaCapEnabled }, f.creatinine ? { creatinineDate: "2026-12-04" } : {});
+  }
   if (process.env.SHOW) console.log(c.id, JSON.stringify(store.sheets?.[0]?.premeds), JSON.stringify(g.storage.form?.supportiveData?.groupedPremedications)?.slice(0, 700));
   for (const k of ["sheets", "patients", "appts", "hist"]) check(`${c.id}: stocarea ${k}`, !firstDiff(N(g.storage[k]), N(store[k])), firstDiff(N(g.storage[k]), N(store[k])));
   const gf = g.storage.form || {}, nf = store.form || {};

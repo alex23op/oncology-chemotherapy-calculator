@@ -38,7 +38,7 @@ import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNo
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, applyCarriedEdits, carriedEdits, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdit, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
 import { Textarea } from "@/components/ui/textarea";
-import { schemeDoseText } from "@/core/sheetView";
+import { bsaText, schemeDoseText } from "@/core/sheetView";
 import { linkOn } from "@/core/link";
 import { patientCures, sameCureDate, setNotGiven, sheetDate } from "@/core/sheets";
 import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
@@ -511,6 +511,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           <p className="text-sm font-medium text-blue-900" data-testid="dose-phase">
             {phaseLine((t as { phase?: PhaseInfo }).phase)}
             {(t as { phase?: PhaseInfo }).phase!.manual ? " — aleasă de dvs." : ""}
+          </p>
+        )}
+        {p > 0 && (
+          <p className="text-sm text-muted-foreground" data-testid="dose-bsa">
+            Suprafață corporală folosită: <span className="font-medium text-foreground">{bsaText(p, bsa)}</span>
           </p>
         )}
       </CardHeader>

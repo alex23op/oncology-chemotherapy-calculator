@@ -21,6 +21,8 @@ export interface SavedPatient {
   heightUnit: string;
   creatinine: string;
   creatinineUnit: string;
+  /** ziua în care s-a salvat creatinina (31.12.2026); lipsește la pacienții salvați înainte */
+  creatinineDate?: string;
   bsaCapEnabled: boolean;
   lastRegimenId?: string;
   lastRegimenName?: string;
@@ -30,6 +32,10 @@ export interface SavedPatient {
 }
 
 const str = (v: unknown): string => (typeof v == "string" ? v : typeof v == "number" && isFinite(v) ? String(v) : "");
+const isoDay = (ms: number): string => {
+  const d = new Date(ms);
+  return Number.isFinite(d.getTime()) ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : "";
+};
 /** Numele afișat: „Nume Prenume”. */
 export const patientName = (p: { lastName: string; firstName: string }): string => `${p.lastName} ${p.firstName}`.trim();
 
@@ -66,6 +72,7 @@ export function patientRecord(d: Record<string, any>, regimen?: { id: string; na
     heightUnit: str(d.heightUnit) || "cm",
     creatinine: str(d.creatinine),
     creatinineUnit: str(d.creatinineUnit) || "mg/dL",
+    ...(str(d.creatinine).trim() ? { creatinineDate: isoDay(now) } : {}),
     bsaCapEnabled: !!d.bsaCapEnabled,
     lastRegimenId: regimen?.id,
     lastRegimenName: regimen?.name,
@@ -130,13 +137,28 @@ export function keepTreatment(list: SavedPatient[], r: SavedPatient): SavedPatie
   };
 }
 
+/** Ultima creatinină salvată, cu ziua ei: la ciclul următor câmpul rămâne gol, iar valoarea se arată alături. */
+export interface PreviousCreatinine {
+  value: string;
+  unit: string;
+  date: string;
+}
+export function previousCreatinine(p: SavedPatient): PreviousCreatinine | null {
+  const value = str(p.creatinine).trim();
+  if (!(parseFloat(value.replace(",", ".")) > 0)) return null;
+  return { value, unit: str(p.creatinineUnit) || "mg/dL", date: p.creatinineDate || isoDay(p.savedAt) };
+}
+
 /**
  * Adaugă sau înlocuiește pacientul. Un pacient cu CNP înlocuiește și o înregistrare fără CNP
- * cu același nume (aceeași persoană, salvată înainte să aibă CNP).
+ * cu același nume (aceeași persoană, salvată înainte să aibă CNP). Salvat cu creatinina necompletată,
+ * pacientul păstrează ultima valoare, cu ziua ei (B-02, 31.12.2026).
  */
 export function upsertPatient(list: SavedPatient[], p: SavedPatient): SavedPatient[] {
   const key = nameKey(patientName(p));
-  return list.filter((r) => r.id !== p.id && !(p.cnp && !r.cnp && nameKey(patientName(r)) === key)).concat(p);
+  const replaced = (r: SavedPatient) => r.id === p.id || (!!p.cnp && !r.cnp && nameKey(patientName(r)) === key);
+  const old = str(p.creatinine).trim() ? null : list.filter(replaced).map(previousCreatinine).filter((c) => !!c).pop();
+  return list.filter((r) => !replaced(r)).concat(old ? { ...p, creatinine: old.value, creatinineUnit: old.unit, creatinineDate: old.date } : p);
 }
 
 /**

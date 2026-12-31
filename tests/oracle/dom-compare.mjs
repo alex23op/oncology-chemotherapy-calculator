@@ -394,6 +394,8 @@ function withoutRelease1(lines) {
   // avertismentele vârstă/sex din CNP (10.12.2026; verificate în tests/app/release2.mjs): vârsta
   // depinde de data zilei, deci nu intră în comparația exactă
   out = withoutBlock(out, /data-testid="(age|sex)-cnp(-date)?-mismatch"/, "CNP");
+  // suprafața corporală folosită, la „Calcul doze” (31.12.2026; verificată în tests/app/scenarii-audit.mjs)
+  out = withoutBlock(out, /data-testid="dose-bsa"/, '"Suprafață corporală folosită:"');
   return out.map((l) => l.replace(/^(\s*div\.flex)\.gap-3(\.items-center\.justify-between\.mb-3)$/, "$1$2"));
 }
 

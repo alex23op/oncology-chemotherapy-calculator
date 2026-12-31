@@ -8,8 +8,9 @@ import { useTranslation } from "react-i18next";
 import { FilePlus2, Info } from "lucide-react";
 import { toast as radixToast } from "@/hooks/use-toast";
 import { CANCER_TYPES } from "@/core/data";
-import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, patientName, patientRecord, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
+import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, patientName, patientRecord, previousCreatinine, savePatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { IN_TO_CM, ageOn, cnpBirthInfo, differentCnp, fullName, patientIdentity, validateCnp, weightKg } from "@/core/patient";
+import { formatDate } from "@/core/sheetView";
 import { localIsoDay } from "../dates";
 import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
@@ -164,12 +165,14 @@ function SavedValues({ p }: { p: SavedPatient }) {
   const one = (x: number) => comma(Math.round(x * 10) / 10);
   const w = n(p.weight) > 0 ? `${p.weightUnit === "lbs" ? one(weightKg(n(p.weight), "lbs")) : comma(n(p.weight))} kg` : "necompletată";
   const h = n(p.height) > 0 ? `${p.heightUnit === "inches" ? one(n(p.height) * IN_TO_CM) : comma(n(p.height))} cm` : "necompletată";
-  const c = n(p.creatinine) > 0 ? `${p.creatinine.replace(".", ",")} ${p.creatinineUnit}` : "necompletată";
+  const last = previousCreatinine(p);
+  const c = last ? `${last.value.replace(".", ",")} ${last.unit}${last.date ? ` (${formatDate(last.date)})` : ""}; completați valoarea de azi` : "necompletată";
   return (
     <ul className="list-disc pl-5 text-foreground">
       <li>Greutate: {w}</li>
       <li>Înălțime: {h}</li>
       <li>Creatinină: {c}</li>
+      <li>Plafon de 2 m² pentru suprafața corporală: {p.bsaCapEnabled ? "pornit" : "oprit"}</li>
     </ul>
   );
 }
@@ -431,11 +434,11 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
   }, [baseRegimen, setRegimenData]);
 
   /** Alegerea schemei: cere întâi greutatea, înălțimea, vârsta și sexul pacientului. */
-  const selectRegimen = (r: AnyRegimen) => {
+  const selectRegimen = (r: AnyRegimen, stay = false) => {
     if (toConfirm) {
       radixToast({
         title: "Confirmați datele pacientului",
-        description: "Răspundeți mai întâi dacă greutatea, înălțimea și creatinina sunt cele de azi.",
+        description: "Răspundeți mai întâi dacă greutatea și înălțimea sunt cele de azi.",
         variant: "destructive",
       });
       return;
@@ -458,7 +461,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
         name: r.name,
       }),
     });
-    if (autoJumpEnabled) goTo("support");
+    if (autoJumpEnabled && !stay) goTo("support");
   };
 
   // Legătura din programator: #/?regimen=<id>&appt=<id>&cycle=<n>. Schema se alege automat
@@ -649,7 +652,10 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
       console.warn("Fișa nu a putut fi salvată local", e);
     }
     try {
-      const rec = c.patient && patientRecord(c.patient, c.regimen?.id && c.regimen.name ? { id: c.regimen.id, name: c.regimen.name } : undefined);
+      // creatinina, unitatea ei și plafonul de 2 m² nu sunt pe fișă: se iau din formularul aceluiași pacient (B-02)
+      const pd = state.patientData;
+      const clinical = pd && patientIdentity(pd) === patientIdentity(c.patient) ? { creatinine: pd.creatinine, creatinineUnit: pd.creatinineUnit, bsaCapEnabled: pd.bsaCapEnabled } : {};
+      const rec = c.patient && patientRecord({ ...c.patient, ...clinical }, c.regimen?.id && c.regimen.name ? { id: c.regimen.id, name: c.regimen.name } : undefined);
       if (rec) {
         const list = loadPatients();
         // auditul extern M10: nu se înlocuiește fără confirmare un alt pacient cu același CNP
@@ -876,7 +882,9 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
     const samePatient = !twins && apptIsFor(appt, p);
     handledLink = location.key + apptParam;
     run = newRun({ id: apptParam!, who: null });
-    startPatient(samePatient ? { ...p, nextCycleDate: undefined, nextCycleManual: false, ...fromLink() } : fromLink());
+    const last = samePatient && p ? patientRecord(p) : null;
+    // aceeași persoană, altă cură: creatinina se completează din nou, ca la pacientul ales din căutare
+    startPatient(samePatient ? { ...p, creatinine: "", previousCreatinine: (last && previousCreatinine(last)) || p?.previousCreatinine || null, nextCycleDate: undefined, nextCycleManual: false, ...fromLink() } : fromLink());
     if (twins)
       radixToast({
         variant: "destructive",
@@ -884,7 +892,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
         description: `Pentru programarea „${cod}” există pacienți cu CNP-uri diferite. Alegeți pacientul din căutare și verificați CNP-ul.`,
       });
     // același pacient, altă cură: valorile din formular se confirmă din nou (O24)
-    onNewSheet((samePatient && p && patientRecord(p)) || undefined);
+    onNewSheet(last || undefined);
   };
   const formHas = !!(state.patientData?.fullName || state.patientData?.cnp || state.patientData?.weight || state.regimenData?.selectedRegimen);
   useEffect(() => {
@@ -938,7 +946,8 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
     if (!r) return;
     const p = state.patientData;
     if (p && p.weight && p.height && p.age && p.sex) {
-      selectRegimen(r);
+      // pacient reluat: rămâne la pasul 1 până se completează creatinina de azi
+      selectRegimen(r, !p.creatinine && !!p.previousCreatinine);
       setParams({}, { replace: true });
     } else if (!announced.current) {
       announced.current = true;
@@ -1220,7 +1229,15 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
             >
               Le modific
             </AlertDialogCancel>
-            <AlertDialogAction data-testid="confirm-patient-ok" onClick={() => setToConfirm(null)}>
+            <AlertDialogAction
+              data-testid="confirm-patient-ok"
+              onClick={() => {
+                setToConfirm(null);
+                if (state.patientData?.creatinine || !state.patientData?.previousCreatinine) return;
+                goTo("patient");
+                setTimeout(() => document.getElementById("creatinine")?.focus(), 300);
+              }}
+            >
               Sunt actuale
             </AlertDialogAction>
           </AlertDialogFooter>

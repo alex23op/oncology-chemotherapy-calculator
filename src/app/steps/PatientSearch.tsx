@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, patientName, patientRecord, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
+import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, patientName, patientRecord, previousCreatinine, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
 import { localIsoDay } from "../dates";
 import { cnpAgeOn, cnpBirthInfo } from "@/core/patient";
 import { usePersistence } from "../state/persistence";
@@ -42,7 +42,9 @@ export default function PatientSearch({
       weightUnit: p.weightUnit,
       height: p.height,
       heightUnit: p.heightUnit,
-      creatinine: p.creatinine,
+      // creatinina se completează la fiecare ciclu; ultima valoare apare sub câmp (decizia medicului, 31.12.2026)
+      creatinine: "",
+      previousCreatinine: previousCreatinine(p),
       creatinineUnit: p.creatinineUnit,
       bsaCapEnabled: p.bsaCapEnabled,
       cycleNumber: (p.lastCycle || 0) + 1,

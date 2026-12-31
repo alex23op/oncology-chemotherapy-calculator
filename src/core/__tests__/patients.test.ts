@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadPatients, patientRecord, removePatient, savePatients, searchPatients, upsertPatient, PATIENTS_KEY } from "../patients";
+import { loadPatients, patientRecord, previousCreatinine, removePatient, savePatients, searchPatients, upsertPatient, PATIENTS_KEY } from "../patients";
 
 const mem = () => {
   const m = new Map<string, string>();
@@ -53,5 +53,31 @@ describe("Pacienții salvați", () => {
     expect(searchPatients(l, "1960515").map((p) => p.lastName)).toEqual(["Popescu"]);
     expect(searchPatients(l, "   ")).toEqual([]);
     expect(searchPatients(l, "zzz")).toEqual([]);
+  });
+});
+
+describe("creatinina pacientului salvat (B-02, 31.12.2026)", () => {
+  const zi = (d: string) => new Date(d + "T09:00:00").getTime();
+  const pacient = (o: object, d: string) => patientRecord({ firstName: "Test", lastName: "Fictiv", cnp: "1960515400004", weight: "70", height: "175", bsaCapEnabled: true, ...o }, undefined, zi(d))!;
+
+  it("se salvează cu ziua ei și cu plafonul", () => {
+    const p = pacient({ creatinine: "1,1" }, "2026-12-04");
+    expect(p).toMatchObject({ creatinine: "1,1", creatinineDate: "2026-12-04", bsaCapEnabled: true });
+    expect(previousCreatinine(p)).toEqual({ value: "1,1", unit: "mg/dL", date: "2026-12-04" });
+  });
+  it("salvat fără creatinină, pacientul păstrează ultima valoare și ziua ei", () => {
+    const list = upsertPatient(upsertPatient([], pacient({ creatinine: "1.1", creatinineUnit: "mg/dL" }, "2026-12-04")), pacient({ creatinine: "", creatinineUnit: "μmol/L" }, "2026-12-25"));
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ creatinine: "1.1", creatinineUnit: "mg/dL", creatinineDate: "2026-12-04" });
+    expect(upsertPatient(list, pacient({ creatinine: "1.4" }, "2026-12-26"))[0]).toMatchObject({ creatinine: "1.4", creatinineDate: "2026-12-26" });
+  });
+  it("pacient salvat de o versiune mai veche: ziua salvării; fără valoare: nimic", () => {
+    const { creatinineDate: _, ...vechi } = pacient({ creatinine: "1" }, "2026-11-20");
+    expect(previousCreatinine(vechi)?.date).toBe("2026-11-20");
+    expect(previousCreatinine(pacient({}, "2026-11-20"))).toBeNull();
+  });
+  it("creatinina altui pacient cu același nume nu se preia", () => {
+    const altul = pacient({ creatinine: "2", cnp: "2850101400000" }, "2026-12-04");
+    expect(upsertPatient([altul], pacient({}, "2026-12-05")).map((p) => p.creatinine)).toEqual(["2", ""]);
   });
 });
