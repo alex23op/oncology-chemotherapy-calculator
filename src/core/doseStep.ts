@@ -7,7 +7,7 @@ import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
 import { cnpMessage, creatinineMgDl, patientIdentity, validateCnp, validatePatientSafe, weightKg } from "./patient";
-import { formatDate } from "./sheetView";
+import { finalUnitText, formatDate } from "./sheetView";
 import { NO_SOLVENT_ROUTE, lineSolvent, needsSolvent, solventIssue } from "./solvent";
 import type { DrugCalculation, Regimen } from "./types";
 
@@ -371,6 +371,33 @@ export interface GenerateInput {
 
 export type GenerateResult = { ok: false; error: string } | { ok: false; cancelled: true } | { ok: true; sheet: Record<string, unknown> };
 
+/** Peste acest procent de scădere față de doza calculată, aplicația întreabă la generare (decizia medicului, 31.12.2026). */
+export const ASK_BELOW_PERCENT = 50;
+
+/**
+ * Întrebările despre doze, înainte de generarea fișei (auditul din 30.12.2026):
+ * - B-03: doza finală cu peste 50% mai mică decât cea calculată („1.500” scris în loc de 1500);
+ * - P-05: ziua 1 redusă, dar zilele 8/15 rămase la doza întreagă.
+ * `lines`: medicamentele care se administrează.
+ */
+export function doseQuestions(lines: DrugCalculation[], dn: (name: string) => string = (x) => x): string[] {
+  const out: string[] = [];
+  const small = (q: DrugCalculation, calc: number, fin: number, percent: number | null, day?: number) => {
+    // jumătate de zecime: o doză redusă exact cu 50% și rotunjită la 0,1 mg nu e o scădere mai mare
+    if (!(calc > 0) || !(percent !== null ? percent > ASK_BELOW_PERCENT : fin < calc * (1 - ASK_BELOW_PERCENT / 100) - 0.05)) return;
+    const pct = Math.round((1 - fin / calc) * 1000) / 10;
+    const mg = (x: number) => `${Math.round(x * 1000) / 1000} ${finalUnitText(q.drug.unit)}`;
+    out.push(`${dn(q.drug.name)}${day ? ` (ziua ${day})` : ""}: doza finală, ${mg(fin)}, este cu ${pct}% mai mică decât cea calculată, ${mg(calc)}.`);
+  };
+  for (const q of lines) {
+    if (!q.drug.skipDay1) small(q, Number(q.calculatedDose), Number(q.finalDose), Number(q.reductionPercentage) || 0);
+    for (const x of q.extraAdministrations || []) if (!x.omitted) small(q, Number(x.calculatedDose), Number(x.finalDose), null, x.day);
+    const r = q.drug.skipDay1 ? null : extraDoseReductionWarning(q);
+    if (r) out.push(`${dn(q.drug.name)}: doza din ziua 1 este redusă cu ${r.percent}%, dar cea din ${r.days.map((d) => `ziua ${d}`).join(" și ")} a rămas întreagă.`);
+  }
+  return out;
+}
+
 /** Verifică, în ordine, dacă fișa se poate genera și construiește datele fișei. */
 export function generateSheet(g: GenerateInput): GenerateResult {
   const d = g.patient;
@@ -416,7 +443,12 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   const cnp = validateCnp(d.cnp);
   if (cnp.isValid === false && !g.confirm(`${cnpMessage(cnp.reason).replace(/^Vă rugăm să introduceți un CNP valid de 13 cifre$/, "CNP-ul nu are 13 cifre")} (${d.cnp}). Dozele cumulative se leagă de CNP. Dacă pacientul nu are CNP românesc, puteți continua. Generezi totuși fișa?`))
     return { ok: false, cancelled: true };
-  if (pv.critical?.length && !g.confirm(`${pv.critical.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
+  // creatinina goală sau 0: clearance-ul lipsește, deci nici ajustările renale nu se verifică (31.12.2026)
+  const noCreatinine = !(parseFloat(String(d.creatinine ?? "").replace(",", ".")) > 0);
+  const ask = [...(pv.critical || []), ...(noCreatinine ? ["Creatinina nu este completată: clearance-ul nu se poate calcula, iar dozele nu sunt verificate după funcția renală."] : [])];
+  if (ask.length && !g.confirm(`${ask.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
+  const doses = doseQuestions(given, dn);
+  if (doses.length && !g.confirm(`${doses.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const wrongVariant = (g.shown || []).filter((q) => q.selected !== false && q.variantWarning).map((q) => `${dn(q.drug.name)}: ${q.variantWarning}`);
   // Auditul 2 (23.12.2026): cura cu acest ciclu e deja efectuată; fișa ei intră în dozele cumulative
   if (

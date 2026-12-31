@@ -534,3 +534,8 @@ Deciziile medicului:
    valoare se arată alături, cu data la care a fost salvată (decizia medicului). La schimbarea numărului de ciclu pe aceeași fișă,
    creatinina din formular rămâne.
 3. **Plafonul de 2 m²** ales la un pacient rămâne la el; la pacienții noi e oprit. Starea lui apare în fereastra de confirmare.
+4. **Praguri de întrebare la generarea fișei** (decizia medicului): doza finală cu peste 50% mai mică decât cea calculată (la exact 50% nu
+   întreabă); greutatea sub 40 kg; înălțimea sub 130 cm; vârsta sub 18 ani. Pentru valori prea mari nu s-a ales un prag, în afară de
+   suprafața corporală de peste 3,5 m², care întreba și înainte. Doza finală cu peste 10% mai mare rămâne doar cu avertisment.
+5. **Fără prag clinic:** greutatea în kg mai mare decât înălțimea în cm (par inversate); ziua 1 redusă, zilele 8/15 întregi; creatinina
+   necompletată sau 0.

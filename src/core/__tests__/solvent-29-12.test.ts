@@ -18,7 +18,7 @@ const mem = () => {
   const m = new Map<string, string>();
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) } as unknown as Storage;
 };
-const PT = { fullName: "Popescu Ion", cnp: "1960515400004", treatmentDate: "2026-12-01", weight: "80", height: "180", age: "50" };
+const PT = { fullName: "Popescu Ion", cnp: "1960515400004", treatmentDate: "2026-12-01", weight: "80", height: "180", age: "50", creatinine: "1" };
 function sheet(id: string, cycle: number, c: SolventChoices = { solvents: {}, volumes: {} }, confirm: (m: string) => boolean = () => true) {
   const regimen = applyPhase(reg(id), cycle);
   const lines = calculateRegimen(regimen, { bsa: 2, weight: 80, age: 50, crcl: 100 }, {}, cycle);
