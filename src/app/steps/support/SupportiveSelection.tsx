@@ -22,6 +22,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { PEV_SOLVENTS, SUPPORTIVE_CATALOG, SUPPORTIVE_NAME_MAP } from "@/core/data";
+import { editPremed, isPerPatient, newPremed, oneForm, premedDose, premedDoseLine, premedMissing, premedUnit, type PremedPatient } from "@/core/premedDose";
+import { num } from "@/core/format";
 import { unitText } from "@/core/sheetView";
 import { tSafe as r } from "../../i18n";
 
@@ -48,6 +50,9 @@ export function newGroupId(existing: { id: string }[], now = Date.now()): string
   while (existing.some((g) => g.id === `${base}-${i}`)) i++;
   return `${base}-${i}`;
 }
+
+/** „8 mg • IV”; fără doză în catalog, numai calea. */
+const catalogText = (m: Med) => [m.dosage ? `${m.dosage} ${unitText(m.unit)}`.trim() : "", m.route].filter(Boolean).join(" • ");
 
 function useCatalog() {
   return useMemo(() => {
@@ -139,7 +144,7 @@ function MedicationPicker({ selected, onChange, placeholder }: { selected: Med[]
                               )}
                             </div>
                             <div className="text-xs text-muted-foreground">
-                              {m.dosage} {unitText(m.unit)} • {m.route} • {m.category}
+                              {catalogText(m)} • {m.category}
                             </div>
                           </div>
                         </div>
@@ -183,7 +188,75 @@ function MedicationPicker({ selected, onChange, placeholder }: { selected: Med[]
   );
 }
 
-function PevGroups({ selectedAgents, grouping, onGroupingChange }: { selectedAgents: Med[]; grouping: Grouping; onGroupingChange: (g: Grouping) => void }) {
+/**
+ * Doza unui medicament (B-09, 01.01.2027): doza totală și numărul de fiole sunt legate, medicul scrie oricare dintre ele.
+ * Cât conține o fiolă vine din listă și se poate schimba. Dedesubt se vede exact ce apare pe fișă.
+ */
+function DoseFields({ m, patient, onChange }: { m: Med; patient?: PremedPatient; onChange: (m: Med) => void }) {
+  const d = premedDose(m, patient);
+  const set = (field: "dose" | "unitCount" | "unitType" | "strength") => (v: string) => onChange(editPremed(m, field, v, patient));
+  const missing = premedMissing(m, patient);
+  const listed = premedUnit(m.name)?.strength;
+  const auto = isPerPatient(m) && !d.auto ? premedDose({ ...m, dose: null, unitCount: undefined }, patient) : null;
+  const input = "h-8 mt-1";
+  return (
+    <div className="space-y-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm" data-testid="premed-dose">
+        {d.unit && (
+          <div>
+            <Label className="text-xs text-muted-foreground">Doză totală ({unitText(d.unit)})</Label>
+            <DecimalInput aria-label={`Doză totală ${m.name}`} value={d.dose ?? ""} onValueChange={set("dose")} className={cn(input, missing && "border-amber-500")} />
+          </div>
+        )}
+        <div>
+          <Label className="text-xs text-muted-foreground">Număr de {d.form || "unități"}</Label>
+          <DecimalInput aria-label={`Număr de unități ${m.name}`} value={d.count ?? ""} onValueChange={set("unitCount")} className={input} />
+        </div>
+        <div>
+          <Label className="text-xs text-muted-foreground">{r("units.unitType", "Tip unitate")}</Label>
+          <select
+            aria-label={`Tip unitate ${m.name}`}
+            value={d.form}
+            onChange={(e) => set("unitType")(e.target.value)}
+            className="w-full h-8 mt-1 px-2 rounded-md border border-input bg-background text-sm"
+          >
+            <option value="">{r("units.selectType", "Selectați tipul")}</option>
+            <option value="fiole">{r("units.fiole", "fiole")}</option>
+            <option value="comprimate">{r("units.comprimate", "comprimate")}</option>
+            <option value="flacoane">{r("units.flacoane", "flacoane")}</option>
+            {(!d.unit || d.form === "mg") && <option value="mg">{r("units.mg", "mg")}</option>}
+            <option value="ml">{r("units.ml", "ml")}</option>
+          </select>
+        </div>
+        {d.unit && d.form && d.form !== "mg" && (
+          <div>
+            <Label className="text-xs text-muted-foreground">
+              1 {oneForm(d.form)} conține ({unitText(d.unit)})
+            </Label>
+            <DecimalInput aria-label={`Conținut ${m.name}`} value={d.strength ?? ""} onValueChange={set("strength")} className={input} placeholder="nu se știe" />
+          </div>
+        )}
+      </div>
+      {missing ? (
+        <p className="text-xs text-amber-700" data-testid="premed-missing">
+          Scrieți doza sau numărul de {d.form || "unități"}.{m.dosage ? ` Doza din catalog: ${m.dosage} ${unitText(m.unit)}` : ""}
+          {listed && d.form !== "ml" ? `${m.dosage ? ";" : ""} 1 ${oneForm(d.form)} are ${num(listed)} ${unitText(d.unit)}.` : m.dosage ? "." : ""}
+        </p>
+      ) : (
+        <p className="text-xs text-muted-foreground" data-testid="premed-line">
+          Pe fișă: <span className="font-medium text-foreground">{premedDoseLine(m, patient)}</span>
+        </p>
+      )}
+      {auto?.dose != null && auto.dose !== d.dose && (
+        <button type="button" className="text-xs underline" onClick={() => onChange({ ...m, dose: null, unitCount: undefined })}>
+          Folosește doza calculată: {num(auto.dose)} {unitText(auto.unit)} ({m.dosage} {unitText(m.unit)})
+        </button>
+      )}
+    </div>
+  );
+}
+
+function PevGroups({ selectedAgents, grouping, onGroupingChange, patient }: { selectedAgents: Med[]; grouping: Grouping; onGroupingChange: (g: Grouping) => void; patient?: PremedPatient }) {
   const [g, setG] = useState(grouping);
   useEffect(() => setG(grouping), [grouping]);
   const set = (next: Grouping) => {
@@ -199,12 +272,11 @@ function PevGroups({ selectedAgents, grouping, onGroupingChange }: { selectedAge
   const addMeds = (id: string, meds: Med[]) => {
     const grp = g.groups.find((x) => x.id === id);
     if (!grp) return;
-    const fresh = meds.filter((m) => !grp.medications.some((e) => e.name === m.name));
+    const fresh = meds.filter((m) => !grp.medications.some((e) => e.name === m.name)).map((m) => newPremed(m));
     patch(id, (x) => ({ ...x, medications: [...x.medications, ...fresh] }));
   };
   const removeMed = (id: string, name: string) => patch(id, (x) => ({ ...x, medications: x.medications.filter((m) => m.name !== name) }));
-  const setMed = (id: string, name: string, field: string, value: unknown) =>
-    patch(id, (x) => ({ ...x, medications: x.medications.map((m) => (m.name === name ? { ...m, [field]: value } : m)) }));
+  const setMed = (id: string, next: Med) => patch(id, (x) => ({ ...x, medications: x.medications.map((m) => (m.name === next.name ? next : m)) }));
 
   const medRow = (m: Med, groupId?: string) => (
     <div className="border rounded-md p-3 bg-background transition-all border-border hover:bg-muted/50">
@@ -212,7 +284,7 @@ function PevGroups({ selectedAgents, grouping, onGroupingChange }: { selectedAge
         <div className="flex-1">
           <div className="font-medium text-sm">{m.name}</div>
           <div className="text-xs text-muted-foreground">
-            {m.dosage} {m.route}
+            {catalogText(m)}
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -226,34 +298,7 @@ function PevGroups({ selectedAgents, grouping, onGroupingChange }: { selectedAge
           )}
         </div>
       </div>
-      {groupId && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-          <div>
-            <Label className="text-xs text-muted-foreground">{r("units.unitCount", "Număr unități")}</Label>
-            <DecimalInput
-              value={m.unitCount || ""}
-              onValueChange={(v) => setMed(groupId, m.name, "unitCount", parseFloat(v) || undefined)}
-              className="h-8 mt-1"
-              placeholder="1, 2, 3..."
-            />
-          </div>
-          <div>
-            <Label className="text-xs text-muted-foreground">{r("units.unitType", "Tip unitate")}</Label>
-            <select
-              value={m.unitType || ""}
-              onChange={(e) => setMed(groupId, m.name, "unitType", e.target.value)}
-              className="w-full h-8 mt-1 px-2 rounded-md border border-input bg-background text-sm"
-            >
-              <option value="">{r("units.selectType", "Selectați tipul")}</option>
-              <option value="fiole">{r("units.fiole", "fiole")}</option>
-              <option value="comprimate">{r("units.comprimate", "comprimate")}</option>
-              <option value="flacoane">{r("units.flacoane", "flacoane")}</option>
-              <option value="mg">{r("units.mg", "mg")}</option>
-              <option value="ml">{r("units.ml", "ml")}</option>
-            </select>
-          </div>
-        </div>
-      )}
+      {groupId && <DoseFields m={m} patient={patient} onChange={(next) => setMed(groupId, next)} />}
     </div>
   );
   const unassigned = selectedAgents.filter((a) => !g.groups.some((x) => x.medications.some((m) => m.name === a.name)));
@@ -397,11 +442,14 @@ export default function SupportiveSelection({
   onSelectionChange,
   groupedPremedications,
   onGroupingChange,
+  patient,
 }: {
   selectedAgents?: Med[];
   onSelectionChange?: (m: Med[]) => void;
   groupedPremedications?: Grouping;
   onGroupingChange?: (g: Grouping) => void;
+  /** suprafața și greutatea fișei, pentru dozele pe m² și pe kg */
+  patient?: PremedPatient;
 }) {
   const [agents] = useState(selectedAgents);
   const [grouping, setGrouping] = useState<Grouping>(groupedPremedications ?? { groups: [], individual: [] });
@@ -427,6 +475,7 @@ export default function SupportiveSelection({
       <PevGroups
         selectedAgents={agents}
         grouping={grouping}
+        patient={patient}
         onGroupingChange={(g) => {
           setGrouping(g);
           onGroupingChange?.(g);

@@ -151,7 +151,7 @@ const SCREENS = {
     await addPev(pg, "Ser fiziologic 0.9% 100ml", ["Ondansetron", "Dexametazonă"]);
     await pg.clock.setFixedTime(FIXED + 1);
     await addPev(pg, "Glucoză 5% 250ml", ["Famotidină i.v."]);
-    await pg.locator("main input[placeholder='1, 2, 3...']").first().fill("2");
+    await pg.locator("main input[placeholder='1, 2, 3...'], main input[aria-label^='Număr de unități']").first().fill("2");
     await pg.locator("main select").first().selectOption("fiole");
     await pg.waitForTimeout(400);
     return pg.evaluate(SERIALIZE, "main");

@@ -64,8 +64,13 @@ describe("datele de referință, identice cu versiunea actuală", () => {
     expect(diff(renal.belowRuleRange, ref.renalLow)).toEqual([]);
   });
   it("catalogul suportiv, numele, solvenții PEV, toxicitățile", () => {
-    expect(diff(plain(supportive), ref.supportiveCatalog)).toEqual([]);
-    expect(diff(nameMap, ref.supportiveNameMapRoEn)).toEqual([]);
+    // singurul medicament adăugat: furosemidul comprimate (01.01.2027)
+    const NOU = "Furosemid p.o.";
+    const vechi = (plain(supportive) as { agents: { name: string }[] }[]).map((c) => ({ ...c, agents: c.agents.filter((a) => a.name !== NOU) }));
+    expect(diff(vechi, ref.supportiveCatalog)).toEqual([]);
+    const { [NOU]: nou, ...nume } = nameMap as Record<string, string>;
+    expect(nou).toBe("Furosemide");
+    expect(diff(nume, ref.supportiveNameMapRoEn)).toEqual([]);
     expect(diff(solvents, ref.pevSolventOptions)).toEqual([]);
     expect(diff(tox.map((t) => [t.key, t.label]), ref.toxicityItems)).toEqual([]);
   });

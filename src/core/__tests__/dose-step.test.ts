@@ -82,6 +82,7 @@ describe("dose step equals the oracle", () => {
   it("generate-sheet checks (in order) and sheet data", () => {
     const errors: string[] = [];
     let omitted = 0;
+    const noPremed: string[] = [];
     let noSolvent = 0;
     for (const c of g.gen) {
       const t = reg(c.input.t);
@@ -99,6 +100,12 @@ describe("dose step equals the oracle", () => {
       // etapa 6 (auditul final, C1): dozele vechi nu se mai pot „salva din nou”; doar „Recalculează”
       const wantMsgs = (c.messages as string[]).map((m) => m.replace(" sau salvează din nou dozele înainte", " înainte"));
       diff(messages, wantMsgs, `${c.label} messages`, errors);
+      // B-10 (01.01.2027): fără premedicație, încă o întrebare, ultima; numai la cazul fără premedicație
+      const last = confirms[confirms.length - 1];
+      if (/^Nu e aleasă nicio premedicație\./.test(last ?? "")) {
+        confirms.pop();
+        noPremed.push(c.label);
+      }
       diff(confirms, c.confirms, `${c.label} confirms`, errors);
       // „Nu se administrează” (decizia din 07.12.2026): medicamentul debifat nu mai apare pe fișă
       let want = c.sheet;
@@ -129,6 +136,7 @@ describe("dose step equals the oracle", () => {
       diff(got, numereNoi(want), `${c.label} sheet`, errors);
     }
     expect(errors).toEqual([]);
+    expect(noPremed).toEqual(["no supportive data"]);
     expect(omitted).toBeGreaterThan(0);
     expect(noSolvent).toBeGreaterThan(0);
   });

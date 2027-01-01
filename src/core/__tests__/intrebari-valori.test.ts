@@ -68,16 +68,27 @@ describe("dozele", () => {
 });
 
 describe("generarea fișei", () => {
-  const genereaza = (patient: object, shown = linii("tc-adj"), raspuns = true) => {
+  const DEXA = { groupedPremedications: { groups: [{ id: "g1", solvent: "no-solvent", medications: [{ name: "Dexametazonă", dosage: "8", unit: "mg", dose: 8 }], notes: "" }], individual: [] } };
+  const genereaza = (patient: object, shown = linii("tc-adj"), raspuns = true, premedicatie: object = DEXA) => {
     const intrebari: string[] = [];
     const rez = generateSheet({
       patient: { fullName: "Fictiv Test", cnp: "1660515400005", weight: "70", height: "175", age: "60", sex: "male", creatinine: "1", cycleNumber: 1, treatmentDate: "2026-12-04", ...patient },
+      supportiveData: { selectedAntiemetics: [], ...premedicatie },
       computed: shown, shown, stale: false, regimen: schema("tc-adj"), bsa: 1.85, weight: 70, crcl: 77.78, age: 60, height: 175, sex: "male",
       confirm: (m: string) => (intrebari.push(m), raspuns),
     } as any);
     return { intrebari, ok: rez.ok };
   };
   it("date obișnuite: nicio întrebare", () => expect(genereaza({})).toEqual({ intrebari: [], ok: true }));
+  it("fără premedicație (B-10): întreabă la orice schemă; un PEV gol nu e premedicație, unul cu observații este", () => {
+    const pev = (notes: string, medications: object[] = []) => ({ groupedPremedications: { groups: [{ id: "g1", solvent: "no-solvent", medications, notes }], individual: [] } });
+    const NIMIC = [expect.stringMatching(/^Nu e aleasă nicio premedicație\. Pe fișă va scrie „Premedicație: NEALEASĂ”\./)];
+    expect(genereaza({}, undefined, false, {})).toEqual({ intrebari: NIMIC, ok: false });
+    expect(genereaza({}, undefined, true, pev(""))).toEqual({ intrebari: NIMIC, ok: true });
+    expect(genereaza({}, undefined, true, pev("Dexametazonă 8 mg, 30 min"))).toEqual({ intrebari: [], ok: true });
+    // medicament ales, dar fără doză
+    expect(genereaza({}, undefined, true, pev("", [{ name: "Atropină", dosage: "0.25-1", unit: "mg", dose: null }]))).toEqual({ intrebari: [expect.stringMatching(/^Premedicație fără doză: Atropină\./)], ok: true });
+  });
   it("creatinina goală sau 0: întreabă; „Anulează” oprește fișa", () => {
     for (const creatinine of ["", "0"]) {
       const r = genereaza({ creatinine }, undefined, false);

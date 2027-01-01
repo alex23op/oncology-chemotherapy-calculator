@@ -110,8 +110,8 @@ describe("confirmarea la generare", () => {
     const asked: string[] = [];
     const res = generateSheet({
       patient, computed: lines, shown: lines, stale: false, regimen, bsa: 2, weight: 80, crcl, age: 60, height: 178, sex: "M",
-      // întrebarea despre premedicația zilei 8 nu se urmărește aici
-      confirm: (m) => (asked.push(m), /premedicația/.test(m) || answer),
+      // întrebarea despre premedicație nu se urmărește aici
+      confirm: (m) => (asked.push(m), /premedica/i.test(m) || answer),
       cumulative: plannedCumulative(patient, 2, lines, 1, id, () => ({ sheets: [], appts: [], limits: {}, prior: {}, ...ctx }) as CumulativeContext, today),
     });
     return { ok: res.ok, asked: asked.filter((m) => /contraindicat|cumulativă|nemarcate/.test(m)) };

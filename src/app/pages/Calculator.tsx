@@ -17,7 +17,7 @@ import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, st
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
 import { applyPhase, phaseIntervalDays } from "@/core/phases";
 import { Button } from "@/components/ui/button";
-import { doseWorkKey, regimenWorkId, sheetBasis, sheetBasisChanged, stableJson } from "@/core/doseStep";
+import { doseWorkKey, regimenWorkId, sheetBasis, sheetBasisChanged, stableJson, effectiveBsa } from "@/core/doseStep";
 import { createSheetSaver, dayLink, doneSheetIds, doneSheetToReplace, loadSheets, removeStaleDaySheets, storedAppts, type SavedByGeneration, type SheetSource } from "@/core/sheets";
 import { nameKey, nameKeySorted } from "@/core/text";
 import {
@@ -1047,6 +1047,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
   // intervalul variantei sau, într-o fază cu ritm propriu (întreținere la 28/42 de zile), al fazei
   const intervalDays = chosenIntervalDays(regimen, work?.choices) ?? phaseIntervalDays(regimen);
   const pdWeight = pd ? weightKg(parseFloat(pd.weight), pd.weightUnit) : 0;
+  const premedPatient = { bsa: effectiveBsa(Number(pd?.bsa) || 0, pd?.bsaCapEnabled), weight: pdWeight };
 
   // data vizitelor propuse apare și pe fișele zilelor 8/15 tipărite (auditul 2, N14)
   const sheetToPrint = useMemo(
@@ -1103,7 +1104,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
               {supportDay === 1 ? (
                 <>
                   <RiskCard drugs={regimen.drugs.filter((d: any) => !d.skipDay1)} onRiskLevelChange={setRisk} />
-                  <SupportiveSelection selectedAgents={selectedAgents} onSelectionChange={onSelection} groupedPremedications={grouping} onGroupingChange={setGrouping} />
+                  <SupportiveSelection selectedAgents={selectedAgents} onSelectionChange={onSelection} groupedPremedications={grouping} onGroupingChange={setGrouping} patient={premedPatient} />
                 </>
               ) : (
                 <div className="space-y-6" data-testid={`support-day-${supportDay}`}>
@@ -1124,6 +1125,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
                     onSelectionChange={(list: any[]) => setDayData(supportDay, { selectedAntiemetics: fromAgents(list) })}
                     groupedPremedications={dayData(supportDay).groupedPremedications}
                     onGroupingChange={(g: Grouping) => setDayData(supportDay, { groupedPremedications: g })}
+                    patient={premedPatient}
                   />
                 </div>
               )}

@@ -52,6 +52,16 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Premedicația: doza în mg (01.01.2027)
+- La „Îngrijiri suportive” scrieți doza totală sau numărul de fiole; celălalt se completează singur (20 mg = 2.5
+  fiole de 8 mg). Pe fișă apar amândouă. Dacă fiola este alta, schimbați „1 fiolă conține”.
+- Dozele pe m² și pe kg se calculează singure (dexrazoxan, mesna, rasburicază).
+- Unde doza nu e sigură (de exemplu atropina, 0.25-1 mg), câmpul rămâne gol și o scrieți dumneavoastră.
+- Dacă nu ați ales nicio premedicație, aplicația întreabă înainte de fișă, la orice schemă. Dacă continuați, pe fișă
+  scrie „Premedicație: NEALEASĂ”.
+- La paclitaxel, fișa amintește: „filtru ≤ 0.22 µm, linie fără PVC”.
+- Nou în listă: furosemid comprimate de 40 mg.
+
 Volumul de solvent (01.01.2027)
 - Volumele completate singure au fost revăzute: docetaxelul și carboplatina AUC 2 au acum 500 mL; doxorubicina
   lipozomală, 500 mL de la 90 mg; oxaliplatina, mereu 500 mL. Le puteți schimba la „Calcul doze”, ca până acum.

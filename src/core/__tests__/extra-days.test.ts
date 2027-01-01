@@ -162,7 +162,7 @@ describe("zilele 8/15 de cetuximab", () => {
     const i = t.drugs.findIndex((d) => d.name === "Cetuximab");
     const asked: string[] = [];
     const r = gen("gi-colorectal-011", { [choiceKey(t.id, i)]: 250 }, null, (m) => (asked.push(m), false));
-    expect(asked).toEqual(["Nu e aleasă premedicația pentru ziua 8 și ziua 15. Generezi totuși fișele?"]);
+    expect(asked).toEqual(["Nu e aleasă premedicația pentru ziua 1, ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"]);
     expect(r).toEqual({ ok: false, cancelled: true });
   });
   it("cetuximab la 2 săptămâni: fără fișe separate; scheme fără zile 8/15: datele fișei ca înainte", () => {

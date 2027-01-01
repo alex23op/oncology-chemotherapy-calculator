@@ -1,8 +1,5 @@
 [
   {"cheie": "B-14", "suita": "core", "pas": 12, "titlu": "calcul rotunjit pe parcurs"},
-  {"cheie": "B-09 doza pe m² este și calculată", "suita": "scenarii", "pas": 9, "titlu": "premedicația pe m² apare fără doza în mg"},
-  {"cheie": "B-09 lângă fiole rămâne doza în mg", "suita": "scenarii", "pas": 9, "titlu": "„2 fiole” înlocuiește doza în mg"},
-  {"cheie": "B-10", "suita": "scenarii", "pas": 9, "titlu": "fără premedicație în ziua 1: fără întrebare"},
   {"cheie": "B-13", "suita": "scenarii", "pas": 10, "titlu": "eroarea la salvarea fișei nu se vede"},
   {"cheie": "B-15", "suita": "scenarii", "pas": 10, "titlu": "„Generat” arată ora afișării"},
   {"cheie": "B-16", "suita": "scenarii", "pas": 14, "titlu": "Nr. F.O. marcat obligatoriu, dar necerut"},

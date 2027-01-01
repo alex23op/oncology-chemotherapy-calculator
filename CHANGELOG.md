@@ -11,6 +11,13 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - doxorubicina lipozomală: 500 mL de la exact 90 mg (era de peste 90 mg);
   - oxaliplatina din FOLFOXIRI: mereu 500 mL; nota „250 mL dacă doza ≤ 104 mg” a fost scoasă.
 - **Avertisment** la „Calcul doze” când soluția iese mai diluată decât intervalul din RCP (topotecan, ipilimumab, oxaliplatină). Nu oprește fișa, nu întreabă și nu apare pe fișă.
+- **Doza premedicației este în mg** (B-09), pe ecran, pe fișă, în Word și pe lista pentru farmacie: „20 mg, 2.5 fiole de 8 mg”. Doza totală și numărul de fiole sunt legate: se scrie oricare. Cât conține o fiolă vine din `src/core/data/premed-units.json` (valorile secției, confirmate de medic) și se poate schimba pe loc. Dacă nu se știe, apare numai doza.
+  - mg/m² și mg/kg se calculează: „555 mg (300 mg/m²; 2.22 flacoane de 250 mg)”;
+  - unde catalogul are un interval sau fiola secției nu se potrivește cu doza din catalog, doza o scrie medicul; nescrisă, aplicația întreabă, iar fișa arată „doză necompletată”;
+  - fișele și formularele vechi cu „2 fiole” arată și doza, când fiola e cunoscută;
+  - furosemid comprimate (40 mg), nou în catalog.
+- **Nicio premedicație aleasă** (B-10): aplicația întreabă înainte de generarea fișei, la orice schemă și la ziua 1 (înainte numai la zilele 8/15), iar fișa arată „Premedicație: NEALEASĂ” (înainte „Fără premedicație.”). Un PEV gol nu e socotit premedicație.
+- **Paclitaxel:** sub medicament, pe fișă, „filtru ≤ 0.22 µm, linie fără PVC”. Nu și la nab-paclitaxel.
 
 ## 31.12.2026
 - **„Aplică aceleași modificări” la ciclul următor:** reducerea ajunge pe rândul pe care a fost făcută. La FOLFOX, o reducere a perfuziei de 5-FU ajungea pe bolus, iar perfuzia rămânea la doza întreagă (auditul din 30.12.2026, B-01). Dacă doza din schemă e alta la ciclul nou sau nu e aleasă încă, modificarea nu se aplică, iar un mesaj roșu spune ce a rămas de făcut. Anunțul arată și doza din schemă („5-Fluorouracil 2400 mg/m² −25%”).

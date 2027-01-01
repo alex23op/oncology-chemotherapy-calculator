@@ -558,3 +558,10 @@ Deciziile medicului:
     250 mL până la 190 mg și un maxim de 0.74 mg/mL, fără minim. Carboplatina AUC 1.5 și cea în mg/m² cu radioterapie au rămas la 250 mL.
 12. **Concentrația sub intervalul din RCP:** volumele rămân, cu avertisment pe ecran (decizia medicului). Intervale: oxaliplatină 0.2–0.7 mg/mL
     (emc 7358, pct. 6.6), ipilimumab 1–4 mg/mL (emc 4683, pct. 4.2), topotecan 25–50 µg/mL (Topotecan Hospira, EMA, pct. 6.6).
+13. **Premedicația (B-09, B-10; 01.01.2027),** deciziile medicului: întrebare la orice schemă fără premedicație, fără excepții; modul de administrare
+    nu se tipărește separat (medicul îl scrie la observațiile PEV-ului); la paclitaxel, „filtru ≤ 0.22 µm, linie fără PVC” (RCP Paxene, EMA, pct. 4.2).
+    Doza se scrie în mg, cu fiolele alături. Cât conține o fiolă (`premed-units.json`): confirmate de medic dexametazonă 8 mg, ondansetron 8 mg,
+    granisetron 1 mg, hidrocortizon 100 mg, furosemid 20 mg/2 ml și comprimate de 40 mg, vitamina C 750 mg, dexrazoxan 250 mg, rasburicază 1.5 mg,
+    difenhidramină 30 mg, gluconat de calciu 940 mg, metilprednisolon 125 mg, atropină 1 mg, clemastină 2 mg, clorură de potasiu 74.56 mg/ml și
+    bicarbonat 84 mg/ml (ambele 1 mEq/ml), vitamina B6 250 mg, manitol 150 mg/ml și sulfat de magneziu 100 mg/ml (fiola de
+    10 ml = 1 g); propuse și necontestate: metoclopramid 10 mg, famotidină 20 mg, palonosetron 0.25 mg, fosaprepitant 150 mg, pantoprazol și esomeprazol 40 mg, mesna 400 mg, vitamina B1 100 mg, vitamina B12 1000 µg.

@@ -224,7 +224,7 @@ const BREAST = 0, LUNG = 1;
   check("pasul 4: zilele 8 și 15 afișate", (await pg.getByTestId(`extra-days-${k}`).innerText()).includes("Ziua 15"));
   await pg.getByRole("button", { name: "Generează fișa tratament" }).click();
   await pg.waitForTimeout(1500);
-  check("fără premedicație la zilele 8/15: se cere confirmare", app.dialogs.some((d) => d.message.includes("Nu e aleasă premedicația pentru ziua 8 și ziua 15")), JSON.stringify(app.dialogs));
+  check("fără premedicație la zilele 8/15: se cere confirmare", app.dialogs.some((d) => d.message.includes("Nu e aleasă premedicația pentru ziua 1, ziua 8 și ziua 15")), JSON.stringify(app.dialogs));
   const st = await pg.evaluate(() => ({ s: JSON.parse(localStorage.getItem("onco_sheets_v1") || "[]"), a: JSON.parse(localStorage.getItem("onco_programator_v1") || "[]") }));
   const days = st.s.map((x) => x.day || 1).sort((a, b) => a - b);
   check("fișele salvate: ziua 1, 8 și 15", JSON.stringify(days) === "[1,8,15]", JSON.stringify(days));

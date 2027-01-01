@@ -6,6 +6,7 @@
 import { shownCycles } from "./catalog";
 import { basisUnit, dayDoseText, doseTotal, pumpDuration, type DoseTotal } from "./doseBasis";
 import { iuText, num } from "./format";
+import { premedDoseText, type PremedPatient } from "./premedDose";
 import { GFR_CAP } from "./dose";
 import { phaseLine } from "./phases";
 import { clinicalText, DRUG_LIMITS, drugDisplayName } from "./data";
@@ -125,6 +126,8 @@ export interface PremedRow {
   text?: string;
   name?: string;
   dose?: string;
+  /** al doilea rând al dozei: „2.5 fiole de 8 mg” (B-09, 01.01.2027) */
+  doseNote?: string;
   route?: string;
   /** observațiile PEV-ului (o singură căsuță pe PEV; goală dacă medicul nu a scris nimic) */
   note?: string;
@@ -165,9 +168,7 @@ export interface SheetView {
   nextCycleDate: string;
 }
 
-const unitDose = (o: Any) => (o.unitCount && o.unitType ? `${o.unitCount} ${o.unitType}` : `${o.dosage ?? ""} ${o.unit ?? ""}`.trim());
-
-function premedRows(premedications: Any | undefined, solventGroups: Any | undefined): PremedRow[] | null {
+function premedRows(premedications: Any | undefined, solventGroups: Any | undefined, patient: PremedPatient): PremedRow[] | null {
   const groups: Any[] = solventGroups?.groups ?? [];
   const individual: Any[] = solventGroups?.individual ?? [];
   const inGroups = new Set([...groups.flatMap((g) => (g.medications || []).map((m: Any) => m.name)), ...individual.map((m) => m.name)]);
@@ -178,7 +179,10 @@ function premedRows(premedications: Any | undefined, solventGroups: Any | undefi
   if (!groups.length && !individual.length && !rest.length) return null;
   // Observațiile (decizia din 09.12.2026): o singură căsuță pe PEV, cu ce a scris medicul la PEV;
   // goală dacă nu a scris nimic. Fără observații pe fiecare medicament și fără texte implicite.
-  const med = (m: Any): PremedRow => ({ kind: "med", name: m.name, dose: unitDose(m), route: m.route || "" });
+  const med = (m: Any): PremedRow => {
+    const t = premedDoseText(m, patient);
+    return { kind: "med", name: m.name, dose: t.main, ...(t.note ? { doseNote: t.note } : {}), route: m.route || "" };
+  };
   const rows: PremedRow[] = [];
   const block = (meds: Any[], note: string) =>
     meds.forEach((m, j) => rows.push({ ...med(m), ...(j === 0 ? { note, noteSpan: meds.length } : { noteSpan: 0 }) }));
@@ -189,6 +193,8 @@ function premedRows(premedications: Any | undefined, solventGroups: Any | undefi
     if (meds.length) block(meds, note);
     else if (note) rows.push({ kind: "note", text: `Observații: ${note}` });
   });
+  // numai PEV-uri goale: se văd pe fișă, dar se spune că nu s-a ales nimic
+  if (!individual.length && !rest.length && !groups.some((g) => (g.medications || []).length || String(g.notes || "").trim())) rows.push({ kind: "note", text: NO_PREMED });
   // premedicația din afara PEV-urilor: o căsuță comună
   const other = [...individual, ...rest];
   if (other.length) {
@@ -197,6 +203,12 @@ function premedRows(premedications: Any | undefined, solventGroups: Any | undefi
   }
   return rows;
 }
+
+/** Fișa fără nicio premedicație aleasă (B-10; decizia medicului, 01.01.2027). */
+export const NO_PREMED = "Premedicație: NEALEASĂ";
+
+/** Paclitaxel: cum se administrează, sub medicament (cerința RCP-ului; decizia medicului, 01.01.2027). */
+const drugHandling = (name: unknown): string => (name === "Paclitaxel" ? "filtru ≤ 0.22 µm, linie fără PVC" : "");
 
 const noLimit = (name: unknown) => !(DRUG_LIMITS as Any)[String(name || "")];
 
@@ -224,7 +236,7 @@ function drugRows(list: Any[], crcl?: unknown): DrugRow[] {
     nr: i + 1,
     name: drugDisplayName(String(n.name ?? "")),
     sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
-    notes: [noteText(n.notes), calvertCapText(n, crcl), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
+    notes: [noteText(n.notes), drugHandling(n.name), calvertCapText(n, crcl), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
     observation: String(n.observation ?? "").trim(),
     schemeDose: schemeDoseText(n.dosage, basisUnit(n)),
     finalDose: dayDoseText(n, n.finalDose),
@@ -284,7 +296,7 @@ export function sheetViews(td: Any): SheetView[] {
     day: 1,
     regimenLine: line,
     patientRows: patientRows(p, p.treatmentDate),
-    premeds: premedRows(td?.premedications, td?.solventGroups),
+    premeds: premedRows(td?.premedications, td?.solventGroups, p),
     drugs: drugRows(td?.calculatedDrugs || [], p.creatinineClearance),
   };
   const extra = (Array.isArray(td?.extraSheets) ? td.extraSheets : []).map(
@@ -294,7 +306,7 @@ export function sheetViews(td: Any): SheetView[] {
       regimenLine: `${line} · Ziua ${x.day}`,
       // data vizitei propuse în programator, dacă diferă de ziua teoretică (sâmbătă → luni; auditul 2)
       patientRows: patientRows(p, /^\d{4}-\d{2}-\d{2}$/.test(String(x.visitDate || "")) ? x.visitDate : /^\d{4}-\d{2}-\d{2}$/.test(String(p.treatmentDate || "")) ? addDays(p.treatmentDate, Number(x.day) - 1) : ""),
-      premeds: premedRows(x.premedications, x.solventGroups),
+      premeds: premedRows(x.premedications, x.solventGroups, p),
       drugs: drugRows(x.calculatedDrugs || [], p.creatinineClearance),
     }),
   );

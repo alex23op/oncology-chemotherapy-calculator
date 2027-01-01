@@ -3,6 +3,7 @@
 import { cumulativeKey } from "./cumulative";
 import { linkOn } from "./link";
 import { SHEETS_DEL, recordChanges } from "./deletions";
+import { premedDoseLine } from "./premedDose";
 import { differentCnp, patientIdentity } from "./patient";
 import { nameKey, nameKeySorted, toIsoDay } from "./text";
 import type { Appointment, SheetRecord } from "./types";
@@ -321,7 +322,7 @@ export interface SheetSource {
   day?: number;
 }
 
-type PremedItem = { name?: string; dosage?: string; unit?: string; unitCount?: number; unitType?: string };
+type PremedItem = { name?: string; dosage?: string; unit?: string; unitCount?: number; unitType?: string; dose?: number | null; strength?: number | null };
 type PremedGroup = { medications?: PremedItem[]; notes?: string };
 
 const PREMED_GROUPS = ["antiemetics", "infusionReactionProphylaxis", "gastroprotection", "organProtection", "other"];
@@ -330,7 +331,7 @@ const PREMED_GROUPS = ["antiemetics", "infusionReactionProphylaxis", "gastroprot
 export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now = Date.now(), rand: () => number = Math.random): SheetRecord {
   const p = t.patient || {};
   const pm = (t.premedications || {}) as Record<string, unknown>;
-  const line = (l: PremedItem) => [l.name, l.unitCount && l.unitType ? `${l.unitCount} ${l.unitType}` : l.dosage && l.dosage + (l.unit ? " " + l.unit : "")].filter(Boolean).join(" ");
+  const line = (l: PremedItem) => [l.name, premedDoseLine(l, p)].filter(Boolean).join(" ");
   // Auditul 2 (N13): și premedicația aleasă pe PEV-uri, ca lista pentru farmacie să o aibă
   const pev = [...(t.solventGroups?.groups || []).flatMap((g) => g?.medications || []), ...(t.solventGroups?.individual || [])];
   const premeds = [...new Set([...PREMED_GROUPS.flatMap((g) => (Array.isArray(pm[g]) ? (pm[g] as PremedItem[]) : [])), ...pev].map(line).filter(Boolean))];
