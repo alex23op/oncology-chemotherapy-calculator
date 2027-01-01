@@ -6,6 +6,7 @@
 import { shownCycles } from "./catalog";
 import { basisUnit, dayDoseText, doseTotal, pumpDuration, type DoseTotal } from "./doseBasis";
 import { iuText, num } from "./format";
+import handlingJson from "./data/drug-handling.json";
 import { generatedText, sheetNumber } from "./sheetStamp";
 import { premedDoseText, type PremedPatient } from "./premedDose";
 import { GFR_CAP } from "./dose";
@@ -145,6 +146,8 @@ export interface DrugRow {
   sub: string;
   /** notele schemei, notele dozei, lipsa limitei */
   notes: string;
+  /** îngroșat, sub nume: „NUMAI INTRAVENOS” (P-04, 01.01.2027); gol la celelalte */
+  warning: string;
   /** observația scrisă de medic la „Calcul doze” (30.12.2026); goală: rândul nu apare */
   observation: string;
   schemeDose: string;
@@ -211,8 +214,10 @@ function premedRows(premedications: Any | undefined, solventGroups: Any | undefi
 /** Fișa fără nicio premedicație aleasă (B-10; decizia medicului, 01.01.2027). */
 export const NO_PREMED = "Premedicație: NEALEASĂ";
 
-/** Paclitaxel: cum se administrează, sub medicament (cerința RCP-ului; decizia medicului, 01.01.2027). */
-const drugHandling = (name: unknown): string => (name === "Paclitaxel" ? "filtru ≤ 0.22 µm, linie fără PVC" : "");
+const HANDLING = handlingJson.drugs as Record<string, { text?: string; strong?: string; source: string }>;
+/** Cum se administrează i.v., sub medicament: filtru, lumină, materiale, „NUMAI INTRAVENOS” (data/drug-handling.json). */
+export const drugHandling = (name: unknown, route: unknown): { text?: string; strong?: string } =>
+  /^\s*IV/i.test(String(route ?? "")) && Object.prototype.hasOwnProperty.call(HANDLING, String(name)) ? HANDLING[String(name)] : {};
 
 const noLimit = (name: unknown) => !(DRUG_LIMITS as Any)[String(name || "")];
 
@@ -240,7 +245,8 @@ function drugRows(list: Any[], crcl?: unknown): DrugRow[] {
     nr: i + 1,
     name: drugDisplayName(String(n.name ?? "")),
     sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
-    notes: [noteText(n.notes), drugHandling(n.name), calvertCapText(n, crcl), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
+    notes: [noteText(n.notes), drugHandling(n.name, n.route).text, calvertCapText(n, crcl), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
+    warning: drugHandling(n.name, n.route).strong || "",
     observation: String(n.observation ?? "").trim(),
     schemeDose: schemeDoseText(n.dosage, basisUnit(n)),
     finalDose: dayDoseText(n, n.finalDose),

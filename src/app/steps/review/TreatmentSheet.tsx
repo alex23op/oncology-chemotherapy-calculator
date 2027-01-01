@@ -105,6 +105,7 @@ function Drugs({ v }: { v: SheetView }) {
               <td>
                 <strong>{d.name}</strong>
                 <div className="ms-sm">{d.sub}</div>
+                {d.warning && <div className="ms-warn">{d.warning}</div>}
                 {d.notes && <div className="ms-sm ms-it">{d.notes}</div>}
               </td>
               <td className="ms-c">{d.schemeDose}</td>

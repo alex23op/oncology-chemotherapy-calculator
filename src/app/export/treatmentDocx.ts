@@ -125,6 +125,7 @@ function drugTable(v: SheetView, width: number) {
   const rows = v.drugs.flatMap((d) => {
     const name: TextRun[][] = [[run(d.name, { bold: true })]];
     if (d.sub) name.push([run(d.sub, { size: 15 })]);
+    if (d.warning) name.push([run(d.warning, { bold: true })]);
     if (d.notes) name.push([run(d.notes, { size: 15, italics: true })]);
     const line = new TableRow({
       cantSplit: true,

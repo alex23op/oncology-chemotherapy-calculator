@@ -119,7 +119,8 @@
     "Bolus": "Bolus",
     "48 h (doza totală, pompă elastomerică)": "48 h (doza totală, pompă elastomerică)",
     "24 h infusion": "Perfuzie de 24 de ore",
-    "Bolus IV": "Bolus IV"
+    "Bolus IV": "Bolus IV",
+    "Bolus, 1-5 min": "Bolus, 1-5 min"
   },
   "dilutions": {
     "NaCl 0,9% 500 mL": "NaCl 0,9% 500 mL",
