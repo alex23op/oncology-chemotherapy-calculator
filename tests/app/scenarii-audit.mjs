@@ -351,9 +351,9 @@ const S = {
     await start("gi-colorectal-folfoxiri", { weight: "35", height: "145" });
     await genereaza();
     const [f] = await fise();
-    const nota = /250 mL glucoză 5% dacă doza ≤ 104 mg/.test(f);
+    // decizia medicului (01.01.2027): oxaliplatina mereu în 500 mL; nota cu 250 mL a fost scoasă
     const [, mg, vol] = /85 mg\/m²\t([\d.]+) mg\tGlucoză 5% (\d+) mL/.exec(f) || [];
-    defect("B-07", !(nota && Number(mg) <= 104 && vol !== "250"), mg === "102" && vol === "500", [mg, vol]);
+    check("B-07 o singură valoare: oxaliplatină 102 mg în 500 mL, fără nota cu 250 mL", mg === "102" && vol === "500" && !/250 mL glucoză/.test(f) && /Înaintea 5-FU/.test(f), [mg, vol, f.slice(400, 1200)]);
     await start("gyn-ovarian-carbo-pld");
     await editeaza();
     const v = {};
@@ -363,7 +363,19 @@ const S = {
       v[x] = (await pg.getByTestId("dose-volume").first().innerText()).trim();
     }
     check("doxorubicină lipozomală: sub 90 mg 250 mL, peste 90 mg 500 mL", v["89.9"] === "250 mL" && v["90.1"] === "500 mL", v);
-    defect("B-08", v["90"] === "500 mL", v["90"] === "250 mL", v);
+    check("B-08 doxorubicină lipozomală: la exact 90 mg, 500 mL", v["90"] === "500 mL", v);
+    // volumele schimbate de medic la 01.01.2027, și avertismentul de diluție (doar pe ecran)
+    await start("nccn-sclc-2l-001");
+    const avert = pg.getByTestId("solvent-diluted-0");
+    check("topotecan 250 mL: avertisment pe ecran", /11\.\d µg\/mL în 250 mL, sub intervalul din RCP: 25–50 µg\/mL/.test(await avert.innerText()), await avert.innerText());
+    await genereaza();
+    check("fără întrebare și fără nota pe fișă", !/Concentrație/.test(intrebari()) && !/Concentrație/.test((await fise())[0]), intrebari());
+    for (const [schema, medicament] of [["tc-adj", "Docetaxel"], ["00419a", "Carboplatină"]]) {
+      await start(schema);
+      await genereaza();
+      const t = (await fise())[0];
+      check(`${schema}: ${medicament} în 500 mL`, new RegExp(`${medicament}[\\s\\S]*?\\d mg\\t(NaCl 0,9%|Glucoză 5%) 500 mL`).test(t), t.slice(400, 1200));
+    }
   },
   async "B-09 dozele premedicației"() {
     await start("gu-vip", {}, { premedicatie: pev([med("Dexrazoxan", "300", "mg/m²"), med("Dexametazonă", "8", "mg", { unitCount: 2, unitType: "fiole" })]) });

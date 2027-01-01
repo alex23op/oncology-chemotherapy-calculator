@@ -52,6 +52,12 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Volumul de solvent (01.01.2027)
+- Volumele completate singure au fost revăzute: docetaxelul și carboplatina AUC 2 au acum 500 mL; doxorubicina
+  lipozomală, 500 mL de la 90 mg; oxaliplatina, mereu 500 mL. Le puteți schimba la „Calcul doze”, ca până acum.
+- Când soluția iese mai diluată decât intervalul din RCP (topotecan, ipilimumab, oxaliplatină), apare un avertisment
+  sub volum. Nu oprește fișa și nu se tipărește.
+
 Doza pe zi și doza totală (31.12.2026)
 - La tratamentele pe mai multe zile, ecranul, fișa și Word-ul arată și totalul: „1850 mg/zi × 4 zile = 7400 mg”.
   La 5-FU pe 4-5 zile scrie „7400 mg în pompă”: pompa se pregătește pentru toate zilele.

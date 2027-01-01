@@ -551,3 +551,10 @@ Deciziile medicului:
     fișa scrie și conținutul ei („× 4 zile = 7400 mg în pompă”); mesna i.v. se dă de trei ori pe zi, doza de pe fișă fiind pentru o
     administrare; la FLOT, 5-FU 2600 mg/m² este doza totală, în 24 h. Dozele calculate nu s-au schimbat. De clarificat: la cele două
     scheme cu „22 de ore pe zi” (00552a, 00705a), cum se potrivește pauza de 2 ore cu o singură pompă pentru 4 zile.
+11. **Volumele de solvent (B-07, B-08; 01.01.2027),** revăzute de medic: ciclofosfamidă 500 mL, paclitaxel 80 mg/m² 250 mL, docetaxel 500 mL
+    (și până la 190 mg), etopozid sub 200 mg 500 mL, cisplatină 20–25 mg/m² 500 mL și 40–80 mg/m² 1000 mL, irinotecan 500 mL, ipilimumab
+    1 mg/kg 100 mL, carboplatină AUC 2 500 mL, oxaliplatină mereu 500 mL, doxorubicină lipozomală 500 mL de la 90 mg. Câmpul `dilution`
+    din scheme nu se vede în aplicație și, la medicamentele din tabel, nu se folosește. Docetaxel: RCP-ul (emc 7206, pct. 6.6) indică punga de
+    250 mL până la 190 mg și un maxim de 0.74 mg/mL, fără minim. Carboplatina AUC 1.5 și cea în mg/m² cu radioterapie au rămas la 250 mL.
+12. **Concentrația sub intervalul din RCP:** volumele rămân, cu avertisment pe ecran (decizia medicului). Intervale: oxaliplatină 0.2–0.7 mg/mL
+    (emc 7358, pct. 6.6), ipilimumab 1–4 mg/mL (emc 4683, pct. 4.2), topotecan 25–50 µg/mL (Topotecan Hospira, EMA, pct. 6.6).

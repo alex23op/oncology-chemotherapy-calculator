@@ -2,17 +2,17 @@
 // independent de src/core/solvent.ts: 5-FU de cel puțin 22 h pe pompă; „bolus”/„push” (și 5-FU în 2-5 minute)
 // ca bolus; altfel solventul schemei, cu volumul doar când schema are unul singur, altfel „___ mL”.
 const NO_SOLVENT = /^\s*(po|p\.o\.|oral|im|i\.m\.|sc|s\.c\.|sq)\s*$/i;
-// Volumele din documentul de referință (30.12.2026), scrise separat de solvent-volumes.json.
+// Volumele din documentul de referință (30.12.2026, revăzute la 01.01.2027), scrise separat de solvent-volumes.json.
 const FIXED = { Oxaliplatin: 500, Irinotecan: 500, Leucovorin: 250, Cyclophosphamide: 500, Gemcitabine: 250, Pemetrexed: 100, Trastuzumab: 250, Pertuzumab: 250, Ramucirumab: 250, "Trastuzumab deruxtecan": 100, Bevacizumab: 100, Panitumumab: 100, "Ziv-aflibercept": 100, Cetuximab: 500, Atezolizumab: 250, Durvalumab: 250, Nivolumab: 100, Pembrolizumab: 100, Ipilimumab: 100, Topotecan: 250 };
 function reference(d, dose) {
   if (FIXED[d.name]) return FIXED[d.name];
   const n = Number(String(d.dosage).replace(/[^\d.]/g, ""));
-  if (d.name === "Carboplatin") return String(d.dosage + d.unit).includes("AUC") && n > 2 ? 500 : 250;
+  if (d.name === "Carboplatin") return String(d.dosage + d.unit).includes("AUC") && n > 1.5 ? 500 : 250;
   if (d.name === "Cisplatin") return n > 25 ? 1000 : 500;
   if (d.name === "Paclitaxel") return n > 100 ? 500 : 250;
-  if (d.name === "Docetaxel") return dose > 190 ? 500 : 250;
+  if (d.name === "Docetaxel") return 500;
   if (d.name === "Etoposide") return dose >= 200 ? 1000 : 500;
-  if (d.name === "Pegylated Liposomal Doxorubicin") return dose > 90 ? 500 : 250;
+  if (d.name === "Pegylated Liposomal Doxorubicin") return dose >= 90 ? 500 : 250;
   return undefined;
 }
 export function expectSolvent(d, dose) {

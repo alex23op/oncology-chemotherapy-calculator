@@ -8,7 +8,7 @@ import { createSheetSaver, loadSheets } from "../sheets";
 import { sheetViews, solventCell } from "../sheetView";
 import { offDays } from "../offDays";
 import { pharmacyDrug } from "../../scheduler/sheets";
-import { SOLVENT_RULES, SOLVENT_VOLUMES, defaultSolvent, defaultVolume, isLongInfusion, lineSolvent, needsSolvent, previousSolvents, solventIssue, withSolvent, type SolventChoices } from "../solvent";
+import { SOLVENT_RULES, SOLVENT_VOLUMES, defaultSolvent, defaultVolume, isLongInfusion, lineSolvent, lowConcentration, needsSolvent, previousSolvents, solventIssue, withSolvent, type SolventChoices } from "../solvent";
 import type { Drug, DrugCalculation } from "../types";
 
 const all = CANCER_TYPES.flatMap((t) => t.regimens);
@@ -104,15 +104,15 @@ describe("fișa", () => {
 describe("volumele din documentul de referință (confirmate la 30.12.2026)", () => {
   const v = (name: string, dosage: string, unit: string, dose = 100) => defaultVolume({ name, dosage, unit } as Drug, dose);
   it("treptele după doza din schemă", () => {
-    expect([v("Carboplatin", "AUC5", "AUC"), v("Carboplatin", "AUC4", "AUC"), v("Carboplatin", "AUC2", "AUC"), v("Carboplatin", "AUC1.5", "AUC"), v("Carboplatin", "70", "mg/m²/day")]).toEqual([500, 500, 250, 250, 250]);
+    expect([v("Carboplatin", "AUC5", "AUC"), v("Carboplatin", "AUC4", "AUC"), v("Carboplatin", "AUC2", "AUC"), v("Carboplatin", "AUC1.5", "AUC"), v("Carboplatin", "70", "mg/m²/day")]).toEqual([500, 500, 500, 250, 250]); // AUC 2: 500 mL (01.01.2027)
     expect([v("Cisplatin", "20", "mg/m²/day"), v("Cisplatin", "25", "mg/m²"), v("Cisplatin", "40", "mg/m²"), v("Cisplatin", "75", "mg/m²")]).toEqual([500, 500, 1000, 1000]);
     expect([v("Paclitaxel", "80", "mg/m²"), v("Paclitaxel", "175", "mg/m²")]).toEqual([250, 500]);
   });
   it("treptele după doza finală", () => {
-    expect([v("Docetaxel", "75", "mg/m²", 190), v("Docetaxel", "75", "mg/m²", 191)]).toEqual([250, 500]);
+    expect([v("Docetaxel", "75", "mg/m²", 90), v("Docetaxel", "75", "mg/m²", 190), v("Docetaxel", "75", "mg/m²", 191)]).toEqual([500, 500, 500]); // 01.01.2027
     expect([v("Etoposide", "100", "mg/m²/day", 199), v("Etoposide", "100", "mg/m²/day", 200)]).toEqual([500, 1000]);
-    expect([v("Pegylated Liposomal Doxorubicin", "30", "mg/m²", 90), v("Pegylated Liposomal Doxorubicin", "30", "mg/m²", 91)]).toEqual([250, 500]);
-    expect(defaultVolume({ name: "Docetaxel", dosage: "75", unit: "mg/m²" } as Drug)).toBeUndefined();
+    expect([v("Pegylated Liposomal Doxorubicin", "30", "mg/m²", 89.9), v("Pegylated Liposomal Doxorubicin", "30", "mg/m²", 90), v("Pegylated Liposomal Doxorubicin", "30", "mg/m²", 90.1)]).toEqual([250, 500, 500]); // B-08
+    expect(defaultVolume({ name: "Etoposide", dosage: "100", unit: "mg/m²/day" } as Drug)).toBeUndefined();
   });
   it("alegerea medicului trece înaintea lor", () => {
     expect(lineSolvent({ drug: { name: "Docetaxel", dosage: "75", unit: "mg/m²" }, finalDose: 150, selectedVolume: 1000, volumeChosen: true })).toMatchObject({ volume: 1000 });
@@ -131,6 +131,32 @@ describe("volumele din documentul de referință (confirmate la 30.12.2026)", ()
   });
   it("nab-paclitaxel: volum liber (nu se diluează), cu mențiunea spălării liniei", () => {
     for (const d of all.flatMap(drugsOf).filter((x) => x.name === "nab-Paclitaxel")) expect([defaultVolume(d, 200), d.notes]).toEqual([undefined, "După administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL"]);
+  });
+});
+
+describe("o singură sursă pentru volum (B-07, 01.01.2027)", () => {
+  it("volumele confirmate de medic", () => {
+    const v = (name: string, dosage: string, unit: string, dose: number) => defaultVolume({ name, dosage, unit } as Drug, dose);
+    expect([
+      v("Cyclophosphamide", "600", "mg/m²", 1100), v("Paclitaxel", "80", "mg/m²", 148), v("Docetaxel", "75", "mg/m²", 138), v("Etoposide", "100", "mg/m²/day", 185),
+      v("Cisplatin", "20", "mg/m²/day", 37), v("Cisplatin", "25", "mg/m²", 46), v("Cisplatin", "40", "mg/m²", 74), v("Cisplatin", "80", "mg/m²", 148),
+      v("Irinotecan", "165", "mg/m²", 305), v("Ipilimumab", "1", "mg/kg", 70), v("Carboplatin", "AUC2", "AUC", 200), v("Oxaliplatin", "85", "mg/m²", 90),
+    ]).toEqual([500, 250, 500, 500, 500, 500, 1000, 1000, 500, 100, 500, 500]);
+  });
+  it("nicio notă de pe fișă nu dă alt volum decât cel tipărit", () => {
+    const rows: string[] = [];
+    for (const r of all) for (const d of drugsOf(r).filter(needsSolvent)) {
+      const note = String(d.notes ?? "").replace(/spălarea liniei[^.;]*/i, "");
+      if (/\d\s*mL/.test(note)) rows.push(`${d.name}: ${note}`);
+    }
+    // singura notă cu volume: aceeași regulă ca în tabel (89.9 / 90 / 90.1, mai sus)
+    expect([...new Set(rows)]).toEqual(["Pegylated Liposomal Doxorubicin: 250 mL sub 90 mg, 500 mL de la 90 mg. Prima administrare: cel mult 1 mg/min"]);
+  });
+  it("concentrația sub minimul din RCP: doar avertisment", () => {
+    expect(lowConcentration("Topotecan", 2.8, 250)).toBe("Concentrație 11.2 µg/mL în 250 mL, sub intervalul din RCP: 25–50 µg/mL (RCP topotecan, pct. 6.6).");
+    expect(lowConcentration("Ipilimumab", 70, 100)).toMatch(/^Concentrație 0\.7 mg\/mL în 100 mL, sub intervalul din RCP: 1–4 mg\/mL/);
+    expect(lowConcentration("Oxaliplatin", 99.9, 500)).toMatch(/^Concentrație 0\.19 mg\/mL în 500 mL/); // nu „0.2”
+    expect([lowConcentration("Oxaliplatin", 100, 500), lowConcentration("Ipilimumab", 100, 100), lowConcentration("Topotecan", 2.5, 100), lowConcentration("Topotecan", 2.8, 0), lowConcentration("Topotecan", 2.8, undefined), lowConcentration("Cisplatin", 1, 1000), lowConcentration("toString", 1, 1000)]).toEqual([null, null, null, null, null, null, null]);
   });
 });
 

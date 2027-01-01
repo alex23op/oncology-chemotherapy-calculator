@@ -3,6 +3,7 @@
 // în schemă: pe fișă apare atunci „___ mL”.
 import rules from "./data/solvent-rules.json";
 import volumes from "./data/solvent-volumes.json";
+import { num } from "./format";
 import { sheetDate } from "./sheets";
 import { nameKey } from "./text";
 import type { Drug, DrugCalculation, SheetDrug, SheetRecord } from "./types";
@@ -72,6 +73,21 @@ export function referenceVolume(d: Partial<Drug>, dose?: number): number | undef
     return s.volume;
   }
   return undefined;
+}
+
+const MIN_CONCENTRATION = (volumes as unknown as { minConcentration: Record<string, { min: number; range: string; source: string }> }).minConcentration;
+/**
+ * Soluția iese mai diluată decât minimul din RCP: avertisment la „Calcul doze”, fără întrebare și fără notă pe fișă
+ * (decizia medicului, 01.01.2027: volumele rămân). Null când nu e cazul sau volumul nu e ales.
+ */
+export function lowConcentration(name: unknown, dose: unknown, volume: unknown): string | null {
+  const m = Object.prototype.hasOwnProperty.call(MIN_CONCENTRATION, String(name)) ? MIN_CONCENTRATION[String(name)] : undefined;
+  const c = Number(dose) / Number(volume);
+  if (!m || !(Number(dose) > 0) || !(Number(volume) > 0) || c >= m.min - 1e-9) return null;
+  const micro = m.range.includes("µg");
+  // rotunjit în jos, ca o valoare de sub minim să nu apară egală cu el
+  const shown = micro ? `${num(Math.floor(c * 1e4) / 10)} µg/mL` : `${num(Math.floor(c * 100) / 100)} mg/mL`;
+  return `Concentrație ${shown} în ${volume} mL, sub intervalul din RCP: ${m.range} (${m.source}).`;
 }
 
 /**

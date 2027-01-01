@@ -10682,7 +10682,7 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "dilution": "500 mL Glu 5%",
-            "notes": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU",
+            "notes": "Înaintea 5-FU",
             "availableSolvents": [
               "D5W"
             ]
@@ -10749,7 +10749,7 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "dilution": "500 mL Glu 5%",
-            "notes": "250 mL glucoză 5% dacă doza ≤ 104 mg; înaintea 5-FU",
+            "notes": "Înaintea 5-FU",
             "availableSolvents": [
               "D5W"
             ]
