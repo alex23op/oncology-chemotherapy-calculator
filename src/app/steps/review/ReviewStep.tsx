@@ -119,7 +119,7 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
   return (
     <div className="space-y-4">
       {saveError && (
-        <div className="rounded-md border border-destructive bg-destructive/10 p-3 text-sm text-destructive" role="alert" data-testid="sheet-not-saved">
+        <div className="rounded-md border border-destructive bg-destructive/10 p-3 text-sm text-destructive print:hidden" role="alert" data-testid="sheet-not-saved">
           ⚠ <strong>{saveError}</strong>{" "}
           <button type="button" className="underline" onClick={onRetrySave}>
             Salvează din nou
@@ -130,7 +130,7 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
         <TreatmentSheet treatmentData={sheet} />
       </div>
       {views[0].sheetNo && (
-        <div className="text-sm text-muted-foreground" data-testid="sheet-stamp">
+        <div className="text-sm text-muted-foreground print:hidden" data-testid="sheet-stamp">
           Fișa nr. <strong>{views[0].sheetNo}</strong>, generată {views[0].generated}. Numărul apare în subsolul fiecărei pagini tipărite și în Word.
           <Confirmations list={sheet.confirmations} />
           {sheet.confirmations?.length ? <div className="text-xs">Confirmările nu se tipăresc; rămân la „Fișele salvate ale pacientului” (Date pacient).</div> : null}

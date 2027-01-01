@@ -9,7 +9,7 @@ export default function SavedSheets({ sheets, patient }: { sheets: SheetRecord[]
   const list = patient?.fullName ? patientSheets(sheets, patient) : [];
   if (!list.length) return null;
   return (
-    <details className="rounded-md border p-3 text-sm" data-testid="saved-sheets">
+    <details className="rounded-md border p-3 text-sm print:hidden" data-testid="saved-sheets">
       <summary className="cursor-pointer font-medium">Fișele salvate ale pacientului ({list.length})</summary>
       <p className="mt-2 text-xs text-muted-foreground">
         La fiecare ciclu se păstrează ultima fișă generată. O foaie tipărită cu alt număr este o versiune mai veche.

@@ -496,6 +496,9 @@ check("B-15", !!a && a === b, [a, b]);
     const lipit = (t) => t.replace(/\s+/g, "");
     check("P-08: numărul pe fiecare pagină tipărită", pagini.length > 0 && pagini.every((p) => lipit(p).includes(`Fișanr.${n1}`)), pagini.map((p) => p.slice(-200)));
     check("P-06: confirmările nu se tipăresc", !pagini.some((p) => /Confirmat|nu este completată/.test(p)) && !/Confirmat|nu este completată/.test(f), pagini);
+    await pg.emulateMedia({ media: "print" });
+    check("P-06: nici la tipărirea cu Ctrl+P", !(await pg.getByTestId("sheet-stamp").isVisible()));
+    await pg.emulateMedia({ media: null });
     // altă generare și altă dată: alt număr
     await pas("doze");
     await genereaza();
