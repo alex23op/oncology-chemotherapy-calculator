@@ -32,6 +32,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
+import { basisUnit, dayDoseText, doseBasis, doseTotal, pumpDuration } from "@/core/doseBasis";
 import { amountText, doseFromInput, doseText, doseToInput, num } from "@/core/format";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
@@ -65,6 +66,13 @@ export interface DoseCalculatorProps {
 
 const name = (q: { drug: { name: string } }) => drugDisplayName(q.drug.name);
 const duration = (q: Line) => clinicalText("durations", (q.administrationDuration || q.drug.administrationDuration || "") as string);
+
+/** Ce se scrie în câmpul dozei finale: pe zi, pe administrare sau doza întregii perfuzii (B-06). */
+const editUnit = (d: Line["drug"]): string => {
+  if (d.unit === "units") return "UI";
+  const kind = doseBasis(d).kind;
+  return kind === "perDay" ? "mg/zi" : kind === "perDose" ? "mg pe administrare" : kind === "total" ? "mg, doza totală" : "mg";
+};
 
 /** „5-Fluorouracil 2400 mg/m² −25%”: doza din schemă spune care rând, când medicamentul are mai multe. */
 const editText = (e: CarriedEdit) =>
@@ -495,7 +503,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
         aria-label={tr("doseCalculator.administrationDurationAria", "Introduceți timpul de administrare pentru {{drug}}", { drug: name(q) })}
       />
     ) : (
-      <p className="font-medium">{duration(q) || "-"}</p>
+      <p className="font-medium">{pumpDuration(duration(q), q.drug, lineSolvent(q as Parameters<typeof lineSolvent>[0]).value) || "-"}</p>
     );
 
   return (
@@ -699,6 +707,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           )}
           {shown.map((q, k) => {
             const checks = finalDoseChecks(q, cx);
+            const total = doseTotal(q.drug, q.finalDose, lineSolvent(q as Parameters<typeof lineSolvent>[0]).value);
             const spec = q.choiceSpec;
             const onCustom = (raw: string) => {
               if (!spec || spec.kind !== "range") return;
@@ -712,7 +721,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                 <div>
                   <h4 className={cn("font-medium", off && "line-through text-muted-foreground")}>{name(q)}</h4>
                   <p className="text-sm text-muted-foreground">
-                    {schemeDoseText(q.pendingChoice ? q.originalDosage : q.drug.dosage, q.drug.unit)}
+                    {schemeDoseText(q.pendingChoice ? q.originalDosage : q.drug.dosage, basisUnit(q.drug))}
                     {" • "}
                     {q.drug.route}
                     {q.drug.day && ` • ${clinicalText("days", q.drug.day)}`}
@@ -897,7 +906,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
                     <div>
                       <Label className="text-muted-foreground">{tr("doseCalculator.calculatedDose", "Doză calculată")}</Label>
-                      <p className="font-medium text-lg">{doseText(q.calculatedDose, q.drug.unit, 1)}</p>
+                      <p className="font-medium text-lg">{dayDoseText(q.drug, q.calculatedDose, 1)}</p>
                     </div>
                     <div>
                       <Label className="text-muted-foreground">Reducere (%)</Label>
@@ -918,7 +927,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                       )}
                     </div>
                     <div>
-                      <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză finală")}{editing && q.drug.unit === "units" && " (UI)"}</Label>
+                      <Label className="text-muted-foreground">{tr("doseCalculator.finalDose", "Doză finală")}{editing && ` (${editUnit(q.drug)})`}</Label>
                       {editing ? (
                         <DecimalInput
                           value={doseToInput(q.finalDose, q.drug.unit)}
@@ -929,7 +938,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           aria-label={tr("doseCalculator.finalDoseAria", "Introduceți doza finală pentru {{drug}}", { drug: name(q) })}
                         />
                       ) : (
-                        <p className="font-medium text-lg text-accent">{doseText(q.finalDose, q.drug.unit)}</p>
+                        <p className="font-medium text-lg text-accent">{dayDoseText(q.drug, q.finalDose)}</p>
+                      )}
+                      {total && (
+                        <p className={cn("text-xs mt-1", total.pump ? "font-semibold" : "text-muted-foreground")} data-testid={`dose-total-${k}`}>
+                          {total.text}
+                        </p>
                       )}
                     </div>
                     <div>

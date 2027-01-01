@@ -4,7 +4,8 @@
 // plus diferențele decise: numele medicamentelor în română (O16), textele clinice traduse
 // (ziua, durata) și fișele separate ale zilelor 8/15 (05.12.2026).
 import { shownCycles } from "./catalog";
-import { doseText, iuText, num } from "./format";
+import { basisUnit, dayDoseText, doseTotal, pumpDuration, type DoseTotal } from "./doseBasis";
+import { iuText, num } from "./format";
 import { GFR_CAP } from "./dose";
 import { phaseLine } from "./phases";
 import { clinicalText, DRUG_LIMITS, drugDisplayName } from "./data";
@@ -144,6 +145,8 @@ export interface DrugRow {
   observation: string;
   schemeDose: string;
   finalDose: string;
+  /** „× 4 zile = 7400 mg în pompă”, „doza totală” (B-06, 31.12.2026) */
+  doseTotal?: DoseTotal;
   solvent: string;
   duration: string;
 }
@@ -215,17 +218,21 @@ export function calvertCapText(d: { unit?: unknown; dosage?: unknown }, crcl: un
 }
 
 function drugRows(list: Any[], crcl?: unknown): DrugRow[] {
-  return (list || []).map((n, i) => ({
+  return (list || []).map((n, i) => {
+    const total = doseTotal(n, n.finalDose, n.solvent);
+    return {
     nr: i + 1,
     name: drugDisplayName(String(n.name ?? "")),
     sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
     notes: [noteText(n.notes), calvertCapText(n, crcl), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
     observation: String(n.observation ?? "").trim(),
-    schemeDose: schemeDoseText(n.dosage, n.unit),
-    finalDose: doseText(n.finalDose, n.unit),
+    schemeDose: schemeDoseText(n.dosage, basisUnit(n)),
+    finalDose: dayDoseText(n, n.finalDose),
+    ...(total ? { doseTotal: total } : {}),
     solvent: solventCell(n) || "–",
-    duration: durationText(n.administrationDuration) || "–",
-  }));
+    duration: pumpDuration(durationText(n.administrationDuration), n, n.solvent) || "–",
+    };
+  });
 }
 
 function patientRows(t: Any, treatmentDate: unknown): [string, string][][] {

@@ -120,6 +120,24 @@ async function docxSections(buf) {
     : [];
 }
 
+/**
+ * Fără textele noi de la B-06 (doza totală, conținutul pompei, mesna de 3 ori pe zi; 31.12.2026), ca restul fișei să se
+ * compare exact cu versiunea veche. Textele noi sunt verificate, pe toate schemele, în fise-audit.mjs.
+ */
+function withoutB06(text, reg) {
+  let t = text
+    .replace(/\n(?:×\s\d+\szile = [\d.]+\smg(?:\sîn\spompă)?|doza totală)\n(\t?)/g, (_, tab) => tab || "\n")
+    .replace(/(\d mg) ×\s3\spe\szi/g, "$1")
+    .replace(/(2[0-4] de ore) pe zi, \d zile(, perfuzie continuă)/g, "$1$2")
+    .replace(/(2[0-4] de ore pe zi), \d zile/g, "$1");
+  for (const d of reg.drugs || []) {
+    if (!/^\s*Days?\s+\d+\s*[-–]\s*\d+/.test(String(d.day)) || /\/day$/.test(String(d.unit)) || ["5-Fluorouracil", "Mesna"].includes(d.name)) continue;
+    // topotecan, vinblastină, dactinomicină: „/zi” e nou și la doza din schemă
+    t = t.replace(new RegExp(`${esc(`${d.dosage} ${d.unit}`)}/zi([\\t\\n])([\\d.]+ mg)/zi`, "g"), `${d.dosage} ${d.unit}$1$2`);
+  }
+  return t;
+}
+
 /** Toate rândurile diferite (diff pe rânduri, LCS), ca listă „- vechi” / „+ nou”. */
 function lineDiff(a, b) {
   const x = a.split("\n"), y = b.split("\n");
@@ -247,15 +265,16 @@ for (const g of golden) {
   g.sheetText = labels(g.sheetText);
   g.docx.paragraphs = g.docx.paragraphs.map(labels);
   const want = goldenWithTranslations(g.sheetText, reg);
-  const got = backToEn(main);
+  const noi = (s) => withoutB06(backToEn(s), reg);
+  const got = noi(main);
   const d1 = firstLineDiff(want, got);
-  const dDocx = firstLineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), backToEn(docx.sections[0].join("\n")));
+  const dDocx = firstLineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), noi(docx.sections[0].join("\n")));
   const newRec = normRecord(docx.record.find((r) => !r.day || r.day === 1));
   if (CHANGED.has(rid) || sheets.length > 1 || (g.sheetRecord?.drugs || []).some((d) => NO_SOLVENT.test(String(d.route || "")) && d.solvent)) {
     // schemele schimbate și fișele zilelor 8/15: tot ce diferă, comparat cu lista verificată
     const snap = {
       sheet: lineDiff(want, got),
-      word: lineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), backToEn(docx.sections[0].join("\n"))),
+      word: lineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), noi(docx.sections[0].join("\n"))),
       record: keyDiff(normRecord(g.sheetRecord), newRec),
       fileName: g.docx.suggestedFilename === docx.name ? [] : [docx.name],
       extraSheets: sheets.slice(1).map((x) => x.text.replace(/Generat [\d.]+, [\d:]+/, "Generat …")),

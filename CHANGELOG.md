@@ -19,6 +19,12 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 - **Dozele pe zi** au „mg/zi” și la „Calcul doze”, ca pe fișă.
 - **Plafonul de 125 mL/min la carboplatină se vede** (B-11), pe ecran și pe fișă: „AUC 6 × (125 + 25); clearance 181, plafonat la 125 mL/min”. Doza nu s-a schimbat.
 - **Un singur fel de a scrie numerele** (B-12): punct zecimal, cel mult 3 zecimale, fără zero la final („740 mg”, nu „740.0 mg”), mii cu spațiu („30 000 UI”). „NaCl 0,9%” rămâne cu virgulă.
+- **Doza pe zi și doza totală** (auditul din 30.12.2026, B-06), pe ecran, pe fișă și în Word:
+  - tratamentele pe mai multe zile arată ambele: „1850 mg/zi × 4 zile = 7400 mg”; la 5-FU în perfuzie pe 4–5 zile, „7400 mg în pompă”, fiindcă pompa se pregătește pentru toate zilele, iar durata e „24 de ore pe zi, 4 zile”;
+  - 5-FU cu doza întregii perfuzii (46 h, 48 h, FLOT): „doza totală”;
+  - topotecanul i.v., vinblastina și dactinomicina au acum „/zi”; mesna, „444 mg × 3 pe zi”;
+  - la „Editează”, câmpul spune ce se scrie: „mg/zi”, „mg, doza totală”, „mg pe administrare” sau „UI”.
+- Nota „Doză modificată de medic; doza calculată” din fișele zilelor 8/15 scrie bleomicina în UI (scria „30 mg (30 units)”).
 - Teste noi din audit (`tests/audit/README.md`); CNP-urile din teste sunt evident fictive (numărul de ordine 000).
 
 ## 30.12.2026

@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { CANCER_TYPES, clinicalText, drugDisplayName } from "@/core/data";
 import { buildSearchIndex, searchAll, searchInCancer } from "@/core/regimenSearch";
+import { basisUnit } from "@/core/doseBasis";
 import { schemeDoseText } from "@/core/sheetView";
 import type { Regimen } from "@/core/types";
 
@@ -120,7 +121,7 @@ const RegimenCard = memo(function RegimenCard({
         <div className="flex flex-wrap gap-1">
           {regimen.drugs.slice(0, 3).map((d, i) => (
             <Badge key={i} variant="outline" className="text-xs">
-              {drugDisplayName(d.name)} {schemeDoseText(d.dosage, d.unit)}
+              {drugDisplayName(d.name)} {schemeDoseText(d.dosage, basisUnit(d))}
               {d.day && ` (${clinicalText("days", d.day)})`}
             </Badge>
           ))}

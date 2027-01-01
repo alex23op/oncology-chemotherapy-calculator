@@ -547,3 +547,7 @@ Deciziile medicului:
    sunt aceleași, scrise în UI (30 → 30 000; 400 → 400 000). În date și în fișele salvate rămân unitățile.
 8. **Scrierea numerelor (B-12):** punct zecimal, fără zerouri la final, mii cu spațiu la UI; „NaCl 0,9%” rămâne cu virgulă (decizia medicului).
 9. **Plafonul de 125 mL/min la carboplatină (B-11)** se scrie pe ecran și pe fișă când schimbă doza. Calculul este cel dinainte.
+10. **Doza pe zi și doza totală (B-06),** deciziile medicului: la 5-FU în perfuzie pe 4–5 zile, pompa se pregătește pentru toate zilele, deci
+    fișa scrie și conținutul ei („× 4 zile = 7400 mg în pompă”); mesna i.v. se dă de trei ori pe zi, doza de pe fișă fiind pentru o
+    administrare; la FLOT, 5-FU 2600 mg/m² este doza totală, în 24 h. Dozele calculate nu s-au schimbat. De clarificat: la cele două
+    scheme cu „22 de ore pe zi” (00552a, 00705a), cum se potrivește pauza de 2 ore cu o singură pompă pentru 4 zile.

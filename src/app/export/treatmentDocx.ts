@@ -133,7 +133,7 @@ function drugTable(v: SheetView, width: number) {
         cell(String(d.nr), { center: true, keep: !!d.observation }),
         cell(name, { keep: !!d.observation }),
         cell(d.schemeDose, { center: true }),
-        cell([[run(d.finalDose, { bold: true })]], { center: true }),
+        cell([[run(d.finalDose, { bold: true })], ...(d.doseTotal ? [[run(d.doseTotal.text, d.doseTotal.pump ? { bold: true } : { size: 15 })]] : [])], { center: true }),
         cell(d.solvent),
         cell(d.duration, { center: true }),
         cell("☐", { center: true }),

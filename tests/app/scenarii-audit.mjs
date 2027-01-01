@@ -315,6 +315,38 @@ const S = {
     raspuns = true;
     check("B-05 „30” scris în loc de 30000: întrebare, iar fișa nu se generează", /doza finală, 30\sUI, este cu 99\.9% mai mică decât cea calculată, 30\s000\sUI/.test(intrebari()) && (await ls("onco_sheets_v1")).length === 0, intrebari());
   },
+  async "B-06 doza pe zi și conținutul pompei"() {
+    const sp = (t) => t.replace(/\u00a0/g, " ");
+    const rand5fu = async () => sp((await doze()).find((x) => /^5-Fluorouracil/.test(x)) || "");
+    const fisa = async () => sp((await fise())[0]);
+    await start("00315a");
+    check("pe ecran: 1850 mg/zi × 4 zile = 7400 mg în pompă", /1850 mg\/zi \| × 4 zile = 7400 mg în pompă/.test(await rand5fu()), await rand5fu());
+    // doza redusă de medic: totalul se schimbă odată cu ea, pe ecran, pe fișă și în Word
+    await editeaza();
+    check("la „Editează”, câmpul spune că doza e pe zi", /Doză finală \(mg\/zi\)/.test(await rand5fu()), await rand5fu());
+    await pg.getByLabel(/doza finală pentru 5-Fluorouracil/i).fill("1500");
+    await wait(200);
+    await salveaza();
+    check("pe ecran, după reducere: 6000 mg în pompă", /1500 mg\/zi \| × 4 zile = 6000 mg în pompă/.test(await rand5fu()), await rand5fu());
+    await genereaza();
+    const f = await fisa();
+    check("pe fișă: 1000 mg/m²/zi, 1500 mg/zi × 4 zile = 6000 mg în pompă, 24 de ore pe zi, 4 zile", /1000 mg\/m²\/zi\t1500 mg\/zi\n× 4 zile = 6000 mg în pompă\s+Pompă elastomerică\t24 de ore pe zi, 4 zile/.test(f), f.slice(400, 1500).replace(/\n/g, "⏎"));
+    check("în fișa salvată rămâne doza pe zi", (await ls("onco_sheets_v1"))[0].drugs.some((d) => d.name === "5-Fluorouracil" && d.dose === 1500));
+    const pdf = (await paginiPdf(pg)).join(" ").replace(/\s+/g, " ");
+    check("în PDF: × 4 zile = 6000 mg în pompă", /× 4 zile = 6000 mg în pompă/.test(pdf), pdf.slice(0, 1500));
+    const [dl] = await Promise.all([pg.waitForEvent("download"), pg.getByText("Exportă DOCX").click()]);
+    const word = (await (await JSZip.loadAsync(fs.readFileSync(await dl.path()))).file("word/document.xml").async("string")).replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, "").replace(/\u00a0/g, " ");
+    check("în Word: 1500 mg/zi, × 4 zile = 6000 mg în pompă", /1500 mg\/zi\n× 4 zile = 6000 mg în pompă\n/.test(word), word.slice(0, 1500));
+    await wait(1500);
+    await start("gi-008");
+    await genereaza();
+    const flot = await fisa();
+    check("FLOT: 5-FU 4810 mg, doza totală, 24 h", /4810 mg\ndoza totală\s+Pompă elastomerică\t24 h, din ziua 1/.test(flot), flot.slice(400, 1700).replace(/\n/g, "⏎"));
+    await start("gu-vip");
+    await genereaza();
+    const vip = await fisa();
+    check("mesna: 444 mg × 3 pe zi", /240 mg\/m²\t444 mg × 3 pe zi\t/.test(vip), vip.slice(400));
+  },
   async "B-07, B-08 volumul"() {
     await start("gi-colorectal-folfoxiri", { weight: "35", height: "145" });
     await genereaza();
