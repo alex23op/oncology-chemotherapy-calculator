@@ -19,7 +19,12 @@ describe("targeted boundaries equal the oracle", () => {
     for (const c of g.zero) expect(isValidChoice(c.spec, c.v)).toBe(c.out);
   });
   it("cumulative: total at the limit, Caelyx, undefined override", () => {
-    for (const c of g.cum) expect(diff(plain(cumulativeFor(clone(c.ctx), "Popescu Ion", {})), c.out)).toEqual([]);
+    for (const c of g.cum) {
+      // avertismentul de la 400 mg/m² la doxorubicină e nou (decizia medicului, 01.01.2027)
+      const r = cumulativeFor(clone(c.ctx), "Popescu Ion", {});
+      r.rows.forEach((x) => delete x.cautionText);
+      expect(diff(plain(r), c.out)).toEqual([]);
+    }
     for (const c of g.keys) expect(cumulativeKey(c.name)).toBe(c.out ?? null);
     for (const c of g.limitUndef) expect(effectiveLimit(c.key, { [c.key]: undefined })).toBe(c.out ?? undefined);
   });

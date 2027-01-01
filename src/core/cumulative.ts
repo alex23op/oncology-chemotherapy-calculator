@@ -190,6 +190,8 @@ export interface CumulativeRow {
   over: boolean;
   /** totalul trece de doza recomandată la vârsta pacientului (bleomicina, 27.12.2026) */
   ageText?: string;
+  /** totalul a ajuns la limita pacienților cu risc (doxorubicina 400 mg/m², 01.01.2027) */
+  cautionText?: string;
 }
 
 export interface CumulativeOptions {
@@ -380,6 +382,8 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
     const total = d + p + pl;
     const limit = effectiveLimit(k, ctx.limits);
     const byAge = age ? DRUG_LIMITS[k]?.ageLimits?.find((x) => age >= x.from) : undefined;
+    const over = !!limit && exceeds(total, limit, o.legacy);
+    const caution = o.legacy || over ? undefined : DRUG_LIMITS[k]?.cumulativeCaution;
     rows.push({
       key: k,
       label,
@@ -390,7 +394,9 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       total: round1(total),
       limit,
       pct: limit ? Math.round((total / limit) * 100) : undefined,
-      over: !!limit && exceeds(total, limit, o.legacy),
+      over,
+      // aceeași toleranță de rotunjire ca la limită: 5 × 80 mg/m² pot da 399.9
+      ...(caution && total * 1.001 >= caution.from ? { cautionText: caution.text } : {}),
       ...(byAge && total > byAge.total ? { ageText: `la ${age} ani, RCP-ul recomandă o doză totală de ${abs ? byAge.range.split("–").map((x) => amountNumber(x, "unități")).join("–") + "\u00a0UI" : `${byAge.range} mg/m²`}` } : {}),
     });
   }

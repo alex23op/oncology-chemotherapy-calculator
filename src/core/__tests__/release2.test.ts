@@ -231,10 +231,8 @@ describe("schemele ascunse și cele noi", () => {
       const X = calculateRegimen(reg(id), PT, {}, 1);
       for (const q of X) {
         expect(q.finalDose, `${id} ${q.drug.name}`).toBeGreaterThan(0);
-        // FOLFOXIRI: 5-FU 3200 mg/m² în 48 h depășește limita aplicației pentru perfuzia continuă
-        // (2600 mg/m²): avertisment, de discutat cu medicul (09.12.2026)
-        if (/folfoxiri/.test(id) && q.drug.name === "5-Fluorouracil") expect(q.doseAlert?.warning).toMatch(/2600/);
-        else expect(q.doseAlert, `${id} ${q.drug.name}`).toBeUndefined();
+        // și FOLFOXIRI: 5-FU 3200 mg/m² în 48 h are limita ei (decizia medicului, 01.01.2027)
+        expect(q.doseAlert, `${id} ${q.drug.name}`).toBeUndefined();
       }
       expect(gen(reg(id), X).ok, id).toBe(true);
     }

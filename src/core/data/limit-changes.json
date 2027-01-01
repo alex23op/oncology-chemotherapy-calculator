@@ -225,5 +225,18 @@
     ],
     "date": "2026-12-27",
     "reason": "Doza totală și cea săptămânală după vârstă (RCP Bleomycin, emc): 60–69 de ani 200–300 de unități, 70–79 150–200, de la 80 de ani 100 și cel mult 15 pe săptămână. Doar avertisment; limita de 400 rămâne. Decizia medicului din 27.12.2026."
+  },
+  {
+    "drug": "Doxorubicin",
+    "path": [
+      "cumulativeCaution"
+    ],
+    "from": null,
+    "to": {
+      "from": 400,
+      "text": "la pacienții cu risc cardiac, limita este 400 mg/m²"
+    },
+    "date": "2027-01-01",
+    "reason": "Limita cumulativă rămâne 550 mg/m². De la 400 mg/m², avertisment pentru pacienții cu risc cardiac, fără întrebare la generare (decizia medicului)."
   }
 ]

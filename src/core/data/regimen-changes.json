@@ -8233,13 +8233,13 @@
   {
     "id": "gi-colorectal-folfoxiri",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026). Mențiune: leucovorin în paralel cu irinotecanul; cu oxaliplatina doar în glucoză 5% (decizia medicului, 30.12.2026).",
+    "reason": "Schemă nouă FOLFOXIRI (NCCP 00783: irinotecan 165, oxaliplatină 85, leucovorin 200, 5-FU 3200 mg/m² în 48 h). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026). Mențiune: leucovorin în paralel cu irinotecanul; cu oxaliplatina doar în glucoză 5% (decizia medicului, 30.12.2026). Limita pentru 5-FU în perfuzie: 3200 mg/m², numai la FOLFOXIRI (decizia medicului, 01.01.2027).",
     "from": null
   },
   {
     "id": "gi-colorectal-folfoxiri-bev",
     "date": "2026-12-09",
-    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026). Mențiune: leucovorin în paralel cu irinotecanul; cu oxaliplatina doar în glucoză 5% (decizia medicului, 30.12.2026).",
+    "reason": "Schemă nouă FOLFOXIRI + bevacizumab 5 mg/kg (NCCP 00783). Oxaliplatina în glucoză 5% pe fișă, nu în NaCl 0,9% (decizia medicului, 27.12.2026). Leucovorin: NaCl 0,9% sau glucoză 5%, implicit NaCl (decizia medicului, 30.12.2026). Mențiune: leucovorin în paralel cu irinotecanul; cu oxaliplatina doar în glucoză 5% (decizia medicului, 30.12.2026). Limita pentru 5-FU în perfuzie: 3200 mg/m², numai la FOLFOXIRI (decizia medicului, 01.01.2027).",
     "from": null
   },
   {

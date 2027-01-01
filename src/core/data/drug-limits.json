@@ -3,7 +3,11 @@
     "maxPerCycle": 75,
     "maxCumulative": 550,
     "unit": "mg/m²",
-    "warnings": "Monitor LVEF, cardiotoxicity risk. Lifetime cumulative dose limit."
+    "warnings": "Monitor LVEF, cardiotoxicity risk. Lifetime cumulative dose limit.",
+    "cumulativeCaution": {
+      "from": 400,
+      "text": "la pacienții cu risc cardiac, limita este 400 mg/m²"
+    }
   },
   "Epirubicin": {
     "maxPerCycle": 120,

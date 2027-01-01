@@ -574,3 +574,7 @@ Deciziile medicului:
 16. **Rotunjirea (B-14, V-11; 01.01.2027),** decizia medicului: calculul folosește suprafața corporală și clearance-ul nerotunjite; doza finală se
     rotunjește la 0.01 mg sub 10 mg și la 0.1 mg în rest; suprafața corporală se scrie cu 2 zecimale. Cine reface calculul cu 1.85 m² poate obține
     o diferență, de obicei sub 0.3%.
+17. **Limitele de doză (01.01.2027),** deciziile medicului: 5-FU în perfuzie continuă are limita de 3200 mg/m² numai la FOLFOXIRI, cu și fără
+    bevacizumab; la restul schemelor rămâne 2600. Doxorubicina: limita cumulativă rămâne 550 mg/m², iar de la 400 apare avertismentul „la pacienții
+    cu risc cardiac, limita este 400 mg/m²”, fără întrebare la generare. Antraciclinele se numără separat, cu avertismentul existent când sunt mai
+    multe. Medicamentele orale cu doză fixă rămân fără limită.

@@ -624,7 +624,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
             <Alert
               className={cn(
                 "border-blue-400 bg-blue-50 text-blue-900",
-                (cumulative.missingSheets > 0 || !!cumulative.unmarked || cumulative.rows.some((g) => g.ageText)) && "border-amber-500 bg-amber-50 text-amber-900",
+                (cumulative.missingSheets > 0 || !!cumulative.unmarked || cumulative.rows.some((g) => g.ageText || g.cautionText)) && "border-amber-500 bg-amber-50 text-amber-900",
                 cumulative.rows.some((g) => g.over) && "border-red-500 bg-red-50 text-red-900",
               )}
               role="status"
@@ -641,6 +641,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                       <strong className="text-amber-800" data-testid="cumulative-age">
                         {" "}
                         ⚠ {g.ageText}
+                      </strong>
+                    )}
+                    {g.cautionText && (
+                      <strong className="text-amber-800" data-testid="cumulative-caution">
+                        {" "}
+                        ⚠ {g.cautionText}
                       </strong>
                     )}
                   </p>

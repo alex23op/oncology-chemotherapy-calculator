@@ -33,7 +33,9 @@ export function checkMaxDose(name: string, value: number, schedule?: string, dru
       ? [drug.administrationDuration, drug.notes, drug.unit, drug.day].map((x) => String(x || "")).join(" ").toLowerCase()
       : "";
     if ("continuous" in mp) {
-      max = isContinuousAdministration(details) ? mp.continuous : mp.bolus;
+      // limita proprie a schemei, numai pentru perfuzia continuă (5-FU 3200 mg/m² la FOLFOXIRI; 01.01.2027)
+      const own = inOriginalLimits() ? undefined : drug?.maxContinuous;
+      max = isContinuousAdministration(details) ? (own ?? mp.continuous) : mp.bolus;
     } else if ("weekly" in mp) {
       let k = s.includes("weekly") ? "weekly" : s.includes("q3w") ? "q3w" : s.includes("q14d") ? "q14d" : "q3w";
       // Auditul extern M3 (13.12.2026): paclitaxelul și nab-paclitaxelul săptămânal se recunosc după
