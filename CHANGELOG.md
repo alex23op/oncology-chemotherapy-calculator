@@ -18,6 +18,11 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - furosemid comprimate (40 mg), nou în catalog.
 - **Nicio premedicație aleasă** (B-10): aplicația întreabă înainte de generarea fișei, la orice schemă și la ziua 1 (înainte numai la zilele 8/15), iar fișa arată „Premedicație: NEALEASĂ” (înainte „Fără premedicație.”). Un PEV gol nu e socotit premedicație.
 - **Paclitaxel:** sub medicament, pe fișă, „filtru ≤ 0.22 µm, linie fără PVC”. Nu și la nab-paclitaxel.
+- **Fișa care nu se poate salva se vede** (B-13): mesaj roșu „Fișa NU a fost salvată”, în locul celui de succes, și la „Revizuire & Print”, cu „Salvează din nou”. La fel pentru fișele zilelor 8/15. O salvare nereușită nu mai marchează ca ștearsă fișa dinainte.
+- **„Generat” arată ora generării** (B-15), aceeași pe ecran, la tipărire și în Word (Word avea numai data). Înainte era ora la care se privea fișa. La fișele generate cu o versiune mai veche nu se scrie nicio oră.
+- **Numărul fișei** (P-08): 6 cifre, în subsolul fiecărei pagini tipărite și în Word. Fișa generată din nou, sau cu alt ciclu ori altă dată, are alt număr. Versiunea aplicației nu se scrie nicăieri.
+- **Confirmările medicului** (P-06): întrebările la care s-a răspuns „da” la generare rămân în fișa salvată și nu se tipăresc.
+- **„Fișele salvate ale pacientului”**, la „Date pacient”: numărul, schema, ciclul, data, ora generării și confirmările.
 
 ## 31.12.2026
 - **„Aplică aceleași modificări” la ciclul următor:** reducerea ajunge pe rândul pe care a fost făcută. La FOLFOX, o reducere a perfuziei de 5-FU ajungea pe bolus, iar perfuzia rămânea la doza întreagă (auditul din 30.12.2026, B-01). Dacă doza din schemă e alta la ciclul nou sau nu e aleasă încă, modificarea nu se aplică, iar un mesaj roșu spune ce a rămas de făcut. Anunțul arată și doza din schemă („5-Fluorouracil 2400 mg/m² −25%”).

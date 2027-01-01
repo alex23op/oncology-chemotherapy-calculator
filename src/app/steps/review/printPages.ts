@@ -2,7 +2,7 @@
 // iar fiecare pagină se termină cu pacientul și „pagina 2 din 3”, numărate separat pentru fiecare fișă (ziua 1, 8, 15).
 // Browserul nu știe să numere paginile pe fișă, așa că împărțirea se face aici, pe o copie a fișei, chiar înainte de
 // tipărire. Dacă totuși o pagină nu încape (alte margini în fereastra de tipărire), datele se repetă și pe pagina în plus.
-import { pageIdentity, type SheetView } from "@/core/sheetView";
+import { pageFoot, pageIdentity, type SheetView } from "@/core/sheetView";
 
 /** A4 minus marginile de 12 mm (@page), minus 2 mm rezervă pentru rotunjirile imprimantei */
 const PAGE_PX = ((297 - 24 - 2) * 96) / 25.4;
@@ -52,7 +52,7 @@ export function buildPrintPages(root: HTMLElement, views: SheetView[]): () => vo
           table.lastElementChild!.append(el("tr"));
           table.lastElementChild!.firstElementChild!.append(head);
         }
-        const foot = el("td", "ms-run-foot", `${id.who} · Ziua ${views[i].day} · `);
+        const foot = el("td", "ms-run-foot", `${pageFoot(views[i])} · `);
         const nr = el("strong", "", "pagina 1 din 1");
         foot.append(nr);
         numbers.push(nr);

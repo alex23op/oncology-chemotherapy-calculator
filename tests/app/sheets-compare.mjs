@@ -176,7 +176,9 @@ function firstLineDiff(a, b) {
   for (let i = 0; i < Math.max(x.length, y.length); i++) if (x[i] !== y[i]) return `rândul ${i + 1}: acum=${JSON.stringify(x[i])} nou=${JSON.stringify(y[i])}`;
   return null;
 }
-const normRecord = (r) => (r ? stable(JSON.parse(JSON.stringify({ ...r, id: undefined, savedAt: undefined, day: undefined, apptId: undefined }))) : r);
+// urmele generării, câmpuri noi (01.01.2027; P-06, P-08): se verifică la fiecare fișă și se scot înainte de comparație
+const areUrme = (r) => /^\d{6}$/.test(r?.no || "") && Number(r.generatedAt) > 0 && (r.day > 1 ? !("confirmations" in r) : Array.isArray(r.confirmations) && r.confirmations.some((c) => /premedica/.test(c)));
+const normRecord = (r) => (r ? stable(JSON.parse(JSON.stringify({ ...r, id: undefined, savedAt: undefined, day: undefined, apptId: undefined, no: undefined, generatedAt: undefined, confirmations: undefined }))) : r);
 
 let failures = 0;
 const check = (name, ok, detail = "") => {
@@ -273,20 +275,23 @@ for (const g of golden) {
   g.sheetText = labels(g.sheetText);
   g.docx.paragraphs = g.docx.paragraphs.map(labels);
   const want = goldenWithTranslations(g.sheetText, reg);
+  // Word avea numai data generării; acum are și ora (B-15)
   const noi = (s) => withoutB10(withoutB06(backToEn(s), reg));
+  const noiWord = (x) => noi(x.join("\n")).replace(/(Generat [\d.]+), [\d:]+ ·/, "$1 ·");
+  check(`${rid}: urmele generării în fișele salvate`, docx.record.length === sheets.length && docx.record.every(areUrme) && new Set(docx.record.map((r) => r.no)).size === 1, JSON.stringify(docx.record.map((r) => [r.day, r.no, r.generatedAt, r.confirmations])));
   const got = noi(main);
   const d1 = firstLineDiff(want, got);
-  const dDocx = firstLineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), noi(docx.sections[0].join("\n")));
+  const dDocx = firstLineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), noiWord(docx.sections[0]));
   const newRec = normRecord(docx.record.find((r) => !r.day || r.day === 1));
   if (CHANGED.has(rid) || sheets.length > 1 || (g.sheetRecord?.drugs || []).some((d) => NO_SOLVENT.test(String(d.route || "")) && d.solvent)) {
     // schemele schimbate și fișele zilelor 8/15: tot ce diferă, comparat cu lista verificată
     const snap = {
       sheet: lineDiff(want, got),
-      word: lineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), noi(docx.sections[0].join("\n"))),
+      word: lineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), noiWord(docx.sections[0])),
       record: keyDiff(normRecord(g.sheetRecord), newRec),
       fileName: g.docx.suggestedFilename === docx.name ? [] : [docx.name],
       extraSheets: sheets.slice(1).map((x) => x.text.replace(/Generat [\d.]+, [\d:]+/, "Generat …")),
-      extraWord: docx.sections.slice(1).map((x) => x.join("\n").replace(/Generat [\d.]+/, "Generat …")),
+      extraWord: docx.sections.slice(1).map((x) => x.join("\n").replace(/Generat [\d.]+, [\d:]+/, "Generat …")),
       extraRecords: docx.record.filter((r) => r.day > 1).map((r) => normRecord({ ...r, day: undefined })),
     };
     newSnapshot[rid] = snap;

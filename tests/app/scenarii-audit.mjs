@@ -452,14 +452,25 @@ const S = {
     await pg.evaluate(() => {
       const scrie = localStorage.setItem.bind(localStorage);
       Object.defineProperty(localStorage, "setItem", { configurable: true, value: (k, v) => {
-        if (/onco_sheets/.test(k)) throw new Error("eroare de test");
+        if (!window.__salveaza && /onco_sheets/.test(k)) throw new Error("eroare de test");
         return scrie(k, v);
       } });
     });
     await genereaza();
     const text = await pg.evaluate(() => document.body.innerText);
     check("eroarea de test chiar oprește salvarea", (await ls("onco_sheets_v1")).length === 0);
-    defect("B-13", /fișa[^.\n]*nu (a|s-a)[^.\n]*salvat/i.test(text), /generată cu succes/.test(text), "niciun mesaj");
+check("B-13: fără mesajul de succes", !/generată cu succes/.test(text), text.slice(-300));
+    check("B-13", /Fișa NU a fost salvată/.test(text), text.slice(0, 300));
+    await pas("fisa");
+    const mesaj = pg.getByTestId("sheet-not-saved");
+    check("B-13: mesajul rămâne la „Revizuire & Print”", /Fișa NU a fost salvată\. Dozele cumulative vor fi incomplete/.test(await mesaj.innerText()));
+    await mesaj.getByRole("button").click();
+    await wait(400);
+    check("B-13: a doua încercare nereușită păstrează mesajul", await mesaj.isVisible());
+    await pg.evaluate(() => void (window.__salveaza = true));
+    await mesaj.getByRole("button").click();
+    await wait(400);
+    check("B-13: „Salvează din nou” salvează fișa și scoate mesajul", (await ls("onco_sheets_v1")).length === 1 && !(await mesaj.count()), JSON.stringify(await ls("onco_sheets_v1")));
   },
   async "B-15 ora generării"() {
     await start("tc-adj");
@@ -469,7 +480,48 @@ const S = {
     await wait(2500);
     await pas("detalii");
     const b = ora((await fise())[0]);
-    defect("B-15", !!a && a === b, !!a && !!b && a !== b, [a, b]);
+check("B-15", !!a && a === b, [a, b]);
+  },
+  async "P-06, P-08 confirmările și numărul fișei"() {
+    await start("tc-adj", { creatinine: "" });
+    await genereaza();
+    const [f] = await fise();
+    const nr = async () => (/Fișa nr\. (\d{6}), generată/.exec(await pg.getByTestId("sheet-stamp").innerText()) || [])[1];
+    const n1 = await nr();
+    const ora = (/Generat ([^·]+) ·/.exec(f) || [])[1];
+    const [s1] = await ls("onco_sheets_v1");
+    check("P-06: confirmările sunt în fișa salvată", s1.confirmations?.length === 2 && /^Creatinina nu este completată/.test(s1.confirmations[0]) && !/Generezi/.test(s1.confirmations.join()), JSON.stringify(s1.confirmations));
+    check("P-08: același număr în aplicație și în fișa salvată", !!n1 && s1.no === n1, [n1, s1.no]);
+    const pagini = await paginiPdf(pg);
+    const lipit = (t) => t.replace(/\s+/g, "");
+    check("P-08: numărul pe fiecare pagină tipărită", pagini.length > 0 && pagini.every((p) => lipit(p).includes(`Fișanr.${n1}`)), pagini.map((p) => p.slice(-200)));
+    check("P-06: confirmările nu se tipăresc", !pagini.some((p) => /Confirmat|nu este completată/.test(p)) && !/Confirmat|nu este completată/.test(f), pagini);
+    await pg.emulateMedia({ media: "print" });
+    check("P-06: nici la tipărirea cu Ctrl+P", !(await pg.getByTestId("sheet-stamp").isVisible()));
+    await pg.emulateMedia({ media: null });
+    // altă generare și altă dată: alt număr
+    await pas("doze");
+    await genereaza();
+    await pas("fisa");
+    const n2 = await nr();
+    const dupa = await ls("onco_sheets_v1");
+    check("P-08: o nouă generare are alt număr", !!n2 && n2 !== n1 && dupa.length === 1 && dupa[0].no === n2, [n1, n2, dupa.map((x) => x.no)]);
+    // lista pacientului
+    await pas("pacient");
+    const lista = pg.getByTestId("saved-sheets");
+    await lista.locator("summary").click();
+    const t = await lista.innerText();
+    check("P-06: confirmările se văd la „Date pacient”", t.includes(`Nr. ${n2}`) && /Creatinina nu este completată/.test(t), t);
+    await pas("fisa");
+    const ora2 = (/Generat ([^·]+) ·/.exec((await fise())[0]) || [])[1];
+    const [dl] = await Promise.all([pg.waitForEvent("download"), pg.getByText("Exportă DOCX").click()]);
+    const zip = await JSZip.loadAsync(fs.readFileSync(await dl.path()));
+    const text = async (re) => (await Promise.all(zip.file(re).map((x) => x.async("string")))).join("").replace(/<[^>]+>/g, "");
+    check("P-08: numărul în subsolul din Word", (await text(/footer\d+\.xml$/)).replace(/\s/g, "").includes(`Fișanr.${n2}`));
+    const corp = await text(/word\/document\.xml$/);
+    check("B-15: aceeași oră în Word", !!ora && !!ora2 && corp.includes(`Generat ${ora2.trim()}`), [ora, ora2]);
+    check("P-06: confirmările nu apar în Word", !/Confirmat|nu este completată/.test(corp));
+    await wait(1500);
   },
   async "B-16, B-17 câmpurile obligatorii"() {
     await start("tc-adj", { foNumber: "" });

@@ -30,18 +30,21 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { sheetNumber } from "@/core/sheetStamp";
+import { toast as sonner } from "sonner";
 import type { Regimen } from "@/core/types";
 import Header from "../components/Header";
 import SaveButton from "../components/SaveButton";
 import { useSmartNav } from "../smartNav";
 import { usePersistence } from "../state/persistence";
 import PatientForm from "../steps/PatientForm";
+import SavedSheets from "../steps/SavedSheets";
 import PatientSearch from "../steps/PatientSearch";
 import RegimenSelector from "../steps/RegimenSelector";
 import PhaseChooser from "../steps/PhaseChooser";
 import RiskCard from "../steps/support/RiskCard";
 import SupportiveSelection, { newGroupId, type Grouping } from "../steps/support/SupportiveSelection";
-import DoseCalculator from "../steps/doses/DoseCalculator";
+import DoseCalculator, { SHEET_TOAST } from "../steps/doses/DoseCalculator";
 import TreatmentDetails from "../steps/TreatmentDetails";
 import ReviewStep from "../steps/review/ReviewStep";
 import SchedulerBox from "../steps/doses/SchedulerBox";
@@ -483,7 +486,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
     if (newCycle && newCycle !== (Number(treatment.patient?.cycleNumber) || 1) && cycleDependent(treatment.regimen)) return null;
     // Auditul extern C2: datele pacientului sau dozele s-au schimbat după generare
     if (basisChanged) return null;
-    return {
+    const now = {
       ...treatment,
       patient: {
         ...treatment.patient,
@@ -492,6 +495,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
         nextCycleDate: pd.nextCycleDate ?? treatment.patient?.nextCycleDate,
       },
     };
+    return { ...now, sheetNo: sheetNumber(now) };
   }, [treatment, state.patientData, basisChanged]);
 
   // Etapa 6: când fișa nu mai e valabilă pentru ciclul ales, medicul află de ce
@@ -523,10 +527,13 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
   const [visitDates, setVisitDates] = useState<Record<number, string>>(run.visitDates);
   const mainSavedAt = useRef(0);
   const [relink, setRelink] = useState(0);
+  // B-13 (01.01.2027): fișa care nu s-a putut salva se spune pe față; mesajul rămâne la „Revizuire & Print”
+  const [saveError, setSaveError] = useState("");
   const cnpToasted = useRef(new Set<string>());
   /** Salvează fișele zilelor 8/15, legate de vizitele lor (dacă sunt propuse). */
-  const saveExtraSheets = (c: any, ids: Record<number, string>, dates: Record<number, string> = run.visitDates) => {
-    if (!Array.isArray(c?.extraSheets)) return;
+  const saveExtraSheets = (c: any, ids: Record<number, string>, dates: Record<number, string> = run.visitDates): number[] => {
+    const failed: number[] = [];
+    if (!Array.isArray(c?.extraSheets)) return failed;
     for (const es of c.extraSheets) {
       try {
         // legătura cu vizita: cea nouă sau, altfel, cea pe care fișa zilei o avea deja
@@ -549,8 +556,10 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
         );
       } catch (e) {
         console.warn("Fișa zilei " + es.day + " nu a putut fi salvată", e);
+        failed.push(es.day);
       }
     }
+    return failed;
   };
   // La fiecare fișă: se salvează local (legată de programarea din legătură, doar pentru
   // pacientul pentru care s-a deschis calculatorul) și pacientul intră în lista salvată.
@@ -573,6 +582,15 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
       if (loadSheets().some((x) => nameKey(x.fullName) === mine && x.regimenId === c.regimen?.id && x.cycle === cyc) && loadPatients().some((x) => nameKey(patientName(x)) === mine)) return;
     }
     run.savedSig = sig;
+    const notSaved = (what: string) => {
+      run.savedSig = undefined; // la următoarea modificare sau la „Salvează din nou” se încearcă iar
+      const msg = `${what} Dozele cumulative vor fi incomplete.`;
+      setSaveError(msg);
+      // același id cu „generată cu succes”: mesajul roșu îl înlocuiește
+      sonner.error(what, { id: SHEET_TOAST, description: "Dozele cumulative vor fi incomplete. Încercați din nou la pasul 6.", duration: 20000, className: "!bg-destructive !text-destructive-foreground", descriptionClassName: "!text-destructive-foreground" });
+    };
+    setSaveError("");
+    let mainSaved = false;
     try {
       // Auditul 2 (3): ciclul sau data schimbate la pasul 5 duc fișa peste cea a unei cure efectuate
       const g = treatment.patient || {};
@@ -641,15 +659,18 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
       })();
       const rec = saveSheet(c as SheetSource, link, localStorage, Date.now(), run.sheets);
       mainSavedAt.current = rec.savedAt;
+      mainSaved = true;
       // fără programator: fișele zilelor omise acum (8/15), rămase de la generarea dinainte a acestei cure, se scot
       if (!linkOn())
         removeStaleDaySheets(c.patient, c.regimen?.id || "", Number(c.patient.cycleNumber) || 1, (c.extraSheets || []).map((x: { day: number }) => Number(x.day)), () => false, localStorage, isIsoDay(c.patient.treatmentDate) ? c.patient.treatmentDate : undefined);
       // Fișele zilelor 8/15 (05.12.2026): salvate separat, cu o oră de salvare înaintea fișei
       // zilei 1, ca programatorul vechi să lege tot fișa zilei 1 de programarea zilei 1.
-      saveExtraSheets(c, {});
+      const failed = saveExtraSheets(c, {});
+      if (failed.length) notSaved(`${failed.length > 1 ? "Fișele zilelor" : "Fișa zilei"} ${failed.join(", ")} NU ${failed.length > 1 ? "au fost salvate" : "a fost salvată"}.`);
       rememberRun(treatment);
     } catch (e) {
       console.warn("Fișa nu a putut fi salvată local", e);
+      if (!mainSaved) notSaved("Fișa NU a fost salvată.");
     }
     try {
       // creatinina, unitatea ei și plafonul de 2 m² nu sunt pe fișă: se iau din formularul aceluiași pacient (B-02)
@@ -1046,6 +1067,9 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
   const work = state.doseWork && regimen && state.doseWork.key === doseWorkKey(pd, regimenWorkId(regimen)) ? state.doseWork : undefined;
   // intervalul variantei sau, într-o fază cu ritm propriu (întreținere la 28/42 de zile), al fazei
   const intervalDays = chosenIntervalDays(regimen, work?.choices) ?? phaseIntervalDays(regimen);
+  // recitite când se schimbă pacientul, pasul sau fișa
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const savedSheets = useMemo(() => (pd?.fullName ? loadSheets() : []), [pd?.fullName, pd?.cnp, activeStepId, sheet, saveError]);
   const pdWeight = pd ? weightKg(parseFloat(pd.weight), pd.weightUnit) : 0;
   const premedPatient = { bsa: effectiveBsa(Number(pd?.bsa) || 0, pd?.bsaCapEnabled), weight: pdWeight };
 
@@ -1069,6 +1093,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
               onPicked={pickPatient}
             />
             <PatientForm key={loadCount} onNameLeft={onNameLeft} />
+            <SavedSheets sheets={savedSheets} patient={state.patientData} />
             <SaveButton testId="save-patient" onSaved={savePatient} />
           </div>
         </StepBoundary>
@@ -1192,6 +1217,8 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
                   ? "Ciclul s-a schimbat după generarea fișei, iar dozele acestei scheme depind de ciclu. Generați din nou fișa la „Calcul doze”."
                   : undefined
             }
+            saveError={saveError || undefined}
+            onRetrySave={() => setRelink((n) => n + 1)}
             newSheetButton={<NewSheetButton testId="new-sheet-review" onConfirm={newSheet} />}
             onDone={() => {
               markSessionComplete();
