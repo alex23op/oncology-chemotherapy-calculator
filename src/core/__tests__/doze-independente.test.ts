@@ -1,8 +1,6 @@
 // Dozele recalculate SEPARAT (auditul din 30.12.2026): formulele de mai jos sunt scrise din articolele originale și nu
 // folosesc nicio funcție de calcul a aplicației. Se compară toate schemele, fazele, variantele și dozele de ales,
 // pentru 12 pacienți fictivi, cu și fără plafonul de 2 m².
-import fs from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CANCER_TYPES } from "@/core/data";
 import { calculateRegimen, choiceKey, variantKey } from "@/core/dose";
@@ -14,7 +12,6 @@ import { applyPhase } from "@/core/phases";
 const scDuBois = (kg: number, cm: number) => 0.007184 * kg ** 0.425 * cm ** 0.725;
 const clearance = (ani: number, kg: number, cr: number, femeie: boolean) => (((140 - ani) * kg) / (72 * cr)) * (femeie ? 0.85 : 1);
 const calvert = (auc: number, rfg: number) => auc * (Math.min(rfg, 125) + 25);
-const rot2 = (x: number) => Math.round((x + 1e-12) * 100) / 100;
 
 function dozaCorecta(doza: string, unitate: string, sc: number, kg: number, rfg: number): number {
   const n = Number(String(doza).replace(/^AUC\s*/i, ""));
@@ -36,7 +33,7 @@ const PACIENTI: [kg: number, cm: number, ani: number, sex: "male" | "female", cr
   [38, 148, 82, "female", 1.9], [74.3, 168.5, 71, "male", 2.4], [104, 186, 33, "male", 0.65], [29, 140, 20, "female", 0.5],
 ];
 
-type Linie = { unde: string; aplicatie: number; final: number; rotunjit: number; exact: number };
+type Linie = { unde: string; aplicatie: number; final: number; exact: number };
 
 function toateDozele(): { linii: Linie[]; scheme: Set<string> } {
   const linii: Linie[] = [];
@@ -48,8 +45,6 @@ function toateDozele(): { linii: Linie[]; scheme: Set<string> } {
       const cap = (s: number) => (plafon ? Math.min(s, 2) : s);
       const scExact = cap(scDuBois(kg, cm));
       const clExact = clearance(ani, kg, cr, sex === "female");
-      const sc2 = cap(rot2(scDuBois(kg, cm)));
-      const cl2 = rot2(Math.min(clExact, 300));
       for (const r0 of CANCER_TYPES.flatMap((g: any) => g.regimens) as any[])
         for (const faza of r0.phases?.length ? r0.phases : [null]) {
           const ciclu = faza?.fromCycle || 1;
@@ -70,7 +65,7 @@ function toateDozele(): { linii: Linie[]; scheme: Set<string> } {
               for (const q of doze) {
                 const u = q.drug.unit;
                 const pune = (unde: string, d: string, aplicatie: number, final: number) =>
-                  linii.push({ unde, aplicatie, final, rotunjit: dozaCorecta(d, u, sc2, kg, cl2), exact: dozaCorecta(d, u, scExact, kg, clExact) });
+                  linii.push({ unde, aplicatie, final, exact: dozaCorecta(d, u, scExact, kg, clExact) });
                 pune(`${r0.id} ${q.drug.name} ${q.drug.dosage} ${u}, ${kg} kg`, q.drug.dosage, q.calculatedDose, q.finalDose);
                 for (const x of q.extraAdministrations || [])
                   pune(`${r0.id} ${q.drug.name} ziua ${x.day}, ${kg} kg`, x.dosage, x.calculatedDose, x.finalDose);
@@ -96,19 +91,13 @@ describe("doze recalculate separat", () => {
     expect(linii.length).toBeGreaterThan(19000);
   });
 
-  it("nicio doză nu diferă de calculul separat (cu SC și clearance la 2 zecimale, ca în aplicație)", () => {
-    const diferite = linii.filter((l) => Math.abs(l.aplicatie - l.rotunjit) > 0.0501 || Math.abs(l.final - l.rotunjit) > 0.0501);
+  it("doza finală e calculul separat, rotunjit o singură dată: sub 10 mg la 0.01, în rest la 0.1", () => {
+    const diferite = linii.filter((l) => Math.abs(l.final - l.exact) > (l.exact < 9.995 ? 0.00501 : 0.0501));
     expect(diferite.slice(0, 10)).toEqual([]);
   });
 
-  // B-14: aplicația rotunjește pe parcurs. Cât e în lista defectelor cunoscute, abaterea nu trece de cea de la audit:
-  // 4,07% (zilele 8/15 sunt rotunjite la 0,1 mg; vincristina la 29 kg).
-  it("B-14: abaterea față de calculul nerotunjit", () => {
-    const abatere = Math.max(...linii.map((l) => (Math.abs(l.aplicatie - l.exact) / l.exact) * 100));
-    const lista = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../../tests/audit/defecte-cunoscute.json"), "utf8"));
-    if (lista.some((d: any) => d.cheie === "B-14")) {
-      expect(abatere, "reparat? Scoateți B-14 din tests/audit/defecte-cunoscute.json").toBeGreaterThan(0.001);
-      expect(abatere).toBeLessThan(4.08);
-    } else expect(abatere).toBeLessThan(0.001);
+  // B-14 (01.01.2027): suprafața corporală și clearance-ul intră nerotunjite în calcul
+  it("B-14: doza calculată e cea exactă", () => {
+    expect(Math.max(...linii.map((l) => Math.abs(l.aplicatie - l.exact) / l.exact))).toBeLessThan(1e-9);
   });
 });

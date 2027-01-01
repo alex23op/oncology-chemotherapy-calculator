@@ -145,6 +145,13 @@ function withoutB06(text, reg) {
 // 01.01.2027 (P-04, P-10): administrarea i.v. din drug-handling.json
 const ADMIN = read("src/core/data/drug-handling.json").drugs;
 const TEXTE = [...new Set(Object.values(ADMIN).flatMap((h) => [h.text, h.strong]).filter(Boolean))].sort((a, b) => b.length - a.length);
+/**
+ * B-14 (01.01.2027): suprafața corporală nu se mai rotunjește în calcul, iar dozele sub 10 mg au 2 zecimale. Ca textul să
+ * se compare exact cu versiunea veche, pacientul are aici înălțimea și creatinina care dau chiar 1.98 m² și 88.89 mL/min (valorile
+ * rotunjite ale versiunii vechi), iar dozele mici se rotunjesc la 0.1. Valorile exacte sunt verificate, pe toate schemele, în doze-independente.
+ */
+const INALTIME = "177.9610653";
+const withoutB14 = (t) => t.replaceAll(INALTIME, "178").replace(/(?<![\d.])(\d\.\d\d) mg(?!\/(?:m|kg))/g, (_, x) => `${Math.round(Number(x) * 10) / 10} mg`);
 const withoutB10 = (t) => TEXTE.reduce((x, T) => x.split(`${T} · `).join("").split(` · ${T}`).join("").split(`\n${T}`).join(""), t.replace("Premedicație: NEALEASĂ", "Fără premedicație."));
 /** Textele de administrare din foaie, numărate (fiecare o singură dată, cel mai lung întâi). */
 const nrAdmin = (t) => TEXTE.reduce(([x, n], T) => { const p = x.split(T); return [p.join("#"), n + p.length - 1]; }, [t, 0])[1];
@@ -181,7 +188,7 @@ function firstLineDiff(a, b) {
 }
 // urmele generării, câmpuri noi (01.01.2027; P-06, P-08): se verifică la fiecare fișă și se scot înainte de comparație
 const areUrme = (r) => /^\d{6}$/.test(r?.no || "") && Number(r.generatedAt) > 0 && (r.day > 1 ? !("confirmations" in r) : Array.isArray(r.confirmations) && r.confirmations.some((c) => /premedica/.test(c)));
-const normRecord = (r) => (r ? stable(JSON.parse(JSON.stringify({ ...r, id: undefined, savedAt: undefined, day: undefined, apptId: undefined, no: undefined, generatedAt: undefined, confirmations: undefined }))) : r);
+const normRecord = (r) => (r ? stable(JSON.parse(JSON.stringify({ ...r, bsa: r.bsa && Math.round(r.bsa * 100) / 100, drugs: (r.drugs || []).map((d) => ({ ...d, dose: Math.round(d.dose * 10) / 10 })), id: undefined, savedAt: undefined, day: undefined, apptId: undefined, no: undefined, generatedAt: undefined, confirmations: undefined }))) : r);
 
 let failures = 0;
 const check = (name, ok, detail = "") => {
@@ -201,15 +208,15 @@ for (const g of golden) {
   if (ONLY && !ONLY.includes(rid)) continue;
   const reg = REGIMENS.get(rid);
   app.dialogs.length = 0;
-  await pg.evaluate((reg) => {
+  await pg.evaluate(({ reg, height }) => {
     for (const k of ["onco_programator_v1", "onco_programator_v1_hist", "onco_sheets_v1", "onco_patients_v1"]) localStorage.removeItem(k);
     const pd = {
       firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400004", foNumber: "F-1",
-      weight: "80", height: "178", age: "60", sex: "male", creatinine: "1", weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL",
+      weight: "80", height, age: "60", sex: "male", creatinine: "0.99998749", weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL",
       cycleNumber: 1, treatmentDate: "2026-12-04", bsa: 1.98, creatinineClearance: 88.89, effectiveBsa: 1.98,
     };
     localStorage.setItem("clinical-treatment-data", JSON.stringify({ patientData: pd, regimenData: { selectedRegimen: reg }, isSessionComplete: false, lastUpdated: new Date(Date.now() - 3 * 3600e3).toISOString() }));
-  }, reg);
+  }, { reg, height: INALTIME });
   await pg.evaluate(() => window.__ocVault.flush());
   await pg.reload();
   await vault(pg);
@@ -279,7 +286,7 @@ for (const g of golden) {
   g.docx.paragraphs = g.docx.paragraphs.map(labels);
   const want = goldenWithTranslations(g.sheetText, reg);
   // Word avea numai data generării; acum are și ora (B-15)
-  const noi = (s) => withoutB10(withoutB06(backToEn(s), reg));
+  const noi = (s) => withoutB14(withoutB10(withoutB06(backToEn(s), reg)));
   const noiWord = (x) => noi(x.join("\n")).replace(/(Generat [\d.]+), [\d:]+ ·/, "$1 ·");
   check(`${rid}: urmele generării în fișele salvate`, docx.record.length === sheets.length && docx.record.every(areUrme) && new Set(docx.record.map((r) => r.no)).size === 1, JSON.stringify(docx.record.map((r) => [r.day, r.no, r.generatedAt, r.confirmations])));
   const got = noi(main);
@@ -293,8 +300,8 @@ for (const g of golden) {
       word: lineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), noiWord(docx.sections[0])),
       record: keyDiff(normRecord(g.sheetRecord), newRec),
       fileName: g.docx.suggestedFilename === docx.name ? [] : [docx.name],
-      extraSheets: sheets.slice(1).map((x) => x.text.replace(/Generat [\d.]+, [\d:]+/, "Generat …")),
-      extraWord: docx.sections.slice(1).map((x) => x.join("\n").replace(/Generat [\d.]+, [\d:]+/, "Generat …")),
+      extraSheets: sheets.slice(1).map((x) => withoutB14(x.text).replace(/Generat [\d.]+, [\d:]+/, "Generat …")),
+      extraWord: docx.sections.slice(1).map((x) => withoutB14(x.join("\n")).replace(/Generat [\d.]+, [\d:]+/, "Generat …")),
       extraRecords: docx.record.filter((r) => r.day > 1).map((r) => normRecord({ ...r, day: undefined })),
     };
     newSnapshot[rid] = snap;

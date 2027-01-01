@@ -20,7 +20,7 @@ export const BSA_RANGE = { min: 0.3, max: 3.5 } as const;
 export const BSA_CAP = 2;
 
 /**
- * DuBois BSA in m², rounded to 2 decimals; 0 when inputs are missing.
+ * DuBois BSA in m², not rounded (B-14, 01.01.2027; shown with 2 decimals); 0 when inputs are missing.
  *
  * Intentional change (H3, auditul terț, 06.12.2026): the value is no longer clamped to 0.3–3.5
  * (a clamped BSA silently changed the dose). Outside that range the patient validation raises a
@@ -33,12 +33,12 @@ export function bsaDuBois(weight: number, height: number, weightUnit?: string, h
   if (kg <= 0 || cm <= 0) return 0;
   const bsa = 0.007184 * Math.pow(cm, 0.725) * Math.pow(kg, 0.425);
   if (!o.legacy && !Number.isFinite(bsa)) return 0;
-  return Math.round((o.legacy ? Math.max(BSA_RANGE.min, Math.min(BSA_RANGE.max, bsa)) : bsa) * 100) / 100;
+  return o.legacy ? Math.round(Math.max(BSA_RANGE.min, Math.min(BSA_RANGE.max, bsa)) * 100) / 100 : bsa;
 }
 
 /**
  * Cockcroft-Gault creatinine clearance in mL/min with ACTUAL body weight, ×0.85 for women,
- * clamped to 0–300 and rounded to 2 decimals; 0 when any input is missing.
+ * clamped to 0–300, not rounded (B-14, 01.01.2027; `legacy`: rounded to 2 decimals); 0 when any input is missing.
  */
 export function crclCockcroftGault(
   age: number,
@@ -47,6 +47,7 @@ export function crclCockcroftGault(
   sex: string,
   weightUnit?: string,
   creatinineUnit?: string,
+  o: { legacy?: boolean } = {},
 ): number {
   if (!age || !weight || !creatinine || !sex || age <= 0 || weight <= 0 || creatinine <= 0) return 0;
   const kg = weightUnit === "lbs" ? weight * LB_TO_KG : weight;
@@ -55,7 +56,8 @@ export function crclCockcroftGault(
   // „F” / „feminin” din datele vechi sau importate sunt tot feminin (auditul extern, 13.12.2026)
   const factor = /^(female|f|feminin)$/i.test(String(sex).trim()) ? 0.85 : 1;
   const crcl = ((140 - age) * kg * factor) / (72 * mgdl);
-  return Math.round(Math.max(0, Math.min(300, crcl)) * 100) / 100;
+  const v = Math.max(0, Math.min(300, crcl));
+  return o.legacy ? Math.round(v * 100) / 100 : v;
 }
 
 // ---- validation -------------------------------------------------------------------------

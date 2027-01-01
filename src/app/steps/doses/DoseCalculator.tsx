@@ -33,7 +33,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { basisUnit, dayDoseText, doseBasis, doseTotal, pumpDuration } from "@/core/doseBasis";
-import { amountText, doseFromInput, doseText, doseToInput, num } from "@/core/format";
+import { amountText, doseFromInput, doseText, doseToInput, num, roundDose } from "@/core/format";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, applyCarriedEdits, carriedEdits, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdit, type CarriedEdits } from "@/core/doseStep";
@@ -877,9 +877,9 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                     <div>
                       <Label className="text-muted-foreground">Doză calculată (Calvert)</Label>
-                      <p className="font-medium text-lg">{doseText(q.calculatedDose, q.drug.unit, 1)}</p>
+                      <p className="font-medium text-lg">{doseText(roundDose(q.calculatedDose), q.drug.unit)}</p>
                       <p className="text-xs text-muted-foreground mt-1" data-testid={`calvert-${k}`}>
-                        {calvertCapText(q.drug, s) || `${schemeDoseText(q.drug.dosage, "AUC")} × (GFR + 25) = ${doseText(q.calculatedDose, q.drug.unit, 1)}`}
+                        {calvertCapText(q.drug, s) || `${schemeDoseText(q.drug.dosage, "AUC")} × (GFR + 25) = ${doseText(roundDose(q.calculatedDose), q.drug.unit)}`}
                       </p>
                     </div>
                     <div>
@@ -922,7 +922,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
                     <div>
                       <Label className="text-muted-foreground">{tr("doseCalculator.calculatedDose", "Doză calculată")}</Label>
-                      <p className="font-medium text-lg">{dayDoseText(q.drug, q.calculatedDose, 1)}</p>
+                      <p className="font-medium text-lg">{dayDoseText(q.drug, roundDose(q.calculatedDose))}</p>
                     </div>
                     <div>
                       <Label className="text-muted-foreground">Reducere (%)</Label>
@@ -1009,7 +1009,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                           <span className="text-xs">Nu se administrează</span>
                         </label>
                         <span>
-                          Ziua {x.day}: {schemeDoseText(x.dosage, q.drug.unit)} = {doseText(x.calculatedDose ?? x.finalDose, q.drug.unit, 1)} calculat
+                          Ziua {x.day}: {schemeDoseText(x.dosage, q.drug.unit)} = {doseText(roundDose(x.calculatedDose ?? x.finalDose), q.drug.unit)} calculat
                         </span>
                         {editing ? (
                           <>

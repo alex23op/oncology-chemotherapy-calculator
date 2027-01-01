@@ -75,7 +75,7 @@ const checks = {
     check("STALE: după o nouă generare, fișa apare din nou", await pg.locator("#protocol-print").isVisible());
     const w = (await lastSheets(pg)).at(-1);
     // 70 kg, 178 cm → BSA 1,87 (la 80 kg era 1,99)
-    check("STALE: fișa nouă e calculată la 70 kg (BSA 1,87)", w?.bsa === 1.87, JSON.stringify(w).slice(0, 300));
+    check("STALE: fișa nouă e calculată la 70 kg (BSA 1,87)", Math.abs(w?.bsa - 1.8711) < 0.0001, JSON.stringify(w).slice(0, 300));
     // doza modificată și salvată după generare
     await step(pg, "4.");
     await pg.getByRole("button", { name: "Editează" }).first().click();

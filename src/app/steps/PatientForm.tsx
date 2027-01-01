@@ -447,7 +447,7 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
                 <span className={`font-medium ${tone}`}>{t("patientForm.calculatedBSA")}</span>
                 {ok && <CircleCheckBig className="h-4 w-4 text-success ml-auto" />}
               </div>
-              <p className={`text-2xl font-bold ${tone}`}>{bsa} m²</p>
+              <p className={`text-2xl font-bold ${tone}`}>{num(bsa, 2)} m²</p>
               <p className="text-sm text-muted-foreground mt-1">{t("patientForm.duBoisNote")}</p>
             </div>
             {form.age && form.creatinine && form.sex && (
@@ -457,7 +457,7 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
                   <span className={`font-medium ${tone}`}>{t("patientForm.creatinineClearance")}</span>
                   {ok && <CircleCheckBig className="h-4 w-4 text-success ml-auto" />}
                 </div>
-                <p className={`text-2xl font-bold ${tone}`}>{crclOf(form)} mL/min</p>
+                <p className={`text-2xl font-bold ${tone}`}>{num(crclOf(form), 2)} mL/min</p>
                 <p className="text-sm text-muted-foreground mt-1">{t("patientForm.cgNote")}</p>
               </div>
             )}

@@ -148,7 +148,7 @@ describe("dose step equals the oracle", () => {
     expect(doseWorkKey({ cnp: "196-0515-400004", fullName: "X", cycleNumber: 3 }, "r1")).toBe("1960515400004|r1|3");
     expect(doseWorkKey({ fullName: " Ștefan  Ion ", cycleNumber: undefined }, undefined)).toBe("stefan ion||1");
     expect(doseWorkKey(null, "r")).toBe("|r|1");
-    expect(doseInputsKey(1.9799, 80, 60, 88.89)).toBe("1980|80|60|88.89");
-    expect(doseInputsKey(2, "80", "60", undefined)).toBe("2000|80|60|");
+    expect(doseInputsKey(1.9799, 80, 60, 88.89)).toBe("1979900|80|60|88.89");
+    expect(doseInputsKey(2, "80", "60", undefined)).toBe("2000000|80|60|");
   });
 });

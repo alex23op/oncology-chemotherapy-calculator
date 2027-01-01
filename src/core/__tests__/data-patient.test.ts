@@ -82,7 +82,12 @@ describe("funcțiile pacientului, identice cu versiunea actuală", () => {
     for (const c of pf.bsa) expect(bsaDuBois(...(c.args as [number, number, string, string]), { legacy: true }), JSON.stringify(c.args)).toBe(c.out);
   });
   it("CrCl", () => {
-    for (const c of pf.crcl) expect(crclCockcroftGault(...(c.args as [number, number, number, string, string, string])), JSON.stringify(c.args)).toBe(c.out);
+    for (const c of pf.crcl) {
+      const args = c.args as [number, number, number, string, string, string];
+      expect(crclCockcroftGault(...args, { legacy: true }), JSON.stringify(c.args)).toBe(c.out);
+      // B-14 (01.01.2027): aceeași valoare, nerotunjită
+      expect(Math.abs(crclCockcroftGault(...args) - c.out), JSON.stringify(c.args)).toBeLessThanOrEqual(0.00501);
+    }
   });
   it("validarea", () => {
     for (const c of pf.validation) {
@@ -118,7 +123,7 @@ describe("funcțiile pacientului, identice cu versiunea actuală", () => {
       const g = readGolden(`engine/${pt.id}.json`);
       const bsa = bsaDuBois(pt.weight, pt.height, "kg", "cm", { legacy: true });
       const has = (v: unknown) => v !== null && v !== undefined && v !== "";
-      const crcl = has(pt.creatinine) ? crclCockcroftGault(pt.age, pt.weight, pt.creatinine, pt.sex, "kg", "mg/dL") : 0;
+      const crcl = has(pt.creatinine) ? crclCockcroftGault(pt.age, pt.weight, pt.creatinine, pt.sex, "kg", "mg/dL", { legacy: true }) : 0;
       expect(bsa).toBe(g.bsa);
       expect(crcl).toBe(g.crcl);
       const v = validatePatient({

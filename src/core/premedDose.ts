@@ -3,7 +3,7 @@
 // Cât conține o fiolă: data/premed-units.json, confirmat de medic. Dacă nu se știe, apare numai doza, fără ghicit.
 // Dozele pe m² și pe kg se calculează din datele pacientului fișei.
 import unitsJson from "./data/premed-units.json";
-import { num } from "./format";
+import { num, roundDose } from "./format";
 
 export interface PremedUnit {
   unit: string;
@@ -54,12 +54,12 @@ function catalogDose(m: PremedItemDose): number | null {
   return from === "g" && premedDoseUnit(m) === "mg" ? v * 1000 : v;
 }
 
-/** „mg/m²” sau „mg/kg” din catalog, calculat pentru pacient (0.1 mg). */
+/** „mg/m²” sau „mg/kg” din catalog, calculat pentru pacient. */
 function perPatient(m: PremedItemDose, p?: PremedPatient): number | null {
   const per = /\/(m²|kg)$/.exec(String(m.unit ?? ""))?.[1];
   const by = per === "m²" ? positive(p?.bsa) : per === "kg" ? positive(p?.weight) : null;
   const v = catalogDose(m);
-  return by && v ? Math.round(v * by * 10) / 10 : null;
+  return by && v ? roundDose(v * by) : null;
 }
 export const isPerPatient = (m: PremedItemDose) => /\/(m²|kg)$/.test(String(m.unit ?? ""));
 
