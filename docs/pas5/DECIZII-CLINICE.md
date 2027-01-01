@@ -573,4 +573,4 @@ Deciziile medicului:
     linie. Flacoanele, reconstituirea și stabilitatea nu se trec pe fișă. Vinblastina din VeIP: bolus, 1–5 minute.
 16. **Rotunjirea (B-14, V-11; 01.01.2027),** decizia medicului: calculul folosește suprafața corporală și clearance-ul nerotunjite; doza finală se
     rotunjește la 0.01 mg sub 10 mg și la 0.1 mg în rest; suprafața corporală se scrie cu 2 zecimale. Cine reface calculul cu 1.85 m² poate obține
-    o diferență de cel mult 0.3%.
+    o diferență, de obicei sub 0.3%.

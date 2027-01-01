@@ -1,5 +1,8 @@
 {
  "profile-vault-v2": [
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796368200000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
@@ -27,6 +30,9 @@
   "strict.scheduler.search:popescu: - 28.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat"
  ],
  "profile-vault-v1-activate": [
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796368200000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
@@ -54,6 +60,9 @@
   "strict.scheduler.search:popescu: - 28.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat"
  ],
  "profile-vault-v1-later": [
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796368200000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
@@ -81,6 +90,9 @@
   "strict.scheduler.search:popescu: - 28.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat"
  ],
  "profile-plain-migrate": [
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796368200000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
@@ -108,6 +120,9 @@
   "strict.scheduler.search:popescu: - 28.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat"
  ],
  "profile-original-migrate": [
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796368200000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
@@ -137,6 +152,9 @@
  "form-restore-3h-vault-v2": [
   "strict.data.clinical-treatment-data.doseWork.key: \"1960515400004|ac-t-neoadj|3\" → \"1960515400004|ac-t-neoadj#ac|3\"",
   "strict.data.clinical-treatment-data.doseWork.saved.2: {\"administrationDuration\":\"3 ore\",\"calculatedDose\":346.5,\"choiceSpec\":null,\"drug\":{\"administrationDuration\":\"3 hours\",\"availableSolvents\":[\"NS\"],\"availableVolumes\":[500],\"day\":\"Day 1\",\"dilution\":\"NaCl 0,9% 500 mL\",\"dosage\":\"175\",\"name\":\"Paclitaxel\",\"route\":\"IV\",\"unit\":\"mg/m²\"},\"finalDose\":346.5,\"notes\":\"\",\"originalDosage\":\"175\",\"pendingChoice\":false,\"reductionPercentage\":0,\"selected\":true,\"selectedSolventType\":\"NS\",\"selectedVolume\":500,\"solvent\":\"Normal Saline 0.9%\"} → undefined",
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796378400000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
@@ -153,6 +171,8 @@
   "strict.form.doseScreen: + Suprafață corporală folosită: 1.98 m²",
   "strict.form.doseScreen: + ",
   "strict.form.doseScreen: - Calcul Doze - AC-T (Neoadjuvant)",
+  "strict.form.doseScreen: + Datele pacientului (greutate, înălțime, vârstă sau creatinină) s-au schimbat după salvarea dozelor. Dozele afișate sunt cele salvate și pot fi vechi.",
+  "strict.form.doseScreen: + Recalculează",
   "strict.form.doseScreen: + ⚠ Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verificați în Programări → Doze cumulative.",
   "strict.form.doseScreen: + ",
   "strict.form.doseScreen: + Nu se administrează",
@@ -199,10 +219,15 @@
   "strict.form.doseScreen: - Propune ciclul următor în programator (de confirmat)",
   "strict.form.doseScreen: - ",
   "strict.form.doseScreen: - Ciclul 4 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.",
-  "strict.form.doseScreen: - "
+  "strict.form.doseScreen: - ",
+  "strict.form.generateEnabled: true → false"
  ],
  "form-restore-3h-original": [
+  "strict.data.clinical-treatment-data.doseWork.inputsKey: \"1980|80|60|88.89\" → \"1980314|80|60|88.88888888888889\"",
   "strict.data.clinical-treatment-data.doseWork.key: \"1960515400004|ac-t-neoadj|3\" → \"1960515400004|ac-t-neoadj#ac|3\"",
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796378400000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
@@ -231,9 +256,9 @@
   "strict.form.doseScreen: + ",
   "strict.form.doseScreen: + Observații (opțional, apar pe fișă la acest medicament)",
   "strict.form.doseScreen: + Nu se administrează",
-  "strict.form.doseScreen: + 1188 mg",
+  "strict.form.doseScreen: + 1188.2 mg",
   "strict.form.doseScreen: - 1188.0 mg",
-  "strict.form.doseScreen: + 1188 mg",
+  "strict.form.doseScreen: + 1188.2 mg",
   "strict.form.doseScreen: - 1188.0 mg",
   "strict.form.doseScreen: + Solvent",
   "strict.form.doseScreen: + NaCl 0,9%",
@@ -266,6 +291,9 @@
   "strict.form.doseScreen: - "
  ],
  "profile-vault-v2-corrupt-entry": [
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.creatinine: \"\" → \"1\"",
   "strict.data.onco_patients_v1.0.creatinineDate: undefined → \"2026-12-04\"",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
@@ -294,6 +322,9 @@
   "strict.scheduler.search:popescu: - 28.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat"
  ],
  "profile-vault-v2-injected-plaintext": [
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796368200000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
@@ -321,6 +352,9 @@
   "strict.scheduler.search:popescu: - 28.12.2026 08:00 · AC-T (Neoadjuvant) [Breast Cancer] C4/8 · programat"
  ],
  "profile-vault-v2-snapshot-restore": [
+  "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
+  "strict.data.clinical-treatment-data.patientData.creatinineClearance: 88.89 → 88.88888888888889",
+  "strict.data.clinical-treatment-data.patientData.effectiveBsa: 1.98 → 1.9803140549028224",
   "strict.data.onco_patients_v1.0.savedAt: 1796368200000 → 1796367600000",
   "strict.data.onco_programator_v1.0.cln: undefined → \"\"",
   "strict.data.onco_programator_v1.0.da: \"2026-12-28\" → \"2026-12-25\"",
