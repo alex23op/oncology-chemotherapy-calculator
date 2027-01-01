@@ -147,8 +147,8 @@ const ADMIN = read("src/core/data/drug-handling.json").drugs;
 const TEXTE = [...new Set(Object.values(ADMIN).flatMap((h) => [h.text, h.strong]).filter(Boolean))].sort((a, b) => b.length - a.length);
 /**
  * B-14 (01.01.2027): suprafața corporală nu se mai rotunjește în calcul, iar dozele sub 10 mg au 2 zecimale. Ca textul să
- * se compare exact cu versiunea veche, pacientul are aici înălțimea care dă chiar 1.98 m² (suprafața rotunjită a versiunii
- * vechi), iar dozele mici se rotunjesc la 0.1. Valorile exacte sunt verificate, pe toate schemele, în doze-independente.
+ * se compare exact cu versiunea veche, pacientul are aici înălțimea și creatinina care dau chiar 1.98 m² și 88.89 mL/min (valorile
+ * rotunjite ale versiunii vechi), iar dozele mici se rotunjesc la 0.1. Valorile exacte sunt verificate, pe toate schemele, în doze-independente.
  */
 const INALTIME = "177.9610653";
 const withoutB14 = (t) => t.replaceAll(INALTIME, "178").replace(/(?<![\d.])(\d\.\d\d) mg(?!\/(?:m|kg))/g, (_, x) => `${Math.round(Number(x) * 10) / 10} mg`);
@@ -212,7 +212,7 @@ for (const g of golden) {
     for (const k of ["onco_programator_v1", "onco_programator_v1_hist", "onco_sheets_v1", "onco_patients_v1"]) localStorage.removeItem(k);
     const pd = {
       firstName: "Ion", lastName: "Popescu", fullName: "Popescu Ion", cnp: "1960515400004", foNumber: "F-1",
-      weight: "80", height, age: "60", sex: "male", creatinine: "1", weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL",
+      weight: "80", height, age: "60", sex: "male", creatinine: "0.99998749", weightUnit: "kg", heightUnit: "cm", creatinineUnit: "mg/dL",
       cycleNumber: 1, treatmentDate: "2026-12-04", bsa: 1.98, creatinineClearance: 88.89, effectiveBsa: 1.98,
     };
     localStorage.setItem("clinical-treatment-data", JSON.stringify({ patientData: pd, regimenData: { selectedRegimen: reg }, isSessionComplete: false, lastUpdated: new Date(Date.now() - 3 * 3600e3).toISOString() }));
