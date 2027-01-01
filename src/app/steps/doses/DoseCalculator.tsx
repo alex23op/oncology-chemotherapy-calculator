@@ -41,6 +41,7 @@ import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
 import { Textarea } from "@/components/ui/textarea";
 import { bsaText, calvertCapText, schemeDoseText, unitText } from "@/core/sheetView";
 import { linkOn } from "@/core/link";
+import { stampSheet } from "@/core/sheetStamp";
 import { patientCures, sameCureDate, setNotGiven, sheetDate } from "@/core/sheets";
 import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
 import { SOLVENTS, SOLVENT_VOLUMES, hasVolume, lineSolvent, lowConcentration, needsSolvent, previousSolvents, solventIssue, withSolvent, type SolventId } from "@/core/solvent";
@@ -156,6 +157,10 @@ function SolventBox({ q, k, from, onSolvent, onVolume }: { q: Line; k: number; f
     </div>
   );
 }
+
+/** mesajul de după generare; la o salvare nereușită, pagina îl înlocuiește (B-13) */
+// eslint-disable-next-line react-refresh/only-export-components
+export const SHEET_TOAST = "fisa-generata";
 
 export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, age: i, sex: a, creatinineClearance: s, onGenerateSheet, schedulerOption }: DoseCalculatorProps) {
   const { t: tr } = useTranslation();
@@ -439,6 +444,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
 
   const generate = () => {
     if (!t) return;
+    const confirmed: string[] = []; // întrebările la care medicul a răspuns „da” (P-06)
     const res = generateSheet({
       patient: d,
       computed,
@@ -452,7 +458,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       height: r,
       sex: a,
       supportiveData: state.supportiveData,
-      confirm: (m) => window.confirm(m),
+      confirm: (m) => {
+        const yes = window.confirm(m);
+        if (yes) confirmed.push(m);
+        return yes;
+      },
       displayName: drugDisplayName,
       displayText: drugNamesInText,
       // intervalul variantei sau al fazei (întreținere la 28/42 de zile; release 2)
@@ -474,8 +484,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       setSavedInputs(inputsKey);
       setEditing(false);
     }
-    onGenerateSheet?.(res.sheet, used);
-    toast.success(tr("doseCalculator.sheetGenerated", "Fișa de tratament a fost generată cu succes"));
+    onGenerateSheet?.(stampSheet(res.sheet, confirmed), used);
+    toast.success(tr("doseCalculator.sheetGenerated", "Fișa de tratament a fost generată cu succes"), { id: SHEET_TOAST });
   };
 
   if (!t)

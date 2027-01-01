@@ -135,6 +135,13 @@ const rele = [...rezultate].flatMap(([k, x]) => nepotriviri(x).map((n) => `${k}:
 check("ecranul, PDF-ul, Word-ul și fișa salvată spun același lucru", rele.length === 0, rele.slice(0, 10));
 const pag = [...rezultate].flatMap(([k, x]) => paginiGresite(x.pagini, { nume: "Fictiv Test", cnp: "1660515400005", fo: "F-1" }, x.fise.length).map((n) => `${k}: ${n}`));
 check("fiecare pagină tipărită are pacientul, CNP-ul, F.O. și numărul corect (B-04)", pag.length === 0, pag.slice(0, 10));
+// P-08, B-15 (01.01.2027): numărul pe fiecare pagină, ora generării aceeași pe ecran, la tipărire și în Word
+const urme = [...rezultate].filter(([, x]) => {
+  const no = x.salvate[0]?.no;
+  const ora = lipit((/Generat ([^·]+) ·/.exec(x.fise[0]?.text) || [])[1] || "");
+  return !/^\d{6}$/.test(no || "") || !ora || x.salvate.some((s) => s.no !== no) || !x.pagini.every((p) => lipit(p).includes(`Fișanr.${no}·pagina`)) || !x.word.includes(`Generat${ora}·`) || !lipit(x.pagini.join("")).includes(`Generat${ora}·`);
+}).map(([k]) => k);
+check("fiecare pagină are numărul fișei, iar ora generării e aceeași peste tot (P-08, B-15)", urme.length === 0, urme.slice(0, 10));
 console.log(`fișe pe mai multe pagini: ${[...rezultate].filter(([, x]) => x.pagini.length > x.fise.length).length} din ${rezultate.size}`);
 // B-12 (31.12.2026): punct zecimal, fără zero la final, fără mii cu punct; „NaCl 0,9%” rămâne cu virgulă
 const numere = [...rezultate].flatMap(([k, x]) => [x.ecran, ...x.fise.map((f) => f.text), ...x.intrebari].flatMap((t) =>

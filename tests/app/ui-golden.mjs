@@ -300,6 +300,14 @@ for (const f of files) {
     Object.assign(p, { creatinine: f.creatinine || "", creatinineUnit: f.creatinineUnit || "mg/dL", bsaCapEnabled: !!f.bsaCapEnabled }, f.creatinine ? { creatinineDate: "2026-12-04" } : {});
   }
   if (process.env.SHOW) console.log(c.id, JSON.stringify(store.sheets?.[0]?.premeds), JSON.stringify(g.storage.form?.supportiveData?.groupedPremedications)?.slice(0, 700));
+  // urmele generării (P-06, P-08, B-15; 01.01.2027), câmpuri noi; se verifică și se scot
+  const td = store.form?.doseData?.treatmentData;
+  for (const x of store.sheets || []) {
+    check(`${c.id}: numărul și ora din fișa salvată`, /^\d{6}$/.test(x.no) && x.generatedAt > 0 && (!td || x.generatedAt === td.generatedAt), JSON.stringify([x.no, x.generatedAt, td?.generatedAt]));
+    check(`${c.id}: confirmările din fișa salvată`, (x.confirmations || []).length === (x.day > 1 ? 0 : wantDialogs.length), JSON.stringify(x.confirmations));
+    for (const k of ["no", "generatedAt", "confirmations"]) delete x[k];
+  }
+  for (const k of ["generatedAt", "seed", "confirmations"]) if (td) delete td[k];
   for (const k of ["sheets", "patients", "appts", "hist"]) check(`${c.id}: stocarea ${k}`, !firstDiff(N(g.storage[k]), N(store[k])), firstDiff(N(g.storage[k]), N(store[k])));
   const gf = g.storage.form || {}, nf = store.form || {};
   // auditul extern C2 (13.12.2026): amprenta fișei generate, câmp nou în doseData; se verifică și se scoate

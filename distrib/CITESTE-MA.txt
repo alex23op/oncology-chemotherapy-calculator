@@ -52,6 +52,14 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Numărul fișei și salvarea (01.01.2027)
+- Fiecare fișă are un număr de 6 cifre, în subsolul fiecărei pagini și în Word. Dacă o generați din nou sau îi
+  schimbați ciclul ori data, numărul se schimbă: două foi cu același număr sunt aceeași fișă.
+- „Generat” arată ora la care a fost generată fișa, nu ora la care o priviți.
+- La „Date pacient” găsiți „Fișele salvate ale pacientului”: numărul, ciclul, data și ce ați confirmat la generare.
+  Confirmările nu se tipăresc.
+- Dacă fișa nu se poate salva, apare un mesaj roșu, cu „Salvează din nou” la pasul 6.
+
 Premedicația: doza în mg (01.01.2027)
 - La „Îngrijiri suportive” scrieți doza totală sau numărul de fiole; celălalt se completează singur (20 mg = 2.5
   fiole de 8 mg). Pe fișă apar amândouă. Dacă fiola este alta, schimbați „1 fiolă conține”.

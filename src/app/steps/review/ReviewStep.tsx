@@ -7,6 +7,7 @@ import { toast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { sheetViews } from "@/core/sheetView";
 import { buildPrintPages } from "./printPages";
+import { Confirmations } from "../SavedSheets";
 import TreatmentSheet from "./TreatmentSheet";
 
 const ORIENTATION_KEY = "pdfOrientation";
@@ -19,9 +20,12 @@ interface Props {
   newSheetButton?: ReactNode;
   /** fișa generată nu mai e valabilă (ciclul, datele pacientului sau dozele s-au schimbat) */
   staleMessage?: string;
+  /** fișa nu s-a putut salva (B-13): ce anume, cu buton de reîncercare */
+  saveError?: string;
+  onRetrySave?: () => void;
 }
 
-export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, staleMessage }: Props) {
+export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, staleMessage, saveError, onRetrySave }: Props) {
   const { t } = useTranslation();
   const [orientation, setOrientation] = useState<string>(() => {
     try {
@@ -102,6 +106,7 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
     }
     onDone();
   };
+  const views = sheetViews(sheet);
   const print = () => {
     document.body.classList.add("printing-protocol");
     window.print();
@@ -113,9 +118,24 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
 
   return (
     <div className="space-y-4">
+      {saveError && (
+        <div className="rounded-md border border-destructive bg-destructive/10 p-3 text-sm text-destructive" role="alert" data-testid="sheet-not-saved">
+          ⚠ <strong>{saveError}</strong>{" "}
+          <button type="button" className="underline" onClick={onRetrySave}>
+            Salvează din nou
+          </button>
+        </div>
+      )}
       <div id="protocol-print" ref={printRoot}>
         <TreatmentSheet treatmentData={sheet} />
       </div>
+      {views[0].sheetNo && (
+        <div className="text-sm text-muted-foreground" data-testid="sheet-stamp">
+          Fișa nr. <strong>{views[0].sheetNo}</strong>, generată {views[0].generated}. Numărul apare în subsolul fiecărei pagini tipărite și în Word.
+          <Confirmations list={sheet.confirmations} />
+          {sheet.confirmations?.length ? <div className="text-xs">Confirmările nu se tipăresc; rămân la „Fișele salvate ale pacientului” (Date pacient).</div> : null}
+        </div>
+      )}
       <div className="flex flex-col sm:flex-row gap-2 sm:justify-end">
         {newSheetButton}
         <Select value={orientation} onValueChange={setOrientation}>

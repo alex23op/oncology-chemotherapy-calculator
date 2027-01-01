@@ -136,7 +136,7 @@ function Drugs({ v }: { v: SheetView }) {
   );
 }
 
-function OneSheet({ v, generatedAt, pageBreak }: { v: SheetView; generatedAt: string; pageBreak: boolean }) {
+function OneSheet({ v, pageBreak }: { v: SheetView; pageBreak: boolean }) {
   return (
     <div className={`medical-sheet-print ms${pageBreak ? " ms-page" : ""}`} data-testid={`sheet-day-${v.day}`}>
       <header className="ms-head">
@@ -198,7 +198,7 @@ function OneSheet({ v, generatedAt, pageBreak }: { v: SheetView; generatedAt: st
         </div>
       </section>
       <footer className="ms-foot">
-        {footerLine(v, generatedAt)}
+        {footerLine(v)}
         <br />
         {FOOTER_ALPHA}
         <br />
@@ -216,12 +216,11 @@ export default function TreatmentSheet({ treatmentData }: { treatmentData: any }
         <p className="text-muted-foreground">Nu s-au calculat medicamente</p>
       </div>
     );
-  const generatedAt = new Date().toLocaleString("ro-RO");
   return (
     <>
       {sheetViews(treatmentData).map((v, i) => (
         <Fragment key={v.day}>
-          <OneSheet v={v} generatedAt={generatedAt} pageBreak={i > 0} />
+          <OneSheet v={v} pageBreak={i > 0} />
         </Fragment>
       ))}
     </>

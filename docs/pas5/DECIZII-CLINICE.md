@@ -565,3 +565,5 @@ Deciziile medicului:
     difenhidramină 30 mg, gluconat de calciu 940 mg, metilprednisolon 125 mg, atropină 1 mg, clemastină 2 mg, clorură de potasiu 74.56 mg/ml și
     bicarbonat 84 mg/ml (ambele 1 mEq/ml), vitamina B6 250 mg, manitol 150 mg/ml și sulfat de magneziu 100 mg/ml (fiola de
     10 ml = 1 g); propuse și necontestate: metoclopramid 10 mg, famotidină 20 mg, palonosetron 0.25 mg, fosaprepitant 150 mg, pantoprazol și esomeprazol 40 mg, mesna 400 mg, vitamina B1 100 mg, vitamina B12 1000 µg.
+14. **Urmele fișei (B-13, B-15, P-06, P-08; 01.01.2027),** deciziile medicului: confirmările date la generare se păstrează numai în aplicație, nu pe fișa
+    tipărită și nici în Word; fiecare pagină are un număr scurt al fișei; versiunea aplicației nu apare nicăieri, nici în fișa salvată.

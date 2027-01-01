@@ -20,7 +20,7 @@ import {
   WidthType,
 } from "docx";
 import { toIsoDay } from "@/core/text";
-import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, formatDate, NO_PREMED, pageIdentity, sheetViews, type SheetView } from "@/core/sheetView";
+import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, NO_PREMED, pageFoot, pageIdentity, sheetViews, type SheetView } from "@/core/sheetView";
 
 const FONT = "Arial";
 const LINE = { style: BorderStyle.SINGLE, size: 4, color: "555555" };
@@ -164,7 +164,7 @@ function signTable() {
   return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ cantSplit: true, children: [box("Medic"), box("Asistent medical"), box("Farmacist")] })] });
 }
 
-function sectionChildren(v: SheetView, width: number, today: string) {
+function sectionChildren(v: SheetView, width: number) {
   const pre = premedTable(v, width);
   return [
     new Paragraph({ children: [run("FIȘĂ DE TRATAMENT CHIMIOTERAPIC", { bold: true, size: 30 })], spacing: { after: 40 } }),
@@ -185,7 +185,7 @@ function sectionChildren(v: SheetView, width: number, today: string) {
     signTable(),
     para(
       [
-        run(`Generat ${formatDate(today)} · ${v.regimenName} · Ciclul ${v.cycle}${v.day > 1 ? ` · Ziua ${v.day}` : ""}. ${FOOTER_ALPHA} ${FOOTER_LIMITS}`, {
+        run(`${v.generated ? `Generat ${v.generated} · ` : ""}${v.regimenName} · Ciclul ${v.cycle}${v.day > 1 ? ` · Ziua ${v.day}` : ""}. ${FOOTER_ALPHA} ${FOOTER_LIMITS}`, {
           size: 14,
           color: "555555",
         }),
@@ -214,7 +214,7 @@ function pageMarks(v: SheetView, single: boolean) {
         new Paragraph({
           alignment: AlignmentType.RIGHT,
           children: [
-            run(`${id.who} · Ziua ${v.day} · `, { size: 16 }),
+            run(`${pageFoot(v)} · `, { size: 16 }),
             run("pagina ", { size: 16, bold: true }),
             field(PageNumber.CURRENT),
             run(" din ", { size: 16, bold: true }),
@@ -229,7 +229,7 @@ function pageMarks(v: SheetView, single: boolean) {
 
 /** Construiește documentul Word (fără descărcare); folosit și de teste. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function buildTreatmentDocx(td: any, today = toIsoDay(new Date())): Document {
+export function buildTreatmentDocx(td: any): Document {
   const landscape = td.orientation === "landscape";
   const width = landscape ? 15238 : 10306;
   const views = sheetViews(td);
@@ -244,7 +244,7 @@ export function buildTreatmentDocx(td: any, today = toIsoDay(new Date())): Docum
           margin: { top: 700, bottom: 700, left: 800, right: 800 },
         },
       },
-      children: sectionChildren(v, width, today),
+      children: sectionChildren(v, width),
     })),
   });
 }
@@ -253,7 +253,7 @@ export function buildTreatmentDocx(td: any, today = toIsoDay(new Date())): Docum
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function downloadTreatmentDocx(td: any): Promise<void> {
   const today = toIsoDay(new Date());
-  const blob = await Packer.toBlob(buildTreatmentDocx(td, today));
+  const blob = await Packer.toBlob(buildTreatmentDocx(td));
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

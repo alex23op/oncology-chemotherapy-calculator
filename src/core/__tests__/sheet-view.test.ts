@@ -76,8 +76,11 @@ describe("fișele zilelor 8/15", () => {
     expect(views[0].premeds).toBeNull();
     expect(views[2].premeds).toBeNull();
     expect(views[0].drugs.map((d) => d.name)).toEqual(["Oxaliplatină", "Capecitabină", "Cetuximab"]);
-    expect(footerLine(views[1], "07.12.2026, 09:00:00")).toBe(`Generat 07.12.2026, 09:00:00 · ${t.name} · Ciclul 2 · Ziua 8 · Următorul ciclu 28.12.2026`);
-    expect(footerLine(views[0], "x")).not.toContain("Ziua");
+    const at = { generated: "07.12.2026, 09:00:00" };
+    expect(footerLine({ ...views[1], ...at })).toBe(`Generat 07.12.2026, 09:00:00 · ${t.name} · Ciclul 2 · Ziua 8 · Următorul ciclu 28.12.2026`);
+    expect(footerLine({ ...views[0], ...at })).not.toContain("Ziua");
+    // fișă dintr-o versiune mai veche: ora generării nu se știe, deci nu se inventează
+    expect(footerLine(views[0])).toBe(`${t.name} · Ciclul 2 · Următorul ciclu 28.12.2026`);
   });
   it("numele fișierului Word, ca acum", () => {
     expect(docxFileName({ patient: { cnp: "1", cycleNumber: 3 }, regimen: { name: "AC-T (Neoadjuvant)" } }, "2026-12-04")).toBe("fisa-tratament-1-ac-t-neoadjuvant--ciclul3-2026-12-04.docx");

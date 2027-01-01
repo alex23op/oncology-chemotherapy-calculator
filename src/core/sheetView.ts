@@ -6,6 +6,7 @@
 import { shownCycles } from "./catalog";
 import { basisUnit, dayDoseText, doseTotal, pumpDuration, type DoseTotal } from "./doseBasis";
 import { iuText, num } from "./format";
+import { generatedText, sheetNumber } from "./sheetStamp";
 import { premedDoseText, type PremedPatient } from "./premedDose";
 import { GFR_CAP } from "./dose";
 import { phaseLine } from "./phases";
@@ -166,6 +167,9 @@ export interface SheetView {
   drugs: DrugRow[];
   clinicalNotes: string;
   nextCycleDate: string;
+  /** numărul fișei și ora generării; goale la fișele generate cu o versiune mai veche */
+  sheetNo: string;
+  generated: string;
 }
 
 function premedRows(premedications: Any | undefined, solventGroups: Any | undefined, patient: PremedPatient): PremedRow[] | null {
@@ -287,6 +291,8 @@ export function sheetViews(td: Any): SheetView[] {
     cycles: shownCycles(reg.cycles) || undefined,
     clinicalNotes: String(td?.clinicalNotes || ""),
     nextCycleDate: p.nextCycleDate ? formatDate(p.nextCycleDate) : "",
+    sheetNo: String(td?.sheetNo ?? sheetNumber(td)),
+    generated: generatedText(td?.generatedAt),
   };
   // faza schemei (release 2): „AC-T (Neoadjuvant) · Faza 2 din 2: Paclitaxel (ciclurile 5–8)”
   const ph = phaseLine(reg.phase);
@@ -327,14 +333,17 @@ export function pageIdentity(v: SheetView): { who: string; what: string } {
   };
 }
 
+/** Subsolul fiecărei pagini, înainte de „pagina 1 din 2”: pacientul, ziua și numărul fișei. */
+export const pageFoot = (v: SheetView): string => [pageIdentity(v).who, `Ziua\u00a0${v.day}`, v.sheetNo && `Fișa\u00a0nr.\u00a0${v.sheetNo}`].filter(Boolean).join(" · ");
+
 /** Numele fișierului Word, ca acum. */
 export function docxFileName(td: Any, today: string): string {
   return `fisa-tratament-${td.patient.cnp}-${String(td.regimen.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-ciclul${td.patient.cycleNumber}-${today}.docx`;
 }
 
 /** Rândul de jos al fișei tipărite (prima linie). */
-export function footerLine(v: SheetView, generatedAt: string): string {
-  return `Generat ${generatedAt} · ${v.regimenName} · Ciclul ${v.cycle}${v.day > 1 ? ` · Ziua ${v.day}` : ""}${v.nextCycleDate ? ` · Următorul ciclu ${v.nextCycleDate}` : ""}`;
+export function footerLine(v: SheetView): string {
+  return `${v.generated ? `Generat ${v.generated} · ` : ""}${v.regimenName} · Ciclul ${v.cycle}${v.day > 1 ? ` · Ziua ${v.day}` : ""}${v.nextCycleDate ? ` · Următorul ciclu ${v.nextCycleDate}` : ""}`;
 }
 export const FOOTER_ALPHA = "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.";
 export const FOOTER_LIMITS = "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.";

@@ -6,6 +6,7 @@ import { SHEETS_DEL, recordChanges } from "./deletions";
 import { premedDoseLine } from "./premedDose";
 import { differentCnp, patientIdentity } from "./patient";
 import { nameKey, nameKeySorted, toIsoDay } from "./text";
+import { sheetNumber } from "./sheetStamp";
 import type { Appointment, SheetRecord } from "./types";
 
 export const SHEETS_KEY = "onco_sheets_v1";
@@ -141,6 +142,12 @@ export function patientCures(sheets: SheetRecord[], p: { fullName?: string; cnp?
   return sheets
     .filter((s) => (Number(s.day) || 1) === 1 && samePatient(s, me) && (cumulativeDrugs(s).length > 0 || otherDaySheets(sheets, s).length > 0))
     .sort((a, b) => sheetDate(a).localeCompare(sheetDate(b)) || a.savedAt - b.savedAt);
+}
+
+/** Toate fișele pacientului (ziua 1), cu cea mai nouă prima. */
+export function patientSheets(sheets: SheetRecord[], p: { fullName?: string; cnp?: string }): SheetRecord[] {
+  const me = { fullName: String(p.fullName || ""), cnp: String(p.cnp || "").replace(/\D/g, "") || undefined };
+  return sheets.filter((s) => (Number(s.day) || 1) === 1 && samePatient(s, me)).sort((a, b) => sheetDate(b).localeCompare(sheetDate(a)) || b.savedAt - a.savedAt);
 }
 
 /** „Nu s-a administrat”: fișa rămâne, dar nu se adună. `mk`: momentul bifei, pentru combinarea între calculatoare. */
@@ -320,6 +327,11 @@ export interface SheetSource {
   solventGroups?: { groups?: PremedGroup[]; individual?: PremedItem[] };
   /** ziua din ciclu a fișei separate (8, 15 – cetuximab); lipsă = ziua 1 */
   day?: number;
+  /** urmele generării (sheetStamp.ts); `sheetNo`: numărul tipărit, același pe fișele tuturor zilelor */
+  generatedAt?: number;
+  seed?: number;
+  sheetNo?: string;
+  confirmations?: string[];
 }
 
 type PremedItem = { name?: string; dosage?: string; unit?: string; unitCount?: number; unitType?: string; dose?: number | null; strength?: number | null };
@@ -334,6 +346,7 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
   const line = (l: PremedItem) => [l.name, premedDoseLine(l, p)].filter(Boolean).join(" ");
   // Auditul 2 (N13): și premedicația aleasă pe PEV-uri, ca lista pentru farmacie să o aibă
   const pev = [...(t.solventGroups?.groups || []).flatMap((g) => g?.medications || []), ...(t.solventGroups?.individual || [])];
+  const no = t.sheetNo ?? sheetNumber(t);
   const premeds = [...new Set([...PREMED_GROUPS.flatMap((g) => (Array.isArray(pm[g]) ? (pm[g] as PremedItem[]) : [])), ...pev].map(line).filter(Boolean))];
   return {
     id: String(now) + "-" + rand().toString(36).slice(2, 7),
@@ -363,6 +376,9 @@ export function buildSheetRecord(t: SheetSource, apptId: string | undefined, now
     })),
     premeds,
     ...(Number(t.day) > 1 ? { day: Number(t.day) } : {}),
+    // numărul și ora de pe fișa tipărită; confirmările medicului, numai la fișa zilei 1
+    ...(no ? { no, generatedAt: t.generatedAt } : {}),
+    ...(t.confirmations?.length && !(Number(t.day) > 1) ? { confirmations: t.confirmations } : {}),
   };
 }
 
@@ -417,10 +433,11 @@ export function createSheetSaver() {
     const next = upsertSheet(others, rec, MAX_SHEETS, new Set([...doneSheetIds(others, storedAppts(storage)), ...unmarked]));
     const kept = new Set(next.map((x) => x.id));
     gen?.set(day, { id: rec.id, who, displaced: others.filter((x) => !kept.has(x.id) && (sameSlot(x, rec) || (!!apptId && x.apptId === apptId))) });
+    // întâi fișa: dacă nu se poate scrie, cele dinainte nu rămân marcate ca șterse (B-13, 01.01.2027)
+    storage.setItem(SHEETS_KEY, JSON.stringify(next));
     // fișa înlocuită (sau mutată la alt ciclu) nu mai revine din fișierul de date; cele puse la loc rămân. Fișele
     // scoase doar de limita de fișe nu se marchează.
     recordChanges(SHEETS_DEL, { removed: all.filter((x) => !kept.has(x.id) && (sameSlot(x, rec) || (!!apptId && x.apptId === apptId) || x.id === before?.id)).map((x) => x.id), restored: [...kept] }, storage, now);
-    storage.setItem(SHEETS_KEY, JSON.stringify(next));
     return rec;
   };
 }
