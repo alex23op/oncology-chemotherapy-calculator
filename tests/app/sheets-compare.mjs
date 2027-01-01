@@ -142,9 +142,12 @@ function withoutB06(text, reg) {
  * Fără textele noi din 01.01.2027: „Premedicație: NEALEASĂ” (B-10; aici nu se alege niciodată premedicație) și filtrul
  * paclitaxelului. Că apar, și numai unde trebuie, se verifică la fiecare fișă, mai jos.
  */
-const FILTRU = "filtru ≤ 0.22 µm, linie fără PVC";
-const withoutB10 = (t) =>
-  t.replace("Premedicație: NEALEASĂ", "Fără premedicație.").split(`${FILTRU} · `).join("").split(` · ${FILTRU}`).join("").split(`\n${FILTRU}`).join("");
+// 01.01.2027 (P-04, P-10): administrarea i.v. din drug-handling.json
+const ADMIN = read("src/core/data/drug-handling.json").drugs;
+const TEXTE = [...new Set(Object.values(ADMIN).flatMap((h) => [h.text, h.strong]).filter(Boolean))].sort((a, b) => b.length - a.length);
+const withoutB10 = (t) => TEXTE.reduce((x, T) => x.split(`${T} · `).join("").split(` · ${T}`).join("").split(`\n${T}`).join(""), t.replace("Premedicație: NEALEASĂ", "Fără premedicație."));
+/** Textele de administrare din foaie, numărate (fiecare o singură dată, cel mai lung întâi). */
+const nrAdmin = (t) => TEXTE.reduce(([x, n], T) => { const p = x.split(T); return [p.join("#"), n + p.length - 1]; }, [t, 0])[1];
 
 /** Toate rândurile diferite (diff pe rânduri, LCS), ca listă „- vechi” / „+ nou”. */
 function lineDiff(a, b) {
@@ -304,9 +307,10 @@ for (const g of golden) {
     const dName = g.docx.suggestedFilename === docx.name ? null : `numele fișierului: ${docx.name}`;
     for (const x of [d1 && `fișa: ${d1}`, dDocx && `Word: ${dDocx}`, dRec, dName].filter(Boolean)) check(rid, false, x);
   }
-  for (const [unde, t] of [...sheets.map((x) => [x.id, x.text]), ...docx.sections.map((x, i) => [`Word ${i + 1}`, x.join("\n")])]) {
-    const pacli = (t.match(/(^|[\n\t])Paclitaxel\n/g) || []).length;
-    check(`${rid}, ${unde}: premedicația nealeasă și filtrul paclitaxelului`, t.split("Premedicație: NEALEASĂ").length === 2 && t.split(FILTRU).length - 1 === pacli, `${pacli} rânduri de paclitaxel`);
+  const pezi = docx.record.slice().sort((a, b) => (a.day || 1) - (b.day || 1));
+  for (const [i, unde, t] of [...sheets.map((x, i) => [i, x.id, x.text]), ...docx.sections.map((x, i) => [i, `Word ${i + 1}`, x.join("\n")])]) {
+    const n = (pezi[i]?.drugs || []).filter((d) => /^IV/.test(d.route) && Object.hasOwn(ADMIN, d.name)).length;
+    check(`${rid}, ${unde}: premedicația nealeasă și administrarea i.v.`, t.split("Premedicație: NEALEASĂ").length === 2 && nrAdmin(t) === n, `${nrAdmin(t)} texte, ${n} medicamente`);
   }
   // fișele zilelor 8/15: pagini separate, aceleași în Word
   check(`${rid}: Word are câte o secțiune pe fișă`, docx.sections.length === sheets.length, `${docx.sections.length} secțiuni, ${sheets.length} fișe`);

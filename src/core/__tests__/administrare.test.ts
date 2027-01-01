@@ -25,7 +25,8 @@ describe("administrarea pe fișă", () => {
     expect(drugHandling("Etoposide", "PO")).toEqual({});
   });
   it("nab-paclitaxelul și doxorubicina obișnuită nu iau textul celor cu nume asemănător", () => {
-    expect(row({ name: "nab-Paclitaxel", route: "IV" }).notes).not.toMatch(/filtru/);
+    expect(row({ name: "nab-Paclitaxel", route: "IV" }).notes).toMatch(/filtru de 15 µm/);
+    expect(row({ name: "nab-Paclitaxel", route: "IV" }).notes).not.toMatch(/PVC|0\.2/);
     expect(row({ name: "Doxorubicin", route: "IV" }).notes).not.toMatch(/filtru/);
     expect(row({ name: "Pegylated Liposomal Doxorubicin", route: "IV" }).notes).toMatch(/fără filtru/);
     expect(row({ name: "Trastuzumab", route: "IV" }).notes).not.toMatch(/filtru/);

@@ -567,3 +567,7 @@ Deciziile medicului:
     10 ml = 1 g); propuse și necontestate: metoclopramid 10 mg, famotidină 20 mg, palonosetron 0.25 mg, fosaprepitant 150 mg, pantoprazol și esomeprazol 40 mg, mesna 400 mg, vitamina B1 100 mg, vitamina B12 1000 µg.
 14. **Urmele fișei (B-13, B-15, P-06, P-08; 01.01.2027),** deciziile medicului: confirmările date la generare se păstrează numai în aplicație, nu pe fișa
     tipărită și nici în Word; fiecare pagină are un număr scurt al fișei; versiunea aplicației nu apare nicăieri, nici în fișa salvată.
+15. **Administrarea i.v. (P-04, P-10; 01.01.2027),** deciziile medicului: vincristină și vinblastină, „NUMAI INTRAVENOS”; la celelalte, filtrul, lumina și
+    materialul pungii sau al liniei, numai după RCP (sursele în `drug-handling.json`), fără materialul filtrului. Cetuximab, docetaxel (emc 7206) și
+    irinotecan lipozomal: RCP-ul nu cere nimic, deci nu apare nimic. Etopozid: RCP-ul (emc 9070, pct. 4.4) cere să nu se folosească filtru în
+    linie. Flacoanele, reconstituirea și stabilitatea nu se trec pe fișă. Vinblastina din VeIP: bolus, 1–5 minute.
