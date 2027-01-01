@@ -14,6 +14,7 @@ export {
   migratePrior,
   priorCnpKey,
   setPrior,
+  liposomalText,
   multiAnthraText,
   describeUnmarked,
 } from "@/core/cumulative";

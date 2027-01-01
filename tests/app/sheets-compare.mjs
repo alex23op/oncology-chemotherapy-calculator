@@ -156,6 +156,22 @@ const withoutB10 = (t) => TEXTE.reduce((x, T) => x.split(`${T} · `).join("").sp
 /** Textele de administrare din foaie, numărate (fiecare o singură dată, cel mai lung întâi). */
 const nrAdmin = (t) => TEXTE.reduce(([x, n], T) => { const p = x.split(T); return [p.join("#"), n + p.length - 1]; }, [t, 0])[1];
 
+/**
+ * 01.01.2027: medicamentele cu doză recomandată în RCP (recommended-max.json) nu mai au nota „fără verificare…”. În
+ * referință, a k-a notă e a celui de-al k-lea medicament fără limită: se scoate numai la cele din listă, restul se cer.
+ */
+const RECOMMENDED = read("src/core/data/recommended-max.json").drugs;
+const WITH_LIMIT = read("src/core/data/drug-limits.json");
+const NOTA = "fără verificare de doză maximă în aplicație";
+function withRecommended(text, drugs, rid) {
+  const fara = drugs.filter((d) => !Object.hasOwn(WITH_LIMIT, d.name));
+  if (!fara.some((d) => Object.hasOwn(RECOMMENDED, d.name))) return text;
+  const n = text.split(NOTA).length - 1;
+  check(`${rid}: o notă „fără verificare” pentru fiecare medicament fără limită`, n === fara.length, `${n} note, ${fara.length} medicamente`);
+  let k = 0;
+  return text.replace(new RegExp(`( · |\\n)?${NOTA}`, "g"), (m) => (Object.hasOwn(RECOMMENDED, fara[k++]?.name) ? "" : m));
+}
+
 /** Toate rândurile diferite (diff pe rânduri, LCS), ca listă „- vechi” / „+ nou”. */
 function lineDiff(a, b) {
   const x = a.split("\n"), y = b.split("\n");
@@ -284,6 +300,10 @@ for (const g of golden) {
   const labels = (t) => t.replace(/DOZĂ CALCULATĂ/g, "DOZĂ FINALĂ").replace(/Doză calculată/g, "Doză finală").replace(/\bAUC([\d.,–-]+) AUC\b/g, "AUC $1");
   g.sheetText = labels(g.sheetText);
   g.docx.paragraphs = g.docx.paragraphs.map(labels);
+  if (!CHANGED.has(rid)) {
+    g.sheetText = withRecommended(g.sheetText, drugs1, rid);
+    g.docx.paragraphs = withRecommended(g.docx.paragraphs.join("\n"), drugs1, rid).split("\n");
+  }
   const want = goldenWithTranslations(g.sheetText, reg);
   // Word avea numai data generării; acum are și ora (B-15)
   const noi = (s) => withoutB14(withoutB10(withoutB06(backToEn(s), reg)));

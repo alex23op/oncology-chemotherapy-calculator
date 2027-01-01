@@ -2,7 +2,7 @@
 // de pacient și de datele de intrare, modificarea unei linii, proiecția dozelor cumulative și
 // verificările plus datele pentru generarea fișei de tratament.
 import { renalBand } from "./renal";
-import { cumulativeFor, cumulativeKey, type CumulativeContext } from "./cumulative";
+import { cumulativeFor, cumulativeKey, isLiposomalAnthra, type CumulativeContext } from "./cumulative";
 import { CUMULATIVE_DRUGS } from "./data";
 import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
@@ -290,11 +290,13 @@ export function plannedCumulative(
     if (mg > 0) planned[k] = (planned[k] || 0) + (abs ? mg : mg / bsa);
   });
   // fără medicamente cumulative în schemă: doar dacă sunt cure trecute nemarcate (27.12.2026)
-  const relevant = Object.keys(planned).length > 0;
+  const liposomal = (lines || []).some((q) => q.selected !== false && q.finalDose > 0 && isLiposomalAnthra(q.drug.name));
+  const relevant = Object.keys(planned).length > 0 || liposomal;
   if (!relevant && !today) return null;
   try {
     const res = cumulativeFor(ctx(), name, {
       planned,
+      liposomal,
       excludeCycle: cycle as number,
       excludeRegimen: regimenId,
       excludeDate: patient?.treatmentDate || undefined,

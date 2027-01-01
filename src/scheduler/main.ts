@@ -12,7 +12,7 @@ import { holiday, isIsoDay } from "@/core/appointments";
 import { sameCureDate } from "@/core/sheets";
 import { normalizeDecimal } from "@/core/text";
 import { amountText, doseFromInput, doseToInput, iuText, num } from "@/core/format";
-import { describeUnmarked, ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp, multiAnthraText } from "./cumulative";
+import { describeUnmarked, ANTHRA, LIM_KEY, PRIOR_KEY, effectiveLimit, cumulativeFor, describeRow, loadCtx, cnpsByName, migratePrior, priorCnpKey, setPrior, validateCnp, liposomalText, multiAnthraText } from "./cumulative";
 
 import { linkOn, boardOn } from "@/core/link";
 import { CLOSE, OPEN, bedBusy, bedColor, bedInUse, columnOf, copyOf, dayRange, hhmm, monthDays, placeIssues, placeOn, snapTo } from "./board";
@@ -533,6 +533,7 @@ function cumLine(a) {
     h += '<div class="mu"><span class="pill ' + (x.over ? "rd" : x.pct && x.pct >= 80 ? "am" : "") + '">Doz\u0103 cumulat\u0103</span> ' + esc(describeRow(x)) + (x.over ? " \u2013 <b>dep\u0103\u0219e\u0219te limita</b>" : "") + (x.ageText ? " <b>\u26A0 " + esc(x.ageText) + "</b>" : "") + (x.cautionText ? " <b>\u26A0 " + esc(x.cautionText) + "</b>" : "") + "</div>";
   });
   if (r.multiAnthra) h += '<div class="mu"><b>\u26A0 ' + esc(multiAnthraText(r.multiAnthra)) + "</b></div>";
+  if (r.liposomal) h += '<div class="mu"><b>\u26A0 ' + esc(liposomalText(r.liposomal)) + "</b></div>";
   if (r.priorOtherCnp) h += '<div class="mu"><b>\u26A0 Există doze anterioare pentru alt pacient cu același nume (alt CNP); nu sunt adunate aici. Verifică pacientul.</b></div>';
   if (r.priorDiffers) h += '<div class="mu"><b>\u26A0 Dozele anterioare diferă între versiuni (modificate pe un calculator cu versiunea veche); s-a folosit valoarea mai mare. Verifică în „Doze cumulative”.</b></div>';
   if (r.priorByName) h += '<div class="mu"><b>\u26A0 Dozele anterioare sunt introduse pe nume, nu pe CNP: pot fi ale unui omonim. Verifică în „Doze cumulative”.</b></div>';

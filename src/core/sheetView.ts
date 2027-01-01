@@ -9,9 +9,9 @@ import { iuText, num } from "./format";
 import handlingJson from "./data/drug-handling.json";
 import { generatedText, sheetNumber } from "./sheetStamp";
 import { premedDoseText, type PremedPatient } from "./premedDose";
-import { GFR_CAP } from "./dose";
+import { GFR_CAP, hasNoDoseCheck } from "./dose";
 import { phaseLine } from "./phases";
-import { clinicalText, DRUG_LIMITS, drugDisplayName } from "./data";
+import { clinicalText, drugDisplayName } from "./data";
 import { addDays } from "./proposal";
 
 /** Suprafața folosită la doze; cu plafonul activ, și cea calculată: „2 m² (plafon 2 m²; calculată 2.33 m²)”. */
@@ -219,7 +219,6 @@ const HANDLING = handlingJson.drugs as Record<string, { text?: string; strong?: 
 export const drugHandling = (name: unknown, route: unknown): { text?: string; strong?: string } =>
   /^\s*IV/i.test(String(route ?? "")) && Object.prototype.hasOwnProperty.call(HANDLING, String(name)) ? HANDLING[String(name)] : {};
 
-const noLimit = (name: unknown) => !(DRUG_LIMITS as Any)[String(name || "")];
 
 /** Doza din schemă; carboplatina: „AUC 5”, nu „AUC5 AUC” (30.12.2026). */
 export function schemeDoseText(dosage: unknown, unit: unknown): string {
@@ -245,7 +244,7 @@ function drugRows(list: Any[], crcl?: unknown): DrugRow[] {
     nr: i + 1,
     name: drugDisplayName(String(n.name ?? "")),
     sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
-    notes: [noteText(n.notes), drugHandling(n.name, n.route).text, calvertCapText(n, crcl), n.adjustmentNotes, noLimit(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
+    notes: [noteText(n.notes), drugHandling(n.name, n.route).text, calvertCapText(n, crcl), n.adjustmentNotes, hasNoDoseCheck(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
     warning: drugHandling(n.name, n.route).strong || "",
     observation: String(n.observation ?? "").trim(),
     schemeDose: schemeDoseText(n.dosage, basisUnit(n)),

@@ -2,6 +2,7 @@
 // dose choices (ranges, loading/maintenance), and checks on the final (possibly edited) dose.
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
 import { DRUG_LIMITS, RENAL_RULES, inOriginalLimits, withOriginalLimits } from "./data";
+import recommendedJson from "./data/recommended-max.json";
 import { iuText, num, roundDose, ROUNDING_STEP_MG } from "./format";
 import { crclCockcroftGault } from "./patient";
 import { renalWarnings } from "./renal";
@@ -92,6 +93,11 @@ export function isContinuousAdministration(details: string): boolean {
 
 /** True when there is no maximum-dose data for this drug. */
 export const hasNoLimit = (name: unknown): boolean => !DRUG_LIMITS[String(name || "")];
+
+/** Cea mai mare doză recomandată în RCP, la medicamentele fără limită (data/recommended-max.json; 01.01.2027). */
+export const RECOMMENDED_MAX = new Map(Object.entries(recommendedJson.drugs as Record<string, { max: number; unit: "mg" | "mg/kg" | "mg/m²"; source: string }>));
+/** Medicamentul nu are nici limită, nici doză maximă recomandată: aplicația nu-i verifică doza. */
+export const hasNoDoseCheck = (name: unknown): boolean => hasNoLimit(name) && !RECOMMENDED_MAX.has(String(name || ""));
 
 // ---- dose calculation --------------------------------------------------------------------------
 
@@ -575,6 +581,26 @@ export function finalDoseAlert(q: Line | null | undefined, c: DoseContext | null
 }
 
 /**
+ * Doza finală peste cea mai mare doză recomandată în RCP: numai avertisment, pe ecran și pe fișă. Nu se pune nicio
+ * întrebare la generare; medicul poate alege doza mai mare (decizia din 01.01.2027). O schemă poate avea valoarea
+ * ei (`recommendedMax`: panitumumab 9 mg/kg la 21 de zile).
+ */
+export function recommendedDoseNote(q: Line | null | undefined, c: DoseContext | null | undefined): string | null {
+  if (!q || q.pendingChoice || !c) return null;
+  const d = (q.drug || {}) as Partial<Drug>;
+  const r = RECOMMENDED_MAX.get(String(d.name || ""));
+  const fd = Number(q.finalDose) || 0;
+  if (!r || !(fd > 0)) return null;
+  const div = r.unit === "mg/m²" ? Number(c.bsa) : r.unit === "mg/kg" ? Number(c.weight) : 1;
+  const max = d.recommendedMax ?? r.max;
+  if (!(div > 0) || !((fd - ROUNDING_STEP_MG) / div > max)) return null;
+  // o depășire mică se scrie cu 2 zecimale: „3.62 mg/kg”, nu „3.6 mg/kg (maximum 3.6)”
+  const v = fd / div;
+  const value = num(v, v - max < 0.1 ? 2 : 1);
+  return `Doza finală de ${d.name} (${value} ${r.unit}) depășește ${d.recommendedMax ? "doza maximă a schemei" : "cea mai mare doză recomandată în RCP"} (${num(max)} ${r.unit})`;
+}
+
+/**
  * Checks shown on the dose step and the sheet: final-dose limit (when cx is given and the dose was
  * edited), oral fixed dose changed, and solution concentration above the maximum.
  */
@@ -586,6 +612,8 @@ export function finalDoseChecks(G: Line | null | undefined, cx: DoseContext | nu
   if (cx) {
     const fa = finalDoseAlert(G, cx, o);
     if (fa && !(G.doseAlert && Math.abs(fd - Number(G.calculatedDose)) < 0.05)) w.push(fa.warning.replace("Doza calculată", "Doza finală"));
+    const rec = o.legacy ? null : recommendedDoseNote(G, cx);
+    if (rec) w.push(rec);
   }
   if (/\b(po|oral|p\.o\.)\b/i.test(String(d.route || "")) && d.unit === "mg") {
     // M2: la o doză aleasă dintr-un interval (ex. niraparib 200–300 mg), doza din protocol e
@@ -608,6 +636,6 @@ export function finalDoseChecks(G: Line | null | undefined, cx: DoseContext | nu
 /** The "⚠ …" note printed on the sheet for a drug line (undefined when there is nothing to say). */
 export function sheetNote(q: Line, c: DoseContext | null, o: AlertRules = {}): string | undefined {
   const fa = finalDoseAlert(q, c, o);
-  const w = [...(q.adjustments || []), fa ? fa.warning.replace("Doza calculată", "Doza finală") : null, ...finalDoseChecks(q, null, o)].filter(Boolean);
+  const w = [...(q.adjustments || []), fa ? fa.warning.replace("Doza calculată", "Doza finală") : null, o.legacy ? null : recommendedDoseNote(q, c), ...finalDoseChecks(q, null, o)].filter(Boolean);
   return w.length ? "⚠ " + w.join(" • ") : undefined;
 }

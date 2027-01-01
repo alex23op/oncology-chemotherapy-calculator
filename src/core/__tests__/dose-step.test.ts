@@ -61,7 +61,10 @@ describe("dose step equals the oracle", () => {
       let X = lines(p.regimen, p.pt ?? { bsa: 1.98, w: 80, a: 60, c: 88.89 });
       if (p.pt) X = calculateRegimen(reg(p.regimen), { bsa: p.p, weight: p.pt.w, age: p.pt.a, crcl: p.pt.c }, {}, 1);
       if (p.edited) X = X.map((L) => ({ ...L, finalDose: Math.round(L.finalDose * 0.8 * 10) / 10 }));
-      const got = plain(withoutO4(plannedCumulative(p.d, p.p, X, p.I, reg(p.regimen).id, ctx)));
+      const got: any = plain(withoutO4(plannedCumulative(p.d, p.p, X, p.I, reg(p.regimen).id, ctx)));
+      // avertismente noi (deciziile medicului, 01.01.2027): doxorubicina lipozomală în istoric, doxorubicina de la 400 mg/m²
+      delete got?.liposomal;
+      got?.rows.forEach((r: any) => delete r.cautionText);
       let want = p.out ?? null;
       // D4: the oracle divided bleomycin by BSA; expected now = the oracle's row with planned in absolute units.
       if (want && want.rows.some((r: any) => r.key === "Bleomycin")) {

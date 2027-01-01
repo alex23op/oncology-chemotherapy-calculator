@@ -35,7 +35,7 @@ import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { basisUnit, dayDoseText, doseBasis, doseTotal, pumpDuration } from "@/core/doseBasis";
 import { amountText, doseFromInput, doseText, doseToInput, num, roundDose } from "@/core/format";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
-import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoLimit, isValidChoice, variantKey } from "@/core/dose";
+import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoDoseCheck, isValidChoice, recommendedDoseNote, variantKey } from "@/core/dose";
 import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, applyCarriedEdits, carriedEdits, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdit, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,7 +43,7 @@ import { bsaText, calvertCapText, schemeDoseText, unitText } from "@/core/sheetV
 import { linkOn } from "@/core/link";
 import { stampSheet } from "@/core/sheetStamp";
 import { patientCures, sameCureDate, setNotGiven, sheetDate } from "@/core/sheets";
-import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
+import { describeCumulativeRow, describeUnmarked, liposomalText, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
 import { SOLVENTS, SOLVENT_VOLUMES, hasVolume, lineSolvent, lowConcentration, needsSolvent, previousSolvents, solventIssue, withSolvent, type SolventId } from "@/core/solvent";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import { dmy } from "@/core/appointments";
@@ -656,6 +656,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     ⚠ {multiAnthraText(cumulative.multiAnthra)}
                   </p>
                 )}
+                {cumulative.liposomal && (
+                  <p className="text-sm mt-1 font-semibold" data-testid="cumulative-liposomal">
+                    ⚠ {liposomalText(cumulative.liposomal)}
+                  </p>
+                )}
                 {cumulative.homonym && (
                   <p className="text-xs mt-1 font-semibold">⚠ Există fișe cu CNP diferite pentru acest nume: totalul poate amesteca pacienți. Verificați.</p>
                 )}
@@ -729,6 +734,11 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           )}
           {shown.map((q, k) => {
             const checks = finalDoseChecks(q, cx);
+            // zilele 8/15 cu altă doză decât ziua 1: avertismentul lor, cu ziua în față
+            for (const x of q.extraAdministrations || []) {
+              const n = x.omitted ? null : recommendedDoseNote({ ...q, finalDose: x.finalDose }, cx);
+              if (n && !checks.includes(n)) checks.push(`Ziua ${x.day}: ${n}`);
+            }
             const total = doseTotal(q.drug, q.finalDose, lineSolvent(q as Parameters<typeof lineSolvent>[0]).value);
             const spec = q.choiceSpec;
             const onCustom = (raw: string) => {
@@ -792,7 +802,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     ))}
                   </div>
                 )}
-                {!q.pendingChoice && hasNoLimit(q.drug && q.drug.name) && (
+                {!q.pendingChoice && hasNoDoseCheck(q.drug && q.drug.name) && (
                   <p className="mb-3 text-xs text-muted-foreground" data-testid={`no-limit-${k}`}>
                     Fără verificare de doză maximă în aplicație pentru acest medicament.
                   </p>
