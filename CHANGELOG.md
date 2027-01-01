@@ -23,6 +23,10 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 - **Numărul fișei** (P-08): 6 cifre, în subsolul fiecărei pagini tipărite și în Word. Fișa generată din nou, sau cu alt ciclu ori altă dată, are alt număr. Versiunea aplicației nu se scrie nicăieri.
 - **Confirmările medicului** (P-06): întrebările la care s-a răspuns „da” la generare rămân în fișa salvată și nu se tipăresc.
 - **„Fișele salvate ale pacientului”**, la „Date pacient”: numărul, schema, ciclul, data, ora generării și confirmările.
+- **Administrarea i.v., sub medicament**, pe fișă și în Word (P-04, P-10), din RCP (`src/core/data/drug-handling.json`, cu sursa fiecărui rând):
+  - vincristină și vinblastină: „NUMAI INTRAVENOS”, îngroșat;
+  - filtrul cerut (anticorpi monoclonali și conjugați, cabazitaxel, aflibercept, nab-paclitaxel), „fără filtru în linie” (etopozid, doxorubicină lipozomală), punga ferită de lumină (trastuzumab deruxtecan, sacituzumab govitecan), fără aluminiu (cisplatină, carboplatină, oxaliplatină), fără PVC (cabazitaxel).
+- **Vinblastina din VeIP:** bolus, 1–5 minute (era „5 min”, cu volum neales). Doza nu s-a schimbat.
 
 ## 31.12.2026
 - **„Aplică aceleași modificări” la ciclul următor:** reducerea ajunge pe rândul pe care a fost făcută. La FOLFOX, o reducere a perfuziei de 5-FU ajungea pe bolus, iar perfuzia rămânea la doza întreagă (auditul din 30.12.2026, B-01). Dacă doza din schemă e alta la ciclul nou sau nu e aleasă încă, modificarea nu se aplică, iar un mesaj roșu spune ce a rămas de făcut. Anunțul arată și doza din schemă („5-Fluorouracil 2400 mg/m² −25%”).

@@ -206,6 +206,11 @@
   font-weight: 700;
   margin: 1mm 0;
 }
+.ms-warn {
+  font-size: 8.5pt;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .ms-w-premed {
   width: 42mm;
 }

@@ -7651,7 +7651,7 @@
             "unit": "mg/kg",
             "route": "IV",
             "day": "Days 1-2",
-            "administrationDuration": "5 min"
+            "administrationDuration": "Bolus, 1-5 min"
           },
           {
             "name": "Mesna",
