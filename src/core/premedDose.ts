@@ -32,6 +32,8 @@ export interface PremedPatient {
 }
 
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
+/** numărul de fiole sau ml calculat din doză */
+const r2 = (x: number) => Math.round(x * 100) / 100;
 const MASS = /^(mg|g|μg|µg|mcg|mEq|mmol)$/;
 const plain = (v: unknown): number | null => (/^\s*\d+([.,]\d+)?\s*$/.test(String(v ?? "")) ? parseFloat(String(v).replace(",", ".")) : null);
 const positive = (v: unknown): number | null => (Number(v) > 0 ? Number(v) : null);
@@ -95,7 +97,7 @@ export function premedDose(m: PremedItemDose, p?: PremedPatient): PremedDose {
   const same = !!(typed && strength && dose !== null && Math.abs(typed * strength - dose) < 0.006 * strength);
   // un medicament fără număr de fiole din versiunea veche rămâne numai cu doza
   const derived = strength && dose !== null && (auto || !(old && !typed));
-  const count = oldMg && !strength ? null : derived && !same ? Math.round((dose! / strength!) * 100) / 100 : typed;
+  const count = oldMg && !strength ? null : derived && !same ? r2(dose! / strength!) : typed;
   return { dose, unit, count, form, strength, auto };
 }
 
@@ -148,7 +150,7 @@ export function newPremed<T extends PremedItemDose>(m: T): T {
   const form = info ? { unitType: info.form } : {};
   const c = isPerPatient(m) ? null : catalogDose(m);
   const fits = c !== null && (!info || info.form === "ml" || Math.abs((c / info.strength) * 2 - Math.round((c / info.strength) * 2)) < 1e-9);
-  return { ...m, ...form, dose: fits ? c : null, ...(fits && info ? { unitCount: r3(c / info.strength) } : {}) };
+  return { ...m, ...form, dose: fits ? c : null, ...(fits && info ? { unitCount: r2(c / info.strength) } : {}) };
 }
 
 /** Modificarea unui câmp; doza și numărul de bucăți rămân legate prin cât conține o bucată. */
@@ -158,16 +160,16 @@ export function editPremed<T extends PremedItemDose>(m: T, field: "dose" | "unit
   const none = isPerPatient(m) ? 0 : null;
   // starea explicită, ca un formular vechi să treacă la câmpurile noi fără să-și schimbe doza
   const base: T = { ...m, dose: now.auto ? null : now.dose, unitType: now.form || undefined, unitCount: now.count ?? undefined };
-  if (field === "dose") return { ...base, dose: v ?? none, unitCount: now.strength ? (v ? r3(v / now.strength) : undefined) : base.unitCount };
+  if (field === "dose") return { ...base, dose: v ?? none, unitCount: now.strength ? (v ? r2(v / now.strength) : undefined) : base.unitCount };
   if (field === "unitCount") return { ...base, unitCount: v ?? undefined, ...(now.strength ? { dose: v ? r3(v * now.strength) : none } : {}) };
   if (field === "strength") {
     const dose = now.dose;
-    return { ...base, strength: v, unitCount: v && dose ? r3(dose / v) : base.unitCount };
+    return { ...base, strength: v, unitCount: v && dose ? r2(dose / v) : base.unitCount };
   }
   // alt fel de ambalaj: conținutul din listă nu mai e valabil; doza rămâne
   const { strength: _s, ...rest } = base;
   void _s;
   const info = premedUnit(m.name);
   const strength = sameForm(now.form, value) ? now.strength : info && sameForm(info.form, value) ? info.strength : null;
-  return { ...(rest as T), ...(strength !== (info && sameForm(info.form, value) ? info.strength : null) ? { strength } : {}), unitType: value || undefined, unitCount: strength && now.dose ? r3(now.dose / strength) : undefined };
+  return { ...(rest as T), ...(strength !== (info && sameForm(info.form, value) ? info.strength : null) ? { strength } : {}), unitType: value || undefined, unitCount: strength && now.dose ? r2(now.dose / strength) : undefined };
 }

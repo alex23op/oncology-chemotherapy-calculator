@@ -1,5 +1,5 @@
 {
-  "_comment": "Cât conține o fiolă / un flacon / un comprimat / 1 ml, la premedicație. Confirmate de medic la 01.01.2027 (ce are secția). Medicamentele care lipsesc de aici (sulfat de magneziu, manitol, comprimatele) apar numai cu doza.",
+  "_comment": "Cât conține o fiolă / un flacon / un comprimat / 1 ml, la premedicație. Confirmate de medic la 01.01.2027 (ce are secția). Medicamentele care lipsesc de aici (comprimatele, în afară de furosemid) apar numai cu doza.",
   "units": {
     "Dexametazonă": { "unit": "mg", "form": "fiole", "strength": 8 },
     "Ondansetron": { "unit": "mg", "form": "fiole", "strength": 8 },
@@ -19,6 +19,8 @@
     "Furosemid p.o.": { "unit": "mg", "form": "comprimate", "strength": 40 },
     "Mesna": { "unit": "mg", "form": "fiole", "strength": 400 },
     "Dexrazoxan": { "unit": "mg", "form": "flacoane", "strength": 250 },
+    "Manitol": { "unit": "g", "form": "ml", "strength": 0.15, "solution": "150 mg/ml" },
+    "Sulfat de magneziu": { "unit": "g", "form": "fiole", "strength": 1 },
     "Gluconat de calciu": { "unit": "mg", "form": "fiole", "strength": 940 },
     "Vitamina B12": { "unit": "μg", "form": "fiole", "strength": 1000 },
     "Rasburicază": { "unit": "mg", "form": "flacoane", "strength": 1.5 },

@@ -47,8 +47,14 @@ describe("doza premedicației", () => {
     }
     expect(line(editPremed(agent("Atropină"), "dose", "0.5", P))).toBe("0.5 mg (0.5 fiole de 1 mg)");
     expect(line(editPremed(agent("Vitamina C (fiolă)"), "unitCount", "1", P))).toBe("750 mg (1 fiolă de 750 mg)");
-    // sulfatul de magneziu: cât are fiola nu se știe
-    expect(line(editPremed(agent("Sulfat de magneziu"), "dose", "2", P))).toBe("2 g");
+    // fiola de 10 ml, 100 mg/ml
+    expect(line(editPremed(agent("Sulfat de magneziu"), "dose", "2", P))).toBe("2 g (2 fiole de 1 g)");
+  });
+  it("manitol: grame, cu mililitrii soluției", () => {
+    expect(line(agent("Manitol"))).toBe("12.5 g (83.33 ml din soluția 150 mg/ml)");
+    expect(line(editPremed(agent("Manitol"), "unitCount", "250", P))).toBe("37.5 g (250 ml din soluția 150 mg/ml)");
+    // „mg” scris în formularul vechi nu se ia drept grame
+    expect(line({ name: "Manitol", dosage: "12.5", unit: "g", unitCount: 12500, unitType: "mg" })).toBe("12500 mg");
   });
   it("mEq cu volumul soluției", () => {
     expect(line(agent("Clorură de potasiu"))).toBe("20 mEq (20 ml din soluția 74.56 mg/ml)");
