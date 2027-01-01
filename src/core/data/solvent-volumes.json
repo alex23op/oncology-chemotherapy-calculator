@@ -1,18 +1,18 @@
 {
-  "_comment": "Volumele implicite din documentul de referință al secției (library10.eu), confirmate de medic la 30.12.2026. Prima treaptă potrivită: maxScheme = doza din schemă (AUC, mg/m²), maxDose = doza finală în mg; fără limită = restul.",
+  "_comment": "Volumele implicite din documentul de referință al secției (library10.eu), confirmate de medic la 30.12.2026 și revăzute la 01.01.2027 (docetaxel și carboplatină AUC 2: 500 mL; doxorubicină lipozomală: 500 mL de la 90 mg). Singura sursă de volum pentru medicamentele de aici. Prima treaptă potrivită: maxScheme = doza din schemă (AUC, mg/m²), maxDose = doza finală în mg; fără limită = restul.",
   "drugs": {
     "Oxaliplatin": [{ "volume": 500 }],
-    "Carboplatin": [{ "maxScheme": 2, "volume": 250 }, { "volume": 500 }],
+    "Carboplatin": [{ "maxScheme": 1.5, "volume": 250 }, { "volume": 500 }],
     "Cisplatin": [{ "maxScheme": 25, "volume": 500 }, { "volume": 1000 }],
     "Irinotecan": [{ "volume": 500 }],
     "Leucovorin": [{ "volume": 250 }],
-    "Docetaxel": [{ "maxDose": 190, "volume": 250 }, { "volume": 500 }],
+    "Docetaxel": [{ "volume": 500 }],
     "Paclitaxel": [{ "maxScheme": 100, "volume": 250 }, { "volume": 500 }],
     "Etoposide": [{ "maxDose": 199.99, "volume": 500 }, { "volume": 1000 }],
     "Cyclophosphamide": [{ "volume": 500 }],
     "Gemcitabine": [{ "volume": 250 }],
     "Pemetrexed": [{ "volume": 100 }],
-    "Pegylated Liposomal Doxorubicin": [{ "maxDose": 90, "volume": 250 }, { "volume": 500 }],
+    "Pegylated Liposomal Doxorubicin": [{ "maxDose": 89.99, "volume": 250 }, { "volume": 500 }],
     "Trastuzumab": [{ "volume": 250 }],
     "Pertuzumab": [{ "volume": 250 }],
     "Ramucirumab": [{ "volume": 250 }],
@@ -27,5 +27,11 @@
     "Pembrolizumab": [{ "volume": 100 }],
     "Ipilimumab": [{ "volume": 100 }],
     "Topotecan": [{ "volume": 250 }]
+  },
+  "_commentConcentration": "Concentrația minimă din RCP, în mg/mL: doar avertisment la „Calcul doze”, volumele rămân (decizia medicului, 01.01.2027).",
+  "minConcentration": {
+    "Oxaliplatin": { "min": 0.2, "range": "0.2–0.7 mg/mL", "source": "RCP oxaliplatină, pct. 6.6" },
+    "Ipilimumab": { "min": 1, "range": "1–4 mg/mL", "source": "RCP Yervoy, pct. 4.2" },
+    "Topotecan": { "min": 0.025, "range": "25–50 µg/mL", "source": "RCP topotecan, pct. 6.6" }
   }
 }

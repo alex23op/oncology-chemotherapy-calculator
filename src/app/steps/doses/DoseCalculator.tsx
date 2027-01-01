@@ -43,7 +43,7 @@ import { bsaText, calvertCapText, schemeDoseText, unitText } from "@/core/sheetV
 import { linkOn } from "@/core/link";
 import { patientCures, sameCureDate, setNotGiven, sheetDate } from "@/core/sheets";
 import { describeCumulativeRow, describeUnmarked, loadCumulativeContext, multiAnthraText } from "@/core/cumulative";
-import { SOLVENTS, SOLVENT_VOLUMES, hasVolume, lineSolvent, needsSolvent, previousSolvents, solventIssue, withSolvent, type SolventId } from "@/core/solvent";
+import { SOLVENTS, SOLVENT_VOLUMES, hasVolume, lineSolvent, lowConcentration, needsSolvent, previousSolvents, solventIssue, withSolvent, type SolventId } from "@/core/solvent";
 import { creatinineMgDl, validatePatientSafe } from "@/core/patient";
 import { dmy } from "@/core/appointments";
 import type { Drug, DrugCalculation, Regimen } from "@/core/types";
@@ -104,6 +104,7 @@ function SolventBox({ q, k, from, onSolvent, onVolume }: { q: Line; k: number; f
   if (!needsSolvent(q.drug)) return null;
   const s = lineSolvent(q as Parameters<typeof lineSolvent>[0]);
   const issue = solventIssue(q.drug, s.id);
+  const diluted = q.pendingChoice ? null : lowConcentration(q.drug.name, q.finalDose, s.volume);
   const volumes = [...new Set([...SOLVENT_VOLUMES, ...(s.volume ? [s.volume] : [])])].sort((a, b) => a - b);
   return (
     <div className="mt-4 text-sm" data-testid={`solvent-${k}`}>
@@ -145,6 +146,11 @@ function SolventBox({ q, k, from, onSolvent, onVolume }: { q: Line; k: number; f
       {issue && (
         <p className="mt-1 text-xs font-semibold text-red-700" role="alert" data-testid={`solvent-warning-${k}`}>
           ⚠ {drugNamesInText(issue)}
+        </p>
+      )}
+      {diluted && (
+        <p className="mt-1 text-xs text-amber-800" role="status" data-testid={`solvent-diluted-${k}`}>
+          ⚠ {diluted}
         </p>
       )}
     </div>

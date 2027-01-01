@@ -4,6 +4,14 @@ Cele mai noi sunt primele. Versiunile rescrise se identifică după dată; aplic
 Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITESTE-MA.txt), iar deciziile medicale, cu sursele lor,
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
+## 01.01.2027
+
+- **Volumul de solvent vine dintr-un singur loc** (auditul din 30.12.2026, B-07, B-08), tabelul revăzut de medic:
+  - docetaxelul și carboplatina AUC 2: 500 mL (erau 250 mL); AUC 1.5 și carboplatina în mg/m² cu radioterapie rămân la 250 mL;
+  - doxorubicina lipozomală: 500 mL de la exact 90 mg (era de peste 90 mg);
+  - oxaliplatina din FOLFOXIRI: mereu 500 mL; nota „250 mL dacă doza ≤ 104 mg” a fost scoasă.
+- **Avertisment** la „Calcul doze” când soluția iese mai diluată decât intervalul din RCP (topotecan, ipilimumab, oxaliplatină). Nu oprește fișa, nu întreabă și nu apare pe fișă.
+
 ## 31.12.2026
 - **„Aplică aceleași modificări” la ciclul următor:** reducerea ajunge pe rândul pe care a fost făcută. La FOLFOX, o reducere a perfuziei de 5-FU ajungea pe bolus, iar perfuzia rămânea la doza întreagă (auditul din 30.12.2026, B-01). Dacă doza din schemă e alta la ciclul nou sau nu e aleasă încă, modificarea nu se aplică, iar un mesaj roșu spune ce a rămas de făcut. Anunțul arată și doza din schemă („5-Fluorouracil 2400 mg/m² −25%”).
 - **Întrebări la valori neverosimile**, înainte de generarea fișei (auditul din 30.12.2026, B-03, P-01, P-02, P-03, P-05). Nimic nu se blochează; „Anulează” oprește fișa:

@@ -1,7 +1,5 @@
 [
   {"cheie": "B-14", "suita": "core", "pas": 12, "titlu": "calcul rotunjit pe parcurs"},
-  {"cheie": "B-07", "suita": "scenarii", "pas": 8, "titlu": "două volume pentru oxaliplatină pe aceeași fișă"},
-  {"cheie": "B-08", "suita": "scenarii", "pas": 8, "titlu": "volumul doxorubicinei lipozomale la exact 90 mg"},
   {"cheie": "B-09 doza pe m² este și calculată", "suita": "scenarii", "pas": 9, "titlu": "premedicația pe m² apare fără doza în mg"},
   {"cheie": "B-09 lângă fiole rămâne doza în mg", "suita": "scenarii", "pas": 9, "titlu": "„2 fiole” înlocuiește doza în mg"},
   {"cheie": "B-10", "suita": "scenarii", "pas": 9, "titlu": "fără premedicație în ziua 1: fără întrebare"},
