@@ -138,6 +138,14 @@ function withoutB06(text, reg) {
   return t;
 }
 
+/**
+ * Fără textele noi din 01.01.2027: „Premedicație: NEALEASĂ” (B-10; aici nu se alege niciodată premedicație) și filtrul
+ * paclitaxelului. Că apar, și numai unde trebuie, se verifică la fiecare fișă, mai jos.
+ */
+const FILTRU = "filtru ≤ 0.22 µm, linie fără PVC";
+const withoutB10 = (t) =>
+  t.replace("Premedicație: NEALEASĂ", "Fără premedicație.").split(`${FILTRU} · `).join("").split(` · ${FILTRU}`).join("").split(`\n${FILTRU}`).join("");
+
 /** Toate rândurile diferite (diff pe rânduri, LCS), ca listă „- vechi” / „+ nou”. */
 function lineDiff(a, b) {
   const x = a.split("\n"), y = b.split("\n");
@@ -265,7 +273,7 @@ for (const g of golden) {
   g.sheetText = labels(g.sheetText);
   g.docx.paragraphs = g.docx.paragraphs.map(labels);
   const want = goldenWithTranslations(g.sheetText, reg);
-  const noi = (s) => withoutB06(backToEn(s), reg);
+  const noi = (s) => withoutB10(withoutB06(backToEn(s), reg));
   const got = noi(main);
   const d1 = firstLineDiff(want, got);
   const dDocx = firstLineDiff(goldenWithTranslations(g.docx.paragraphs.join("\n"), reg), noi(docx.sections[0].join("\n")));
@@ -290,6 +298,10 @@ for (const g of golden) {
     const dRec = JSON.stringify(normRecord(g.sheetRecord)) === JSON.stringify(newRec) ? null : `fișa salvată diferă: ${keyDiff(normRecord(g.sheetRecord), newRec).slice(0, 3).join(" | ")}`;
     const dName = g.docx.suggestedFilename === docx.name ? null : `numele fișierului: ${docx.name}`;
     for (const x of [d1 && `fișa: ${d1}`, dDocx && `Word: ${dDocx}`, dRec, dName].filter(Boolean)) check(rid, false, x);
+  }
+  for (const [unde, t] of [...sheets.map((x) => [x.id, x.text]), ...docx.sections.map((x, i) => [`Word ${i + 1}`, x.join("\n")])]) {
+    const pacli = (t.match(/(^|[\n\t])Paclitaxel\n/g) || []).length;
+    check(`${rid}, ${unde}: premedicația nealeasă și filtrul paclitaxelului`, t.split("Premedicație: NEALEASĂ").length === 2 && t.split(FILTRU).length - 1 === pacli, `${pacli} rânduri de paclitaxel`);
   }
   // fișele zilelor 8/15: pagini separate, aceleași în Word
   check(`${rid}: Word are câte o secțiune pe fișă`, docx.sections.length === sheets.length, `${docx.sections.length} secțiuni, ${sheets.length} fișe`);

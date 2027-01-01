@@ -80,7 +80,7 @@ const printed = async (pg) => {
   await pick(pg, vol(pg, "Oxaliplatină"), "Alegeți");
   await generate(pg);
   let t = await printed(pg);
-  check("volum neales: „___ mL” pe fișă, fără întrebare", /Oxaliplatină[\s\S]{0,200}Glucoză 5% ___ mL/.test(t) && app.dialogs.length === 0, t.slice(500, 1500));
+  check("volum neales: „___ mL” pe fișă, fără întrebare despre el", /Oxaliplatină[\s\S]{0,200}Glucoză 5% ___ mL/.test(t) && !app.dialogs.some((d) => !/^Nu e aleasă nicio premedicație/.test(d.message)), t.slice(500, 1500));
   check("5-FU pe pompă, pe fișă", /2400 mg\/m²[\s\S]{0,40}Pompă elastomerică\s+46 h \(doza totală, pompă elastomerică\)/.test(t), t.slice(500, 1800));
   await step(pg, "4.");
   await pick(pg, vol(pg, "Oxaliplatină"), "1000 mL");

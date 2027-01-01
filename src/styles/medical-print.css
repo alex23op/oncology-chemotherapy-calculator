@@ -202,10 +202,12 @@
   font-size: 8.5pt;
   font-style: italic;
 }
-.ms-empty {
-  margin: 0;
-  font-style: italic;
-  color: #555;
+.ms-unchosen {
+  font-weight: 700;
+  margin: 1mm 0;
+}
+.ms-w-premed {
+  width: 42mm;
 }
 .ms-notes {
   margin-top: 6px;

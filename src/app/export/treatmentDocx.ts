@@ -20,7 +20,7 @@ import {
   WidthType,
 } from "docx";
 import { toIsoDay } from "@/core/text";
-import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, formatDate, pageIdentity, sheetViews, type SheetView } from "@/core/sheetView";
+import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, formatDate, NO_PREMED, pageIdentity, sheetViews, type SheetView } from "@/core/sheetView";
 
 const FONT = "Arial";
 const LINE = { style: BorderStyle.SINGLE, size: 4, color: "555555" };
@@ -79,9 +79,9 @@ function premedTable(v: SheetView, width: number) {
       tableHeader: true,
       children: [
         cell("Adm.", { head: true, w: 6, center: true }),
-        cell("Medicament", { head: true, w: 34 }),
-        cell("Doză", { head: true, w: 16, center: true }),
-        cell("Cale", { head: true, w: 10, center: true }),
+        cell("Medicament", { head: true, w: 28 }),
+        cell("Doză", { head: true, w: 24, center: true }),
+        cell("Cale", { head: true, w: 8, center: true }),
         cell("Observații", { head: true, w: 34 }),
       ],
     }),
@@ -93,16 +93,16 @@ function premedTable(v: SheetView, width: number) {
           : new TableRow({
               children: [
                 cell("☐", { center: true, w: 6 }),
-                cell(r.name || "", { w: 34 }),
-                cell(r.dose || "", { w: 16, center: true }),
-                cell(r.route || "", { w: 10, center: true }),
+                cell(r.name || "", { w: 28 }),
+                cell([[run(r.dose || "", { bold: true })], ...(r.doseNote ? [[run(r.doseNote, { size: 15 })]] : [])], { w: 24, center: true }),
+                cell(r.route || "", { w: 8, center: true }),
                 // o căsuță de observații pe PEV (09.12.2026)
                 ...(r.noteSpan === 0 ? [] : [cell(r.note || "", { w: 34, rows: r.noteSpan || 1 })]),
               ],
             }),
     ),
   ];
-  return new Table({ ...fixedTable([6, 34, 16, 10, 34], width), rows });
+  return new Table({ ...fixedTable([6, 28, 24, 8, 34], width), rows });
 }
 
 /** Textul medicului pe rânduri, cu un început îngroșat. */
@@ -176,7 +176,7 @@ function sectionChildren(v: SheetView, width: number, today: string) {
     heading("Date pacient"),
     patientTable(v),
     heading("Premedicație și îngrijiri suportive"),
-    ...(pre ? [pre] : [para([run("Fără premedicație.", { italics: true })])]),
+    ...(pre ? [pre] : [para([run(NO_PREMED, { bold: true })])]),
     heading("Protocol chimioterapie"),
     drugTable(v, width),
     heading("Observații"),

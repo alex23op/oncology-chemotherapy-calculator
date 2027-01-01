@@ -72,12 +72,12 @@ describe("valorile precompletate", () => {
 });
 
 describe("fișa", () => {
-  it("volumul neales apare „___ mL”, iar fișa se generează fără întrebare", () => {
+  it("volumul neales apare „___ mL”, iar fișa se generează fără întrebare despre volum", () => {
     const asked: string[] = [];
     // doxorubicina nu are volum în documentul de referință
     expect(cells(ok(sheet("ac-t-neoadj", 1, undefined, (m) => (asked.push(m), true))))).toEqual(["NaCl 0,9% ___ mL", "NaCl 0,9% 500 mL"]);
     expect(cells(ok(sheet(FOLFOX, 1, undefined, (m) => (asked.push(m), true))))).toEqual(["Glucoză 5% 500 mL", "Glucoză 5% 250 mL", "Bolus", "Pompă elastomerică"]);
-    expect(asked).toEqual([]);
+    expect(asked.filter((m) => !/^Nu e aleasă nicio premedicație/.test(m))).toEqual([]);
   });
   it("alegerile medicului, și înapoi la „neales”", () => {
     expect(cells(ok(sheet(FOLFOX, 1, { solvents: { 1: "d5w", 3: "ns" }, volumes: { 0: 500, 1: 250, 3: 1000 } })))).toEqual(["Glucoză 5% 500 mL", "Glucoză 5% 250 mL", "Bolus", "NaCl 0,9% 1000 mL"]);

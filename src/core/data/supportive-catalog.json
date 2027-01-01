@@ -497,6 +497,24 @@
         "solvent": null
       },
       {
+        "name": "Furosemid p.o.",
+        "category": "Diuretic",
+        "class": "Diuretic de ansă",
+        "dosage": "",
+        "unit": "mg",
+        "route": "PO",
+        "timing": "după perfuzia cu cisplatin",
+        "indication": "Nefroprotecție",
+        "rationale": "Stimulează diureza pentru a reduce nefrotoxicitatea cisplatinului",
+        "isRequired": false,
+        "isStandard": true,
+        "evidenceLevel": "IIA",
+        "drugSpecific": [
+          "cisplatin"
+        ],
+        "solvent": null
+      },
+      {
         "name": "Manitol",
         "category": "Diuretic osmotic",
         "class": "Diuretic",

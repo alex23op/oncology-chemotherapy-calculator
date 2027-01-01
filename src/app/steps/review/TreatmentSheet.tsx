@@ -1,7 +1,7 @@
 // Fișa de tratament tipărită (pasul 6): aceeași structură și aceleași clase ca fișa actuală
 // (medical-print.css). Fișele zilelor 8/15 urmează, fiecare pe pagină nouă.
 import { Fragment } from "react";
-import { FOOTER_ALPHA, FOOTER_LIMITS, footerLine, sheetViews, type SheetView } from "@/core/sheetView";
+import { FOOTER_ALPHA, FOOTER_LIMITS, footerLine, NO_PREMED, sheetViews, type SheetView } from "@/core/sheetView";
 
 function Kv({ label, value }: { label: string; value: string }) {
   return (
@@ -15,7 +15,7 @@ function Kv({ label, value }: { label: string; value: string }) {
 }
 
 function Premeds({ rows }: { rows: SheetView["premeds"] }) {
-  if (!rows) return <p className="ms-empty">Fără premedicație.</p>;
+  if (!rows) return <p className="ms-unchosen">{NO_PREMED}</p>;
   // un <tbody> pe PEV, ca un PEV să nu se rupă între pagini (09.12.2026)
   const blocks: NonNullable<SheetView["premeds"]>[] = [];
   for (const r of rows) {
@@ -28,7 +28,7 @@ function Premeds({ rows }: { rows: SheetView["premeds"] }) {
         <tr>
           <th className="ms-chk">Adm.</th>
           <th>Medicament</th>
-          <th className="ms-w-dose">Doză</th>
+          <th className="ms-w-premed">Doză</th>
           <th className="ms-w-route">Cale</th>
           <th className="ms-w-note">Observații</th>
         </tr>
@@ -50,7 +50,10 @@ function Premeds({ rows }: { rows: SheetView["premeds"] }) {
               <tr key={i}>
                 <td className="ms-chk">☐</td>
                 <td>{r.name}</td>
-                <td className="ms-c">{r.dose}</td>
+                <td className="ms-c">
+                  <strong>{r.dose}</strong>
+                  {r.doseNote && <div className="ms-total">{r.doseNote}</div>}
+                </td>
                 <td className="ms-c">{r.route}</td>
                 {/* o căsuță de observații pe PEV, întinsă pe toate medicamentele lui */}
                 {r.noteSpan === 0 ? null : (

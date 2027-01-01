@@ -381,14 +381,54 @@ const S = {
     await start("gu-vip", {}, { premedicatie: pev([med("Dexrazoxan", "300", "mg/m²"), med("Dexametazonă", "8", "mg", { unitCount: 2, unitType: "fiole" })]) });
     await genereaza();
     const [f] = await fise();
-    const rand = (n) => f.split("\n").find((l) => l.includes(n)) || "";
-    defect("B-09 doza pe m² este și calculată", /555/.test(rand("Dexrazoxan")), /300 mg\/m²/.test(rand("Dexrazoxan")), rand("Dexrazoxan"));
-    defect("B-09 lângă fiole rămâne doza în mg", /8 mg/.test(rand("Dexametazonă")), /2 fiole/.test(rand("Dexametazonă")), rand("Dexametazonă"));
+    // celula medicamentului, apoi doza cu cele două rânduri ale ei
+    const dupa = (n) => f.slice(f.indexOf(n), f.indexOf(n) + 140).replace(/\s+/g, " ");
+    check("B-09 doza pe m² este și calculată", /^Dexrazoxan 555 mg 300 mg\/m²; 2\.22 flacoane de 250 mg/.test(dupa("Dexrazoxan")), dupa("Dexrazoxan"));
+    check("B-09 lângă fiole rămâne doza în mg", /^Dexametazonă 16 mg 2 fiole de 8 mg/.test(dupa("Dexametazonă")), dupa("Dexametazonă"));
+    const [salvata] = await ls("onco_sheets_v1");
+    check("B-09 și pe lista pentru farmacie", JSON.stringify(salvata.premeds) === JSON.stringify(["Dexrazoxan 555 mg (300 mg/m²; 2.22 flacoane de 250 mg)", "Dexametazonă 16 mg (2 fiole de 8 mg)"]), JSON.stringify(salvata.premeds));
+    check("premedicație aleasă: nicio întrebare", app.dialogs.length === 0, intrebari());
+  },
+  async "B-09 câmpurile dozei"() {
+    await start("tc-adj");
+    await pg.getByText("Îngrijiri suportive").first().click();
+    await wait(700);
+    await pg.locator("main button:visible").filter({ hasText: /^Adaugă PEV nou$/ }).first().click();
+    await wait(200);
+    for (const n of ["Dexametazonă", "Atropină", "Dexrazoxan"]) {
+      await pg.getByText("Selectează medicamente pentru acest PEV...").first().click();
+      await pg.getByPlaceholder(/Caut/i).last().fill(n);
+      await wait(150);
+      await pg.getByText(n, { exact: true }).last().click();
+      await pg.keyboard.press("Escape");
+      await wait(200);
+    }
+    const camp = (c, n) => pg.getByLabel(`${c} ${n}`, { exact: true });
+    const val = (c, n) => camp(c, n).inputValue();
+    check("doza din catalog și fiola din listă", (await val("Doză totală", "Dexametazonă")) === "8" && (await val("Număr de unități", "Dexametazonă")) === "1" && (await val("Conținut", "Dexametazonă")) === "8");
+    await camp("Doză totală", "Dexametazonă").fill("20");
+    check("20 mg → 2.5 fiole", (await val("Număr de unități", "Dexametazonă")) === "2.5", await val("Număr de unități", "Dexametazonă"));
+    await camp("Număr de unități", "Dexametazonă").fill("1,5");
+    check("1,5 fiole → 12 mg", (await val("Doză totală", "Dexametazonă")) === "12", await val("Doză totală", "Dexametazonă"));
+    await camp("Doză totală", "Dexametazonă").fill("20");
+    check("interval în catalog: doza rămâne goală, cu mesaj", (await val("Doză totală", "Atropină")) === "" && /Doza din catalog: 0\.25-1 mg; 1 fiolă are 1 mg/.test(await pg.getByTestId("premed-missing").innerText()));
+    check("300 mg/m²: calculată singură", (await val("Doză totală", "Dexrazoxan")) === "555", await val("Doză totală", "Dexrazoxan"));
+    await pas("doze");
+    await genereaza();
+    check("doza nescrisă: întrebare, apoi „doză necompletată” pe fișă", /Premedicație fără doză: Atropină\./.test(intrebari()) && /Atropină\s+doză necompletată/.test((await fise())[0]), intrebari());
+    check("pe fișă: 20 mg, apoi fiolele", /Dexametazonă\s+20 mg\s+2\.5 fiole de 8 mg/.test((await fise())[0]), (await fise())[0]);
   },
   async "B-10 fără premedicație în ziua 1"() {
     await start("carboplatin-paclitaxel-met");
-    const ok = await genereaza();
-    defect("B-10", !ok || /premedica/i.test(intrebari()), ok, intrebari());
+    raspuns = false;
+    await genereaza();
+    check("B-10: „Anulează” oprește fișa", (await ls("onco_sheets_v1")).length === 0);
+    check("B-10", /Nu e aleasă nicio premedicație/.test(intrebari()), intrebari());
+    raspuns = true;
+    await genereaza();
+    const [f] = await fise();
+    check("B-10: pe fișă scrie că nu s-a ales", /Premedicație: NEALEASĂ/.test(f), f);
+    check("paclitaxel: filtrul și linia, sub medicament", (f.match(/filtru ≤ 0\.22 µm, linie fără PVC/g) || []).length === 1 && /Paclitaxel[\s\S]{0,80}filtru ≤ 0\.22/.test(f), f);
   },
   async "B-11 plafonul de 125 mL/min"() {
     await start("carboplatin-paclitaxel-met", { age: "30", weight: "95", creatinine: "0.8" });

@@ -1,0 +1,31 @@
+{
+  "_comment": "Cât conține o fiolă / un flacon / un comprimat / 1 ml, la premedicație. Confirmate de medic la 01.01.2027 (ce are secția). Medicamentele care lipsesc de aici (sulfat de magneziu, manitol, comprimatele) apar numai cu doza.",
+  "units": {
+    "Dexametazonă": { "unit": "mg", "form": "fiole", "strength": 8 },
+    "Ondansetron": { "unit": "mg", "form": "fiole", "strength": 8 },
+    "Granisetron": { "unit": "mg", "form": "fiole", "strength": 1 },
+    "Palonosetron": { "unit": "mg", "form": "flacoane", "strength": 0.25 },
+    "Fosaprepitant": { "unit": "mg", "form": "flacoane", "strength": 150 },
+    "Metoclopramid": { "unit": "mg", "form": "fiole", "strength": 10 },
+    "Atropină": { "unit": "mg", "form": "fiole", "strength": 1 },
+    "Difenhidramină": { "unit": "mg", "form": "fiole", "strength": 30 },
+    "Famotidină i.v.": { "unit": "mg", "form": "flacoane", "strength": 20 },
+    "Hemisuccinat de hidrocortizon": { "unit": "mg", "form": "flacoane", "strength": 100 },
+    "Metilprednisolon": { "unit": "mg", "form": "flacoane", "strength": 125 },
+    "Clemastină": { "unit": "mg", "form": "fiole", "strength": 2 },
+    "Pantoprazol": { "unit": "mg", "form": "flacoane", "strength": 40 },
+    "Esomeprazol": { "unit": "mg", "form": "flacoane", "strength": 40 },
+    "Furosemid": { "unit": "mg", "form": "fiole", "strength": 20 },
+    "Furosemid p.o.": { "unit": "mg", "form": "comprimate", "strength": 40 },
+    "Mesna": { "unit": "mg", "form": "fiole", "strength": 400 },
+    "Dexrazoxan": { "unit": "mg", "form": "flacoane", "strength": 250 },
+    "Gluconat de calciu": { "unit": "mg", "form": "fiole", "strength": 940 },
+    "Vitamina B12": { "unit": "μg", "form": "fiole", "strength": 1000 },
+    "Rasburicază": { "unit": "mg", "form": "flacoane", "strength": 1.5 },
+    "Vitamina B1 (fiolă)": { "unit": "mg", "form": "fiole", "strength": 100 },
+    "Vitamina B6 (fiolă)": { "unit": "mg", "form": "fiole", "strength": 250 },
+    "Vitamina C (fiolă)": { "unit": "mg", "form": "fiole", "strength": 750 },
+    "Clorură de potasiu": { "unit": "mEq", "form": "ml", "strength": 1, "solution": "74.56 mg/ml" },
+    "Bicarbonat de sodiu": { "unit": "mEq", "form": "ml", "strength": 1, "solution": "84 mg/ml" }
+  }
+}

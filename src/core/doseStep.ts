@@ -9,6 +9,7 @@ import { administrationsPerCycle } from "./text";
 import { cnpMessage, creatinineMgDl, patientIdentity, validateCnp, validatePatientSafe, weightKg } from "./patient";
 import { dayDoseText } from "./doseBasis";
 import { amountText, doseText } from "./format";
+import { premedMissing, type PremedItemDose } from "./premedDose";
 import { formatDate, schemeDoseText } from "./sheetView";
 import { NO_SOLVENT_ROUTE, lineSolvent, needsSolvent, solventIssue } from "./solvent";
 import type { DrugCalculation, Regimen } from "./types";
@@ -479,8 +480,17 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   const sd = g.supportiveData || {};
   // Zilele 8/15 (05.12.2026): o fișă separată pe zi; o zi fără premedicație cere confirmare.
   const extra = extraSheetsFor(g.shown || [], sd, g.displayText, cx);
-  const noPremed = extra.filter((x) => !hasPremed(x)).map((x) => `ziua ${x.day}`);
-  if (noPremed.length && !g.confirm(`Nu e aleasă premedicația pentru ${noPremed.join(" și ")}. Generezi totuși fișele?`)) return { ok: false, cancelled: true };
+  // B-10 (decizia medicului, 01.01.2027): și la ziua 1, la orice schemă, fără nicio excepție
+  const first = { premedications: groupPremedications(sd.selectedAntiemetics || [], sd.selectedPremedications || []), solventGroups: (sd.groupedPremedications || { groups: [], individual: [] }) as ExtraSheet["solventGroups"] };
+  const days = [{ day: 1, ...first }, ...extra];
+  const sheets = extra.length ? "fișele" : "fișa";
+  const noPremed = days.filter((x) => !hasPremed(x)).map((x) => `ziua ${x.day}`);
+  const which = noPremed.length > 1 ? `${noPremed.slice(0, -1).join(", ")} și ${noPremed[noPremed.length - 1]}` : noPremed[0];
+  const ask1 = extra.length ? `Nu e aleasă premedicația pentru ${which}.` : "Nu e aleasă nicio premedicație.";
+  if (noPremed.length && !g.confirm(`${ask1} Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși ${sheets}?`)) return { ok: false, cancelled: true };
+  // B-09: medicament ales fără doză și fără număr de fiole
+  const noDose = days.flatMap((x) => premedItems(x).filter((m) => premedMissing(m, { bsa: g.bsa, weight: g.weight })).map((m) => `${m.name}${extra.length ? ` (ziua ${x.day})` : ""}`));
+  if (noDose.length && !g.confirm(`Premedicație fără doză: ${noDose.join(", ")}. Pe fișă va scrie „doză necompletată”. Generezi totuși ${sheets}?`)) return { ok: false, cancelled: true };
   const sheet = {
     patient: {
       fullName: d.fullName,
@@ -576,8 +586,16 @@ export interface ExtraSheet {
   solventGroups: { groups: unknown[]; individual: unknown[] };
 }
 
-const hasPremed = (x: ExtraSheet) =>
-  Object.values(x.premedications).some((l) => Array.isArray(l) && l.length > 0) || x.solventGroups.groups.length > 0 || x.solventGroups.individual.length > 0;
+type DayPremed = Pick<ExtraSheet, "premedications" | "solventGroups">;
+/** Medicamentele de premedicație ale unei zile: cele de pe PEV-uri, apoi cele din afara lor (o singură dată). */
+const premedItems = (x: DayPremed): PremedItemDose[] => {
+  const groups = (x.solventGroups.groups || []) as { medications?: PremedItemDose[] }[];
+  const all = [...groups.flatMap((v) => v.medications || []), ...((x.solventGroups.individual || []) as PremedItemDose[]), ...(Object.values(x.premedications).flat() as PremedItemDose[])].filter((m) => m?.name);
+  return all.filter((m, i) => all.findIndex((n) => n.name === m.name) === i || groups.some((v) => (v.medications || []).includes(m)));
+};
+/** Un PEV gol nu e premedicație; un PEV cu observații scrise de medic este. */
+const hasPremed = (x: DayPremed) =>
+  premedItems(x).length > 0 || ((x.solventGroups.groups || []) as { notes?: unknown }[]).some((v) => String(v.notes ?? "").trim());
 
 /** Minutele administrării de întreținere din textul duratei („60 minutes (maintenance)”), altfel 60. */
 export function maintenanceMinutes(text: unknown): number {

@@ -86,7 +86,11 @@ function accepted(x, renal = false) {
 const roToast = (s) => Object.entries(DRUGS).reduce((t, [en, ro]) => t.replace(new RegExp(`\\b${en}\\b`, "g"), ro), s);
 void CLIN;
 
-const PEV_U01 = ["Ondansetron 8 mg", "Dexametazonă 8 mg"];
+const PEV_U01 = ["Ondansetron 8 mg (1 fiolă de 8 mg)", "Dexametazonă 8 mg (1 fiolă de 8 mg)"];
+// doza scrisă, legată de numărul de fiole (B-09, 01.01.2027): câmpurile noi ale medicamentelor din PEV
+const PEV_DOSE = { dose: 8, unitType: "fiole", unitCount: 1 };
+// fără premedicație, aplicația întreabă la orice schemă (B-10, 01.01.2027); la U11 doar celelalte întrebări sunt refuzate
+const NO_PREMED = "Nu e aleasă nicio premedicație. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișa?";
 import { applyExpected } from "./solvent-expect.mjs";
 const REG_DRUGS = new Map(JSON.parse(fs.readFileSync(new URL("../../src/core/data/regimens.json", import.meta.url), "utf8")).flatMap((x) => x.regimens).map((r) => [r.id, r.drugs]));
 let failures = 0;
@@ -184,7 +188,7 @@ for (const f of files) {
   const c = g.case;
   if (ONLY && !ONLY.includes(c.id)) continue;
   const reg = g.storage.form?.regimenData?.selectedRegimen ?? g.seed.reg;
-  const app = await openApp(appWith(reg, c.id), { onDialog: (d) => (c.declineConfirm && d.type() === "confirm" ? false : true) });
+  const app = await openApp(appWith(reg, c.id), { onDialog: (d) => (c.declineConfirm && d.type() === "confirm" && d.message() !== NO_PREMED ? false : true) });
   const pg = app.page;
   await pg.setViewportSize({ width: 1300, height: 1800 });
   await vault(pg);
@@ -257,7 +261,7 @@ for (const f of files) {
   check(`${c.id}: butonul „Generează fișa” (${g.generateEnabled ? "activ" : "inactiv"})`, g.generateEnabled === generateEnabled);
   // Contraindicația renală cere confirmare (decizia medicului, 27.12.2026): fereastră nouă, exact aceasta
   const RENAL_CONFIRM = { U03: "17", U10: "49.3" }[c.id];
-  const wantDialogs = g.dialogs.map((d) => roToast(d.message)).concat(RENAL_CONFIRM ? [`Cisplatină este contraindicat la clearance-ul creatininei de ${RENAL_CONFIRM} mL/min, conform datelor din aplicație. Generezi totuși fișa?`] : []);
+  const wantDialogs = g.dialogs.map((d) => roToast(d.message)).concat(RENAL_CONFIRM ? [`Cisplatină este contraindicat la clearance-ul creatininei de ${RENAL_CONFIRM} mL/min, conform datelor din aplicație. Generezi totuși fișa?`] : [], !c.pev && g.storage.sheets?.length ? [NO_PREMED] : []);
   check(`${c.id}: ferestrele de confirmare`, JSON.stringify(wantDialogs) === JSON.stringify(app.dialogs.map((d) => d.message)), JSON.stringify(app.dialogs));
   check(`${c.id}: mesajele`, JSON.stringify(g.toasts.map(roToast).sort()) === JSON.stringify([...toasts].sort()), JSON.stringify({ acum: g.toasts, nou: toasts }));
   // M7 (etapa 4): programările au acum versiunea „v” (1 la o programare nouă); se verifică și se scoate
@@ -288,6 +292,8 @@ for (const f of files) {
   for (const h of g.storage.hist || []) if (h?.a) h.a = h.a.replace("25.12.2026", "28.12.2026").replace("01.01.2027", "04.01.2027");
   // premedicația din PEV ajunge și pe fișa salvată (lista pentru farmacie; auditul 2, N13)
   if (c.id === "U01" && g.storage.sheets?.[0]) g.storage.sheets[0].premeds = PEV_U01;
+  for (const pev of [g.storage.form?.supportiveData?.groupedPremedications, g.storage.form?.doseData?.treatmentData?.solventGroups])
+    for (const m of (pev?.groups || []).flatMap((x) => x.medications || [])) Object.assign(m, PEV_DOSE);
   // pacientul salvat ține și creatinina, cu ziua ei, și plafonul de 2 m² (B-02, 31.12.2026); înainte se pierdeau
   for (const p of g.storage.patients || []) {
     const f = g.storage.form?.patientData || {};
