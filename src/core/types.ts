@@ -32,6 +32,8 @@ export interface Drug {
    * cicluri de 21 de zile: 2 → ciclurile 1, 3, 5…); în celelalte cicluri apare „Nu se administrează”
    */
   everyNthCycle?: number;
+  /** limita schemei pentru perfuzia continuă, în locul celei generale (5-FU la FOLFOXIRI; 01.01.2027) */
+  maxContinuous?: number;
   /**
    * se administrează doar în aceste cicluri (auditul extern C1, 13.12.2026: tremelimumab doar în
    * ciclul 1); în celelalte apare „Nu se administrează”, iar medicul îl poate debifa
@@ -141,6 +143,8 @@ export interface LimitInfo {
    * doza schemei e în mg/m²/zi, fără bolus (5-FU); `ivDailyRange` = i.v., „Days a-b” (topotecan)
    */
   maxPerDay?: { value: number; when: "dailyUnit" | "ivDailyRange"; label: string; action: string };
+  /** avertisment (nu limită) de la un total mai mic, pentru pacienții cu risc (doxorubicina; 01.01.2027) */
+  cumulativeCaution?: { from: number; text: string };
   /** doza totală și cea săptămânală după vârstă, în unitatea limitei (bleomicina, RCP; 27.12.2026) */
   ageLimits?: { from: number; total: number; range: string; weekly: number }[];
 }

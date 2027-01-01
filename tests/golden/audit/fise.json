@@ -18316,9 +18316,7 @@
   ]
  },
  "gi-colorectal-folfoxiri / - / 0": {
-  "intrebari": [
-   "Doza finală depășește limita din aplicație pentru: 5-Fluorouracil. Generezi totuși fișa?"
-  ],
+  "intrebari": [],
   "numeWord": "fisa-tratament-1660515400005-folfoxiri-ciclul1-2026-12-04.docx",
   "ecran": [
    "Calcul Doze - FOLFOXIRI",
@@ -18380,7 +18378,6 @@
    "5-Fluorouracil",
    "3200 mg/m² • IV • Zilele 1-3",
    "Nu se administrează",
-   "⚠ Doza calculată de 5-Fluorouracil (3200 mg/m²) depășește limita recomandată de 2600 mg/m² Se recomandă testarea DPD. Monitorizați mucozita, sindromul mână-picior.",
    "Doză calculată",
    "5914.1 mg",
    "Reducere (%)",
@@ -18432,7 +18429,7 @@
     "\t200 mg/m²\t369.6 mg\tNaCl 0,9% 250 mL\t2 ore\t☐\t…… / ……",
     "4\t5-Fluorouracil",
     "IV · Zilele 1–3",
-    "Fără bolus; echivalent 1600 mg/m²/zi · ⚠ Doza finală de 5-Fluorouracil (3200 mg/m²) depășește limita recomandată de 2600 mg/m²",
+    "Fără bolus; echivalent 1600 mg/m²/zi",
     "\t3200 mg/m²\t5914.1 mg",
     "doza totală",
     "\tPompă elastomerică\t48 h (doza totală, pompă elastomerică)\t☐\t…… / ……",
@@ -18451,9 +18448,7 @@
   ]
  },
  "gi-colorectal-folfoxiri-bev / - / 0": {
-  "intrebari": [
-   "Doza finală depășește limita din aplicație pentru: 5-Fluorouracil. Generezi totuși fișa?"
-  ],
+  "intrebari": [],
   "numeWord": "fisa-tratament-1660515400005-folfoxiri-bevacizumab-ciclul1-2026-12-04.docx",
   "ecran": [
    "Calcul Doze - FOLFOXIRI + Bevacizumab",
@@ -18531,7 +18526,6 @@
    "5-Fluorouracil",
    "3200 mg/m² • IV • Zilele 1-3",
    "Nu se administrează",
-   "⚠ Doza calculată de 5-Fluorouracil (3200 mg/m²) depășește limita recomandată de 2600 mg/m² Se recomandă testarea DPD. Monitorizați mucozita, sindromul mână-picior.",
    "Doză calculată",
    "5914.1 mg",
    "Reducere (%)",
@@ -18586,7 +18580,7 @@
     "\t200 mg/m²\t369.6 mg\tNaCl 0,9% 250 mL\t2 ore\t☐\t…… / ……",
     "5\t5-Fluorouracil",
     "IV · Zilele 1–3",
-    "Fără bolus; echivalent 1600 mg/m²/zi · ⚠ Doza finală de 5-Fluorouracil (3200 mg/m²) depășește limita recomandată de 2600 mg/m²",
+    "Fără bolus; echivalent 1600 mg/m²/zi",
     "\t3200 mg/m²\t5914.1 mg",
     "doza totală",
     "\tPompă elastomerică\t48 h (doza totală, pompă elastomerică)\t☐\t…… / ……",

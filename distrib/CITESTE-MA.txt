@@ -52,6 +52,11 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Limitele de doză (01.01.2027)
+- FOLFOXIRI: 5-FU 3200 mg/m² nu mai dă avertisment. La celelalte scheme limita perfuziei rămâne 2600 mg/m².
+- Doxorubicina: limita cumulativă rămâne 550 mg/m². De la 400 mg/m² aplicația amintește că, la pacienții cu risc
+  cardiac, limita este 400 mg/m².
+
 Calculul dozelor (01.01.2027)
 - Dozele se calculează cu suprafața corporală și clearance-ul exacte și se rotunjesc o singură dată, la final: sub 10 mg
   cu 2 zecimale (1.48 mg), în rest cu una (323.4 mg). Diferențele față de versiunea dinainte sunt mici.

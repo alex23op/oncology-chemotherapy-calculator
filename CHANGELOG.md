@@ -33,6 +33,9 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - o depășire a limitei cumulative de cel mult 0.1%, venită din rotunjirea dozelor, nu se semnalează;
   - dozele unui formular neterminat, salvat cu versiunea dinainte, trebuie recalculate („Recalculează”); fișele salvate nu se schimbă.
 - La câmpurile de doză, „1.234,5” tastat se citește 1234.5 și când nu e lipit.
+- **Limitele de doză** (deciziile medicului):
+  - FOLFOXIRI, cu și fără bevacizumab: 5-FU în perfuzie are limita de 3200 mg/m² și nu mai dă avertisment la doza din schemă. La celelalte scheme limita rămâne 2600;
+  - doxorubicina: limita cumulativă rămâne 550 mg/m²; de la 400 mg/m² apare, în calculator și în programator, „la pacienții cu risc cardiac, limita este 400 mg/m²”. Nu întreabă nimic la generare și nu se tipărește.
 
 ## 31.12.2026
 - **„Aplică aceleași modificări” la ciclul următor:** reducerea ajunge pe rândul pe care a fost făcută. La FOLFOX, o reducere a perfuziei de 5-FU ajungea pe bolus, iar perfuzia rămânea la doza întreagă (auditul din 30.12.2026, B-01). Dacă doza din schemă e alta la ciclul nou sau nu e aleasă încă, modificarea nu se aplică, iar un mesaj roșu spune ce a rămas de făcut. Anunțul arată și doza din schemă („5-Fluorouracil 2400 mg/m² −25%”).
