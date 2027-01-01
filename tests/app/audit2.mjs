@@ -279,7 +279,8 @@ const checks = {
     check("RECHALLENGE: 180 efectuat + 60 planificat", /180 efectuat \+ 60 planificat = 240/.test(await cum()), await cum());
     await generate(pg);
     check("RECHALLENGE: fișele vechi rămân toate", (await brief(pg)).length === 4, await brief(pg));
-    check("RECHALLENGE: fără întrebare inutilă", app.dialogs.length === 0, app.dialogs);
+    // fără premedicație, aplicația întreabă mereu (B-10, 01.01.2027)
+    check("RECHALLENGE: fără întrebare inutilă", app.dialogs.every((d) => /^Nu e aleasă nicio premedicație/.test(d.message)), app.dialogs);
     await step(pg, "4.");
     check("RECHALLENGE: totalul e același după generare", /= 240/.test(await cum()), await cum());
   },
