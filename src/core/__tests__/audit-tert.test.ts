@@ -125,7 +125,9 @@ describe("H3: suprafața corporală", () => {
     expect(bsaDuBois(250, 230)).toBeGreaterThan(3.5);
     expect(bsaDuBois(250, 230, "kg", "cm", { legacy: true })).toBe(3.5);
     expect(bsaDuBois(2, 50)).toBeLessThan(0.3);
-    expect(bsaDuBois(70, 175)).toBe(bsaDuBois(70, 175, "kg", "cm", { legacy: true }));
+    // B-14 (01.01.2027): nerotunjită; versiunea veche o rotunjea la 2 zecimale
+    expect(bsaDuBois(70, 175)).toBeCloseTo(1.84814, 5);
+    expect(bsaDuBois(70, 175, "kg", "cm", { legacy: true })).toBe(1.85);
     expect(criticalPatientWarnings({ weight: "250", height: "230" })[0]).toMatch(/în afara intervalului 0\.3–3\.5/);
     expect(criticalPatientWarnings({ weight: "70", height: "175" })).toEqual([]);
     expect(criticalPatientWarnings({ weight: "2", height: "50" })[0]).toMatch(/\(0\.1\d m²\) este în afara intervalului/);

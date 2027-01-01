@@ -109,7 +109,7 @@
         cmp("bsa", run(() => O.bsa(w, h, wu, hu)), run(() => C.patient.bsaDuBois(w, h, wu, hu, { legacy: true })), [w, h, wu, hu], stats, fails);
         const a = pick([num(), R() * 120, 140, 141, 18]), cr = pick([num(), R() * 3, R() * 300, 88.4]);
         const sx = pick(["male", "female", "", undefined, "other"]), cu = pick(["mg/dL", "μmol/L", "umol/L", undefined]);
-        cmp("crcl", run(() => O.crcl(a, w, cr, sx, wu, cu)), run(() => C.patient.crclCockcroftGault(a, w, cr, sx, wu, cu)), [a, w, cr, sx, wu, cu], stats, fails);
+        cmp("crcl", run(() => O.crcl(a, w, cr, sx, wu, cu)), run(() => C.patient.crclCockcroftGault(a, w, cr, sx, wu, cu, { legacy: true })), [a, w, cr, sx, wu, cu], stats, fails);
         cmp("weightKg", run(() => O.nd(w, wu)), run(() => C.patient.weightKg(w, wu)), [w, wu], stats, fails);
         const sv = () => pick(["", " ", "abc", "1e3", "0x10", " 75 ", "75,5", "-5", "0", "0.0", "70", "150.01", "500.01", "0.99", "9.99", "250.01", "49.99", "17.99", "75.01", "120.01", "0.09", "15.01", "8.8", "1326", "1327", String(R() * 600), undefined, null, 0, 70, NaN, "NaN", "Infinity"]);
         const pin = {};

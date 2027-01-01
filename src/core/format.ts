@@ -14,6 +14,16 @@ export function num(v: unknown, digits = 3): string {
   return Number.isFinite(n) ? String(Math.round(n * 10 ** digits) / 10 ** digits) : "";
 }
 
+/**
+ * Doza de administrat, singura rotunjire din calcul (B-14; decizia medicului, 01.01.2027): sub 10 mg, 2 zecimale; în rest,
+ * una. Suprafața corporală și clearance-ul intră în calcul nerotunjite.
+ */
+export const roundDose = (x: number): number => (Math.abs(x) < 10 ? Math.round(x * 100) / 100 : Math.round(x * 10) / 10);
+/** Jumătatea pasului de rotunjire (mg), cu o rezervă pentru calculul în virgulă mobilă. */
+export const ROUNDING_STEP_MG = 0.0501;
+/** Medicul a schimbat doza (nu doar rotunjirea ei)? */
+export const doseEdited = (final: unknown, calculated: unknown): boolean => Math.abs(Number(final) - roundDose(Number(calculated))) > 0.0051;
+
 /** Miile despărțite prin spațiu care nu se rupe: 30000 → „30 000”. */
 const thousands = (s: string) => {
   const [int, dec] = s.split(".");

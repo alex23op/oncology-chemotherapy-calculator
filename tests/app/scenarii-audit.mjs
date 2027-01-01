@@ -121,7 +121,7 @@ const S = {
     await genereaza();
     const [f] = await fise();
     const d = [(/400 mg\/m²\t([\d.]+ mg)\tBolus/.exec(f) || [])[1], (/2400 mg\/m²\t([\d.]+ mg)/.exec(f) || [])[1]];
-    defect("B-01", d[0] === "740 mg" && d[1] === "3330 mg", d[0] === "555 mg" && d[1] === "4440 mg", d);
+    defect("B-01", d[0] === "739.3 mg" && d[1] === "3326.7 mg", d[0] === "554.4 mg" && d[1] === "4435.5 mg", d);
   },
   async "B-01 reducerea fără rând sigur nu se aplică"() {
     // trastuzumabul are altă doză de la ciclul 2 (încărcare, apoi întreținere); docetaxelul, aceeași
@@ -169,7 +169,7 @@ const S = {
     }
     await genereaza();
     const [f] = await fise();
-    check("pe fișă: docetaxel 104.1 mg, trastuzumab 420 mg", dozaPeFisa(f, "75 mg/m²") === "104.1 mg" && dozaPeFisa(f, "6 mg/kg") === "420 mg", f);
+    check("pe fișă: docetaxel 104 mg, trastuzumab 420 mg", dozaPeFisa(f, "75 mg/m²") === "104 mg" && dozaPeFisa(f, "6 mg/kg") === "420 mg", f);
   },
   async "B-02 plafonul de 2 m² și creatinina pacientului salvat"() {
     await start("docetaxel-met", { weight: "110", height: "185", bsaCapEnabled: true });
@@ -203,7 +203,7 @@ const S = {
     check("un singur pacient salvat, cu creatinina nouă și plafonul", q.length === 1 && q[0].creatinine === "1.4" && q[0].bsaCapEnabled === true, q);
   },
   async "plafonul de 2 m², sub și peste"() {
-    for (const [kg, cm, plafon, sc, doza] of [["80", "180", true, "2 m²", "150 mg"], ["83", "178", false, "2.01 m²", "150.7 mg"], ["83", "178", true, "2 m² (plafon 2 m²; calculată 2.01 m²)", "150 mg"], ["110", "185", false, "2.33 m²", "174.8 mg"]]) {
+    for (const [kg, cm, plafon, sc, doza] of [["80", "180", true, "2 m²", "149.7 mg"], ["83", "178", false, "2.01 m²", "150.9 mg"], ["83", "178", true, "2 m² (plafon 2 m²; calculată 2.01 m²)", "150 mg"], ["110", "185", false, "2.33 m²", "174.9 mg"]]) {
       await start("docetaxel-met", { weight: kg, height: cm, bsaCapEnabled: plafon });
       await primaDoza();
       const ecran = await ecranDoze();
@@ -320,7 +320,7 @@ const S = {
     const rand5fu = async () => sp((await doze()).find((x) => /^5-Fluorouracil/.test(x)) || "");
     const fisa = async () => sp((await fise())[0]);
     await start("00315a");
-    check("pe ecran: 1850 mg/zi × 4 zile = 7400 mg în pompă", /1850 mg\/zi \| × 4 zile = 7400 mg în pompă/.test(await rand5fu()), await rand5fu());
+    check("pe ecran: 1848.1 mg/zi × 4 zile = 7392.4 mg în pompă", /1848\.1 mg\/zi \| × 4 zile = 7392\.4 mg în pompă/.test(await rand5fu()), await rand5fu());
     // doza redusă de medic: totalul se schimbă odată cu ea, pe ecran, pe fișă și în Word
     await editeaza();
     check("la „Editează”, câmpul spune că doza e pe zi", /Doză finală \(mg\/zi\)/.test(await rand5fu()), await rand5fu());
@@ -341,11 +341,11 @@ const S = {
     await start("gi-008");
     await genereaza();
     const flot = await fisa();
-    check("FLOT: 5-FU 4810 mg, doza totală, 24 h", /4810 mg\ndoza totală\s+Pompă elastomerică\t24 h, din ziua 1/.test(flot), flot.slice(400, 1700).replace(/\n/g, "⏎"));
+    check("FLOT: 5-FU 4805.2 mg, doza totală, 24 h", /4805\.2 mg\ndoza totală\s+Pompă elastomerică\t24 h, din ziua 1/.test(flot), flot.slice(400, 1700).replace(/\n/g, "⏎"));
     await start("gu-vip");
     await genereaza();
     const vip = await fisa();
-    check("mesna: 444 mg × 3 pe zi", /240 mg\/m²\t444 mg × 3 pe zi\t/.test(vip), vip.slice(400));
+    check("mesna: 443.6 mg × 3 pe zi", /240 mg\/m²\t443\.6 mg × 3 pe zi\t/.test(vip), vip.slice(400));
   },
   async "B-07, B-08 volumul"() {
     await start("gi-colorectal-folfoxiri", { weight: "35", height: "145" });
@@ -353,7 +353,7 @@ const S = {
     const [f] = await fise();
     // decizia medicului (01.01.2027): oxaliplatina mereu în 500 mL; nota cu 250 mL a fost scoasă
     const [, mg, vol] = /85 mg\/m²\t([\d.]+) mg\tGlucoză 5% (\d+) mL/.exec(f) || [];
-    check("B-07 o singură valoare: oxaliplatină 102 mg în 500 mL, fără nota cu 250 mL", mg === "102" && vol === "500" && !/250 mL glucoză/.test(f) && /Înaintea 5-FU/.test(f), [mg, vol, f.slice(400, 1200)]);
+    check("B-07 o singură valoare: oxaliplatină 102.1 mg în 500 mL, fără nota cu 250 mL", mg === "102.1" && vol === "500" && !/250 mL glucoză/.test(f) && /Înaintea 5-FU/.test(f), [mg, vol, f.slice(400, 1200)]);
     await start("gyn-ovarian-carbo-pld");
     await editeaza();
     const v = {};
@@ -367,7 +367,7 @@ const S = {
     // volumele schimbate de medic la 01.01.2027, și avertismentul de diluție (doar pe ecran)
     await start("nccn-sclc-2l-001");
     const avert = pg.getByTestId("solvent-diluted-0");
-    check("topotecan 250 mL: avertisment pe ecran", /11\.\d µg\/mL în 250 mL, sub intervalul din RCP: 25–50 µg\/mL/.test(await avert.innerText()), await avert.innerText());
+    check("topotecan 250 mL: avertisment pe ecran", /11(\.\d)? µg\/mL în 250 mL, sub intervalul din RCP: 25–50 µg\/mL/.test(await avert.innerText()), await avert.innerText());
     await genereaza();
     check("fără întrebare și fără nota pe fișă", !/Concentrație/.test(intrebari()) && !/Concentrație/.test((await fise())[0]), intrebari());
     for (const [schema, medicament] of [["tc-adj", "Docetaxel"], ["00419a", "Carboplatină"]]) {
@@ -383,10 +383,10 @@ const S = {
     const [f] = await fise();
     // celula medicamentului, apoi doza cu cele două rânduri ale ei
     const dupa = (n) => f.slice(f.indexOf(n), f.indexOf(n) + 140).replace(/\s+/g, " ");
-    check("B-09 doza pe m² este și calculată", /^Dexrazoxan 555 mg 300 mg\/m²; 2\.22 flacoane de 250 mg/.test(dupa("Dexrazoxan")), dupa("Dexrazoxan"));
+    check("B-09 doza pe m² este și calculată", /^Dexrazoxan 554\.4 mg 300 mg\/m²; 2\.22 flacoane de 250 mg/.test(dupa("Dexrazoxan")), dupa("Dexrazoxan"));
     check("B-09 lângă fiole rămâne doza în mg", /^Dexametazonă 16 mg 2 fiole de 8 mg/.test(dupa("Dexametazonă")), dupa("Dexametazonă"));
     const [salvata] = await ls("onco_sheets_v1");
-    check("B-09 și pe lista pentru farmacie", JSON.stringify(salvata.premeds) === JSON.stringify(["Dexrazoxan 555 mg (300 mg/m²; 2.22 flacoane de 250 mg)", "Dexametazonă 16 mg (2 fiole de 8 mg)"]), JSON.stringify(salvata.premeds));
+    check("B-09 și pe lista pentru farmacie", JSON.stringify(salvata.premeds) === JSON.stringify(["Dexrazoxan 554.4 mg (300 mg/m²; 2.22 flacoane de 250 mg)", "Dexametazonă 16 mg (2 fiole de 8 mg)"]), JSON.stringify(salvata.premeds));
     check("premedicație aleasă: nicio întrebare", app.dialogs.length === 0, intrebari());
   },
   async "B-09 câmpurile dozei"() {
@@ -412,7 +412,7 @@ const S = {
     check("1,5 fiole → 12 mg", (await val("Doză totală", "Dexametazonă")) === "12", await val("Doză totală", "Dexametazonă"));
     await camp("Doză totală", "Dexametazonă").fill("20");
     check("interval în catalog: doza rămâne goală, cu mesaj", (await val("Doză totală", "Atropină")) === "" && /Doza din catalog: 0\.25-1 mg; 1 fiolă are 1 mg/.test(await pg.getByTestId("premed-missing").innerText()));
-    check("300 mg/m²: calculată singură", (await val("Doză totală", "Dexrazoxan")) === "555", await val("Doză totală", "Dexrazoxan"));
+    check("300 mg/m²: calculată singură", (await val("Doză totală", "Dexrazoxan")) === "554.4", await val("Doză totală", "Dexrazoxan"));
     await pas("doze");
     await genereaza();
     check("doza nescrisă: întrebare, apoi „doză necompletată” pe fișă", /Premedicație fără doză: Atropină\./.test(intrebari()) && /Atropină\s+doză necompletată/.test((await fise())[0]), intrebari());
@@ -586,7 +586,7 @@ check("B-15", !!a && a === b, [a, b]);
     check("avertisment pe ecran", /redusă cu 30%/.test(await pg.getByTestId("extra-reduction-warning-0").innerText()));
     await genereaza();
     const d = (await fise()).map((f) => dozaPeFisa(f, "80 mg/m²"));
-    check("trei fișe: 103.6, 148 și 148 mg", d.join() === "103.6 mg,148 mg,148 mg", d);
+    check("trei fișe: 103.5, 147.9 și 147.9 mg", d.join() === "103.5 mg,147.9 mg,147.9 mg", d);
     defect("P-05", /redus/i.test(intrebari()), d.length === 3, intrebari());
   },
   async "P-14 data din trecut"() {
@@ -618,7 +618,7 @@ check("B-15", !!a && a === b, [a, b]);
     if (await pg.getByText("Reia datele").count()) await pg.getByText("Reia datele").click();
     await wait(500);
     await pas("doze");
-    check("reîncărcare: reducerea de 20% se păstrează", /Doză finală \| 111\.0? mg|Doză finală \| 111 mg/.test((await doze())[0]), (await doze())[0]);
+    check("reîncărcare: reducerea de 20% se păstrează", /Doză finală \| 110\.9 mg/.test((await doze())[0]), (await doze())[0]);
 
     await start("tc-adj");
     await genereaza();

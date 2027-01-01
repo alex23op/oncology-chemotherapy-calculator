@@ -8,7 +8,7 @@ import { finalDoseAlert, sheetNote } from "./dose";
 import { administrationsPerCycle } from "./text";
 import { cnpMessage, creatinineMgDl, patientIdentity, validateCnp, validatePatientSafe, weightKg } from "./patient";
 import { dayDoseText } from "./doseBasis";
-import { amountText, doseText } from "./format";
+import { amountText, doseEdited, doseText, roundDose, ROUNDING_STEP_MG } from "./format";
 import { premedMissing, type PremedItemDose } from "./premedDose";
 import { formatDate, schemeDoseText } from "./sheetView";
 import { NO_SOLVENT_ROUTE, lineSolvent, needsSolvent, solventIssue } from "./solvent";
@@ -169,7 +169,7 @@ export function carriedEdits(work: any, workKey: string): CarriedEdits | null {
     day: q.drug.day,
   }));
   const extraDays = saved.flatMap((q) =>
-    (q?.extraAdministrations || []).filter((x) => x.calculatedDose !== undefined && Math.abs(Number(x.finalDose) - Number(x.calculatedDose)) > 0.05).map((x) => `${q.drug.name}|${x.day}`),
+    (q?.extraAdministrations || []).filter((x) => x.calculatedDose !== undefined && doseEdited(x.finalDose, x.calculatedDose)).map((x) => `${q.drug.name}|${x.day}`),
   );
   // doar „Nu se administrează”; un medicament activat în afara ciclului lui nu se propune la altul
   const omitted: Record<string, boolean> = Object.fromEntries(Object.entries((work.omitted || {}) as Record<string, boolean>).filter(([, v]) => v));
@@ -214,7 +214,7 @@ export function sameSeriesWork(work: any, workKey: string): { volumes?: Record<s
 
 /** Datele din care s-au calculat dozele salvate; când se schimbă, dozele salvate sunt vechi. */
 export function doseInputsKey(bsa: number, weight: unknown, age: unknown, crcl: unknown): string {
-  return `${Math.round(bsa * 1e3)}|${weight}|${age}|${crcl ?? ""}`;
+  return `${Math.round(bsa * 1e6)}|${weight}|${age}|${crcl ?? ""}`;
 }
 
 export type EditableField = "finalDose" | "reductionPercentage" | "solvent" | "notes" | "administrationDuration";
@@ -239,7 +239,8 @@ export function applyDoseEdit(
     // nici valori absurde (de exemplu 1e300, pe care câmpul numeric le lasă să treacă)
     const q = Math.min(1e6, Math.max(0, parseFloat(value) || 0));
     V.finalDose = q;
-    if (V.calculatedDose > 0) V.reductionPercentage = Math.round((1 - q / V.calculatedDose) * 100 * 10) / 10;
+    // doza calculată, doar rotunjită, nu e o modificare
+    if (V.calculatedDose > 0) V.reductionPercentage = doseEdited(q, V.calculatedDose) ? Math.round((1 - q / V.calculatedDose) * 100 * 10) / 10 : 0;
     if (q > V.calculatedDose * 1.1) {
       const pct = Math.round((q / V.calculatedDose - 1) * 100);
       increaseWarning = `Atenție! Doza pentru ${V.drug.name} este cu ${pct}% mai mare decât doza calculată. Verificați și confirmați dacă doza este corectă.`;
@@ -247,7 +248,7 @@ export function applyDoseEdit(
   } else if (field === "reductionPercentage") {
     const q = Math.min(100, Math.max(-100, parseFloat(value) || 0));
     V.reductionPercentage = q;
-    V.finalDose = Math.round(V.calculatedDose * (1 - q / 100) * 10) / 10;
+    V.finalDose = roundDose(V.calculatedDose * (1 - q / 100));
   } else if (field === "solvent") {
     V.solvent = value;
     V.selectedSolventType = value;
@@ -387,10 +388,10 @@ export function doseQuestions(lines: DrugCalculation[], dn: (name: string) => st
   const out: string[] = [];
   const small = (q: DrugCalculation, calc: number, fin: number, percent: number | null, day?: number) => {
     // jumătate de zecime: o doză redusă exact cu 50% și rotunjită la 0,1 mg nu e o scădere mai mare
-    if (!(calc > 0) || !(percent !== null ? percent > ASK_BELOW_PERCENT : fin < calc * (1 - ASK_BELOW_PERCENT / 100) - 0.05)) return;
+    if (!(calc > 0) || !(percent !== null ? percent > ASK_BELOW_PERCENT : fin < calc * (1 - ASK_BELOW_PERCENT / 100) - ROUNDING_STEP_MG)) return;
     const pct = Math.round((1 - fin / calc) * 1000) / 10;
     const mg = (x: number) => (day ? doseText(x, q.drug.unit) : dayDoseText(q.drug, x));
-    out.push(`${dn(q.drug.name)}${day ? ` (ziua ${day})` : ""}: doza finală, ${mg(fin)}, este cu ${pct}% mai mică decât cea calculată, ${mg(calc)}.`);
+    out.push(`${dn(q.drug.name)}${day ? ` (ziua ${day})` : ""}: doza finală, ${mg(fin)}, este cu ${pct}% mai mică decât cea calculată, ${mg(roundDose(calc))}.`);
   };
   for (const q of lines) {
     if (!q.drug.skipDay1) small(q, Number(q.calculatedDose), Number(q.finalDose), Number(q.reductionPercentage) || 0);
@@ -553,7 +554,7 @@ export function applyExtraDoseEdit(lines: DrugCalculation[], index: number, day:
         const finalDose = Number.isFinite(v) && v >= 0 ? v : 0;
         // dozele salvate înainte de 05.12.2026 nu au calculatedDose: atunci doza de pe fișă e cea calculată
         const calculatedDose = x.calculatedDose ?? x.finalDose;
-        if (finalDose > calculatedDose + 0.05) increase = true;
+        if (finalDose > calculatedDose + ROUNDING_STEP_MG) increase = true;
         return { ...x, calculatedDose, finalDose };
       }),
     };
@@ -570,7 +571,7 @@ export function extraDoseReductionWarning(q: DrugCalculation): { percent: number
   const fin = Number(q.finalDose) || 0;
   // o rotunjire mică (sub 1%, de exemplu la flacon) nu e o reducere
   if (!q.extraAdministrations?.length || !(calc > 0) || !(fin <= calc * 0.99)) return null;
-  const days = q.extraAdministrations.filter((x) => !x.omitted && x.finalDose >= (x.calculatedDose ?? x.finalDose) - 0.05).map((x) => x.day);
+  const days = q.extraAdministrations.filter((x) => !x.omitted && x.finalDose >= (x.calculatedDose ?? x.finalDose) - ROUNDING_STEP_MG).map((x) => x.day);
   return days.length ? { percent: Math.round((1 - fin / calc) * 100), days } : null;
 }
 
@@ -658,10 +659,10 @@ function extraSheetsFor(
       // nota de pe fișă: doza calculată când medicul a modificat-o (05.12.2026), apoi notele
       // și alarma de limită pentru doza zilei, ca la ziua 1
       const line = extraLine(q, x);
-      const changed = Math.abs(Number(x.finalDose) - Number(line.calculatedDose)) > 0.05;
+      const changed = doseEdited(x.finalDose, line.calculatedDose);
       const base = sheetNote(line, cx);
       const parts = [
-        changed ? `Doză modificată de medic; doza calculată: ${doseText(line.calculatedDose, q.drug.unit)} (${schemeDoseText(x.dosage, q.drug.unit)})` : "",
+        changed ? `Doză modificată de medic; doza calculată: ${doseText(roundDose(Number(line.calculatedDose)), q.drug.unit)} (${schemeDoseText(x.dosage, q.drug.unit)})` : "",
         base ? base.replace(/^⚠ /, "") : "",
       ].filter(Boolean);
       const notes = parts.length ? "⚠ " + parts.join(" • ") : undefined;

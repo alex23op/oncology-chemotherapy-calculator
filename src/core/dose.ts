@@ -2,7 +2,7 @@
 // dose choices (ranges, loading/maintenance), and checks on the final (possibly edited) dose.
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
 import { DRUG_LIMITS, RENAL_RULES, inOriginalLimits, withOriginalLimits } from "./data";
-import { iuText, num } from "./format";
+import { iuText, num, roundDose, ROUNDING_STEP_MG } from "./format";
 import { crclCockcroftGault } from "./patient";
 import { renalWarnings } from "./renal";
 import { administrationsPerCycle } from "./text";
@@ -201,7 +201,7 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
         // clearance-ul e plafonat la 300 mL/min: de acolo nu se mai poate scala (ieșea prea mic, deci și doza
         // sugerată; auditul din 29.12.2026) și se recalculează cu datele pacientului
         const crcl07 = crcl >= 300 && pt.sex && weight > 0 && pt.age > 0 ? crclCockcroftGault(pt.age, weight, CALVERT_MIN_SCR, pt.sex) : Math.min(300, (crcl * scr) / CALVERT_MIN_SCR);
-        const dose07 = Math.round(calvertDose(d, auc, crcl07) * 10) / 10;
+        const dose07 = roundDose(calvertDose(d, auc, crcl07));
         notes.push(
           `Creatinina serică este sub ${CALVERT_MIN_SCR} mg/dL (${num(scr, 2)} mg/dL): clearance-ul poate fi supraestimat. Multe protocoale (GOG, NCCN) folosesc minimum ${CALVERT_MIN_SCR} mg/dL în formula Calvert: clearance aprox. ${Math.round(crcl07)} mL/min, doza aprox. ${dose07} mg. Doza NU a fost modificată; decide medicul.`,
         );
@@ -262,7 +262,7 @@ function withLimitAlert(d: Drug, dose: number, pt: DosePatient, schedule: string
   const alert = limitAlert(d, dose, pt, schedule);
   return {
     calculatedDose: dose,
-    finalDose: Math.round(dose * 10) / 10,
+    finalDose: roundDose(dose),
     reductionPercentage: 0,
     doseAlert: alert ?? undefined,
     concentrationAlert: undefined,
@@ -273,7 +273,7 @@ function withLimitAlert(d: Drug, dose: number, pt: DosePatient, schedule: string
 /**
  * Verificarea limitei pe o doză în mg (regulile noi): limita în unitatea ei și, unde există,
  * doza totală maximă în mg (carboplatină 1000 mg, bevacizumab 1500 mg – decizia din 05.12.2026).
- * O1: o depășire de cel mult pasul de rotunjire (0,05 mg) nu e o depășire reală.
+ * O1: o depășire de cel mult pasul de rotunjire (ROUNDING_STEP_MG) nu e o depășire reală.
  */
 export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | "weight" | "crcl">, schedule?: string): DoseAlert | null {
   // fără BSA, greutate sau clearance, limita în unitatea ei nu se poate verifica (ca înainte)
@@ -295,7 +295,7 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
       if (times > 1)
         return {
           ...A,
-          warning: A.warning.replace(/^Doza calculată de (.+?) \(/, `Doza calculată de $1 pe ciclu (${times} administrări × ${num(dose, 1)} mg = ${num(dose * times, 1)} mg, adică `),
+          warning: A.warning.replace(/^Doza calculată de (.+?) \(/, `Doza calculată de $1 pe ciclu (${times} administrări × ${num(roundDose(dose))} mg = ${num(roundDose(dose * times))} mg, adică `),
         };
       return A;
     }
@@ -321,7 +321,7 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
   if (typeof total === "number" && dose - ROUNDING_STEP_MG > total)
     return {
       isExceeded: true,
-      warning: `Doza calculată de ${d.name} (${num(dose, 1)} mg) depășește doza totală maximă recomandată de ${total} mg`,
+      warning: `Doza calculată de ${d.name} (${num(roundDose(dose))} mg) depășește doza totală maximă recomandată de ${total} mg`,
       suggestedAction: lim.warnings || "Verificați doza și considerați reducerea sau consultați ghidurile locale",
     };
   // Doza maximă din RCP, pe medicamentul din schemă (tisotumab 200 mg, enfortumab 125 mg,
@@ -330,7 +330,7 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
   if (cap > 0 && dose - ROUNDING_STEP_MG > cap)
     return {
       isExceeded: true,
-      warning: `Doza calculată de ${d.name} (${num(dose, 1)} mg) depășește doza maximă de ${cap} mg din RCP`,
+      warning: `Doza calculată de ${d.name} (${num(roundDose(dose))} mg) depășește doza maximă de ${cap} mg din RCP`,
       suggestedAction: `RCP-ul plafonează doza la ${cap} mg. Verificați doza.`,
     };
   // Doza după greutate din RCP (selpercatinib: sub 50 kg, 120 mg de două ori pe zi; decizia medicului,
@@ -455,10 +455,10 @@ function extraAdministrations(G: Drug, spec: ChoiceSpec | null, bsa: number, wei
   return (G.extraDays || []).map((day) => {
     const own = variant?.extraDoses?.[String(day)];
     const dosage = typeof own === "number" && own > 0 ? own : maint;
-    const dose = per > 0 ? Math.round(dosage * per * 10) / 10 : 0;
+    const dose = per > 0 ? dosage * per : 0;
     const duration = variant?.durations?.[String(day)];
     const off = (G.extraDaysOff || []).includes(day);
-    return { day, dosage, calculatedDose: dose, finalDose: dose, ...(duration ? { duration } : {}), ...(off ? { omitted: true } : {}) };
+    return { day, dosage, calculatedDose: dose, finalDose: roundDose(dose), ...(duration ? { duration } : {}), ...(off ? { omitted: true } : {}) };
   });
 }
 
@@ -535,9 +535,6 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
 // ---- checks on the final dose ------------------------------------------------------------------
 
 type Line = Partial<DrugCalculation> & { drug?: Partial<Drug> };
-
-/** Pasul de rotunjire al dozelor (mg), sub care o depășire a limitei nu e semnalată (O1). */
-export const ROUNDING_STEP_MG = 0.05;
 
 /** `legacy: true` reproduce regulile versiunii actuale, înainte de O1, M2 și LIMIT_CHANGES (doar pentru teste). */
 export interface AlertRules {

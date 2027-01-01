@@ -98,13 +98,26 @@ const check = (name, ok, detail = "") => {
   console.log(`${ok ? "ok   " : "EȘEC "} ${name}${ok ? "" : "  " + detail}`);
   if (!ok) failures++;
 };
+/**
+ * B-14 (01.01.2027): suprafața corporală intră nerotunjită în calcul. Ca dozele să se compare cu versiunea veche, pacientul
+ * primește înălțimea care dă exact suprafața ei, rotunjită la 2 zecimale. Formula e scrisă separat (Du Bois 1916).
+ */
+function inaltimeExacta(pd) {
+  const kg = Number(pd.weight) * (pd.weightUnit === "lbs" ? 0.453592 : 1), cm = Number(pd.height) * (pd.heightUnit === "inches" ? 2.54 : 1);
+  if (!(kg > 0) || !(cm > 0)) return pd.height;
+  const sc = 0.007184 * kg ** 0.425 * cm ** 0.725;
+  return String(Math.round(Number(pd.height) * ((Math.round(sc * 100) / 100 + 1e-9) / sc) ** (1 / 0.725) * 1e8) / 1e8);
+}
 function firstDiff(a, b, p = "") {
   if (JSON.stringify(a) === JSON.stringify(b)) return null;
+  // B-14 (01.01.2027): clearance-ul nu se mai rotunjește în calcul, iar dozele sub 10 mg au 2 zecimale
+  if (typeof a === "number" && typeof b === "number" && Math.abs(a - b) <= 0.05001) return null;
   if (a && b && typeof a == "object" && typeof b == "object") {
     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
       const d = firstDiff(a[k], b[k], `${p}.${k}`);
       if (d) return d;
     }
+    if (Array.isArray(a) === Array.isArray(b)) return null; // toate câmpurile se potrivesc
   }
   return `${p}: acum=${JSON.stringify(a)?.slice(0, 160)} nou=${JSON.stringify(b)?.slice(0, 160)}`;
 }
@@ -201,7 +214,7 @@ for (const f of files) {
       }
       localStorage.setItem("clinical-treatment-data", JSON.stringify(st));
     },
-    { pd: g.seed.pd, reg, choices: g.seed.choices || {}, rid: c.regimen, cycle: c.cycle || 1 },
+    { pd: { ...g.seed.pd, height: inaltimeExacta(g.seed.pd) }, reg, choices: g.seed.choices || {}, rid: c.regimen, cycle: c.cycle || 1 },
   );
   await pg.evaluate(() => window.__ocVault.flush());
   await pg.reload();
@@ -256,7 +269,15 @@ for (const f of files) {
     return { sheets: j("onco_sheets_v1"), patients: j("onco_patients_v1"), appts: j("onco_programator_v1"), hist: j("onco_programator_v1_hist"), form: j("clinical-treatment-data") };
   });
   // notele renale se scot doar la cazurile cu note schimbate prin decizie (RENAL_EXPECT)
-  const N = (x) => JSON.parse(JSON.stringify(stable(accepted(x ?? null, c.id in RENAL_EXPECT))));
+  const H = inaltimeExacta(g.seed.pd);
+  const exact = (k, v) => {
+    if (k === "height" && String(v) === H) return typeof v === "number" ? Number(g.seed.pd.height) : g.seed.pd.height;
+    if (/^(bsa|effectiveBsa|calculatedBsa)$/.test(k) && typeof v === "number") return Math.round(v * 1e5) / 1e5;
+    // cheia datelor: suprafața la 1e-6 (era 1e-3), clearance-ul nerotunjit
+    if (k === "inputsKey" && /^\d{7}\|/.test(v)) return v.replace(/^\d+/, (x) => String(Math.round(x / 1000))).replace(/[\d.]+$/, (x) => String(Math.round(x * 100) / 100));
+    return v;
+  };
+  const N = (x) => JSON.parse(JSON.stringify(stable(accepted(x ?? null, c.id in RENAL_EXPECT))), exact);
   check(`${c.id}: dozele salvate`, !firstDiff(N(g.savedDoses), N(saved)), firstDiff(N(g.savedDoses), N(saved)));
   check(`${c.id}: butonul „Generează fișa” (${g.generateEnabled ? "activ" : "inactiv"})`, g.generateEnabled === generateEnabled);
   // Contraindicația renală cere confirmare (decizia medicului, 27.12.2026): fereastră nouă, exact aceasta

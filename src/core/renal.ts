@@ -3,7 +3,7 @@
 // doar un avertisment. Regulile versiunii vechi (renal-rules.json, renalSuggestedDose,
 // renalNotes din dose.ts) rămân doar pentru comparația exactă cu versiunea veche (`legacy`).
 import decisions from "./data/renal-decisions.json";
-import { doseText, num } from "./format";
+import { doseText, num, roundDose } from "./format";
 import type { Drug } from "./types";
 
 export type RenalKind = "contraindicated" | "notRecommended" | "reduce" | "dosePerM2" | "check" | "general";
@@ -87,13 +87,13 @@ export function renalWarnings(d: Drug, calculated: number, p: RenalInput): strin
         case "reduce": {
           const f = b.factor ?? 1;
           w.push(
-            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică o reducere de ${Math.round((1 - f) * 100)}% (aprox. ${d.unit === "units" ? doseText(calculated * f, d.unit, 1) : `${num(calculated * f, 1)} mg`}). Doza NU a fost modificată; decide dacă o reduci.`,
+            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică o reducere de ${Math.round((1 - f) * 100)}% (aprox. ${d.unit === "units" ? doseText(roundDose(calculated * f), d.unit) : `${num(roundDose(calculated * f))} mg`}). Doza NU a fost modificată; decide dacă o reduci.`,
           );
           break;
         }
         case "dosePerM2":
           w.push(
-            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică ${num(b.value ?? 0, 2)} mg/m²/zi${p.bsa > 0 ? ` (aprox. ${num((b.value ?? 0) * p.bsa, 1)} mg/zi)` : ""}. Doza NU a fost modificată; decide dacă o reduci.`,
+            `Atenție: la clearance-ul creatininei de ${c} mL/min datele din aplicație indică ${num(b.value ?? 0, 2)} mg/m²/zi${p.bsa > 0 ? ` (aprox. ${num(roundDose((b.value ?? 0) * p.bsa))} mg/zi)` : ""}. Doza NU a fost modificată; decide dacă o reduci.`,
           );
           break;
         case "check":

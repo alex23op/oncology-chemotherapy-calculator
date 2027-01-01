@@ -1,5 +1,4 @@
 [
-  {"cheie": "B-14", "suita": "core", "pas": 12, "titlu": "calcul rotunjit pe parcurs"},
   {"cheie": "B-16", "suita": "scenarii", "pas": 14, "titlu": "Nr. F.O. marcat obligatoriu, dar necerut"},
   {"cheie": "B-17", "suita": "scenarii", "pas": 14, "titlu": "butonul de generare inactiv, fără explicație"},
   {"cheie": "B-18", "suita": "scenarii", "pas": 14, "titlu": "închiderea dialogului de tipărire șterge formularul nesalvat"},

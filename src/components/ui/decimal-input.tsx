@@ -33,9 +33,11 @@ export const DecimalInput = React.forwardRef<HTMLInputElement, Props>(({ value, 
         // lipire („1.234,5”): ultimul dintre cele două separatoare e cel zecimal; altă formă neclară
         // („1.234.567”) nu se preia
         const pasted = (e.nativeEvent as InputEvent).inputType === "insertFromPaste" || Math.abs(clean.length - shown.length) > 1;
-        if (pasted && (clean.match(/[.,]/g) || []).length > 1) {
-          const g = /^(-?\d{1,3}(?:([.,])\d{3})+)([.,])(\d+)$/.exec(clean);
-          if (!g || g[2] === g[3]) {
+        // „1.234,” tastat: punctul era separatorul de mii, ca la lipire (01.01.2027; altfel 1234,5 devenea 1.2345)
+        const g = /^(-?\d{1,3}(?:([.,])\d{3})+)([.,])(\d*)$/.exec(clean);
+        const thousands = !!g && g[2] !== g[3];
+        if ((pasted || thousands) && (clean.match(/[.,]/g) || []).length > 1) {
+          if (!thousands) {
             toast.error(`Numărul lipit („${e.target.value.trim()}”) nu este clar și nu a fost preluat. Scrieți valoarea.`);
             return;
           }

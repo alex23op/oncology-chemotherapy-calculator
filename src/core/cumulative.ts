@@ -10,6 +10,13 @@ import { cnpAgeOn, differentCnp, validateCnp } from "./patient";
 import type { Appointment, SheetDrug, SheetRecord } from "./types";
 
 export const LIMITS_KEY = "onco_programator_v1_lim";
+
+/**
+ * Totalul trece de limită? Dozele fișelor sunt rotunjite la administrare, iar suprafața corporală nu (B-14, 01.01.2027):
+ * 5 cicluri de 80 mg/m² pot da 400.1. Până la 0.1% peste limită nu e o depășire.
+ */
+const exceeds = (total: number, limit: number, legacy?: boolean): boolean => total > limit * (legacy ? 1 : 1.001);
+
 /** Antraciclinele (și mitoxantrona), pentru semnalarea H2. */
 export const ANTHRACYCLINES = new Set(["Doxorubicin", "Epirubicin", "Daunorubicin", "Idarubicin", "Mitoxantrone"]);
 /** H2: textul semnalării, același în calculator și în programator. */
@@ -383,7 +390,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
       total: round1(total),
       limit,
       pct: limit ? Math.round((total / limit) * 100) : undefined,
-      over: !!limit && total > limit,
+      over: !!limit && exceeds(total, limit, o.legacy),
       ...(byAge && total > byAge.total ? { ageText: `la ${age} ani, RCP-ul recomandă o doză totală de ${abs ? byAge.range.split("–").map((x) => amountNumber(x, "unități")).join("–") + "\u00a0UI" : `${byAge.range} mg/m²`}` } : {}),
     });
   }
@@ -391,7 +398,7 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   // medicamentele care ar trece de limită abia cu dozele curelor nemarcate
   const overWithUnmarked = rows
     .map((r) => ({ key: r.key, label: r.label, u: r.u, limit: r.limit, over: r.over, total: round1((done[r.key] || 0) + (prior[r.key] || 0) + (planned[r.key] || 0) + unmarked.reduce((n, x) => n + (x.amounts[r.key] || 0), 0)) }))
-    .filter((r) => !r.over && !!r.limit && r.total > r.limit && (planned[r.key] || 0) > 0);
+    .filter((r) => !r.over && !!r.limit && exceeds(r.total, r.limit, o.legacy) && (planned[r.key] || 0) > 0);
   // omonimi fără CNP dat: și curele nemarcate pot fi ale altui pacient
   for (const u of unmarked) if (u.cnp) cnps.add(u.cnp);
   // H2 (auditul terț, 06.12.2026): mai multe antracicline diferite la același pacient. Fiecare are

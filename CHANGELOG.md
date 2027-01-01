@@ -27,6 +27,12 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - vincristină și vinblastină: „NUMAI INTRAVENOS”, îngroșat;
   - filtrul cerut (anticorpi monoclonali și conjugați, cabazitaxel, aflibercept, nab-paclitaxel), „fără filtru în linie” (etopozid, doxorubicină lipozomală), punga ferită de lumină (trastuzumab deruxtecan, sacituzumab govitecan), fără aluminiu (cisplatină, carboplatină, oxaliplatină), fără PVC (cabazitaxel).
 - **Vinblastina din VeIP:** bolus, 1–5 minute (era „5 min”, cu volum neales). Doza nu s-a schimbat.
+- **Calculul dozelor fără rotunjiri pe parcurs** (B-14): suprafața corporală și clearance-ul intră în calcul cu valoarea exactă (erau rotunjite la 2 zecimale). Pe ecran și pe fișă suprafața rămâne cu 2 zecimale.
+  - doza finală se rotunjește o singură dată: sub 10 mg cu 2 zecimale, în rest cu una. La 70 kg și 175 cm: paclitaxel 175 mg/m² 323.4 mg (era 323.8), vincristină 0.8 mg/m² 1.48 mg (era 1.5);
+  - la fel dozele zilelor 8/15, reducerile și premedicația pe m² sau pe kg;
+  - o depășire a limitei cumulative de cel mult 0.1%, venită din rotunjirea dozelor, nu se semnalează;
+  - dozele unui formular neterminat, salvat cu versiunea dinainte, trebuie recalculate („Recalculează”); fișele salvate nu se schimbă.
+- La câmpurile de doză, „1.234,5” tastat se citește 1234.5 și când nu e lipit.
 
 ## 31.12.2026
 - **„Aplică aceleași modificări” la ciclul următor:** reducerea ajunge pe rândul pe care a fost făcută. La FOLFOX, o reducere a perfuziei de 5-FU ajungea pe bolus, iar perfuzia rămânea la doza întreagă (auditul din 30.12.2026, B-01). Dacă doza din schemă e alta la ciclul nou sau nu e aleasă încă, modificarea nu se aplică, iar un mesaj roșu spune ce a rămas de făcut. Anunțul arată și doza din schemă („5-Fluorouracil 2400 mg/m² −25%”).

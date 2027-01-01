@@ -52,6 +52,12 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Calculul dozelor (01.01.2027)
+- Dozele se calculează cu suprafața corporală și clearance-ul exacte și se rotunjesc o singură dată, la final: sub 10 mg
+  cu 2 zecimale (1.48 mg), în rest cu una (323.4 mg). Diferențele față de versiunea dinainte sunt mici.
+- Pe fișă suprafața corporală rămâne cu 2 zecimale (1.85 m²), deci un calcul de mână poate diferi puțin.
+- Dacă aveați un formular neterminat, aplicația cere „Recalculează”. Fișele salvate nu se schimbă.
+
 Cum se administrează (01.01.2027)
 - Sub medicament, fișa amintește ce cere RCP-ul la administrarea i.v.: filtrul, „fără filtru în linie” (etopozid,
   doxorubicină lipozomală), punga ferită de lumină, fără aluminiu (săruri de platină).

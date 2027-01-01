@@ -571,3 +571,6 @@ Deciziile medicului:
     materialul pungii sau al liniei, numai după RCP (sursele în `drug-handling.json`), fără materialul filtrului. Cetuximab, docetaxel (emc 7206) și
     irinotecan lipozomal: RCP-ul nu cere nimic, deci nu apare nimic. Etopozid: RCP-ul (emc 9070, pct. 4.4) cere să nu se folosească filtru în
     linie. Flacoanele, reconstituirea și stabilitatea nu se trec pe fișă. Vinblastina din VeIP: bolus, 1–5 minute.
+16. **Rotunjirea (B-14, V-11; 01.01.2027),** decizia medicului: calculul folosește suprafața corporală și clearance-ul nerotunjite; doza finală se
+    rotunjește la 0.01 mg sub 10 mg și la 0.1 mg în rest; suprafața corporală se scrie cu 2 zecimale. Cine reface calculul cu 1.85 m² poate obține
+    o diferență de cel mult 0.3%.

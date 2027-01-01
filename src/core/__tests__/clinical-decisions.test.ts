@@ -49,7 +49,7 @@ describe("reguli renale (05.12.2026)", () => {
   });
   it("topotecan i.v.: 20–39 → 0,75 mg/m²/zi; sub 20 nerecomandat; de la 40 nimic", () => {
     const d = drug("Topotecan", "1.5");
-    expect(notes(d, 39)).toContain("0.75 mg/m²/zi (aprox. 1.4 mg/zi)");
+    expect(notes(d, 39)).toContain("0.75 mg/m²/zi (aprox. 1.35 mg/zi)");
     expect(notes(d, 20)).toContain("0.75 mg/m²/zi");
     expect(notes(d, 19)).toContain(NOT_REC);
     expect(notes(d, 40)).toBe("");

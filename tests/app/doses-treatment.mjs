@@ -151,17 +151,17 @@ const BREAST = 0, LUNG = 1;
 {
   const app = await open();
   const pg = app.page;
-  P.weight = "51";
+  P.weight = "55";
   await fillPatient(pg);
   P.weight = "80";
   await chooseRegimen(pg, LUNG, "Pembrolizumab + Cisplatin + Pemetrexed");
   await step(pg, "4.");
   const text = await pg.locator("main").innerText();
-  check("O1: pemetrexed 820 mg (din rotunjire) fără alarmă", text.includes("820 mg") && !/Pemetrexed \([\d.]+ mg\/m²\) depășește/.test(text));
+  check("O1: pemetrexed 844.4 mg (500.004 mg/m², din rotunjire) fără alarmă", text.includes("844.4 mg") && !/Pemetrexed \([\d.]+ mg\/m²\) depășește/.test(text));
   await pg.getByRole("button", { name: "Editează" }).first().click();
-  await pg.locator(`input[aria-label="Introduceți doza finală pentru Pemetrexed"]`).fill("821");
+  await pg.locator(`input[aria-label="Introduceți doza finală pentru Pemetrexed"]`).fill("846");
   await pg.waitForTimeout(400);
-  check("O1: la 821 mg (depășire reală), alarma apare", (await pg.locator("main").innerText()).includes("depășește limita recomandată de 500"));
+  check("O1: la 846 mg (depășire reală), alarma apare", (await pg.locator("main").innerText()).includes("depășește limita recomandată de 500"));
   await app.close();
 }
 
