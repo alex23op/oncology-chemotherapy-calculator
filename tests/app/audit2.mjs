@@ -77,7 +77,10 @@ async function printSheet(pg) {
   await step(pg, "6.");
   await pg.evaluate(() => { window.print = () => {}; });
   await pg.getByRole("button", { name: /Print|Tip/ }).last().click();
-  await wait(pg, 1800);
+  await wait(pg, 1300);
+  // B-18 (02.01.2027): sesiunea se încheie numai după „Da, s-a tipărit”
+  await pg.getByTestId("printed-yes").click();
+  await wait(pg, 800);
 }
 async function pick(pg, name) {
   if (!(await pg.locator('[data-testid="patient-search-input"]').isVisible())) await step(pg, "1.");

@@ -327,30 +327,39 @@
  },
  "paclitaxel-weekly-met": {
   "sheet": [
+   "+ Paclitaxel săptămânal",
+   "- Paclitaxel Weekly",
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027",
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t11.12.2026",
    "+ \t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t1 oră\t☐\t…… / ……",
    "- \t80 mg/m²\t158.4 mg\tNaCl 0,9% 500 mL\t1 oră\t☐\t…… / ……",
-   "+ Generat 04.12.2026, 09:00:00 · Paclitaxel Weekly · Ciclul 1 · Următorul ciclu 01.01.2027",
+   "+ Generat 04.12.2026, 09:00:00 · Paclitaxel săptămânal · Ciclul 1 · Următorul ciclu 01.01.2027",
    "- Generat 04.12.2026, 09:00:00 · Paclitaxel Weekly · Ciclul 1 · Următorul ciclu 11.12.2026"
   ],
   "word": [
+   "+ Paclitaxel săptămânal      Ciclul 1 din 6",
+   "- Paclitaxel Weekly      Ciclul 1 din 6",
    "+ 01.01.2027",
    "- 11.12.2026",
    "+ NaCl 0,9% 250 mL",
-   "- NaCl 0,9% 500 mL"
+   "- NaCl 0,9% 500 mL",
+   "+ Generat 04.12.2026 · Paclitaxel săptămânal · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Paclitaxel Weekly · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
-   ".drugs.0.volume: 500 → 250"
+   ".drugs.0.volume: 500 → 250",
+   ".regimenName: \"Paclitaxel Weekly\" → \"Paclitaxel săptămânal\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-paclitaxel-saptamanal-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel Weekly · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 8\nfiltru ≤ 0.22 µm, linie fără PVC\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t1 oră\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel Weekly · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel Weekly · Ziua 15\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 15\nfiltru ≤ 0.22 µm, linie fără PVC\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t1 oră\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel Weekly · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel săptămânal · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 8\nfiltru ≤ 0.22 µm, linie fără PVC\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t1 oră\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel săptămânal · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel săptămânal · Ziua 15\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 15\nfiltru ≤ 0.22 µm, linie fără PVC\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t1 oră\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel săptămânal · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel Weekly · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 8\nfiltru ≤ 0.22 µm, linie fără PVC\n80 mg/m²\n158.4 mg\nNaCl 0,9% 250 mL\n1 oră\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel Weekly · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel Weekly · Ziua 15      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 15\nfiltru ≤ 0.22 µm, linie fără PVC\n80 mg/m²\n158.4 mg\nNaCl 0,9% 250 mL\n1 oră\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel Weekly · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel săptămânal · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 8\nfiltru ≤ 0.22 µm, linie fără PVC\n80 mg/m²\n158.4 mg\nNaCl 0,9% 250 mL\n1 oră\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel săptămânal · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel săptămânal · Ziua 15      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 15\nfiltru ≤ 0.22 µm, linie fără PVC\n80 mg/m²\n158.4 mg\nNaCl 0,9% 250 mL\n1 oră\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel săptămânal · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -373,7 +382,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "paclitaxel-weekly-met",
-    "regimenName": "Paclitaxel Weekly",
+    "regimenName": "Paclitaxel săptămânal",
     "treatmentDate": "2026-12-11"
    },
    {
@@ -396,7 +405,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "paclitaxel-weekly-met",
-    "regimenName": "Paclitaxel Weekly",
+    "regimenName": "Paclitaxel săptămânal",
     "treatmentDate": "2026-12-18"
    }
   ]
@@ -835,6 +844,8 @@
  },
  "breast-pembrolizumab-chemo-tnbc": {
   "sheet": [
+   "+ Pembrolizumab + chimioterapie (TNBC)",
+   "- Pembrolizumab + Chemotherapy (TNBC)",
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t01.01.2027",
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t25.12.2026",
    "+ IV · Ziua 1",
@@ -847,10 +858,12 @@
    "+ \t100 mg/m²\t198 mg\tNaCl 0,9% ___ mL\t30 de minute\t☐\t…… / ……",
    "- IV · 1, 8, 15",
    "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……",
-   "+ Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Următorul ciclu 01.01.2027",
+   "+ Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1 · Următorul ciclu 01.01.2027",
    "- Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Pembrolizumab + chimioterapie (TNBC)      Ciclul 1",
+   "- Pembrolizumab + Chemotherapy (TNBC)      Ciclul 1",
    "+ 01.01.2027",
    "- 25.12.2026",
    "+ IV · Ziua 1",
@@ -862,22 +875,27 @@
    "+ După administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL",
    "- IV · 1, 8, 15",
    "+ NaCl 0,9% ___ mL",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.day: \"1\" → \"Day 1\"",
    ".drugs.0.volume: undefined → 100",
    ".drugs.1.day: \"1, 8, 15\" → \"Days 1, 8, 15\"",
-   ".drugs.1.volumePending: undefined → true"
+   ".drugs.1.volumePending: undefined → true",
+   ".regimenName: \"Pembrolizumab + Chemotherapy (TNBC)\" → \"Pembrolizumab + chimioterapie (TNBC)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-pembrolizumab-chimioterapie-tnbc--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPembrolizumab + Chemotherapy (TNBC) · Ziua 8\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tnab-Paclitaxel\nIV · Ziua 8\nDupă administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL · linie cu filtru de 15 µm, fără filtru mai fin\n\t100 mg/m²\t198 mg\tNaCl 0,9% ___ mL\t30 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPembrolizumab + Chemotherapy (TNBC) · Ziua 15\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tnab-Paclitaxel\nIV · Ziua 15\nDupă administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL · linie cu filtru de 15 µm, fără filtru mai fin\n\t100 mg/m²\t198 mg\tNaCl 0,9% ___ mL\t30 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPembrolizumab + chimioterapie (TNBC) · Ziua 8\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tnab-Paclitaxel\nIV · Ziua 8\nDupă administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL · linie cu filtru de 15 µm, fără filtru mai fin\n\t100 mg/m²\t198 mg\tNaCl 0,9% ___ mL\t30 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPembrolizumab + chimioterapie (TNBC) · Ziua 15\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tnab-Paclitaxel\nIV · Ziua 15\nDupă administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL · linie cu filtru de 15 µm, fără filtru mai fin\n\t100 mg/m²\t198 mg\tNaCl 0,9% ___ mL\t30 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPembrolizumab + Chemotherapy (TNBC) · Ziua 8      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nnab-Paclitaxel\nIV · Ziua 8\nDupă administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL · linie cu filtru de 15 µm, fără filtru mai fin\n100 mg/m²\n198 mg\nNaCl 0,9% ___ mL\n30 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPembrolizumab + Chemotherapy (TNBC) · Ziua 15      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nnab-Paclitaxel\nIV · Ziua 15\nDupă administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL · linie cu filtru de 15 µm, fără filtru mai fin\n100 mg/m²\n198 mg\nNaCl 0,9% ___ mL\n30 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPembrolizumab + chimioterapie (TNBC) · Ziua 8      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nnab-Paclitaxel\nIV · Ziua 8\nDupă administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL · linie cu filtru de 15 µm, fără filtru mai fin\n100 mg/m²\n198 mg\nNaCl 0,9% ___ mL\n30 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPembrolizumab + chimioterapie (TNBC) · Ziua 15      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nnab-Paclitaxel\nIV · Ziua 15\nDupă administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL · linie cu filtru de 15 µm, fără filtru mai fin\n100 mg/m²\n198 mg\nNaCl 0,9% ___ mL\n30 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -900,7 +918,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "breast-pembrolizumab-chemo-tnbc",
-    "regimenName": "Pembrolizumab + Chemotherapy (TNBC)",
+    "regimenName": "Pembrolizumab + chimioterapie (TNBC)",
     "treatmentDate": "2026-12-11"
    },
    {
@@ -923,7 +941,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "breast-pembrolizumab-chemo-tnbc",
-    "regimenName": "Pembrolizumab + Chemotherapy (TNBC)",
+    "regimenName": "Pembrolizumab + chimioterapie (TNBC)",
     "treatmentDate": "2026-12-18"
    }
   ]
@@ -1286,17 +1304,28 @@
  },
  "nccn-lung-met-003": {
   "sheet": [
+   "+ Pembrolizumab monoterapie",
+   "- Pembrolizumab Monotherapy",
    "+ \t200 mg\t200 mg\tNaCl 0,9% 100 mL\t30 min\t☐\t…… / ……",
-   "- \t200 mg\t200 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+   "- \t200 mg\t200 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Pembrolizumab monoterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Pembrolizumab Monotherapy · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Pembrolizumab monoterapie      Ciclul 1 din 35",
+   "- Pembrolizumab Monotherapy      Ciclul 1 din 35",
    "+ NaCl 0,9% 100 mL",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Pembrolizumab monoterapie · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Pembrolizumab Monotherapy · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
-   ".drugs.0.volume: undefined → 100"
+   ".drugs.0.volume: undefined → 100",
+   ".regimenName: \"Pembrolizumab Monotherapy\" → \"Pembrolizumab monoterapie\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-pembrolizumab-monoterapie-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -1871,28 +1900,39 @@
  },
  "00332a": {
   "sheet": [
+   "+ Carboplatin AUC1.5 săptămânal + RT (7 cicluri)",
+   "- Carboplatin AUC1.5 weekly + RT (7 cycles)",
    "+ \tAUC 1.5\t170.8 mg\tGlucoză 5% 250 mL\t60 min\t☐\t…… / ……",
-   "- \tAUC 1.5\t170.8 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……"
+   "- \tAUC 1.5\t170.8 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Carboplatin AUC1.5 săptămânal + RT (7 cicluri) · Ciclul 1 · Următorul ciclu 11.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Carboplatin AUC1.5 weekly + RT (7 cycles) · Ciclul 1 · Următorul ciclu 11.12.2026"
   ],
   "word": [
+   "+ Carboplatin AUC1.5 săptămânal + RT (7 cicluri)      Ciclul 1 din 7",
+   "- Carboplatin AUC1.5 weekly + RT (7 cycles)      Ciclul 1 din 7",
    "+ Glucoză 5% 250 mL",
    "+ 60 min",
    "- NaCl 0,9%",
-   "- 30 min"
+   "- 30 min",
+   "+ Generat 04.12.2026 · Carboplatin AUC1.5 săptămânal + RT (7 cicluri) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Carboplatin AUC1.5 weekly + RT (7 cycles) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.duration: \"30 minutes\" → \"60 min\"",
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
-   ".drugs.0.volume: undefined → 250"
+   ".drugs.0.volume: undefined → 250",
+   ".regimenName: \"Carboplatin AUC1.5 weekly + RT (7 cycles)\" → \"Carboplatin AUC1.5 săptămânal + RT (7 cicluri)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-carboplatin-auc1-5-saptamanal-rt-7-cicluri--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "00419a": {
   "sheet": [
-   "+ Carboplatin AUC2 weekly + RT",
+   "+ Carboplatin AUC2 săptămânal + RT",
    "- Cisplatin weekly (AUC2) + RT",
    "+ din 6",
    "- din 7",
@@ -1900,11 +1940,11 @@
    "- 1\tCisplatin",
    "+ \tAUC 2\t227.8 mg\tGlucoză 5% 500 mL\t60 min\t☐\t…… / ……",
    "- \t40 mg/m²\t79.2 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "+ Generat 04.12.2026, 09:00:00 · Carboplatin AUC2 weekly + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
+   "+ Generat 04.12.2026, 09:00:00 · Carboplatin AUC2 săptămânal + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
    "- Generat 04.12.2026, 09:00:00 · Cisplatin weekly (AUC2) + RT · Ciclul 1 · Următorul ciclu 11.12.2026"
   ],
   "word": [
-   "+ Carboplatin AUC2 weekly + RT      Ciclul 1 din 6",
+   "+ Carboplatin AUC2 săptămânal + RT      Ciclul 1 din 6",
    "- Cisplatin weekly (AUC2) + RT      Ciclul 1 din 7",
    "+ Carboplatin",
    "- Cisplatin",
@@ -1914,7 +1954,7 @@
    "- 40 mg/m²",
    "- 79.2 mg",
    "- NaCl 0,9%",
-   "+ Generat 04.12.2026 · Carboplatin AUC2 weekly + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "+ Generat 04.12.2026 · Carboplatin AUC2 săptămânal + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "- Generat 04.12.2026 · Cisplatin weekly (AUC2) + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
@@ -1924,10 +1964,10 @@
    ".drugs.0.schemeDose: \"40 mg/m²\" → \"AUC2 AUC\"",
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.0.volume: undefined → 500",
-   ".regimenName: \"Cisplatin weekly (AUC2) + RT\" → \"Carboplatin AUC2 weekly + RT\""
+   ".regimenName: \"Cisplatin weekly (AUC2) + RT\" → \"Carboplatin AUC2 săptămânal + RT\""
   ],
   "fileName": [
-   "fisa-tratament-1960515400004-carboplatin-auc2-weekly-rt-ciclul1-2026-12-04.docx"
+   "fisa-tratament-1960515400004-carboplatin-auc2-saptamanal-rt-ciclul1-2026-12-04.docx"
   ],
   "extraSheets": [],
   "extraWord": [],
@@ -1935,12 +1975,18 @@
  },
  "00591a": {
   "sheet": [
+   "+ Carboplatin AUC4 + 5-FU 600 mg/m² cu RT",
+   "- Carboplatin AUC4 + 5-FU 600 mg/m² with RT",
    "+ \tAUC 4\t455.6 mg\tGlucoză 5% 500 mL\t60 min\t☐\t…… / ……",
    "- \tAUC 4\t455.6 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ \t600 mg/m²/zi\t1188 mg/zi\tPompă elastomerică\t96 de ore, perfuzie continuă\t☐\t…… / ……",
-   "- \t600 mg/m²\t1188 mg\tNaCl 0,9%\t96 de ore, perfuzie continuă\t☐\t…… / ……"
+   "- \t600 mg/m²\t1188 mg\tNaCl 0,9%\t96 de ore, perfuzie continuă\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Carboplatin AUC4 + 5-FU 600 mg/m² cu RT · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Carboplatin AUC4 + 5-FU 600 mg/m² with RT · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Carboplatin AUC4 + 5-FU 600 mg/m² cu RT      Ciclul 1 din 3",
+   "- Carboplatin AUC4 + 5-FU 600 mg/m² with RT      Ciclul 1 din 3",
    "+ Glucoză 5% 500 mL",
    "- NaCl 0,9%",
    "+ 600 mg/m²/zi",
@@ -1948,54 +1994,76 @@
    "+ Pompă elastomerică",
    "- 600 mg/m²",
    "- 1188 mg",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Carboplatin AUC4 + 5-FU 600 mg/m² cu RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Carboplatin AUC4 + 5-FU 600 mg/m² with RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.0.volume: undefined → 500",
    ".drugs.1.schemeDose: \"600 mg/m²\" → \"600 mg/m²/day\"",
-   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\""
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\"",
+   ".regimenName: \"Carboplatin AUC4 + 5-FU 600 mg/m² with RT\" → \"Carboplatin AUC4 + 5-FU 600 mg/m² cu RT\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-carboplatin-auc4-5-fu-600-mg-m-cu-rt-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "00552a": {
   "sheet": [
+   "+ Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile)",
+   "- Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)",
    "+ \tAUC 5\t569.5 mg\tGlucoză 5% 500 mL\t60 min\t☐\t…… / ……",
    "- \tAUC 5\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t22 de ore pe zi\t☐\t…… / ……",
-   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t22 de ore pe zi\t☐\t…… / ……"
+   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t22 de ore pe zi\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile) · Ciclul 1 · Următorul ciclu 01.01.2027",
+   "- Generat 04.12.2026, 09:00:00 · Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d) · Ciclul 1 · Următorul ciclu 01.01.2027"
   ],
   "word": [
+   "+ Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile)      Ciclul 1 din 3",
+   "- Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)      Ciclul 1 din 3",
    "+ Glucoză 5% 500 mL",
    "- NaCl 0,9%",
    "+ Pompă elastomerică",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.duration: \"60 minutes\" → \"60 min\"",
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.0.volume: undefined → 500",
-   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\""
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\"",
+   ".regimenName: \"Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)\" → \"Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-carboplatin-auc5-5-fu-1000-mg-m-zi-la-28-de-zile--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "00589a": {
   "sheet": [
+   "+ Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT",
+   "- Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT",
    "+ IV · Zilele 1–4",
    "+ \t70 mg/m²/zi\t138.6 mg/zi\tGlucoză 5% 250 mL\t60 min\t☐\t…… / ……",
    "- IV · Ziua 1",
    "- \t70 mg/m²\t138.6 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ \t600 mg/m²/zi\t1188 mg/zi\tPompă elastomerică\t96 de ore\t☐\t…… / ……",
-   "- \t600 mg/m²\t1188 mg\tNaCl 0,9%\t96 de ore\t☐\t…… / ……"
+   "- \t600 mg/m²\t1188 mg\tNaCl 0,9%\t96 de ore\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT      Ciclul 1 din 3",
+   "- Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT      Ciclul 1 din 3",
    "+ IV · Zilele 1–4",
    "+ 70 mg/m²/zi",
    "+ 138.6 mg/zi",
@@ -2009,7 +2077,9 @@
    "+ Pompă elastomerică",
    "- 600 mg/m²",
    "- 1188 mg",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.day: \"Day 1\" → \"Days 1-4\"",
@@ -2018,23 +2088,32 @@
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.0.volume: undefined → 250",
    ".drugs.1.schemeDose: \"600 mg/m²\" → \"600 mg/m²/day\"",
-   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\""
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\"",
+   ".regimenName: \"Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT\" → \"Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-carboplatin-70-mg-m-5-fu-600-mg-m-cu-rt-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "00314a": {
   "sheet": [
+   "+ Cisplatin + 5-FU (la 28 de zile)",
+   "- Cisplatin + 5-FU (28d)",
    "+ IV · Zilele 1–4",
    "+ \t25 mg/m²/zi\t49.5 mg/zi\tNaCl 0,9% 500 mL\t2 ore\t☐\t…… / ……",
    "- IV · Ziua 1",
    "- \t25 mg/m²\t49.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t24 de ore, perfuzie continuă\t☐\t…… / ……",
-   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t24 de ore, perfuzie continuă\t☐\t…… / ……"
+   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t24 de ore, perfuzie continuă\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Cisplatin + 5-FU (la 28 de zile) · Ciclul 1 · Următorul ciclu 01.01.2027",
+   "- Generat 04.12.2026, 09:00:00 · Cisplatin + 5-FU (28d) · Ciclul 1 · Următorul ciclu 01.01.2027"
   ],
   "word": [
+   "+ Cisplatin + 5-FU (la 28 de zile)      Ciclul 1 din 6",
+   "- Cisplatin + 5-FU (28d)      Ciclul 1 din 6",
    "+ IV · Zilele 1–4",
    "+ 25 mg/m²/zi",
    "+ 49.5 mg/zi",
@@ -2046,30 +2125,41 @@
    "- NaCl 0,9%",
    "- 60 min",
    "+ Pompă elastomerică",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Cisplatin + 5-FU (la 28 de zile) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cisplatin + 5-FU (28d) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.day: \"Day 1\" → \"Days 1-4\"",
    ".drugs.0.duration: \"60 minutes\" → \"2 ore\"",
    ".drugs.0.schemeDose: \"25 mg/m²\" → \"25 mg/m²/day\"",
    ".drugs.0.volume: undefined → 500",
-   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\""
+   ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\"",
+   ".regimenName: \"Cisplatin + 5-FU (28d)\" → \"Cisplatin + 5-FU (la 28 de zile)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-cisplatin-5-fu-la-28-de-zile--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "00315a": {
   "sheet": [
+   "+ Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT",
+   "- TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT",
    "+ \t75 mg/m²\t148.5 mg\tNaCl 0,9% 500 mL\t60 de minute\t☐\t…… / ……",
    "- \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t60 de minute\t☐\t…… / ……",
    "+ \t75 mg/m²\t148.5 mg\tNaCl 0,9% 1000 mL\t2 ore\t☐\t…… / ……",
    "- \t75 mg/m²\t148.5 mg\tNaCl 0,9%\t60 de minute\t☐\t…… / ……",
    "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t24 de ore, perfuzie continuă\t☐\t…… / ……",
-   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t24 de ore, perfuzie continuă\t☐\t…… / ……"
+   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t24 de ore, perfuzie continuă\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT      Ciclul 1 din 3",
+   "- TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT      Ciclul 1 din 3",
    "+ NaCl 0,9% 500 mL",
    "- NaCl 0,9%",
    "+ NaCl 0,9% 1000 mL",
@@ -2077,22 +2167,27 @@
    "- NaCl 0,9%",
    "- 60 de minute",
    "+ Pompă elastomerică",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.volume: undefined → 500",
    ".drugs.1.duration: \"60 minutes\" → \"2 ore\"",
    ".drugs.1.volume: undefined → 1000",
-   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\""
+   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\"",
+   ".regimenName: \"TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT\" → \"Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-inductie-tcf-docetaxel-cisplatin-5-fu-rt-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "00418a": {
   "sheet": [
-   "+ Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
+   "+ Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
    "- Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
    "- din 6",
    "+ IV · Ziua 1",
@@ -2102,10 +2197,12 @@
    "+ \tAUC 5\t569.5 mg\tGlucoză 5% 500 mL\t60 min\t☐\t…… / ……",
    "- \tAUC 5\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t24 de ore, perfuzie continuă\t☐\t…… / ……",
-   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t24 de ore, perfuzie continuă\t☐\t…… / ……"
+   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t24 de ore, perfuzie continuă\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
-   "+ Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)      Ciclul 1",
+   "+ Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)      Ciclul 1",
    "- Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)      Ciclul 1 din 6",
    "+ IV · Ziua 1",
    "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)",
@@ -2114,7 +2211,9 @@
    "+ Glucoză 5% 500 mL",
    "- NaCl 0,9%",
    "+ Pompă elastomerică",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.day: \"Day 1 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\"",
@@ -2122,16 +2221,19 @@
    ".drugs.1.duration: \"60 minutes\" → \"60 min\"",
    ".drugs.1.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
    ".drugs.1.volume: undefined → 500",
-   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\""
+   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\"",
+   ".regimenName: \"Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)\" → \"Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-cetuximab-carboplatin-auc5-5-fu-1000-mg-m-zi-la-21-de-zile--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 15\n\t250 mg/m²\t495 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 15\n\t250 mg/m²\t495 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 15\n250 mg/m²\n495 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 15\n250 mg/m²\n495 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -2154,7 +2256,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00418a",
-    "regimenName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
+    "regimenName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile)",
     "treatmentDate": "2026-12-11"
    },
    {
@@ -2177,14 +2279,14 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00418a",
-    "regimenName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
+    "regimenName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile)",
     "treatmentDate": "2026-12-18"
    }
   ]
  },
  "00417a": {
   "sheet": [
-   "+ Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
+   "+ Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
    "- Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
    "- din 6",
    "+ IV · Ziua 1",
@@ -2194,10 +2296,12 @@
    "+ \t100 mg/m²\t198 mg\tNaCl 0,9% 1000 mL\t2 ore\t☐\t…… / ……",
    "- \t100 mg/m²\t198 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
    "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t24 de ore, perfuzie continuă\t☐\t…… / ……",
-   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t24 de ore, perfuzie continuă\t☐\t…… / ……"
+   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t24 de ore, perfuzie continuă\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
-   "+ Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)      Ciclul 1",
+   "+ Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)      Ciclul 1",
    "- Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)      Ciclul 1 din 6",
    "+ IV · Ziua 1",
    "- IV · Zilele 1 (400 mg/m² cycle 1, then 250 mg/m²)",
@@ -2208,23 +2312,28 @@
    "- NaCl 0,9%",
    "- 60 min",
    "+ Pompă elastomerică",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.day: \"Day 1 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\"",
    ".drugs.0.volume: undefined → 500",
    ".drugs.1.duration: \"60 minutes\" → \"2 h\"",
    ".drugs.1.volume: undefined → 1000",
-   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\""
+   ".drugs.2.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\"",
+   ".regimenName: \"Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)\" → \"Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-cetuximab-cisplatin-100-mg-m-5-fu-1000-mg-m-zi-la-21-de-zile--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 15\n\t250 mg/m²\t495 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 8\n\t250 mg/m²\t495 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tCetuximab\nIV · Ziua 15\n\t250 mg/m²\t495 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 15\n250 mg/m²\n495 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 8\n250 mg/m²\n495 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nCetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nCetuximab\nIV · Ziua 15\n250 mg/m²\n495 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -2247,7 +2356,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00417a",
-    "regimenName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
+    "regimenName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile)",
     "treatmentDate": "2026-12-11"
    },
    {
@@ -2270,27 +2379,38 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00417a",
-    "regimenName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
+    "regimenName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile)",
     "treatmentDate": "2026-12-18"
    }
   ]
  },
  "00385c": {
   "sheet": [
+   "+ Cisplatin 40 mg/m² săptămânal + RT",
+   "- Cisplatin 40 mg/m² weekly + RT",
    "+ \t40 mg/m²\t79.2 mg\tNaCl 0,9% 1000 mL\t2 ore\t☐\t…… / ……",
-   "- \t40 mg/m²\t79.2 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+   "- \t40 mg/m²\t79.2 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Cisplatin 40 mg/m² săptămânal + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Cisplatin 40 mg/m² weekly + RT · Ciclul 1 · Următorul ciclu 11.12.2026"
   ],
   "word": [
+   "+ Cisplatin 40 mg/m² săptămânal + RT      Ciclul 1 din 7",
+   "- Cisplatin 40 mg/m² weekly + RT      Ciclul 1 din 7",
    "+ NaCl 0,9% 1000 mL",
    "+ 2 ore",
    "- NaCl 0,9%",
-   "- 60 min"
+   "- 60 min",
+   "+ Generat 04.12.2026 · Cisplatin 40 mg/m² săptămânal + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cisplatin 40 mg/m² weekly + RT · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.duration: \"60 minutes\" → \"2 h\"",
-   ".drugs.0.volume: undefined → 1000"
+   ".drugs.0.volume: undefined → 1000",
+   ".regimenName: \"Cisplatin 40 mg/m² weekly + RT\" → \"Cisplatin 40 mg/m² săptămânal + RT\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-cisplatin-40-mg-m-saptamanal-rt-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -2317,42 +2437,64 @@
  },
  "00615a": {
   "sheet": [
+   "+ Cisplatin monoterapie (la 21 de zile)",
+   "- Cisplatin monotherapy q21d",
    "+ \t80 mg/m²\t158.4 mg\tNaCl 0,9% 1000 mL\t2 ore\t☐\t…… / ……",
-   "- \t80 mg/m²\t158.4 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+   "- \t80 mg/m²\t158.4 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Cisplatin monoterapie (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Cisplatin monotherapy q21d · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Cisplatin monoterapie (la 21 de zile)      Ciclul 1 din 6",
+   "- Cisplatin monotherapy q21d      Ciclul 1 din 6",
    "+ NaCl 0,9% 1000 mL",
    "+ 2 ore",
    "- NaCl 0,9%",
-   "- 60 min"
+   "- 60 min",
+   "+ Generat 04.12.2026 · Cisplatin monoterapie (la 21 de zile) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cisplatin monotherapy q21d · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.duration: \"60 minutes\" → \"2 h\"",
-   ".drugs.0.volume: undefined → 1000"
+   ".drugs.0.volume: undefined → 1000",
+   ".regimenName: \"Cisplatin monotherapy q21d\" → \"Cisplatin monoterapie (la 21 de zile)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-cisplatin-monoterapie-la-21-de-zile--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "00514a": {
   "sheet": [
+   "+ Gemcitabine 1250 mg/m² monoterapie",
+   "- Gemcitabine 1250 mg/m² monotherapy",
    "+ \t1250 mg/m²\t2475 mg\tNaCl 0,9% 250 mL\t30 de minute\t☐\t…… / ……",
-   "- \t1250 mg/m²\t2475 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……"
+   "- \t1250 mg/m²\t2475 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Gemcitabine 1250 mg/m² monoterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Gemcitabine 1250 mg/m² monotherapy · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Gemcitabine 1250 mg/m² monoterapie      Ciclul 1 din 6",
+   "- Gemcitabine 1250 mg/m² monotherapy      Ciclul 1 din 6",
    "+ NaCl 0,9% 250 mL",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Gemcitabine 1250 mg/m² monoterapie · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Gemcitabine 1250 mg/m² monotherapy · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
-   ".drugs.0.volume: undefined → 250"
+   ".drugs.0.volume: undefined → 250",
+   ".regimenName: \"Gemcitabine 1250 mg/m² monotherapy\" → \"Gemcitabine 1250 mg/m² monoterapie\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-gemcitabine-1250-mg-m-monoterapie-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine 1250 mg/m² monotherapy · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1250 mg/m²\t2475 mg\tNaCl 0,9% 250 mL\t30 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine 1250 mg/m² monotherapy · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine 1250 mg/m² monoterapie · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1250 mg/m²\t2475 mg\tNaCl 0,9% 250 mL\t30 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine 1250 mg/m² monoterapie · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine 1250 mg/m² monotherapy · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nGemcitabină\nIV · Ziua 8\n1250 mg/m²\n2475 mg\nNaCl 0,9% 250 mL\n30 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine 1250 mg/m² monotherapy · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine 1250 mg/m² monoterapie · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nGemcitabină\nIV · Ziua 8\n1250 mg/m²\n2475 mg\nNaCl 0,9% 250 mL\n30 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine 1250 mg/m² monoterapie · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -2375,37 +2517,48 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00514a",
-    "regimenName": "Gemcitabine 1250 mg/m² monotherapy",
+    "regimenName": "Gemcitabine 1250 mg/m² monoterapie",
     "treatmentDate": "2026-12-11"
    }
   ]
  },
  "00517a": {
   "sheet": [
+   "+ Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile)",
+   "- Gemcitabine + Cisplatin 80 mg/m² (21d)",
    "+ \t1250 mg/m²\t2475 mg\tNaCl 0,9% 250 mL\t30 de minute\t☐\t…… / ……",
    "- \t1250 mg/m²\t2475 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……",
    "+ \t80 mg/m²\t158.4 mg\tNaCl 0,9% 1000 mL\t2 ore\t☐\t…… / ……",
-   "- \t80 mg/m²\t158.4 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+   "- \t80 mg/m²\t158.4 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Gemcitabine + Cisplatin 80 mg/m² (21d) · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile)      Ciclul 1 din 6",
+   "- Gemcitabine + Cisplatin 80 mg/m² (21d)      Ciclul 1 din 6",
    "+ NaCl 0,9% 250 mL",
    "- NaCl 0,9%",
    "+ NaCl 0,9% 1000 mL",
    "+ 2 ore",
    "- NaCl 0,9%",
-   "- 60 min"
+   "- 60 min",
+   "+ Generat 04.12.2026 · Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Gemcitabine + Cisplatin 80 mg/m² (21d) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.volume: undefined → 250",
    ".drugs.1.duration: \"60 minutes\" → \"2 h\"",
-   ".drugs.1.volume: undefined → 1000"
+   ".drugs.1.volume: undefined → 1000",
+   ".regimenName: \"Gemcitabine + Cisplatin 80 mg/m² (21d)\" → \"Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-gemcitabine-cisplatin-80-mg-m-la-21-de-zile--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine + Cisplatin 80 mg/m² (21d) · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1250 mg/m²\t2475 mg\tNaCl 0,9% 250 mL\t30 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine + Cisplatin 80 mg/m² (21d) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ziua 8\nCICLUL\n1\ndin 6\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tGemcitabină\nIV · Ziua 8\n\t1250 mg/m²\t2475 mg\tNaCl 0,9% 250 mL\t30 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine + Cisplatin 80 mg/m² (21d) · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nGemcitabină\nIV · Ziua 8\n1250 mg/m²\n2475 mg\nNaCl 0,9% 250 mL\n30 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine + Cisplatin 80 mg/m² (21d) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nGemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ziua 8      Ciclul 1 din 6\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n25.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nGemcitabină\nIV · Ziua 8\n1250 mg/m²\n2475 mg\nNaCl 0,9% 250 mL\n30 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -2428,13 +2581,15 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00517a",
-    "regimenName": "Gemcitabine + Cisplatin 80 mg/m² (21d)",
+    "regimenName": "Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile)",
     "treatmentDate": "2026-12-11"
    }
   ]
  },
  "00696a": {
   "sheet": [
+   "+ Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)",
+   "- Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
    "- din 6",
    "+ IV · Ziua 1",
    "+ \t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t60 de minute\t☐\t…… / ……",
@@ -2443,10 +2598,12 @@
    "+ IV · Ziua 1",
    "+ \t500 mg/m²\t990 mg\tNaCl 0,9% 500 mL\t120 de minute (doza de încărcare), 60 de minute (doza de întreținere)\t☐\t…… / ……",
    "- IV · Zilele 1, 15 (400 mg/m² cycle 1, then 250 mg/m²)",
-   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t120 de minute (doza de încărcare), 60 de minute (doza de întreținere)\t☐\t…… / ……"
+   "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t120 de minute (doza de încărcare), 60 de minute (doza de întreținere)\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1 · Următorul ciclu 01.01.2027",
+   "- Generat 04.12.2026, 09:00:00 · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Următorul ciclu 01.01.2027"
   ],
   "word": [
-   "+ Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)      Ciclul 1",
+   "+ Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)      Ciclul 1",
    "- Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)      Ciclul 1 din 6",
    "+ IV · Ziua 1",
    "- IV · Zilele 1, 8, 15",
@@ -2459,7 +2616,9 @@
    "- IV · Zilele 1, 15 (400 mg/m² cycle 1, then 250 mg/m²)",
    "- 400 mg/m²",
    "- 792 mg",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.day: \"Days 1, 8, 15\" → \"Day 1\"",
@@ -2467,16 +2626,19 @@
    ".drugs.1.day: \"Days 1, 15 (400 mg/m² cycle 1, then 250 mg/m²)\" → \"Day 1\"",
    ".drugs.1.dose: 792 → 990",
    ".drugs.1.schemeDose: \"400 mg/m²\" → \"500 mg/m²\"",
-   ".drugs.1.volume: undefined → 500"
+   ".drugs.1.volume: undefined → 500",
+   ".regimenName: \"Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)\" → \"Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-paclitaxel-zilele-1-8-15-cetuximab-zilele-1-15-la-28-de-zile--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 8\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 8\nfiltru ≤ 0.22 µm, linie fără PVC\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t60 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 15\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 15\nfiltru ≤ 0.22 µm, linie fără PVC\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t60 de minute\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 15\n\t500 mg/m²\t990 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ziua 8\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t11.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 8\nfiltru ≤ 0.22 µm, linie fără PVC\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t60 de minute\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ziua 15\nCICLUL\n1\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t18.12.2026\tUrmătorul ciclu\t01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tPaclitaxel\nIV · Ziua 15\nfiltru ≤ 0.22 µm, linie fără PVC\n\t80 mg/m²\t158.4 mg\tNaCl 0,9% 250 mL\t60 de minute\t☐\t…… / ……\n2\tCetuximab\nIV · Ziua 15\n\t500 mg/m²\t990 mg\tNaCl 0,9% 500 mL\t60 min\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 8      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 8\nfiltru ≤ 0.22 µm, linie fără PVC\n80 mg/m²\n158.4 mg\nNaCl 0,9% 250 mL\n60 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 15      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 15\nfiltru ≤ 0.22 µm, linie fără PVC\n80 mg/m²\n158.4 mg\nNaCl 0,9% 250 mL\n60 de minute\n☐\n…… / ……\n2\nCetuximab\nIV · Ziua 15\n500 mg/m²\n990 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ziua 8      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n11.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 8\nfiltru ≤ 0.22 µm, linie fără PVC\n80 mg/m²\n158.4 mg\nNaCl 0,9% 250 mL\n60 de minute\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1 · Ziua 8. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nPaclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ziua 15      Ciclul 1\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n18.12.2026\nUrmătorul ciclu\n01.01.2027\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nPaclitaxel\nIV · Ziua 15\nfiltru ≤ 0.22 µm, linie fără PVC\n80 mg/m²\n158.4 mg\nNaCl 0,9% 250 mL\n60 de minute\n☐\n…… / ……\n2\nCetuximab\nIV · Ziua 15\n500 mg/m²\n990 mg\nNaCl 0,9% 500 mL\n60 min\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1 · Ziua 15. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -2499,7 +2661,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00696a",
-    "regimenName": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
+    "regimenName": "Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)",
     "treatmentDate": "2026-12-11"
    },
    {
@@ -2533,7 +2695,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "00696a",
-    "regimenName": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
+    "regimenName": "Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)",
     "treatmentDate": "2026-12-18"
    }
   ]
@@ -2827,27 +2989,38 @@
  },
  "nccn-cervical-003": {
   "sheet": [
+   "+ Cisplatin + radioterapie",
+   "- Cisplatin + Radiotherapy",
    "+ \t40 mg/m²\t79.2 mg\tNaCl 0,9% 1000 mL\t2 ore\t☐\t…… / ……",
-   "- \t40 mg/m²\t79.2 mg\tNaCl 0,9%\t1 h\t☐\t…… / ……"
+   "- \t40 mg/m²\t79.2 mg\tNaCl 0,9%\t1 h\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Cisplatin + radioterapie · Ciclul 1 · Următorul ciclu 11.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Cisplatin + Radiotherapy · Ciclul 1 · Următorul ciclu 11.12.2026"
   ],
   "word": [
+   "+ Cisplatin + radioterapie      Ciclul 1 din 5",
+   "- Cisplatin + Radiotherapy      Ciclul 1 din 5",
    "+ NaCl 0,9% 1000 mL",
    "+ 2 ore",
    "- NaCl 0,9%",
-   "- 1 h"
+   "- 1 h",
+   "+ Generat 04.12.2026 · Cisplatin + radioterapie · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Cisplatin + Radiotherapy · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.duration: \"1 h\" → \"2 h\"",
-   ".drugs.0.volume: undefined → 1000"
+   ".drugs.0.volume: undefined → 1000",
+   ".regimenName: \"Cisplatin + Radiotherapy\" → \"Cisplatin + radioterapie\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-cisplatin-radioterapie-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
  },
  "nccn-cervical-004": {
   "sheet": [
-   "+ Atezolizumab + Bevacizumab + Chemotherapy · Faza 1 din 2: Atezolizumab + chimioterapie + bevacizumab (ciclurile 1–6)",
+   "+ Atezolizumab + Bevacizumab + chimioterapie · Faza 1 din 2: Atezolizumab + chimioterapie + bevacizumab (ciclurile 1–6)",
    "- Atezolizumab + Bevacizumab + Chemotherapy",
    "- din 6",
    "+ \t1200 mg\t1200 mg\tNaCl 0,9% 250 mL\t60 min\t☐\t…… / ……",
@@ -2861,10 +3034,12 @@
    "- \tAUC 5\t569.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "- 4\tPaclitaxel",
    "+ \t15 mg/kg\t1200 mg\tNaCl 0,9% 100 mL\t90 min (prima doză), apoi 60 min, apoi 30 min\t☐\t…… / ……",
-   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t–\t☐\t…… / ……"
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Atezolizumab + Bevacizumab + chimioterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Atezolizumab + Bevacizumab + Chemotherapy · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
-   "+ Atezolizumab + Bevacizumab + Chemotherapy · Faza 1 din 2: Atezolizumab + chimioterapie + bevacizumab (ciclurile 1–6)      Ciclul 1",
+   "+ Atezolizumab + Bevacizumab + chimioterapie · Faza 1 din 2: Atezolizumab + chimioterapie + bevacizumab (ciclurile 1–6)      Ciclul 1",
    "- Atezolizumab + Bevacizumab + Chemotherapy      Ciclul 1 din 6",
    "+ NaCl 0,9% 250 mL",
    "- NaCl 0,9%",
@@ -2891,7 +3066,9 @@
    "- 175 mg/m²",
    "- 346.5 mg",
    "- NaCl 0,9% 500 mL",
-   "- –"
+   "- –",
+   "+ Generat 04.12.2026 · Atezolizumab + Bevacizumab + chimioterapie · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Atezolizumab + Bevacizumab + Chemotherapy · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.volume: undefined → 250",
@@ -2909,9 +3086,12 @@
    ".drugs.3.name: \"Paclitaxel\" → \"Bevacizumab\"",
    ".drugs.3.schemeDose: \"175 mg/m²\" → \"15 mg/kg\"",
    ".drugs.3.solvent: \"NS\" → \"Normal Saline 0.9%\"",
-   ".drugs.3.volume: 500 → 100"
+   ".drugs.3.volume: 500 → 100",
+   ".regimenName: \"Atezolizumab + Bevacizumab + Chemotherapy\" → \"Atezolizumab + Bevacizumab + chimioterapie\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-atezolizumab-bevacizumab-chimioterapie-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -3142,7 +3322,7 @@
  },
  "nccn-gtn-001": {
   "sheet": [
-   "+ Methotrexate 8-day (Charing Cross)",
+   "+ Methotrexate 8 zile (Charing Cross)",
    "- Methotrexate (single-agent)",
    "+ Data tratamentului\t04.12.2026\tUrmătorul ciclu\t18.12.2026",
    "- Data tratamentului\t04.12.2026\tUrmătorul ciclu\t",
@@ -3154,11 +3334,11 @@
    "+ \t15 mg\t15 mg\t–\t–\t☐\t…… / ……",
    "- IM/IV · Zilele 1, 3, 5, 7",
    "- \t0.4 mg/kg\t32 mg\tNaCl 0,9%\tPush\t☐\t…… / ……",
-   "+ Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Următorul ciclu 18.12.2026",
+   "+ Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Următorul ciclu 18.12.2026",
    "- Generat 04.12.2026, 09:00:00 · Methotrexate (single-agent) · Ciclul 1"
   ],
   "word": [
-   "+ Methotrexate 8-day (Charing Cross)      Ciclul 1 din 12",
+   "+ Methotrexate 8 zile (Charing Cross)      Ciclul 1 din 12",
    "- Methotrexate (single-agent)      Ciclul 1 din 12",
    "+ 18.12.2026",
    "+ IM · Zilele 1, 3, 5, 7",
@@ -3181,7 +3361,7 @@
    "- 32 mg",
    "- NaCl 0,9%",
    "- Push",
-   "+ Generat 04.12.2026 · Methotrexate 8-day (Charing Cross) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "+ Generat 04.12.2026 · Methotrexate 8 zile (Charing Cross) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "- Generat 04.12.2026 · Methotrexate (single-agent) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
@@ -3191,20 +3371,20 @@
    ".drugs.0.schemeDose: \"0.4 mg/kg\" → \"50 mg\"",
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
    ".drugs.1: undefined → {\"day\":\"Zilele 2, 4, 6, 8\",\"dose\":15,\"duration\":\"\",\"name\":\"Leucovorin\",\"route\":\"PO\",\"schemeDose\":\"15 mg\",\"solvent\":\"\",\"unit\":\"mg\"}",
-   ".regimenName: \"Methotrexate (single-agent)\" → \"Methotrexate 8-day (Charing Cross)\""
+   ".regimenName: \"Methotrexate (single-agent)\" → \"Methotrexate 8 zile (Charing Cross)\""
   ],
   "fileName": [
-   "fisa-tratament-1960515400004-methotrexate-8-day-charing-cross--ciclul1-2026-12-04.docx"
+   "fisa-tratament-1960515400004-methotrexate-8-zile-charing-cross--ciclul1-2026-12-04.docx"
   ],
   "extraSheets": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t06.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 3\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t08.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 5\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t10.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 7\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8 zile (Charing Cross) · Ziua 3\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t06.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 3\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8 zile (Charing Cross) · Ziua 5\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t08.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 5\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8 zile (Charing Cross) · Ziua 7\nCICLUL\n1\ndin 12\nDATE PACIENT\nPacient\tPopescu Ion\tNr. F.O.\tF-1\nCNP\t1960515400004\tDiagnostic\t\nVârstă · sex\t60 ani · Masculin\tGreutate · înălțime\t80 kg · 178 cm\nSuprafață corporală\t1.98 m²\tClearance creatinină\t89 mL/min\nData tratamentului\t10.12.2026\tUrmătorul ciclu\t18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\n\nPremedicație: NEALEASĂ\n\nPROTOCOL CHIMIOTERAPIE\nNR.\tMEDICAMENT\tDOZĂ SCHEMĂ\tDOZĂ FINALĂ\tSOLVENT\tDURATĂ\tADM.\tORA ÎNCEPUT / SFÂRȘIT\n1\tMetotrexat\nIM · Ziua 7\n\t50 mg\t50 mg\t–\tInjecție i.m.\t☐\t…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026\nDocument generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.\nAplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraWord": [
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 3      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n06.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 3\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 5      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n08.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 5\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
-   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8-day (Charing Cross) · Ziua 7      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n10.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 7\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8 zile (Charing Cross) · Ziua 3      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n06.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 3\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 3. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8 zile (Charing Cross) · Ziua 5      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n08.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 5\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 5. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "FIȘĂ DE TRATAMENT CHIMIOTERAPIC\nMethotrexate 8 zile (Charing Cross) · Ziua 7      Ciclul 1 din 12\nDATE PACIENT\nPacient\nPopescu Ion\nNr. F.O.\nF-1\nCNP\n1960515400004\nDiagnostic\nVârstă · sex\n60 ani · Masculin\nGreutate · înălțime\n80 kg · 178 cm\nSuprafață corporală\n1.98 m²\nClearance creatinină\n89 mL/min\nData tratamentului\n10.12.2026\nUrmătorul ciclu\n18.12.2026\nPREMEDICAȚIE ȘI ÎNGRIJIRI SUPORTIVE\nPremedicație: NEALEASĂ\nPROTOCOL CHIMIOTERAPIE\nNr.\nMedicament\nDoză schemă\nDoză finală\nSolvent\nDurată\nAdm.\nOra început / sfârșit\n1\nMetotrexat\nIM · Ziua 7\n50 mg\n50 mg\n–\nInjecție i.m.\n☐\n…… / ……\nOBSERVAȚII\nCERTIFICARE ȘI VALIDARE\nMEDIC\nSemnătură și parafă\nASISTENT MEDICAL\nSemnătură și parafă\nFARMACIST\nSemnătură și parafă\nGenerat … · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 7. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "extraRecords": [
    {
@@ -3226,7 +3406,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "nccn-gtn-001",
-    "regimenName": "Methotrexate 8-day (Charing Cross)",
+    "regimenName": "Methotrexate 8 zile (Charing Cross)",
     "treatmentDate": "2026-12-06"
    },
    {
@@ -3248,7 +3428,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "nccn-gtn-001",
-    "regimenName": "Methotrexate 8-day (Charing Cross)",
+    "regimenName": "Methotrexate 8 zile (Charing Cross)",
     "treatmentDate": "2026-12-08"
    },
    {
@@ -3270,7 +3450,7 @@
     "fullName": "Popescu Ion",
     "premeds": [],
     "regimenId": "nccn-gtn-001",
-    "regimenName": "Methotrexate 8-day (Charing Cross)",
+    "regimenName": "Methotrexate 8 zile (Charing Cross)",
     "treatmentDate": "2026-12-10"
    }
   ]
@@ -3567,21 +3747,32 @@
  },
  "esmo-gtn-004": {
   "sheet": [
+   "+ Actinomycin D (monoterapie)",
+   "- Actinomycin D (single-agent)",
    "+ Puls la 14 zile, maximum 2 mg · ⚠ Doza finală de Actinomycin D (2.5 mg) depășește doza maximă de 2 mg din RCP · fără verificare de doză maximă în aplicație",
    "+ \t1.25 mg/m²\t2.5 mg\tBolus\tBolus i.v.\t☐\t…… / ……",
    "- Pulse dose every 2 weeks · fără verificare de doză maximă în aplicație",
-   "- \t1.25 mg/m²\t2.5 mg\tNaCl 0,9%\tBolus i.v.\t☐\t…… / ……"
+   "- \t1.25 mg/m²\t2.5 mg\tNaCl 0,9%\tBolus i.v.\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Actinomycin D (monoterapie) · Ciclul 1",
+   "- Generat 04.12.2026, 09:00:00 · Actinomycin D (single-agent) · Ciclul 1"
   ],
   "word": [
+   "+ Actinomycin D (monoterapie)      Ciclul 1 din 10",
+   "- Actinomycin D (single-agent)      Ciclul 1 din 10",
    "+ Puls la 14 zile, maximum 2 mg · ⚠ Doza finală de Actinomycin D (2.5 mg) depășește doza maximă de 2 mg din RCP · fără verificare de doză maximă în aplicație",
    "- Pulse dose every 2 weeks · fără verificare de doză maximă în aplicație",
    "+ Bolus",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Actinomycin D (monoterapie) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Actinomycin D (single-agent) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
-   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"Bolus\""
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"Bolus\"",
+   ".regimenName: \"Actinomycin D (single-agent)\" → \"Actinomycin D (monoterapie)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-actinomycin-d-monoterapie--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -3765,21 +3956,32 @@
  },
  "nccn-ovarian-003": {
   "sheet": [
+   "+ Niraparib (întreținere)",
+   "- Niraparib maintenance",
    "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150 000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
    "+ \t200 mg\t200 mg\t–\t–\t☐\t…… / ……",
    "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație",
-   "- \t200 mg\t200 mg\tNaCl 0,9%\t–\t☐\t…… / ……"
+   "- \t200 mg\t200 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Niraparib (întreținere) · Ciclul 1",
+   "- Generat 04.12.2026, 09:00:00 · Niraparib maintenance · Ciclul 1"
   ],
   "word": [
+   "+ Niraparib (întreținere)      Ciclul 1 din 36",
+   "- Niraparib maintenance      Ciclul 1 din 36",
    "+ Linia întâi: 200 mg/zi; 300 mg/zi dacă ≥ 77 kg și trombocite ≥ 150 000/µL. Recidivă: 300 mg/zi (RCP Zejula) · fără verificare de doză maximă în aplicație",
    "- Dose based on baseline weight/platelet count · fără verificare de doză maximă în aplicație",
    "+ –",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Niraparib (întreținere) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Niraparib maintenance · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
-   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\""
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".regimenName: \"Niraparib maintenance\" → \"Niraparib (întreținere)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-niraparib-intretinere--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -4000,22 +4202,33 @@
  },
  "nccn-gu-002": {
   "sheet": [
+   "+ Avelumab (întreținere)",
+   "- Avelumab maintenance",
    "+ \t800 mg\t800 mg\tNaCl 0,9% ___ mL\t60 min\t☐\t…… / ……",
    "- fără verificare de doză maximă în aplicație",
-   "- \t10 mg/kg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……"
+   "- \t10 mg/kg\t800 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Avelumab (întreținere) · Ciclul 1 · Următorul ciclu 18.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Avelumab maintenance · Ciclul 1 · Următorul ciclu 18.12.2026"
   ],
   "word": [
+   "+ Avelumab (întreținere)      Ciclul 1",
+   "- Avelumab maintenance      Ciclul 1",
    "+ 800 mg",
    "- fără verificare de doză maximă în aplicație",
    "- 10 mg/kg",
    "+ NaCl 0,9% ___ mL",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Avelumab (întreținere) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Avelumab maintenance · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.schemeDose: \"10 mg/kg\" → \"800 mg\"",
-   ".drugs.0.volumePending: undefined → true"
+   ".drugs.0.volumePending: undefined → true",
+   ".regimenName: \"Avelumab maintenance\" → \"Avelumab (întreținere)\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-avelumab-intretinere--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -5891,6 +6104,8 @@
  },
  "gi-colorectal-019": {
   "sheet": [
+   "+ FOLFIRINOX modificat",
+   "- Modified FOLFIRINOX",
    "+ \t85 mg/m²\t168.3 mg\tGlucoză 5% 500 mL\t2 ore\t☐\t…… / ……",
    "- \t85 mg/m²\t168.3 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
    "+ \t150 mg/m²\t297 mg\tNaCl 0,9% 500 mL\t90 min\t☐\t…… / ……",
@@ -5898,9 +6113,13 @@
    "+ \t400 mg/m²\t792 mg\tNaCl 0,9% 250 mL\t2 ore\t☐\t…… / ……",
    "- \t400 mg/m²\t792 mg\tNaCl 0,9%\t2 ore\t☐\t…… / ……",
    "+ \t2400 mg/m²\t4752 mg\tPompă elastomerică\t46 h (doza totală, pompă elastomerică)\t☐\t…… / ……",
-   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……"
+   "- \t2400 mg/m²\t4752 mg\tNaCl 0,9%\t46 h\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · FOLFIRINOX modificat · Ciclul 1 · Următorul ciclu 18.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Modified FOLFIRINOX · Ciclul 1 · Următorul ciclu 18.12.2026"
   ],
   "word": [
+   "+ FOLFIRINOX modificat      Ciclul 1 din 12",
+   "- Modified FOLFIRINOX      Ciclul 1 din 12",
    "+ Glucoză 5% 500 mL",
    "- NaCl 0,9%",
    "+ NaCl 0,9% 500 mL",
@@ -5910,7 +6129,9 @@
    "+ Pompă elastomerică",
    "+ 46 h (doza totală, pompă elastomerică)",
    "- NaCl 0,9%",
-   "- 46 h"
+   "- 46 h",
+   "+ Generat 04.12.2026 · FOLFIRINOX modificat · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Modified FOLFIRINOX · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"D5W\"",
@@ -5918,9 +6139,12 @@
    ".drugs.1.volume: undefined → 500",
    ".drugs.2.volume: undefined → 250",
    ".drugs.3.duration: \"46 h\" → \"46 h (doza totală, pompă elastomerică)\"",
-   ".drugs.3.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\""
+   ".drugs.3.solvent: \"Normal Saline 0.9%\" → \"Pompă elastomerică\"",
+   ".regimenName: \"Modified FOLFIRINOX\" → \"FOLFIRINOX modificat\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-folfirinox-modificat-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -6983,29 +7207,29 @@
  },
  "gi-colorectal-055": {
   "sheet": [
-   "+ Toripalimab 240 mg (q21d)",
+   "+ Toripalimab 240 mg (la 21 de zile)",
    "- Toripalimab",
    "+ \t240 mg\t240 mg\tNaCl 0,9% ___ mL\t60 min\t☐\t…… / ……",
    "- fără verificare de doză maximă în aplicație",
    "- \t240 mg\t240 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "+ Generat 04.12.2026, 09:00:00 · Toripalimab 240 mg (q21d) · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "+ Generat 04.12.2026, 09:00:00 · Toripalimab 240 mg (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
    "- Generat 04.12.2026, 09:00:00 · Toripalimab · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
-   "+ Toripalimab 240 mg (q21d)      Ciclul 1",
+   "+ Toripalimab 240 mg (la 21 de zile)      Ciclul 1",
    "- Toripalimab      Ciclul 1",
    "- fără verificare de doză maximă în aplicație",
    "+ NaCl 0,9% ___ mL",
    "- NaCl 0,9%",
-   "+ Generat 04.12.2026 · Toripalimab 240 mg (q21d) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "+ Generat 04.12.2026 · Toripalimab 240 mg (la 21 de zile) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
    "- Generat 04.12.2026 · Toripalimab · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.volumePending: undefined → true",
-   ".regimenName: \"Toripalimab\" → \"Toripalimab 240 mg (q21d)\""
+   ".regimenName: \"Toripalimab\" → \"Toripalimab 240 mg (la 21 de zile)\""
   ],
   "fileName": [
-   "fisa-tratament-1960515400004-toripalimab-240-mg-q21d--ciclul1-2026-12-04.docx"
+   "fisa-tratament-1960515400004-toripalimab-240-mg-la-21-de-zile--ciclul1-2026-12-04.docx"
   ],
   "extraSheets": [],
   "extraWord": [],
@@ -7266,6 +7490,146 @@
    ".drugs.1.volume: undefined → 100"
   ],
   "fileName": [],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "breast-olaparib-brca": {
+  "sheet": [
+   "+ Olaparib (cu mutație BRCA)",
+   "- Olaparib (BRCA-mutated)",
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Olaparib (cu mutație BRCA) · Ciclul 1 · Următorul ciclu 01.01.2027",
+   "- Generat 04.12.2026, 09:00:00 · Olaparib (BRCA-mutated) · Ciclul 1 · Următorul ciclu 01.01.2027"
+  ],
+  "word": [
+   "+ Olaparib (cu mutație BRCA)      Ciclul 1",
+   "- Olaparib (BRCA-mutated)      Ciclul 1",
+   "+ –",
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Olaparib (cu mutație BRCA) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Olaparib (BRCA-mutated) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".regimenName: \"Olaparib (BRCA-mutated)\" → \"Olaparib (cu mutație BRCA)\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400004-olaparib-cu-mutatie-brca--ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00455h": {
+  "sheet": [
+   "+ Pembrolizumab 200 mg monoterapie",
+   "- Pembrolizumab 200 mg monotherapy",
+   "+ \t200 mg\t200 mg\tNaCl 0,9% 100 mL\t30 de minute\t☐\t…… / ……",
+   "- \t200 mg\t200 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Pembrolizumab 200 mg monoterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Pembrolizumab 200 mg monotherapy · Ciclul 1 · Următorul ciclu 25.12.2026"
+  ],
+  "word": [
+   "+ Pembrolizumab 200 mg monoterapie      Ciclul 1 din 35",
+   "- Pembrolizumab 200 mg monotherapy      Ciclul 1 din 35",
+   "+ NaCl 0,9% 100 mL",
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Pembrolizumab 200 mg monoterapie · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Pembrolizumab 200 mg monotherapy · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.volume: undefined → 100",
+   ".regimenName: \"Pembrolizumab 200 mg monotherapy\" → \"Pembrolizumab 200 mg monoterapie\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400004-pembrolizumab-200-mg-monoterapie-ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "00558h": {
+  "sheet": [
+   "+ Pembrolizumab 400 mg monoterapie",
+   "- Pembrolizumab 400 mg monotherapy",
+   "+ \t400 mg\t400 mg\tNaCl 0,9% 100 mL\t30 de minute\t☐\t…… / ……",
+   "- \t400 mg\t400 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Pembrolizumab 400 mg monoterapie · Ciclul 1 · Următorul ciclu 15.01.2027",
+   "- Generat 04.12.2026, 09:00:00 · Pembrolizumab 400 mg monotherapy · Ciclul 1 · Următorul ciclu 15.01.2027"
+  ],
+  "word": [
+   "+ Pembrolizumab 400 mg monoterapie      Ciclul 1 din 18",
+   "- Pembrolizumab 400 mg monotherapy      Ciclul 1 din 18",
+   "+ NaCl 0,9% 100 mL",
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Pembrolizumab 400 mg monoterapie · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Pembrolizumab 400 mg monotherapy · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.volume: undefined → 100",
+   ".regimenName: \"Pembrolizumab 400 mg monotherapy\" → \"Pembrolizumab 400 mg monoterapie\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400004-pembrolizumab-400-mg-monoterapie-ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-ovarian-002": {
+  "sheet": [
+   "+ Olaparib (întreținere)",
+   "- Olaparib maintenance",
+   "+ \t300 mg\t300 mg\t–\t–\t☐\t…… / ……",
+   "- \t300 mg\t300 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Olaparib (întreținere) · Ciclul 1",
+   "- Generat 04.12.2026, 09:00:00 · Olaparib maintenance · Ciclul 1"
+  ],
+  "word": [
+   "+ Olaparib (întreținere)      Ciclul 1 din 24",
+   "- Olaparib maintenance      Ciclul 1 din 24",
+   "+ –",
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Olaparib (întreținere) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Olaparib maintenance · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".regimenName: \"Olaparib maintenance\" → \"Olaparib (întreținere)\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400004-olaparib-intretinere--ciclul1-2026-12-04.docx"
+  ],
+  "extraSheets": [],
+  "extraWord": [],
+  "extraRecords": []
+ },
+ "nccn-ovarian-005": {
+  "sheet": [
+   "+ Rucaparib (întreținere)",
+   "- Rucaparib maintenance",
+   "+ \t600 mg\t600 mg\t–\t–\t☐\t…… / ……",
+   "- \t600 mg\t600 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Rucaparib (întreținere) · Ciclul 1",
+   "- Generat 04.12.2026, 09:00:00 · Rucaparib maintenance · Ciclul 1"
+  ],
+  "word": [
+   "+ Rucaparib (întreținere)      Ciclul 1",
+   "- Rucaparib maintenance      Ciclul 1",
+   "+ –",
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Rucaparib (întreținere) · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Rucaparib maintenance · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
+  ],
+  "record": [
+   ".drugs.0.solvent: \"Normal Saline 0.9%\" → \"\"",
+   ".regimenName: \"Rucaparib maintenance\" → \"Rucaparib (întreținere)\""
+  ],
+  "fileName": [
+   "fisa-tratament-1960515400004-rucaparib-intretinere--ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []

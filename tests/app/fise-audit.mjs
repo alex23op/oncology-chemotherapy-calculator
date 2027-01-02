@@ -161,7 +161,7 @@ if (!ONLY) {
     return Number(pe[2]) !== n || Math.abs(pe[1] * n - pe[3]) > 0.01 || !/\/zi$/.test(m[2]) || !!pe[4] !== /Pompă/.test(m[4]) || (!!pe[4] && !new RegExp(`${n} zile|${24 * n} de ore`).test(m[5]));
   }).map(([k, m]) => `${k}: ${m.slice(1, 6).join(" | ")}`);
   check(`doza pe zi, pe administrare sau totală, la toate cele ${zile.length} rânduri pe mai multe zile (B-06)`, zile.length > 50 && gresite.length === 0, gresite.slice(0, 8));
-  const engleza = toate.filter(([, f]) => /\b(weekly|dose-dense|days?)\b/i.test(f.text)).map(([k]) => k);
+  const engleza = toate.filter(([, f]) => /\b(weekly|days?|monotherapy|maintenance|with|after|cycles?|chemotherapy|radiotherapy|induction|q\d+d)\b/i.test(f.text)).map(([k]) => k);
   defect("B-20", engleza.length === 0, engleza.length > 0, engleza.slice(0, 5));
 }
 

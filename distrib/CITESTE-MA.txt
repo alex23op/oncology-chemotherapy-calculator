@@ -52,6 +52,14 @@ Aplicația a fost rescrisă pentru a putea fi verificată și întreținută. Ec
 aceiași. Datele existente (pacienți, fișe, programări, fișierul de date, copiile) se deschid fără
 nicio pregătire. Schimbările pe care le vedeți:
 
+Interfața și fișa (02.01.2027)
+- „Date pacient” are câmpul „Diagnostic (opțional)”, care apare pe fișă. Numărul F.O. nu este obligatoriu.
+- Dacă fișa nu se poate genera, lângă buton scrie ce lipsește.
+- După tipărire, răspundeți la „S-a tipărit fișa?”. La „Nu”, datele rămân și puteți tipări din nou.
+- Dacă data tratamentului este în trecut, chiar și ieri, aplicația întreabă dacă este corectă.
+- Numele schemelor sunt în română. Căutarea găsește și numele vechi („weekly”, „maintenance”).
+- Fișa din Word se poate modifica: verificați-o cu fișa din aplicație.
+
 Limitele de doză (01.01.2027)
 - FOLFOXIRI: 5-FU 3200 mg/m² nu mai dă avertisment. La celelalte scheme limita perfuziei rămâne 2600 mg/m².
 - Doxorubicina: limita cumulativă rămâne 550 mg/m². De la 400 mg/m² aplicația amintește că, la pacienții cu risc

@@ -447,9 +447,9 @@
  },
  "00314a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-cisplatin-5-fu-28d--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cisplatin-5-fu-la-28-de-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Cisplatin + 5-FU (28d)",
+   "Calcul Doze - Cisplatin + 5-FU (la 28 de zile)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -494,7 +494,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cisplatin + 5-FU (28d)",
+    "Cisplatin + 5-FU (la 28 de zile)",
     "CICLUL",
     "1",
     "din 6",
@@ -530,7 +530,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cisplatin + 5-FU (28d) · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Cisplatin + 5-FU (la 28 de zile) · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -538,9 +538,9 @@
  },
  "00315a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-tcf-induction-docetaxel-cisplatin-5-fu-rt-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-inductie-tcf-docetaxel-cisplatin-5-fu-rt-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT",
+   "Calcul Doze - Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -600,7 +600,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT",
+    "Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT",
     "CICLUL",
     "1",
     "din 3",
@@ -637,7 +637,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -645,9 +645,9 @@
  },
  "00323a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-tcf-induction-cisplatin-100-mg-m-tax-324-rt-carboplatin-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-inductie-tcf-cisplatin-100-mg-m-tax-324-rt-carboplatin-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - TCF Induction, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin",
+   "Calcul Doze - Inducție TCF, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -707,7 +707,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "TCF Induction, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin",
+    "Inducție TCF, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin",
     "CICLUL",
     "1",
     "din 3",
@@ -744,7 +744,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · TCF Induction, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Inducție TCF, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -752,9 +752,9 @@
  },
  "00332a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-carboplatin-auc1-5-weekly-rt-7-cycles--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-carboplatin-auc1-5-saptamanal-rt-7-cicluri--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Carboplatin AUC1.5 weekly + RT (7 cycles)",
+   "Calcul Doze - Carboplatin AUC1.5 săptămânal + RT (7 cicluri)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -784,7 +784,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Carboplatin AUC1.5 weekly + RT (7 cycles)",
+    "Carboplatin AUC1.5 săptămânal + RT (7 cicluri)",
     "CICLUL",
     "1",
     "din 7",
@@ -813,7 +813,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Carboplatin AUC1.5 weekly + RT (7 cycles) · Ciclul 1 · Următorul ciclu 11.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Carboplatin AUC1.5 săptămânal + RT (7 cicluri) · Ciclul 1 · Următorul ciclu 11.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -821,9 +821,9 @@
  },
  "00385c / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-cisplatin-40-mg-m-weekly-rt-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cisplatin-40-mg-m-saptamanal-rt-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Cisplatin 40 mg/m² weekly + RT",
+   "Calcul Doze - Cisplatin 40 mg/m² săptămânal + RT",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -852,7 +852,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cisplatin 40 mg/m² weekly + RT",
+    "Cisplatin 40 mg/m² săptămânal + RT",
     "CICLUL",
     "1",
     "din 7",
@@ -881,7 +881,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cisplatin 40 mg/m² weekly + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cisplatin 40 mg/m² săptămânal + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -959,9 +959,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-cetuximab-cisplatin-100-mg-m-5-fu-1000-mg-m-day-21d--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cetuximab-cisplatin-100-mg-m-5-fu-1000-mg-m-zi-la-21-de-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
+   "Calcul Doze - Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile)",
    "Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -1034,7 +1034,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
+    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -1070,13 +1070,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8",
+    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -1100,13 +1100,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15",
+    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -1130,7 +1130,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -1140,9 +1140,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-cetuximab-cisplatin-100-mg-m-5-fu-1000-mg-m-day-21d--ciclul7-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cetuximab-cisplatin-100-mg-m-5-fu-1000-mg-m-zi-la-21-de-zile--ciclul7-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
+   "Calcul Doze - Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile)",
    "Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -1180,7 +1180,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7)",
+    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7)",
     "CICLUL",
     "7",
     "DATE PACIENT",
@@ -1207,13 +1207,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 7 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 7 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7) · Ziua 8",
+    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7) · Ziua 8",
     "CICLUL",
     "7",
     "DATE PACIENT",
@@ -1237,13 +1237,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 7 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 7 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7) · Ziua 15",
+    "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7) · Ziua 15",
     "CICLUL",
     "7",
     "DATE PACIENT",
@@ -1267,7 +1267,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d) · Ciclul 7 · Ziua 15 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 7 · Ziua 15 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -1277,9 +1277,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-cetuximab-carboplatin-auc5-5-fu-1000-mg-m-day-21d--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cetuximab-carboplatin-auc5-5-fu-1000-mg-m-zi-la-21-de-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
+   "Calcul Doze - Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile)",
    "Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -1353,7 +1353,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
+    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -1389,13 +1389,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8",
+    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 8",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -1419,13 +1419,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15",
+    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 1 din 2: Chimioterapie + cetuximab (ciclurile 1–6) · Ziua 15",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -1449,7 +1449,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -1459,9 +1459,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-cetuximab-carboplatin-auc5-5-fu-1000-mg-m-day-21d--ciclul7-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cetuximab-carboplatin-auc5-5-fu-1000-mg-m-zi-la-21-de-zile--ciclul7-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
+   "Calcul Doze - Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile)",
    "Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -1499,7 +1499,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7)",
+    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7)",
     "CICLUL",
     "7",
     "DATE PACIENT",
@@ -1526,13 +1526,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 7 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 7 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7) · Ziua 8",
+    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7) · Ziua 8",
     "CICLUL",
     "7",
     "DATE PACIENT",
@@ -1556,13 +1556,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 7 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 7 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7) · Ziua 15",
+    "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Faza 2 din 2: Întreținere: cetuximab săptămânal (din ciclul 7) · Ziua 15",
     "CICLUL",
     "7",
     "DATE PACIENT",
@@ -1586,7 +1586,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d) · Ciclul 7 · Ziua 15 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile) · Ciclul 7 · Ziua 15 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -1594,9 +1594,9 @@
  },
  "00419a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-carboplatin-auc2-weekly-rt-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-carboplatin-auc2-saptamanal-rt-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Carboplatin AUC2 weekly + RT",
+   "Calcul Doze - Carboplatin AUC2 săptămânal + RT",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -1626,7 +1626,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Carboplatin AUC2 weekly + RT",
+    "Carboplatin AUC2 săptămânal + RT",
     "CICLUL",
     "1",
     "din 6",
@@ -1655,7 +1655,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Carboplatin AUC2 weekly + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Carboplatin AUC2 săptămânal + RT · Ciclul 1 · Următorul ciclu 11.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -1663,9 +1663,9 @@
  },
  "00455h / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-200-mg-monotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-200-mg-monoterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab 200 mg monotherapy",
+   "Calcul Doze - Pembrolizumab 200 mg monoterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -1694,7 +1694,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab 200 mg monotherapy",
+    "Pembrolizumab 200 mg monoterapie",
     "CICLUL",
     "1",
     "din 35",
@@ -1723,7 +1723,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab 200 mg monotherapy · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab 200 mg monoterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -1733,9 +1733,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-gemcitabine-1250-mg-m-monotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-gemcitabine-1250-mg-m-monoterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Gemcitabine 1250 mg/m² monotherapy",
+   "Calcul Doze - Gemcitabine 1250 mg/m² monoterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -1768,7 +1768,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Gemcitabine 1250 mg/m² monotherapy",
+    "Gemcitabine 1250 mg/m² monoterapie",
     "CICLUL",
     "1",
     "din 6",
@@ -1796,13 +1796,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Gemcitabine 1250 mg/m² monotherapy · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Gemcitabine 1250 mg/m² monoterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Gemcitabine 1250 mg/m² monotherapy · Ziua 8",
+    "Gemcitabine 1250 mg/m² monoterapie · Ziua 8",
     "CICLUL",
     "1",
     "din 6",
@@ -1827,7 +1827,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Gemcitabine 1250 mg/m² monotherapy · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Gemcitabine 1250 mg/m² monoterapie · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -1837,9 +1837,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-gemcitabine-cisplatin-80-mg-m-21d--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-gemcitabine-cisplatin-80-mg-m-la-21-de-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Gemcitabine + Cisplatin 80 mg/m² (21d)",
+   "Calcul Doze - Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -1888,7 +1888,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Gemcitabine + Cisplatin 80 mg/m² (21d)",
+    "Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile)",
     "CICLUL",
     "1",
     "din 6",
@@ -1920,13 +1920,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Gemcitabine + Cisplatin 80 mg/m² (21d) · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Gemcitabine + Cisplatin 80 mg/m² (21d) · Ziua 8",
+    "Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ziua 8",
     "CICLUL",
     "1",
     "din 6",
@@ -1951,7 +1951,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Gemcitabine + Cisplatin 80 mg/m² (21d) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -1959,9 +1959,9 @@
  },
  "00552a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-carboplatin-auc5-5-fu-1000-mg-m-day-28d--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-carboplatin-auc5-5-fu-1000-mg-m-zi-la-28-de-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)",
+   "Calcul Doze - Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -2006,7 +2006,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)",
+    "Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile)",
     "CICLUL",
     "1",
     "din 3",
@@ -2040,7 +2040,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d) · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile) · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -2048,9 +2048,9 @@
  },
  "00558h / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-400-mg-monotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-400-mg-monoterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab 400 mg monotherapy",
+   "Calcul Doze - Pembrolizumab 400 mg monoterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -2079,7 +2079,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab 400 mg monotherapy",
+    "Pembrolizumab 400 mg monoterapie",
     "CICLUL",
     "1",
     "din 18",
@@ -2108,7 +2108,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab 400 mg monotherapy · Ciclul 1 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab 400 mg monoterapie · Ciclul 1 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -2116,9 +2116,9 @@
  },
  "00589a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-carboplatin-70-mg-m-5-fu-600-mg-m-with-rt-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-carboplatin-70-mg-m-5-fu-600-mg-m-cu-rt-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT",
+   "Calcul Doze - Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -2163,7 +2163,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT",
+    "Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT",
     "CICLUL",
     "1",
     "din 3",
@@ -2199,7 +2199,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -2207,9 +2207,9 @@
  },
  "00591a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-carboplatin-auc4-5-fu-600-mg-m-with-rt-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-carboplatin-auc4-5-fu-600-mg-m-cu-rt-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Carboplatin AUC4 + 5-FU 600 mg/m² with RT",
+   "Calcul Doze - Carboplatin AUC4 + 5-FU 600 mg/m² cu RT",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -2254,7 +2254,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Carboplatin AUC4 + 5-FU 600 mg/m² with RT",
+    "Carboplatin AUC4 + 5-FU 600 mg/m² cu RT",
     "CICLUL",
     "1",
     "din 3",
@@ -2288,7 +2288,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Carboplatin AUC4 + 5-FU 600 mg/m² with RT · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Carboplatin AUC4 + 5-FU 600 mg/m² cu RT · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -2296,9 +2296,9 @@
  },
  "00615a / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-cisplatin-monotherapy-q21d-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cisplatin-monoterapie-la-21-de-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Cisplatin monotherapy q21d",
+   "Calcul Doze - Cisplatin monoterapie (la 21 de zile)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -2327,7 +2327,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cisplatin monotherapy q21d",
+    "Cisplatin monoterapie (la 21 de zile)",
     "CICLUL",
     "1",
     "din 6",
@@ -2356,7 +2356,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cisplatin monotherapy q21d · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cisplatin monoterapie (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -2364,9 +2364,9 @@
  },
  "00615a-cap / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-cap-cyclophosphamide-doxorubicin-cisplatin-q21d-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cap-cyclophosphamide-doxorubicin-cisplatin-la-21-de-zile-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - CAP (Cyclophosphamide + Doxorubicin + Cisplatin) q21d",
+   "Calcul Doze - CAP (Cyclophosphamide + Doxorubicin + Cisplatin), la 21 de zile",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -2431,7 +2431,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "CAP (Cyclophosphamide + Doxorubicin + Cisplatin) q21d",
+    "CAP (Cyclophosphamide + Doxorubicin + Cisplatin), la 21 de zile",
     "CICLUL",
     "1",
     "din 6",
@@ -2466,7 +2466,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · CAP (Cyclophosphamide + Doxorubicin + Cisplatin) q21d · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · CAP (Cyclophosphamide + Doxorubicin + Cisplatin), la 21 de zile · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -2654,9 +2654,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-paclitaxel-d1-8-15-cetuximab-d1-15-28d--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-paclitaxel-zilele-1-8-15-cetuximab-zilele-1-15-la-28-de-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
+   "Calcul Doze - Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -2713,7 +2713,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
+    "Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -2744,13 +2744,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 8",
+    "Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ziua 8",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -2775,13 +2775,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ziua 15",
+    "Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ziua 15",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -2809,7 +2809,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Paclitaxel d1,8,15 + Cetuximab d1,15 (28d) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -4308,9 +4308,9 @@
  },
  "breast-kn522-neoadj / ac / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chemotherapy-tnbc-keynote-522--ciclul5-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chimioterapie-tnbc-keynote-522--ciclul5-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522)",
+   "Calcul Doze - Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522)",
    "Faza 2 din 3: Înainte de operație: pembrolizumab + AC (ciclurile 5–8)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -4376,7 +4376,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Faza 2 din 3: Înainte de operație: pembrolizumab + AC (ciclurile 5–8)",
+    "Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Faza 2 din 3: Înainte de operație: pembrolizumab + AC (ciclurile 5–8)",
     "CICLUL",
     "5",
     "din 17",
@@ -4412,7 +4412,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Ciclul 5 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Ciclul 5 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -4420,9 +4420,9 @@
  },
  "breast-kn522-neoadj / adjuvant / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chemotherapy-tnbc-keynote-522--ciclul9-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chimioterapie-tnbc-keynote-522--ciclul9-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522)",
+   "Calcul Doze - Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522)",
    "Faza 3 din 3: După operație: pembrolizumab singur (ciclurile 9–17)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -4452,7 +4452,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Faza 3 din 3: După operație: pembrolizumab singur (ciclurile 9–17)",
+    "Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Faza 3 din 3: După operație: pembrolizumab singur (ciclurile 9–17)",
     "CICLUL",
     "9",
     "din 17",
@@ -4481,7 +4481,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Ciclul 9 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Ciclul 9 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -4491,9 +4491,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chemotherapy-tnbc-keynote-522--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chimioterapie-tnbc-keynote-522--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522)",
+   "Calcul Doze - Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522)",
    "Faza 1 din 3: Înainte de operație: pembrolizumab + carboplatină + paclitaxel (ciclurile 1–4)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -4564,7 +4564,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Faza 1 din 3: Înainte de operație: pembrolizumab + carboplatină + paclitaxel (ciclurile 1–4)",
+    "Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Faza 1 din 3: Înainte de operație: pembrolizumab + carboplatină + paclitaxel (ciclurile 1–4)",
     "CICLUL",
     "1",
     "din 17",
@@ -4601,13 +4601,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Faza 1 din 3: Înainte de operație: pembrolizumab + carboplatină + paclitaxel (ciclurile 1–4) · Ziua 8",
+    "Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Faza 1 din 3: Înainte de operație: pembrolizumab + carboplatină + paclitaxel (ciclurile 1–4) · Ziua 8",
     "CICLUL",
     "1",
     "din 17",
@@ -4633,13 +4633,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Faza 1 din 3: Înainte de operație: pembrolizumab + carboplatină + paclitaxel (ciclurile 1–4) · Ziua 15",
+    "Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Faza 1 din 3: Înainte de operație: pembrolizumab + carboplatină + paclitaxel (ciclurile 1–4) · Ziua 15",
     "CICLUL",
     "1",
     "din 17",
@@ -4665,7 +4665,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522) · Ciclul 1 · Ziua 15 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -4673,9 +4673,9 @@
  },
  "breast-olaparib-brca / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-olaparib-brca-mutated--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-olaparib-cu-mutatie-brca--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Olaparib (BRCA-mutated)",
+   "Calcul Doze - Olaparib (cu mutație BRCA)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -4701,7 +4701,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Olaparib (BRCA-mutated)",
+    "Olaparib (cu mutație BRCA)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -4729,7 +4729,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Olaparib (BRCA-mutated) · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Olaparib (cu mutație BRCA) · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -4940,9 +4940,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chemotherapy-tnbc--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chimioterapie-tnbc--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab + Chemotherapy (TNBC)",
+   "Calcul Doze - Pembrolizumab + chimioterapie (TNBC)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -5008,7 +5008,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy (TNBC)",
+    "Pembrolizumab + chimioterapie (TNBC)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -5040,13 +5040,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy (TNBC) · Ziua 8",
+    "Pembrolizumab + chimioterapie (TNBC) · Ziua 8",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -5071,13 +5071,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy (TNBC) · Ziua 15",
+    "Pembrolizumab + chimioterapie (TNBC) · Ziua 15",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -5102,7 +5102,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy (TNBC) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie (TNBC) · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -6543,9 +6543,9 @@
   "intrebari": [
    "Doza finală depășește limita din aplicație pentru: Dactinomicină. Generezi totuși fișa?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-actinomycin-d-single-agent--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-actinomycin-d-monoterapie--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Actinomycin D (single-agent)",
+   "Calcul Doze - Actinomycin D (monoterapie)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -6574,7 +6574,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Actinomycin D (single-agent)",
+    "Actinomycin D (monoterapie)",
     "CICLUL",
     "1",
     "din 10",
@@ -6603,7 +6603,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Actinomycin D (single-agent) · Ciclul 1",
+    "Generat 04.12.2026, 09:00:00 · Actinomycin D (monoterapie) · Ciclul 1",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -8320,9 +8320,9 @@
  },
  "esmo-ovarian-004 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chemotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-chimioterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab + Chemotherapy",
+   "Calcul Doze - Pembrolizumab + chimioterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -8384,7 +8384,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Chemotherapy",
+    "Pembrolizumab + chimioterapie",
     "CICLUL",
     "1",
     "din 6",
@@ -8421,7 +8421,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -13585,9 +13585,9 @@
  },
  "gi-colorectal-019 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-modified-folfirinox-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-folfirinox-modificat-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Modified FOLFIRINOX",
+   "Calcul Doze - FOLFIRINOX modificat",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -13667,7 +13667,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Modified FOLFIRINOX",
+    "FOLFIRINOX modificat",
     "CICLUL",
     "1",
     "din 12",
@@ -13710,7 +13710,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Modified FOLFIRINOX · Ciclul 1 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · FOLFIRINOX modificat · Ciclul 1 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -17317,9 +17317,9 @@
  },
  "gi-colorectal-055 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-toripalimab-240-mg-q21d--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-toripalimab-240-mg-la-21-de-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Toripalimab 240 mg (q21d)",
+   "Calcul Doze - Toripalimab 240 mg (la 21 de zile)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -17349,7 +17349,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Toripalimab 240 mg (q21d)",
+    "Toripalimab 240 mg (la 21 de zile)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -17377,7 +17377,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Toripalimab 240 mg (q21d) · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Toripalimab 240 mg (la 21 de zile) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -18556,7 +18556,7 @@
  },
  "gi-colorectal-nivo-ipi-2l / inductie / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-nivolumab-3-mg-kg-ipilimumab-dup-fluoropirimidin--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-nivolumab-3-mg-kg-ipilimumab-dupa-fluoropirimidina--ciclul1-2026-12-04.docx",
   "ecran": [
    "Calcul Doze - Nivolumab 3 mg/kg + Ipilimumab (după fluoropirimidină)",
    "Faza 1 din 2: Nivolumab 3 mg/kg + ipilimumab (ciclurile 1–4)",
@@ -18645,7 +18645,7 @@
  },
  "gi-colorectal-nivo-ipi-2l / intretinere / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-nivolumab-3-mg-kg-ipilimumab-dup-fluoropirimidin--ciclul5-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-nivolumab-3-mg-kg-ipilimumab-dupa-fluoropirimidina--ciclul5-2026-12-04.docx",
   "ecran": [
    "Calcul Doze - Nivolumab 3 mg/kg + Ipilimumab (după fluoropirimidină)",
    "Faza 2 din 2: Întreținere: nivolumab 240 mg (din ciclul 5)",
@@ -18713,9 +18713,9 @@
  },
  "gi-colorectal-toripalimab-q14d / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-toripalimab-3-mg-kg-q14d--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-toripalimab-3-mg-kg-la-14-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Toripalimab 3 mg/kg (q14d)",
+   "Calcul Doze - Toripalimab 3 mg/kg (la 14 zile)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -18745,7 +18745,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Toripalimab 3 mg/kg (q14d)",
+    "Toripalimab 3 mg/kg (la 14 zile)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -18773,7 +18773,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Toripalimab 3 mg/kg (q14d) · Ciclul 1 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Toripalimab 3 mg/kg (la 14 zile) · Ciclul 1 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -19613,9 +19613,9 @@
  },
  "gi-pancreas-mfolfirinox-adj / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-modified-folfirinox-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-folfirinox-modificat-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Modified FOLFIRINOX",
+   "Calcul Doze - FOLFIRINOX modificat",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -19695,7 +19695,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Modified FOLFIRINOX",
+    "FOLFIRINOX modificat",
     "CICLUL",
     "1",
     "din 12",
@@ -19737,7 +19737,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Modified FOLFIRINOX · Ciclul 1 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · FOLFIRINOX modificat · Ciclul 1 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -20805,9 +20805,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 2. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-dose-dense-mvac-14-days--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-dose-dense-mvac-la-14-zile--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Dose-Dense MVAC (14 days)",
+   "Calcul Doze - Dose-Dense MVAC (la 14 zile)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -20880,7 +20880,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Dose-Dense MVAC (14 days)",
+    "Dose-Dense MVAC (la 14 zile)",
     "CICLUL",
     "1",
     "din 6",
@@ -20908,13 +20908,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Dose-Dense MVAC (14 days) · Ciclul 1 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Dose-Dense MVAC (la 14 zile) · Ciclul 1 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Dose-Dense MVAC (14 days) · Ziua 2",
+    "Dose-Dense MVAC (la 14 zile) · Ziua 2",
     "CICLUL",
     "1",
     "din 6",
@@ -20947,7 +20947,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Dose-Dense MVAC (14 days) · Ciclul 1 · Ziua 2 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Dose-Dense MVAC (la 14 zile) · Ciclul 1 · Ziua 2 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -20955,9 +20955,9 @@
  },
  "gu-durvalumab-gc-periop / adjuvant / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-durvalumab-gemcitabine-cisplatin-perioperative--ciclul5-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-durvalumab-gemcitabine-cisplatin-perioperator--ciclul5-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Durvalumab + Gemcitabine + Cisplatin (Perioperative)",
+   "Calcul Doze - Durvalumab + Gemcitabine + Cisplatin (perioperator)",
    "Faza 2 din 2: Adjuvant, după cistectomie: durvalumab (ciclurile 5–12)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -20987,7 +20987,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Durvalumab + Gemcitabine + Cisplatin (Perioperative) · Faza 2 din 2: Adjuvant, după cistectomie: durvalumab (ciclurile 5–12)",
+    "Durvalumab + Gemcitabine + Cisplatin (perioperator) · Faza 2 din 2: Adjuvant, după cistectomie: durvalumab (ciclurile 5–12)",
     "CICLUL",
     "5",
     "din 12",
@@ -21016,7 +21016,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Durvalumab + Gemcitabine + Cisplatin (Perioperative) · Ciclul 5 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Durvalumab + Gemcitabine + Cisplatin (perioperator) · Ciclul 5 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -21026,9 +21026,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-durvalumab-gemcitabine-cisplatin-perioperative--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-durvalumab-gemcitabine-cisplatin-perioperator--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Durvalumab + Gemcitabine + Cisplatin (Perioperative)",
+   "Calcul Doze - Durvalumab + Gemcitabine + Cisplatin (perioperator)",
    "Faza 1 din 2: Neoadjuvant: durvalumab + gemcitabină + cisplatină (ciclurile 1–4)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -21094,7 +21094,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Durvalumab + Gemcitabine + Cisplatin (Perioperative) · Faza 1 din 2: Neoadjuvant: durvalumab + gemcitabină + cisplatină (ciclurile 1–4)",
+    "Durvalumab + Gemcitabine + Cisplatin (perioperator) · Faza 1 din 2: Neoadjuvant: durvalumab + gemcitabină + cisplatină (ciclurile 1–4)",
     "CICLUL",
     "1",
     "din 12",
@@ -21130,13 +21130,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Durvalumab + Gemcitabine + Cisplatin (Perioperative) · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Durvalumab + Gemcitabine + Cisplatin (perioperator) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Durvalumab + Gemcitabine + Cisplatin (Perioperative) · Faza 1 din 2: Neoadjuvant: durvalumab + gemcitabină + cisplatină (ciclurile 1–4) · Ziua 8",
+    "Durvalumab + Gemcitabine + Cisplatin (perioperator) · Faza 1 din 2: Neoadjuvant: durvalumab + gemcitabină + cisplatină (ciclurile 1–4) · Ziua 8",
     "CICLUL",
     "1",
     "din 12",
@@ -21161,7 +21161,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Durvalumab + Gemcitabine + Cisplatin (Perioperative) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Durvalumab + Gemcitabine + Cisplatin (perioperator) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -22531,9 +22531,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 3, ziua 5 și ziua 7. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-methotrexate-8-day-1-mg-kg--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-methotrexate-8-zile-1-mg-kg--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Methotrexate 8-day (1 mg/kg)",
+   "Calcul Doze - Methotrexate 8 zile (1 mg/kg)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -22583,7 +22583,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Methotrexate 8-day (1 mg/kg)",
+    "Methotrexate 8 zile (1 mg/kg)",
     "CICLUL",
     "1",
     "din 12",
@@ -22615,13 +22615,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (1 mg/kg) · Ciclul 1 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (1 mg/kg) · Ciclul 1 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Methotrexate 8-day (1 mg/kg) · Ziua 3",
+    "Methotrexate 8 zile (1 mg/kg) · Ziua 3",
     "CICLUL",
     "1",
     "din 12",
@@ -22646,13 +22646,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (1 mg/kg) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (1 mg/kg) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Methotrexate 8-day (1 mg/kg) · Ziua 5",
+    "Methotrexate 8 zile (1 mg/kg) · Ziua 5",
     "CICLUL",
     "1",
     "din 12",
@@ -22677,13 +22677,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (1 mg/kg) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (1 mg/kg) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Methotrexate 8-day (1 mg/kg) · Ziua 7",
+    "Methotrexate 8 zile (1 mg/kg) · Ziua 7",
     "CICLUL",
     "1",
     "din 12",
@@ -22708,7 +22708,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (1 mg/kg) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (1 mg/kg) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -23017,9 +23017,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8, ziua 15, ziua 22, ziua 29 și ziua 36. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-paclitaxel-weekly-keynote-b96--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-paclitaxel-saptamanal-keynote-b96--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96)",
+   "Calcul Doze - Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -23084,7 +23084,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96)",
+    "Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96)",
     "CICLUL",
     "1",
     "din 18",
@@ -23117,13 +23117,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ciclul 1 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ciclul 1 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ziua 8",
+    "Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ziua 8",
     "CICLUL",
     "1",
     "din 18",
@@ -23149,13 +23149,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ciclul 1 · Ziua 8 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ciclul 1 · Ziua 8 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ziua 15",
+    "Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ziua 15",
     "CICLUL",
     "1",
     "din 18",
@@ -23181,13 +23181,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ciclul 1 · Ziua 15 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ciclul 1 · Ziua 15 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ziua 22",
+    "Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ziua 22",
     "CICLUL",
     "1",
     "din 18",
@@ -23213,13 +23213,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ciclul 1 · Ziua 22 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ciclul 1 · Ziua 22 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ziua 29",
+    "Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ziua 29",
     "CICLUL",
     "1",
     "din 18",
@@ -23245,13 +23245,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ciclul 1 · Ziua 29 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ciclul 1 · Ziua 29 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ziua 36",
+    "Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ziua 36",
     "CICLUL",
     "1",
     "din 18",
@@ -23277,7 +23277,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96) · Ciclul 1 · Ziua 36 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96) · Ciclul 1 · Ziua 36 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -23287,9 +23287,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8, ziua 15, ziua 22, ziua 29 și ziua 36. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-paclitaxel-weekly-bevacizumab-keynote-b96--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-paclitaxel-saptamanal-bevacizumab-keynote-b96--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96)",
+   "Calcul Doze - Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -23378,7 +23378,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96)",
+    "Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96)",
     "CICLUL",
     "1",
     "din 18",
@@ -23414,13 +23414,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ziua 8",
+    "Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ziua 8",
     "CICLUL",
     "1",
     "din 18",
@@ -23446,13 +23446,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 8 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 8 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ziua 15",
+    "Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ziua 15",
     "CICLUL",
     "1",
     "din 18",
@@ -23481,13 +23481,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 15 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 15 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ziua 22",
+    "Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ziua 22",
     "CICLUL",
     "1",
     "din 18",
@@ -23513,13 +23513,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 22 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 22 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ziua 29",
+    "Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ziua 29",
     "CICLUL",
     "1",
     "din 18",
@@ -23548,13 +23548,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 29 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 29 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ziua 36",
+    "Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ziua 36",
     "CICLUL",
     "1",
     "din 18",
@@ -23580,7 +23580,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 36 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96) · Ciclul 1 · Ziua 36 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -23590,9 +23590,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-gemcitabine-1000-mg-m-cisplatin-80-mg-m-induction--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-gemcitabine-1000-mg-m-cisplatin-80-mg-m-inductie--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction)",
+   "Calcul Doze - Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (inducție)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -23641,7 +23641,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction)",
+    "Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (inducție)",
     "CICLUL",
     "1",
     "din 3",
@@ -23673,13 +23673,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction) · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (inducție) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction) · Ziua 8",
+    "Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (inducție) · Ziua 8",
     "CICLUL",
     "1",
     "din 3",
@@ -23704,7 +23704,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (inducție) · Ciclul 1 · Ziua 8 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -23712,9 +23712,9 @@
  },
  "hn-nivolumab-240 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-nivolumab-240-mg-monotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-nivolumab-240-mg-monoterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Nivolumab 240 mg monotherapy",
+   "Calcul Doze - Nivolumab 240 mg monoterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -23743,7 +23743,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Nivolumab 240 mg monotherapy",
+    "Nivolumab 240 mg monoterapie",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -23771,7 +23771,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Nivolumab 240 mg monotherapy · Ciclul 1 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Nivolumab 240 mg monoterapie · Ciclul 1 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -23779,9 +23779,9 @@
  },
  "hn-nivolumab-480 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-nivolumab-480-mg-monotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-nivolumab-480-mg-monoterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Nivolumab 480 mg monotherapy",
+   "Calcul Doze - Nivolumab 480 mg monoterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -23810,7 +23810,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Nivolumab 480 mg monotherapy",
+    "Nivolumab 480 mg monoterapie",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -23838,7 +23838,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Nivolumab 480 mg monotherapy · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Nivolumab 480 mg monoterapie · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -23846,9 +23846,9 @@
  },
  "hn-pembro-periop / adjuvant-rt / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-perioperative-cisplatin-rt-ciclul3-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-perioperator-cisplatin-rt-ciclul3-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab (Perioperative) ± Cisplatin + RT",
+   "Calcul Doze - Pembrolizumab (perioperator) ± Cisplatin + RT",
    "Faza 2 din 3: Adjuvant: pembrolizumab + radioterapie ± cisplatină (ciclurile 3–5)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -23894,7 +23894,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab (Perioperative) ± Cisplatin + RT · Faza 2 din 3: Adjuvant: pembrolizumab + radioterapie ± cisplatină (ciclurile 3–5)",
+    "Pembrolizumab (perioperator) ± Cisplatin + RT · Faza 2 din 3: Adjuvant: pembrolizumab + radioterapie ± cisplatină (ciclurile 3–5)",
     "CICLUL",
     "3",
     "din 17",
@@ -23927,7 +23927,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab (Perioperative) ± Cisplatin + RT · Ciclul 3 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab (perioperator) ± Cisplatin + RT · Ciclul 3 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -23935,9 +23935,9 @@
  },
  "hn-pembro-periop / intretinere / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-perioperative-cisplatin-rt-ciclul6-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-perioperator-cisplatin-rt-ciclul6-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab (Perioperative) ± Cisplatin + RT",
+   "Calcul Doze - Pembrolizumab (perioperator) ± Cisplatin + RT",
    "Faza 3 din 3: Adjuvant: pembrolizumab (ciclurile 6–17)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -23967,7 +23967,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab (Perioperative) ± Cisplatin + RT · Faza 3 din 3: Adjuvant: pembrolizumab (ciclurile 6–17)",
+    "Pembrolizumab (perioperator) ± Cisplatin + RT · Faza 3 din 3: Adjuvant: pembrolizumab (ciclurile 6–17)",
     "CICLUL",
     "6",
     "din 17",
@@ -23996,7 +23996,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab (Perioperative) ± Cisplatin + RT · Ciclul 6 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab (perioperator) ± Cisplatin + RT · Ciclul 6 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -24004,9 +24004,9 @@
  },
  "hn-pembro-periop / neoadjuvant / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-perioperative-cisplatin-rt-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-perioperator-cisplatin-rt-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab (Perioperative) ± Cisplatin + RT",
+   "Calcul Doze - Pembrolizumab (perioperator) ± Cisplatin + RT",
    "Faza 1 din 3: Neoadjuvant: pembrolizumab (ciclurile 1–2)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -24036,7 +24036,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab (Perioperative) ± Cisplatin + RT · Faza 1 din 3: Neoadjuvant: pembrolizumab (ciclurile 1–2)",
+    "Pembrolizumab (perioperator) ± Cisplatin + RT · Faza 1 din 3: Neoadjuvant: pembrolizumab (ciclurile 1–2)",
     "CICLUL",
     "1",
     "din 17",
@@ -24065,7 +24065,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab (Perioperative) ± Cisplatin + RT · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab (perioperator) ± Cisplatin + RT · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -24410,9 +24410,9 @@
  },
  "lung-durvalumab-adriatic / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-durvalumab-after-chemoradiation-limited-stage-sclc--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-durvalumab-dupa-radiochimioterapie-sclc-stadiu-limitat--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Durvalumab after Chemoradiation (Limited-stage SCLC)",
+   "Calcul Doze - Durvalumab după radiochimioterapie (SCLC stadiu limitat)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -24441,7 +24441,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Durvalumab after Chemoradiation (Limited-stage SCLC)",
+    "Durvalumab după radiochimioterapie (SCLC stadiu limitat)",
     "CICLUL",
     "1",
     "din 26",
@@ -24470,7 +24470,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Durvalumab after Chemoradiation (Limited-stage SCLC) · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Durvalumab după radiochimioterapie (SCLC stadiu limitat) · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -24478,9 +24478,9 @@
  },
  "lung-durvalumab-pacific / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-durvalumab-after-chemoradiation-nsclc-stage-iii--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-durvalumab-dupa-radiochimioterapie-nsclc-stadiul-iii--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Durvalumab after Chemoradiation (NSCLC stage III)",
+   "Calcul Doze - Durvalumab după radiochimioterapie (NSCLC stadiul III)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -24509,7 +24509,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Durvalumab after Chemoradiation (NSCLC stage III)",
+    "Durvalumab după radiochimioterapie (NSCLC stadiul III)",
     "CICLUL",
     "1",
     "din 13",
@@ -24538,7 +24538,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Durvalumab after Chemoradiation (NSCLC stage III) · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Durvalumab după radiochimioterapie (NSCLC stadiul III) · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -24725,9 +24725,9 @@
  },
  "lung-lurbinectedin-atezolizumab-maint / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-lurbinectedin-atezolizumab-maintenance--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-lurbinectedin-atezolizumab-intretinere--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Lurbinectedin + Atezolizumab (maintenance)",
+   "Calcul Doze - Lurbinectedin + Atezolizumab (întreținere)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -24772,7 +24772,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Lurbinectedin + Atezolizumab (maintenance)",
+    "Lurbinectedin + Atezolizumab (întreținere)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -24803,7 +24803,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Lurbinectedin + Atezolizumab (maintenance) · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Lurbinectedin + Atezolizumab (întreținere) · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -24875,9 +24875,9 @@
  },
  "lung-pembrolizumab-mono / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-monotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-monoterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab Monotherapy",
+   "Calcul Doze - Pembrolizumab monoterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -24906,7 +24906,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab Monotherapy",
+    "Pembrolizumab monoterapie",
     "CICLUL",
     "1",
     "din 35",
@@ -24935,7 +24935,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab Monotherapy · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab monoterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -25507,9 +25507,9 @@
  },
  "nccn-cervical-003 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-cisplatin-radiotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-cisplatin-radioterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Cisplatin + Radiotherapy",
+   "Calcul Doze - Cisplatin + radioterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -25538,7 +25538,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Cisplatin + Radiotherapy",
+    "Cisplatin + radioterapie",
     "CICLUL",
     "1",
     "din 5",
@@ -25567,7 +25567,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Cisplatin + Radiotherapy · Ciclul 1 · Următorul ciclu 11.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Cisplatin + radioterapie · Ciclul 1 · Următorul ciclu 11.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -25575,9 +25575,9 @@
  },
  "nccn-cervical-004 / inductie / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-atezolizumab-bevacizumab-chemotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-atezolizumab-bevacizumab-chimioterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Atezolizumab + Bevacizumab + Chemotherapy",
+   "Calcul Doze - Atezolizumab + Bevacizumab + chimioterapie",
    "Faza 1 din 2: Atezolizumab + chimioterapie + bevacizumab (ciclurile 1–6)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -25656,7 +25656,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Atezolizumab + Bevacizumab + Chemotherapy · Faza 1 din 2: Atezolizumab + chimioterapie + bevacizumab (ciclurile 1–6)",
+    "Atezolizumab + Bevacizumab + chimioterapie · Faza 1 din 2: Atezolizumab + chimioterapie + bevacizumab (ciclurile 1–6)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -25694,7 +25694,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Atezolizumab + Bevacizumab + Chemotherapy · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Atezolizumab + Bevacizumab + chimioterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -25702,9 +25702,9 @@
  },
  "nccn-cervical-004 / intretinere / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-atezolizumab-bevacizumab-chemotherapy-ciclul7-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-atezolizumab-bevacizumab-chimioterapie-ciclul7-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Atezolizumab + Bevacizumab + Chemotherapy",
+   "Calcul Doze - Atezolizumab + Bevacizumab + chimioterapie",
    "Faza 2 din 2: Întreținere: atezolizumab + bevacizumab (din ciclul 7)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
@@ -25750,7 +25750,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Atezolizumab + Bevacizumab + Chemotherapy · Faza 2 din 2: Întreținere: atezolizumab + bevacizumab (din ciclul 7)",
+    "Atezolizumab + Bevacizumab + chimioterapie · Faza 2 din 2: Întreținere: atezolizumab + bevacizumab (din ciclul 7)",
     "CICLUL",
     "7",
     "DATE PACIENT",
@@ -25780,7 +25780,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Atezolizumab + Bevacizumab + Chemotherapy · Ciclul 7 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Atezolizumab + Bevacizumab + chimioterapie · Ciclul 7 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -26148,9 +26148,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 3, ziua 5 și ziua 7. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-methotrexate-8-day-charing-cross--ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-methotrexate-8-zile-charing-cross--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Methotrexate 8-day (Charing Cross)",
+   "Calcul Doze - Methotrexate 8 zile (Charing Cross)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -26200,7 +26200,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Methotrexate 8-day (Charing Cross)",
+    "Methotrexate 8 zile (Charing Cross)",
     "CICLUL",
     "1",
     "din 12",
@@ -26232,13 +26232,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Methotrexate 8-day (Charing Cross) · Ziua 3",
+    "Methotrexate 8 zile (Charing Cross) · Ziua 3",
     "CICLUL",
     "1",
     "din 12",
@@ -26263,13 +26263,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 3 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Methotrexate 8-day (Charing Cross) · Ziua 5",
+    "Methotrexate 8 zile (Charing Cross) · Ziua 5",
     "CICLUL",
     "1",
     "din 12",
@@ -26294,13 +26294,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 5 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Methotrexate 8-day (Charing Cross) · Ziua 7",
+    "Methotrexate 8 zile (Charing Cross) · Ziua 7",
     "CICLUL",
     "1",
     "din 12",
@@ -26325,7 +26325,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Methotrexate 8-day (Charing Cross) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Methotrexate 8 zile (Charing Cross) · Ciclul 1 · Ziua 7 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -26847,9 +26847,9 @@
  },
  "nccn-gu-002 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-avelumab-maintenance-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-avelumab-intretinere--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Avelumab maintenance",
+   "Calcul Doze - Avelumab (întreținere)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -26879,7 +26879,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Avelumab maintenance",
+    "Avelumab (întreținere)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -26907,7 +26907,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Avelumab maintenance · Ciclul 1 · Următorul ciclu 18.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Avelumab (întreținere) · Ciclul 1 · Următorul ciclu 18.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -28236,9 +28236,9 @@
  },
  "nccn-lung-met-003 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-monotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-monoterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab Monotherapy",
+   "Calcul Doze - Pembrolizumab monoterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -28270,7 +28270,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab Monotherapy",
+    "Pembrolizumab monoterapie",
     "CICLUL",
     "1",
     "din 35",
@@ -28299,7 +28299,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab Monotherapy · Ciclul 1 · Următorul ciclu 25.12.2026",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab monoterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -28307,9 +28307,9 @@
  },
  "nccn-lung-met-003 / - / 1": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-monotherapy-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-pembrolizumab-monoterapie-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Pembrolizumab Monotherapy",
+   "Calcul Doze - Pembrolizumab monoterapie",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -28341,7 +28341,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Pembrolizumab Monotherapy",
+    "Pembrolizumab monoterapie",
     "CICLUL",
     "1",
     "din 35",
@@ -28370,7 +28370,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Pembrolizumab Monotherapy · Ciclul 1 · Următorul ciclu 15.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Pembrolizumab monoterapie · Ciclul 1 · Următorul ciclu 15.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -28977,9 +28977,9 @@
  },
  "nccn-ovarian-002 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-olaparib-maintenance-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-olaparib-intretinere--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Olaparib maintenance",
+   "Calcul Doze - Olaparib (întreținere)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -29005,7 +29005,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Olaparib maintenance",
+    "Olaparib (întreținere)",
     "CICLUL",
     "1",
     "din 24",
@@ -29034,7 +29034,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Olaparib maintenance · Ciclul 1",
+    "Generat 04.12.2026, 09:00:00 · Olaparib (întreținere) · Ciclul 1",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -29042,9 +29042,9 @@
  },
  "nccn-ovarian-003 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-niraparib-maintenance-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-niraparib-intretinere--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Niraparib maintenance",
+   "Calcul Doze - Niraparib (întreținere)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -29075,7 +29075,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Niraparib maintenance",
+    "Niraparib (întreținere)",
     "CICLUL",
     "1",
     "din 36",
@@ -29104,7 +29104,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Niraparib maintenance · Ciclul 1",
+    "Generat 04.12.2026, 09:00:00 · Niraparib (întreținere) · Ciclul 1",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -29112,9 +29112,9 @@
  },
  "nccn-ovarian-005 / - / 0": {
   "intrebari": [],
-  "numeWord": "fisa-tratament-1660515400005-rucaparib-maintenance-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-rucaparib-intretinere--ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Rucaparib maintenance",
+   "Calcul Doze - Rucaparib (întreținere)",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -29140,7 +29140,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Rucaparib maintenance",
+    "Rucaparib (întreținere)",
     "CICLUL",
     "1",
     "DATE PACIENT",
@@ -29168,7 +29168,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Rucaparib maintenance · Ciclul 1",
+    "Generat 04.12.2026, 09:00:00 · Rucaparib (întreținere) · Ciclul 1",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]
@@ -29892,9 +29892,9 @@
   "intrebari": [
    "Nu e aleasă premedicația pentru ziua 8 și ziua 15. Pe fișă va scrie „Premedicație: NEALEASĂ”. Generezi totuși fișele?"
   ],
-  "numeWord": "fisa-tratament-1660515400005-paclitaxel-weekly-ciclul1-2026-12-04.docx",
+  "numeWord": "fisa-tratament-1660515400005-paclitaxel-saptamanal-ciclul1-2026-12-04.docx",
   "ecran": [
-   "Calcul Doze - Paclitaxel Weekly",
+   "Calcul Doze - Paclitaxel săptămânal",
    "Suprafață corporală folosită: 1.85 m²",
    "Calculele de doze",
    "Editează",
@@ -29931,7 +29931,7 @@
   "fise": [
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Paclitaxel Weekly",
+    "Paclitaxel săptămânal",
     "CICLUL",
     "1",
     "din 6",
@@ -29960,13 +29960,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Paclitaxel Weekly · Ciclul 1 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Paclitaxel săptămânal · Ciclul 1 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Paclitaxel Weekly · Ziua 8",
+    "Paclitaxel săptămânal · Ziua 8",
     "CICLUL",
     "1",
     "din 6",
@@ -29992,13 +29992,13 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Paclitaxel Weekly · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Paclitaxel săptămânal · Ciclul 1 · Ziua 8 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ],
    [
     "FIȘĂ DE TRATAMENT CHIMIOTERAPIC",
-    "Paclitaxel Weekly · Ziua 15",
+    "Paclitaxel săptămânal · Ziua 15",
     "CICLUL",
     "1",
     "din 6",
@@ -30024,7 +30024,7 @@
     "Semnătură și parafă",
     "FARMACIST",
     "Semnătură și parafă",
-    "Generat 04.12.2026, 09:00:00 · Paclitaxel Weekly · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027",
+    "Generat 04.12.2026, 09:00:00 · Paclitaxel săptămânal · Ciclul 1 · Ziua 15 · Următorul ciclu 01.01.2027",
     "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.",
     "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
    ]

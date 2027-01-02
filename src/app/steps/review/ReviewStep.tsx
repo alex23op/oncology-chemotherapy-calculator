@@ -1,9 +1,20 @@
 // Pasul 6, „Revizuire & Print”: fișa de tratament (cu fișele zilelor 8/15), orientarea Word-ului,
-// exportul Word și tipărirea. Ca acum: după export sau tipărire sesiunea se încheie (formularul
-// salvat se șterge) și aplicația revine la pasul 1.
+// exportul Word și tipărirea. După export sau tipărire sesiunea se încheie (formularul salvat se șterge) și
+// aplicația revine la pasul 1. La tipărire, numai după ce medicul confirmă că fișa s-a tipărit: browserul nu spune
+// dacă dialogul a fost închis fără tipărire (B-18, decizia medicului, 02.01.2027).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/hooks/use-toast";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { sheetViews } from "@/core/sheetView";
 import { buildPrintPages } from "./printPages";
@@ -41,6 +52,8 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
       /* stocarea poate lipsi */
     }
   }, [orientation]);
+
+  const [askPrinted, setAskPrinted] = useState(false);
 
   const ready = hasRegimen && !!sheet && Array.isArray(sheet.calculatedDrugs) && sheet.calculatedDrugs.length > 0;
   // Chiar înainte de tipărire (butonul „Print” sau Ctrl+P), fișa se împarte pe pagini care au toate datele pacientului.
@@ -112,7 +125,7 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
     window.print();
     setTimeout(() => {
       document.body.classList.remove("printing-protocol");
-      onDone();
+      setAskPrinted(true);
     }, 1000);
   };
 
@@ -154,6 +167,20 @@ export default function ReviewStep({ sheet, hasRegimen, onDone, newSheetButton, 
           {t("doseCalculator.print")}
         </button>
       </div>
+      <AlertDialog open={askPrinted} onOpenChange={setAskPrinted}>
+        <AlertDialogContent data-testid="ask-printed" className="print:hidden">
+          <AlertDialogHeader>
+            <AlertDialogTitle>S-a tipărit fișa?</AlertDialogTitle>
+            <AlertDialogDescription>Dacă s-a tipărit, formularul se golește pentru pacientul următor. Dacă nu, datele rămân și puteți tipări din nou.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="printed-no">Nu, rămân la fișă</AlertDialogCancel>
+            <AlertDialogAction data-testid="printed-yes" onClick={onDone}>
+              Da, s-a tipărit
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -26,7 +26,8 @@ export function buildSearchIndex(types: CancerType[]): Entry[] {
         return {
           cancer,
           regimen,
-          own: fold([regimen.name, ...drugs.flatMap((d) => [d.name, drugDisplayName(d.name)]), desc, clinicalText("regimenDescriptions", desc)]),
+          // și numele de dinainte: „weekly”, „maintenance” (02.01.2027)
+          own: fold([regimen.name, regimen.formerName, ...drugs.flatMap((d) => [d.name, drugDisplayName(d.name)]), desc, clinicalText("regimenDescriptions", desc)]),
           place: fold([sub, sub && clinicalText("subtypes", sub), cancer.name, clinicalText("cancerTypes", cancer.name)]),
         };
       }),

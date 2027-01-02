@@ -13,6 +13,7 @@ import { GFR_CAP, hasNoDoseCheck } from "./dose";
 import { phaseLine } from "./phases";
 import { clinicalText, drugDisplayName } from "./data";
 import { addDays } from "./proposal";
+import { foldDiacritics } from "./text";
 
 /** Suprafața folosită la doze; cu plafonul activ, și cea calculată: „2 m² (plafon 2 m²; calculată 2.33 m²)”. */
 export const bsaText = (used: unknown, calculated?: unknown): string =>
@@ -343,7 +344,7 @@ export const pageFoot = (v: SheetView): string => [pageIdentity(v).who, `Ziua\u0
 
 /** Numele fișierului Word, ca acum. */
 export function docxFileName(td: Any, today: string): string {
-  return `fisa-tratament-${td.patient.cnp}-${String(td.regimen.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-ciclul${td.patient.cycleNumber}-${today}.docx`;
+  return `fisa-tratament-${td.patient.cnp}-${foldDiacritics(td.regimen.name).replace(/[^a-z0-9]+/g, "-")}-ciclul${td.patient.cycleNumber}-${today}.docx`;
 }
 
 /** Rândul de jos al fișei tipărite (prima linie). */
@@ -351,4 +352,6 @@ export function footerLine(v: SheetView): string {
   return `${v.generated ? `Generat ${v.generated} · ` : ""}${v.regimenName} · Ciclul ${v.cycle}${v.day > 1 ? ` · Ziua ${v.day}` : ""}${v.nextCycleDate ? ` · Următorul ciclu ${v.nextCycleDate}` : ""}`;
 }
 export const FOOTER_ALPHA = "Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare.";
+/** Numai în Word, pe fiecare pagină (P-09). */
+export const WORD_EDITABLE = "Document editabil: verificați cu fișa din aplicație.";
 export const FOOTER_LIMITS = "Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.";

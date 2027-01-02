@@ -112,6 +112,7 @@ function formFromRaw(p: Form | undefined): Form {
     lastName,
     cnp: p.cnp || "",
     foNumber: p.foNumber || "",
+    ...(p.diagnosis ? { diagnosis: p.diagnosis } : {}),
     cycleNumber: p.cycleNumber || 1,
     treatmentDate: p.treatmentDate || today,
     nextCycleDate: p.nextCycleDate,
@@ -204,7 +205,7 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
   const trimField = (field: string) => {
     const v = String(form[field] ?? "");
     if (v !== v.trim()) change(field, v.trim());
-    if (field !== "foNumber") onNameLeft?.();
+    if (field !== "foNumber" && field !== "diagnosis") onNameLeft?.();
   };
 
   useEffect(() => {
@@ -331,9 +332,14 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
               )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="foNumber">Număr F.O. *</Label>
-              <Input id="foNumber" value={form.foNumber} onChange={(e) => change("foNumber", e.target.value)} onBlur={() => trimField("foNumber")} placeholder="Introduceți numărul foii de observație" required />
+              <Label htmlFor="foNumber">Număr F.O.</Label>
+              <Input id="foNumber" value={form.foNumber} onChange={(e) => change("foNumber", e.target.value)} onBlur={() => trimField("foNumber")} placeholder="Introduceți numărul foii de observație" />
             </div>
+          </div>
+          {/* B-19 (decizia medicului, 02.01.2027): opțional; fără el, pe fișă rămâne rândul de completat de mână */}
+          <div className="space-y-2">
+            <Label htmlFor="diagnosis">Diagnostic (opțional)</Label>
+            <Input id="diagnosis" value={form.diagnosis || ""} onChange={(e) => change("diagnosis", e.target.value)} onBlur={() => trimField("diagnosis")} placeholder="Apare pe fișa de tratament" maxLength={120} />
           </div>
         </div>
         <Separator />

@@ -109,7 +109,7 @@
       },
       {
         "id": "breast-kn522-neoadj",
-        "name": "Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522)",
+        "name": "Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522)",
         "description": "Cancer mamar triplu negativ local avansat sau incipient cu risc înalt, neoadjuvant, apoi adjuvant (KEYNOTE-522, NCCP 00857)",
         "category": "neoadjuvant",
         "lineOfTherapy": "first-line",
@@ -659,7 +659,8 @@
       },
       {
         "id": "paclitaxel-weekly-met",
-        "name": "Paclitaxel Weekly",
+        "name": "Paclitaxel săptămânal",
+        "formerName": "Paclitaxel Weekly",
         "description": "Weekly paclitaxel for metastatic breast cancer",
         "category": "metastatic",
         "drugs": [
@@ -1460,7 +1461,8 @@
       },
       {
         "id": "breast-olaparib-brca",
-        "name": "Olaparib (BRCA-mutated)",
+        "name": "Olaparib (cu mutație BRCA)",
+        "formerName": "Olaparib (BRCA-mutated)",
         "description": "PARP inhibitor for BRCA-mutated metastatic breast cancer",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
@@ -1513,7 +1515,8 @@
       },
       {
         "id": "breast-pembrolizumab-chemo-tnbc",
-        "name": "Pembrolizumab + Chemotherapy (TNBC)",
+        "name": "Pembrolizumab + chimioterapie (TNBC)",
+        "formerName": "Pembrolizumab + Chemotherapy (TNBC)",
         "description": "Immunotherapy with nab-paclitaxel for triple-negative breast cancer",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -2117,7 +2120,8 @@
       },
       {
         "id": "lung-durvalumab-pacific",
-        "name": "Durvalumab after Chemoradiation (NSCLC stage III)",
+        "name": "Durvalumab după radiochimioterapie (NSCLC stadiul III)",
+        "formerName": "Durvalumab after Chemoradiation (NSCLC stage III)",
         "subtype": "NSCLC",
         "description": "NSCLC local avansat nerezecabil, PD-L1 ≥1%, fără progresie după radiochimioterapie cu platină (PACIFIC, RCP UE)",
         "category": "maintenance",
@@ -2226,7 +2230,8 @@
       },
       {
         "id": "nccn-lung-met-003",
-        "name": "Pembrolizumab Monotherapy",
+        "name": "Pembrolizumab monoterapie",
+        "formerName": "Pembrolizumab Monotherapy",
         "subtype": "NSCLC",
         "description": "First-line PD-L1 ≥50%, KEYNOTE-024/042 (NCCN 3.2025)",
         "category": "metastatic",
@@ -2499,7 +2504,8 @@
       },
       {
         "id": "lung-lurbinectedin-atezolizumab-maint",
-        "name": "Lurbinectedin + Atezolizumab (maintenance)",
+        "name": "Lurbinectedin + Atezolizumab (întreținere)",
+        "formerName": "Lurbinectedin + Atezolizumab (maintenance)",
         "schedule": "Every 21 days",
         "cycleLength": 21,
         "cycles": 999,
@@ -2590,7 +2596,8 @@
       },
       {
         "id": "lung-durvalumab-adriatic",
-        "name": "Durvalumab after Chemoradiation (Limited-stage SCLC)",
+        "name": "Durvalumab după radiochimioterapie (SCLC stadiu limitat)",
+        "formerName": "Durvalumab after Chemoradiation (Limited-stage SCLC)",
         "subtype": "SCLC",
         "description": "SCLC limitat, fără progresie după radiochimioterapie cu platină (ADRIATIC, RCP UE)",
         "category": "maintenance",
@@ -3355,7 +3362,8 @@
       },
       {
         "id": "lung-pembrolizumab-mono",
-        "name": "Pembrolizumab Monotherapy",
+        "name": "Pembrolizumab monoterapie",
+        "formerName": "Pembrolizumab Monotherapy",
         "subtype": "NSCLC",
         "description": "Anti-PD-1 monotherapy for high PD-L1 NSCLC",
         "category": "advanced",
@@ -3549,7 +3557,8 @@
     "regimens": [
       {
         "id": "00332a",
-        "name": "Carboplatin AUC1.5 weekly + RT (7 cycles)",
+        "name": "Carboplatin AUC1.5 săptămânal + RT (7 cicluri)",
+        "formerName": "Carboplatin AUC1.5 weekly + RT (7 cycles)",
         "description": "Post-induction TCF for locally advanced HNC (Stage III-IV SCC)",
         "category": "advanced",
         "lineOfTherapy": "first-line",
@@ -3621,7 +3630,8 @@
       },
       {
         "id": "00419a",
-        "name": "Carboplatin AUC2 weekly + RT",
+        "name": "Carboplatin AUC2 săptămânal + RT",
+        "formerName": "Carboplatin AUC2 weekly + RT",
         "description": "Nasopharyngeal III-IV when standard cisplatin contraindicated",
         "category": "advanced",
         "lineOfTherapy": "first-line",
@@ -3682,7 +3692,8 @@
       },
       {
         "id": "00591a",
-        "name": "Carboplatin AUC4 + 5-FU 600 mg/m² with RT",
+        "name": "Carboplatin AUC4 + 5-FU 600 mg/m² cu RT",
+        "formerName": "Carboplatin AUC4 + 5-FU 600 mg/m² with RT",
         "description": "Concurrent chemoradiation for locally advanced head and neck cancer",
         "category": "advanced",
         "lineOfTherapy": "first-line",
@@ -3764,7 +3775,8 @@
       },
       {
         "id": "00552a",
-        "name": "Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)",
+        "name": "Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile)",
+        "formerName": "Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)",
         "description": "Adjuvant post-chemoradiation for NPC III-IV",
         "category": "adjuvant",
         "lineOfTherapy": "first-line",
@@ -3846,7 +3858,8 @@
       },
       {
         "id": "00589a",
-        "name": "Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT",
+        "name": "Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT",
+        "formerName": "Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT",
         "description": "Concurrent chemoradiation q21d × 3",
         "category": "advanced",
         "lineOfTherapy": "first-line",
@@ -3928,7 +3941,8 @@
       },
       {
         "id": "00314a",
-        "name": "Cisplatin + 5-FU (28d)",
+        "name": "Cisplatin + 5-FU (la 28 de zile)",
+        "formerName": "Cisplatin + 5-FU (28d)",
         "description": "Cisplatin 25 mg/m² + 5-FU 1000 mg/m²/day q28d",
         "category": "advanced",
         "lineOfTherapy": "first-line",
@@ -4010,7 +4024,8 @@
       },
       {
         "id": "00315a",
-        "name": "TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT",
+        "name": "Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT",
+        "formerName": "TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT",
         "description": "Docetaxel 75 mg/m² + Cisplatin 75 mg/m² + 5-FU 1000 mg/m²/day × 4, then RT + Carboplatin AUC1.5 weekly × 7",
         "category": "neoadjuvant",
         "lineOfTherapy": "first-line",
@@ -4107,7 +4122,8 @@
       },
       {
         "id": "00323a",
-        "name": "TCF Induction, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin",
+        "name": "Inducție TCF, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin",
+        "formerName": "TCF Induction, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin",
         "description": "Docetaxel 75 mg/m² + cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi × 4, apoi radioterapie + carboplatin AUC 1,5 săptămânal × 7 (NCCP 00323, TAX 324)",
         "category": "neoadjuvant",
         "lineOfTherapy": "first-line",
@@ -4255,7 +4271,8 @@
       },
       {
         "id": "00418a",
-        "name": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
+        "name": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile)",
+        "formerName": "Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)",
         "description": "Triple combination therapy for recurrent/metastatic HNSCC",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -4405,7 +4422,8 @@
       },
       {
         "id": "00417a",
-        "name": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
+        "name": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile)",
+        "formerName": "Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)",
         "description": "Triple combination therapy for recurrent/metastatic HNSCC",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -4555,7 +4573,8 @@
       },
       {
         "id": "00385c",
-        "name": "Cisplatin 40 mg/m² weekly + RT",
+        "name": "Cisplatin 40 mg/m² săptămânal + RT",
+        "formerName": "Cisplatin 40 mg/m² weekly + RT",
         "description": "Weekly cisplatin with concurrent radiotherapy",
         "category": "advanced",
         "lineOfTherapy": "first-line",
@@ -4684,7 +4703,8 @@
       },
       {
         "id": "00615a",
-        "name": "Cisplatin monotherapy q21d",
+        "name": "Cisplatin monoterapie (la 21 de zile)",
+        "formerName": "Cisplatin monotherapy q21d",
         "description": "Cisplatin monotherapy for advanced salivary gland tumors (local regimen, no NCCP protocol)",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -4749,7 +4769,8 @@
       },
       {
         "id": "00615a-cap",
-        "name": "CAP (Cyclophosphamide + Doxorubicin + Cisplatin) q21d",
+        "name": "CAP (Cyclophosphamide + Doxorubicin + Cisplatin), la 21 de zile",
+        "formerName": "CAP (Cyclophosphamide + Doxorubicin + Cisplatin) q21d",
         "schedule": "q21d × 6 cycles",
         "cycleLength": 21,
         "cycles": 6,
@@ -4800,7 +4821,8 @@
       },
       {
         "id": "00514a",
-        "name": "Gemcitabine 1250 mg/m² monotherapy",
+        "name": "Gemcitabine 1250 mg/m² monoterapie",
+        "formerName": "Gemcitabine 1250 mg/m² monotherapy",
         "description": "Gemcitabine monotherapy for recurrent/metastatic NPC",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
@@ -4854,7 +4876,8 @@
       },
       {
         "id": "00517a",
-        "name": "Gemcitabine + Cisplatin 80 mg/m² (21d)",
+        "name": "Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile)",
+        "formerName": "Gemcitabine + Cisplatin 80 mg/m² (21d)",
         "description": "Gemcitabine days 1&8 + Cisplatin day 1, q21d × 4-6 cycles",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -4939,7 +4962,8 @@
       },
       {
         "id": "hn-gp-induction",
-        "name": "Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction)",
+        "name": "Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (inducție)",
+        "formerName": "Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction)",
         "category": "neoadjuvant",
         "description": "Cancer nazofaringian local avansat, inducție înainte de radiochimioterapie (NCCP 00903)",
         "schedule": "Every 21 days",
@@ -4987,7 +5011,8 @@
       },
       {
         "id": "00696a",
-        "name": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
+        "name": "Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)",
+        "formerName": "Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)",
         "description": "Weekly paclitaxel with biweekly cetuximab, q28d cycles",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
@@ -5092,7 +5117,8 @@
       },
       {
         "id": "00455h",
-        "name": "Pembrolizumab 200 mg monotherapy",
+        "name": "Pembrolizumab 200 mg monoterapie",
+        "formerName": "Pembrolizumab 200 mg monotherapy",
         "description": "Pembrolizumab monotherapy for HNSCC CPS ≥ 1",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -5140,7 +5166,8 @@
       },
       {
         "id": "00558h",
-        "name": "Pembrolizumab 400 mg monotherapy",
+        "name": "Pembrolizumab 400 mg monoterapie",
+        "formerName": "Pembrolizumab 400 mg monotherapy",
         "description": "Pembrolizumab 400 mg q6w dosing",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -5183,7 +5210,8 @@
       },
       {
         "id": "hn-pembro-periop",
-        "name": "Pembrolizumab (Perioperative) ± Cisplatin + RT",
+        "name": "Pembrolizumab (perioperator) ± Cisplatin + RT",
+        "formerName": "Pembrolizumab (Perioperative) ± Cisplatin + RT",
         "category": "neoadjuvant",
         "description": "Carcinom scuamos rezecabil, local avansat, PD-L1 CPS ≥1: 2 cicluri înainte de operație, 15 după (KEYNOTE-689)",
         "schedule": "Every 21 days",
@@ -5248,7 +5276,8 @@
       },
       {
         "id": "hn-nivolumab-240",
-        "name": "Nivolumab 240 mg monotherapy",
+        "name": "Nivolumab 240 mg monoterapie",
+        "formerName": "Nivolumab 240 mg monotherapy",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
         "description": "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00483, RCP Opdivo)",
@@ -5269,7 +5298,8 @@
       },
       {
         "id": "hn-nivolumab-480",
-        "name": "Nivolumab 480 mg monotherapy",
+        "name": "Nivolumab 480 mg monoterapie",
+        "formerName": "Nivolumab 480 mg monotherapy",
         "category": "metastatic",
         "lineOfTherapy": "second-line",
         "description": "Carcinom scuamos cap și gât, progresie în timpul sau după platină (NCCP 00484)",
@@ -5915,7 +5945,8 @@
       },
       {
         "id": "nccn-cervical-003",
-        "name": "Cisplatin + Radiotherapy",
+        "name": "Cisplatin + radioterapie",
+        "formerName": "Cisplatin + Radiotherapy",
         "category": "neoadjuvant",
         "description": "Locally advanced cervical cancer with concurrent radiotherapy (NCCN 1.2025)",
         "schedule": "Weekly during radiotherapy",
@@ -5934,7 +5965,8 @@
       },
       {
         "id": "nccn-cervical-004",
-        "name": "Atezolizumab + Bevacizumab + Chemotherapy",
+        "name": "Atezolizumab + Bevacizumab + chimioterapie",
+        "formerName": "Atezolizumab + Bevacizumab + Chemotherapy",
         "category": "metastatic",
         "description": "Metastatic cervical cancer (NCCN update 2025 first-line)",
         "schedule": "Day 1 every 21 days",
@@ -6420,7 +6452,8 @@
       },
       {
         "id": "nccn-gtn-001",
-        "name": "Methotrexate 8-day (Charing Cross)",
+        "name": "Methotrexate 8 zile (Charing Cross)",
+        "formerName": "Methotrexate 8-day (Charing Cross)",
         "category": "adjuvant",
         "description": "Low-risk GTN, WHO score ≤6 (NCCN 3.2025/ESMO preferred low-risk)",
         "schedule": "Every 14 days",
@@ -6452,7 +6485,8 @@
       },
       {
         "id": "gyn-gtn-mtx-1mgkg",
-        "name": "Methotrexate 8-day (1 mg/kg)",
+        "name": "Methotrexate 8 zile (1 mg/kg)",
+        "formerName": "Methotrexate 8-day (1 mg/kg)",
         "category": "adjuvant",
         "description": "Low-risk GTN, WHO score ≤6 (NCCN 3.2025/ESMO preferred low-risk)",
         "schedule": "Every 14 days",
@@ -6711,7 +6745,8 @@
       },
       {
         "id": "esmo-gtn-004",
-        "name": "Actinomycin D (single-agent)",
+        "name": "Actinomycin D (monoterapie)",
+        "formerName": "Actinomycin D (single-agent)",
         "category": "adjuvant",
         "description": "Low-risk GTN, methotrexate resistance (ESMO 2024 alternative)",
         "schedule": "Pulse or 5-day regimen",
@@ -6992,7 +7027,8 @@
       },
       {
         "id": "nccn-ovarian-002",
-        "name": "Olaparib maintenance",
+        "name": "Olaparib (întreținere)",
+        "formerName": "Olaparib maintenance",
         "category": "adjuvant",
         "description": "BRCA mutated ovarian cancer post-platinum response (NCCN/ESMO category 1 maintenance)",
         "schedule": "Continuous daily",
@@ -7010,7 +7046,8 @@
       },
       {
         "id": "nccn-ovarian-003",
-        "name": "Niraparib maintenance",
+        "name": "Niraparib (întreținere)",
+        "formerName": "Niraparib maintenance",
         "category": "adjuvant",
         "description": "HRD+ or all ovarian cancer post-platinum (NCCN 2025 post-platinum maintenance)",
         "schedule": "Continuous daily",
@@ -7029,7 +7066,8 @@
       },
       {
         "id": "esmo-ovarian-004",
-        "name": "Pembrolizumab + Chemotherapy",
+        "name": "Pembrolizumab + chimioterapie",
+        "formerName": "Pembrolizumab + Chemotherapy",
         "category": "advanced",
         "description": "dMMR advanced ovarian cancer (ESMO 2024 first-line)",
         "schedule": "Day 1 every 21 days",
@@ -7076,7 +7114,8 @@
       },
       {
         "id": "gyn-ovarian-kn-b96",
-        "name": "Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96)",
+        "name": "Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96)",
+        "formerName": "Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96)",
         "schedule": "Every 42 days",
         "cycleLength": 42,
         "cycles": 18,
@@ -7119,7 +7158,8 @@
       },
       {
         "id": "gyn-ovarian-kn-b96-bev",
-        "name": "Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96)",
+        "name": "Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96)",
+        "formerName": "Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96)",
         "schedule": "Every 42 days",
         "cycleLength": 42,
         "cycles": 18,
@@ -7179,7 +7219,8 @@
       },
       {
         "id": "nccn-ovarian-005",
-        "name": "Rucaparib maintenance",
+        "name": "Rucaparib (întreținere)",
+        "formerName": "Rucaparib maintenance",
         "category": "adjuvant",
         "description": "BRCAm platinum-sensitive recurrent ovarian cancer (NCCN update)",
         "schedule": "Continuous daily",
@@ -7333,7 +7374,8 @@
       },
       {
         "id": "gu-durvalumab-gc-periop",
-        "name": "Durvalumab + Gemcitabine + Cisplatin (Perioperative)",
+        "name": "Durvalumab + Gemcitabine + Cisplatin (perioperator)",
+        "formerName": "Durvalumab + Gemcitabine + Cisplatin (Perioperative)",
         "subtype": "Urothelial",
         "category": "neoadjuvant",
         "description": "Cancer de vezică invaziv muscular: 4 cicluri înainte de cistectomie, apoi durvalumab, 8 cicluri (NIAGARA)",
@@ -7401,7 +7443,8 @@
       },
       {
         "id": "gu-ddmvac",
-        "name": "Dose-Dense MVAC (14 days)",
+        "name": "Dose-Dense MVAC (la 14 zile)",
+        "formerName": "Dose-Dense MVAC (14 days)",
         "subtype": "Urothelial",
         "category": "advanced",
         "description": "Carcinom urotelial: neoadjuvant 4 cicluri, avansat până la 6 (NCCP 00333)",
@@ -7527,7 +7570,8 @@
       },
       {
         "id": "nccn-gu-002",
-        "name": "Avelumab maintenance",
+        "name": "Avelumab (întreținere)",
+        "formerName": "Avelumab maintenance",
         "subtype": "Urothelial",
         "category": "maintenance",
         "description": "Urothelial post-platinum, no progression (JAVELIN Bladder 100, NCCN 3.2025)",
@@ -9950,7 +9994,7 @@
       },
       {
         "id": "gi-pancreas-mfolfirinox-adj",
-        "name": "Modified FOLFIRINOX",
+        "name": "FOLFIRINOX modificat",
         "subtype": "Pancreatic",
         "category": "adjuvant",
         "description": "Adenocarcinom ductal pancreatic, adjuvant după rezecție (NCCP 00515)",
@@ -10533,7 +10577,8 @@
       },
       {
         "id": "gi-colorectal-019",
-        "name": "Modified FOLFIRINOX",
+        "name": "FOLFIRINOX modificat",
+        "formerName": "Modified FOLFIRINOX",
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -12071,7 +12116,8 @@
       },
       {
         "id": "gi-colorectal-055",
-        "name": "Toripalimab 240 mg (q21d)",
+        "name": "Toripalimab 240 mg (la 21 de zile)",
+        "formerName": "Toripalimab 240 mg (q21d)",
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",
@@ -12099,7 +12145,8 @@
       },
       {
         "id": "gi-colorectal-toripalimab-q14d",
-        "name": "Toripalimab 3 mg/kg (q14d)",
+        "name": "Toripalimab 3 mg/kg (la 14 zile)",
+        "formerName": "Toripalimab 3 mg/kg (q14d)",
         "subtype": "Colorectal",
         "category": "metastatic",
         "lineOfTherapy": "first-line",

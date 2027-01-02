@@ -58,6 +58,10 @@
       {
         "date": "2026-12-06",
         "reason": "Descriere: pentru PD-L1 ≥50% studiul de referință este KEYNOTE-024; KEYNOTE-042 a inclus PD-L1 ≥1% (decizia utilizatorului, 06.12.2026)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Pembrolizumab monoterapie”, înainte „Pembrolizumab Monotherapy” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -848,6 +852,10 @@
       {
         "date": "2026-12-09",
         "reason": "Faza de întreținere: cetuximab 250 mg/m² săptămânal după 6 cicluri (EXTREME)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 21 de zile)”, înainte „Cetuximab + Carboplatin AUC5 + 5-FU 1000 mg/m²/day (21d)” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -969,6 +977,10 @@
       {
         "date": "2026-12-09",
         "reason": "Faza de întreținere: cetuximab 250 mg/m² săptămânal după 6 cicluri (EXTREME)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/zi (la 21 de zile)”, înainte „Cetuximab + Cisplatin 100 mg/m² + 5-FU 1000 mg/m²/day (21d)” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -1073,7 +1085,13 @@
           "Severe cardiac disease"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Paclitaxel zilele 1, 8, 15 + Cetuximab zilele 1, 15 (la 28 de zile)”, înainte „Paclitaxel d1,8,15 + Cetuximab d1,15 (28d)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "esmo-lung-001",
@@ -1335,6 +1353,10 @@
       {
         "date": "2026-12-13",
         "reason": "Ciclu de 28 de zile: paclitaxel în zilele 1, 8, 15 (fișe separate pentru zilele 8 și 15), pauză în săptămâna 4 (auditul extern M8)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Paclitaxel săptămânal”, înainte „Paclitaxel Weekly” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -2307,7 +2329,13 @@
         "overall": 70,
         "progressionFreeSurvival": "18-24 months"
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Carboplatin AUC1.5 săptămânal + RT (7 cicluri)”, înainte „Carboplatin AUC1.5 weekly + RT (7 cycles)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00591a",
@@ -2391,7 +2419,13 @@
           "Severe renal impairment"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Carboplatin AUC4 + 5-FU 600 mg/m² cu RT”, înainte „Carboplatin AUC4 + 5-FU 600 mg/m² with RT” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00552a",
@@ -2475,7 +2509,13 @@
           "Severe renal impairment"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile)”, înainte „Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00589a",
@@ -2559,7 +2599,13 @@
           "Severe renal impairment"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Carboplatin 70 mg/m² + 5-FU 600 mg/m² cu RT”, înainte „Carboplatin 70 mg/m² + 5-FU 600 mg/m² with RT” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00705a",
@@ -2732,6 +2778,10 @@
       {
         "date": "2026-12-09",
         "reason": "Faza de întreținere: atezolizumab + bevacizumab (BEATcc)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Atezolizumab + Bevacizumab + chimioterapie”, înainte „Atezolizumab + Bevacizumab + Chemotherapy” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -2783,6 +2833,10 @@
       {
         "date": "2026-12-09",
         "reason": "Înlocuită cu KEYNOTE-B96 (pembrolizumab + paclitaxel săptămânal ± bevacizumab): ascunsă din listă."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Pembrolizumab + chimioterapie”, înainte „Pembrolizumab + Chemotherapy” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -3324,7 +3378,13 @@
           "Severe neuropathy"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Carboplatin AUC2 săptămânal + RT”, înainte „Carboplatin AUC2 weekly + RT” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00314a",
@@ -3411,7 +3471,13 @@
           "Hearing loss"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Cisplatin + 5-FU (la 28 de zile)”, înainte „Cisplatin + 5-FU (28d)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00315a",
@@ -3513,7 +3579,13 @@
           "Severe hepatic impairment"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Inducție TCF (Docetaxel, Cisplatin, 5-FU) → RT”, înainte „TCF Induction (Docetaxel, Cisplatin, 5-FU) → RT” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00615a",
@@ -3583,7 +3655,13 @@
           "Hearing loss"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Cisplatin monoterapie (la 21 de zile)”, înainte „Cisplatin monotherapy q21d” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00716a",
@@ -4092,6 +4170,10 @@
       {
         "date": "2026-12-13",
         "reason": "Metotrexat 50 mg i.m. în zilele 1, 3, 5, 7: fișe separate și vizite pentru zilele 3, 5 și 7 (până acum doar ziua 1)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Methotrexate 8 zile (Charing Cross)”, înainte „Methotrexate 8-day (Charing Cross)” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -4244,7 +4326,13 @@
         }
       ],
       "subtype": "GTN"
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Actinomycin D (monoterapie)”, înainte „Actinomycin D (single-agent)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00723a",
@@ -4310,7 +4398,13 @@
         }
       ],
       "subtype": "Ovarian Cancer"
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Niraparib (întreținere)”, înainte „Niraparib maintenance” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gu-001",
@@ -4399,7 +4493,13 @@
           "administrationDuration": "60 min"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Avelumab (întreținere)”, înainte „Avelumab maintenance” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "nccn-gu-302",
@@ -5899,7 +5999,13 @@
           "notes": "No bolus"
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „FOLFIRINOX modificat”, înainte „Modified FOLFIRINOX” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-020",
@@ -7512,7 +7618,13 @@
         "overall": 53,
         "progressionFreeSurvival": "9.7 months"
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Pembrolizumab + chimioterapie (TNBC)”, înainte „Pembrolizumab + Chemotherapy (TNBC)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "tcap-bev-neoadj",
@@ -7653,7 +7765,13 @@
         "overall": 45,
         "progressionFreeSurvival": "10.3 months"
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Pembrolizumab monoterapie”, înainte „Pembrolizumab Monotherapy” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "lung-osimertinib-egfr",
@@ -7840,7 +7958,13 @@
     "id": "lung-lurbinectedin-atezolizumab-maint",
     "date": "2026-12-09",
     "reason": "Schemă nouă: lurbinectedină 3,2 mg/m² + atezolizumab 1200 mg la 21 de zile, cu G-CSF profilactic (IMforte). Lurbinectedina doar în NaCl 0,9% (decizia medicului, 30.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Lurbinectedin + Atezolizumab (întreținere)”, înainte „Lurbinectedin + Atezolizumab (maintenance)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00514a",
@@ -7896,7 +8020,13 @@
           "Severe hepatic impairment"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Gemcitabine 1250 mg/m² monoterapie”, înainte „Gemcitabine 1250 mg/m² monotherapy” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00517a",
@@ -7983,7 +8113,13 @@
           "Severe hepatic impairment"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Gemcitabine + Cisplatin 80 mg/m² (la 21 de zile)”, înainte „Gemcitabine + Cisplatin 80 mg/m² (21d)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00706a",
@@ -8097,7 +8233,13 @@
     "id": "00615a-cap",
     "date": "2026-12-09",
     "reason": "Schemă nouă CAP (NCCP 00615): ciclofosfamidă 500 + doxorubicină 50 + cisplatină 50 mg/m², ziua 1, la 21 de zile × 6. Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „CAP (Cyclophosphamide + Doxorubicin + Cisplatin), la 21 de zile”, înainte „CAP (Cyclophosphamide + Doxorubicin + Cisplatin) q21d” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "nccn-cervical-001",
@@ -8158,13 +8300,25 @@
     "id": "gyn-ovarian-kn-b96",
     "date": "2026-12-09",
     "reason": "Schemă nouă KEYNOTE-B96: pembrolizumab 400 mg ziua 1 + paclitaxel 80 mg/m² săptămânal, ciclu de 42 de zile.",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Pembrolizumab + Paclitaxel săptămânal (KEYNOTE-B96)”, înainte „Pembrolizumab + Paclitaxel weekly (KEYNOTE-B96)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gyn-ovarian-kn-b96-bev",
     "date": "2026-12-09",
     "reason": "Schemă nouă KEYNOTE-B96 cu bevacizumab 10 mg/kg în zilele 1, 15, 29.",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Pembrolizumab + Paclitaxel săptămânal + Bevacizumab (KEYNOTE-B96)”, înainte „Pembrolizumab + Paclitaxel weekly + Bevacizumab (KEYNOTE-B96)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gu-002",
@@ -8434,7 +8588,13 @@
     "id": "gyn-gtn-mtx-1mgkg",
     "date": "2026-12-26",
     "reason": "Schemă nouă: metotrexat 1 mg/kg i.m. în zilele 1, 3, 5, 7, cu acid folinic 15 mg la 30 de ore, la 14 zile (NCCN GTN-D; decizia medicului).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Methotrexate 8 zile (1 mg/kg)”, înainte „Methotrexate 8-day (1 mg/kg)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-055",
@@ -8467,13 +8627,25 @@
           "required": true
         }
       ]
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Toripalimab 240 mg (la 21 de zile)”, înainte „Toripalimab 240 mg (q21d)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-toripalimab-q14d",
     "date": "2026-12-26",
     "reason": "Schemă nouă: toripalimab 3 mg/kg la 14 zile (NCCN COL-D; decizia medicului).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Toripalimab 3 mg/kg (la 14 zile)”, înainte „Toripalimab 3 mg/kg (q14d)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gi-colorectal-021",
@@ -8777,7 +8949,13 @@
     "id": "00323a",
     "date": "2026-12-27",
     "reason": "Schemă nouă: TCF cu cisplatină 100 mg/m² (NCCP 00323, TAX 324; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Inducție TCF, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin”, înainte „TCF Induction, Cisplatin 100 mg/m² (TAX 324) → RT + Carboplatin” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "breast-thp-met",
@@ -8800,6 +8978,10 @@
       {
         "date": "2026-12-30",
         "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Pembrolizumab + chimioterapie (TNBC, KEYNOTE-522)”, înainte „Pembrolizumab + Chemotherapy (TNBC, KEYNOTE-522)” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -8813,13 +8995,25 @@
     "id": "lung-durvalumab-pacific",
     "date": "2026-12-27",
     "reason": "Schemă nouă: durvalumab după radiochimioterapie, NSCLC stadiul III (PACIFIC, RCP Imfinzi 4.2; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Durvalumab după radiochimioterapie (NSCLC stadiul III)”, înainte „Durvalumab after Chemoradiation (NSCLC stage III)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "lung-durvalumab-adriatic",
     "date": "2026-12-27",
     "reason": "Schemă nouă: durvalumab după radiochimioterapie, SCLC limitat (ADRIATIC, RCP Imfinzi 4.2; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Durvalumab după radiochimioterapie (SCLC stadiu limitat)”, înainte „Durvalumab after Chemoradiation (Limited-stage SCLC)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gi-gastric-toga",
@@ -8842,6 +9036,10 @@
       {
         "date": "2026-12-30",
         "reason": "Numele fără stadiu (neoadjuvant, adjuvant, metastatic) (decizia medicului)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „FOLFIRINOX modificat”, înainte „Modified FOLFIRINOX” (decizia medicului, 02.01.2027)."
       }
     ]
   },
@@ -8873,13 +9071,25 @@
     "id": "gu-durvalumab-gc-periop",
     "date": "2026-12-27",
     "reason": "Schemă nouă: durvalumab + gemcitabină + cisplatină, perioperator (NIAGARA; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Durvalumab + Gemcitabine + Cisplatin (perioperator)”, înainte „Durvalumab + Gemcitabine + Cisplatin (Perioperative)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gu-ddmvac",
     "date": "2026-12-27",
     "reason": "Schemă nouă: MVAC la 14 zile (NCCP 00333; decizia medicului, 28.12.2026). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Dose-Dense MVAC (la 14 zile)”, înainte „Dose-Dense MVAC (14 days)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gu-tip",
@@ -8927,25 +9137,49 @@
     "id": "hn-gp-induction",
     "date": "2026-12-27",
     "reason": "Schemă nouă: gemcitabină 1000 + cisplatină 80, inducție nazofaringe (NCCP 00903; decizia medicului, 28.12.2026). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (inducție)”, înainte „Gemcitabine 1000 mg/m² + Cisplatin 80 mg/m² (Induction)” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "hn-pembro-periop",
     "date": "2026-12-27",
     "reason": "Schemă nouă: pembrolizumab perioperator (KEYNOTE-689; decizia medicului, 28.12.2026). Cisplatina în 2 ore, la 1000 mL (decizia medicului, 30.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Pembrolizumab (perioperator) ± Cisplatin + RT”, înainte „Pembrolizumab (Perioperative) ± Cisplatin + RT” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "hn-nivolumab-240",
     "date": "2026-12-27",
     "reason": "Schemă nouă: nivolumab 240 mg la 14 zile, cap și gât (NCCP 00483; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Nivolumab 240 mg monoterapie”, înainte „Nivolumab 240 mg monotherapy” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "hn-nivolumab-480",
     "date": "2026-12-27",
     "reason": "Schemă nouă: nivolumab 480 mg la 28 de zile, cap și gât (NCCP 00484; decizia medicului, 28.12.2026).",
-    "from": null
+    "from": null,
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Nivolumab 480 mg monoterapie”, înainte „Nivolumab 480 mg monotherapy” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "gyn-endometrial-durva-olaparib",
@@ -9088,7 +9322,13 @@
           "Hearing loss"
         ]
       }
-    }
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Cisplatin 40 mg/m² săptămânal + RT”, înainte „Cisplatin 40 mg/m² weekly + RT” (decizia medicului, 02.01.2027)."
+      }
+    ]
   },
   {
     "id": "00387a",
@@ -9181,6 +9421,217 @@
         }
       ],
       "subtype": "Cervical Cancer"
+    },
+    "also": [
+      {
+        "date": "2027-01-02",
+        "reason": "Numele schemei în română: „Cisplatin + radioterapie”, înainte „Cisplatin + Radiotherapy” (decizia medicului, 02.01.2027)."
+      }
+    ]
+  },
+  {
+    "id": "breast-olaparib-brca",
+    "date": "2027-01-02",
+    "reason": "Numele schemei în română: „Olaparib (cu mutație BRCA)”, înainte „Olaparib (BRCA-mutated)” (decizia medicului, 02.01.2027).",
+    "from": {
+      "id": "breast-olaparib-brca",
+      "name": "Olaparib (BRCA-mutated)",
+      "description": "PARP inhibitor for BRCA-mutated metastatic breast cancer",
+      "category": "metastatic",
+      "lineOfTherapy": "second-line",
+      "biomarkerRequirements": [
+        {
+          "name": "BRCA1/2",
+          "status": "mutated",
+          "testingMethod": "NGS",
+          "required": true,
+          "turnaroundTime": "7-14 days"
+        }
+      ],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1
+        ],
+        "biomarkers": [
+          "BRCA1 or BRCA2 germline mutation"
+        ],
+        "contraindications": [
+          "Pregnancy",
+          "Severe bone marrow suppression"
+        ]
+      },
+      "drugs": [
+        {
+          "name": "Olaparib",
+          "dosage": "300",
+          "unit": "mg",
+          "route": "PO",
+          "day": "1-28",
+          "drugClass": "targeted",
+          "mechanismOfAction": "PARP1/2 inhibitor",
+          "monitoring": [
+            "CBC",
+            "MCV",
+            "Renal function"
+          ],
+          "notes": "Twice daily dosing, avoid with strong CYP3A inhibitors"
+        }
+      ],
+      "schedule": "Continuous 28-day cycles",
+      "cycles": 999,
+      "mechanismOfAction": "Synthetic lethality in BRCA-deficient tumors",
+      "responseRates": {
+        "overall": 60,
+        "progressionFreeSurvival": "7.0 months"
+      }
+    }
+  },
+  {
+    "id": "00455h",
+    "date": "2027-01-02",
+    "reason": "Numele schemei în română: „Pembrolizumab 200 mg monoterapie”, înainte „Pembrolizumab 200 mg monotherapy” (decizia medicului, 02.01.2027).",
+    "from": {
+      "id": "00455h",
+      "name": "Pembrolizumab 200 mg monotherapy",
+      "description": "Pembrolizumab monotherapy for HNSCC CPS ≥ 1",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "schedule": "q3w",
+      "cycles": 35,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "200",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "mechanismOfAction": "PD-1 inhibitor",
+          "administrationDuration": "30 minutes",
+          "dilution": "100 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "LFTs",
+            "Endocrine panel",
+            "Immune-related AEs"
+          ]
+        }
+      ],
+      "premedications": [],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "PD-L1 CPS ≥ 1"
+        ],
+        "contraindications": [
+          "Active autoimmune disease",
+          "Severe immunodeficiency"
+        ]
+      },
+      "mechanismOfAction": "PD-1 checkpoint inhibition",
+      "responseRates": {
+        "overall": 17,
+        "progressionFreeSurvival": "3.4 months"
+      }
+    }
+  },
+  {
+    "id": "00558h",
+    "date": "2027-01-02",
+    "reason": "Numele schemei în română: „Pembrolizumab 400 mg monoterapie”, înainte „Pembrolizumab 400 mg monotherapy” (decizia medicului, 02.01.2027).",
+    "from": {
+      "id": "00558h",
+      "name": "Pembrolizumab 400 mg monotherapy",
+      "description": "Pembrolizumab 400 mg q6w dosing",
+      "category": "metastatic",
+      "lineOfTherapy": "first-line",
+      "schedule": "q6w",
+      "cycles": 18,
+      "drugs": [
+        {
+          "name": "Pembrolizumab",
+          "dosage": "400",
+          "unit": "mg",
+          "route": "IV",
+          "day": "Day 1",
+          "drugClass": "immunotherapy",
+          "mechanismOfAction": "PD-1 inhibitor",
+          "administrationDuration": "30 minutes",
+          "dilution": "100 mL Normal saline 0.9%",
+          "monitoring": [
+            "CBC",
+            "LFTs",
+            "Endocrine panel",
+            "Immune-related AEs"
+          ]
+        }
+      ],
+      "premedications": [],
+      "eligibilityCriteria": {
+        "ecogStatus": [
+          0,
+          1,
+          2
+        ],
+        "biomarkers": [
+          "PD-L1 CPS ≥ 1"
+        ],
+        "contraindications": [
+          "Active autoimmune disease",
+          "Severe immunodeficiency"
+        ]
+      }
+    }
+  },
+  {
+    "id": "nccn-ovarian-002",
+    "date": "2027-01-02",
+    "reason": "Numele schemei în română: „Olaparib (întreținere)”, înainte „Olaparib maintenance” (decizia medicului, 02.01.2027).",
+    "from": {
+      "id": "nccn-ovarian-002",
+      "name": "Olaparib maintenance",
+      "category": "adjuvant",
+      "description": "BRCA mutated ovarian cancer post-platinum response (NCCN/ESMO category 1 maintenance)",
+      "schedule": "Continuous daily",
+      "cycles": 24,
+      "drugs": [
+        {
+          "name": "Olaparib",
+          "dosage": "300",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily"
+        }
+      ],
+      "subtype": "Ovarian Cancer"
+    }
+  },
+  {
+    "id": "nccn-ovarian-005",
+    "date": "2027-01-02",
+    "reason": "Numele schemei în română: „Rucaparib (întreținere)”, înainte „Rucaparib maintenance” (decizia medicului, 02.01.2027).",
+    "from": {
+      "id": "nccn-ovarian-005",
+      "name": "Rucaparib maintenance",
+      "category": "adjuvant",
+      "description": "BRCAm platinum-sensitive recurrent ovarian cancer (NCCN update)",
+      "schedule": "Continuous daily",
+      "cycles": 999,
+      "drugs": [
+        {
+          "name": "Rucaparib",
+          "dosage": "600",
+          "unit": "mg",
+          "route": "PO",
+          "day": "Twice daily"
+        }
+      ],
+      "subtype": "Ovarian Cancer"
     }
   }
 ]

@@ -36,7 +36,7 @@ import { basisUnit, dayDoseText, doseBasis, doseTotal, pumpDuration } from "@/co
 import { amountText, doseFromInput, doseText, doseToInput, num, roundDose } from "@/core/format";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoDoseCheck, isValidChoice, recommendedDoseNote, variantKey } from "@/core/dose";
-import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, applyCarriedEdits, carriedEdits, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdit, type CarriedEdits } from "@/core/doseStep";
+import { applyDoseEdit, applyExtraDoseEdit, extraDoseReductionWarning, doseInputsKey, doseWorkKey, regimenWorkId, storedWorkFor, effectiveBsa, applyCarriedEdits, carriedEdits, generateBlocks, generateSheet, plannedCumulative, sameSeriesWork, stableJson, writtenNotes, type CarriedEdit, type CarriedEdits } from "@/core/doseStep";
 import { doneSheetToReplace, loadSheets, storedAppts } from "@/core/sheets";
 import { Textarea } from "@/components/ui/textarea";
 import { bsaText, calvertCapText, schemeDoseText, unitText } from "@/core/sheetView";
@@ -441,6 +441,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
 
   const validity = validatePatientSafe(d);
   const cx = t ? { bsa: p, weight: n, crcl: s, schedule: t.schedule } : null;
+  const blocks = generateBlocks({ patient: d, shown, pending, stale, validity, displayName: drugDisplayName });
 
   const generate = () => {
     if (!t) return;
@@ -471,6 +472,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       replacesDone: replacesDone(),
       // recitite acum: o cură poate fi marcată între timp în programator
       cumulative: plannedCumulative(d, p, shown, cycle, t.id, loadCumulativeContext, localToday()),
+      today: localToday(),
     });
     if (!res.ok) {
       if ("error" in res) toast.error(res.error);
@@ -1071,7 +1073,12 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           <p className="text-sm text-muted-foreground mb-2">Apar în caseta „Observații” de la finalul fișei. Opțional.</p>
           <Textarea id="sheet-note" data-testid="sheet-note-input" rows={3} maxLength={1500} className="bg-background" value={sheetNote} onChange={(e) => setSheetNote(e.target.value)} />
         </div>
-        <div className="flex flex-col sm:flex-row gap-2 sm:justify-end pt-4 border-t">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:justify-end pt-4 border-t">
+          {blocks.length > 0 && (
+            <div id="generate-blocked" className="basis-full text-sm text-amber-800 sm:text-right" role="status" data-testid="generate-blocked">
+              <strong>Fișa nu se poate genera încă.</strong> {blocks.join(" ")}
+            </div>
+          )}
           {editButtons}
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={saveDoses} disabled={stale} className="flex items-center gap-1" data-testid="save-doses">
@@ -1087,16 +1094,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
           <Button
             onClick={generate}
             className="flex items-center gap-2"
-            disabled={
-              !d?.cnp ||
-              !d?.fullName ||
-              !shown.length ||
-              pending.length > 0 ||
-              !validity.isValid ||
-              stale ||
-              shown.every((q) => q.selected === false) ||
-              shown.some((q) => q.selected !== false && !(Number(q.finalDose) > 0))
-            }
+            disabled={blocks.length > 0}
+            aria-describedby={blocks.length > 0 ? "generate-blocked" : undefined}
           >
             <FileText className="h-4 w-4" />
             {tr("doseCalculator.generateSheet", "Generează fișa tratament")}

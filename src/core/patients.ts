@@ -13,6 +13,8 @@ export interface SavedPatient {
   lastName: string;
   cnp: string;
   foNumber: string;
+  /** diagnosticul de pe fișă, opțional (02.01.2027) */
+  diagnosis?: string;
   sex: string;
   age: string;
   weight: string;
@@ -64,6 +66,7 @@ export function patientRecord(d: Record<string, any>, regimen?: { id: string; na
     lastName,
     cnp: str(d.cnp).replace(/\D/g, ""),
     foNumber: str(d.foNumber),
+    ...(str(d.diagnosis).trim() ? { diagnosis: str(d.diagnosis).trim() } : {}),
     sex: str(d.sex),
     age: str(d.age),
     weight: str(d.weight),
@@ -83,7 +86,7 @@ export function patientRecord(d: Record<string, any>, regimen?: { id: string; na
 }
 
 /** Etapa 6 (M3): câmpurile de text ale pacientului sunt text (un import cu un CNP numeric oprea căutarea). */
-const TEXT_FIELDS = ["firstName", "lastName", "cnp", "foNumber", "sex", "age", "weight", "weightUnit", "height"] as const;
+const TEXT_FIELDS = ["firstName", "lastName", "cnp", "foNumber", "diagnosis", "sex", "age", "weight", "weightUnit", "height"] as const;
 export function cleanPatient(p: SavedPatient): SavedPatient {
   if (TEXT_FIELDS.every((k) => p[k] === undefined || typeof p[k] === "string")) return p;
   const out = { ...p } as SavedPatient;

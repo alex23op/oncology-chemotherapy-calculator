@@ -535,7 +535,9 @@ check("B-15", !!a && a === b, [a, b]);
       const b = [...document.querySelectorAll("button")].filter((x) => /Generează fișa tratament/.test(x.innerText)).pop();
       return b.parentElement.innerText + " " + (b.title || "");
     });
-    defect("B-17", /CNP/.test(text), /Generează fișa/.test(text), text);
+    defect("B-17", /Lipsește: CNP/.test(text), /Generează fișa/.test(text), text);
+    await start("tc-adj");
+    check("B-17: fără explicație când fișa se poate genera", (await pg.getByTestId("generate-blocked").count()) === 0);
   },
   async "B-18 dialogul de tipărire închis"() {
     await start("tc-adj");
@@ -545,8 +547,17 @@ check("B-15", !!a && a === b, [a, b]);
     await pg.getByRole("button", { name: /^(Print|Tip[aă]r|Imprim)/i }).last().click();
     await wait(1800);
     check("tipărirea a fost cerută o dată", (await pg.evaluate(() => window.__tiparit)) === 1);
-    const intreaba = await pg.getByText(/s-a tipărit\?/i).count();
-    defect("B-18", intreaba > 0 || (await pg.evaluate(() => !!localStorage.getItem("clinical-treatment-data"))), true, "formularul nesalvat s-a șters");
+    const intrebare = pg.getByTestId("ask-printed");
+    const inceput = () => pg.evaluate(() => !!localStorage.getItem("clinical-treatment-data"));
+    defect("B-18", /S-a tipărit fișa\?/.test(await intrebare.innerText()) && (await inceput()), true, "formularul nesalvat s-a șters");
+    await pg.getByTestId("printed-no").click();
+    await wait(1500);
+    check("B-18: la „Nu”, fișa și datele rămân", (await inceput()) && (await pg.locator("#protocol-print").isVisible()) && !(await intrebare.count()));
+    await pg.getByRole("button", { name: /^(Print|Tip[aă]r|Imprim)/i }).last().click();
+    await wait(1500);
+    await pg.getByTestId("printed-yes").click();
+    await wait(1500);
+    check("B-18: la „Da”, sesiunea se încheie", !(await inceput()) && (await pg.evaluate(() => window.__tiparit)) === 2);
   },
   async "B-19 diagnosticul"() {
     await start("tc-adj");
@@ -555,6 +566,15 @@ check("B-15", !!a && a === b, [a, b]);
     await pas("pacient");
     const camp = await pg.evaluate(() => /diagnostic/i.test([...document.querySelectorAll("label")].map((l) => l.innerText).join("\n")));
     defect("B-19", !/Diagnostic\t/.test(f) || camp, /Diagnostic\t\s*(\n|$)/.test(f), "rând gol pe fișă, fără câmp în formular");
+    await pg.locator("#diagnosis").fill("Cancer mamar drept C50.9");
+    await pg.locator("#diagnosis").blur();
+    await wait(600);
+    await pas("fisa");
+    check("B-19: diagnosticul schimbat cere o fișă nouă", /s-au schimbat după generarea fișei/.test(await pg.getByTestId("sheet-stale").innerText()));
+    await pas("doze");
+    await genereaza();
+    check("B-19: diagnosticul pe fișă", /Diagnostic\tCancer mamar drept C50\.9/.test((await fise())[0]), (await fise())[0]);
+    check("B-19: și la pacientul salvat", (await ls("onco_patients_v1"))[0]?.diagnosis === "Cancer mamar drept C50.9");
   },
   async "P-01, P-02, P-03 valori neverosimile"() {
     for (const [cheie, pacient, cuvant] of [
@@ -592,7 +612,13 @@ check("B-15", !!a && a === b, [a, b]);
   async "P-14 data din trecut"() {
     await start("tc-adj", { treatmentDate: "2025-01-10" });
     const ok = await genereaza();
-    defect("P-14", !ok || /dat[aă]|trecut/i.test(intrebari()), ok, intrebari());
+    defect("P-14", /Data tratamentului, 10\.01\.2025, este în trecut/.test(intrebari()), ok, intrebari());
+    await start("tc-adj", { treatmentDate: "2026-12-03" });
+    await genereaza();
+    check("P-14: întreabă și pentru ieri", /03\.12\.2026, este în trecut \(ieri\)/.test(intrebari()), intrebari());
+    await start("tc-adj");
+    await genereaza();
+    check("P-14: pentru azi nu întreabă", !/trecut/.test(intrebari()), intrebari());
   },
   // ---- comportamente corecte la audit, care trebuie să rămână așa
   async "dublu clic, date schimbate, reîncărcare, doi pacienți"() {
