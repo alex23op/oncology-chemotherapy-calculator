@@ -49,7 +49,7 @@ Avertismentul apare la „Calcul doze”, iar depășirea dozei finale cere conf
 
 ## Schemele schimbate (117)
 
-Fiecare schimbare are motivul și data în `src/core/data/regimen-changes.json` (forma veche în `from`).
+Fiecare schimbare are motivul și data în `tests/original/regimen-changes.json` (forma veche în `from`).
 Traducerile textelor noi: `src/core/data/clinical-text.ro.json`. Leucovorinul din schemele GTN
 (MTX/acid folinic, EMA-CO, EMA/EP) folosește numele existent „Leucovorin” (afișat „Calciu folinat
 (leucovorin)”); mesna e medicament nou în listă (VeIP).

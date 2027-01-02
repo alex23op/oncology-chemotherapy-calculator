@@ -18,7 +18,7 @@ Data: 05.12.2026. Ramura `pas5-rescriere`.
 | Decizie | Ce s-a schimbat | Test |
 |---|---|---|
 | O1 | Fără alarmă când doza depășește limita cu cel mult 0,05 mg (rotunjire, de exemplu din BSA-ul rotunjit), atât pe doza calculată, cât și pe doza finală. Exemplu: pemetrexed 500 mg/m², 820 mg la 51 kg/178 cm. | `engine.test.ts` (diferențele față de regulile vechi sunt doar cele decise), `doses-treatment.mjs` (pemetrexed 820 mg fără alarmă, 821 mg cu alarmă) |
-| M2 paclitaxel | Limita la 3 săptămâni: 175 → 200 mg/m², pentru toate schemele (05.12.2026). Înregistrată în `src/core/data/limit-changes.json`. La U05/U11 (pacient obez, AC-T) alarma de paclitaxel „175.0 depășește 175” nu mai apare (limita nouă, și O1), deci nici confirmarea; U11 generează acum fișa. | `engine.test.ts`, `data-patient.test.ts`, `doses-treatment.mjs` |
+| M2 paclitaxel | Limita la 3 săptămâni: 175 → 200 mg/m², pentru toate schemele (05.12.2026). Înregistrată în `tests/original/limit-changes.json`. La U05/U11 (pacient obez, AC-T) alarma de paclitaxel „175.0 depășește 175” nu mai apare (limita nouă, și O1), deci nici confirmarea; U11 generează acum fișa. | `engine.test.ts`, `data-patient.test.ts`, `doses-treatment.mjs` |
 | M2 niraparib | La doza aleasă din interval nu mai apare „diferă de doza din protocol”. | `engine.test.ts`, ecranul `step4_niraparib_300` |
 | O12 | Eticheta câmpului „Doză finală” are numele medicamentului (era `{drug}`). | ecranul `step4_act_edit` |
 | O15 | Volumul de solvent se alege la „Calcul doze”; verificarea concentrației și fișa folosesc volumul ales. Fără alegere, ca acum. | `doses-treatment.mjs` |
