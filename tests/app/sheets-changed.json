@@ -1862,17 +1862,28 @@
  },
  "lung-pembrolizumab-mono": {
   "sheet": [
+   "+ Pembrolizumab monoterapie",
+   "- Pembrolizumab Monotherapy",
    "+ \t200 mg\t200 mg\tNaCl 0,9% 100 mL\t30 de minute\t☐\t…… / ……",
-   "- \t200 mg\t200 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……"
+   "- \t200 mg\t200 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Pembrolizumab monoterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Pembrolizumab Monotherapy · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Pembrolizumab monoterapie      Ciclul 1 din 35",
+   "- Pembrolizumab Monotherapy      Ciclul 1 din 35",
    "+ NaCl 0,9% 100 mL",
-   "- NaCl 0,9%"
+   "- NaCl 0,9%",
+   "+ Generat 04.12.2026 · Pembrolizumab monoterapie · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Pembrolizumab Monotherapy · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
-   ".drugs.0.volume: undefined → 100"
+   ".drugs.0.volume: undefined → 100",
+   ".regimenName: \"Pembrolizumab Monotherapy\" → \"Pembrolizumab monoterapie\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-pembrolizumab-monoterapie-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
@@ -3988,6 +3999,8 @@
  },
  "esmo-ovarian-004": {
   "sheet": [
+   "+ Pembrolizumab + chimioterapie",
+   "- Pembrolizumab + Chemotherapy",
    "+ \t200 mg\t200 mg\tNaCl 0,9% 100 mL\t30 min\t☐\t…… / ……",
    "+ 2\tPaclitaxel",
    "- \t200 mg\t200 mg\tNaCl 0,9%\t30 min\t☐\t…… / ……",
@@ -3997,9 +4010,13 @@
    "- \tAUC 5\t569.5 mg\tNaCl 0,9%\t–\t☐\t…… / ……",
    "- 3\tPaclitaxel",
    "+ \tAUC 5\t569.5 mg\tGlucoză 5% 500 mL\t60 min\t☐\t…… / ……",
-   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t–\t☐\t…… / ……"
+   "- \t175 mg/m²\t346.5 mg\tNaCl 0,9% 500 mL\t–\t☐\t…… / ……",
+   "+ Generat 04.12.2026, 09:00:00 · Pembrolizumab + chimioterapie · Ciclul 1 · Următorul ciclu 25.12.2026",
+   "- Generat 04.12.2026, 09:00:00 · Pembrolizumab + Chemotherapy · Ciclul 1 · Următorul ciclu 25.12.2026"
   ],
   "word": [
+   "+ Pembrolizumab + chimioterapie      Ciclul 1 din 6",
+   "- Pembrolizumab + Chemotherapy      Ciclul 1 din 6",
    "+ NaCl 0,9% 100 mL",
    "- NaCl 0,9%",
    "+ Paclitaxel",
@@ -4019,7 +4036,9 @@
    "- 175 mg/m²",
    "- 346.5 mg",
    "- NaCl 0,9% 500 mL",
-   "- –"
+   "- –",
+   "+ Generat 04.12.2026 · Pembrolizumab + chimioterapie · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită.",
+   "- Generat 04.12.2026 · Pembrolizumab + Chemotherapy · Ciclul 1. Document generat automat de o versiune alpha; necesită verificare clinică înainte de administrare. Aplicația nu verifică: funcția hepatică, interacțiunile, contraindicațiile după biomarkeri, doza maximă pentru medicamentele fără limită."
   ],
   "record": [
    ".drugs.0.volume: undefined → 100",
@@ -4032,9 +4051,12 @@
    ".drugs.2.duration: \"\" → \"60 min\"",
    ".drugs.2.name: \"Paclitaxel\" → \"Carboplatin\"",
    ".drugs.2.schemeDose: \"175 mg/m²\" → \"AUC5 AUC\"",
-   ".drugs.2.solvent: \"NS\" → \"D5W\""
+   ".drugs.2.solvent: \"NS\" → \"D5W\"",
+   ".regimenName: \"Pembrolizumab + Chemotherapy\" → \"Pembrolizumab + chimioterapie\""
   ],
-  "fileName": [],
+  "fileName": [
+   "fisa-tratament-1960515400004-pembrolizumab-chimioterapie-ciclul1-2026-12-04.docx"
+  ],
   "extraSheets": [],
   "extraWord": [],
   "extraRecords": []
