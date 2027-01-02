@@ -34,7 +34,7 @@ describe("doza maximă din RCP (maxDoseMg)", () => {
   });
   it("enfortumab 125 mg, dactinomicină 2 mg, trifluridină/tipiracil 80 mg pe priză", () => {
     expect(calculateRegimen(reg("nccn-gu-001"), pt(2, 120), {}, 1)[0].doseAlert?.warning).toMatch(/125 mg/);
-    expect(calculateRegimen(reg("esmo-gtn-004"), pt(1.7, 70), {}, 1)[0].doseAlert?.warning).toMatch(/2 mg din RCP/);
+    expect(calculateRegimen(reg("esmo-gtn-004"), pt(1.7, 70), {}, 1)[0].doseAlert?.warning).toBe("Doza calculată de Actinomycin D (2.13 mg) depășește doza maximă a schemei (2 mg)");
     expect(calculateRegimen(reg("esmo-gtn-004"), pt(1.6, 70), {}, 1)[0].doseAlert).toBeUndefined();
     expect(calculateRegimen(reg("gi-colorectal-030"), pt(2.4, 90), {}, 1)[0].doseAlert?.warning).toMatch(/80 mg/);
     expect(calculateRegimen(reg("gi-colorectal-030"), pt(2.2, 90), {}, 1)[0].doseAlert).toBeUndefined();

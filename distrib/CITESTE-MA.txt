@@ -60,6 +60,13 @@ Interfața și fișa (02.01.2027)
 - Numele schemelor sunt în română. Căutarea găsește și numele vechi („weekly”, „maintenance”).
 - Fișa din Word se poate modifica: verificați-o cu fișa din aplicație.
 
+Căsuțe pentru fiecare zi (02.01.2027)
+- La tratamentele date mai multe zile la rând (de exemplu BEP, VIP, etopozid în zilele 1–3), fișa are câte o căsuță
+  „Adm.” și o oră pentru fiecare zi: Z1, Z2, Z3… Premedicația are și ea căsuțe pe zile; cele nefolosite rămân goale.
+- 5-FU în pompă și medicamentele luate acasă au o singură căsuță.
+- Pe fiecare pagină scrie ciclul și ziua: „C1 Z8” înseamnă ciclul 1, ziua 8.
+- Actinomycin D (monoterapie): schema este numai pulsul la 14 zile, iar data ciclului următor se completează.
+
 Limitele de doză (02.01.2027)
 - Metotrexat 1 mg/kg (boala trofoblastică): avertisment peste 60 mg, maximul din RCP. Doza nu se schimbă singură și
   puteți alege doza mai mare.

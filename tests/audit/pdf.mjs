@@ -34,7 +34,7 @@ export function paginiGresite(pagini, { nume, cnp, fo }, fise) {
   const lipit = (t) => String(t).replace(/\s+/g, "");
   const nr = pagini.map((t, i) => {
     for (const v of [nume, cnp, fo]) if (!lipit(t).includes(lipit(v))) out.push(`pagina ${i + 1} fără „${v}”`);
-    const m = [...t.matchAll(/Ziua\s+(\d+)\s+·\s+Fișa\s+nr\.\s+\d{6}\s+·\s+pagina\s+(\d+)\s+din\s+(\d+)/g)];
+    const m = [...t.matchAll(/C\d+\s+Z(\d+)(?:–\d+)?\s+·\s+Fișa\s+nr\.\s+\d{6}\s+·\s+pagina\s+(\d+)\s+din\s+(\d+)/g)];
     if (m.length !== 1) out.push(`pagina ${i + 1}: ${m.length} numerotări`);
     return m[0] ? m[0].slice(1).map(Number) : [0, 0, 0];
   });

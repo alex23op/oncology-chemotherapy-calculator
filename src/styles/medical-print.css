@@ -141,6 +141,21 @@
   font-size: 12pt;
   line-height: 1;
 }
+/* câte o căsuță pentru fiecare zi (02.01.2027): premedicația pe coloane, chimioterapia pe rânduri */
+.ms-table .ms-chk-day {
+  width: 7mm;
+  padding-left: 0;
+  padding-right: 0;
+}
+.ms-day {
+  height: 4.5mm;
+  line-height: 4.5mm;
+  white-space: nowrap;
+}
+.ms-day > span {
+  font-size: 8.5pt;
+  vertical-align: 0.5px;
+}
 .ms-w-nr {
   width: 9mm;
 }

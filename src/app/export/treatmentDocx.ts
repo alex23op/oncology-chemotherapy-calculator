@@ -74,35 +74,45 @@ function patientTable(v: SheetView) {
 
 function premedTable(v: SheetView, width: number) {
   if (!v.premeds) return null;
+  // tratament pe mai multe zile la rând: câte o coloană „Adm.” pentru fiecare zi, ca la tipărire (02.01.2027)
+  const many = v.days.length > 1;
+  const box = many ? 5 : 6;
+  const boxes = many ? v.days.length : 1;
+  const rest = (p: number) => Math.round((p * (100 - box * boxes)) / 94);
+  const [wName, wDose, wRoute] = [rest(28), rest(24), 8];
+  const wNote = 100 - box * boxes - wName - wDose - wRoute;
+  const rows2 = many ? 2 : undefined;
+  const span = 4 + boxes;
   const rows = [
     new TableRow({
       tableHeader: true,
       children: [
-        cell("Adm.", { head: true, w: 6, center: true }),
-        cell("Medicament", { head: true, w: 28 }),
-        cell("Doză", { head: true, w: 24, center: true }),
-        cell("Cale", { head: true, w: 8, center: true }),
-        cell("Observații", { head: true, w: 34 }),
+        cell("Adm.", { head: true, w: box * boxes, center: true, span: many ? boxes : undefined }),
+        cell("Medicament", { head: true, w: wName, rows: rows2 }),
+        cell("Doză", { head: true, w: wDose, center: true, rows: rows2 }),
+        cell("Cale", { head: true, w: wRoute, center: true, rows: rows2 }),
+        cell("Observații", { head: true, w: wNote, rows: rows2 }),
       ],
     }),
+    ...(many ? [new TableRow({ tableHeader: true, children: v.days.map((d) => cell(`Z${d}`, { head: true, w: box, center: true })) })] : []),
     ...v.premeds.map((r) =>
       r.kind === "group"
-        ? new TableRow({ children: [cell(r.text || "", { span: 5, bold: true })] })
+        ? new TableRow({ children: [cell(r.text || "", { span, bold: true })] })
         : r.kind === "note"
-          ? new TableRow({ children: [cell(r.text || "", { span: 5 })] })
+          ? new TableRow({ children: [cell(r.text || "", { span })] })
           : new TableRow({
               children: [
-                cell("☐", { center: true, w: 6 }),
-                cell(r.name || "", { w: 28 }),
-                cell([[run(r.dose || "", { bold: true })], ...(r.doseNote ? [[run(r.doseNote, { size: 15 })]] : [])], { w: 24, center: true }),
-                cell(r.route || "", { w: 8, center: true }),
+                ...Array.from({ length: boxes }, () => cell("☐", { center: true, w: box })),
+                cell(r.name || "", { w: wName }),
+                cell([[run(r.dose || "", { bold: true })], ...(r.doseNote ? [[run(r.doseNote, { size: 15 })]] : [])], { w: wDose, center: true }),
+                cell(r.route || "", { w: wRoute, center: true }),
                 // o căsuță de observații pe PEV (09.12.2026)
-                ...(r.noteSpan === 0 ? [] : [cell(r.note || "", { w: 34, rows: r.noteSpan || 1 })]),
+                ...(r.noteSpan === 0 ? [] : [cell(r.note || "", { w: wNote, rows: r.noteSpan || 1 })]),
               ],
             }),
     ),
   ];
-  return new Table({ ...fixedTable([6, 28, 24, 8, 34], width), rows });
+  return new Table({ ...fixedTable([...Array<number>(boxes).fill(box), wName, wDose, wRoute, wNote], width), rows });
 }
 
 /** Textul medicului pe rânduri, cu un început îngroșat. */
@@ -137,8 +147,8 @@ function drugTable(v: SheetView, width: number) {
         cell([[run(d.finalDose, { bold: true })], ...(d.doseTotal ? [[run(d.doseTotal.text, d.doseTotal.pump ? { bold: true } : { size: 15 })]] : [])], { center: true }),
         cell(d.solvent),
         cell(d.duration, { center: true }),
-        cell("☐", { center: true }),
-        cell("…… / ……", { center: true }),
+        cell(d.days.length ? d.days.map((x) => [run(`Z${x}\u00a0☐`, { size: 16 })]) : "☐", { center: true }),
+        cell(d.days.length ? d.days.map(() => [run("…… / ……", { size: 16 })]) : "…… / ……", { center: true }),
       ],
     });
     // observația medicului, pe un rând întreg sub medicament (30.12.2026)

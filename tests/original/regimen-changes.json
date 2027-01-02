@@ -4331,6 +4331,10 @@
       {
         "date": "2027-01-02",
         "reason": "Numele schemei în română: „Actinomycin D (monoterapie)”, înainte „Actinomycin D (single-agent)” (decizia medicului, 02.01.2027)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Programul este numai pulsul la 14 zile (înainte „Puls sau schemă de 5 zile”, dar doza era numai a pulsului). Maximul de 2 mg e al schemei (GOG 174), nu din RCP (decizia medicului, 02.01.2027)."
       }
     ]
   },

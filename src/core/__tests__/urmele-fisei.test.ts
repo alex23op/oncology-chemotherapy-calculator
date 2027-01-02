@@ -32,7 +32,7 @@ describe("urmele fișei", () => {
     const [v] = sheetViews(f);
     expect(v.sheetNo).toBe(sheetNumber(f));
     expect(v.generated).toBe("04.12.2026, 09:00:04");
-    expect(pageFoot(v).replace(/\u00a0/g, " ")).toBe(`Fictiv Test · CNP 1660515400005 · F.O. F-1 · Ziua 1 · Fișa nr. ${v.sheetNo}`);
+    expect(pageFoot(v).replace(/\u00a0/g, " ")).toBe(`Fictiv Test · CNP 1660515400005 · F.O. F-1 · C1 Z1 · Fișa nr. ${v.sheetNo}`);
     expect(JSON.stringify(v)).not.toMatch(/Creatinina nu/);
     const rec = buildSheetRecord(f as unknown as SheetSource, undefined, AT + 5);
     expect(rec).toMatchObject({ no: v.sheetNo, generatedAt: AT, confirmations: ["Creatinina nu este completată."] });

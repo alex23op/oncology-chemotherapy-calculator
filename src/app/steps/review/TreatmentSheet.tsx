@@ -14,7 +14,31 @@ function Kv({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Premeds({ rows }: { rows: SheetView["premeds"] }) {
+/** Căsuța „Adm.” și ora: una singură sau câte una pe zi, pe același rând în ambele coloane (02.01.2027). */
+const Box = ({ days }: { days: number[] }) => (
+  <td className="ms-chk">
+    {days.length
+      ? days.map((d) => (
+          <div key={d} className="ms-day">
+            <span>Z{d}</span>&nbsp;☐
+          </div>
+        ))
+      : "☐"}
+  </td>
+);
+const Time = ({ days }: { days: number[] }) => (
+  <td className="ms-time">
+    {days.length
+      ? days.map((d) => (
+          <div key={d} className="ms-day">
+            …… / ……
+          </div>
+        ))
+      : "…… / ……"}
+  </td>
+);
+
+function Premeds({ rows, days }: { rows: SheetView["premeds"]; days: number[] }) {
   if (!rows) return <p className="ms-unchosen">{NO_PREMED}</p>;
   // un <tbody> pe PEV, ca un PEV să nu se rupă între pagini (09.12.2026)
   const blocks: NonNullable<SheetView["premeds"]>[] = [];
@@ -22,33 +46,54 @@ function Premeds({ rows }: { rows: SheetView["premeds"] }) {
     if (r.kind === "group" || !blocks.length) blocks.push([]);
     blocks[blocks.length - 1].push(r);
   }
+  // tratament pe mai multe zile la rând: câte o căsuță pentru fiecare zi, la fiecare medicament
+  const many = days.length > 1;
+  const h = many ? 2 : undefined;
+  const span = 4 + (days.length || 1);
   return (
     <table className="ms-table">
       <thead>
         <tr>
-          <th className="ms-chk">Adm.</th>
-          <th>Medicament</th>
-          <th className="ms-w-premed">Doză</th>
-          <th className="ms-w-route">Cale</th>
-          <th className="ms-w-note">Observații</th>
+          {many ? <th colSpan={days.length}>Adm.</th> : <th className="ms-chk">Adm.</th>}
+          <th rowSpan={h}>Medicament</th>
+          <th rowSpan={h} className="ms-w-premed">Doză</th>
+          <th rowSpan={h} className="ms-w-route">Cale</th>
+          <th rowSpan={h} className="ms-w-note">Observații</th>
         </tr>
+        {many && (
+          <tr>
+            {days.map((d) => (
+              <th key={d} className="ms-chk-day">
+                Z{d}
+              </th>
+            ))}
+          </tr>
+        )}
       </thead>
       {blocks.map((b, bi) => (
         <tbody key={bi} className="ms-pev">
           {b.map((r, i) =>
             r.kind === "group" ? (
               <tr key={i} className="ms-sub">
-                <td colSpan={5}>{r.text}</td>
+                <td colSpan={span}>{r.text}</td>
               </tr>
             ) : r.kind === "note" ? (
               <tr key={i}>
-                <td colSpan={5} className="ms-note-row">
+                <td colSpan={span} className="ms-note-row">
                   {r.text}
                 </td>
               </tr>
             ) : (
               <tr key={i}>
-                <td className="ms-chk">☐</td>
+                {many ? (
+                  days.map((d) => (
+                    <td key={d} className="ms-chk ms-chk-day">
+                      ☐
+                    </td>
+                  ))
+                ) : (
+                  <td className="ms-chk">☐</td>
+                )}
                 <td>{r.name}</td>
                 <td className="ms-c">
                   <strong>{r.dose}</strong>
@@ -117,8 +162,8 @@ function Drugs({ v }: { v: SheetView }) {
                 <Solvent text={d.solvent} />
               </td>
               <td className="ms-c">{d.duration}</td>
-              <td className="ms-chk">☐</td>
-              <td className="ms-time">…… / ……</td>
+              <Box days={d.days} />
+              <Time days={d.days} />
             </tr>
             {d.observation && (
               <tr className="ms-drug-note">
@@ -167,7 +212,7 @@ function OneSheet({ v, pageBreak }: { v: SheetView; pageBreak: boolean }) {
       </section>
       <section className="ms-sec">
         <h2>Premedicație și îngrijiri suportive</h2>
-        <Premeds rows={v.premeds} />
+        <Premeds rows={v.premeds} days={v.days} />
       </section>
       <section className="ms-sec">
         <h2>Protocol chimioterapie</h2>

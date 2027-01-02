@@ -25,10 +25,16 @@ export interface BasisDrug {
 const NB = "\u00a0";
 const PER_DAY = /\/day$/;
 
-export function doseBasis(d: BasisDrug): DoseBasis {
+/** Prima și ultima zi, la medicamentele date în secție mai multe zile la rând („Days 1-5” → [1, 5]); altfel null. */
+function dayRange(d: BasisDrug): [number, number] | null {
   const m = /^\s*Days?\s+(\d+)\s*[-–]\s*(\d+)(?!\s*,)/i.exec(String(d.day ?? ""));
-  const days = m ? Number(m[2]) - Number(m[1]) + 1 : 1;
-  if (!(days > 1) || /\b(po|oral)\b/i.test(String(d.route ?? ""))) return { kind: "single" };
+  return m && Number(m[2]) > Number(m[1]) && !/\b(po|oral)\b/i.test(String(d.route ?? "")) ? [Number(m[1]), Number(m[2])] : null;
+}
+
+export function doseBasis(d: BasisDrug): DoseBasis {
+  const r = dayRange(d);
+  const days = r ? r[1] - r[0] + 1 : 1;
+  if (!r) return { kind: "single" };
   if (PER_DAY.test(String(d.unit ?? ""))) return { kind: "perDay", days };
   if (d.name === "5-Fluorouracil") return { kind: "total" };
   if (d.name === "Mesna") return { kind: "perDose", times: 3 };
@@ -70,4 +76,15 @@ export function pumpDuration(text: string, d: BasisDrug, solvent?: unknown): str
   const b = doseBasis(d);
   if (b.kind !== "perDay" || d.name !== "5-Fluorouracil" || solventId(solvent) !== "pump") return text;
   return text.replace(/^(\s*(2[0-4])\s*(?:de ore|ore|h)\b)(?:\s*(?:pe zi|\/\s*zi))?(?!.*\bzile\b)/i, `$1 pe zi, ${b.days} zile`);
+}
+
+/**
+ * Zilele cu căsuța „Adm.” și ora lor, pe fișa unui medicament dat mai multe zile la rând (decizia medicului, 02.01.2027):
+ * „Zilele 1–5” → [1, 2, 3, 4, 5]. Gol = o singură căsuță: medicamentele dintr-o zi, cele luate acasă și 5-FU în pompă sau
+ * în perfuzia socotită ca doză totală, care se pregătește o dată pentru toate zilele. La mesna, o căsuță pe zi.
+ */
+export function adminDays(d: BasisDrug, solvent?: unknown): number[] {
+  const r = dayRange(d);
+  if (!r || doseBasis(d).kind === "total" || (d.name === "5-Fluorouracil" && solventId(solvent) === "pump")) return [];
+  return Array.from({ length: r[1] - r[0] + 1 }, (_, i) => r[0] + i);
 }

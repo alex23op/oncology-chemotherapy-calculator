@@ -96,8 +96,11 @@ export const hasNoLimit = (name: unknown): boolean => !DRUG_LIMITS[String(name |
 
 /** Cea mai mare doză recomandată în RCP, la medicamentele fără limită (data/recommended-max.json; 01.01.2027). */
 export const RECOMMENDED_MAX = new Map(Object.entries(recommendedJson.drugs as Record<string, { max: number; unit: "mg" | "mg/kg" | "mg/m²"; source: string }>));
-/** Medicamentul nu are nici limită, nici doză maximă recomandată: aplicația nu-i verifică doza. */
-export const hasNoDoseCheck = (name: unknown): boolean => hasNoLimit(name) && !RECOMMENDED_MAX.has(String(name || ""));
+/**
+ * Medicamentul nu are nici limită, nici doză maximă recomandată: aplicația nu-i verifică doza. `maxDoseMg`: doza maximă
+ * din schemă, dacă are (enfortumab, tisotumab, dactinomicina în puls, trifluridină + tipiracil), se verifică (02.01.2027).
+ */
+export const hasNoDoseCheck = (name: unknown, maxDoseMg?: unknown): boolean => hasNoLimit(name) && !RECOMMENDED_MAX.has(String(name || "")) && !(Number(maxDoseMg) > 0);
 
 // ---- dose calculation --------------------------------------------------------------------------
 
@@ -273,14 +276,17 @@ export function limitAlert(d: Drug, dose: number, pt: Pick<DosePatient, "bsa" | 
       suggestedAction: lim.warnings || "Verificați doza și considerați reducerea sau consultați ghidurile locale",
     };
   // Doza maximă din RCP, pe medicamentul din schemă (tisotumab 200 mg, enfortumab 125 mg,
-  // dactinomicină 2 mg, trifluridină/tipiracil 80 mg pe priză; decizia din 07.12.2026). Doar avertisment.
+  // dactinomicină 2 mg, doza maximă a schemei, trifluridină/tipiracil 80 mg pe priză; decizia din 07.12.2026). Doar avertisment.
   const cap = Number((d as { maxDoseMg?: unknown }).maxDoseMg);
-  if (cap > 0 && dose - ROUNDING_STEP_MG > cap)
+  if (cap > 0 && dose - ROUNDING_STEP_MG > cap) {
+    // dactinomicina: cei 2 mg sunt ai schemei (puls la 14 zile), nu din RCP (decizia din 02.01.2027)
+    const own = !!(d as { maxDoseOfScheme?: unknown }).maxDoseOfScheme;
     return {
       isExceeded: true,
-      warning: `Doza calculată de ${d.name} (${num(roundDose(dose))} mg) depășește doza maximă de ${cap} mg din RCP`,
-      suggestedAction: `RCP-ul plafonează doza la ${cap} mg. Verificați doza.`,
+      warning: `Doza calculată de ${d.name} (${num(roundDose(dose))} mg) depășește doza maximă ${own ? `a schemei (${cap} mg)` : `de ${cap} mg din RCP`}`,
+      suggestedAction: `${own ? "Schema" : "RCP-ul"} plafonează doza la ${cap} mg. Verificați doza.`,
     };
+  }
   // Doza după greutate din RCP (selpercatinib: sub 50 kg, 120 mg de două ori pe zi; decizia medicului,
   // 26.12.2026). Avertisment cu doza sugerată; doza din schemă nu se schimbă singură.
   // Durvalumab: la 30 kg sau mai puțin (36 kg la căile biliare), 20 mg/kg; tremelimumab: la 40 kg sau

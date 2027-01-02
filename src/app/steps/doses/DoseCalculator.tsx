@@ -799,7 +799,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
                     ))}
                   </div>
                 )}
-                {!q.pendingChoice && hasNoDoseCheck(q.drug && q.drug.name) && (
+                {!q.pendingChoice && hasNoDoseCheck(q.drug?.name, (q.drug as { maxDoseMg?: number } | undefined)?.maxDoseMg) && (
                   <p className="mb-3 text-xs text-muted-foreground" data-testid={`no-limit-${k}`}>
                     Fără verificare de doză maximă în aplicație pentru acest medicament.
                   </p>
