@@ -15,6 +15,9 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - numele schemelor în română: „săptămânal”, „întreținere”, „monoterapie”, „cu RT”, „/zi”, „la 21 de zile”. „Dose-Dense” rămâne. Dozele, zilele și programul nu se schimbă. Căutarea găsește și numele vechi, iar programările vechi rămân recunoscute;
   - Word: „Document editabil: verificați cu fișa din aplicație.”, în subsolul fiecărei pagini;
   - numele fișierului Word nu mai pierde literele cu diacritice.
+- **Limitele de doză, verificate în RCP** (deciziile medicului). Dozele schemelor nu se schimbă:
+  - metotrexat 1 mg/kg i.m. (boala trofoblastică): avertisment peste 60 mg pe administrare, pe ecran și pe fișă. Nu întreabă nimic la generare;
+  - limite ridicate: atezolizumab 1680 mg (era 1200), ciclofosfamidă 800 mg/m² (era 600), ifosfamidă 12000 mg/m² pe ciclu (era 6000), metotrexat în doze mari 12000 mg/m² (era 8000).
 - **Curățenie** (nu schimbă dozele, ecranele sau fișele; cele 296 de fișe de referință sunt identice):
   - formele vechi ale schemelor, limitelor și regulilor renale s-au mutat la teste (`tests/original`) și nu se mai livrează;
   - s-au scos textele în engleză care nu se afișau și nu fuseseră verificate: criterii de eligibilitate, rate de răspuns, mecanism de acțiune, monitorizare. „Biomarkeri necesari” se afișează la descrierea schemei și rămâne;

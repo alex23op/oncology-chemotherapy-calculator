@@ -34,7 +34,7 @@ describe("datele de referință, identice cu versiunea actuală", () => {
     expect(withOriginalLimits(() => diff(plain(DRUG_LIMITS), ref.limits))).toEqual([]);
     expect(LIMIT_CHANGES.map((c) => `${c.drug}.${c.path.join(".")}=${JSON.stringify(c.to)}`)).toEqual([
       "Paclitaxel.maxPerCycle.q3w=200",
-      "Cyclophosphamide.maxPerCycle=600",
+      "Cyclophosphamide.maxPerCycle=800",
       "Topotecan.maxPerCycle=4",
       'Methotrexate.variantByProtocolDose=[{"unit":"mg/kg","key":"low"},{"below":100,"key":"low"},{"atMost":1000,"key":"intermediate"},{"key":"high"}]',
       "Carboplatin.maxTotalMg=1000",
@@ -43,7 +43,7 @@ describe("datele de referință, identice cu versiunea actuală", () => {
       'Cetuximab.variantByProtocolDose=[{"below":500,"key":"weekly"},{"key":"q2w"}]',
       "Cisplatin.perCycleTotal=true",
       "Etoposide.perCycleTotal=true",
-      "Ifosfamide.maxPerCycle=6000",
+      "Ifosfamide.maxPerCycle=12000",
       "Ifosfamide.perCycleTotal=true",
       // auditul extern (13.12.2026): limitele pe zi (M2, M4) și paclitaxelul la 14 zile (M3)
       `5-Fluorouracil.maxPerDay=${JSON.stringify(DRUG_LIMITS["5-Fluorouracil"].maxPerDay)}`,
@@ -51,6 +51,8 @@ describe("datele de referință, identice cu versiunea actuală", () => {
       "Paclitaxel.maxPerCycle.q14d=200",
       `Bleomycin.ageLimits=${JSON.stringify(DRUG_LIMITS.Bleomycin.ageLimits)}`, // 27.12.2026
       `Doxorubicin.cumulativeCaution=${JSON.stringify(DRUG_LIMITS.Doxorubicin.cumulativeCaution)}`, // 01.01.2027
+      "Atezolizumab.maxPerCycle=1680", // 02.01.2027
+      "Methotrexate.maxPerCycle.high=12000", // 02.01.2027
     ]);
     // drug-limits.json și limit-changes.json trebuie să spună același lucru (verificat pe
     // valorile de la încărcare, înaintea oricărui apel withOriginalLimits)

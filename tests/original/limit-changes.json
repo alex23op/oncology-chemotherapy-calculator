@@ -19,9 +19,9 @@
       "low": 600,
       "high": 4000
     },
-    "to": 600,
-    "date": "2026-12-05",
-    "reason": "Toate schemele au 600 mg/m²; 4000 nu apare în nicio schemă. Decizia medicului: limita 600 mg/m² (DECIZII-CLINICE.md)."
+    "to": 800,
+    "date": "2027-01-02",
+    "reason": "Toate schemele au 600 mg/m²; 4000 nu apare în nicio schemă. Decizia medicului: limita 600 mg/m² (DECIZII-CLINICE.md). Pe 02.01.2027, medicul a ridicat limita la 800 mg/m²."
   },
   {
     "drug": "Topotecan",
@@ -142,9 +142,9 @@
       "maxPerCycle"
     ],
     "from": 5000,
-    "to": 6000,
-    "date": "2026-12-08",
-    "reason": "VeIP standard: 1200 mg/m²/zi × 5 zile = 6000 mg/m² pe ciclu. Limita ridicată la 6000 mg/m² pe ciclu, comparată cu totalul ciclului. Decizia medicului din 08.12.2026."
+    "to": 12000,
+    "date": "2027-01-02",
+    "reason": "VeIP standard: 1200 mg/m²/zi × 5 zile = 6000 mg/m² pe ciclu. Limita ridicată la 6000 mg/m² pe ciclu, comparată cu totalul ciclului. Decizia medicului din 08.12.2026. Pe 02.01.2027, medicul a decis limita din RCP: 12 g/m² pe ciclu (8–12 g/m², împărțite în 3–5 zile; emc 1834)."
   },
   {
     "drug": "Ifosfamide",
@@ -154,7 +154,7 @@
     "from": null,
     "to": true,
     "date": "2026-12-08",
-    "reason": "Limita pe ciclu se compară cu totalul ciclului (doza pe administrare × numărul de administrări). Decizia medicului din 08.12.2026. VeIP: 1200 × 5 = 6000 mg/m² nu avertizează; 1300 × 5 = 6500 avertizează."
+    "reason": "Limita pe ciclu se compară cu totalul ciclului (doza pe administrare × numărul de administrări). Decizia medicului din 08.12.2026. VeIP: 1200 × 5 = 6000 mg/m² nu avertizează; 1300 × 5 = 6500 avertizează. Din 02.01.2027 limita este 12000 mg/m²."
   },
   {
     "drug": "5-Fluorouracil",
@@ -238,5 +238,26 @@
     },
     "date": "2027-01-01",
     "reason": "Limita cumulativă rămâne 550 mg/m². De la 400 mg/m², avertisment pentru pacienții cu risc cardiac, fără întrebare la generare (decizia medicului)."
+  },
+  {
+    "drug": "Atezolizumab",
+    "path": [
+      "maxPerCycle"
+    ],
+    "from": 1200,
+    "to": 1680,
+    "date": "2027-01-02",
+    "reason": "RCP Tecentriq: 840 mg la 2 săptămâni, 1200 mg la 3 sau 1680 mg la 4. Decizia medicului: limita 1680 mg."
+  },
+  {
+    "drug": "Methotrexate",
+    "path": [
+      "maxPerCycle",
+      "high"
+    ],
+    "from": 8000,
+    "to": 12000,
+    "date": "2027-01-02",
+    "reason": "Dozele mari din RCP (emc 8504): 6–12 g/m², cu folinat. Nicio schemă nu le folosește. Decizia medicului."
   }
 ]

@@ -34,6 +34,8 @@ export interface Drug {
   everyNthCycle?: number;
   /** doza de la care avertizează schema, în locul celei din recommended-max.json (panitumumab 9 mg/kg la 21 de zile; 01.01.2027) */
   recommendedMax?: number;
+  /** doza maximă pe administrare din RCP, în mg, pentru schema aceasta; numai avertisment (metotrexat 1 mg/kg: 60 mg; 02.01.2027) */
+  recommendedMaxMg?: number;
   /** limita schemei pentru perfuzia continuă, în locul celei generale (5-FU la FOLFOXIRI; 01.01.2027) */
   maxContinuous?: number;
   /**

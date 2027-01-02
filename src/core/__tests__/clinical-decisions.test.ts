@@ -136,9 +136,9 @@ describe("reguli renale (05.12.2026)", () => {
 
 describe("limite (05.12.2026)", () => {
   const alert = (d: Drug, finalDose: number, cx = { bsa: BSA, weight: 70, crcl: 90, schedule: "q21d" }) => finalDoseAlert({ drug: d, finalDose }, cx);
-  it("ciclofosfamidă: avertisment peste 600 mg/m²", () => {
-    expect(alert(drug("Cyclophosphamide", "600"), 600 * BSA)).toBeNull();
-    expect(alert(drug("Cyclophosphamide", "600"), 601 * BSA)?.warning).toContain("depășește limita recomandată de 600 mg/m²");
+  it("ciclofosfamidă: avertisment peste 800 mg/m² (600 până pe 02.01.2027)", () => {
+    expect(alert(drug("Cyclophosphamide", "600"), 800 * BSA)).toBeNull();
+    expect(alert(drug("Cyclophosphamide", "600"), 801 * BSA)?.warning).toContain("depășește limita recomandată de 800 mg/m²");
   });
   it("metotrexat: plafonul categoriei dozei din schemă", () => {
     expect(alert(drug("Methotrexate", "300"), 1000 * BSA)).toBeNull();

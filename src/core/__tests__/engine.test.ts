@@ -123,8 +123,10 @@ function newLimitExceeded(G: any, fd: number, cx: { bsa: number; weight: number;
   const perM2 = x / cx.bsa;
   const dose = parseFloat(String(G.drug.dosage));
   switch (G.drug.name) {
+    case "Atezolizumab":
+      return x > 1680; // 1200 până pe 02.01.2027
     case "Cyclophosphamide":
-      return perM2 > 600;
+      return perM2 > 800; // 600 până pe 02.01.2027
     case "Topotecan":
       return perM2 > 4;
     case "Carboplatin":
@@ -132,7 +134,7 @@ function newLimitExceeded(G: any, fd: number, cx: { bsa: number; weight: number;
     case "Bevacizumab":
       return x / cx.weight > 15 || x > 1500;
     case "Methotrexate":
-      return perM2 > (G.drug.unit === "mg/kg" || dose < 100 ? 100 : dose <= 1000 ? 1000 : 8000);
+      return perM2 > (G.drug.unit === "mg/kg" || dose < 100 ? 100 : dose <= 1000 ? 1000 : 12000);
     case "Cetuximab":
       return perM2 > (dose >= 500 ? 500 : 400);
     default:
@@ -157,8 +159,8 @@ function release1Exceeded(G: any, fd: number, cx: { bsa: number; weight?: number
   if (G.drug.name === "Paclitaxel" && ((G.drug.extraDays || []).includes(8) || /\b8\b/.test(G.drug.day || ""))) return perM2 > 80;
   if (G.drug.name === "nab-Paclitaxel" && ((G.drug.extraDays || []).includes(8) || /\b8\b/.test(G.drug.day || ""))) return perM2 > 125;
   if (G.drug.name === "Capecitabine" && /twice daily|bid|de două ori/i.test(`${G.drug.day} ${G.drug.notes || ""}`)) return (2 * x) / cx.bsa > 2500;
-  // 08.12.2026: cisplatina, etopozidul și ifosfamida (6000), pe totalul ciclului (doza × zilele de administrare)
-  const cap = ({ Cisplatin: 100, Etoposide: 500, Ifosfamide: 6000 } as Record<string, number>)[G.drug.name];
+  // 08.12.2026: cisplatina, etopozidul și ifosfamida (12000 din 02.01.2027), pe totalul ciclului (doza × zilele de administrare)
+  const cap = ({ Cisplatin: 100, Etoposide: 500, Ifosfamide: 12000 } as Record<string, number>)[G.drug.name];
   if (cap && cx.bsa > 0) {
     const m = /^\s*days?\s+(.+)$/i.exec(String(G.drug.day || ""));
     let n = 0;
@@ -179,8 +181,8 @@ describe("O1 și M2: diferențele față de regulile vechi sunt doar cele decise
   it("toate schemele × pacienții de test × dozele modificate", () => {
     const errors: string[] = [];
     let o1 = 0, m2 = 0, same = 0, pac = 0, o1calc = 0, lim = 0, r1 = 0;
-    // limitele schimbate la 05.12.2026 (newLimitExceeded); totalul pe ciclu din 08.12.2026 e în release1Exceeded
-    const LIMITS_CHANGED = new Set(LIMIT_CHANGES.filter((c) => c.date === "2026-12-05").map((c) => c.drug));
+    // limitele schimbate la 05.12.2026 și 02.01.2027 (newLimitExceeded); totalul pe ciclu, și la ifosfamidă, e în release1Exceeded
+    const LIMITS_CHANGED = new Set(LIMIT_CHANGES.filter((c) => ["2026-12-05", "2027-01-02"].includes(c.date) && c.drug !== "Ifosfamide").map((c) => c.drug));
     for (const pt of patients) {
       const g = readGolden(`engine/${pt.id}.json`);
       for (const c of g.cases) {

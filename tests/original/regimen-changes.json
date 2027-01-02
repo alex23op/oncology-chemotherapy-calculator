@@ -8593,6 +8593,10 @@
       {
         "date": "2027-01-02",
         "reason": "Numele schemei în română: „Methotrexate 8 zile (1 mg/kg)”, înainte „Methotrexate 8-day (1 mg/kg)” (decizia medicului, 02.01.2027)."
+      },
+      {
+        "date": "2027-01-02",
+        "reason": "Metotrexat: avertisment peste 60 mg pe administrare, maximul din RCP (emc 8504). Doza nu se schimbă (decizia medicului, 02.01.2027)."
       }
     ]
   },
