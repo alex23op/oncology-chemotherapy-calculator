@@ -1,0 +1,24 @@
+{
+  "_comment": "Medicamente i.v. fără limită în drug-limits.json: cea mai mare doză recomandată în RCP (pct. 4.2), confirmate de medic pe 01.01.2027. Unde RCP-ul are mai multe doze (interval, indicație, încărcare), se ia cea mai mare. Peste ea, numai avertisment: nicio întrebare la generare, medicul poate alege doza mai mare. Leucovorina și mesna rămân fără verificare.",
+  "drugs": {
+    "Ziv-aflibercept": { "max": 4, "unit": "mg/kg", "source": "RCP Zaltrap (EMA)" },
+    "Amivantamab": { "max": 2100, "unit": "mg", "source": "RCP Rybrevant (EMA): de la 80 kg, la 3 săptămâni" },
+    "Avelumab": { "max": 800, "unit": "mg", "source": "RCP Bavencio (EMA)" },
+    "Cemiplimab": { "max": 700, "unit": "mg", "source": "RCP Libtayo (EMA): 350 mg la 3 săptămâni, 700 mg la 6 săptămâni" },
+    "Dostarlimab": { "max": 1000, "unit": "mg", "source": "RCP Jemperli (EMA): 500 mg la 3 săptămâni, 1000 mg la 6 săptămâni" },
+    "Pegylated Liposomal Doxorubicin": { "max": 50, "unit": "mg/m²", "source": "RCP Caelyx pegylated liposomal (EMA)" },
+    "Ipilimumab": { "max": 3, "unit": "mg/kg", "source": "RCP Yervoy (EMA): melanom, hepatocarcinom" },
+    "Lurbinectedin": { "max": 3.2, "unit": "mg/m²", "source": "RCP Zepzelca (EMA)" },
+    "Panitumumab": { "max": 6, "unit": "mg/kg", "source": "RCP Vectibix (EMA)" },
+    "Pertuzumab": { "max": 840, "unit": "mg", "source": "RCP Perjeta (EMA): încărcare; întreținere 420 mg" },
+    "Ramucirumab": { "max": 10, "unit": "mg/kg", "source": "RCP Cyramza (EMA): cancer pulmonar" },
+    "Retifanlimab": { "max": 500, "unit": "mg", "source": "RCP Zynyz (EMA)" },
+    "Sacituzumab govitecan": { "max": 10, "unit": "mg/kg", "source": "RCP Trodelvy (EMA)" },
+    "Tislelizumab": { "max": 400, "unit": "mg", "source": "RCP Tevimbra (EMA): 200 mg la 3 săptămâni, 400 mg la 6 săptămâni" },
+    "Toripalimab": { "max": 240, "unit": "mg", "source": "RCP Loqtorzi (EMA); schema de 3 mg/kg trece de 240 mg la peste 80 kg" },
+    "Trastuzumab deruxtecan": { "max": 6.4, "unit": "mg/kg", "source": "RCP Enhertu (emc 12135): gastric; 5.4 mg/kg la sân și plămân" },
+    "Trastuzumab emtansine (T-DM1)": { "max": 3.6, "unit": "mg/kg", "source": "RCP Kadcyla (EMA)" },
+    "Tremelimumab": { "max": 300, "unit": "mg", "source": "RCP Imjudo (EMA): hepatocarcinom, doză unică" },
+    "Zolbetuximab": { "max": 800, "unit": "mg/m²", "source": "RCP Vyloy (EMA): încărcare; întreținere 600 sau 400 mg/m²" }
+  }
+}

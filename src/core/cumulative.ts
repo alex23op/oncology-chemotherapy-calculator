@@ -22,6 +22,10 @@ export const ANTHRACYCLINES = new Set(["Doxorubicin", "Epirubicin", "Daunorubici
 /** H2: textul semnalării, același în calculator și în programator. */
 export const multiAnthraText = (labels: string[]) =>
   `Pacientul are mai multe antracicline diferite${labels.includes("Mitoxantronă") ? " (sau mitoxantronă)" : ""}: ${labels.join(", ")}. Limitele de mai sus sunt separate, pe fiecare medicament; toxicitatea cardiacă se adună. Evaluați doza cumulată totală.`;
+/** Doxorubicina lipozomală: nu intră în totaluri, dar se semnalează lângă alte antracicline (decizia medicului, 01.01.2027). */
+export const isLiposomalAnthra = (name: unknown): boolean => /caelyx|doxil|(?=.*doxorub)(?=.*(lipos|pegyl))/i.test(String(name || ""));
+export const liposomalText = (labels: string[]) =>
+  `Pacientul are doxorubicină lipozomală și ${labels.length > 1 ? "alte antracicline" : "altă antraciclină"}: ${labels.join(", ")}. Doxorubicina lipozomală nu intră în totalurile de mai sus; toxicitatea cardiacă se adună. Evaluați doza cumulată totală.`;
 export const PRIOR_KEY = "onco_programator_v1_prior";
 
 /** Cumulative-dose key of a drug name (English names), or null. Liposomal/pegylated forms are excluded. */
@@ -203,6 +207,8 @@ export interface CumulativeOptions {
   /** data curei în lucru: o cură efectuată cu același ciclu, dar la altă dată (schemă reluată), se adună */
   excludeDate?: string;
   excludeApptId?: string;
+  /** schema în lucru are doxorubicină lipozomală */
+  liposomal?: boolean;
   /** vârsta pacientului; fără ea, se ia din CNP (la ziua `today`) */
   age?: number;
   /** ziua de azi (ISO): cu ea se caută și curele trecute nemarcate „efectuat” (27.12.2026) */
@@ -265,6 +271,15 @@ function unmarkedCures(ctx: CumulativeContext, key: string, cnp: string | undefi
     out.push({ date, regimenName: s.regimenName, cycle: s.cycle, amounts, ...(noBsa ? { noBsa } : {}), ...(s.cnp ? { cnp: s.cnp } : {}) });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Pacientul are o fișă cu doxorubicină lipozomală, în afară de curele anulate sau amânate. */
+function hadLiposomal(ctx: CumulativeContext, key: string, cnp: string | undefined): boolean {
+  return ctx.sheets.some((s) => {
+    if (cnp && s.cnp ? s.cnp !== cnp : nameKey(s.fullName) !== key) return false;
+    const st = s.apptId ? ctx.appts.find((a) => a.id === s.apptId)?.st : undefined;
+    return st !== "anulat" && st !== "amanat" && (s.drugs || []).some((d) => d.dose > 0 && isLiposomalAnthra(d.name));
+  });
 }
 
 /** „12.11.2026, AC-T, ciclul 1 (Doxorubicină 60 mg/m²)” */
@@ -411,7 +426,9 @@ export function cumulativeFor(ctx: CumulativeContext, cod: string, o: Cumulative
   // limita ei, fără factori de echivalență (decizia medicului); aplicația doar semnalează.
   const anthra = rows.filter((r) => ANTHRACYCLINES.has(r.key)).map((r) => r.label);
   const multiAnthra = !o.legacy && anthra.length > 1 ? anthra : undefined;
-  return { rows, ...(multiAnthra ? { multiAnthra } : {}), missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}), ...(priorOtherCnp ? { priorOtherCnp } : {}), ...(priorDiffers ? { priorDiffers } : {}), ...(unmarked.length ? { unmarked } : {}), ...(overWithUnmarked.length ? { overWithUnmarked } : {}) };
+  const others = o.legacy ? [] : CUMULATIVE_DRUGS.filter((c) => ANTHRACYCLINES.has(c.key) && (rows.some((r) => r.key === c.key) || unmarked.some((u) => u.amounts[c.key] > 0))).map((c) => c.label);
+  const liposomal = others.length > 0 && (o.liposomal || hadLiposomal(ctx, key, cnp)) ? others : undefined;
+  return { rows, ...(multiAnthra ? { multiAnthra } : {}), ...(liposomal ? { liposomal } : {}), missingSheets: rows.length ? missingSheets : 0, noBsa: rows.length ? noBsa : 0, homonym: !cnp && cnps.size > 1, ...(otherName ? { otherName } : {}), ...(priorByName && rows.length ? { priorByName } : {}), ...(priorOtherCnp ? { priorOtherCnp } : {}), ...(priorDiffers ? { priorDiffers } : {}), ...(unmarked.length ? { unmarked } : {}), ...(overWithUnmarked.length ? { overWithUnmarked } : {}) };
 }
 
 /** One line of text for a cumulative row, as shown in the calculator and the scheduler. */

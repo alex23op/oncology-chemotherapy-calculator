@@ -9172,7 +9172,8 @@
             "day": "Day 1",
             "drugClass": "targeted",
             "administrationDuration": "60 min",
-            "notes": "Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX"
+            "notes": "Doza din RCP: 6 mg/kg la 14 zile; 9 mg/kg la 21 de zile, ca în studiul de fază II cu CAPOX",
+            "recommendedMax": 9
           }
         ],
         "biomarkerRequirements": [

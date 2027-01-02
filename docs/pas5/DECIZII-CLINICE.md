@@ -578,3 +578,9 @@ Deciziile medicului:
     bevacizumab; la restul schemelor rămâne 2600. Doxorubicina: limita cumulativă rămâne 550 mg/m², iar de la 400 apare avertismentul „la pacienții
     cu risc cardiac, limita este 400 mg/m²”, fără întrebare la generare. Antraciclinele se numără separat, cu avertismentul existent când sunt mai
     multe. Medicamentele orale cu doză fixă rămân fără limită.
+18. **Doza recomandată din RCP (01.01.2027),** decizia medicului: la 19 medicamente i.v. fără limită, numai avertisment peste cea mai mare doză
+    recomandată în RCP („medicul poate alege doza mai mare dacă așa consideră”); fără întrebare la generare. Unde RCP-ul are două doze, se ia cea
+    mare (cemiplimab 700 mg, dostarlimab 1000 mg, tislelizumab 400 mg, trastuzumab deruxtecan 6.4 mg/kg, pertuzumab 840 mg). Valorile și
+    sursele: `recommended-max.json`. Panitumumab 9 mg/kg numai la CAPEOX + Panitumumab: RCP-ul recomandă 6 mg/kg la 2 săptămâni și spune că în
+    studii s-a ajuns la 9. Toripalimab 3 mg/kg la 14 zile: avertisment peste 240 mg. Doxorubicina lipozomală nu intră în totalul cumulativ, dar
+    se semnalează lângă alte antracicline (RCP Caelyx pegylated liposomal, pct. 4.4). Leucovorina și mesna rămân fără verificare.

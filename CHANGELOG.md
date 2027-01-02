@@ -36,6 +36,9 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
 - **Limitele de doză** (deciziile medicului):
   - FOLFOXIRI, cu și fără bevacizumab: 5-FU în perfuzie are limita de 3200 mg/m² și nu mai dă avertisment la doza din schemă. La celelalte scheme limita rămâne 2600;
   - doxorubicina: limita cumulativă rămâne 550 mg/m²; de la 400 mg/m² apare, în calculator și în programator, „la pacienții cu risc cardiac, limita este 400 mg/m²”. Nu întreabă nimic la generare și nu se tipărește.
+  - 19 medicamente i.v. fără limită (imunoterapie, anticorpi, conjugați, doxorubicină lipozomală, lurbinectedină; `src/core/data/recommended-max.json`): avertisment peste cea mai mare doză recomandată în RCP, pe ecran și pe fișă. Nu întreabă nimic la generare, iar medicul poate alege doza mai mare. Nota „fără verificare de doză maximă în aplicație” rămâne la leucovorină, mesna și la medicamentele cu doză fixă fără limită;
+  - panitumumab: 9 mg/kg numai la CAPEOX + Panitumumab, 6 mg/kg la restul; toripalimab 3 mg/kg: avertisment peste 240 mg;
+  - doxorubicina lipozomală, la un pacient cu alte antracicline (sau invers): avertisment la dozele cumulative, în calculator și în programator. Totalurile nu se schimbă.
 
 ## 31.12.2026
 - **„Aplică aceleași modificări” la ciclul următor:** reducerea ajunge pe rândul pe care a fost făcută. La FOLFOX, o reducere a perfuziei de 5-FU ajungea pe bolus, iar perfuzia rămânea la doza întreagă (auditul din 30.12.2026, B-01). Dacă doza din schemă e alta la ciclul nou sau nu e aleasă încă, modificarea nu se aplică, iar un mesaj roșu spune ce a rămas de făcut. Anunțul arată și doza din schemă („5-Fluorouracil 2400 mg/m² −25%”).

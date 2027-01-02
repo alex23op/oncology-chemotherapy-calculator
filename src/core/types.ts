@@ -32,6 +32,8 @@ export interface Drug {
    * cicluri de 21 de zile: 2 → ciclurile 1, 3, 5…); în celelalte cicluri apare „Nu se administrează”
    */
   everyNthCycle?: number;
+  /** doza de la care avertizează schema, în locul celei din recommended-max.json (panitumumab 9 mg/kg la 21 de zile; 01.01.2027) */
+  recommendedMax?: number;
   /** limita schemei pentru perfuzia continuă, în locul celei generale (5-FU la FOLFOXIRI; 01.01.2027) */
   maxContinuous?: number;
   /**
