@@ -103,7 +103,7 @@ const checks = {
   async KN355(app) {
     const pg = app.page;
     await fillPatient(pg);
-    await chooseRegimen(pg, BREAST, "Pembrolizumab + Chemotherapy (TNBC)");
+    await chooseRegimen(pg, BREAST, "Pembrolizumab + chimioterapie (TNBC)");
     await step(pg, "4.");
     check("KN355: pembrolizumab omis implicit în zilele 8, 15, 22", (await pg.getByTestId("omit-0-8").isChecked()) && (await pg.getByTestId("omit-0-15").isChecked()) && (await pg.getByTestId("omit-0-22").isChecked()));
     await pg.getByTestId("omit-0-22").click();
@@ -196,7 +196,7 @@ const checks = {
     await pg.locator("main .border.rounded-lg.p-4").nth(1).locator("button").first().click();
     await pg.waitForTimeout(500);
     const names = await pg.locator("main h4").allTextContents();
-    check("HIDDEN: o singură schemă Pembrolizumab Monotherapy", names.filter((x) => x.trim() === "Pembrolizumab Monotherapy").length === 1, JSON.stringify(names.filter((x) => /Pembro/.test(x))));
+    check("HIDDEN: o singură schemă Pembrolizumab monoterapie", names.filter((x) => x.trim() === "Pembrolizumab monoterapie").length === 1, JSON.stringify(names.filter((x) => /Pembro/.test(x))));
     check("HIDDEN: dublurile ascunse", !names.some((x) => /Osimertinib \(EGFR-mutated\)|Alectinib \(ALK-rearranged\)/.test(x)));
   },
 };

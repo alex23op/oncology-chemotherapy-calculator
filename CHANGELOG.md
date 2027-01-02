@@ -4,6 +4,18 @@ Cele mai noi sunt primele. Versiunile rescrise se identifică după dată; aplic
 Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITESTE-MA.txt), iar deciziile medicale, cu sursele lor,
 în [`docs/pas5/DECIZII-CLINICE.md`](docs/pas5/DECIZII-CLINICE.md). La fiecare modificare a aplicației se adaugă un rând aici.
 
+## 02.01.2027
+
+- **Interfața și fișa** (deciziile medicului; B-16 – B-20, P-09, P-14 din audit):
+  - „Număr F.O.” nu mai are steluță: nu a fost niciodată cerut;
+  - „Diagnostic (opțional)”, câmp nou la „Date pacient”: apare pe fișă și în Word și se salvează la pacient. Necompletat, rândul rămâne pentru scris de mână;
+  - lângă butonul inactiv „Generează fișa tratament” scrie ce lipsește, de exemplu „Lipsește: CNP”;
+  - după tipărire, aplicația întreabă „S-a tipărit fișa?”. La „Nu”, formularul și fișa rămân. Înainte, formularul se golea și când dialogul de tipărire era închis;
+  - data tratamentului din trecut, și cea de ieri: întrebare la alegerea datei și la generarea fișei;
+  - numele schemelor în română: „săptămânal”, „întreținere”, „monoterapie”, „cu RT”, „/zi”, „la 21 de zile”. „Dose-Dense” rămâne. Dozele, zilele și programul nu se schimbă. Căutarea găsește și numele vechi, iar programările vechi rămân recunoscute;
+  - Word: „Document editabil: verificați cu fișa din aplicație.”, în subsolul fiecărei pagini;
+  - numele fișierului Word nu mai pierde literele cu diacritice.
+
 ## 01.01.2027
 
 - **Volumul de solvent vine dintr-un singur loc** (auditul din 30.12.2026, B-07, B-08), tabelul revăzut de medic:

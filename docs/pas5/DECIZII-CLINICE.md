@@ -584,3 +584,7 @@ Deciziile medicului:
     sursele: `recommended-max.json`. Panitumumab 9 mg/kg numai la CAPEOX + Panitumumab: RCP-ul recomandă 6 mg/kg la 2 săptămâni și spune că în
     studii s-a ajuns la 9. Toripalimab 3 mg/kg la 14 zile: avertisment peste 240 mg. Doxorubicina lipozomală nu intră în totalul cumulativ, dar
     se semnalează lângă alte antracicline (RCP Caelyx pegylated liposomal, pct. 4.4). Leucovorina și mesna rămân fără verificare.
+19. **Interfața și fișa (02.01.2027),** deciziile medicului: F.O. fără steluță; diagnosticul, câmp opțional; explicație lângă butonul inactiv;
+    „S-a tipărit fișa?” înainte de golirea formularului; întrebare la o dată a tratamentului din trecut, de la o zi în urmă; Word cu textul
+    „Document editabil: verificați cu fișa din aplicație.”; întrebarea „Generezi totuși fișa?” rămâne la medicamentele cu limită. Numele
+    schemelor sunt în română, „Dose-Dense” rămâne; numele vechi e în `formerName`.

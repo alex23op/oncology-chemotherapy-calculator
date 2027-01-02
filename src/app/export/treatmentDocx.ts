@@ -20,7 +20,7 @@ import {
   WidthType,
 } from "docx";
 import { toIsoDay } from "@/core/text";
-import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, NO_PREMED, pageFoot, pageIdentity, sheetViews, type SheetView } from "@/core/sheetView";
+import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, NO_PREMED, pageFoot, pageIdentity, sheetViews, WORD_EDITABLE, type SheetView } from "@/core/sheetView";
 
 const FONT = "Arial";
 const LINE = { style: BorderStyle.SINGLE, size: 4, color: "555555" };
@@ -223,6 +223,8 @@ function pageMarks(v: SheetView, single: boolean) {
             field(single ? PageNumber.TOTAL_PAGES : PageNumber.TOTAL_PAGES_IN_SECTION),
           ],
         }),
+        // P-09 (decizia medicului, 02.01.2027): fișa din Word se poate modifica; numai în Word, pe fiecare pagină
+        new Paragraph({ alignment: AlignmentType.RIGHT, children: [run(WORD_EDITABLE, { size: 14, color: "555555" })] }),
       ],
     });
   return { headers: { first: new Header({ children: [] }), default: next }, footers: { first: footer(), default: footer() } };

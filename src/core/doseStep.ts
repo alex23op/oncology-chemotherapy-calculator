@@ -84,7 +84,7 @@ export function sheetBasis(pd: any, work: any, support?: any): string {
   return stableJson({
     inputs: doseInputsKey(bsa, weight, parseFloat(pd?.age || "0"), pd?.creatinineClearance || 0),
     creatinine: creatinineMgDl(pd?.creatinine, pd?.creatinineUnit) || 0,
-    who: [String(pd?.fullName ?? "").trim(), String(pd?.cnp ?? "").trim(), String(pd?.foNumber ?? "").trim()],
+    who: [String(pd?.fullName ?? "").trim(), String(pd?.cnp ?? "").trim(), String(pd?.foNumber ?? "").trim(), ...(String(pd?.diagnosis ?? "").trim() ? [String(pd.diagnosis).trim()] : [])],
     ...(support
       ? {
           support: {
@@ -373,6 +373,8 @@ export interface GenerateInput {
   replacesDone?: { date?: string } | null;
   /** dozele cumulative ale pacientului, cu cele de pe fișa nouă (27.12.2026) */
   cumulative?: ReturnType<typeof plannedCumulative>;
+  /** ziua de azi; fără ea, data tratamentului nu se verifică */
+  today?: string;
 }
 
 export type GenerateResult = { ok: false; error: string } | { ok: false; cancelled: true } | { ok: true; sheet: Record<string, unknown> };
@@ -401,6 +403,42 @@ export function doseQuestions(lines: DrugCalculation[], dn: (name: string) => st
     const r = q.drug.skipDay1 ? null : extraDoseReductionWarning(q);
     if (r) out.push(`${dn(q.drug.name)}: doza din ziua 1 este redusă cu ${r.percent}%, dar cea din ${r.days.map((d) => `ziua ${d}`).join(" și ")} a rămas întreagă.`);
   }
+  return out;
+}
+
+/** De la câte zile în urmă întreabă aplicația dacă data tratamentului e corectă: 1, deci și ieri (P-14, decizia medicului, 02.01.2027). */
+export const ASK_PAST_DAYS = 1;
+/** „Data tratamentului, 10.01.2025, este în trecut (acum 722 de zile).”; null pentru azi sau o dată viitoare. */
+export function pastDateText(treatmentDate: unknown, today: string | undefined): string | null {
+  const ms = (x: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(String(x ?? "")) ? Date.parse(`${x}T00:00:00Z`) : NaN);
+  const days = Math.round((ms(today) - ms(treatmentDate)) / 86400000);
+  if (!(days >= ASK_PAST_DAYS)) return null;
+  const ago = days === 1 ? "ieri" : `acum ${days}${days % 100 >= 20 || days % 100 === 0 ? " de" : ""} zile`;
+  return `Data tratamentului, ${formatDate(String(treatmentDate))}, este în trecut (${ago}).`;
+}
+
+/** De ce nu se poate genera fișa, pe scurt, lângă buton (B-17, decizia medicului, 02.01.2027). Gol = se poate. */
+export function generateBlocks(g: {
+  patient: Record<string, unknown> | null | undefined;
+  shown: DrugCalculation[];
+  pending: DrugCalculation[];
+  stale: boolean;
+  validity: { isValid: boolean; errors: string[] };
+  displayName?: (name: string) => string;
+}): string[] {
+  const dn = g.displayName ?? ((x: string) => x);
+  const names = (l: DrugCalculation[]) => l.map((q) => dn(q.drug.name)).join(", ");
+  const out: string[] = [];
+  const missing = [!g.patient?.cnp && "CNP", !g.patient?.fullName && "numele pacientului"].filter(Boolean);
+  if (missing.length) out.push(`Lipsește: ${missing.join(", ")} (la „Date pacient”).`);
+  if (!g.validity.isValid) out.push(`De corectat la „Date pacient”: ${g.validity.errors.join("; ")}`);
+  if (g.stale) out.push("Datele pacientului s-au schimbat: apăsați întâi „Recalculează”.");
+  if (g.pending.length) out.push(`Alegeți doza pentru: ${names(g.pending)}.`);
+  const given = g.shown.filter((q) => q.selected !== false);
+  if (!g.shown.length) out.push("Nu există doze calculate.");
+  else if (!given.length) out.push("Toate medicamentele sunt marcate „Nu se administrează”.");
+  const zero = given.filter((q) => !(Number(q.finalDose) > 0) && !g.pending.some((x) => x.drug.name === q.drug.name));
+  if (zero.length) out.push(`Doză lipsă sau 0 pentru: ${names(zero)}. Verificați greutatea, înălțimea și creatinina.`);
   return out;
 }
 
@@ -453,6 +491,8 @@ export function generateSheet(g: GenerateInput): GenerateResult {
   const noCreatinine = !(parseFloat(String(d.creatinine ?? "").replace(",", ".")) > 0);
   const ask = [...(pv.critical || []), ...(noCreatinine ? ["Creatinina nu este completată: clearance-ul nu se poate calcula, iar dozele nu sunt verificate după funcția renală."] : [])];
   if (ask.length && !g.confirm(`${ask.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
+  const past = pastDateText(d.treatmentDate, g.today);
+  if (past && !g.confirm(`${past} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const doses = doseQuestions(given, dn);
   if (doses.length && !g.confirm(`${doses.join(" ")} Generezi totuși fișa?`)) return { ok: false, cancelled: true };
   const wrongVariant = (g.shown || []).filter((q) => q.selected !== false && q.variantWarning).map((q) => `${dn(q.drug.name)}: ${q.variantWarning}`);
@@ -499,6 +539,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
       fullName: d.fullName,
       cnp: d.cnp,
       foNumber: d.foNumber,
+      ...(String(d.diagnosis ?? "").trim() ? { diagnosis: String(d.diagnosis).trim() } : {}),
       cycleNumber: Number(d.cycleNumber) || 1, // O17: ca număr (datele vechi pot avea text)
       treatmentDate: d.treatmentDate,
       nextCycleDate: d.nextCycleDate,
