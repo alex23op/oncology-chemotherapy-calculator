@@ -33,7 +33,7 @@ generarea fișei, ca acum.
 - Paclitaxel 200 mg/m² la 3 săptămâni (decis anterior); irinotecan, pembrolizumab, gemcitabină: neschimbate.
 - Metotrexat: limita = plafonul categoriei dozei din schemă (monoterapia în mg/kg → 100 mg/m²;
   EMA-CO, EMA/EP 300 mg/m² → 1000 mg/m²).
-- Ciclofosfamidă: 600 mg/m².
+- Ciclofosfamidă: 800 mg/m² (600 până pe 02.01.2027).
 - Topotecan: avertisment peste 4 mg/m², la ambele căi.
 - Cetuximab: 400 mg/m² (varianta săptămânală); 500 mg/m² pentru varianta la 2 săptămâni.
 - Carboplatină: avertisment și peste 1000 mg doză totală.
@@ -592,3 +592,9 @@ Deciziile medicului:
     ies din aplicație; rămân la teste (`tests/original`). Legătura calculator–programator rămâne oprită. La fel, premedicația veche a
     schemelor și interacțiunile de la adagrasib. „Biomarkeri necesari” rămân la descrierea schemei. Împărțirea fișierelor mari din cod se
     face după pașii auditului.
+21. **Limitele verificate în RCP (02.01.2027),** deciziile medicului. Cele 24 de limite confirmate înainte fără sursă s-au comparat cu RCP-ul,
+    pct. 4.2. Schimbate: atezolizumab 1680 mg (era 1200; RCP Tecentriq: 1680 mg la 4 săptămâni), ciclofosfamidă 800 mg/m² (era 600),
+    ifosfamidă 12000 mg/m² pe ciclu (era 6000; emc 1834: 8–12 g/m², împărțite în 3–5 zile), metotrexat în doze mari 12000 mg/m² (era 8000;
+    emc 8504: 6–12 g/m²). Dozele schemelor nu s-au schimbat. Metotrexat 1 mg/kg i.m. în boala trofoblastică: avertisment peste 60 mg pe
+    administrare (maximul din RCP, emc 8504), fără întrebare la generare; doza nu se schimbă. Tisotumab vedotin 200 mg: confirmat (RCP Tivdak).
+    Daunorubicina și vinorelbina nu sunt în nicio schemă și nu au fost verificate.

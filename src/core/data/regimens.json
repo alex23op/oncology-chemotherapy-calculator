@@ -4547,7 +4547,8 @@
               3,
               5,
               7
-            ]
+            ],
+            "recommendedMaxMg": 60
           },
           {
             "name": "Leucovorin",

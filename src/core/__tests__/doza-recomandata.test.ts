@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { cumulativeFor, isLiposomalAnthra, liposomalText, type CumulativeContext } from "../cumulative";
 import { CANCER_TYPES, DRUG_LIMITS } from "../data";
-import { calculateRegimen, finalDoseAlert, finalDoseChecks, hasNoDoseCheck, recommendedDoseNote, RECOMMENDED_MAX, sheetNote } from "../dose";
+import { calculateRegimen, finalDoseAlert, finalDoseChecks, hasNoDoseCheck, limitAlert, recommendedDoseNote, RECOMMENDED_MAX, sheetNote } from "../dose";
 import { generateSheet, plannedCumulative } from "../doseStep";
 import type { Drug, Regimen, SheetRecord } from "../types";
 
@@ -31,11 +31,12 @@ describe("cea mai mare doză recomandată în RCP", () => {
     expect(recommendedDoseNote(line("Cemiplimab", 700), cx())).toBeNull();
     expect(recommendedDoseNote(line("Cemiplimab", 750), cx())).toBe("Doza finală de Cemiplimab (750 mg) depășește cea mai mare doză recomandată în RCP (700 mg)");
   });
-  it("nicio schemă nu avertizează la doza ei, în afară de toripalimab 3 mg/kg peste 80 kg", () => {
+  it("nicio schemă nu avertizează la doza ei, în afară de toripalimab 3 mg/kg peste 80 kg și metotrexat 1 mg/kg peste 60 kg", () => {
     const warn = (weight: number) =>
       all.flatMap((r) => calculateRegimen(r, { bsa: 1.85, weight, age: 60, crcl: 90 }, {}, 1).filter((q) => recommendedDoseNote(q, cx(weight))).map((q) => `${r.id} ${q.drug.name}`));
-    expect(warn(80)).toEqual([]);
-    expect(warn(85)).toEqual(["gi-colorectal-toripalimab-q14d Toripalimab"]);
+    expect(warn(60)).toEqual([]);
+    expect(warn(80)).toEqual(["gyn-gtn-mtx-1mgkg Methotrexate"]);
+    expect(warn(85).sort()).toEqual(["gi-colorectal-toripalimab-q14d Toripalimab", "gyn-gtn-mtx-1mgkg Methotrexate"]);
   });
   it("panitumumab: 9 mg/kg numai la CAPEOX + panitumumab", () => {
     expect(all.filter((r) => r.drugs.some((d) => d.recommendedMax)).map((r) => r.id)).toEqual(["gi-colorectal-012"]);
@@ -43,6 +44,27 @@ describe("cea mai mare doză recomandată în RCP", () => {
     expect([q.finalDose, recommendedDoseNote(q, cx())]).toEqual([630, null]);
     expect(recommendedDoseNote({ ...q, finalDose: 700 }, cx())).toBe("Doza finală de Panitumumab (10 mg/kg) depășește doza maximă a schemei (9 mg/kg)");
     expect(recommendedDoseNote(line("Panitumumab", 630), cx())).toMatch(/9 mg\/kg.*\(6 mg\/kg\)/);
+  });
+  it("metotrexat 1 mg/kg (GTN): peste 60 mg, numai avertisment; doza nu se schimbă", () => {
+    expect(all.filter((r) => r.drugs.some((d) => d.recommendedMaxMg)).map((r) => r.id)).toEqual(["gyn-gtn-mtx-1mgkg"]);
+    const at = (w: number) => {
+      const q = lines("gyn-gtn-mtx-1mgkg", w)[0];
+      return [q.finalDose, recommendedDoseNote(q, cx(w)), finalDoseAlert(q, cx(w))];
+    };
+    expect(at(55)).toEqual([55, null, null]);
+    expect(at(60)).toEqual([60, null, null]);
+    expect(at(61)).toEqual([61, "Doza finală de Methotrexate (61 mg) depășește doza maximă din RCP (60 mg pe administrare)", null]);
+    const q = lines("gyn-gtn-mtx-1mgkg", 80)[0];
+    expect([q.finalDose, sheetNote(q, cx(80))]).toEqual([80, "⚠ Doza finală de Methotrexate (80 mg) depășește doza maximă din RCP (60 mg pe administrare)"]);
+    expect(finalDoseChecks(q, cx(80))).toHaveLength(1);
+  });
+  it("limitele după RCP (02.01.2027): la limită nu, peste limită da", () => {
+    const P = { bsa: 2, weight: 80, crcl: 90 };
+    const over = (name: string, dosage: string, unit: string, dose: number) => !!limitAlert({ name, dosage, unit, route: "IV", day: "Day 1" } as Drug, dose, P, "q21d");
+    expect([over("Atezolizumab", "1200", "mg", 1680), over("Atezolizumab", "1200", "mg", 1700)]).toEqual([false, true]);
+    expect([over("Cyclophosphamide", "600", "mg/m²", 1600), over("Cyclophosphamide", "600", "mg/m²", 1610)]).toEqual([false, true]);
+    expect([over("Methotrexate", "6000", "mg/m²", 24000), over("Methotrexate", "6000", "mg/m²", 24100)]).toEqual([false, true]);
+    expect([over("Methotrexate", "1000", "mg/m²", 2000), over("Methotrexate", "1000", "mg/m²", 2100)]).toEqual([false, true]);
   });
   it("apare pe ecran și pe fișă, dar nu întreabă la generare", () => {
     const shown = lines("gi-colorectal-035", 70).map((q) => (q.drug.name === "Cemiplimab" ? { ...q, finalDose: 1000 } : q));

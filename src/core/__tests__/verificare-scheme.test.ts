@@ -103,9 +103,9 @@ describe("cisplatină și etopozid: limita pe totalul ciclului (08.12.2026)", ()
     expect(limitAlert(single, 200, P)).toBeNull();
     expect(limitAlert(single, 202, P)).not.toBeNull();
   });
-  it("ifosfamidă (VeIP): 1200 × 5 = 6000 nu depășește; 1300 × 5 = 6500 depășește", () => {
-    expect(limitAlert(drug("nccn-gu-101", "Ifosfamide"), 2400, P)).toBeNull();
-    expect(limitAlert(drug("nccn-gu-101", "Ifosfamide"), 2600, P)?.warning).toMatch(/pe ciclu \(5 administrări × 2600 mg = 13000 mg, adică 6500 mg\/m²\) depășește limita recomandată de 6000 mg\/m²/);
+  it("ifosfamidă (VeIP): 2400 × 5 = 12000 nu depășește; 2500 × 5 = 12500 depășește (RCP; 02.01.2027)", () => {
+    expect(limitAlert(drug("nccn-gu-101", "Ifosfamide"), 4800, P)).toBeNull();
+    expect(limitAlert(drug("nccn-gu-101", "Ifosfamide"), 5000, P)?.warning).toMatch(/pe ciclu \(5 administrări × 5000 mg = 25000 mg, adică 12500 mg\/m²\) depășește limita recomandată de 12000 mg\/m²/);
   });
   it("regulile vechi (withOriginalLimits) nu cunosc totalul pe ciclu", () => {
     expect(withOriginalLimits(() => limitAlert(drug("gu-101", "Cisplatin"), 50, P))).toBeNull();

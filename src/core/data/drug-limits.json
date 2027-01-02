@@ -114,7 +114,7 @@
     "maxPerCycle": {
       "low": 100,
       "intermediate": 1000,
-      "high": 8000
+      "high": 12000
     },
     "unit": "mg/m²",
     "warnings": "Leucovorin rescue required for high doses. Monitor renal function, mucositis.",
@@ -168,12 +168,12 @@
     "perCycleTotal": true
   },
   "Cyclophosphamide": {
-    "maxPerCycle": 600,
+    "maxPerCycle": 800,
     "unit": "mg/m²",
     "warnings": "Monitor for hemorrhagic cystitis. Mesna may be required for high doses."
   },
   "Ifosfamide": {
-    "maxPerCycle": 6000,
+    "maxPerCycle": 12000,
     "unit": "mg/m²",
     "warnings": "Mesna required. Monitor renal function, CNS toxicity.",
     "perCycleTotal": true
@@ -189,7 +189,7 @@
     "warnings": "Monitor for immune-related adverse events (irAEs)."
   },
   "Atezolizumab": {
-    "maxPerCycle": 1200,
+    "maxPerCycle": 1680,
     "unit": "mg",
     "warnings": "Monitor for immune-related adverse events (irAEs)."
   },

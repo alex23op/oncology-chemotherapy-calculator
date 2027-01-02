@@ -60,6 +60,12 @@ Interfața și fișa (02.01.2027)
 - Numele schemelor sunt în română. Căutarea găsește și numele vechi („weekly”, „maintenance”).
 - Fișa din Word se poate modifica: verificați-o cu fișa din aplicație.
 
+Limitele de doză (02.01.2027)
+- Metotrexat 1 mg/kg (boala trofoblastică): avertisment peste 60 mg, maximul din RCP. Doza nu se schimbă singură și
+  puteți alege doza mai mare.
+- Limite ridicate: atezolizumab 1680 mg, ciclofosfamidă 800 mg/m², ifosfamidă 12000 mg/m² pe ciclu, metotrexat în doze
+  mari 12000 mg/m². Dozele din scheme sunt aceleași.
+
 Limitele de doză (01.01.2027)
 - FOLFOXIRI: 5-FU 3200 mg/m² nu mai dă avertisment. La celelalte scheme limita perfuziei rămâne 2600 mg/m².
 - Doxorubicina: limita cumulativă rămâne 550 mg/m². De la 400 mg/m² aplicația amintește că, la pacienții cu risc
@@ -352,7 +358,7 @@ Verificarea schemelor (07.12.2026, partea 1)
   2 mg, trifluridină/tipiracil 80 mg pe priză); capecitabina comparată pe zi (doza pe priză × 2 față
   de 2500 mg/m²/zi); 5-FU bolus din schema Mayo comparat cu limita de bolus.
 - Cisplatina, etopozidul și ifosfamida se compară cu limita pe ciclu pe totalul ciclului (doza pe zi ×
-  zilele de administrare: BEP 20 mg/m²/zi × 5 = 100 mg/m²; ifosfamida are limita 6000 mg/m² pe ciclu).
+  zilele de administrare: BEP 20 mg/m²/zi × 5 = 100 mg/m²; ifosfamida are limita 12000 mg/m² pe ciclu).
   Unitățile apar în română și la „Calcul doze”.
 
 Calcul doze și fișa

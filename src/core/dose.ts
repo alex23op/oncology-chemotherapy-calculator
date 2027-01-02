@@ -523,13 +523,16 @@ export function finalDoseAlert(q: Line | null | undefined, c: DoseContext | null
 /**
  * Doza finală peste cea mai mare doză recomandată în RCP: numai avertisment, pe ecran și pe fișă. Nu se pune nicio
  * întrebare la generare; medicul poate alege doza mai mare (decizia din 01.01.2027). O schemă poate avea valoarea
- * ei (`recommendedMax`: panitumumab 9 mg/kg la 21 de zile).
+ * ei (`recommendedMax`: panitumumab 9 mg/kg la 21 de zile) sau o doză maximă pe administrare, în mg
+ * (`recommendedMaxMg`: metotrexat 1 mg/kg i.m., 60 mg; decizia din 02.01.2027).
  */
 export function recommendedDoseNote(q: Line | null | undefined, c: DoseContext | null | undefined): string | null {
   if (!q || q.pendingChoice || !c) return null;
   const d = (q.drug || {}) as Partial<Drug>;
   const r = RECOMMENDED_MAX.get(String(d.name || ""));
   const fd = Number(q.finalDose) || 0;
+  const mg = d.recommendedMaxMg;
+  if (mg && fd - ROUNDING_STEP_MG > mg) return `Doza finală de ${d.name} (${num(roundDose(fd))} mg) depășește doza maximă din RCP (${mg} mg pe administrare)`;
   if (!r || !(fd > 0)) return null;
   const div = r.unit === "mg/m²" ? Number(c.bsa) : r.unit === "mg/kg" ? Number(c.weight) : 1;
   const max = d.recommendedMax ?? r.max;
