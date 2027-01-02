@@ -15,6 +15,8 @@ export interface SavedPatient {
   foNumber: string;
   /** diagnosticul de pe fișă, opțional (02.01.2027) */
   diagnosis?: string;
+  /** alergiile de pe fișă, text liber (02.01.2027); "" = șterse de medic, lipsă = nu s-a scris nimic */
+  allergies?: string;
   sex: string;
   age: string;
   weight: string;
@@ -67,6 +69,7 @@ export function patientRecord(d: Record<string, any>, regimen?: { id: string; na
     cnp: str(d.cnp).replace(/\D/g, ""),
     foNumber: str(d.foNumber),
     ...(str(d.diagnosis).trim() ? { diagnosis: str(d.diagnosis).trim() } : {}),
+    ...(typeof d.allergies === "string" ? { allergies: d.allergies.trim() } : {}),
     sex: str(d.sex),
     age: str(d.age),
     weight: str(d.weight),
@@ -86,7 +89,7 @@ export function patientRecord(d: Record<string, any>, regimen?: { id: string; na
 }
 
 /** Etapa 6 (M3): câmpurile de text ale pacientului sunt text (un import cu un CNP numeric oprea căutarea). */
-const TEXT_FIELDS = ["firstName", "lastName", "cnp", "foNumber", "diagnosis", "sex", "age", "weight", "weightUnit", "height"] as const;
+const TEXT_FIELDS = ["firstName", "lastName", "cnp", "foNumber", "diagnosis", "allergies", "sex", "age", "weight", "weightUnit", "height"] as const;
 export function cleanPatient(p: SavedPatient): SavedPatient {
   if (TEXT_FIELDS.every((k) => p[k] === undefined || typeof p[k] === "string")) return p;
   const out = { ...p } as SavedPatient;
@@ -161,7 +164,17 @@ export function upsertPatient(list: SavedPatient[], p: SavedPatient): SavedPatie
   const key = nameKey(patientName(p));
   const replaced = (r: SavedPatient) => r.id === p.id || (!!p.cnp && !r.cnp && nameKey(patientName(r)) === key);
   const old = str(p.creatinine).trim() ? null : list.filter(replaced).map(previousCreatinine).filter((c) => !!c).pop();
-  return list.filter((r) => !replaced(r)).concat(old ? { ...p, creatinine: old.value, creatinineUnit: old.unit, creatinineDate: old.date } : p);
+  // alergiile notate înainte nu se pierd când pacientul e scris din nou fără ele; se șterg numai dacă medicul golește câmpul
+  const allergies = p.allergies === undefined ? list.filter(replaced).map((r) => str(r.allergies).trim()).filter(Boolean).pop() : undefined;
+  return list
+    .filter((r) => !replaced(r))
+    .concat({ ...p, ...(allergies ? { allergies } : {}), ...(old ? { creatinine: old.value, creatinineUnit: old.unit, creatinineDate: old.date } : {}) });
+}
+
+/** Alergiile notate la pacientul salvat cu același CNP sau nume, pentru formularul fără alergii; "" dacă nu sunt. */
+export function savedAllergies(list: SavedPatient[], d: Parameters<typeof patientId>[0]): string {
+  const id = patientId(d);
+  return id ? list.filter((r) => r.id === id).map((r) => str(r.allergies).trim()).filter(Boolean).pop() ?? "" : "";
 }
 
 /**

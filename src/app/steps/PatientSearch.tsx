@@ -36,6 +36,7 @@ export default function PatientSearch({
       cnp: p.cnp,
       foNumber: p.foNumber,
       ...(p.diagnosis ? { diagnosis: p.diagnosis } : {}),
+      ...(p.allergies ? { allergies: p.allergies } : {}),
       // vârsta la data tratamentului (azi) din CNP, dacă reiese din el; altfel cea salvată (10.12.2026)
       sex: p.sex || cnpBirthInfo(p.cnp)?.sex || "",
       age: String(cnpAgeOn(p.cnp, localDay()) ?? p.age ?? ""),

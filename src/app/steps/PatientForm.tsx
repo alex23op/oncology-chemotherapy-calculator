@@ -38,7 +38,7 @@ import {
   IN_TO_CM,
   weightKg,
 } from "@/core/patient";
-import { cnpOwnedByOther, loadPatients, patientName, type PreviousCreatinine } from "@/core/patients";
+import { cnpOwnedByOther, loadPatients, patientName, savedAllergies, type PreviousCreatinine } from "@/core/patients";
 import { formatDate } from "@/core/sheetView";
 import { localDay } from "@/core/text";
 import { usePersistence } from "../state/persistence";
@@ -113,6 +113,8 @@ function formFromRaw(p: Form | undefined): Form {
     cnp: p.cnp || "",
     foNumber: p.foNumber || "",
     ...(p.diagnosis ? { diagnosis: p.diagnosis } : {}),
+    // și golit de medic ("") se păstrează: atunci alergiile se șterg și de la pacientul salvat
+    ...(typeof p.allergies === "string" ? { allergies: p.allergies } : {}),
     cycleNumber: p.cycleNumber || 1,
     treatmentDate: p.treatmentDate || today,
     nextCycleDate: p.nextCycleDate,
@@ -205,7 +207,7 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
   const trimField = (field: string) => {
     const v = String(form[field] ?? "");
     if (v !== v.trim()) change(field, v.trim());
-    if (field !== "foNumber" && field !== "diagnosis") onNameLeft?.();
+    if (field !== "foNumber" && field !== "diagnosis" && field !== "allergies") onNameLeft?.();
   };
 
   useEffect(() => {
@@ -267,6 +269,16 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
       return null;
     }
   }, [cnpValid, form.cnp, form.lastName, form.firstName]);
+  // câmpul „Alergii” e gol, dar la pacientul salvat sunt notate alergii: se spune, nu se completează singur
+  const noAllergies = !String(form.allergies ?? "").trim();
+  const allergiesSaved = useMemo(() => {
+    if (!noAllergies) return "";
+    try {
+      return savedAllergies(loadPatients(), { cnp: form.cnp, lastName: form.lastName, firstName: form.firstName });
+    } catch {
+      return "";
+    }
+  }, [noAllergies, form.cnp, form.lastName, form.firstName]);
   const bsa = form.weight && form.height ? bsaOf(form) : 0;
   const ok = validation.isValid;
   /** creatinina de la ciclul dinainte, la un pacient reluat */
@@ -340,6 +352,15 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
           <div className="space-y-2">
             <Label htmlFor="diagnosis">Diagnostic (opțional)</Label>
             <Input id="diagnosis" value={form.diagnosis || ""} onChange={(e) => change("diagnosis", e.target.value)} onBlur={() => trimField("diagnosis")} placeholder="Apare pe fișa de tratament" maxLength={120} />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="allergies">Alergii (opțional)</Label>
+            <Input id="allergies" value={form.allergies || ""} onChange={(e) => change("allergies", e.target.value)} onBlur={() => trimField("allergies")} placeholder="Apar pe fișa de tratament" maxLength={200} />
+            {allergiesSaved && (
+              <p className="text-sm text-amber-700" role="alert" data-testid="saved-allergies">
+                ⚠ La pacientul salvat sunt notate alergii: {allergiesSaved}.
+              </p>
+            )}
           </div>
         </div>
         <Separator />

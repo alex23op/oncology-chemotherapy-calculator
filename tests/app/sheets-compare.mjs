@@ -268,6 +268,11 @@ for (const g of golden) {
     await pg.waitForTimeout(300);
   }
   n++;
+  // 02.01.2027: rândul „Alergii”, gol, o dată pe fiecare fișă, pe ecran și în Word; restul se compară ca înainte
+  const ALERGII = /\nAlergii\t?(?=\n)/g;
+  check(`${rid}: rândul „Alergii” pe fiecare fișă`, sheets.every((s) => (s.text.match(ALERGII) || []).length === 1) && (docx?.sections || []).every((s) => s.filter((p) => p === "Alergii").length === 1));
+  for (const s of sheets) s.text = s.text.replace(ALERGII, "");
+  if (docx) docx.sections = docx.sections.map((s) => s.filter((p) => p !== "Alergii"));
   // release 2: medicamentele fazei din ciclul 1 (AC-T: AC) și zilele 8/15 omise implicit
   // (pembrolizumab din KEYNOTE-355) nu au fișă
   const ph = (reg.phases || []).find((p) => (p.fromCycle || 1) <= 1);

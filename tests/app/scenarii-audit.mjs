@@ -576,6 +576,30 @@ check("B-15", !!a && a === b, [a, b]);
     check("B-19: diagnosticul pe fișă", /Diagnostic\tCancer mamar drept C50\.9/.test((await fise())[0]), (await fise())[0]);
     check("B-19: și la pacientul salvat", (await ls("onco_patients_v1"))[0]?.diagnosis === "Cancer mamar drept C50.9");
   },
+  async "alergiile (02.01.2027)"() {
+    await start("tc-adj");
+    await genereaza();
+    check("alergii: necompletate, rând gol pe fișă", /Alergii\t\s*(\n|$)/.test((await fise())[0]), (await fise())[0]);
+    await pas("pacient");
+    await pg.locator("#allergies").fill("Penicilină, latex");
+    await pg.locator("#allergies").blur();
+    await wait(600);
+    await pas("fisa");
+    check("alergii: schimbate, cer o fișă nouă", /s-au schimbat după generarea fișei/.test(await pg.getByTestId("sheet-stale").innerText()));
+    await pas("doze");
+    await genereaza();
+    check("alergii: pe fișă", /Alergii\tPenicilină, latex/.test((await fise())[0]), (await fise())[0]);
+    check("alergii: la pacientul salvat", (await ls("onco_patients_v1"))[0]?.allergies === "Penicilină, latex");
+    // același pacient scris din nou, fără alergii: aplicația le amintește și nu le pierde
+    const salvati = await pg.evaluate(() => localStorage.getItem("onco_patients_v1"));
+    await start("tc-adj");
+    await pg.evaluate((v) => localStorage.setItem("onco_patients_v1", v), salvati);
+    await pas("pacient");
+    await pg.locator("#allergies").fill("x");
+    await pg.locator("#allergies").fill("");
+    await wait(600);
+    check("alergii: cele notate la pacientul salvat se amintesc", /Penicilină, latex/.test(await pg.getByTestId("saved-allergies").innerText()));
+  },
   async "P-01, P-02, P-03 valori neverosimile"() {
     for (const [cheie, pacient, cuvant] of [
       ["P-01", { weight: "170", height: "70" }, /înălțime|greutate/i],

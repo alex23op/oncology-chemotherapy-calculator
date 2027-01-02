@@ -222,25 +222,28 @@
   "strict.form.doseScreen: - Ciclul 4 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.",
   "strict.form.doseScreen: - ",
   "strict.form.generateEnabled: true → false",
+  "strict.form.patientInputs.10: undefined → \"creatinine=1\"",
   "strict.form.patientInputs.5: \"weight=80\" → \"diagnosis=\"",
-  "strict.form.patientInputs.6: \"height=178\" → \"weight=80\"",
-  "strict.form.patientInputs.7: \"age=60\" → \"height=178\"",
-  "strict.form.patientInputs.8: \"creatinine=1\" → \"age=60\"",
-  "strict.form.patientInputs.9: undefined → \"creatinine=1\""
+  "strict.form.patientInputs.6: \"height=178\" → \"allergies=\"",
+  "strict.form.patientInputs.7: \"age=60\" → \"weight=80\"",
+  "strict.form.patientInputs.8: \"creatinine=1\" → \"height=178\"",
+  "strict.form.patientInputs.9: undefined → \"age=60\""
  ],
  "form-restore-25h-vault-v2": [
+  "strict.form.patientInputs.10: undefined → \"creatinine=\"",
   "strict.form.patientInputs.5: \"weight=\" → \"diagnosis=\"",
-  "strict.form.patientInputs.6: \"height=\" → \"weight=\"",
-  "strict.form.patientInputs.7: \"age=\" → \"height=\"",
-  "strict.form.patientInputs.8: \"creatinine=\" → \"age=\"",
-  "strict.form.patientInputs.9: undefined → \"creatinine=\""
+  "strict.form.patientInputs.6: \"height=\" → \"allergies=\"",
+  "strict.form.patientInputs.7: \"age=\" → \"weight=\"",
+  "strict.form.patientInputs.8: \"creatinine=\" → \"height=\"",
+  "strict.form.patientInputs.9: undefined → \"age=\""
  ],
  "form-restore-2min-vault-v2": [
+  "strict.form.patientInputs.10: undefined → \"creatinine=\"",
   "strict.form.patientInputs.5: \"weight=\" → \"diagnosis=\"",
-  "strict.form.patientInputs.6: \"height=\" → \"weight=\"",
-  "strict.form.patientInputs.7: \"age=\" → \"height=\"",
-  "strict.form.patientInputs.8: \"creatinine=\" → \"age=\"",
-  "strict.form.patientInputs.9: undefined → \"creatinine=\""
+  "strict.form.patientInputs.6: \"height=\" → \"allergies=\"",
+  "strict.form.patientInputs.7: \"age=\" → \"weight=\"",
+  "strict.form.patientInputs.8: \"creatinine=\" → \"height=\"",
+  "strict.form.patientInputs.9: undefined → \"age=\""
  ],
  "form-restore-3h-original": [
   "strict.data.clinical-treatment-data.doseWork.inputsKey: \"1980|80|60|88.89\" → \"1980314|80|60|88.88888888888889\"",
@@ -309,11 +312,12 @@
   "strict.form.doseScreen: - ",
   "strict.form.doseScreen: - Ciclul 4 va fi propus în programator pe 25/12/2026 sau în prima zi liberă după, și rămâne „de confirmat” până îl confirmi acolo.",
   "strict.form.doseScreen: - ",
+  "strict.form.patientInputs.10: undefined → \"creatinine=1\"",
   "strict.form.patientInputs.5: \"weight=80\" → \"diagnosis=\"",
-  "strict.form.patientInputs.6: \"height=178\" → \"weight=80\"",
-  "strict.form.patientInputs.7: \"age=60\" → \"height=178\"",
-  "strict.form.patientInputs.8: \"creatinine=1\" → \"age=60\"",
-  "strict.form.patientInputs.9: undefined → \"creatinine=1\""
+  "strict.form.patientInputs.6: \"height=178\" → \"allergies=\"",
+  "strict.form.patientInputs.7: \"age=60\" → \"weight=80\"",
+  "strict.form.patientInputs.8: \"creatinine=1\" → \"height=178\"",
+  "strict.form.patientInputs.9: undefined → \"age=60\""
  ],
  "profile-vault-v2-corrupt-entry": [
   "strict.data.clinical-treatment-data.patientData.bsa: 1.98 → 1.9803140549028224",
