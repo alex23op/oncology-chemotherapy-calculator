@@ -15,6 +15,7 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - numele schemelor în română: „săptămânal”, „întreținere”, „monoterapie”, „cu RT”, „/zi”, „la 21 de zile”. „Dose-Dense” rămâne. Dozele, zilele și programul nu se schimbă. Căutarea găsește și numele vechi, iar programările vechi rămân recunoscute;
   - Word: „Document editabil: verificați cu fișa din aplicație.”, în subsolul fiecărei pagini;
   - numele fișierului Word nu mai pierde literele cu diacritice.
+- **5-FU 22 de ore pe zi, 4 zile** (cele două scheme cu carboplatină AUC5): durata se scrie „4 zile, perfuzie continuă” (înainte „22 de ore pe zi, 4 zile”). O singură pompă, aceeași doză.
 - **Alergii** (decizia medicului): câmp nou, opțional, la „Date pacient”. Apare îngroșat pe fișă și în Word; necompletat, rândul rămâne liber. Se salvează la pacient și nu se pierde dacă pacientul este scris din nou fără alergii: aplicația le amintește sub câmp. Aplicația nu compară alergiile cu medicamentele.
 - **Câte o căsuță „Adm.” pentru fiecare zi** (deciziile medicului), la tipărire și în Word, la cele 17 scheme cu medicamente date mai multe zile la rând (BEP, EP, VeIP, VIP, TIP, etopozid în zilele 1–3, EMA-CO, topotecan, Mayo, carboplatină sau cisplatină în zilele 1–4):
   - la chimioterapie, „Z1 ☐”, „Z2 ☐”…, fiecare cu ora ei; la premedicație, câte o coloană pentru fiecare zi;

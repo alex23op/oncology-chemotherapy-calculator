@@ -549,8 +549,8 @@ Deciziile medicului:
 9. **Plafonul de 125 mL/min la carboplatină (B-11)** se scrie pe ecran și pe fișă când schimbă doza. Calculul este cel dinainte.
 10. **Doza pe zi și doza totală (B-06),** deciziile medicului: la 5-FU în perfuzie pe 4–5 zile, pompa se pregătește pentru toate zilele, deci
     fișa scrie și conținutul ei („× 4 zile = 7400 mg în pompă”); mesna i.v. se dă de trei ori pe zi, doza de pe fișă fiind pentru o
-    administrare; la FLOT, 5-FU 2600 mg/m² este doza totală, în 24 h. Dozele calculate nu s-au schimbat. De clarificat: la cele două
-    scheme cu „22 de ore pe zi” (00552a, 00705a), cum se potrivește pauza de 2 ore cu o singură pompă pentru 4 zile.
+    administrare; la FLOT, 5-FU 2600 mg/m² este doza totală, în 24 h. Dozele calculate nu s-au schimbat. La cele două
+    scheme cu „22 de ore pe zi” (00552a, 00705a), vezi punctul 25.
 11. **Volumele de solvent (B-07, B-08; 01.01.2027),** revăzute de medic: ciclofosfamidă 500 mL, paclitaxel 80 mg/m² 250 mL, docetaxel 500 mL
     (și până la 190 mg), etopozid sub 200 mg 500 mL, cisplatină 20–25 mg/m² 500 mL și 40–80 mg/m² 1000 mL, irinotecan 500 mL, ipilimumab
     1 mg/kg 100 mL, carboplatină AUC 2 500 mL, oxaliplatină mereu 500 mL, doxorubicină lipozomală 500 mL de la 90 mg. Câmpul `dilution`
@@ -608,3 +608,7 @@ Deciziile medicului:
 24. **Alergiile (02.01.2027),** decizia medicului: câmp opțional, text liber, la „Date pacient”; pe fișă, numai la datele pacientului. Necompletat,
     rămâne rândul liber, pentru scris de mână, fără „NECOMPLETAT” și fără bifă „fără alergii cunoscute”. Aplicația nu compară alergiile cu
     medicamentele din schemă.
+25. **5-FU 22 de ore pe zi, 4 zile (02.01.2027),** decizia medicului, la cele două scheme de cap și gât (00552a, 00705a): o singură pompă, fără
+    pauze; 4 × 22 = 88 de ore, deci în ziua 4 merge 16 ore. Pe ecran și pe fișă: „4 zile, perfuzie continuă”, fără ore. Doza nu se schimbă.
+26. **Hotărâri fără schimbări în aplicație (02.01.2027):** data creatininei nu se adaugă pe fișă. Numărul diferit de cicluri la aceeași schemă
+    este corect (1 an sau 2 ani, după indicație).

@@ -60,6 +60,10 @@ Interfața și fișa (02.01.2027)
 - Numele schemelor sunt în română. Căutarea găsește și numele vechi („weekly”, „maintenance”).
 - Fișa din Word se poate modifica: verificați-o cu fișa din aplicație.
 
+Durata pompei de 5-FU (02.01.2027)
+- La cele două scheme cu carboplatină AUC5 și 5-FU pe 4 zile, fișa scrie „4 zile, perfuzie continuă”, nu „22 de ore pe
+  zi”. Pompa și doza sunt aceleași.
+
 Alergiile (02.01.2027)
 - „Date pacient” are câmpul „Alergii (opțional)”. Textul apare pe fișă și se păstrează la pacientul salvat. Necompletat,
   pe fișă rămâne un rând liber. Aplicația NU compară alergiile cu medicamentele din schemă.

@@ -38,8 +38,9 @@ export function solventId(text: unknown): SolventId | undefined {
   return undefined;
 }
 
-/** Perfuzia lungă de 5-FU (22–120 h): pe pompă elastomerică (decizia medicului, 29.12.2026). */
+/** Perfuzia lungă de 5-FU (22–120 h, sau „4 zile, perfuzie continuă”): pe pompă elastomerică (decizia medicului, 29.12.2026). */
 export function isLongInfusion(duration: unknown): boolean {
+  if (/^\s*\d+\s*zile\b.*perfuzie continuă/i.test(String(duration || ""))) return true;
   const h = /(\d+(?:[.,]\d+)?)\s*(?:de\s+)?(?:h\b|hours?\b|ore\b)/i.exec(String(duration || ""));
   return !!h && parseFloat(h[1].replace(",", ".")) >= 22;
 }

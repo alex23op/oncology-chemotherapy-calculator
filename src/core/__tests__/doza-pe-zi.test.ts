@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { CANCER_TYPES } from "../data";
 import * as B from "../doseBasis";
+import { isLongInfusion } from "../solvent";
 import { basisUnit, doseBasis, pumpDuration } from "../doseBasis";
 import { durationText, sheetViews } from "../sheetView";
 
@@ -50,8 +51,9 @@ describe("doza pe zi și doza totală", () => {
     const d = fu("mg/m²/day", "Days 1-4");
     const t = (s: string) => pumpDuration(durationText(s), d, PUMP);
     expect(t("24 hours CI")).toBe("24 de ore pe zi, 4 zile, perfuzie continuă");
-    expect(t("22 hours/day")).toBe("22 de ore pe zi, 4 zile");
-    expect(t("22 hours/day (CI)")).toBe("22 de ore pe zi, 4 zile (perfuzie continuă)");
+    // 22 de ore × 4: pompa merge 88 de ore fără pauză; fișa nu scrie ore (decizia medicului, 02.01.2027)
+    for (const s of ["22 hours/day", "22 hours/day (CI)"]) expect(t(s)).toBe("4 zile, perfuzie continuă");
+    expect([isLongInfusion("4 zile, perfuzie continuă"), isLongInfusion("4 zile"), isLongInfusion("30 min")]).toEqual([true, false, false]);
     expect([t("96 hours"), t("120 h")]).toEqual([durationText("96 hours"), durationText("120 h")]);
     expect(t("24 h pe zi, 4 zile")).toBe("24 h pe zi, 4 zile");
     expect(pumpDuration("24 de ore", d, "Normal Saline 0.9%")).toBe("24 de ore");

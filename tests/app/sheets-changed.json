@@ -2129,8 +2129,8 @@
    "- Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d)",
    "+ \tAUC 5\t569.5 mg\tGlucoză 5% 500 mL\t60 min\t☐\t…… / ……",
    "- \tAUC 5\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t22 de ore pe zi\t☐\t…… / ……",
-   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t22 de ore pe zi\t☐\t…… / ……",
+   "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t4 zile, perfuzie continuă\t☐\t…… / ……",
+   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t4 zile, perfuzie continuă\t☐\t…… / ……",
    "+ Generat 04.12.2026, 09:00:00 · Carboplatin AUC5 + 5-FU 1000 mg/m²/zi (la 28 de zile) · Ciclul 1 · Următorul ciclu 01.01.2027",
    "- Generat 04.12.2026, 09:00:00 · Carboplatin AUC5 + 5-FU 1000 mg/m²/day (28d) · Ciclul 1 · Următorul ciclu 01.01.2027"
   ],
@@ -2856,8 +2856,8 @@
    "- \t200 mg\t200 mg\tNaCl 0,9%\t30 de minute\t☐\t…… / ……",
    "+ \tAUC 5\t569.5 mg\tGlucoză 5% 500 mL\t60 min\t☐\t…… / ……",
    "- \tAUC 5\t569.5 mg\tNaCl 0,9%\t60 min\t☐\t…… / ……",
-   "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t22 de ore pe zi (perfuzie continuă)\t☐\t…… / ……",
-   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t22 de ore pe zi (perfuzie continuă)\t☐\t…… / ……"
+   "+ \t1000 mg/m²/zi\t1980 mg/zi\tPompă elastomerică\t4 zile, perfuzie continuă\t☐\t…… / ……",
+   "- \t1000 mg/m²/zi\t1980 mg/zi\tNaCl 0,9%\t4 zile, perfuzie continuă\t☐\t…… / ……"
   ],
   "word": [
    "+ Pembrolizumab + Carboplatin (AUC5) + 5-Fluorouracil · Faza 1 din 2: Pembrolizumab + chimioterapie (ciclurile 1–6)      Ciclul 1 din 35",
