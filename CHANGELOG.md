@@ -15,6 +15,12 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - numele schemelor în română: „săptămânal”, „întreținere”, „monoterapie”, „cu RT”, „/zi”, „la 21 de zile”. „Dose-Dense” rămâne. Dozele, zilele și programul nu se schimbă. Căutarea găsește și numele vechi, iar programările vechi rămân recunoscute;
   - Word: „Document editabil: verificați cu fișa din aplicație.”, în subsolul fiecărei pagini;
   - numele fișierului Word nu mai pierde literele cu diacritice.
+- **Câte o căsuță „Adm.” pentru fiecare zi** (deciziile medicului), la tipărire și în Word, la cele 17 scheme cu medicamente date mai multe zile la rând (BEP, EP, VeIP, VIP, TIP, etopozid în zilele 1–3, EMA-CO, topotecan, Mayo, carboplatină sau cisplatină în zilele 1–4):
+  - la chimioterapie, „Z1 ☐”, „Z2 ☐”…, fiecare cu ora ei; la premedicație, câte o coloană pentru fiecare zi;
+  - 5-FU în pompă și medicamentele luate acasă rămân cu o singură căsuță.
+- **Ciclul și ziua pe fiecare pagină:** „C1 Z8”, „C1 Z1–5” (înainte „Ziua 8”, respectiv „Ziua 1”).
+- **Actinomycin D (monoterapie):** programul este „La 14 zile (puls)”, deci se completează și data ciclului următor (înainte rămânea goală). Avertismentul peste 2 mg spune „doza maximă a schemei”, nu „din RCP”.
+- „Fără verificare de doză maximă în aplicație” nu mai apare la medicamentele care au doză maximă în schemă: enfortumab vedotin, tisotumab vedotin, trifluridină + tipiracil, dactinomicină în puls.
 - **Limitele de doză, verificate în RCP** (deciziile medicului). Dozele schemelor nu se schimbă:
   - metotrexat 1 mg/kg i.m. (boala trofoblastică): avertisment peste 60 mg pe administrare, pe ecran și pe fișă. Nu întreabă nimic la generare;
   - limite ridicate: atezolizumab 1680 mg (era 1200), ciclofosfamidă 800 mg/m² (era 600), ifosfamidă 12000 mg/m² pe ciclu (era 6000), metotrexat în doze mari 12000 mg/m² (era 8000).

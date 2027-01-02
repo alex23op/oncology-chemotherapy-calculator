@@ -4,7 +4,7 @@
 // plus diferențele decise: numele medicamentelor în română (O16), textele clinice traduse
 // (ziua, durata) și fișele separate ale zilelor 8/15 (05.12.2026).
 import { shownCycles } from "./catalog";
-import { basisUnit, dayDoseText, doseTotal, pumpDuration, type DoseTotal } from "./doseBasis";
+import { adminDays, basisUnit, dayDoseText, doseTotal, pumpDuration, type DoseTotal } from "./doseBasis";
 import { iuText, num } from "./format";
 import handlingJson from "./data/drug-handling.json";
 import { generatedText, sheetNumber } from "./sheetStamp";
@@ -157,6 +157,8 @@ export interface DrugRow {
   doseTotal?: DoseTotal;
   solvent: string;
   duration: string;
+  /** zilele, fiecare cu căsuța „Adm.” și ora ei; gol = o singură căsuță (02.01.2027) */
+  days: number[];
 }
 export interface SheetView {
   /** 1 pentru fișa principală, 8/15 pentru fișele separate */
@@ -169,6 +171,8 @@ export interface SheetView {
   patientRows: [string, string][][];
   premeds: PremedRow[] | null;
   drugs: DrugRow[];
+  /** zilele fișei, când un medicament se dă mai multe zile la rând: căsuțele premedicației și „C1 Z1–5”; altfel gol */
+  days: number[];
   clinicalNotes: string;
   nextCycleDate: string;
   /** numărul fișei și ora generării; goale la fișele generate cu o versiune mai veche */
@@ -245,7 +249,7 @@ function drugRows(list: Any[], crcl?: unknown): DrugRow[] {
     nr: i + 1,
     name: drugDisplayName(String(n.name ?? "")),
     sub: [n.route, dayText(n.day)].filter(Boolean).join(" · "),
-    notes: [noteText(n.notes), drugHandling(n.name, n.route).text, calvertCapText(n, crcl), n.adjustmentNotes, hasNoDoseCheck(n.name) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
+    notes: [noteText(n.notes), drugHandling(n.name, n.route).text, calvertCapText(n, crcl), n.adjustmentNotes, hasNoDoseCheck(n.name, n.maxDoseMg) ? "fără verificare de doză maximă în aplicație" : ""].filter(Boolean).join(" · "),
     warning: drugHandling(n.name, n.route).strong || "",
     observation: String(n.observation ?? "").trim(),
     schemeDose: schemeDoseText(n.dosage, basisUnit(n)),
@@ -253,8 +257,15 @@ function drugRows(list: Any[], crcl?: unknown): DrugRow[] {
     ...(total ? { doseTotal: total } : {}),
     solvent: solventCell(n) || "–",
     duration: pumpDuration(durationText(n.administrationDuration), n, n.solvent) || "–",
+    days: adminDays(n, n.solvent),
     };
   });
+}
+
+/** Zilele unei fișe: de la ziua ei până la ultima zi cu căsuță; gol, dacă fișa are o singură zi. */
+function sheetDays(day: number, drugs: DrugRow[]): number[] {
+  const last = Math.max(day, ...drugs.flatMap((d) => d.days));
+  return last > day ? Array.from({ length: last - day + 1 }, (_, i) => day + i) : [];
 }
 
 function patientRows(t: Any, treatmentDate: unknown): [string, string][][] {
@@ -303,27 +314,37 @@ export function sheetViews(td: Any): SheetView[] {
   // faza schemei (release 2): „AC-T (Neoadjuvant) · Faza 2 din 2: Paclitaxel (ciclurile 5–8)”
   const ph = phaseLine(reg.phase);
   const line = ph ? `${base.regimenName} · ${ph}` : base.regimenName;
+  const mainDrugs = drugRows(td?.calculatedDrugs || [], p.creatinineClearance);
   const main: SheetView = {
     ...base,
     day: 1,
     regimenLine: line,
     patientRows: patientRows(p, p.treatmentDate),
     premeds: premedRows(td?.premedications, td?.solventGroups, p),
-    drugs: drugRows(td?.calculatedDrugs || [], p.creatinineClearance),
+    drugs: mainDrugs,
+    days: sheetDays(1, mainDrugs),
   };
   const extra = (Array.isArray(td?.extraSheets) ? td.extraSheets : []).map(
-    (x: Any): SheetView => ({
+    (x: Any): SheetView => {
+      const drugs = drugRows(x.calculatedDrugs || [], p.creatinineClearance);
+      return {
       ...base,
       day: Number(x.day),
       regimenLine: `${line} · Ziua ${x.day}`,
       // data vizitei propuse în programator, dacă diferă de ziua teoretică (sâmbătă → luni; auditul 2)
       patientRows: patientRows(p, /^\d{4}-\d{2}-\d{2}$/.test(String(x.visitDate || "")) ? x.visitDate : /^\d{4}-\d{2}-\d{2}$/.test(String(p.treatmentDate || "")) ? addDays(p.treatmentDate, Number(x.day) - 1) : ""),
       premeds: premedRows(x.premedications, x.solventGroups, p),
-      drugs: drugRows(x.calculatedDrugs || [], p.creatinineClearance),
-    }),
+      drugs,
+      days: sheetDays(Number(x.day), drugs),
+      };
+    },
   );
   return [main, ...extra];
 }
+
+/** Ciclul și ziua fișei, pe fiecare pagină: „C1 Z8”, „C1 Z1–5” (decizia medicului, 02.01.2027). */
+export const cycleDay = (v: SheetView): string =>
+  [v.cycle && `C${v.cycle}`, `Z${v.days.length ? `${v.days[0]}–${v.days[v.days.length - 1]}` : v.day}`].filter(Boolean).join("\u00a0");
 
 /**
  * Datele care apar pe fiecare pagină a fișei (B-04; decizia medicului, 31.12.2026):
@@ -334,13 +355,13 @@ export function pageIdentity(v: SheetView): { who: string; what: string } {
   const cnp = val("CNP"), fo = val("Nr. F.O."), date = val("Data tratamentului");
   return {
     who: [val("Pacient"), cnp && `CNP ${cnp}`, fo && `F.O. ${fo}`].filter(Boolean).join(" · "),
-    // spațiu care nu se rupe: „Ziua” și numărul rămân pe același rând (la zilele 8/15, ziua e deja în numele schemei)
-    what: [v.regimenLine, `Ciclul\u00a0${v.cycle}`, v.day > 1 ? "" : "Ziua\u00a01", date].filter(Boolean).join(" · "),
+    // „· Ziua 8” din titlul fișei nu se repetă lângă „C1 Z8”
+    what: [v.regimenLine.replace(/ · Ziua \d+$/, ""), cycleDay(v), date].filter(Boolean).join(" · "),
   };
 }
 
-/** Subsolul fiecărei pagini, înainte de „pagina 1 din 2”: pacientul, ziua și numărul fișei. */
-export const pageFoot = (v: SheetView): string => [pageIdentity(v).who, `Ziua\u00a0${v.day}`, v.sheetNo && `Fișa\u00a0nr.\u00a0${v.sheetNo}`].filter(Boolean).join(" · ");
+/** Subsolul fiecărei pagini, înainte de „pagina 1 din 2”: pacientul, ciclul, ziua și numărul fișei. */
+export const pageFoot = (v: SheetView): string => [pageIdentity(v).who, cycleDay(v), v.sheetNo && `Fișa\u00a0nr.\u00a0${v.sheetNo}`].filter(Boolean).join(" · ");
 
 /** Numele fișierului Word, ca acum. */
 export function docxFileName(td: Any, today: string): string {

@@ -4794,7 +4794,7 @@
         "formerName": "Actinomycin D (single-agent)",
         "category": "adjuvant",
         "description": "Low-risk GTN, methotrexate resistance (ESMO 2024 alternative)",
-        "schedule": "Pulse or 5-day regimen",
+        "schedule": "Every 14 days (pulse)",
         "cycles": 10,
         "drugs": [
           {
@@ -4805,7 +4805,8 @@
             "day": "Day 1",
             "administrationDuration": "Push",
             "notes": "Puls la 14 zile, maximum 2 mg",
-            "maxDoseMg": 2
+            "maxDoseMg": 2,
+            "maxDoseOfScheme": true
           }
         ],
         "subtype": "GTN"

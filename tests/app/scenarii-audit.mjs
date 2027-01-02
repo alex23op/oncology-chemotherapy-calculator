@@ -266,7 +266,7 @@ const S = {
       const rele = paginiGresite(pagini, cine, fiseAsteptate);
       check(`${schema}: fiecare pagină are pacientul, CNP-ul, F.O. și „pagina X din Y” pe fișă`, rele.length === 0, rele);
       const a2 = pagini[1].replace(/\s+/g, " ");
-      check(`${schema}: pagina 2 începe cu pacientul, apoi schema, ciclul, ziua și data`, a2.trim().startsWith(cine.nume) && /Ciclul 1 · Ziua 1 · 04\.12\.2026/.test(a2.slice(0, 260)), a2.slice(0, 260));
+      check(`${schema}: pagina 2 începe cu pacientul, apoi schema, ciclul, ziua și data`, a2.trim().startsWith(cine.nume) && / · C1 Z1 · 04\.12\.2026/.test(a2.slice(0, 260)), a2.slice(0, 260));
       // la fișa lungă, medicamentele continuă pe pagina 2; la cealaltă, acolo rămân doar observațiile și semnăturile
       if (schema === "gi-colorectal-folfoxiri-bev") check(`${schema}: capul de tabel se repetă`, /\(continuare\)\s+NR\.\s+MEDICAMENT/i.test(a2), a2.slice(0, 400));
       // niciun rând pierdut sau dublat la împărțire
@@ -276,7 +276,7 @@ const S = {
       check(`${schema}: după tipărire, ecranul e ca înainte`, (await pg.locator(".ms-pages").count()) === 0 && JSON.stringify(await pg.evaluate(() => [...document.querySelectorAll("#protocol-print .ms")].map((e) => e.innerText))) === JSON.stringify(ecran));
       const [dl] = await Promise.all([pg.waitForEvent("download"), pg.getByText("Exportă DOCX").click()]);
       const w = await parti(await dl.path());
-      check(`${schema}: Word, antetul paginilor următoare`, w.antet.filter((t) => t.includes(cine.nume) && t.includes(cine.cnp) && t.includes(cine.fo) && /Ciclul 1 · /.test(t) && /\.12\.2026/.test(t)).length === fiseAsteptate, w.antet);
+      check(`${schema}: Word, antetul paginilor următoare`, w.antet.filter((t) => t.includes(cine.nume) && t.includes(cine.cnp) && t.includes(cine.fo) && / · C1 Z\d+ · /.test(t) && /\.12\.2026/.test(t)).length === fiseAsteptate, w.antet);
       const total = fiseAsteptate === 1 ? "NUMPAGES" : "SECTIONPAGES";
       check(`${schema}: Word, subsolul fiecărei pagini`, w.subsol.length === 2 * fiseAsteptate && w.subsol.every((t) => t.includes(cine.cnp) && new RegExp(`pagina\\s+PAGE\\s+din\\s+${total}`).test(t)), w.subsol);
       await wait(1500);

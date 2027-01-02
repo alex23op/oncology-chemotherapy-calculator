@@ -598,3 +598,10 @@ Deciziile medicului:
     emc 8504: 6–12 g/m²). Dozele schemelor nu s-au schimbat. Metotrexat 1 mg/kg i.m. în boala trofoblastică: avertisment peste 60 mg pe
     administrare (maximul din RCP, emc 8504), fără întrebare la generare; doza nu se schimbă. Tisotumab vedotin 200 mg: confirmat (RCP Tivdak).
     Daunorubicina și vinorelbina nu sunt în nicio schemă și nu au fost verificate.
+22. **Căsuțe pe zile (02.01.2027),** deciziile medicului: un ciclu dat mai multe zile la rând are o singură fișă, cu o căsuță „Adm.” și o oră
+    pentru fiecare zi, la fiecare medicament (17 scheme). Mesna: o căsuță pe zi, deși se dă de 3 ori. Premedicația se dă în fiecare zi: căsuțe
+    pentru toate zilele, cele nefolosite rămân goale. O singură căsuță rămâne la 5-FU în pompă (se pregătește o dată pentru toate zilele) și la
+    medicamentele luate acasă. Pe fiecare pagină: „C1 Z8”, „C1 Z1–5”, în loc de „Ziua 8”.
+23. **Actinomycin D în monoterapie (02.01.2027),** deciziile medicului: numai pulsul, 1.25 mg/m² la 14 zile (programul spunea și „schemă de 5
+    zile”, dar doza era a pulsului). Maximul de 2 mg rămâne ca avertisment și este al schemei (Cancer Care Ontario, DCTN), nu din RCP, care nu
+    descrie pulsul în boala trofoblastică (emc 5360).
