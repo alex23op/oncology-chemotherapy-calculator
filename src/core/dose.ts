@@ -1,7 +1,7 @@
 // Dose engine: per-drug calculation (BSA / weight / Calvert), renal warnings, maximum-dose check,
 // dose choices (ranges, loading/maintenance), and checks on the final (possibly edited) dose.
 // The app never changes a dose by itself: renal rules and limits only produce warnings.
-import { DRUG_LIMITS, RENAL_RULES, inOriginalLimits, withOriginalLimits } from "./data";
+import { DRUG_LIMITS, inOriginalLimits, originalRules } from "./data";
 import recommendedJson from "./data/recommended-max.json";
 import { iuText, num, roundDose, ROUNDING_STEP_MG } from "./format";
 import { crclCockcroftGault } from "./patient";
@@ -123,37 +123,6 @@ export function calvertDose(d: Drug, auc: number, gfr: number, capGfr = true): n
   return auc * ((capGfr ? Math.min(gfr, GFR_CAP) : gfr) + 25);
 }
 
-/** Dose suggested by the renal rules (never applied automatically). */
-export function renalSuggestedDose(dose: number, crcl: number, d: Pick<Drug, "name">): number {
-  const lim = DRUG_LIMITS[d.name];
-  if (!lim?.renalAdjustment) return dose;
-  if (!(crcl > 0)) return dose;
-  if (crcl < lim.renalAdjustment.crclThreshold) {
-    for (const b of RENAL_RULES.bands[d.name] || []) {
-      // factor 0 = contraindicated: 0 exactly, as before (dose × 0 would be NaN for a non-finite dose)
-      if ((b.min === undefined || crcl >= b.min) && crcl < b.max) return b.factor === 0 ? 0 : dose * b.factor;
-    }
-  }
-  return dose;
-}
-
-/** Extra renal warnings: below the range covered by the rule, or no rule at all under 50 mL/min. */
-export function renalNotes(d: Drug, crcl: number, calculated: number, suggested: number): string[] {
-  const w: string[] = [];
-  if (!(crcl > 0) || !(calculated > 0) || isAucDose(d)) return w;
-  const lim = DRUG_LIMITS[d.name];
-  if (lim && lim.renalAdjustment) {
-    const lo = RENAL_RULES.belowRuleRange[d.name];
-    if (lo && crcl < lo && suggested === calculated)
-      w.push(
-        `Atenție: clearance-ul creatininei de ${Math.round(crcl)} mL/min este sub intervalul pentru care aplicația are regulă renală pentru ${d.name} („${lim.renalAdjustment.adjustment}”). Doza NU a fost modificată; verifică RCP – medicamentul poate fi contraindicat.`,
-      );
-  } else if (crcl < RENAL_RULES.noRuleWarningBelow && !new RegExp(RENAL_RULES.noRuleExemptNamePattern, "i").test(String(d.name).trim())) {
-    w.push(`Aplicația nu are regulă renală pentru ${d.name}; la clearance-ul creatininei de ${Math.round(crcl)} mL/min verifică RCP/protocolul.`);
-  }
-  return w;
-}
-
 export interface DoseResult {
   calculatedDose: number;
   finalDose: number;
@@ -164,7 +133,7 @@ export interface DoseResult {
 }
 
 /** Value of a dose in the unit of its limit (per m², per kg, AUC), for limit checks. */
-function inLimitUnit(name: string, dose: number, ctx: { bsa: number; weight: number; crcl: number }): number | null {
+export function inLimitUnit(name: string, dose: number, ctx: { bsa: number; weight: number; crcl: number }): number | null {
   const u = DRUG_LIMITS[name]?.unit;
   if (u === "mg/m²" || u === "mg/m²/day") return ctx.bsa > 0 ? dose / ctx.bsa : null;
   if (u === "mg/kg") return ctx.weight > 0 ? dose / ctx.weight : null;
@@ -225,44 +194,15 @@ export function calculateDrugDose(d: Drug, pt: DosePatient, schedule?: string, o
     else if (/m²/.test(d.unit || "") && !(bsa > 0)) notes.push("Suprafața corporală (BSA) lipsește: completează înălțimea și greutatea.");
   }
   const calculated = dose;
-  if (!o.legacy) {
-    // Regulile renale decise de medic (05.12.2026); vezi renal.ts.
-    renalWarnings(d, calculated, { crcl, bsa, creatinineMgDl: pt.creatinineMgDl, cycle: pt.cycle }).forEach((q) => notes.push(q));
-    // doza pe săptămână după vârstă (bleomicina de la 80 de ani; decizia medicului, 27.12.2026)
-    const byAge = ageLimitFor(d.name, pt.age);
-    if (byAge && d.unit === "units" && dose > byAge.weekly)
-      notes.push(`Atenție: la vârsta de ${Number(pt.age)} ani, RCP-ul recomandă cel mult ${iuText(byAge.weekly)} pe săptămână pentru ${d.name}. Doza NU a fost modificată; decide dacă o reduci.`);
-    if (!(dose > 0)) dose = 0;
-    return withLimitAlert(d, dose, pt, schedule, notes);
-  }
-  const suggested = renalSuggestedDose(dose, crcl, d);
-  if (!(crcl > 0) && dose > 0 && DRUG_LIMITS[d.name]?.renalAdjustment)
-    notes.push(
-      `Clearance-ul creatininei este necunoscut: ajustarea renală pentru ${d.name} nu a fost evaluată. Completează creatinina, vârsta, greutatea și sexul.`,
-    );
-  if (calculated > 0 && suggested === 0)
-    notes.push(
-      `Atenție: medicamentul este contraindicat la clearance-ul creatininei de ${Math.round(crcl)} mL/min conform datelor din aplicație. Doza NU a fost modificată; decide dacă se administrează.`,
-    );
-  else if (calculated > 0 && suggested < calculated)
-    notes.push(
-      `Atenție: la clearance-ul creatininei de ${Math.round(crcl)} mL/min datele din aplicație indică o reducere de ${Math.round((1 - suggested / calculated) * 100)}% (aprox. ${Math.round(suggested * 10) / 10} ${d.unit != null && d.unit.startsWith("mg") ? "mg" : ""}). Doza NU a fost modificată; decide dacă o reduci.`,
-    );
+  if (o.legacy) return originalRules().finishDose(d, dose, notes, { bsa, weight, crcl }, schedule);
+  // Regulile renale decise de medic (05.12.2026); vezi renal.ts.
+  renalWarnings(d, calculated, { crcl, bsa, creatinineMgDl: pt.creatinineMgDl, cycle: pt.cycle }).forEach((q) => notes.push(q));
+  // doza pe săptămână după vârstă (bleomicina de la 80 de ani; decizia medicului, 27.12.2026)
+  const byAge = ageLimitFor(d.name, pt.age);
+  if (byAge && d.unit === "units" && dose > byAge.weekly)
+    notes.push(`Atenție: la vârsta de ${Number(pt.age)} ani, RCP-ul recomandă cel mult ${iuText(byAge.weekly)} pe săptămână pentru ${d.name}. Doza NU a fost modificată; decide dacă o reduci.`);
   if (!(dose > 0)) dose = 0;
-  renalNotes(d, crcl, calculated, suggested).forEach((q) => notes.push(q));
-  const lu = (x: number) => {
-    const v = inLimitUnit(d.name, x, { bsa, weight, crcl });
-    return v === null ? x : v;
-  };
-  const alert = withOriginalLimits(() => checkMaxDose(d.name, lu(dose), schedule, d));
-  return {
-    calculatedDose: dose,
-    finalDose: Math.round(dose * 10) / 10,
-    reductionPercentage: 0,
-    doseAlert: alert.isExceeded ? alert : undefined,
-    concentrationAlert: undefined,
-    adjustments: notes.length ? notes : undefined,
-  };
+  return withLimitAlert(d, dose, pt, schedule, notes);
 }
 
 /** Rezultatul cu verificarea limitei (regulile noi: O1, limitele decise, doza totală maximă). */
@@ -544,7 +484,7 @@ export function calculateRegimen(regimen: Regimen, pt: DosePatient, choices: Rec
 
 type Line = Partial<DrugCalculation> & { drug?: Partial<Drug> };
 
-/** `legacy: true` reproduce regulile versiunii actuale, înainte de O1, M2 și LIMIT_CHANGES (doar pentru teste). */
+/** `legacy: true` reproduce regulile versiunii actuale, înainte de O1, M2 și schimbările de limite (doar pentru teste). */
 export interface AlertRules {
   legacy?: boolean;
   /** intern: limitele vechi sunt deja active */
@@ -553,7 +493,7 @@ export interface AlertRules {
 
 /** Verificarea dozei maxime pe doza FINALĂ (după modificări), în unitatea limitei. */
 export function finalDoseAlert(q: Line | null | undefined, c: DoseContext | null | undefined, o: AlertRules = {}): DoseAlert | null {
-  if (o.legacy && !o.inOriginalLimits) return withOriginalLimits(() => finalDoseAlert(q, c, { ...o, inOriginalLimits: true }));
+  if (o.legacy && !o.inOriginalLimits) return originalRules().withLimits(() => finalDoseAlert(q, c, { ...o, inOriginalLimits: true }));
 
   if (!q || q.pendingChoice || !c) return null;
   const d = (q.drug || {}) as Partial<Drug>;

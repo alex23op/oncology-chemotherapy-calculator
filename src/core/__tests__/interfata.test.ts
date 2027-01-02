@@ -1,7 +1,8 @@
 // Pasul 14 (deciziile medicului, 02.01.2027): numele schemelor în română, diagnosticul, explicația butonului, data din trecut.
+import { REGIMEN_CHANGES, withoutRemoved } from "../../../tests/original/rules";
 import { describe, expect, it } from "vitest";
 import { buildCatalog } from "../catalog";
-import { CANCER_TYPES, REGIMEN_CHANGES } from "../data";
+import { CANCER_TYPES } from "../data";
 import { calculateRegimen } from "../dose";
 import { generateBlocks, generateSheet, pastDateText, sheetBasis } from "../doseStep";
 import { patientRecord } from "../patients";
@@ -24,7 +25,7 @@ describe("numele schemelor în română", () => {
     expect(now.length).toBeGreaterThan(0);
     for (const c of now) {
       const { name: _a, formerName, ...x } = reg(c.id);
-      const { name, ...y } = c.from!;
+      const { name, ...y } = withoutRemoved(c.from!);
       expect([x, formerName]).toEqual([y, name]);
     }
   });

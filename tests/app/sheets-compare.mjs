@@ -29,8 +29,8 @@ const ONLY = process.argv[3] ? process.argv[3].split(",") : null;
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 const DRUGS = read("src/core/data/drug-display-names.ro.json");
 const CLIN = read("src/core/data/clinical-text.ro.json");
-const LIMIT_CHANGED = new Set(read("src/core/data/limit-changes.json").map((x) => x.drug ?? x.name));
-const CHANGED = new Set(read("src/core/data/regimen-changes.json").map((x) => x.id));
+const LIMIT_CHANGED = new Set(read("tests/original/limit-changes.json").map((x) => x.drug ?? x.name));
+const CHANGED = new Set(read("tests/original/regimen-changes.json").map((x) => x.id));
 // fără solvent la PO/IM/SC (deciziile din 14.12.2026): diferențele acestor scheme stau tot în lista verificată
 const NO_SOLVENT = /^\s*(po|p\.o\.|oral|im|i\.m\.|sc|s\.c\.|sq)\s*$/i;
 const REGIMENS = new Map(read("src/core/data/regimens.json").flatMap((g) => g.regimens.map((r) => [r.id, r])));

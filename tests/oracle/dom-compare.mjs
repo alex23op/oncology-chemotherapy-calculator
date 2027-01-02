@@ -343,14 +343,14 @@ function withoutVolumeChoice(lines) {
 // Schemele schimbate prin decizia medicului (regimen-changes.json, 05.12.2026): cardurile lor din
 // lista de scheme se scot de pe ambele părți; conținutul nou e verificat în
 // src/core/__tests__/clinical-decisions.test.ts.
-const CHANGED_IDS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/regimen-changes.json"), "utf8")).map((c) => c.id));
+const CHANGED_IDS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "tests/original/regimen-changes.json"), "utf8")).map((c) => c.id));
 const CHANGED_NAMES = new Set(
   JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/regimens.json"), "utf8"))
     .flatMap((g) => g.regimens)
     .filter((r) => CHANGED_IDS.has(r.id))
     .map((r) => r.name)
     // și numele vechi ale schemelor redenumite prin decizie (07.12.2026)
-    .concat(JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/data/regimen-changes.json"), "utf8")).map((c) => c.from?.name).filter(Boolean)),
+    .concat(JSON.parse(fs.readFileSync(path.join(ROOT, "tests/original/regimen-changes.json"), "utf8")).map((c) => c.from?.name).filter(Boolean)),
 );
 function withoutChangedRegimens(lines) {
   const out = [];

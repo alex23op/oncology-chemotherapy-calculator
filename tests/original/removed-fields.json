@@ -1,0 +1,203 @@
+{
+ "nccn-osimertinib": {
+  "eligibilityCriteria": {
+   "ecogStatus": [
+    0,
+    1,
+    2
+   ],
+   "biomarkers": [
+    "EGFR exon 19 deletion or L858R mutation"
+   ],
+   "contraindications": [
+    "QTc >470ms",
+    "Severe hepatic impairment"
+   ]
+  },
+  "responseRates": {
+   "overall": 80,
+   "progressionFreeSurvival": "18.9 months"
+  },
+  "mechanismOfAction": "Irreversible EGFR and T790M inhibition",
+  "drugs": {
+   "0": {
+    "mechanismOfAction": "Third-generation EGFR TKI",
+    "monitoring": [
+     "ECG",
+     "LFTs",
+     "Pulmonary symptoms",
+     "Ophthalmologic exams"
+    ]
+   }
+  }
+ },
+ "nccn-alectinib": {
+  "eligibilityCriteria": {
+   "ecogStatus": [
+    0,
+    1,
+    2
+   ],
+   "biomarkers": [
+    "ALK rearrangement"
+   ],
+   "contraindications": [
+    "Severe hepatic impairment",
+    "Severe bradycardia"
+   ]
+  },
+  "responseRates": {
+   "overall": 83,
+   "progressionFreeSurvival": "34.8 months"
+  },
+  "mechanismOfAction": "ALK kinase domain inhibition with CNS penetration",
+  "drugs": {
+   "0": {
+    "mechanismOfAction": "Second-generation ALK/RET inhibitor",
+    "monitoring": [
+     "LFTs",
+     "Heart rate",
+     "CPK",
+     "Pulmonary symptoms"
+    ]
+   }
+  }
+ },
+ "lung-dabrafenib-trametinib": {
+  "eligibilityCriteria": {
+   "ecogStatus": [
+    0,
+    1
+   ],
+   "biomarkers": [
+    "BRAF V600E mutation"
+   ],
+   "contraindications": [
+    "LVEF <50%",
+    "QTc >480ms"
+   ]
+  },
+  "responseRates": {
+   "overall": 64,
+   "progressionFreeSurvival": "10.9 months"
+  },
+  "mechanismOfAction": "Dual MAPK pathway inhibition",
+  "drugs": {
+   "0": {
+    "mechanismOfAction": "BRAF kinase inhibitor",
+    "monitoring": [
+     "LVEF",
+     "Skin exams",
+     "LFTs",
+     "Pyrexia"
+    ]
+   },
+   "1": {
+    "mechanismOfAction": "MEK1/2 inhibitor",
+    "monitoring": [
+     "LVEF",
+     "Ophthalmologic exams",
+     "Skin toxicity"
+    ]
+   }
+  }
+ },
+ "00207b": {
+  "eligibilityCriteria": {
+   "ecogStatus": [
+    0,
+    1,
+    2
+   ],
+   "contraindications": [
+    "Severe cardiac disease"
+   ]
+  },
+  "drugs": {
+   "0": {
+    "mechanismOfAction": "EGFR monoclonal antibody",
+    "monitoring": [
+     "Skin toxicity",
+     "Electrolytes",
+     "Infusion reactions"
+    ]
+   }
+  }
+ },
+ "00295a": {
+  "eligibilityCriteria": {
+   "ecogStatus": [
+    0,
+    1,
+    2
+   ],
+   "contraindications": [
+    "Severe cardiac disease",
+    "Uncontrolled hypertension",
+    "Severe hepatic impairment"
+   ]
+  },
+  "drugs": {
+   "0": {
+    "mechanismOfAction": "Multi-kinase inhibitor (VEGFR, FGFR, PDGFR, RET, KIT)",
+    "monitoring": [
+     "Blood pressure",
+     "Cardiac function",
+     "LFTs",
+     "Renal function",
+     "Thyroid function"
+    ]
+   }
+  }
+ },
+ "00294c": {
+  "eligibilityCriteria": {
+   "ecogStatus": [
+    0,
+    1,
+    2
+   ],
+   "contraindications": [
+    "Severe cardiac disease",
+    "Uncontrolled hypertension",
+    "Severe hepatic impairment"
+   ]
+  },
+  "drugs": {
+   "0": {
+    "mechanismOfAction": "Multi-kinase inhibitor (VEGFR, PDGFR, RAF)",
+    "monitoring": [
+     "Blood pressure",
+     "Cardiac function",
+     "LFTs",
+     "Skin toxicity"
+    ]
+   }
+  }
+ },
+ "00242a": {
+  "eligibilityCriteria": {
+   "ecogStatus": [
+    0,
+    1,
+    2
+   ],
+   "contraindications": [
+    "QTc prolongation",
+    "Severe cardiac disease",
+    "Uncontrolled hypertension"
+   ]
+  },
+  "drugs": {
+   "0": {
+    "mechanismOfAction": "Multi-kinase inhibitor (VEGFR, EGFR, RET)",
+    "monitoring": [
+     "ECG/QTc",
+     "Blood pressure",
+     "LFTs",
+     "Thyroid function"
+    ]
+   }
+  }
+ }
+}

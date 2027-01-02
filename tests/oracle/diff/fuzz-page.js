@@ -171,9 +171,9 @@
         const crcl = crclVal(), sc = schedules();
         cmp("calculateDrugDose", run(() => O.W$(d, bsa, wt, age, crcl, sc)), run(() => C.dose.calculateDrugDose(d, { bsa, weight: wt, age, crcl }, sc, { legacy: true })), [d, bsa, wt, crcl, sc], stats, fails);
         const dose = pick([num(), 100, R() * 2000]);
-        cmp("renalSuggestedDose", run(() => O.H$(dose, crcl, d)), run(() => C.dose.renalSuggestedDose(dose, crcl, d)), [dose, crcl, d.name], stats, fails);
+        cmp("renalSuggestedDose", run(() => O.H$(dose, crcl, d)), run(() => C.original.renalSuggestedDose(dose, crcl, d)), [dose, crcl, d.name], stats, fails);
         const sug = run(() => O.H$(dose, crcl, d)).v;
-        cmp("renalNotes", run(() => O.__ocRenal(d, crcl, dose, sug)), run(() => C.dose.renalNotes(d, crcl, dose, sug)), [d, crcl, dose, sug], stats, fails);
+        cmp("renalNotes", run(() => O.__ocRenal(d, crcl, dose, sug)), run(() => C.original.renalNotes(d, crcl, dose, sug)), [d, crcl, dose, sug], stats, fails);
         cmp("isAucDose(truthy)", run(() => !!O.$y(d)), run(() => !!C.dose.isAucDose(d)), d, stats, fails);
         const auc = pick([5, 6, 0, NaN, 7.5]);
         cmp("calvertDose", run(() => O.U$(d, auc, crcl)), run(() => C.dose.calvertDose(d, auc, crcl)), [d, auc, crcl], stats, fails);

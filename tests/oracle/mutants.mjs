@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(dir, "../..");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "onco-mut-"));
-for (const p of ["src/core", "src/scheduler", "tests/golden", "tests/oracle", "vitest.core.config.ts", "package.json", "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json"]) fs.cpSync(path.join(repo, p), path.join(tmp, p), { recursive: true });
+for (const p of ["src/core", "src/scheduler", "tests/golden", "tests/oracle", "tests/original", "tests/core-setup.ts", "vitest.core.config.ts", "package.json", "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json"]) fs.cpSync(path.join(repo, p), path.join(tmp, p), { recursive: true });
 fs.symlinkSync(path.join(repo, "node_modules"), path.join(tmp, "node_modules"));
 const root = path.join(tmp, "src/core/");
 // Mutants known to be equivalent (no observable change with the current data), with the reason.
@@ -79,11 +79,11 @@ const M = [
   ["catalog.ts", "return /^weekly|weekly/.test(e) && !/continuous|daily/.test(e) ? 7 : 0;", "return /^weekly|weekly/.test(e) ? 7 : 0;"],
   ["catalog.ts", 'if (labels[a.l] > 1) a.l += " #" + a.id;', ""],
   ["text.ts", ".replace(/[̀-ͯ]/g, \"\")", ""],
-  ["data/renal-rules.json", '"noRuleWarningBelow": 50', '"noRuleWarningBelow": 45'],
-  ["data/renal-rules.json", '{ "min": 30, "max": 50, "factor": 0.75 }', '{ "min": 30, "max": 50, "factor": 0.7 }'],
-  ["data/renal-rules.json", '"belowRuleRange": { "Capecitabine": 30, "Topotecan": 40 }', '"belowRuleRange": { "Capecitabine": 30, "Topotecan": 39 }'],
-  ["data/renal-rules.json", '"Pemetrexed": [{ "max": 45, "factor": 0 }]', '"Pemetrexed": [{ "max": 44, "factor": 0 }]'],
-  ["data/renal-rules.json", '{ "max": 30, "factor": 0 }', '{ "max": 25, "factor": 0 }'],
+  ["../../tests/original/renal-rules.json", '"noRuleWarningBelow": 50', '"noRuleWarningBelow": 45'],
+  ["../../tests/original/renal-rules.json", '{ "min": 30, "max": 50, "factor": 0.75 }', '{ "min": 30, "max": 50, "factor": 0.7 }'],
+  ["../../tests/original/renal-rules.json", '"belowRuleRange": { "Capecitabine": 30, "Topotecan": 40 }', '"belowRuleRange": { "Capecitabine": 30, "Topotecan": 39 }'],
+  ["../../tests/original/renal-rules.json", '"Pemetrexed": [{ "max": 45, "factor": 0 }]', '"Pemetrexed": [{ "max": 44, "factor": 0 }]'],
+  ["../../tests/original/renal-rules.json", '{ "max": 30, "factor": 0 }', '{ "max": 25, "factor": 0 }'],
   // --- dose step (doseStep.ts) ---
   ["doseStep.ts", "if (q > V.calculatedDose * 1.1) {", "if (q >= V.calculatedDose * 1.1) {"],
   ["doseStep.ts", "V.reductionPercentage = Math.round((1 - q / V.calculatedDose) * 100 * 10) / 10;", "V.reductionPercentage = Math.round((1 - q / V.calculatedDose) * 100);"],
