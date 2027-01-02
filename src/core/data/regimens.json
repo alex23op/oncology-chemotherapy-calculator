@@ -138,19 +138,6 @@
             "turnaroundTime": "48-72 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "Triple-negative"
-          ],
-          "contraindications": [
-            "Active autoimmune disease",
-            "LVEF <50%"
-          ]
-        },
         "drugs": [
           {
             "name": "Pembrolizumab",
@@ -159,13 +146,7 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "immunotherapy",
-            "mechanismOfAction": "PD-1 checkpoint inhibitor",
             "administrationDuration": "30 minutes",
-            "monitoring": [
-              "Immune-related AEs",
-              "Thyroid function",
-              "LFTs"
-            ],
             "dilution": "100 mL NaCl"
           },
           {
@@ -833,22 +814,6 @@
             "turnaroundTime": "24-48 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "ER+",
-            "HER2-",
-            "High-risk features (≥4 nodes or 1-3 nodes with high-risk features)"
-          ],
-          "contraindications": [
-            "QTc >450ms",
-            "Severe hepatic impairment",
-            "Pregnancy"
-          ]
-        },
         "drugs": [
           {
             "name": "Ribociclib",
@@ -857,13 +822,6 @@
             "route": "PO",
             "day": "1-21",
             "drugClass": "targeted",
-            "mechanismOfAction": "CDK4/6 inhibitor",
-            "monitoring": [
-              "CBC with differential",
-              "LFTs",
-              "ECG for QTc",
-              "Pregnancy test"
-            ],
             "notes": "Cu sau fără alimente; 21 de zile da, 7 zile pauză. Inhibitorul de aromatază poate fi și letrozol 2,5 mg; la premenopauză și la bărbați, și agonist LHRH (RCP)."
           },
           {
@@ -873,21 +831,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "hormone",
-            "mechanismOfAction": "Aromatase inhibitor",
-            "monitoring": [
-              "Bone density",
-              "Lipid profile"
-            ],
             "notes": "Daily, can be taken with or without food"
           }
         ],
         "schedule": "28-day cycles",
         "cycles": 36,
-        "mechanismOfAction": "CDK4/6 inhibition combined with estrogen suppression",
-        "responseRates": {
-          "overall": 85,
-          "progressionFreeSurvival": "Not reached (3-year iDFS: 90.4%)"
-        },
         "formerName": "Ribociclib + AI (Adjuvant)"
       },
       {
@@ -930,20 +878,6 @@
             "turnaroundTime": "48-72 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "Triple-negative",
-            "Prior chemotherapy in metastatic setting"
-          ],
-          "contraindications": [
-            "Severe pulmonary disease",
-            "Active infection"
-          ]
-        },
         "premedications": [
           {
             "name": "Diphenhydramine",
@@ -976,26 +910,15 @@
             "route": "IV",
             "day": "Days 1, 8",
             "drugClass": "targeted",
-            "mechanismOfAction": "Anti-Trop-2 antibody-drug conjugate",
             "administrationDuration": "First infusion: 3 hours, subsequent: 1-2 hours",
             "dilution": "250-500 mL NS",
-            "monitoring": [
-              "CBC with differential",
-              "Comprehensive metabolic panel",
-              "UGT1A1 genotype if severe neutropenia"
-            ],
             "extraDays": [
               8
             ]
           }
         ],
         "schedule": "21-day cycles",
-        "cycles": 999,
-        "mechanismOfAction": "Trop-2 targeting with SN-38 payload delivery",
-        "responseRates": {
-          "overall": 35,
-          "progressionFreeSurvival": "5.6 months"
-        }
+        "cycles": 999
       },
       {
         "id": "breast-trastuzumab-deruxtecan-her2low",
@@ -1021,20 +944,6 @@
             "turnaroundTime": "24-48 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "HER2-low (IHC 1+ or 2+/FISH-)",
-            "Prior chemotherapy in metastatic setting"
-          ],
-          "contraindications": [
-            "History of ILD/pneumonitis",
-            "Severe pulmonary disease"
-          ]
-        },
         "drugs": [
           {
             "name": "Trastuzumab deruxtecan",
@@ -1043,28 +952,15 @@
             "route": "IV",
             "day": "1",
             "drugClass": "targeted",
-            "mechanismOfAction": "Anti-HER2 antibody-drug conjugate",
             "administrationDuration": "90 minutes first infusion, then 30 minutes",
             "dilution": "Glucoză 5% 100 mL (fără NaCl)",
-            "monitoring": [
-              "Pulmonary function",
-              "CBC",
-              "LFTs",
-              "LVEF",
-              "Symptoms of ILD"
-            ],
             "availableSolvents": [
               "D5W"
             ]
           }
         ],
         "schedule": "21-day cycles",
-        "cycles": 999,
-        "mechanismOfAction": "HER2 targeting with deruxtecan topoisomerase I inhibitor payload",
-        "responseRates": {
-          "overall": 52,
-          "progressionFreeSurvival": "10.1 months"
-        }
+        "cycles": 999
       },
       {
         "id": "breast-tcph-adj",
@@ -1082,19 +978,6 @@
             "turnaroundTime": "48-72 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "HER2 positive"
-          ],
-          "contraindications": [
-            "LVEF <50%",
-            "Severe hearing impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Pertuzumab",
@@ -1103,12 +986,7 @@
             "route": "IV",
             "day": "1",
             "drugClass": "targeted",
-            "mechanismOfAction": "HER2 dimerization inhibitor",
             "administrationDuration": "60 minutes first dose, then 30 minutes",
-            "monitoring": [
-              "LVEF",
-              "Diarrhea"
-            ],
             "dilution": "NaCl 0,9% 250 mL (fără glucoză)",
             "notes": "După chirurgie, trastuzumab (± pertuzumab) până la 1 an în total."
           },
@@ -1119,12 +997,7 @@
             "route": "IV",
             "day": "1",
             "drugClass": "targeted",
-            "mechanismOfAction": "HER2 receptor antagonist",
             "administrationDuration": "90 minutes first dose, then 30 minutes",
-            "monitoring": [
-              "LVEF",
-              "Infusion reactions"
-            ],
             "dilution": "NaCl 0,9% 250 mL"
           },
           {
@@ -1134,7 +1007,6 @@
             "route": "IV",
             "day": "1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Microtubule stabilizer",
             "administrationDuration": "60 minutes",
             "dilution": "250-500 mL NS or D5W"
           },
@@ -1145,7 +1017,6 @@
             "route": "IV",
             "day": "1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "DNA crosslinking agent",
             "administrationDuration": "60 min",
             "dilution": "250-500 mL D5W",
             "availableSolvents": [
@@ -1168,11 +1039,6 @@
         ],
         "schedule": "Every 21 days",
         "cycles": 6,
-        "mechanismOfAction": "Dual HER2 blockade with chemotherapy backbone",
-        "responseRates": {
-          "overall": 85,
-          "progressionFreeSurvival": "Not reached at 5 years"
-        },
         "formerName": "TCPH (Neoadjuvant HER2+)"
       },
       {
@@ -1191,18 +1057,6 @@
             "turnaroundTime": "48-72 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "HER2 positive"
-          ],
-          "contraindications": [
-            "LVEF <50%"
-          ]
-        },
         "drugs": [
           {
             "name": "Pertuzumab",
@@ -1211,12 +1065,7 @@
             "route": "IV",
             "day": "1",
             "drugClass": "targeted",
-            "mechanismOfAction": "HER2 dimerization inhibitor",
             "administrationDuration": "60 minutes first dose, then 30 minutes",
-            "monitoring": [
-              "LVEF",
-              "Diarrhea"
-            ],
             "dilution": "NaCl 0,9% 250 mL (fără glucoză)",
             "notes": "Pauză de cel puțin 6 săptămâni între doze: se reîncarcă pertuzumab și trastuzumab (NCCP 00204)"
           },
@@ -1227,12 +1076,7 @@
             "route": "IV",
             "day": "1",
             "drugClass": "targeted",
-            "mechanismOfAction": "HER2 receptor antagonist",
             "administrationDuration": "90 minutes first dose, then 30 minutes",
-            "monitoring": [
-              "LVEF",
-              "Infusion reactions"
-            ],
             "dilution": "NaCl 0,9% 250 mL"
           },
           {
@@ -1242,7 +1086,6 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Microtubule stabilizer",
             "administrationDuration": "1 hour",
             "dilution": "Normal saline 250mL",
             "notes": "Dacă 75 mg/m² este bine tolerat, se poate crește la 100 mg/m² (NCCP 00204)"
@@ -1301,20 +1144,6 @@
             "turnaroundTime": "48-72 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "HER2 positive"
-          ],
-          "contraindications": [
-            "LVEF <50%",
-            "Severe peripheral neuropathy"
-          ]
-        },
         "drugs": [
           {
             "name": "Trastuzumab emtansine (T-DM1)",
@@ -1323,24 +1152,12 @@
             "route": "IV",
             "day": "1",
             "drugClass": "targeted",
-            "mechanismOfAction": "HER2-targeted antibody-drug conjugate",
             "administrationDuration": "90 minutes first dose, then 30 minutes",
-            "monitoring": [
-              "LVEF",
-              "LFTs",
-              "Platelet count",
-              "Peripheral neuropathy"
-            ],
             "dilution": "NaCl 0,9% 250 mL (filtru 0,22 µm; fără glucoză)"
           }
         ],
         "schedule": "Every 21 days",
         "cycles": 999,
-        "mechanismOfAction": "HER2-targeted delivery of cytotoxic DM1",
-        "responseRates": {
-          "overall": 44,
-          "progressionFreeSurvival": "9.6 months"
-        },
         "formerName": "T-DM1 (Metastatic HER2+)"
       },
       {
@@ -1366,21 +1183,6 @@
             "turnaroundTime": "48-72 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "ER positive",
-            "HER2 negative"
-          ],
-          "contraindications": [
-            "ANC <1000",
-            "Severe hepatic impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Palbociclib",
@@ -1389,11 +1191,6 @@
             "route": "PO",
             "day": "1-21",
             "drugClass": "targeted",
-            "mechanismOfAction": "CDK4/6 inhibitor",
-            "monitoring": [
-              "CBC with differential",
-              "LFTs"
-            ],
             "notes": "Take with food, 7 days off between cycles"
           },
           {
@@ -1403,18 +1200,12 @@
             "route": "IM",
             "day": "Day 1",
             "drugClass": "hormone",
-            "mechanismOfAction": "Selective estrogen receptor degrader",
             "administrationDuration": "1-2 minutes per injection site",
             "notes": "Administer as two 250mg injections"
           }
         ],
         "schedule": "28-day cycles",
         "cycles": 999,
-        "mechanismOfAction": "Cell cycle arrest via CDK4/6 inhibition with ER degradation",
-        "responseRates": {
-          "overall": 25,
-          "progressionFreeSurvival": "9.5 months"
-        },
         "phases": [
           {
             "id": "c1",
@@ -1429,11 +1220,6 @@
                 "route": "PO",
                 "day": "1-21",
                 "drugClass": "targeted",
-                "mechanismOfAction": "CDK4/6 inhibitor",
-                "monitoring": [
-                  "CBC with differential",
-                  "LFTs"
-                ],
                 "notes": "Take with food, 7 days off between cycles"
               },
               {
@@ -1443,7 +1229,6 @@
                 "route": "IM",
                 "day": "Days 1, 15",
                 "drugClass": "hormone",
-                "mechanismOfAction": "Selective estrogen receptor degrader",
                 "administrationDuration": "1-2 minutes per injection site",
                 "notes": "Administer as two 250mg injections",
                 "extraDays": [
@@ -1475,19 +1260,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "BRCA1 or BRCA2 germline mutation"
-          ],
-          "contraindications": [
-            "Pregnancy",
-            "Severe bone marrow suppression"
-          ]
-        },
         "drugs": [
           {
             "name": "Olaparib",
@@ -1496,22 +1268,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "PARP1/2 inhibitor",
-            "monitoring": [
-              "CBC",
-              "MCV",
-              "Renal function"
-            ],
             "notes": "Twice daily dosing, avoid with strong CYP3A inhibitors"
           }
         ],
         "schedule": "Continuous 28-day cycles",
-        "cycles": 999,
-        "mechanismOfAction": "Synthetic lethality in BRCA-deficient tumors",
-        "responseRates": {
-          "overall": 60,
-          "progressionFreeSurvival": "7.0 months"
-        }
+        "cycles": 999
       },
       {
         "id": "breast-pembrolizumab-chemo-tnbc",
@@ -1553,20 +1314,6 @@
             "turnaroundTime": "48-72 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "Triple-negative",
-            "PD-L1 CPS ≥10"
-          ],
-          "contraindications": [
-            "Active autoimmune disease",
-            "Severe pulmonary disease"
-          ]
-        },
         "drugs": [
           {
             "name": "Pembrolizumab",
@@ -1575,13 +1322,7 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "immunotherapy",
-            "mechanismOfAction": "PD-1 checkpoint inhibitor",
             "administrationDuration": "30 minutes",
-            "monitoring": [
-              "Immune-related AEs",
-              "Thyroid function",
-              "LFTs"
-            ],
             "extraDays": [
               8,
               15,
@@ -1601,13 +1342,8 @@
             "route": "IV",
             "day": "Days 1, 8, 15",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Microtubule stabilizer",
             "administrationDuration": "30 minutes",
             "notes": "După administrare: spălarea liniei venoase cu NaCl 0,9% 250 mL",
-            "monitoring": [
-              "Neuropathy",
-              "CBC"
-            ],
             "extraDays": [
               8,
               15
@@ -1616,11 +1352,6 @@
         ],
         "schedule": "Every 28 days",
         "cycles": 999,
-        "mechanismOfAction": "Immune checkpoint inhibition with chemotherapy sensitization",
-        "responseRates": {
-          "overall": 53,
-          "progressionFreeSurvival": "9.7 months"
-        },
         "cycleLength": 28
       }
     ]
@@ -2791,20 +2522,6 @@
             "turnaroundTime": "3-7 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "EGFR exon 19 deletion or L858R mutation"
-          ],
-          "contraindications": [
-            "QTc >470ms",
-            "Severe hepatic impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Osimertinib",
@@ -2813,23 +2530,11 @@
             "route": "PO",
             "day": "Daily",
             "drugClass": "targeted",
-            "mechanismOfAction": "Third-generation EGFR TKI",
-            "monitoring": [
-              "ECG",
-              "LFTs",
-              "Pulmonary symptoms",
-              "Ophthalmologic exams"
-            ],
             "notes": "Once daily, can be taken with or without food"
           }
         ],
         "schedule": "Continuous daily dosing",
-        "cycles": 999,
-        "mechanismOfAction": "Irreversible EGFR and T790M inhibition",
-        "responseRates": {
-          "overall": 80,
-          "progressionFreeSurvival": "18.9 months"
-        }
+        "cycles": 999
       },
       {
         "id": "nccn-alectinib",
@@ -2848,20 +2553,6 @@
             "turnaroundTime": "3-7 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "ALK rearrangement"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment",
-            "Severe bradycardia"
-          ]
-        },
         "drugs": [
           {
             "name": "Alectinib",
@@ -2870,23 +2561,11 @@
             "route": "PO",
             "day": "Twice daily",
             "drugClass": "targeted",
-            "mechanismOfAction": "Second-generation ALK/RET inhibitor",
-            "monitoring": [
-              "LFTs",
-              "Heart rate",
-              "CPK",
-              "Pulmonary symptoms"
-            ],
             "notes": "Twice daily with food"
           }
         ],
         "schedule": "Continuous twice daily dosing",
-        "cycles": 999,
-        "mechanismOfAction": "ALK kinase domain inhibition with CNS penetration",
-        "responseRates": {
-          "overall": 83,
-          "progressionFreeSurvival": "34.8 months"
-        }
+        "cycles": 999
       },
       {
         "id": "nccn-repotrectinib",
@@ -2905,20 +2584,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "ROS1 rearrangement",
-            "Prior entrectinib or crizotinib"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Repotrectinib",
@@ -2927,22 +2592,11 @@
             "route": "PO",
             "day": "Zilele 1–14 o dată pe zi, apoi de două ori pe zi",
             "drugClass": "targeted",
-            "mechanismOfAction": "Multi-kinase inhibitor (ROS1, TRK, ALK)",
-            "monitoring": [
-              "LFTs",
-              "CNS effects",
-              "Dizziness"
-            ],
             "notes": "160 mg o dată pe zi în primele 14 zile, apoi 160 mg de două ori pe zi; cu sau fără alimente"
           }
         ],
         "schedule": "Continuous daily dosing",
-        "cycles": 999,
-        "mechanismOfAction": "ROS1/TRK/ALK kinase inhibition",
-        "responseRates": {
-          "overall": 79,
-          "progressionFreeSurvival": "14.8 months"
-        }
+        "cycles": 999
       },
       {
         "id": "lung-adagrasib-kras-g12c",
@@ -2961,21 +2615,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "KRAS G12C mutation",
-            "Prior platinum-based chemotherapy"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment",
-            "QTc >470ms"
-          ]
-        },
         "drugs": [
           {
             "name": "Adagrasib",
@@ -2984,24 +2623,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "KRAS G12C inhibitor",
-            "monitoring": [
-              "LFTs",
-              "ECG",
-              "CBC",
-              "Electrolytes",
-              "Drug interactions"
-            ],
             "notes": "De două ori pe zi, cu sau fără alimente; inhibitor puternic al CYP3A"
           }
         ],
         "schedule": "Continuous 28-day cycles",
         "cycles": 999,
-        "mechanismOfAction": "Covalent KRAS G12C inhibition",
-        "responseRates": {
-          "overall": 43,
-          "progressionFreeSurvival": "8.5 months"
-        },
         "drugInteractions": [
           {
             "drug": "Strong CYP3A inhibitors",
@@ -3034,20 +2660,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "KRAS G12C mutation",
-            "Prior platinum-based chemotherapy"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Sotorasib",
@@ -3056,23 +2668,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "KRAS G12C inhibitor",
-            "monitoring": [
-              "LFTs",
-              "CBC",
-              "Electrolytes",
-              "Drug interactions"
-            ],
             "notes": "O dată pe zi, cu sau fără alimente"
           }
         ],
         "schedule": "Continuous 28-day cycles",
-        "cycles": 999,
-        "mechanismOfAction": "Covalent KRAS G12C inhibition",
-        "responseRates": {
-          "overall": 37,
-          "progressionFreeSurvival": "6.8 months"
-        }
+        "cycles": 999
       },
       {
         "id": "lung-tepotinib-met-ex14",
@@ -3091,20 +2691,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "MET exon 14 skipping mutation"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment",
-            "QTc >470ms"
-          ]
-        },
         "drugs": [
           {
             "name": "Tepotinib",
@@ -3113,24 +2699,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "Selective MET inhibitor",
-            "monitoring": [
-              "LFTs",
-              "ECG",
-              "CBC",
-              "Pulmonary symptoms",
-              "Renal function"
-            ],
             "notes": "O dată pe zi, cu alimente (450 mg tepotinib = 2 comprimate de 225 mg)"
           }
         ],
         "schedule": "Continuous 28-day cycles",
-        "cycles": 999,
-        "mechanismOfAction": "Selective MET kinase inhibition",
-        "responseRates": {
-          "overall": 46,
-          "progressionFreeSurvival": "11.5 months"
-        }
+        "cycles": 999
       },
       {
         "id": "lung-capmatinib-met-ex14",
@@ -3149,19 +2722,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "MET exon 14 skipping mutation"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Capmatinib",
@@ -3170,23 +2730,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "Selective MET inhibitor",
-            "monitoring": [
-              "LFTs",
-              "CBC",
-              "Pulmonary symptoms",
-              "Renal function"
-            ],
             "notes": "De două ori pe zi, cu sau fără alimente"
           }
         ],
         "schedule": "Continuous 28-day cycles",
-        "cycles": 999,
-        "mechanismOfAction": "Selective MET kinase inhibition",
-        "responseRates": {
-          "overall": 68,
-          "progressionFreeSurvival": "12.4 months"
-        }
+        "cycles": 999
       },
       {
         "id": "lung-osimertinib-egfr",
@@ -3204,20 +2752,6 @@
             "turnaroundTime": "3-7 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "EGFR exon 19 deletion or L858R mutation"
-          ],
-          "contraindications": [
-            "QTc >470ms",
-            "Severe hepatic impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Osimertinib",
@@ -3226,23 +2760,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "Third-generation EGFR TKI",
-            "monitoring": [
-              "ECG",
-              "LFTs",
-              "Pulmonary symptoms",
-              "Ophthalmologic exams"
-            ],
             "notes": "Once daily, can be taken with or without food"
           }
         ],
         "schedule": "Continuous 28-day cycles",
         "cycles": 999,
-        "mechanismOfAction": "Irreversible EGFR and T790M inhibition",
-        "responseRates": {
-          "overall": 80,
-          "progressionFreeSurvival": "18.9 months"
-        },
         "hidden": true,
         "replacedBy": "nccn-osimertinib"
       },
@@ -3262,20 +2784,6 @@
             "turnaroundTime": "3-7 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "ALK rearrangement"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment",
-            "Severe bradycardia"
-          ]
-        },
         "drugs": [
           {
             "name": "Alectinib",
@@ -3284,23 +2792,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "Second-generation ALK/RET inhibitor",
-            "monitoring": [
-              "LFTs",
-              "Heart rate",
-              "CPK",
-              "Pulmonary symptoms"
-            ],
             "notes": "Twice daily with food"
           }
         ],
         "schedule": "Continuous 28-day cycles",
         "cycles": 999,
-        "mechanismOfAction": "ALK kinase domain inhibition with CNS penetration",
-        "responseRates": {
-          "overall": 83,
-          "progressionFreeSurvival": "34.8 months"
-        },
         "hidden": true,
         "replacedBy": "nccn-alectinib"
       },
@@ -3321,18 +2817,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "KRAS G12C mutation"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Sotorasib",
@@ -3341,22 +2825,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "KRAS G12C inhibitor",
-            "monitoring": [
-              "LFTs",
-              "Pulmonary symptoms",
-              "QTc interval"
-            ],
             "notes": "Once daily, avoid with strong CYP3A inducers"
           }
         ],
         "schedule": "Continuous 28-day cycles",
         "cycles": 999,
-        "mechanismOfAction": "Irreversible KRAS G12C inhibition",
-        "responseRates": {
-          "overall": 37,
-          "progressionFreeSurvival": "6.8 months"
-        },
         "hidden": true,
         "replacedBy": "lung-sotorasib-kras-g12c"
       },
@@ -3378,20 +2851,6 @@
             "turnaroundTime": "24-48 hours"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "PD-L1 ≥50%",
-            "No targetable mutations"
-          ],
-          "contraindications": [
-            "Active autoimmune disease",
-            "Severe pulmonary disease"
-          ]
-        },
         "drugs": [
           {
             "name": "Pembrolizumab",
@@ -3400,23 +2859,11 @@
             "route": "IV",
             "day": "1",
             "drugClass": "immunotherapy",
-            "mechanismOfAction": "PD-1 checkpoint inhibitor",
-            "administrationDuration": "30 minutes",
-            "monitoring": [
-              "Immune-related AEs",
-              "Thyroid function",
-              "LFTs",
-              "Pneumonitis"
-            ]
+            "administrationDuration": "30 minutes"
           }
         ],
         "schedule": "Every 21 days",
         "cycles": 35,
-        "mechanismOfAction": "PD-1 pathway blockade enabling T-cell activation",
-        "responseRates": {
-          "overall": 45,
-          "progressionFreeSurvival": "10.3 months"
-        },
         "hidden": true,
         "replacedBy": "nccn-lung-met-003"
       },
@@ -3437,19 +2884,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "biomarkers": [
-            "BRAF V600E mutation"
-          ],
-          "contraindications": [
-            "LVEF <50%",
-            "QTc >480ms"
-          ]
-        },
         "drugs": [
           {
             "name": "Dabrafenib",
@@ -3458,13 +2892,6 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "BRAF kinase inhibitor",
-            "monitoring": [
-              "LVEF",
-              "Skin exams",
-              "LFTs",
-              "Pyrexia"
-            ],
             "notes": "Twice daily, 1 hour before or 2 hours after meals"
           },
           {
@@ -3474,22 +2901,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "MEK1/2 inhibitor",
-            "monitoring": [
-              "LVEF",
-              "Ophthalmologic exams",
-              "Skin toxicity"
-            ],
             "notes": "Once daily, 1 hour before or 2 hours after meals"
           }
         ],
         "schedule": "Continuous 28-day cycles",
-        "cycles": 999,
-        "mechanismOfAction": "Dual MAPK pathway inhibition",
-        "responseRates": {
-          "overall": 64,
-          "progressionFreeSurvival": "10.9 months"
-        }
+        "cycles": 999
       },
       {
         "id": "lung-capmatinib-met",
@@ -3508,19 +2924,6 @@
             "turnaroundTime": "7-14 days"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "MET exon 14 skipping mutation"
-          ],
-          "contraindications": [
-            "Severe hepatic impairment"
-          ]
-        },
         "drugs": [
           {
             "name": "Capmatinib",
@@ -3529,22 +2932,11 @@
             "route": "PO",
             "day": "1-28",
             "drugClass": "targeted",
-            "mechanismOfAction": "Selective MET inhibitor",
-            "monitoring": [
-              "LFTs",
-              "Pulmonary symptoms",
-              "Peripheral edema"
-            ],
             "notes": "De două ori pe zi, cu sau fără alimente"
           }
         ],
         "schedule": "Continuous 28-day cycles",
         "cycles": 999,
-        "mechanismOfAction": "MET kinase domain inhibition",
-        "responseRates": {
-          "overall": 68,
-          "progressionFreeSurvival": "12.4 months"
-        },
         "hidden": true,
         "replacedBy": "lung-capmatinib-met-ex14"
       }
@@ -3572,14 +2964,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "60 min",
             "dilution": "250 mL Glucose 5%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing assessment"
-            ],
             "availableSolvents": [
               "D5W"
             ]
@@ -3610,23 +2996,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe renal impairment",
-            "Hearing loss"
-          ]
-        },
-        "mechanismOfAction": "Platinum-based radiosensitization",
-        "responseRates": {
-          "overall": 70,
-          "progressionFreeSurvival": "18-24 months"
-        }
+        ]
       },
       {
         "id": "00419a",
@@ -3676,19 +3046,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe renal impairment",
-            "Hearing loss",
-            "Severe neuropathy"
-          ]
-        }
+        ]
       },
       {
         "id": "00591a",
@@ -3707,13 +3065,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "60 min",
             "dilution": "500 mL Glucose 5%",
-            "monitoring": [
-              "CBC",
-              "Renal function"
-            ],
             "availableSolvents": [
               "D5W"
             ]
@@ -3725,14 +3078,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "96 hours CI",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -3760,18 +3107,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment"
-          ]
-        }
+        ]
       },
       {
         "id": "00552a",
@@ -3790,13 +3126,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "60 min",
             "dilution": "500 mL Glucose 5%",
-            "monitoring": [
-              "CBC",
-              "Renal function"
-            ],
             "availableSolvents": [
               "D5W"
             ]
@@ -3808,14 +3139,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "22 hours/day",
-            "dilution": "500 mL Glucose 5% + 1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "500 mL Glucose 5% + 1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -3843,18 +3168,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment"
-          ]
-        }
+        ]
       },
       {
         "id": "00589a",
@@ -3873,13 +3187,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "60 min",
             "dilution": "250 mL Glucose 5%",
-            "monitoring": [
-              "CBC",
-              "Renal function"
-            ],
             "availableSolvents": [
               "D5W"
             ]
@@ -3891,14 +3200,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "96 hours",
-            "dilution": "Infusion pump over 96h",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "Infusion pump over 96h"
           }
         ],
         "premedications": [
@@ -3926,18 +3229,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment"
-          ]
-        }
+        ]
       },
       {
         "id": "00314a",
@@ -3956,15 +3248,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 ore",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           },
           {
             "name": "5-Fluorouracil",
@@ -3973,14 +3258,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "24 hours CI",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4008,19 +3287,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment",
-            "Hearing loss"
-          ]
-        }
+        ]
       },
       {
         "id": "00315a",
@@ -4039,14 +3306,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Taxane (microtubule stabilizer)",
             "administrationDuration": "60 minutes",
-            "dilution": "NaCl 0,9% 500 mL",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Fluid retention"
-            ]
+            "dilution": "NaCl 0,9% 500 mL"
           },
           {
             "name": "Cisplatin",
@@ -4055,15 +3316,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 ore",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           },
           {
             "name": "5-Fluorouracil",
@@ -4072,14 +3326,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "24 hours CI",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4107,18 +3355,7 @@
             "isStandard": true,
             "administrationDuration": "5 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment",
-            "Severe hepatic impairment"
-          ]
-        }
+        ]
       },
       {
         "id": "00323a",
@@ -4137,14 +3374,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Taxane (microtubule stabilizer)",
             "administrationDuration": "60 minutes",
-            "dilution": "NaCl 0,9% 500 mL",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Fluid retention"
-            ]
+            "dilution": "NaCl 0,9% 500 mL"
           },
           {
             "name": "Cisplatin",
@@ -4153,15 +3384,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 ore",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           },
           {
             "name": "5-Fluorouracil",
@@ -4170,14 +3394,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "24 hours CI",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4205,18 +3423,7 @@
             "isStandard": true,
             "administrationDuration": "5 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment",
-            "Severe hepatic impairment"
-          ]
-        }
+        ]
       },
       {
         "id": "00207b",
@@ -4234,14 +3441,8 @@
             "route": "IV",
             "day": "Day 1 (400 mg/m²), then weekly (250 mg/m²)",
             "drugClass": "targeted",
-            "mechanismOfAction": "EGFR monoclonal antibody",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
-            "dilution": "Normal saline 0.9%",
-            "monitoring": [
-              "Skin toxicity",
-              "Electrolytes",
-              "Infusion reactions"
-            ]
+            "dilution": "Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4257,17 +3458,7 @@
             "isStandard": true,
             "administrationDuration": "5 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe cardiac disease"
-          ]
-        }
+        ]
       },
       {
         "id": "00418a",
@@ -4286,14 +3477,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "targeted",
-            "mechanismOfAction": "EGFR monoclonal antibody",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
             "dilution": "Normal saline 0.9%",
-            "monitoring": [
-              "Skin toxicity",
-              "Electrolytes",
-              "Infusion reactions"
-            ],
             "extraDays": [
               8,
               15
@@ -4306,13 +3491,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "60 min",
             "dilution": "500 mL Glucose 5%",
-            "monitoring": [
-              "CBC",
-              "Renal function"
-            ],
             "availableSolvents": [
               "D5W"
             ]
@@ -4324,14 +3504,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "24 hours CI",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4372,17 +3546,6 @@
             "administrationDuration": "5 minutes"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment"
-          ]
-        },
         "phases": [
           {
             "id": "inductie",
@@ -4402,14 +3565,8 @@
                 "route": "IV",
                 "day": "Day 1",
                 "drugClass": "targeted",
-                "mechanismOfAction": "EGFR monoclonal antibody",
                 "administrationDuration": "60 min",
                 "dilution": "Normal saline 0.9%",
-                "monitoring": [
-                  "Skin toxicity",
-                  "Electrolytes",
-                  "Infusion reactions"
-                ],
                 "extraDays": [
                   8,
                   15
@@ -4437,14 +3594,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "targeted",
-            "mechanismOfAction": "EGFR monoclonal antibody",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
             "dilution": "Normal saline 0.9%",
-            "monitoring": [
-              "Skin toxicity",
-              "Electrolytes",
-              "Infusion reactions"
-            ],
             "extraDays": [
               8,
               15
@@ -4457,15 +3608,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           },
           {
             "name": "5-Fluorouracil",
@@ -4474,14 +3618,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "24 hours CI",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4522,18 +3660,6 @@
             "administrationDuration": "5 minutes"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment",
-            "Hearing loss"
-          ]
-        },
         "phases": [
           {
             "id": "inductie",
@@ -4553,14 +3679,8 @@
                 "route": "IV",
                 "day": "Day 1",
                 "drugClass": "targeted",
-                "mechanismOfAction": "EGFR monoclonal antibody",
                 "administrationDuration": "60 min",
                 "dilution": "Normal saline 0.9%",
-                "monitoring": [
-                  "Skin toxicity",
-                  "Electrolytes",
-                  "Infusion reactions"
-                ],
                 "extraDays": [
                   8,
                   15
@@ -4588,15 +3708,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
-            "dilution": "250 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "250 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4624,18 +3737,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe renal impairment",
-            "Hearing loss"
-          ]
-        }
+        ]
       },
       {
         "id": "00387a",
@@ -4653,15 +3755,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4689,17 +3784,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "contraindications": [
-            "Severe renal impairment",
-            "Hearing loss"
-          ]
-        }
+        ]
       },
       {
         "id": "00615a",
@@ -4718,15 +3803,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
-            "dilution": "500 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "500 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4754,18 +3832,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe renal impairment",
-            "Hearing loss"
-          ]
-        }
+        ]
       },
       {
         "id": "00615a-cap",
@@ -4806,15 +3873,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
             "dilution": "500 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ],
             "notes": "Pre/post-hydration required"
           }
         ]
@@ -4836,14 +3896,8 @@
             "route": "IV",
             "day": "Days 1, 8",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "30 minutes",
             "dilution": "250 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Pulmonary function"
-            ],
             "extraDays": [
               8
             ]
@@ -4862,17 +3916,7 @@
             "isStandard": true,
             "administrationDuration": "5 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe hepatic impairment"
-          ]
-        }
+        ]
       },
       {
         "id": "00517a",
@@ -4891,14 +3935,8 @@
             "route": "IV",
             "day": "Days 1, 8",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "30 minutes",
             "dilution": "250 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Pulmonary function"
-            ],
             "extraDays": [
               8
             ]
@@ -4910,15 +3948,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
-            "dilution": "500 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "500 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -4946,19 +3977,7 @@
             "isStandard": true,
             "administrationDuration": "15 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe renal impairment",
-            "Hearing loss",
-            "Severe hepatic impairment"
-          ]
-        }
+        ]
       },
       {
         "id": "hn-gp-induction",
@@ -4977,14 +3996,8 @@
             "route": "IV",
             "day": "Days 1, 8",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "30 minutes",
             "dilution": "250 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Pulmonary function"
-            ],
             "extraDays": [
               8
             ]
@@ -4996,15 +4009,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
             "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ],
             "notes": "Pre/post-hydration required"
           }
         ]
@@ -5026,13 +4032,7 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Taxane (microtubule stabilizer)",
             "administrationDuration": "60 minutes",
-            "monitoring": [
-              "CBC",
-              "Neuropathy assessment",
-              "Hypersensitivity reactions"
-            ],
             "dilution": "NaCl 0,9% 500 mL",
             "availableSolvents": [
               "NS"
@@ -5052,14 +4052,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "targeted",
-            "mechanismOfAction": "EGFR monoclonal antibody",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
             "dilution": "Normal saline 0.9%",
-            "monitoring": [
-              "Skin toxicity",
-              "Electrolytes",
-              "Infusion reactions"
-            ],
             "extraDays": [
               15
             ]
@@ -5102,18 +4096,7 @@
             "isStandard": true,
             "administrationDuration": "5 minutes"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe neuropathy",
-            "Severe cardiac disease"
-          ]
-        }
+        ]
       },
       {
         "id": "00455h",
@@ -5132,37 +4115,11 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "immunotherapy",
-            "mechanismOfAction": "PD-1 inhibitor",
             "administrationDuration": "30 minutes",
-            "dilution": "100 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Endocrine panel",
-              "Immune-related AEs"
-            ]
+            "dilution": "100 mL Normal saline 0.9%"
           }
         ],
-        "premedications": [],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "PD-L1 CPS ≥ 1"
-          ],
-          "contraindications": [
-            "Active autoimmune disease",
-            "Severe immunodeficiency"
-          ]
-        },
-        "mechanismOfAction": "PD-1 checkpoint inhibition",
-        "responseRates": {
-          "overall": 17,
-          "progressionFreeSurvival": "3.4 months"
-        }
+        "premedications": []
       },
       {
         "id": "00558h",
@@ -5181,32 +4138,11 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "immunotherapy",
-            "mechanismOfAction": "PD-1 inhibitor",
             "administrationDuration": "30 minutes",
-            "dilution": "100 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Endocrine panel",
-              "Immune-related AEs"
-            ]
+            "dilution": "100 mL Normal saline 0.9%"
           }
         ],
-        "premedications": [],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "PD-L1 CPS ≥ 1"
-          ],
-          "contraindications": [
-            "Active autoimmune disease",
-            "Severe immunodeficiency"
-          ]
-        }
+        "premedications": []
       },
       {
         "id": "hn-pembro-periop",
@@ -5234,15 +4170,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
             "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ],
             "notes": "Doar la risc înalt: margini sub 1 mm sau extensie extranodală. Altfel nu se administrează"
           }
         ],
@@ -5335,15 +4264,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "immunotherapy",
-            "mechanismOfAction": "PD-1 inhibitor",
             "administrationDuration": "30 minutes",
-            "dilution": "100 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Endocrine panel",
-              "Immune-related AEs"
-            ]
+            "dilution": "100 mL Normal saline 0.9%"
           },
           {
             "name": "Carboplatin",
@@ -5352,13 +4274,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "60 min",
             "dilution": "500 mL Glucose 5%",
-            "monitoring": [
-              "CBC",
-              "Renal function"
-            ],
             "availableSolvents": [
               "D5W"
             ]
@@ -5370,14 +4287,8 @@
             "route": "IV",
             "day": "Days 1-4 (CI)",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "22 hours/day (CI)",
-            "dilution": "1000 mL Normal saline 0.9% (infusion pump)",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "1000 mL Normal saline 0.9% (infusion pump)"
           }
         ],
         "premedications": [
@@ -5406,26 +4317,6 @@
             "administrationDuration": "5 minutes"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "PD-L1 CPS ≥ 1"
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment",
-            "Active autoimmune disease"
-          ]
-        },
-        "mechanismOfAction": "Combination immunotherapy with platinum-based chemotherapy",
-        "responseRates": {
-          "overall": 36,
-          "progressionFreeSurvival": "13.0 months"
-        },
         "phases": [
           {
             "id": "inductie",
@@ -5461,15 +4352,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "immunotherapy",
-            "mechanismOfAction": "PD-1 inhibitor",
             "administrationDuration": "30 minutes",
-            "dilution": "100 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "LFTs",
-              "Endocrine panel",
-              "Immune-related AEs"
-            ]
+            "dilution": "100 mL Normal saline 0.9%"
           },
           {
             "name": "Cisplatin",
@@ -5478,15 +4362,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           },
           {
             "name": "5-Fluorouracil",
@@ -5495,14 +4372,8 @@
             "route": "IV",
             "day": "Days 1-4",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Pyrimidine analog",
             "administrationDuration": "24 hours CI",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Mucositis",
-              "DPD status"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
         "premedications": [
@@ -5531,22 +4402,6 @@
             "administrationDuration": "5 minutes"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "biomarkers": [
-            "PD-L1 CPS ≥ 1"
-          ],
-          "contraindications": [
-            "DPD deficiency",
-            "Severe renal impairment",
-            "Hearing loss",
-            "Active autoimmune disease"
-          ]
-        },
         "phases": [
           {
             "id": "inductie",
@@ -5582,30 +4437,10 @@
             "route": "PO",
             "day": "Daily",
             "drugClass": "targeted",
-            "mechanismOfAction": "Multi-kinase inhibitor (VEGFR, FGFR, PDGFR, RET, KIT)",
-            "administrationDuration": "Oral",
-            "monitoring": [
-              "Blood pressure",
-              "Cardiac function",
-              "LFTs",
-              "Renal function",
-              "Thyroid function"
-            ]
+            "administrationDuration": "Oral"
           }
         ],
-        "premedications": [],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe cardiac disease",
-            "Uncontrolled hypertension",
-            "Severe hepatic impairment"
-          ]
-        }
+        "premedications": []
       },
       {
         "id": "00294c",
@@ -5623,29 +4458,10 @@
             "route": "PO",
             "day": "BID daily",
             "drugClass": "targeted",
-            "mechanismOfAction": "Multi-kinase inhibitor (VEGFR, PDGFR, RAF)",
-            "administrationDuration": "Oral",
-            "monitoring": [
-              "Blood pressure",
-              "Cardiac function",
-              "LFTs",
-              "Skin toxicity"
-            ]
+            "administrationDuration": "Oral"
           }
         ],
-        "premedications": [],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe cardiac disease",
-            "Uncontrolled hypertension",
-            "Severe hepatic impairment"
-          ]
-        }
+        "premedications": []
       },
       {
         "id": "00242a",
@@ -5663,29 +4479,10 @@
             "route": "PO",
             "day": "Daily",
             "drugClass": "targeted",
-            "mechanismOfAction": "Multi-kinase inhibitor (VEGFR, EGFR, RET)",
-            "administrationDuration": "Oral",
-            "monitoring": [
-              "ECG/QTc",
-              "Blood pressure",
-              "LFTs",
-              "Thyroid function"
-            ]
+            "administrationDuration": "Oral"
           }
         ],
-        "premedications": [],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "QTc prolongation",
-            "Severe cardiac disease",
-            "Uncontrolled hypertension"
-          ]
-        }
+        "premedications": []
       }
     ]
   },
@@ -8326,7 +7123,6 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum alkylating agent",
             "administrationDuration": "2 h",
             "dilution": "250-500 mL D5W",
             "availableSolvents": [
@@ -8345,7 +7141,6 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Folate analog",
             "administrationDuration": "2 h",
             "dilution": "250 mL Glu 5%",
             "availableSolvents": [
@@ -8366,7 +7161,6 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Antimetabolite",
             "administrationDuration": "2-5 minutes",
             "dilution": "10-20 mL NS",
             "notes": "Bolus, omit if hematologic toxicity"
@@ -8378,22 +7172,10 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Antimetabolite",
             "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion, DPD testing recommended"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ],
-          "contraindications": [
-            "Severe neuropathy",
-            "Renal impairment CrCl <30"
-          ]
-        },
         "premedications": [
           {
             "name": "Ondansetron",
@@ -8438,7 +7220,6 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum alkylating agent",
             "administrationDuration": "2 h",
             "dilution": "250-500 mL D5W",
             "availableSolvents": [
@@ -8490,13 +7271,6 @@
             "notes": "Continuous infusion"
           }
         ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ]
-        },
         "hidden": true,
         "replacedBy": "gi-colorectal-003"
       },
@@ -8567,14 +7341,7 @@
             "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion, DPD testing recommended"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1,
-            2
-          ]
-        }
+        ]
       },
       {
         "id": "gi-colorectal-004",
@@ -8593,7 +7360,6 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Topoisomerase I inhibitor",
             "administrationDuration": "90 min",
             "dilution": "250-500 mL D5W or NS",
             "availableSolvents": [
@@ -8613,7 +7379,6 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Folate analog",
             "administrationDuration": "2 h",
             "availableSolvents": [
               "NS",
@@ -8632,7 +7397,6 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Antimetabolite",
             "administrationDuration": "2-5 minutes",
             "notes": "Bolus"
           },
@@ -8643,7 +7407,6 @@
             "route": "IV",
             "day": "Days 1-3",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Antimetabolite",
             "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion"
           }
@@ -9759,12 +8522,7 @@
             "route": "IV",
             "day": "1",
             "drugClass": "targeted",
-            "mechanismOfAction": "HER2 receptor antagonist",
             "administrationDuration": "90 minutes first dose, then 30 minutes",
-            "monitoring": [
-              "LVEF",
-              "Infusion reactions"
-            ],
             "dilution": "NaCl 0,9% 250 mL"
           },
           {
@@ -9774,15 +8532,8 @@
             "route": "IV",
             "day": "Day 1",
             "drugClass": "chemotherapy",
-            "mechanismOfAction": "Platinum agent (DNA crosslinking)",
             "administrationDuration": "2 h",
-            "dilution": "1000 mL Normal saline 0.9%",
-            "monitoring": [
-              "CBC",
-              "Renal function",
-              "Hearing",
-              "Electrolytes"
-            ]
+            "dilution": "1000 mL Normal saline 0.9%"
           },
           {
             "name": "Capecitabine",
@@ -10563,17 +9314,7 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "46 h (doza totală, pompă elastomerică)"
           }
-        ],
-        "eligibilityCriteria": {
-          "ecogStatus": [
-            0,
-            1
-          ],
-          "contraindications": [
-            "Age >75",
-            "Significant comorbidities"
-          ]
-        }
+        ]
       },
       {
         "id": "gi-colorectal-019",

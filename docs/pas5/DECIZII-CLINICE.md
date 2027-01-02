@@ -2,7 +2,7 @@
 
 Sursa: tabelul „Pas 3 – valori clinice de confirmat”, completat de medic, și discuția din 05.12.2026.
 Se aplică într-o etapă separată, înaintea etapei 2c. Fiecare valoare schimbată se trece în fișierele
-de date cu data deciziei (`src/core/data/limit-changes.json` pentru limite).
+de date cu data deciziei (`tests/original/limit-changes.json` pentru limite).
 
 **Principiu:** aplicația nu blochează nicio doză și nu modifică singură nicio doză. Reducerile de mai
 jos apar ca recomandări în avertismente; peste o limită apare avertismentul și confirmarea la
@@ -588,3 +588,5 @@ Deciziile medicului:
     „S-a tipărit fișa?” înainte de golirea formularului; întrebare la o dată a tratamentului din trecut, de la o zi în urmă; Word cu textul
     „Document editabil: verificați cu fișa din aplicație.”; întrebarea „Generezi totuși fișa?” rămâne la medicamentele cu limită. Numele
     schemelor sunt în română, „Dose-Dense” rămâne; numele vechi e în `formerName`.
+20. **Textele neafișate (02.01.2027),** decizia medicului: criteriile de eligibilitate, ratele de răspuns, mecanismul de acțiune și monitorizarea
+    ies din aplicație; rămân la teste (`tests/original`). Legătura calculator–programator rămâne oprită.

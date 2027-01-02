@@ -1,8 +1,9 @@
 // Structure and consistency of the editable data files. These checks protect against edits that
 // would silently switch a rule off (e.g. a limit typed as text, a renal band for a drug without a
 // renal rule). They must pass after every change to src/core/data/*.json.
+import { RENAL_RULES } from "../../../tests/original/rules";
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, CUMULATIVE_DRUGS, DRUG_LIMITS, RENAL_RULES, VALIDATION_LIMITS } from "../data";
+import { CANCER_TYPES, CUMULATIVE_DRUGS, DRUG_LIMITS, VALIDATION_LIMITS } from "../data";
 
 const isPosNum = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v > 0;
 

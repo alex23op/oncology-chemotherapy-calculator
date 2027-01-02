@@ -55,7 +55,7 @@ const RENAL_EXPECT = {
 // Schemele redenumite prin decizie (regimen-changes.json, de ex. „TCPH (Adjuvant HER2+)” →
 // „TCPH (Neoadjuvant HER2+)”, 07.12.2026): în protocolul programării apare numele nou.
 const CUR_NAMES = new Map(JSON.parse(fs.readFileSync(path.join(root, "src/core/data/regimens.json"), "utf8")).flatMap((g) => g.regimens.map((r) => [r.id, r.name])));
-const RENAMES = JSON.parse(fs.readFileSync(path.join(root, "src/core/data/regimen-changes.json"), "utf8"))
+const RENAMES = JSON.parse(fs.readFileSync(path.join(root, "tests/original/regimen-changes.json"), "utf8"))
   .filter((c) => c.from && CUR_NAMES.get(c.id) && c.from.name !== CUR_NAMES.get(c.id))
   .map((c) => [c.from.name + " [", CUR_NAMES.get(c.id) + " ["]);
 /** Diferențele decise, aplicate pe ambele părți. */

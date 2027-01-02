@@ -36,6 +36,8 @@ export default defineConfig({
   root: path.resolve(__dirname, "src/app"),
   base: "./",
   plugins: [react(), schedulerScript()],
+  // datele rămân obiecte JavaScript, ca în Vite 5: testele (ui-golden) găsesc schemele în fișierul construit
+  json: { stringify: false },
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
   build: {
     outDir: path.resolve(__dirname, ".build/app"),

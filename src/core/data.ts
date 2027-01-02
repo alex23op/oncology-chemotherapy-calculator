@@ -3,92 +3,35 @@
 import regimensJson from "./data/regimens.json";
 import limitsJson from "./data/drug-limits.json";
 import cumulativeJson from "./data/cumulative-drugs.json";
-import renalJson from "./data/renal-rules.json";
 import validationLimitsJson from "./data/validation-limits.json";
 import validationMessagesJson from "./data/validation-messages.ro.json";
 import treatmentJson from "./data/treatment-catalog.json";
-import type { CancerType, LimitInfo, Regimen } from "./types";
+import type { CancerType, Drug, LimitInfo } from "./types";
+import type { DoseResult } from "./dose";
 
 export const CANCER_TYPES = regimensJson as unknown as CancerType[];
 export const DRUG_LIMITS = limitsJson as unknown as Record<string, LimitInfo>;
 
-// Schemele schimbate prin decizia medicului (05.12.2026), cu forma lor de dinainte („from”; null
-// = schemă nouă). Folosit de teste: comparația exactă cu versiunea veche se face pe forma veche.
-import regimenChangesJson from "./data/regimen-changes.json";
-export interface RegimenChange {
-  id: string;
-  date: string;
-  reason: string;
-  from: Regimen | null;
-  /** schimbările ulterioare ale aceleiași scheme (de exemplu descrierea, 06.12.2026) */
-  also?: { date: string; reason: string }[];
-}
-export const REGIMEN_CHANGES = regimenChangesJson as unknown as RegimenChange[];
-
-/** Schemele în forma versiunii vechi (pentru teste): cele schimbate revin, cele noi lipsesc. */
-export function originalCancerTypes(): CancerType[] {
-  const byId = new Map(REGIMEN_CHANGES.map((c) => [c.id, c.from]));
-  return CANCER_TYPES.map((g) => ({
-    ...g,
-    regimens: g.regimens.flatMap((r) => (byId.has(r.id) ? (byId.get(r.id) ? [byId.get(r.id) as Regimen] : []) : [r])),
-  }));
-}
-
-// Valorile clinice schimbate față de versiunea actuală, cu data și decizia (vezi fișierul).
-import limitChangesJson from "./data/limit-changes.json";
-export interface LimitChange {
-  drug: string;
-  path: string[];
-  /** valoarea veche; null = câmpul nu exista */
-  from: unknown;
-  to: unknown;
-  date: string;
-  reason: string;
-}
-export const LIMIT_CHANGES = limitChangesJson as LimitChange[];
-
 /**
- * Rulează `fn` cu limitele versiunii actuale (înainte de LIMIT_CHANGES), apoi pune la loc
- * limitele noi. Doar pentru teste: comparația exactă cu versiunea actuală. Doar pentru cod
- * sincron (nu pentru funcții async).
+ * Regulile versiunii vechi, puse numai de teste (tests/original/rules.ts), pentru comparația exactă cu ea.
+ * În aplicație rămâne gol: schemele, limitele și regulile renale vechi nu se mai livrează (02.01.2027).
  */
-const limitSlot = (c: LimitChange) => {
-  let o = DRUG_LIMITS[c.drug] as unknown as Record<string, unknown>;
-  for (const k of c.path.slice(0, -1)) o = o[k] as Record<string, unknown>;
-  return { o, k: c.path[c.path.length - 1] };
-};
-/** Valorile din drug-limits.json la încărcare (înaintea oricărui apel withOriginalLimits). */
-export const LIMIT_VALUES_AT_LOAD = LIMIT_CHANGES.map((c) => {
-  const { o, k } = limitSlot(c);
-  return o[k];
-});
-export function withOriginalLimits<T>(fn: () => T): T {
-  let saved: unknown[] = [];
-  if (originalDepth++ === 0)
-    saved = LIMIT_CHANGES.map((c) => {
-      const { o, k } = limitSlot(c);
-      const cur = k in o ? o[k] : ABSENT;
-      if (c.from === null) delete o[k];
-      else o[k] = structuredClone(c.from); // copie: o modificare nu atinge limit-changes.json
-      return cur;
-    });
-  try {
-    return fn();
-  } finally {
-    // se pun la loc valorile de dinainte de apel (nu cele din fișierul de schimbări)
-    if (--originalDepth === 0)
-      // în ordine inversă: două schimbări pe același câmp se desfac corect
-      for (let i = LIMIT_CHANGES.length - 1; i >= 0; i--) {
-        const { o, k } = limitSlot(LIMIT_CHANGES[i]);
-        if (saved[i] === ABSENT) delete o[k];
-        else o[k] = saved[i];
-      }
-  }
+export interface OriginalRules {
+  /** rulează `fn` cu limitele vechi */
+  withLimits<T>(fn: () => T): T;
+  /** limitele vechi sunt active acum */
+  active(): boolean;
+  /** restul calculului vechi: regulile renale și limita */
+  finishDose(d: Drug, dose: number, notes: string[], pt: { bsa: number; weight: number; crcl: number }, schedule?: string): DoseResult;
 }
-let originalDepth = 0;
-/** Adevărat în interiorul withOriginalLimits (regulile versiunii vechi, doar pentru teste). */
-export const inOriginalLimits = (): boolean => originalDepth > 0;
-const ABSENT = Symbol("absent");
+let original: OriginalRules | undefined;
+export const setOriginalRules = (r: OriginalRules): void => void (original = r);
+export const originalRules = (): OriginalRules => {
+  if (!original) throw new Error("Regulile versiunii vechi sunt numai în teste (tests/original/rules.ts)");
+  return original;
+};
+/** Adevărat numai în teste, cât timp limitele vechi sunt active. */
+export const inOriginalLimits = (): boolean => !!original?.active();
 
 export interface CumulativeDrug {
   key: string; // English drug name (lookup key)
@@ -97,18 +40,6 @@ export interface CumulativeDrug {
   abs?: boolean; // counted in absolute units (bleomycin), not per m²
 }
 export const CUMULATIVE_DRUGS = cumulativeJson as CumulativeDrug[];
-
-export interface RenalBand {
-  min?: number;
-  max: number;
-  factor: number;
-}
-export const RENAL_RULES = renalJson as unknown as {
-  bands: Record<string, RenalBand[]>;
-  belowRuleRange: Record<string, number>;
-  noRuleWarningBelow: number;
-  noRuleExemptNamePattern: string;
-};
 
 export const VALIDATION_LIMITS = validationLimitsJson as {
   weight: { min: number; max: number };

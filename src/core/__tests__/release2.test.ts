@@ -1,8 +1,9 @@
 // Release 2 al verificării schemelor (09.12.2026): fazele, fișele zilelor 8/15 pentru medicamentele
 // obișnuite, medicamentele doar din ziua 8, omiterea pe zi, ipilimumab la două cicluri, schemele
 // ascunse și cele noi.
+import { withOriginalLimits } from "../../../tests/original/rules";
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, withOriginalLimits } from "../data";
+import { CANCER_TYPES } from "../data";
 import { calculateRegimen, limitAlert, possibleExtraDays } from "../dose";
 import { generateSheet, regimenWorkId, storedWorkFor } from "../doseStep";
 import { applyPhase, phaseForCycle, phaseIntervalDays, phaseLine } from "../phases";

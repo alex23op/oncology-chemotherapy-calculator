@@ -1,10 +1,11 @@
+import { LIMIT_CHANGES, LIMIT_VALUES_AT_LOAD, REGIMEN_CHANGES, originalCancerTypes, withOriginalLimits } from "../../../tests/original/rules";
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, REGIMEN_CHANGES, originalCancerTypes, CUMULATIVE_DRUGS, DRUG_LIMITS, LIMIT_CHANGES, LIMIT_VALUES_AT_LOAD, VALIDATION_LIMITS, withOriginalLimits } from "../data";
+import { CANCER_TYPES, CUMULATIVE_DRUGS, DRUG_LIMITS, VALIDATION_LIMITS } from "../data";
 import supportive from "../data/supportive-catalog.json";
 import nameMap from "../data/supportive-name-map.json";
 import solvents from "../data/pev-solvents.json";
 import tox from "../data/toxicity-items.json";
-import renal from "../data/renal-rules.json";
+import renal from "../../../tests/original/renal-rules.json";
 import {
   bsaDuBois, cnpMessage, crclCockcroftGault, fullName, patientIdentity, sanitizeCnp, sanitizeName, sanitizeText,
   validatePatient, validatePatientSafe, validateCnp, weightKg,
@@ -24,7 +25,7 @@ describe("datele de referință, identice cu versiunea actuală", () => {
     // fiecare schemă schimbată are motivul și data deciziei; celelalte sunt neschimbate
     const changed = new Set(REGIMEN_CHANGES.map((c) => c.id));
     for (const c of REGIMEN_CHANGES) expect(c.reason.length > 10 && ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-13", "2026-12-26", "2026-12-27", "2026-12-30", "2027-01-02"].includes(c.date), c.id).toBe(true);
-    const now = new Map(CANCER_TYPES.flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
+    const now = new Map(originalCancerTypes().flatMap((g) => g.regimens.map((r) => [r.id, r] as const)));
     for (const g of ref.regimens) for (const r of g.regimens) if (!changed.has(r.id)) expect(plain(now.get(r.id)), r.id).toEqual(r);
   });
   it("limitele de doză (33), plus schimbările decise", () => {

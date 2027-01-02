@@ -1,6 +1,7 @@
+import { LIMIT_CHANGES, originalCancerTypes, renalNotes, renalSuggestedDose, withOriginalLimits } from "../../../tests/original/rules";
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, LIMIT_CHANGES, originalCancerTypes, withOriginalLimits } from "../data";
-import { calculateRegimen, checkMaxDose, choiceSpecFor, finalDoseAlert, finalDoseChecks, isValidChoice, renalNotes, renalSuggestedDose, sheetNote } from "../dose";
+import { CANCER_TYPES } from "../data";
+import { calculateRegimen, checkMaxDose, choiceSpecFor, finalDoseAlert, finalDoseChecks, isValidChoice, sheetNote } from "../dose";
 import { buildCatalog, cycleIntervalDays } from "../catalog";
 import { diff, plain, readGolden } from "./golden";
 

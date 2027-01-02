@@ -1,6 +1,6 @@
+import { originalCancerTypes } from "../../../tests/original/rules";
 import { solventText } from "../sheetView";
 import { describe, expect, it } from "vitest";
-import { originalCancerTypes } from "../data";
 import { calculateRegimen } from "../dose";
 import { administrationsPerCycle } from "../text";
 import { applyDoseEdit, doseInputsKey, doseWorkKey, effectiveBsa, generateSheet, NO_SOLVENT_ROUTE, plannedCumulative } from "../doseStep";

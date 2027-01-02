@@ -81,9 +81,6 @@ export function phaseLine(p: PhaseInfo | undefined | null): string {
   return `Faza ${p.index} din ${p.count}: ${p.label} (${phaseCycles(p)})`;
 }
 
-/** Schemele ascunse (dubluri, indicații retrase) nu apar în listă; rămân pentru datele salvate. */
-export const isListed = (r: Pick<Regimen, "hidden">): boolean => !r.hidden;
-
 /** Intervalul fazei, doar când faza are ritmul ei (întreținere la 28/42 de zile); altfel null. */
 export function phaseIntervalDays(r: (Pick<Regimen, "phases" | "cycleLength" | "schedule"> & { phase?: Pick<PhaseInfo, "id"> }) | null | undefined): number | null {
   const p = r?.phase && valid(r).find((x) => x.id === r.phase!.id);

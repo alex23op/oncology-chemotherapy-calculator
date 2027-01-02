@@ -1,9 +1,9 @@
 // Release 1 al verificării schemelor (07.12.2026): doza maximă din RCP pe medicament și limita
 // pe zi a capecitabinei comparată cu doza pe priză × 2. Doar avertismente, doza nu se schimbă.
+import { withOriginalLimits } from "../../../tests/original/rules";
 import { describe, expect, it } from "vitest";
 import { CANCER_TYPES } from "../data";
 import { calculateRegimen, finalDoseAlert, isContinuousAdministration, limitAlert } from "../dose";
-import { withOriginalLimits } from "../data";
 import type { Drug } from "../types";
 
 const reg = (id: string) => CANCER_TYPES.flatMap((t) => t.regimens).find((r) => r.id === id)!;

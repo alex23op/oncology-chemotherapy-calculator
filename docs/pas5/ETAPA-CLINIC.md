@@ -29,7 +29,7 @@ Clearance-ul se compară rotunjit la mL/min întregi, ca în mesaje. Regulile ve
 | Cetuximab la 14 zile (FOLFOX, FOLFIRI, encorafenib + FOLFOX) | Alegere: săptămânal (zilele 1 și 8) sau 500 mg/m² la 2 săptămâni |
 | Paclitaxel + Cetuximab d1,15 (ORL, 28 de zile) | Cetuximab 500 mg/m² în zilele 1 și 15, fără încărcare |
 
-Fiecare schemă schimbată are forma veche, motivul și data în `src/core/data/regimen-changes.json`.
+Fiecare schemă schimbată are forma veche, motivul și data în `tests/original/regimen-changes.json`.
 Alegerea variantei se păstrează în `doseWork.choices` sub cheia `<schemă>|<medicament>|v`.
 
 ## Partea 3 – Zilele 8 și 15 de cetuximab

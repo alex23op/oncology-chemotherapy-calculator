@@ -15,6 +15,10 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - numele schemelor în română: „săptămânal”, „întreținere”, „monoterapie”, „cu RT”, „/zi”, „la 21 de zile”. „Dose-Dense” rămâne. Dozele, zilele și programul nu se schimbă. Căutarea găsește și numele vechi, iar programările vechi rămân recunoscute;
   - Word: „Document editabil: verificați cu fișa din aplicație.”, în subsolul fiecărei pagini;
   - numele fișierului Word nu mai pierde literele cu diacritice.
+- **Curățenie** (nu schimbă dozele, ecranele sau fișele; cele 296 de fișe de referință sunt identice):
+  - formele vechi ale schemelor, limitelor și regulilor renale s-au mutat la teste (`tests/original`) și nu se mai livrează;
+  - s-au scos textele în engleză care nu se afișau și nu fuseseră verificate: criterii de eligibilitate, rate de răspuns, mecanism de acțiune, monitorizare. „Biomarkeri necesari” se afișează la descrierea schemei și rămâne;
+  - unelte de dezvoltare actualizate (Vite 6, Vitest 4, Playwright, ESLint): de la 32 la 5 avertismente `npm audit`.
 
 ## 01.01.2027
 

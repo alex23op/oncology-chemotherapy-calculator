@@ -17,7 +17,7 @@ const seeds = (process.argv[3] || "1,2,3").split(",").map(Number);
 const entry = path.join(dir, ".core-entry.ts");
 fs.writeFileSync(
   entry,
-  ["patient", "dose", "doseStep", "catalog", "sheets", "cumulative", "text", "data", "proposal", "patients"].map((m) => `export * as ${m} from "../../../src/core/${m}";`).join("\n") + "\n",
+  ["patient", "dose", "doseStep", "catalog", "sheets", "cumulative", "text", "data", "proposal", "patients"].map((m) => `export * as ${m} from "../../../src/core/${m}";`).join("\n") + `\nexport * as original from "../../original/rules";\n`,
 );
 const res = await build({ entryPoints: [entry], bundle: true, format: "iife", globalName: "__core", write: false, platform: "browser", loader: { ".json": "json" }, logLevel: "error" });
 fs.rmSync(entry);
@@ -43,9 +43,9 @@ await page.addScriptTag({ content: fs.readFileSync(path.join(dir, "fuzz-proposal
 const total = {}, fails = {};
 let d1 = 0;
 for (const seed of seeds) {
-  // Comparația exactă se face cu limitele versiunii actuale (vezi src/core/data/limit-changes.json).
-  merge(total, fails, await page.evaluate(([s, n]) => window.__core.data.withOriginalLimits(() => window.__fuzz(s, n)), [seed, N]));
-  const r2 = await page.evaluate(([s, n]) => window.__core.data.withOriginalLimits(() => window.__fuzzSheets(s, n)), [seed, Math.floor(N / 4)]);
+  // Comparația exactă se face cu limitele versiunii actuale (vezi tests/original/limit-changes.json).
+  merge(total, fails, await page.evaluate(([s, n]) => window.__core.original.withOriginalLimits(() => window.__fuzz(s, n)), [seed, N]));
+  const r2 = await page.evaluate(([s, n]) => window.__core.original.withOriginalLimits(() => window.__fuzzSheets(s, n)), [seed, Math.floor(N / 4)]);
   merge(total, fails, r2);
   d1 += r2.d1.count;
   merge(total, fails, await page.evaluate(([s, n]) => window.__fuzzProposal(s, n), [seed, Math.floor(N / 2)]));

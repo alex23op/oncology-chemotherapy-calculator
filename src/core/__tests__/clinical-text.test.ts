@@ -1,5 +1,6 @@
+import { REGIMEN_CHANGES } from "../../../tests/original/rules";
 import { describe, expect, it } from "vitest";
-import { CANCER_TYPES, CLINICAL_TEXT_RO, DRUG_LIMITS, REGIMEN_CHANGES, clinicalText } from "../data";
+import { CANCER_TYPES, CLINICAL_TEXT_RO, DRUG_LIMITS, clinicalText } from "../data";
 import { checkMaxDose, isContinuousAdministration } from "../dose";
 
 const regimens0 = CANCER_TYPES.flatMap((c) => c.regimens);
