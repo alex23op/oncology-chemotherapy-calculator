@@ -605,3 +605,6 @@ Deciziile medicului:
 23. **Actinomycin D în monoterapie (02.01.2027),** deciziile medicului: numai pulsul, 1.25 mg/m² la 14 zile (programul spunea și „schemă de 5
     zile”, dar doza era a pulsului). Maximul de 2 mg rămâne ca avertisment și este al schemei (Cancer Care Ontario, DCTN), nu din RCP, care nu
     descrie pulsul în boala trofoblastică (emc 5360).
+24. **Alergiile (02.01.2027),** decizia medicului: câmp opțional, text liber, la „Date pacient”; pe fișă, numai la datele pacientului. Necompletat,
+    rămâne rândul liber, pentru scris de mână, fără „NECOMPLETAT” și fără bifă „fără alergii cunoscute”. Aplicația nu compară alergiile cu
+    medicamentele din schemă.

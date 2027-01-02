@@ -280,6 +280,8 @@ function patientRows(t: Any, treatmentDate: unknown): [string, string][][] {
       ["CNP", t.cnp || ""],
       ["Diagnostic", t.diagnosis || ""],
     ],
+    // un rând întreg; gol, rămâne linia de completat de mână (decizia medicului, 02.01.2027)
+    [["Alergii", t.allergies || ""]],
     [
       ["Vârstă · sex", ageSex],
       ["Greutate · înălțime", wh],

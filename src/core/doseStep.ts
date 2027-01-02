@@ -84,7 +84,7 @@ export function sheetBasis(pd: any, work: any, support?: any): string {
   return stableJson({
     inputs: doseInputsKey(bsa, weight, parseFloat(pd?.age || "0"), pd?.creatinineClearance || 0),
     creatinine: creatinineMgDl(pd?.creatinine, pd?.creatinineUnit) || 0,
-    who: [String(pd?.fullName ?? "").trim(), String(pd?.cnp ?? "").trim(), String(pd?.foNumber ?? "").trim(), ...(String(pd?.diagnosis ?? "").trim() ? [String(pd.diagnosis).trim()] : [])],
+    who: [String(pd?.fullName ?? "").trim(), String(pd?.cnp ?? "").trim(), String(pd?.foNumber ?? "").trim(), ...(String(pd?.diagnosis ?? "").trim() ? [String(pd.diagnosis).trim()] : []), ...(String(pd?.allergies ?? "").trim() ? [`Alergii: ${String(pd.allergies).trim()}`] : [])],
     ...(support
       ? {
           support: {
@@ -540,6 +540,7 @@ export function generateSheet(g: GenerateInput): GenerateResult {
       cnp: d.cnp,
       foNumber: d.foNumber,
       ...(String(d.diagnosis ?? "").trim() ? { diagnosis: String(d.diagnosis).trim() } : {}),
+      ...(String(d.allergies ?? "").trim() ? { allergies: String(d.allergies).trim() } : {}),
       cycleNumber: Number(d.cycleNumber) || 1, // O17: ca număr (datele vechi pot avea text)
       treatmentDate: d.treatmentDate,
       nextCycleDate: d.nextCycleDate,

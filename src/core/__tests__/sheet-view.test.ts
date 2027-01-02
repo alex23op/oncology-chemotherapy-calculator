@@ -67,8 +67,8 @@ describe("fișele zilelor 8/15", () => {
       [8, `${t.name} · Ziua 8`],
       [15, `${t.name} · Ziua 15`],
     ]);
-    const date = (v: (typeof views)[number]) => v.patientRows[4][0][1];
-    expect(views[0].patientRows[3][0][1]).toBe("1.98 m²");
+    const date = (v: (typeof views)[number]) => v.patientRows[5][0][1];
+    expect(views[0].patientRows[4][0][1]).toBe("1.98 m²");
     expect(views.map(date)).toEqual(["07.12.2026", "14.12.2026", "21.12.2026"]);
     expect(views[1].drugs.map((d) => [d.name, d.sub, d.schemeDose, d.finalDose])).toEqual([["Cetuximab", "IV · Ziua 8", "250 mg/m²", "495 mg"]]);
     // 09.12.2026: fără texte implicite; o căsuță de observații comună, goală

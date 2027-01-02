@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest";
 import { buildCatalog } from "../catalog";
 import { CANCER_TYPES } from "../data";
 import { calculateRegimen } from "../dose";
-import { generateBlocks, generateSheet, pastDateText, sheetBasis } from "../doseStep";
-import { patientRecord } from "../patients";
+import { generateBlocks, generateSheet, pastDateText, sheetBasis, sheetBasisChanged } from "../doseStep";
+import { patientRecord, savedAllergies, upsertPatient } from "../patients";
 import { buildSearchIndex, searchAll } from "../regimenSearch";
 import { docxFileName, sheetViews } from "../sheetView";
 import { localDay } from "../text";
@@ -66,6 +66,33 @@ describe("diagnosticul", () => {
     expect("diagnosis" in patientRecord(patient, undefined, 1)!).toBe(false);
     expect(sheetBasis({ ...patient, diagnosis: "C50.9" }, {})).not.toBe(sheetBasis(patient, {}));
     expect(sheetBasis({ ...patient, diagnosis: "" }, {})).toBe(sheetBasis(patient, {}));
+  });
+});
+
+describe("alergiile (decizia medicului, 02.01.2027)", () => {
+  const alergii = (sheet: any) => sheetViews(sheet)[0].patientRows.flat().find(([l]) => l === "Alergii")![1];
+  it("apar pe fișă; necompletate, rămâne rândul gol", () => {
+    expect(alergii(gen({ allergies: " Penicilină " }).res.sheet)).toBe("Penicilină");
+    for (const p of [{}, { allergies: "" }, { allergies: "  " }]) {
+      const { res, asked } = gen(p);
+      expect([alergii(res.sheet), "allergies" in res.sheet.patient, /alergi/i.test(asked)]).toEqual(["", false, false]);
+    }
+  });
+  it("schimbate după generare, cer o fișă nouă", () => {
+    const before = sheetBasis(patient, {}, {});
+    expect(sheetBasisChanged(before, sheetBasis({ ...patient, allergies: "Penicilină" }, {}, {}))).toBe(true);
+    expect(sheetBasisChanged(before, sheetBasis({ ...patient, allergies: " " }, {}, {}))).toBe(false);
+    expect(sheetBasis({ ...patient, allergies: "" }, {})).toBe(sheetBasis(patient, {}));
+  });
+  it("la pacientul salvat: nu se pierd dacă pacientul e scris din nou; se șterg numai când medicul golește câmpul", () => {
+    const p = { ...patient, allergies: "Penicilină" };
+    const list = upsertPatient([], patientRecord(p, undefined, 1)!);
+    expect(list[0].allergies).toBe("Penicilină");
+    expect(upsertPatient(list, patientRecord(patient, undefined, 2)!)[0]).toMatchObject({ savedAt: 2, allergies: "Penicilină" });
+    expect(upsertPatient(list, patientRecord({ ...patient, allergies: "Latex" }, undefined, 2)!)[0].allergies).toBe("Latex");
+    expect(upsertPatient(list, patientRecord({ ...patient, allergies: "" }, undefined, 2)!)[0].allergies).toBe("");
+    expect([savedAllergies(list, patient), savedAllergies(list, { cnp: "2660515400002" }), savedAllergies([], patient)]).toEqual(["Penicilină", "", ""]);
+    expect("allergies" in patientRecord(patient, undefined, 1)!).toBe(false);
   });
 });
 

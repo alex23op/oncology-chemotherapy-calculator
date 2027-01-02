@@ -60,6 +60,10 @@ Interfața și fișa (02.01.2027)
 - Numele schemelor sunt în română. Căutarea găsește și numele vechi („weekly”, „maintenance”).
 - Fișa din Word se poate modifica: verificați-o cu fișa din aplicație.
 
+Alergiile (02.01.2027)
+- „Date pacient” are câmpul „Alergii (opțional)”. Textul apare pe fișă și se păstrează la pacientul salvat. Necompletat,
+  pe fișă rămâne un rând liber. Aplicația NU compară alergiile cu medicamentele din schemă.
+
 Căsuțe pentru fiecare zi (02.01.2027)
 - La tratamentele date mai multe zile la rând (de exemplu BEP, VIP, etopozid în zilele 1–3), fișa are câte o căsuță
   „Adm.” și o oră pentru fiecare zi: Z1, Z2, Z3… Premedicația are și ea căsuțe pe zile; cele nefolosite rămân goale.

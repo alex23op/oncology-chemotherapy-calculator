@@ -3,13 +3,15 @@
 import { Fragment } from "react";
 import { FOOTER_ALPHA, FOOTER_LIMITS, footerLine, NO_PREMED, sheetViews, type SheetView } from "@/core/sheetView";
 
-function Kv({ label, value }: { label: string; value: string }) {
+function Kv({ label, value, wide }: { label: string; value: string; wide?: boolean }) {
   return (
     <>
       <th scope="row" className="ms-k">
         {label}
       </th>
-      <td className="ms-v">{value || <span className="ms-blank" />}</td>
+      <td className="ms-v" colSpan={wide ? 3 : undefined}>
+        {value ? wide ? <strong>{value}</strong> : value : <span className="ms-blank" />}
+      </td>
     </>
   );
 }
@@ -203,7 +205,7 @@ function OneSheet({ v, pageBreak }: { v: SheetView; pageBreak: boolean }) {
             {v.patientRows.map((row, i) => (
               <tr key={i}>
                 {row.map(([label, value]) => (
-                  <Kv key={label} label={label} value={value} />
+                  <Kv key={label} label={label} value={value} wide={row.length === 1} />
                 ))}
               </tr>
             ))}

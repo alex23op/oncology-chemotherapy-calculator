@@ -68,7 +68,13 @@ const fixedTable = (percents: number[], width: number) => ({
 function patientTable(v: SheetView) {
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
-    rows: v.patientRows.map((row) => new TableRow({ children: row.flatMap(([label, value]) => [cell(label, { head: true, w: 18 }), cell(value || "", { w: 32 })]) })),
+    rows: v.patientRows.map(
+      (row) =>
+        new TableRow({
+          // alergiile: un rând întreg, îngroșat
+          children: row.flatMap(([label, value]) => [cell(label, { head: true, w: 18 }), row.length === 1 ? cell(value || "", { w: 82, span: 3, bold: true }) : cell(value || "", { w: 32 })]),
+        }),
+    ),
   });
 }
 
