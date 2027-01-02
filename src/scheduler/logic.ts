@@ -2,8 +2,8 @@
 // Logica programărilor: date, locuri libere, scadențe, alerte, istoric, combinarea datelor.
 // Datele programărilor, locul liber și datele calendaristice vin din src/core/appointments (H9):
 // aceeași implementare ca în calculator.
-import { isDeleted, isNewer, active as act, addDays as addD, blocked as blockAt, bedFree, findSlot, isPendingProposal as isProposed, normalizeAppts as normalizeCore, overlaps, STATUSES, weekend as isWeekend } from "@/core/appointments";
-import { nameKey as pk } from "@/core/text";
+import { isDeleted, isNewer, active as act, addDays as addD, iso, two as p2, blocked as blockAt, bedFree, findSlot, isPendingProposal as isProposed, normalizeAppts as normalizeCore, overlaps, STATUSES, weekend as isWeekend } from "@/core/appointments";
+import { localDay as todayIso, nameKey as pk } from "@/core/text";
 /** Lista curățată (id unic, câmpuri cu tipul corect). */
 const normalizeAppts = (raw) => normalizeCore(raw);
 
@@ -20,9 +20,6 @@ var TR = {
   "Hormonoterapie": BASE,
   "Alt tratament": BASE
 };
-var p2 = (n) => (n < 10 ? "0" : "") + n;
-var iso = (Y, M, D) => Y + "-" + p2(M + 1) + "-" + p2(D);
-var todayIso = (now = /* @__PURE__ */ new Date()) => iso(now.getFullYear(), now.getMonth(), now.getDate());
 var daysFrom = (k, today2) => Math.round((+/* @__PURE__ */ new Date(k + "T00:00:00") - +/* @__PURE__ */ new Date(today2 + "T00:00:00")) / 864e5);
 var fmt = (d) => {
   const a = d.split("-");

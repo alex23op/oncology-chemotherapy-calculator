@@ -10,34 +10,6 @@
         "description": "Doxorubicină + ciclofosfamidă × 4, apoi paclitaxel × 4; neoadjuvant sau adjuvant",
         "category": "neoadjuvant",
         "cycleLength": 21,
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min prior",
-            "dilution": "ser fiziologic 50mL",
-            "category": "antiemetic",
-            "indication": "Prevention of acute CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "IV push over 2-5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min prior",
-            "dilution": "ser fiziologic 50mL",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "IV push over 2-3 minutes"
-          }
-        ],
         "drugs": [
           {
             "name": "Doxorubicin",
@@ -208,34 +180,6 @@
             "day": "Day 1",
             "dilution": "Normal saline 250mL",
             "administrationDuration": "30-60 minutes"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min prior",
-            "dilution": "ser fiziologic 50mL",
-            "category": "antiemetic",
-            "indication": "Prevention of acute CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "IV push over 2-5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min prior",
-            "dilution": "ser fiziologic 50mL",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "IV push over 2-3 minutes"
           }
         ],
         "schedule": "Every 21 days",
@@ -878,30 +822,6 @@
             "turnaroundTime": "48-72 hours"
           }
         ],
-        "premedications": [
-          {
-            "name": "Diphenhydramine",
-            "dosage": "25-50",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before infusion",
-            "category": "antihistamine",
-            "indication": "Infusion reaction prophylaxis",
-            "isRequired": true,
-            "isStandard": true
-          },
-          {
-            "name": "Acetaminophen",
-            "dosage": "650-1000",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "30 minutes before infusion",
-            "category": "other",
-            "indication": "Infusion reaction prophylaxis",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ],
         "drugs": [
           {
             "name": "Sacituzumab govitecan",
@@ -1024,19 +944,6 @@
             ]
           }
         ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "12h and 6h before, then day of treatment",
-            "category": "corticosteroid",
-            "indication": "Hypersensitivity prevention",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ],
         "schedule": "Every 21 days",
         "cycles": 6,
         "formerName": "TCPH (Neoadjuvant HER2+)"
@@ -1089,19 +996,6 @@
             "administrationDuration": "1 hour",
             "dilution": "Normal saline 250mL",
             "notes": "Dacă 75 mg/m² este bine tolerat, se poate crește la 100 mg/m² (NCCP 00204)"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "12h and 6h before, then day of treatment",
-            "category": "corticosteroid",
-            "indication": "Hypersensitivity prevention",
-            "isRequired": true,
-            "isStandard": true
           }
         ],
         "schedule": "Every 21 days",
@@ -1392,31 +1286,7 @@
           }
         ],
         "schedule": "Day 1-3 every 21 days",
-        "cycles": 4,
-        "premedications": [
-          {
-            "name": "5-HT3 antagonist",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "antiemetic",
-            "indication": "High emetogenic risk",
-            "isRequired": true,
-            "isStandard": true
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "corticosteroid",
-            "indication": "Antiemetic",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ]
+        "cycles": 4
       },
       {
         "id": "00280a",
@@ -1446,31 +1316,7 @@
           }
         ],
         "schedule": "Day 1-3 every 21 days",
-        "cycles": 4,
-        "premedications": [
-          {
-            "name": "5-HT3 antagonist",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "antiemetic",
-            "indication": "High emetogenic risk",
-            "isRequired": true,
-            "isStandard": true
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "corticosteroid",
-            "indication": "Antiemetic",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ]
+        "cycles": 4
       },
       {
         "id": "00689a",
@@ -1616,30 +1462,6 @@
         ],
         "schedule": "Every 21 days",
         "cycles": 17,
-        "premedications": [
-          {
-            "name": "Folic Acid",
-            "dosage": "400-1000",
-            "unit": "mcg",
-            "route": "PO",
-            "timing": "Daily starting 7 days before",
-            "category": "other",
-            "indication": "Pemetrexed premedication",
-            "isRequired": true,
-            "isStandard": true
-          },
-          {
-            "name": "Vitamin B12",
-            "dosage": "1000",
-            "unit": "mcg",
-            "route": "IM",
-            "timing": "7-14 days before first dose",
-            "category": "other",
-            "indication": "Pemetrexed premedication",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ],
         "phases": [
           {
             "id": "neoadjuvant",
@@ -1742,30 +1564,6 @@
         ],
         "schedule": "Every 21 days x 4, then Pembrolizumab + Pemetrexed maintenance",
         "cycles": 35,
-        "premedications": [
-          {
-            "name": "Folic Acid",
-            "dosage": "400-1000",
-            "unit": "mcg",
-            "route": "PO",
-            "timing": "Daily starting 7 days before",
-            "category": "other",
-            "indication": "Pemetrexed premedication",
-            "isRequired": true,
-            "isStandard": true
-          },
-          {
-            "name": "Vitamin B12",
-            "dosage": "1000",
-            "unit": "mcg",
-            "route": "IM",
-            "timing": "7-14 days before first dose",
-            "category": "other",
-            "indication": "Pemetrexed premedication",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ],
         "phases": [
           {
             "id": "inductie",
@@ -2021,20 +1819,7 @@
           }
         ],
         "schedule": "Every 21 days",
-        "cycles": 6,
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "12h, 3h, 1h before",
-            "category": "corticosteroid",
-            "indication": "Docetaxel premedication",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ]
+        "cycles": 6
       },
       {
         "id": "nccn-sclc-ext-001",
@@ -2218,20 +2003,7 @@
           }
         ],
         "schedule": "Every 21 days",
-        "cycles": 6,
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "4",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "corticosteroid",
-            "indication": "Premedication",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ]
+        "cycles": 6
       },
       {
         "id": "lung-lurbinectedin-atezolizumab-maint",
@@ -2627,21 +2399,7 @@
           }
         ],
         "schedule": "Continuous 28-day cycles",
-        "cycles": 999,
-        "drugInteractions": [
-          {
-            "drug": "Strong CYP3A inhibitors",
-            "severity": "major",
-            "effect": "Increased adagrasib exposure",
-            "management": "Avoid or reduce dose to 300mg BID"
-          },
-          {
-            "drug": "Strong CYP3A inducers",
-            "severity": "major",
-            "effect": "Decreased adagrasib exposure",
-            "management": "Avoid concurrent use"
-          }
-        ]
+        "cycles": 999
       },
       {
         "id": "lung-sotorasib-kras-g12c",
@@ -2970,32 +2728,6 @@
               "D5W"
             ]
           }
-        ],
-        "premedications": [
-          {
-            "name": "Granisetron",
-            "dosage": "1",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          }
         ]
       },
       {
@@ -3019,32 +2751,6 @@
             "availableSolvents": [
               "D5W"
             ]
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
           }
         ]
       },
@@ -3081,32 +2787,6 @@
             "administrationDuration": "96 hours CI",
             "dilution": "1000 mL Normal saline 0.9%"
           }
-        ],
-        "premedications": [
-          {
-            "name": "Granisetron",
-            "dosage": "1",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          }
         ]
       },
       {
@@ -3141,32 +2821,6 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "22 hours/day",
             "dilution": "500 mL Glucose 5% + 1000 mL Normal saline 0.9%"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
           }
         ]
       },
@@ -3203,32 +2857,6 @@
             "administrationDuration": "96 hours",
             "dilution": "Infusion pump over 96h"
           }
-        ],
-        "premedications": [
-          {
-            "name": "Granisetron",
-            "dosage": "1",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          }
         ]
       },
       {
@@ -3260,32 +2888,6 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "24 hours CI",
             "dilution": "1000 mL Normal saline 0.9%"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
           }
         ]
       },
@@ -3329,32 +2931,6 @@
             "administrationDuration": "24 hours CI",
             "dilution": "1000 mL Normal saline 0.9%"
           }
-        ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "12h, 3h, and 1h before docetaxel",
-            "category": "corticosteroid",
-            "indication": "Prevention of hypersensitivity and fluid retention",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "PO"
-          },
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          }
         ]
       },
       {
@@ -3397,32 +2973,6 @@
             "administrationDuration": "24 hours CI",
             "dilution": "1000 mL Normal saline 0.9%"
           }
-        ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "12h, 3h, and 1h before docetaxel",
-            "category": "corticosteroid",
-            "indication": "Prevention of hypersensitivity and fluid retention",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "PO"
-          },
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          }
         ]
       },
       {
@@ -3443,20 +2993,6 @@
             "drugClass": "targeted",
             "administrationDuration": "120 minutes (loading), 60 minutes (maintenance)",
             "dilution": "Normal saline 0.9%"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Diphenhydramine",
-            "dosage": "50",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antihistamine",
-            "indication": "Prevention of infusion reactions",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
           }
         ]
       },
@@ -3506,44 +3042,6 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "24 hours CI",
             "dilution": "1000 mL Normal saline 0.9%"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Diphenhydramine",
-            "dosage": "50",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before cetuximab",
-            "category": "antihistamine",
-            "indication": "Prevention of infusion reactions",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          },
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
           }
         ],
         "phases": [
@@ -3622,44 +3120,6 @@
             "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
-        "premedications": [
-          {
-            "name": "Diphenhydramine",
-            "dosage": "50",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before cetuximab",
-            "category": "antihistamine",
-            "indication": "Prevention of infusion reactions",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          },
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          }
-        ],
         "phases": [
           {
             "id": "inductie",
@@ -3711,32 +3171,6 @@
             "administrationDuration": "2 h",
             "dilution": "250 mL Normal saline 0.9%"
           }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          }
         ]
       },
       {
@@ -3757,32 +3191,6 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "dilution": "1000 mL Normal saline 0.9%"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
           }
         ]
       },
@@ -3805,32 +3213,6 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "dilution": "500 mL Normal saline 0.9%"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
           }
         ]
       },
@@ -3902,20 +3284,6 @@
               8
             ]
           }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "4",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": false,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          }
         ]
       },
       {
@@ -3950,32 +3318,6 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "2 h",
             "dilution": "500 mL Normal saline 0.9%"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of delayed CINV",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
           }
         ]
       },
@@ -4058,44 +3400,6 @@
               15
             ]
           }
-        ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before paclitaxel",
-            "category": "corticosteroid",
-            "indication": "Prevention of hypersensitivity reactions",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          },
-          {
-            "name": "Diphenhydramine",
-            "dosage": "50",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antihistamine",
-            "indication": "Prevention of hypersensitivity reactions",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          },
-          {
-            "name": "Ranitidine",
-            "dosage": "50",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before paclitaxel",
-            "category": "h2_blocker",
-            "indication": "Prevention of hypersensitivity reactions",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          }
         ]
       },
       {
@@ -4118,8 +3422,7 @@
             "administrationDuration": "30 minutes",
             "dilution": "100 mL Normal saline 0.9%"
           }
-        ],
-        "premedications": []
+        ]
       },
       {
         "id": "00558h",
@@ -4141,8 +3444,7 @@
             "administrationDuration": "30 minutes",
             "dilution": "100 mL Normal saline 0.9%"
           }
-        ],
-        "premedications": []
+        ]
       },
       {
         "id": "hn-pembro-periop",
@@ -4291,32 +3593,6 @@
             "dilution": "1000 mL Normal saline 0.9% (infusion pump)"
           }
         ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of nausea and hypersensitivity reactions",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          },
-          {
-            "name": "Granisetron",
-            "dosage": "1",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          }
-        ],
         "phases": [
           {
             "id": "inductie",
@@ -4376,32 +3652,6 @@
             "dilution": "1000 mL Normal saline 0.9%"
           }
         ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "corticosteroid",
-            "indication": "Prevention of nausea and hypersensitivity reactions",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "15 minutes"
-          },
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 minutes before",
-            "category": "antiemetic",
-            "indication": "Prevention of nausea/vomiting",
-            "isRequired": true,
-            "isStandard": true,
-            "administrationDuration": "5 minutes"
-          }
-        ],
         "phases": [
           {
             "id": "inductie",
@@ -4439,8 +3689,7 @@
             "drugClass": "targeted",
             "administrationDuration": "Oral"
           }
-        ],
-        "premedications": []
+        ]
       },
       {
         "id": "00294c",
@@ -4460,8 +3709,7 @@
             "drugClass": "targeted",
             "administrationDuration": "Oral"
           }
-        ],
-        "premedications": []
+        ]
       },
       {
         "id": "00242a",
@@ -4481,8 +3729,7 @@
             "drugClass": "targeted",
             "administrationDuration": "Oral"
           }
-        ],
-        "premedications": []
+        ]
       }
     ]
   },
@@ -6071,30 +5318,6 @@
             "dilution": "1000 mL NaCl",
             "notes": "Pre/post-hydration required"
           }
-        ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before cisplatin",
-            "category": "antiemetic",
-            "indication": "Nausea/vomiting prevention",
-            "isRequired": true,
-            "isStandard": true
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "12",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before cisplatin",
-            "category": "corticosteroid",
-            "indication": "Antiemetic and anti-inflammatory",
-            "isRequired": true,
-            "isStandard": true
-          }
         ]
       },
       {
@@ -6654,19 +5877,6 @@
             "day": "Twice daily",
             "notes": "Continuous"
           }
-        ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "12, 3, and 1 hour before docetaxel",
-            "category": "corticosteroid",
-            "indication": "Hypersensitivity prevention",
-            "isRequired": true,
-            "isStandard": true
-          }
         ]
       },
       {
@@ -7176,30 +6386,6 @@
             "notes": "Continuous infusion, DPD testing recommended"
           }
         ],
-        "premedications": [
-          {
-            "name": "Ondansetron",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "antiemetic",
-            "indication": "CINV prevention",
-            "isRequired": true,
-            "isStandard": true
-          },
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "corticosteroid",
-            "indication": "CINV prevention",
-            "isRequired": true,
-            "isStandard": true
-          }
-        ],
         "hidden": true,
         "replacedBy": "gi-colorectal-003"
       },
@@ -7409,19 +6595,6 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "46 h (doza totală, pompă elastomerică)",
             "notes": "Continuous infusion"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Atropine",
-            "dosage": "0.25",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "other",
-            "indication": "Prevent cholinergic symptoms",
-            "isRequired": true,
-            "isStandard": true
           }
         ]
       },
@@ -8367,19 +7540,6 @@
             "day": "Days 1-2",
             "administrationDuration": "24 h, din ziua 1"
           }
-        ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "12, 3, 1 hours prior",
-            "category": "corticosteroid",
-            "indication": "Docetaxel premedication",
-            "isRequired": true,
-            "isStandard": true
-          }
         ]
       },
       {
@@ -8464,19 +7624,6 @@
             "extraDays": [
               15
             ]
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Dexamethasone",
-            "dosage": "8",
-            "unit": "mg",
-            "route": "PO",
-            "timing": "12, 3, 1 hours prior",
-            "category": "corticosteroid",
-            "indication": "Docetaxel premedication",
-            "isRequired": true,
-            "isStandard": true
           }
         ],
         "phases": [
@@ -10546,19 +9693,6 @@
             "drugClass": "chemotherapy",
             "administrationDuration": "90 min",
             "notes": "UGT1A1*28 testing recommended"
-          }
-        ],
-        "premedications": [
-          {
-            "name": "Atropine",
-            "dosage": "0.25",
-            "unit": "mg",
-            "route": "IV",
-            "timing": "30 min before",
-            "category": "other",
-            "indication": "Prevent cholinergic symptoms",
-            "isRequired": true,
-            "isStandard": true
           }
         ]
       },

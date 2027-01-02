@@ -5,7 +5,7 @@ import { linkOn } from "./link";
 import { SHEETS_DEL, recordChanges } from "./deletions";
 import { premedDoseLine } from "./premedDose";
 import { differentCnp, patientIdentity } from "./patient";
-import { nameKey, nameKeySorted, toIsoDay } from "./text";
+import { localDay, nameKey, nameKeySorted, toIsoDay } from "./text";
 import { sheetNumber } from "./sheetStamp";
 import type { Appointment, SheetRecord } from "./types";
 
@@ -102,7 +102,6 @@ export function upsertSheet(list: SheetRecord[], s: SheetRecord, max = MAX_SHEET
   return capSheets(list.filter((i) => !replaces(i)).concat(s), max, keep);
 }
 
-export const localDay = (t: Date) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
 /** Data fișei; la fișele vechi fără dată, ziua în care au fost salvate. */
 export function sheetDate(s: Pick<SheetRecord, "treatmentDate" | "savedAt">): string {
   if (dayNo(s.treatmentDate) !== null) return String(s.treatmentDate);

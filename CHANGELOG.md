@@ -19,6 +19,8 @@ Descrierea pentru utilizatori este în [`distrib/CITESTE-MA.txt`](distrib/CITEST
   - formele vechi ale schemelor, limitelor și regulilor renale s-au mutat la teste (`tests/original`) și nu se mai livrează;
   - s-au scos textele în engleză care nu se afișau și nu fuseseră verificate: criterii de eligibilitate, rate de răspuns, mecanism de acțiune, monitorizare. „Biomarkeri necesari” se afișează la descrierea schemei și rămâne;
   - unelte de dezvoltare actualizate (Vite 6, Vitest 4, Playwright, ESLint): de la 32 la 5 avertismente `npm audit`.
+  - s-au scos și premedicația veche a schemelor și interacțiunile de la adagrasib, care nu se afișau și nu se foloseau;
+  - „data de azi” se calculează într-un singur loc (`localDay` din `src/core/text.ts`), în calculator și în programator.
 
 ## 01.01.2027
 

@@ -122,7 +122,21 @@
      "Infusion reactions"
     ]
    }
-  }
+  },
+  "premedications": [
+   {
+    "name": "Diphenhydramine",
+    "dosage": "50",
+    "unit": "mg",
+    "route": "IV",
+    "timing": "30 minutes before",
+    "category": "antihistamine",
+    "indication": "Prevention of infusion reactions",
+    "isRequired": true,
+    "isStandard": true,
+    "administrationDuration": "5 minutes"
+   }
+  ]
  },
  "00295a": {
   "eligibilityCriteria": {
@@ -148,7 +162,8 @@
      "Thyroid function"
     ]
    }
-  }
+  },
+  "premedications": []
  },
  "00294c": {
   "eligibilityCriteria": {
@@ -173,7 +188,8 @@
      "Skin toxicity"
     ]
    }
-  }
+  },
+  "premedications": []
  },
  "00242a": {
   "eligibilityCriteria": {
@@ -198,6 +214,22 @@
      "Thyroid function"
     ]
    }
-  }
+  },
+  "premedications": []
+ },
+ "gi-colorectal-045": {
+  "premedications": [
+   {
+    "name": "Atropine",
+    "dosage": "0.25",
+    "unit": "mg",
+    "route": "IV",
+    "timing": "30 min before",
+    "category": "other",
+    "indication": "Prevent cholinergic symptoms",
+    "isRequired": true,
+    "isStandard": true
+   }
+  ]
  }
 }
