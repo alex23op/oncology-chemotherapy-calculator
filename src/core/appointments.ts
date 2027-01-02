@@ -1,7 +1,7 @@
 // Programările (onco_programator_v1): datele curățate, locul liber, datele calendaristice.
 // O singură implementare, folosită de calculator (propunerea ciclului următor) și de programator
 // (etapa 3, H9). Fără date clinice, ca să intre și în scriptul programatorului.
-import { nameKey } from "./text";
+import { isoDate, localDay, nameKey } from "./text";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type Appt = Record<string, any>;
@@ -21,11 +21,11 @@ export const ANALYSES_BY_TREATMENT: Record<string, string[]> = {
 
 // ---- Date și ore ------------------------------------------------------------------------------
 export const two = (n: number) => (n < 10 ? "0" : "") + n;
-export const iso = (y: number, m0: number, d: number) => y + "-" + two(m0 + 1) + "-" + two(d);
+export const iso = isoDate;
 export function addDays(day: string, n: number): string {
   const d = new Date(day + "T00:00:00");
   d.setDate(d.getDate() + n);
-  return iso(d.getFullYear(), d.getMonth(), d.getDate());
+  return localDay(d);
 }
 /** „AAAA-LL-ZZ” -> „ZZ.LL.AAAA”. */
 export const dmy = (day: string): string => {

@@ -589,4 +589,6 @@ Deciziile medicului:
     „Document editabil: verificați cu fișa din aplicație.”; întrebarea „Generezi totuși fișa?” rămâne la medicamentele cu limită. Numele
     schemelor sunt în română, „Dose-Dense” rămâne; numele vechi e în `formerName`.
 20. **Textele neafișate (02.01.2027),** decizia medicului: criteriile de eligibilitate, ratele de răspuns, mecanismul de acțiune și monitorizarea
-    ies din aplicație; rămân la teste (`tests/original`). Legătura calculator–programator rămâne oprită.
+    ies din aplicație; rămân la teste (`tests/original`). Legătura calculator–programator rămâne oprită. La fel, premedicația veche a
+    schemelor și interacțiunile de la adagrasib. „Biomarkeri necesari” rămân la descrierea schemei. Împărțirea fișierelor mari din cod se
+    face după pașii auditului.

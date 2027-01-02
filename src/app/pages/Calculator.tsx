@@ -12,14 +12,13 @@ import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, p
 import { IN_TO_CM, ageOn, cnpBirthInfo, differentCnp, fullName, patientIdentity, validateCnp, weightKg } from "@/core/patient";
 import { num } from "@/core/format";
 import { formatDate } from "@/core/sheetView";
-import { localIsoDay } from "../dates";
 import { addDays, apptDay, dmy, isIsoDay, proposeExtraDays, proposeNextCycle, staleExtraDays, withdrawProposal } from "@/core/proposal";
 import { choiceSpecFor, chosenIntervalDays, possibleExtraDays } from "@/core/dose";
 import { applyPhase, phaseIntervalDays } from "@/core/phases";
 import { Button } from "@/components/ui/button";
 import { doseWorkKey, regimenWorkId, sheetBasis, sheetBasisChanged, stableJson, effectiveBsa } from "@/core/doseStep";
 import { createSheetSaver, dayLink, doneSheetIds, doneSheetToReplace, loadSheets, removeStaleDaySheets, storedAppts, type SavedByGeneration, type SheetSource } from "@/core/sheets";
-import { nameKey, nameKeySorted } from "@/core/text";
+import { localDay, nameKey, nameKeySorted } from "@/core/text";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -154,7 +153,7 @@ const homonyms = (a: LinkAppt) => {
 /** Data din programare, dacă nu a trecut (sau dacă acea cură e deja efectuată); altfel azi. */
 const linkDate = (id: string | null | undefined) => {
   const a = apptById(id || undefined);
-  const today = localIsoDay(new Date());
+  const today = localDay();
   return a && isIsoDay(a.da) && (a.da >= today || a.st === "efectuat" || a.st === "redus") ? a.da : today;
 };
 
@@ -1053,7 +1052,7 @@ function WizardContent({ onNewSheet, picked }: { /** pagina pornește din nou; `
     const sameName = !!treatment && nameKey(p.fullName) === nameKey(treatment.patient?.fullName);
     const cnp = otherPatient === "cnp" ? p.cnp : "";
     const info = cnpBirthInfo(cnp);
-    const today = localIsoDay(new Date());
+    const today = localDay();
     const age = info ? ageOn(info.birthDate, today) : null;
     const names = sameName && otherPatient === "cnp" ? {} : { firstName: p.firstName, lastName: p.lastName, fullName: p.fullName };
     run = newRun();

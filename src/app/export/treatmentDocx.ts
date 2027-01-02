@@ -19,7 +19,7 @@ import {
   VerticalAlign,
   WidthType,
 } from "docx";
-import { toIsoDay } from "@/core/text";
+import { localDay } from "@/core/text";
 import { docxFileName, FOOTER_ALPHA, FOOTER_LIMITS, NO_PREMED, pageFoot, pageIdentity, sheetViews, WORD_EDITABLE, type SheetView } from "@/core/sheetView";
 
 const FONT = "Arial";
@@ -255,7 +255,7 @@ export function buildTreatmentDocx(td: any): Document {
 /** Generează și descarcă fișa în Word. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function downloadTreatmentDocx(td: any): Promise<void> {
-  const today = toIsoDay(new Date());
+  const today = localDay();
   const blob = await Packer.toBlob(buildTreatmentDocx(td));
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

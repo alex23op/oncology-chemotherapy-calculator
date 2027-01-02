@@ -9,7 +9,7 @@ import regimenChangesJson from "./regimen-changes.json";
 import removedJson from "./removed-fields.json";
 import renalJson from "./renal-rules.json";
 
-/** Textele scoase din aplicație pe 02.01.2027 (nu se afișau), la schemele care nu sunt în regimen-changes.json. */
+/** Textele scoase din aplicație pe 02.01.2027 (nu se afișau; și premedicația veche a schemelor), la schemele care nu sunt în regimen-changes.json. */
 type Removed = Record<string, unknown> & { drugs?: Record<string, Partial<Drug>> };
 function withRemoved(r: Regimen): Regimen {
   const x = (removedJson as unknown as Record<string, Removed>)[r.id];
@@ -20,7 +20,7 @@ function withRemoved(r: Regimen): Regimen {
 
 /** O schemă veche, fără textele scoase din aplicație. */
 export function withoutRemoved(r: Regimen): Regimen {
-  const { eligibilityCriteria: _e, responseRates: _r, mechanismOfAction: _m, ...rest } = r;
+  const { eligibilityCriteria: _e, responseRates: _r, mechanismOfAction: _m, premedications: _p, drugInteractions: _i, ...rest } = r;
   return { ...rest, drugs: r.drugs.map(({ mechanismOfAction: _a, monitoring: _b, ...d }: Drug & Record<string, unknown>) => d as unknown as Drug) } as Regimen;
 }
 

@@ -1,5 +1,6 @@
 // Pasul 14 (deciziile medicului, 02.01.2027): numele schemelor în română, diagnosticul, explicația butonului, data din trecut.
 import { REGIMEN_CHANGES, withoutRemoved } from "../../../tests/original/rules";
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildCatalog } from "../catalog";
 import { CANCER_TYPES } from "../data";
@@ -8,6 +9,7 @@ import { generateBlocks, generateSheet, pastDateText, sheetBasis } from "../dose
 import { patientRecord } from "../patients";
 import { buildSearchIndex, searchAll } from "../regimenSearch";
 import { docxFileName, sheetViews } from "../sheetView";
+import { localDay } from "../text";
 import type { Regimen } from "../types";
 
 const all = CANCER_TYPES.flatMap((t) => t.regimens);
@@ -95,5 +97,15 @@ describe("data tratamentului din trecut", () => {
     expect(gen({ treatmentDate: "2027-01-03" }, "2027-01-04").res.ok).toBe(true);
     expect(gen({ treatmentDate: "2027-01-03" }, "2027-01-04", false).res).toEqual({ ok: false, cancelled: true });
     expect(gen({}, "2027-01-04").asked).not.toMatch(/trecut/);
+  });
+});
+
+describe("data de azi", () => {
+  it("un singur loc în cod, după ceasul local (nu UTC)", () => {
+    expect(localDay(new Date(2027, 0, 2, 0, 5))).toBe("2027-01-02");
+    expect(localDay(new Date(2027, 11, 31, 23, 59))).toBe("2027-12-31");
+    expect(localDay()).toBe(localDay(new Date()));
+    const files = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? (x.name === "__tests__" ? [] : files(`${d}/${x.name}`)) : /\.tsx?$/.test(x.name) ? [`${d}/${x.name}`] : []));
+    expect(files("src").filter((f) => /getMonth\(\) \+ 1\)\.padStart/.test(fs.readFileSync(f, "utf8")))).toEqual([]);
   });
 });

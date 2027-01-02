@@ -22,6 +22,7 @@ import { usePersistence } from "../state/persistence";
 import SchedulerBox from "./doses/SchedulerBox";
 import { linkOn } from "@/core/link";
 import { pastDateText } from "@/core/doseStep";
+import { localDay } from "@/core/text";
 import { clinicalText } from "@/core/data";
 import { offDays, offDayText } from "@/core/offDays";
 
@@ -58,7 +59,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
   // rămas deschis, arăta datele pacientului anterior.
   const p = state.patientData;
   const cycleNumber = cycleOf(p?.cycleNumber);
-  const treatmentDate: string = p?.treatmentDate || iso(new Date());
+  const treatmentDate: string = p?.treatmentDate || localDay();
   const nextCycleDate: string | undefined = p?.nextCycleDate || undefined;
   const o = useMemo<Details>(() => ({ cycleNumber, treatmentDate, nextCycleDate }), [cycleNumber, treatmentDate, nextCycleDate]);
   const cnpAge = o.treatmentDate ? cnpAgeOn(state.patientData?.cnp, o.treatmentDate) : null;
@@ -130,7 +131,7 @@ export default function TreatmentDetails({ selectedRegimen: t, addToScheduler = 
   const onDate = (k: "treatmentDate" | "nextCycleDate", d: Date | undefined) => {
     if (!d) return;
     // P-14 (02.01.2027): o dată veche se confirmă la alegere, pentru că fișa deja generată o preia
-    const past = k === "treatmentDate" ? pastDateText(iso(d), iso(new Date())) : null;
+    const past = k === "treatmentDate" ? pastDateText(iso(d), localDay()) : null;
     if (past && !window.confirm(`${past} Păstrați data?`)) return;
     change(k, iso(d), k === "nextCycleDate" ? { nextCycleManual: true } : {});
   };

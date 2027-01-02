@@ -3,7 +3,7 @@
 // mult 2000 de pacienți, cei mai noi. Căutarea: după CNP (cifre) sau după toate cuvintele
 // din nume, fără diacritice; cele mai recente primele, cel mult 8.
 import { PATIENTS_DEL, fingerprint, recordChanges } from "./deletions";
-import { nameKey } from "./text";
+import { localDay, nameKey } from "./text";
 
 export const PATIENTS_KEY = "onco_patients_v1";
 
@@ -36,7 +36,7 @@ export interface SavedPatient {
 const str = (v: unknown): string => (typeof v == "string" ? v : typeof v == "number" && isFinite(v) ? String(v) : "");
 const isoDay = (ms: number): string => {
   const d = new Date(ms);
-  return Number.isFinite(d.getTime()) ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : "";
+  return Number.isFinite(d.getTime()) ? localDay(d) : "";
 };
 /** Numele afișat: „Nume Prenume”. */
 export const patientName = (p: { lastName: string; firstName: string }): string => `${p.lastName} ${p.firstName}`.trim();

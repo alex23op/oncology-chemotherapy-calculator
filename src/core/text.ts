@@ -27,11 +27,14 @@ export function isoDate(y: number, m0: number, d: number): string {
   return y + "-" + pad2(m0 + 1) + "-" + pad2(d);
 }
 
+/** Ziua după ceasul calculatorului, fără conversie UTC („AAAA-LL-ZZ”); fără argument, azi. Singurul loc care o calculează. */
+export const localDay = (d: Date = new Date()): string => isoDate(d.getFullYear(), d.getMonth(), d.getDate());
+
 /** YYYY-MM-DD from a date string or timestamp; "" when invalid. */
 export function toIsoDay(v: unknown): string {
   if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) return v.slice(0, 10);
   const d = v ? new Date(v as string | number) : null;
-  return d && !isNaN(+d) ? isoDate(d.getFullYear(), d.getMonth(), d.getDate()) : "";
+  return d && !isNaN(+d) ? localDay(d) : "";
 }
 
 /**

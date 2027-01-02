@@ -7,7 +7,7 @@ import { cnpsByName } from "./cumulative";
 import { differentCnp, validateCnp } from "./patient";
 import { loadPatients } from "./patients";
 import { CANCER_TYPES } from "./data";
-import { nameKey } from "./text";
+import { localDay, nameKey } from "./text";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Store = Pick<Storage, "getItem" | "setItem">;
@@ -15,7 +15,7 @@ type Store = Pick<Storage, "getItem" | "setItem">;
 export const APPTS_KEY = "onco_programator_v1";
 export const BEDS_KEY = "onco_programator_cap";
 
-import { loadSheets, localDay, sameCureDate } from "./sheets";
+import { loadSheets, sameCureDate } from "./sheets";
 import { ANALYSES_BY_TREATMENT, addDays, dmy, findSlot, isIsoDay, isPendingProposal, normalizeAppts, type Appt } from "./appointments";
 export { ANALYSES_BY_TREATMENT, addDays, dmy, findSlot, isIsoDay, isPendingProposal, normalizeAppts, type SlotQuery } from "./appointments";
 export type { Appt };
@@ -39,7 +39,7 @@ const oldCure = (a: Appt, start: string) =>
     a.st === "redus" ||
     // și o cură veche nemarcată, cu peste 10 zile înainte (27.12.2026); propunerile neconfirmate se mută
     // cele care nu au trecut încă rămân ale curei de acum (data tratamentului doar s-a mutat)
-    (!isPendingProposal(a) && !sameCureDate(a.da, start) && a.da < localDay(new Date())));
+    (!isPendingProposal(a) && !sameCureDate(a.da, start) && a.da < localDay()));
 
 /** Programarea e a pacientului? (numele și, când se știe, CNP-ul) */
 export type Mine = (a: Appt) => boolean;

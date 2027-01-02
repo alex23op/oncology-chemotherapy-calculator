@@ -5,12 +5,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cycleIntervalDays } from "@/core/catalog";
 import { addDays, dmy, isIsoDay, plannedCycles } from "@/core/proposal";
+import { localDay } from "@/core/text";
 import type { Regimen } from "@/core/types";
-
-const today = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
 
 export interface SchedulerBoxProps {
   regimen: Regimen | null;
@@ -29,7 +25,7 @@ export default function SchedulerBox({ regimen, cycle, nextDate, treatmentDate, 
   const planned = plannedCycles({ cy: String(regimen?.cycles ?? "") });
   const last = planned > 0 && cycle >= planned;
   const interval = regimen ? intervalDays || cycleIntervalDays({ cycleLength: regimen.cycleLength, schedule: regimen.schedule }) : 0;
-  const from = treatmentDate || today();
+  const from = treatmentDate || localDay();
   const date = nextDate && isIsoDay(nextDate) ? nextDate : interval && isIsoDay(from) ? addDays(from, interval) : "";
   const needDate = checked && !last && !date;
   return (

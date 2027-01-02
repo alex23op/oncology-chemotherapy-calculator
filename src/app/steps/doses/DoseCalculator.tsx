@@ -33,6 +33,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 import { clinicalText, drugDisplayName, drugNamesInText } from "@/core/data";
 import { basisUnit, dayDoseText, doseBasis, doseTotal, pumpDuration } from "@/core/doseBasis";
+import { localDay } from "@/core/text";
 import { amountText, doseFromInput, doseText, doseToInput, num, roundDose } from "@/core/format";
 import { phaseIntervalDays, phaseLine, type PhaseInfo } from "@/core/phases";
 import { calculateRegimen, choiceKey, chosenIntervalDays, finalDoseChecks, hasNoDoseCheck, isValidChoice, recommendedDoseNote, variantKey } from "@/core/dose";
@@ -90,12 +91,6 @@ function carriedText(c: CarriedEdits, t: Regimen): string {
     ...c.extraDays.map((x) => `${drugDisplayName(x.split("|")[0])} ziua ${x.split("|")[1]}: doză modificată`),
   ].join(", ");
 }
-
-/** Ziua de azi, după ceasul calculatorului (AAAA-LL-ZZ). */
-const localToday = () => {
-  const n = new Date();
-  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
-};
 
 /**
  * Solventul și volumul (decizia medicului, 29.12.2026): tipul precompletat cu cel preferat, volumul din listă.
@@ -347,7 +342,7 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
     [d?.fullName, d?.cnp, d?.treatmentDate, cycle, t?.id, cureMarks],
   );
   const cumulative = useMemo(
-    () => plannedCumulative(d, p, shown, cycle, t?.id, loadCumulativeContext, localToday()),
+    () => plannedCumulative(d, p, shown, cycle, t?.id, loadCumulativeContext, localDay()),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [shown, d?.fullName, d?.cnp, d?.treatmentDate, d?.age, p, cycle, t?.id, cureMarks],
   );
@@ -471,8 +466,8 @@ export default function DoseCalculator({ regimen: t, bsa, weight: n, height: r, 
       sheetNote,
       replacesDone: replacesDone(),
       // recitite acum: o cură poate fi marcată între timp în programator
-      cumulative: plannedCumulative(d, p, shown, cycle, t.id, loadCumulativeContext, localToday()),
-      today: localToday(),
+      cumulative: plannedCumulative(d, p, shown, cycle, t.id, loadCumulativeContext, localDay()),
+      today: localDay(),
     });
     if (!res.ok) {
       if ("error" in res) toast.error(res.error);

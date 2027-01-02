@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { cnpOwnedByOther, droppedPatientsMessage, keepTreatment, loadPatients, patientName, patientRecord, previousCreatinine, removePatient, savePatients, searchPatients, upsertPatient, type SavedPatient } from "@/core/patients";
-import { localIsoDay } from "../dates";
+import { localDay } from "@/core/text";
 import { cnpAgeOn, cnpBirthInfo } from "@/core/patient";
 import { usePersistence } from "../state/persistence";
 
@@ -38,7 +38,7 @@ export default function PatientSearch({
       ...(p.diagnosis ? { diagnosis: p.diagnosis } : {}),
       // vârsta la data tratamentului (azi) din CNP, dacă reiese din el; altfel cea salvată (10.12.2026)
       sex: p.sex || cnpBirthInfo(p.cnp)?.sex || "",
-      age: String(cnpAgeOn(p.cnp, localIsoDay(new Date())) ?? p.age ?? ""),
+      age: String(cnpAgeOn(p.cnp, localDay()) ?? p.age ?? ""),
       weight: p.weight,
       weightUnit: p.weightUnit,
       height: p.height,
@@ -49,7 +49,7 @@ export default function PatientSearch({
       creatinineUnit: p.creatinineUnit,
       bsaCapEnabled: p.bsaCapEnabled,
       cycleNumber: (p.lastCycle || 0) + 1,
-      treatmentDate: localIsoDay(new Date()),
+      treatmentDate: localDay(),
       nextCycleDate: undefined,
     });
   };

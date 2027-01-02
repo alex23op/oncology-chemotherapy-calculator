@@ -40,7 +40,7 @@ import {
 } from "@/core/patient";
 import { cnpOwnedByOther, loadPatients, patientName, type PreviousCreatinine } from "@/core/patients";
 import { formatDate } from "@/core/sheetView";
-import { localIsoDay } from "../dates";
+import { localDay } from "@/core/text";
 import { usePersistence } from "../state/persistence";
 import i18n from "../i18n";
 
@@ -69,7 +69,7 @@ function formFrom(p: Form | undefined): Form {
   return toMetric(formFromRaw(p));
 }
 function formFromRaw(p: Form | undefined): Form {
-  const today = localIsoDay(new Date());
+  const today = localDay();
   if (!p)
     return {
       weight: "",
@@ -237,7 +237,7 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
       // o valoare deja scrisă de medic rămâne, cu avertisment dacă nu se potrivește
       const info = cnpBirthInfo(cnp);
       // data tratamentului din stare (pasul 5 o poate schimba fără să remonteze formularul)
-      const age = info ? ageOn(info.birthDate, stateRef.current?.treatmentDate || form.treatmentDate || localIsoDay(new Date())) : null;
+      const age = info ? ageOn(info.birthDate, stateRef.current?.treatmentDate || form.treatmentDate || localDay()) : null;
       changeMany({
         cnp,
         ...(age !== null && !String(form.age ?? "").trim() ? { age: String(age) } : {}),
@@ -252,7 +252,7 @@ export default function PatientForm({ onNameLeft }: { /** ieșirea din câmpuril
   );
   // ce spune CNP-ul, pentru avertismentul de nepotrivire
   const fromCnp = cnpBirthInfo(form.cnp);
-  const cnpAge = fromCnp ? ageOn(fromCnp.birthDate, state.patientData?.treatmentDate || form.treatmentDate || localIsoDay(new Date())) : null;
+  const cnpAge = fromCnp ? ageOn(fromCnp.birthDate, state.patientData?.treatmentDate || form.treatmentDate || localDay()) : null;
   const ageMismatch = cnpAge !== null && String(form.age ?? "").trim() !== "" && Number(form.age) !== cnpAge;
   const sexMismatch = !!fromCnp && !!form.sex && form.sex !== fromCnp.sex;
 
